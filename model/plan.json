@@ -1,0 +1,956 @@
+{
+ "meta": {
+  "project": "Tirol 104, Utrecht — ground floor (begane grond)",
+  "version": "0.1.0",
+  "updated": "2026-12-02",
+  "units": "mm",
+  "origin": "Inside corner of the FRONT facade and the LEFT (end/kopgevel) wall of the original 1985 house = front-left corner of the living room",
+  "axes": "+x to the right (towards the neighbour / party wall), +y towards the rear garden",
+  "confidence_levels": {
+   "original_drawing": "Read from the 1985 type B drawing 1:50 (page 16), dimension figures written on the drawing. Trust to ~1 cm, but as-built may differ.",
+   "funda_indicative": "Measured in pixels on the Maltipo/Funda plan (94.35 px/m, calibrated on its own dimension chains). Expect ±5–10 cm. MUST be verified on site.",
+   "estimate": "Engineering guess (e.g. wall thickness). Verify.",
+   "measured_on_site": "Laser-measured by the owner. Highest trust."
+  },
+  "notes": [
+   "The house is the end house of a row (eindwoning). The left wall is the end facade; the right wall is the party wall (woningscheidende muur).",
+   "Single-storey rear/side extension (aanbouw) built ~1995 with a flat roof (~40 m2): kitchen, dining, storage (berging) and a cupboard (kast). The left extension wall follows the slanted plot boundary.",
+   "Wall paths are FACE lines (the room-side face). 'grow' = side of the path direction (walking from first to last point) to which the thickness is added: 'left' or 'right'.",
+   "Structure (1985 Technische Omschrijving p22–23, p45): prefab concrete ground-floor slab on piles + foundation beams over a crawl space (hatch in the hall); load-bearing = 20 cm cast concrete party and end walls; floors span ~5.2 m side-to-side; interior walls 7 cm gypsum blocks. CV pipes are cast into the floors (p27) — locate before milling for underfloor heating. See docs/knowledge/technical_description_1985.md."
+  ]
+ },
+ "levels": {
+  "ground_floor_finish": 0,
+  "first_floor_finish": 2700,
+  "second_floor_finish": 5400,
+  "attic_floor": 8050,
+  "ridge": 9410,
+  "source": "original_drawing (page 15, longitudinal section type B: peil 0, +270, +540, +805, +941 cm)"
+ },
+ "walls": [
+  {
+   "id": "W_front",
+   "name": "Front facade (original)",
+   "path": [
+    [
+     0,
+     0
+    ],
+    [
+     5200,
+     0
+    ]
+   ],
+   "thickness": 250,
+   "grow": "right",
+   "height": 2700,
+   "type": "exterior_cavity",
+   "load_bearing": "inner leaf prefab reinforced concrete (p23); floors span side-to-side, so probably not the primary floor support — engineer to confirm",
+   "confidence": "original_drawing",
+   "source": "p16: 25 cm facade"
+  },
+  {
+   "id": "W_left",
+   "name": "End wall / kopgevel (original), now borders storage + kitchen",
+   "path": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     8650
+    ]
+   ],
+   "thickness": 371,
+   "grow": "left",
+   "height": 2700,
+   "type": "exterior_cavity",
+   "load_bearing": true,
+   "confidence": "estimate",
+   "source": "p23: block end walls = cast concrete 20 cm (load-bearing; floors span ~5.20 m between side walls, cf. p45) + cavity + outer leaf (Moduna concrete brick). Funda total ~0.37 m. Verify."
+  },
+  {
+   "id": "W_party",
+   "name": "Party wall to neighbour (woningscheidend)",
+   "path": [
+    [
+     5200,
+     8650
+    ],
+    [
+     5200,
+     0
+    ]
+   ],
+   "thickness": 200,
+   "grow": "left",
+   "height": 2700,
+   "type": "party_wall",
+   "load_bearing": true,
+   "confidence": "original_drawing",
+   "source": "p16 '20'; p23: cast concrete party wall 20 cm, load-bearing"
+  },
+  {
+   "id": "W_rear_orig",
+   "name": "Original rear facade, now internal between living and dining (two wide openings)",
+   "path": [
+    [
+     5200,
+     8400
+    ],
+    [
+     0,
+     8400
+    ]
+   ],
+   "thickness": 250,
+   "grow": "right",
+   "height": 2700,
+   "type": "former_exterior",
+   "load_bearing": "inner leaf prefab reinforced concrete (p23). Floors appear to span side-to-side (p45), so this is likely not the primary floor support, but it carries the facade above (1st/2nd floor) — the pier 2600–3230 and lintels MUST be checked by an engineer",
+   "confidence": "original_drawing",
+   "source": "p16 depth chain 890 = 25 + 326.5 + 7 + 506.5 + 25; Funda shows ~0.30 m"
+  },
+  {
+   "id": "W_entree",
+   "name": "Partition living | hall (with door)",
+   "path": [
+    [
+     2990,
+     890
+    ],
+    [
+     2990,
+     2700
+    ],
+    [
+     4200,
+     2700
+    ]
+   ],
+   "thickness": 70,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "confidence": "funda_indicative",
+   "source": "p23: interior walls gypsum blocks 7/10 cm; p16 dimensions 7 cm. Position per Funda (verify)."
+  },
+  {
+   "id": "W_toilet",
+   "name": "Toilet / meter cupboard walls",
+   "path": [
+    [
+     2990,
+     890
+    ],
+    [
+     3870,
+     890
+    ],
+    [
+     3870,
+     0
+    ]
+   ],
+   "thickness": 70,
+   "grow": "left",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "confidence": "funda_indicative",
+   "source": "gypsum block 7 cm (p23). Pipe shaft in WC can be unscrewed (p46)."
+  },
+  {
+   "id": "W_stair",
+   "name": "Stair / under-stair cupboard enclosure",
+   "path": [
+    [
+     4200,
+     2700
+    ],
+    [
+     4200,
+     5160
+    ],
+    [
+     5200,
+     5160
+    ]
+   ],
+   "thickness": 70,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "confidence": "funda_indicative",
+   "source": "gypsum block 7 cm (p23); position per Funda"
+  },
+  {
+   "id": "W_toilet_block",
+   "name": "Solid mass between front window and toilet (pier / possible duct or meter space)",
+   "path": [
+    [
+     2576,
+     0
+    ],
+    [
+     2990,
+     0
+    ]
+   ],
+   "thickness": 1170,
+   "grow": "left",
+   "height": 2450,
+   "type": "solid_block",
+   "load_bearing": "unknown",
+   "confidence": "funda_indicative",
+   "source": "Funda shows this as solid wall. In 1985 drawing this zone is the kitchen/WC corner (s.k./m.k.). Verify what is inside."
+  },
+  {
+   "id": "X_slant",
+   "name": "Extension side wall on slanted plot boundary",
+   "path": [
+    [
+     -1940,
+     2170
+    ],
+    [
+     -4005,
+     14600
+    ]
+   ],
+   "thickness": 300,
+   "grow": "left",
+   "height": 2600,
+   "type": "exterior_extension",
+   "load_bearing": true,
+   "confidence": "funda_indicative",
+   "source": "Funda: storage + kitchen faces are collinear within ~7 cm; ~10° off the house axis. Funda dims along it: 5.19 + 6.75 m (outer)."
+  },
+  {
+   "id": "X_berging_front",
+   "name": "Storage front wall (street side)",
+   "path": [
+    [
+     -371,
+     2490
+    ],
+    [
+     -1993,
+     2490
+    ]
+   ],
+   "thickness": 300,
+   "grow": "left",
+   "height": 2600,
+   "type": "exterior_extension",
+   "load_bearing": true,
+   "confidence": "funda_indicative",
+   "source": "Funda"
+  },
+  {
+   "id": "X_berging_kitchen",
+   "name": "Partition storage | kitchen",
+   "path": [
+    [
+     -2835,
+     7557
+    ],
+    [
+     -371,
+     7557
+    ]
+   ],
+   "thickness": 117,
+   "grow": "left",
+   "height": 2600,
+   "type": "partition",
+   "load_bearing": "unknown",
+   "confidence": "funda_indicative",
+   "source": "Funda"
+  },
+  {
+   "id": "X_rear_kitchen",
+   "name": "Extension rear facade — kitchen (faceted glazing)",
+   "path": [
+    [
+     -3950,
+     14290
+    ],
+    [
+     -2600,
+     14450
+    ],
+    [
+     -1640,
+     14340
+    ],
+    [
+     30,
+     13320
+    ],
+    [
+     610,
+     11530
+    ],
+    [
+     650,
+     10820
+    ]
+   ],
+   "thickness": 250,
+   "grow": "left",
+   "height": 2600,
+   "type": "exterior_extension",
+   "load_bearing": true,
+   "confidence": "funda_indicative",
+   "source": "Funda; mostly glazing with a door pair"
+  },
+  {
+   "id": "X_rear_dining",
+   "name": "Extension rear facade — dining",
+   "path": [
+    [
+     650,
+     10820
+    ],
+    [
+     4260,
+     10820
+    ]
+   ],
+   "thickness": 250,
+   "grow": "left",
+   "height": 2600,
+   "type": "exterior_extension",
+   "load_bearing": true,
+   "confidence": "funda_indicative",
+   "source": "Funda"
+  },
+  {
+   "id": "X_dining_kast",
+   "name": "Partition dining | cupboard leg (former shed front zone)",
+   "path": [
+    [
+     4260,
+     10820
+    ],
+    [
+     5180,
+     10820
+    ]
+   ],
+   "thickness": 150,
+   "grow": "left",
+   "height": 2600,
+   "type": "partition",
+   "load_bearing": "unknown",
+   "confidence": "estimate",
+   "source": "1985 'plattegrond berging woningtype B' (p19): shed abuts the rear facade and straddles the party wall; outer ~2.2 x 3.15 m scaled at ~1.32 px/cm (±10 cm). Outer right (x≈6430) and rear (y≈11807) match Funda exactly. Left part absorbed into the dining room by the ~1995 extension; remainder is an L-shaped cupboard (confirmed by owner 2026-12-02). Left end x=4110 taken from where the dining rear wall turns solid in Funda."
+  },
+  {
+   "id": "X_right",
+   "name": "Wall dining | cupboard (former shed interior); door to cupboard",
+   "path": [
+    [
+     5180,
+     10970
+    ],
+    [
+     5180,
+     8650
+    ]
+   ],
+   "thickness": 225,
+   "grow": "left",
+   "height": 2600,
+   "type": "exterior_extension",
+   "load_bearing": true,
+   "confidence": "funda_indicative",
+   "source": "Funda"
+  },
+  {
+   "id": "X_kast",
+   "name": "Rear cupboard = remainder of the 1985 shed (L-shaped)",
+   "path": [
+    [
+     5405,
+     8627
+    ],
+    [
+     6280,
+     8627
+    ],
+    [
+     6280,
+     11657
+    ],
+    [
+     4260,
+     11657
+    ],
+    [
+     4260,
+     10970
+    ]
+   ],
+   "thickness": 150,
+   "grow": "right",
+   "height": 2300,
+   "type": "former_shed",
+   "load_bearing": "unknown",
+   "confidence": "estimate",
+   "source": "1985 'plattegrond berging woningtype B' (p19): shed abuts the rear facade and straddles the party wall; outer ~2.2 x 3.15 m scaled at ~1.32 px/cm (±10 cm). Outer right (x≈6430) and rear (y≈11807) match Funda exactly. Left part absorbed into the dining room by the ~1995 extension; remainder is an L-shaped cupboard (confirmed by owner 2026-12-02). Left end x=4110 taken from where the dining rear wall turns solid in Funda."
+  }
+ ],
+ "openings": [
+  {
+   "id": "O_rear_1",
+   "wall": "W_rear_orig",
+   "kind": "opening",
+   "x_range": [
+    220,
+    2600
+   ],
+   "height": 2300,
+   "sill": 0,
+   "confidence": "funda_indicative",
+   "note": "Former rear facade opening (dashed in Funda). Lintel/beam presumably above."
+  },
+  {
+   "id": "O_rear_2",
+   "wall": "W_rear_orig",
+   "kind": "opening",
+   "x_range": [
+    3230,
+    4830
+   ],
+   "height": 2300,
+   "sill": 0,
+   "confidence": "funda_indicative",
+   "note": "Pier 2600–3230 between the openings: likely structural."
+  },
+  {
+   "id": "O_front_window",
+   "wall": "W_front",
+   "kind": "window",
+   "x_range": [
+    190,
+    2570
+   ],
+   "height": 1500,
+   "sill": 900,
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "O_front_door",
+   "wall": "W_front",
+   "kind": "door",
+   "x_range": [
+    4000,
+    4900
+   ],
+   "height": 2300,
+   "sill": 0,
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "O_living_hall",
+   "wall": "W_entree",
+   "kind": "door",
+   "y_range": [
+    1200,
+    1900
+   ],
+   "height": 2300,
+   "sill": 0,
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "O_toilet",
+   "wall": "W_toilet",
+   "kind": "door",
+   "y_range": [
+    50,
+    800
+   ],
+   "height": 2300,
+   "sill": 0,
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "O_stair_kast",
+   "wall": "W_stair",
+   "kind": "door",
+   "y_range": [
+    4240,
+    5030
+   ],
+   "height": 2100,
+   "sill": 0,
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "O_berging_front",
+   "wall": "X_berging_front",
+   "kind": "door",
+   "x_range": [
+    -1820,
+    -1110
+   ],
+   "height": 2300,
+   "sill": 0,
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "O_berging_kitchen",
+   "wall": "X_berging_kitchen",
+   "kind": "door",
+   "x_range": [
+    -2300,
+    -1505
+   ],
+   "height": 2300,
+   "sill": 0,
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "O_dining_window_l",
+   "wall": "X_rear_dining",
+   "kind": "window",
+   "x_range": [
+    1030,
+    1830
+   ],
+   "height": 2300,
+   "sill": 0,
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "O_dining_doors",
+   "wall": "X_rear_dining",
+   "kind": "door_pair",
+   "x_range": [
+    1830,
+    3300
+   ],
+   "height": 2300,
+   "sill": 0,
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "O_dining_window_r",
+   "wall": "X_rear_dining",
+   "kind": "window",
+   "x_range": [
+    3300,
+    4110
+   ],
+   "height": 2300,
+   "sill": 0,
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "O_kitchen_glazing_1",
+   "wall": "X_rear_kitchen",
+   "kind": "window",
+   "segment": 1,
+   "note": "segment (-2600,14450)->(-1640,14340)",
+   "height": 2300,
+   "sill": 0,
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "O_kitchen_doors",
+   "wall": "X_rear_kitchen",
+   "kind": "door_pair",
+   "segment": 2,
+   "note": "segment (-1640,14340)->(30,13320)",
+   "height": 2300,
+   "sill": 0,
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "O_kitchen_glazing_2",
+   "wall": "X_rear_kitchen",
+   "kind": "window",
+   "segment": 3,
+   "note": "segment (30,13320)->(610,11530)",
+   "height": 2300,
+   "sill": 0,
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "O_kast_door",
+   "wall": "X_right",
+   "kind": "door",
+   "y_range": [
+    9640,
+    10600
+   ],
+   "height": 2100,
+   "sill": 0,
+   "confidence": "funda_indicative"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "R_living",
+   "name_nl": "Woonkamer (incl. former front kitchen)",
+   "name_en": "Living room",
+   "ceiling_height": 2450,
+   "confidence": "original_drawing+funda",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     2576,
+     0
+    ],
+    [
+     2576,
+     1170
+    ],
+    [
+     2990,
+     1170
+    ],
+    [
+     2990,
+     2700
+    ],
+    [
+     4200,
+     2700
+    ],
+    [
+     4200,
+     5160
+    ],
+    [
+     5200,
+     5160
+    ],
+    [
+     5200,
+     8400
+    ],
+    [
+     0,
+     8400
+    ],
+    [
+     0,
+     5374
+    ],
+    [
+     668,
+     5374
+    ],
+    [
+     668,
+     4070
+    ],
+    [
+     0,
+     4070
+    ]
+   ]
+  },
+  {
+   "id": "R_hall",
+   "name_nl": "Entree",
+   "name_en": "Hall",
+   "ceiling_height": 2450,
+   "confidence": "funda_indicative",
+   "polygon": [
+    [
+     3940,
+     0
+    ],
+    [
+     5200,
+     0
+    ],
+    [
+     5200,
+     2610
+    ],
+    [
+     3080,
+     2610
+    ],
+    [
+     3080,
+     960
+    ],
+    [
+     3940,
+     960
+    ]
+   ]
+  },
+  {
+   "id": "R_toilet",
+   "name_nl": "Toilet",
+   "name_en": "WC",
+   "ceiling_height": 2450,
+   "confidence": "funda_indicative",
+   "polygon": [
+    [
+     2990,
+     0
+    ],
+    [
+     3870,
+     0
+    ],
+    [
+     3870,
+     890
+    ],
+    [
+     2990,
+     890
+    ]
+   ]
+  },
+  {
+   "id": "R_stair",
+   "name_nl": "Trap + trapkast",
+   "name_en": "Stair + under-stair cupboard",
+   "ceiling_height": 2450,
+   "confidence": "funda_indicative",
+   "polygon": [
+    [
+     4280,
+     2700
+    ],
+    [
+     5200,
+     2700
+    ],
+    [
+     5200,
+     5080
+    ],
+    [
+     4280,
+     5080
+    ]
+   ]
+  },
+  {
+   "id": "R_kitchen_dining",
+   "name_nl": "Keuken + eetkamer (aanbouw)",
+   "name_en": "Kitchen + dining (extension)",
+   "ceiling_height": 2350,
+   "confidence": "funda_indicative",
+   "polygon": [
+    [
+     -2854,
+     7674
+    ],
+    [
+     -371,
+     7674
+    ],
+    [
+     -371,
+     8650
+    ],
+    [
+     5180,
+     8650
+    ],
+    [
+     5180,
+     10820
+    ],
+    [
+     650,
+     10820
+    ],
+    [
+     610,
+     11530
+    ],
+    [
+     30,
+     13320
+    ],
+    [
+     -1640,
+     14340
+    ],
+    [
+     -2600,
+     14450
+    ],
+    [
+     -3953,
+     14287
+    ]
+   ]
+  },
+  {
+   "id": "R_storage",
+   "name_nl": "Berging (aanbouw)",
+   "name_en": "Storage (extension)",
+   "ceiling_height": 2350,
+   "confidence": "funda_indicative",
+   "polygon": [
+    [
+     -1993,
+     2491
+    ],
+    [
+     -371,
+     2491
+    ],
+    [
+     -371,
+     7557
+    ],
+    [
+     -2835,
+     7557
+    ]
+   ]
+  },
+  {
+   "id": "R_kast",
+   "name_nl": "Kast (restant oude berging 1985, L-vorm)",
+   "name_en": "Cupboard (old shed)",
+   "ceiling_height": 2120,
+   "confidence": "estimate",
+   "polygon": [
+    [
+     5405,
+     8627
+    ],
+    [
+     6280,
+     8627
+    ],
+    [
+     6280,
+     11657
+    ],
+    [
+     4260,
+     11657
+    ],
+    [
+     4260,
+     10970
+    ],
+    [
+     5405,
+     10970
+    ]
+   ],
+   "note": "1985 'plattegrond berging woningtype B' (p19): shed abuts the rear facade and straddles the party wall; outer ~2.2 x 3.15 m scaled at ~1.32 px/cm (±10 cm). Outer right (x≈6430) and rear (y≈11807) match Funda exactly. Left part absorbed into the dining room by the ~1995 extension; remainder is an L-shaped cupboard (confirmed by owner 2026-12-02). Left end x=4110 taken from where the dining rear wall turns solid in Funda. Measure: leg along the rear (depth ~0.69 m?) and its left end."
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "F_fireplace",
+   "kind": "fireplace / chimney breast (haard)",
+   "polygon": [
+    [
+     0,
+     4070
+    ],
+    [
+     668,
+     4070
+    ],
+    [
+     668,
+     5374
+    ],
+    [
+     0,
+     5374
+    ]
+   ],
+   "confidence": "funda_indicative",
+   "note": "Chimney flue = structural/services constraint"
+  },
+  {
+   "id": "F_stair",
+   "kind": "stair to first floor (rises towards rear)",
+   "polygon": [
+    [
+     4280,
+     2700
+    ],
+    [
+     5200,
+     2700
+    ],
+    [
+     5200,
+     5080
+    ],
+    [
+     4280,
+     5080
+    ]
+   ],
+   "confidence": "funda_indicative",
+   "note": "Full stair zone incl. under-stair cupboard; ~13–14 risers for 2700 floor-to-floor. Exact run/turn to be measured."
+  },
+  {
+   "id": "F_kitchen_run",
+   "kind": "kitchen counter along slanted wall (existing)",
+   "polygon": [
+    [
+     -3678,
+     12719
+    ],
+    [
+     -3116,
+     12846
+    ],
+    [
+     -2374,
+     8691
+    ],
+    [
+     -2904,
+     8468
+    ]
+   ],
+   "confidence": "funda_indicative"
+  },
+  {
+   "id": "F_fridge_tall",
+   "kind": "tall cabinet / fridge (existing)",
+   "polygon": [
+    [
+     -1494,
+     7674
+    ],
+    [
+     -403,
+     7674
+    ],
+    [
+     -403,
+     8309
+    ],
+    [
+     -1494,
+     8309
+    ]
+   ],
+   "confidence": "funda_indicative"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+"""Sanity checks on plan.json: closed/valid polygons, no room/wall overlap, cross-checks with source dimensions."""
+
+from __future__ import annotations
+
+from shapely.geometry import LineString
+
+from tirol.plan import Plan, room_polygon, wall_solid
+
+TOL_OVERLAP_M2 = 0.02  # allow tiny overlaps from face-line rounding
+
+
+def validate(plan: Plan) -> list[str]:
+    issues: list[str] = []
+    ids = [w["id"] for w in plan.walls] + [r["id"] for r in plan.rooms] + [o["id"] for o in plan.openings]
+    dupes = {i for i in ids if ids.count(i) > 1}
+    if dupes:
+        issues.append(f"duplicate ids: {sorted(dupes)}")
+
+    for r in plan.rooms:
+        p = room_polygon(r)
+        if not p.is_valid:
+            issues.append(f"room {r['id']}: invalid polygon (self-intersecting?)")
+
+    rooms = [(r["id"], room_polygon(r)) for r in plan.rooms]
+    for i, (a, pa) in enumerate(rooms):
+        for b, pb in rooms[i + 1 :]:
+            ov = pa.intersection(pb).area / 1e6
+            if ov > TOL_OVERLAP_M2 and {a, b} != {"R_living", "R_stair"}:
+                issues.append(f"rooms {a} and {b} overlap by {ov:.2f} m2")
+
+    for w in plan.walls:
+        ws = wall_solid(w)
+        for rid, rp in rooms:
+            ov = ws.intersection(rp).area / 1e6
+            if ov > TOL_OVERLAP_M2:
+                issues.append(f"wall {w['id']} intrudes into room {rid} by {ov:.2f} m2 (check 'grow' side)")
+
+    wall_ids = {w["id"] for w in plan.walls}
+    for o in plan.openings:
+        if o["wall"] not in wall_ids:
+            issues.append(f"opening {o['id']}: unknown wall {o['wall']}")
+            continue
+        line = LineString(plan.wall(o["wall"])["path"])
+        minx, miny, maxx, maxy = line.bounds
+        if "x_range" in o and not (minx - 1 <= o["x_range"][0] < o["x_range"][1] <= maxx + 1):
+            issues.append(f"opening {o['id']}: x_range {o['x_range']} outside wall span {minx:.0f}..{maxx:.0f}")
+        if "y_range" in o and not (miny - 1 <= o["y_range"][0] < o["y_range"][1] <= maxy + 1):
+            issues.append(f"opening {o['id']}: y_range {o['y_range']} outside wall span {miny:.0f}..{maxy:.0f}")
+
+    # Cross-check against the 1985 drawing: inner width 5200, inner depth 8400.
+    living = room_polygon(next(r for r in plan.rooms if r["id"] == "R_living"))
+    minx, miny, maxx, maxy = living.bounds
+    if abs((maxx - minx) - 5200) > 20:
+        issues.append(f"living room width {maxx - minx:.0f} != 5200 (1985 drawing)")
+    if abs((maxy - miny) - 8400) > 20:
+        issues.append(f"living room depth {maxy - miny:.0f} != 8400 (1985 drawing)")
+    return issues
+
+
+def main() -> None:
+    issues = validate(Plan.load())
+    if issues:
+        print("\n".join(f"- {i}" for i in issues))
+        raise SystemExit(1)
+    print("plan.json OK")
+
+
+if __name__ == "__main__":
+    main()

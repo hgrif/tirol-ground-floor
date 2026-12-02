@@ -1,0 +1,44 @@
+# Tirol 104 — ground-floor redesign
+
+Redesigning the ground floor (begane grond) of Tirol 104, Utrecht: a 1985 end-of-terrace house ("Woningtype B",
+52 Premiekoop B woningen, Complex II, block D, Lunetten) with a ~1995 single-storey side/rear extension on a
+slanted plot boundary. The renovation (incl. underfloor heating, heat pump) is planned for spring 2027.
+
+**Language: English** for all docs, code, comments and chat (sources are Dutch; quote Dutch terms where useful).
+
+## Core principle
+AI does **not** measure by eye. Every dimension lives in `model/plan.json` with a `confidence` tag and a source:
+`measured_on_site` > `original_drawing` > `funda_indicative` (±5–10 cm) > `estimate`. Measure in code
+(pixels, shapely), validate in code, render to check. See `docs/measurements.md`.
+
+## Layout
+- `model/plan.json` — **source of truth** (mm; origin = front-left inner corner of the living room; +x towards the
+  party wall, +y towards the garden). Walls are *face* paths + thickness + `grow` side (left/right of path direction).
+- `model/derived/` — generated: `geometry.json` (for Blender), `ground_floor.dxf`, `ground_floor_plan.png`, Blender outputs. Don't hand-edit.
+- `src/tirol/` — `plan.py` (load + geometry), `validate.py`, `export.py`, `render.py`, `funda.py` (pixel extraction from the Funda plan), `cli.py`.
+- `scripts/` — `ocr_documents.py` (tesseract nld), `blender/` (bpy build + render).
+- `data/` — raw inputs (never modify): `originele_bouw_documenten/*.heic` (49 photos of the 1985 brochure/drawings),
+  `funda_ground_floor.webp`, `uitbouw_documenten/` (empty so far), `context/` (inspection, energy report, tracker, earlier sketches).
+  `data/converted/` = JPG/PNG conversions, OCR text, extracted text of the context docs.
+- `docs/` — `measurements.md`, `knowledge/` (structured facts with page citations), `sources/` (document catalogue), `research/`, `tools/`.
+
+## Commands
+```bash
+uv run tirol all          # validate + room table + export (geometry.json, DXF) + render PNG
+uv run tirol validate
+uv run pytest -q
+uv run python -m tirol.funda   # re-extract polygons from the Funda plan
+uv run python scripts/blender/run.py   # build .blend/.glb + renders (needs Blender)
+```
+
+## Key facts
+- Original house: inner 5200 × 8400 mm, facades 250, party wall 200, floor-to-floor 2700 (1985 drawing, p.16/p.15).
+- Funda plan calibrated at 94.35 px/m and consistent with the 1985 drawing at the scale level; local positions indicative.
+- Ceiling heights (Funda): house 2.45 m, extension 2.35 m, rear cupboard 2.12 m.
+- Open discrepancies + site-measurement checklist: `docs/measurements.md` §5–6.
+
+## Working rules
+- Change geometry only in `plan.json`, then run `uv run tirol all` and look at the PNG.
+- When adding a site measurement, set `confidence: measured_on_site` and note the date.
+- Structural changes (end wall, party wall, pier in the old rear facade, lintels) need a structural engineer.
+- Original photos have EXIF orientation: use `magick … -auto-orient` when cropping.

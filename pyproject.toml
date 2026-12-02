@@ -1,0 +1,38 @@
+[project]
+name = "tirol-ground-floor"
+version = "0.1.0"
+description = "Ground-floor redesign of Tirol 104 (Utrecht): plan.json as source of truth, geometry, validation, renders"
+requires-python = ">=3.12"
+dependencies = [
+    "ezdxf>=1.4.5",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "opencv-python-headless>=5.1.0.95",
+    "openpyxl>=3.1.5",
+    "pillow>=13.0.0",
+    "pillow-heif>=1.9.0",
+    "pydantic>=2.14.4",
+    "pymupdf>=2.2",
+    "pytesseract>=0.3.13",
+    "python-docx>=1.2.0",
+    "shapely>=2.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tirol"]
+
+[project.scripts]
+tirol = "tirol.cli:main"
+
+[tool.ruff]
+line-length = 120
