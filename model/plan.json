@@ -17,7 +17,8 @@
    "Single-storey rear/side extension (aanbouw) built ~1995 with a flat roof (~40 m2): kitchen, dining, storage (berging) and a cupboard (kast). The left extension wall follows the slanted plot boundary.",
    "Wall paths are FACE lines (the room-side face). 'grow' = side of the path direction (walking from first to last point) to which the thickness is added: 'left' or 'right'.",
    "Structure (1985 Technische Omschrijving p22–23, p45): prefab concrete ground-floor slab on piles + foundation beams over a crawl space (hatch in the hall); load-bearing = 20 cm cast concrete party and end walls; floors span ~5.2 m side-to-side; interior walls 7 cm gypsum blocks. CV pipes are cast into the floors (p27) — locate before milling for underfloor heating. See docs/knowledge/technical_description_1985.md.",
-   "2026-12-02 (owner): existing kitchen run, tall fridge cabinet and chimney breast removed from the model (to be demolished / not relevant for the new design)."
+   "2026-12-02 (owner): existing kitchen run, tall fridge cabinet and chimney breast removed from the model (to be demolished / not relevant for the new design).",
+   "Owner 2026-12-02: the hall was altered after 1985 (living→hall door and under-stair cupboard door moved). Use Funda/site for current door positions, not the 1985 drawing."
   ]
  },
  "levels": {
@@ -140,18 +141,18 @@
   },
   {
    "id": "W_toilet",
-   "name": "WC rear wall (to meterkast) + WC | hall wall",
+   "name": "WC rear wall (to meterkast/shaft) + WC | hall wall",
    "path": [
     [
-     3060,
-     1270
+     2573,
+     940
     ],
     [
-     3870,
-     1270
+     3913,
+     940
     ],
     [
-     3870,
+     3913,
      0
     ]
    ],
@@ -160,24 +161,24 @@
    "height": 2450,
    "type": "partition",
    "load_bearing": false,
-   "confidence": "estimate",
-   "source": "WC inside depth ~1.27 m (owner, rough, 2026-12-02); 7 cm gypsum assumed (p23)."
+   "confidence": "measured_on_site",
+   "source": "WC inside 1.27 m (door → far wall) × 0.94 m (from front wall) (owner 2026-12-02). Same arrangement as 1985 p16 (WC ≈1.13 × 0.82 there)."
   },
   {
    "id": "W_mk",
-   "name": "Meterkast enclosure (behind the WC, door to hall)",
+   "name": "Meterkast enclosure: hall-side wall + rear wall (door to hall)",
    "path": [
     [
-     3870,
-     1340
+     3913,
+     1010
     ],
     [
-     3870,
-     1740
+     3913,
+     1365
     ],
     [
      3060,
-     1740
+     1365
     ]
    ],
    "thickness": 70,
@@ -185,8 +186,8 @@
    "height": 2450,
    "type": "partition",
    "load_bearing": false,
-   "confidence": "estimate",
-   "source": "Owner 2026-12-02: meterkast is behind the toilet. Depth ~0.40 m assumed (1985 drawing p16 shows m.k. ~0.39 m deep behind the WC)."
+   "confidence": "measured_on_site",
+   "source": "Block (WC + meterkast) extends 1.435 m from the front wall on the hall side (owner 2026-12-02). Meterkast inside depth derived 0.355 m (1985: ≈0.35)."
   },
   {
    "id": "W_stair",
@@ -214,25 +215,46 @@
    "source": "gypsum block 7 cm (p23); position per Funda"
   },
   {
-   "id": "W_toilet_block",
-   "name": "Extra-thick wall between living room and WC (purpose unknown)",
+   "id": "W_wc_living",
+   "name": "WC side wall towards living room",
    "path": [
     [
      2573,
      0
     ],
     [
-     2990,
-     0
+     2573,
+     940
     ]
    ],
-   "thickness": 1150,
-   "grow": "left",
+   "thickness": 70,
+   "grow": "right",
    "height": 2450,
-   "type": "solid_block",
+   "type": "partition",
    "load_bearing": false,
    "confidence": "measured_on_site",
-   "source": "Owner 2026-12-02: protrudes 41.7 cm into the living room, reaches 1.15 m from the front wall; owner confirms it is an unexplained extra-thick wall. Candidates: boxed soil/vent stack or pipe shaft (1985 manual p46: removable pipe shaft in the WC), old flue, or leftover of the original kitchen/WC corner. Check by tapping / inspection hatch / crawl space before demolishing."
+   "source": "Living-room face at 41.7 cm protrusion (owner 2026-12-02); 7 cm gypsum assumed (p23)."
+  },
+  {
+   "id": "W_shaft",
+   "name": "Pipe shaft + remainder of the 1985 's.k.' column (behind the WC, protrudes into living room)",
+   "path": [
+    [
+     2573,
+     1010
+    ],
+    [
+     3060,
+     1010
+    ]
+   ],
+   "thickness": 140,
+   "grow": "left",
+   "height": 2450,
+   "type": "shaft",
+   "load_bearing": false,
+   "confidence": "measured_on_site",
+   "source": "Living-room faces: 41.7 cm protrusion, 1.15 m from front wall (owner 2026-12-02). 1985 p16: pipe shaft square between WC and m.k., s.k. column beside it (ran to ~1.9 m); manual p46: shaft panel removable. Contains soil/vent stack — relocating it is plumbing work."
   },
   {
    "id": "X_slant",
@@ -487,20 +509,21 @@
    "wall": "W_entree",
    "kind": "door",
    "y_range": [
-    1850,
-    2600
+    1450,
+    2120
    ],
    "height": 2300,
    "sill": 0,
-   "confidence": "estimate"
+   "confidence": "funda_indicative",
+   "note": "Current position per Funda. Owner: hall was altered after 1985 and this door was moved (1985 position differs)."
   },
   {
    "id": "O_toilet",
    "wall": "W_toilet",
    "kind": "door",
    "y_range": [
-    50,
-    800
+    100,
+    840
    ],
    "height": 2300,
    "sill": 0,
@@ -516,7 +539,8 @@
    ],
    "height": 2100,
    "sill": 0,
-   "confidence": "funda_indicative"
+   "confidence": "funda_indicative",
+   "note": "Current position per Funda (door from the living room). Owner: door was moved after 1985."
   },
   {
    "id": "O_berging_front",
@@ -691,7 +715,7 @@
    "confidence": "funda_indicative",
    "polygon": [
     [
-     3940,
+     3983,
      0
     ],
     [
@@ -708,13 +732,14 @@
     ],
     [
      3060,
-     1810
+     1435
     ],
     [
-     3940,
-     1810
+     3983,
+     1435
     ]
-   ]
+   ],
+   "note": "Width 1.22 m beside the WC block (Funda 1.23)."
   },
   {
    "id": "R_toilet",
@@ -724,54 +749,46 @@
    "confidence": "measured_on_site",
    "polygon": [
     [
-     2990,
+     2643,
      0
     ],
     [
-     3870,
+     3913,
      0
     ],
     [
-     3870,
-     1270
+     3913,
+     940
     ],
     [
-     3060,
-     1270
-    ],
-    [
-     3060,
-     1150
-    ],
-    [
-     2990,
-     1150
+     2643,
+     940
     ]
    ],
-   "note": "Inside depth ~1.27 m (owner, rough measurement). Width 0.88 m still per Funda."
+   "note": "1.27 × 0.94 m inside (owner 2026-12-02). Toilet placed sideways, door from the hall (as 1985 p16)."
   },
   {
    "id": "R_meterkast",
    "name_nl": "Meterkast",
    "name_en": "Meter cupboard",
    "ceiling_height": 2450,
-   "confidence": "estimate",
+   "confidence": "measured_on_site (derived)",
    "polygon": [
     [
      3060,
-     1340
+     1010
     ],
     [
-     3870,
-     1340
+     3913,
+     1010
     ],
     [
-     3870,
-     1740
+     3913,
+     1365
     ],
     [
      3060,
-     1740
+     1365
     ]
    ],
    "note": "Behind the WC (owner). Depth ~0.40 m assumed. Gas/electric/water entry; main sewer leaves at the street side mid-width (1985 p42)."

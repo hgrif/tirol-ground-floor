@@ -84,9 +84,10 @@ storage (10.4) plus walls is ≈ 50 m², which fits if "~40" referred to the kit
    (y≈11807) match Funda exactly. The extension absorbed the left half into the dining room; what remains is an L-shape:
    a leg along the neighbour side (x 5405–6280) plus a ~0.69 m deep leg behind the dining room's solid rear wall
    (x 4260–5405). Funda missed that second leg. → measure the leg depth and its left end.
-4. **WC + thick wall — partly measured (owner, 2026-12-02).** An unexplained extra-thick wall (0.417 × 1.15 m) sits between
-   the living room and the WC. The WC is ~1.27 m deep inside (rough). The meterkast is directly behind the WC, door to the hall
-   (depth ~0.40 m assumed). Open: what is inside the thick wall (stack/shaft/flue?), WC width, meterkast depth.
+4. **WC / meterkast / shaft — measured (owner, 2026-12-02); matches the 1985 arrangement.** WC 1.27 m (door → far wall) ×
+   0.94 m, toilet sideways, door from the hall. Meterkast directly behind (≈0.355 m deep, door to hall). The block reaches
+   1.435 m from the front wall in the hall. The 'thick wall' in the living room (41.7 cm × 1.15 m) is the pipe shaft plus the
+   remainder of the 1985 's.k.' column (p16, manual p46). The real sizes are 12–19 cm larger than scaled from the 1985 drawing.
 5. **Ceiling heights.** 2.45 m (house) vs 2.35 m (extension) per Funda. Check for a level difference in the floor
    (relevant for underfloor heating screed thickness).
 6. **Load-bearing.** Assumed: party wall and end wall bear the floors. The pier in the old rear facade and the
