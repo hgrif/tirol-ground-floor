@@ -648,7 +648,8 @@ def export_variant_dxf(av: AppliedVariant, out: Path | None = None) -> Path:
     _draw_walls(msp, av.plan, boxes, added_ids=added_wall_ids)
     _draw_openings(msp, av.plan, boxes)
     for it in av.items:
-        _draw_item(msp, it)
+        if not it.lib.key.startswith("person_"):  # scale figures are for the renders, not the CAD hand-off
+            _draw_item(msp, it)
     _draw_context_and_services(msp, av.plan, av=av)
     _draw_dimensions(msp, av.plan)
     pmin, pmax = _draw_sheet_and_title_block(

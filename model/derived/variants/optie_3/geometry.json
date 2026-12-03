@@ -2588,6 +2588,146 @@
    "h": 1450,
    "features": {},
    "feature_offsets": []
+  },
+  {
+   "id": "H_cook",
+   "type": "person_standing",
+   "name": "Person, standing (scale figure, 1.75 m)",
+   "category": "people",
+   "polygon": [
+    [
+     3250.0,
+     9400.0
+    ],
+    [
+     3250.0,
+     9700.0
+    ],
+    [
+     2750.0,
+     9700.0
+    ],
+    [
+     2750.0,
+     9400.0
+    ]
+   ],
+   "center": [
+    3000.0,
+    9550.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 500,
+   "d": 300,
+   "z0": 0,
+   "h": 1750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "H_living",
+   "type": "person_standing",
+   "name": "Person, standing (scale figure, 1.75 m)",
+   "category": "people",
+   "polygon": [
+    [
+     1850.0,
+     3350.0
+    ],
+    [
+     1850.0,
+     3650.0
+    ],
+    [
+     1350.0,
+     3650.0
+    ],
+    [
+     1350.0,
+     3350.0
+    ]
+   ],
+   "center": [
+    1600.0,
+    3500.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 500,
+   "d": 300,
+   "z0": 0,
+   "h": 1750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "H_child",
+   "type": "person_child",
+   "name": "Child, standing (scale figure, 1.20 m)",
+   "category": "people",
+   "polygon": [
+    [
+     3410.0,
+     4770.0
+    ],
+    [
+     3190.0,
+     4770.0
+    ],
+    [
+     3190.0,
+     4430.0
+    ],
+    [
+     3410.0,
+     4430.0
+    ]
+   ],
+   "center": [
+    3300.0,
+    4600.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 340,
+   "d": 220,
+   "z0": 0,
+   "h": 1200,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "H_dining",
+   "type": "person_standing",
+   "name": "Person, standing (scale figure, 1.75 m)",
+   "category": "people",
+   "polygon": [
+    [
+     -1100.0,
+     11850.0
+    ],
+    [
+     -800.0,
+     11850.0
+    ],
+    [
+     -800.0,
+     12350.0
+    ],
+    [
+     -1100.0,
+     12350.0
+    ]
+   ],
+   "center": [
+    -950.0,
+    12100.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 500,
+   "d": 300,
+   "z0": 0,
+   "h": 1750,
+   "features": {},
+   "feature_offsets": []
   }
  ],
  "variant": {

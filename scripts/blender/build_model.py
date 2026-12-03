@@ -728,6 +728,9 @@ def build_item(it: dict, coll) -> None:
 
 def build_items(items: list[dict], coll) -> None:
     for it in items:
+        if str(it.get("type", "")).startswith("person_"):  # scale figure: same figure as the styled build
+            styled_furniture.build_person(it, coll)
+            continue
         try:
             build_item(it, coll)
         except Exception as e:  # noqa: BLE001 - one odd item must not break the build: draw a plain block

@@ -685,6 +685,38 @@
    "rotation": 0,
    "w": 550,
    "note": "Round plant in the far dining corner (as drawn on the sketch)."
+  },
+  {
+   "id": "H_cook",
+   "type": "person_standing",
+   "x": 3950,
+   "y": 7400,
+   "rotation": 90,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Cooking at the run along the party wall"
+  },
+  {
+   "id": "H_living",
+   "type": "person_standing",
+   "x": 1700,
+   "y": 4500,
+   "rotation": 0,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing in the living room"
+  },
+  {
+   "id": "H_child",
+   "type": "person_child",
+   "x": 1300,
+   "y": 3300,
+   "rotation": 90,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Child on the rug, facing the TV"
+  },
+  {
+   "id": "H_dining",
+   "type": "person_standing",
+   "x": -950,
+   "y": 12100,
+   "rotation": 270,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing beside the dining table"
   }
  ],
  "camera": {
