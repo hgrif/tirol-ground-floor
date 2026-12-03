@@ -15,6 +15,7 @@ from tirol.plan import ROOT, Plan, room_polygon, wall_solid
 
 CONF_COLOURS = {
     "original_drawing": "#4b5563",
+    "extension_drawing": "#7c3aed",
     "estimate": "#b45309",
     "funda_indicative": "#9a8478",
     "measured_on_site": "#065f46",
@@ -33,7 +34,7 @@ def _dim(ax, a, b, offset, text, horizontal=True):
         ax.text(x + 80, (y1 + y2) / 2, text, ha="left", va="center", fontsize=7, rotation=90)
 
 
-def render(plan: Plan, out=None, title="Tirol 104 — ground floor (current situation, v0.1)") -> None:
+def render(plan: Plan, out=None, title="Tirol 104 — ground floor (current situation, v0.2)") -> None:
     fig, ax = plt.subplots(figsize=(11, 15))
     for r in plan.rooms:
         p = room_polygon(r)
@@ -54,6 +55,20 @@ def render(plan: Plan, out=None, title="Tirol 104 — ground floor (current situ
         pts = [(cx + ca * u - sa * v, cy + sa * u + ca * v) for u, v in [(-hl, -hd), (hl, -hd), (hl, hd), (-hl, hd)]]
         colour = {"window": "#93c5fd", "door": "#fde68a", "door_pair": "#fde68a"}.get(b["kind"], "#ffffff")
         ax.add_patch(MplPolygon(pts, closed=True, fc=colour, ec="#1e3a8a" if b["kind"] == "window" else "none", lw=0.4))
+
+    for f in plan.roof_features:
+        if "polygon" in f:
+            ax.add_patch(MplPolygon(f["polygon"], closed=True, fc="#bae6fd", ec="#0369a1", lw=0.8, ls="--", alpha=0.5))
+            c = room_polygon(f).representative_point()
+            ax.text(c.x, c.y, f.get("name_nl", f["id"]), ha="center", va="center", fontsize=6, color="#0369a1")
+    for n in plan.raw.get("neighbours", []):
+        if "polygon" in n:
+            ax.add_patch(MplPolygon(n["polygon"], closed=True, fc="none", ec="#9ca3af", lw=0.8, ls=":"))
+            c = room_polygon(n).representative_point()
+            ax.text(c.x, c.y, f"{n['owner']}\n{n['kind'].replace('_', ' ')}", ha="center", va="center", fontsize=6, color="#6b7280")
+    for d in plan.drainage:
+        ax.plot(*d["point"], "o", ms=4, color="#0369a1")
+        ax.text(d["point"][0] + 120, d["point"][1], "hwa", fontsize=6, color="#0369a1", va="center")
 
     _dim(ax, (0, 0), (5200, 0), -900, "5200 (1985: 301.5 + 7 + 211.5)")
     _dim(ax, (5200, 0), (5200, 8400), 900, "8400 (1985: 326.5 + 7 + 506.5)", horizontal=False)

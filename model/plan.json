@@ -1,13 +1,14 @@
 {
  "meta": {
   "project": "Tirol 104, Utrecht — ground floor (begane grond)",
-  "version": "0.1.0",
-  "updated": "2026-12-02",
+  "version": "0.2.0",
+  "updated": "2026-12-03",
   "units": "mm",
   "origin": "Inside corner of the FRONT facade and the LEFT (end/kopgevel) wall of the original 1985 house = front-left corner of the living room",
   "axes": "+x to the right (towards the neighbour / party wall), +y towards the rear garden",
   "confidence_levels": {
    "original_drawing": "Read from the 1985 type B drawing 1:50 (page 16), dimension figures written on the drawing. Trust to ~1 cm, but as-built may differ.",
+   "extension_drawing": "Scaled from a photo of the 1995 extension permit drawing (blad 02, 'gewijzigde toestand' 1:100, data/converted/uitbouw_documenten/top_view.jpg) with a homography on the 1985 house corners: check RMS 47 mm, but 0.1-0.25 m expected at the far rear-left. A design drawing, not as-built. Trusted for topology and construction; for positions it ranks below Funda where both exist. See docs/knowledge/extension_documents.md.",
    "funda_indicative": "Measured in pixels on the Maltipo/Funda plan (94.35 px/m, calibrated on its own dimension chains). Expect ±5–10 cm. MUST be verified on site.",
    "estimate": "Engineering guess (e.g. wall thickness). Verify.",
    "measured_on_site": "Laser-measured by the owner. Highest trust."
@@ -18,7 +19,8 @@
    "Wall paths are FACE lines (the room-side face). 'grow' = side of the path direction (walking from first to last point) to which the thickness is added: 'left' or 'right'.",
    "Structure (1985 Technische Omschrijving p22–23, p45): prefab concrete ground-floor slab on piles + foundation beams over a crawl space (hatch in the hall); load-bearing = 20 cm cast concrete party and end walls; floors span ~5.2 m side-to-side; interior walls 7 cm gypsum blocks. CV pipes are cast into the floors (p27) — locate before milling for underfloor heating. See docs/knowledge/technical_description_1985.md.",
    "2026-12-02 (owner): existing kitchen run, tall fridge cabinet and chimney breast removed from the model (to be demolished / not relevant for the new design).",
-   "Owner 2026-12-02: the hall was altered after 1985 (living→hall door and under-stair cupboard door moved). Use Funda/site for current door positions, not the 1985 drawing."
+   "Owner 2026-12-02: the hall was altered after 1985 (living→hall door and under-stair cupboard door moved). Use Funda/site for current door positions, not the 1985 drawing.",
+   "2026-12-03: 1995 extension drawing processed (docs/knowledge/extension_documents.md). It confirms the extension topology and adds the lichtstraat (roof_features) and downpipes (drainage). The garden shed (06) behind the rear cupboard belongs to the neighbours at 106 (owner, 2026-12-03); it is kept under `neighbours` as context only. Where its scaled positions conflict with Funda (kitchen facets ~0.35-0.4 m, dining depth +0.13-0.19 m, storage front +0.15 m) the Funda values are kept and the conflict is noted per element; measure on site."
   ]
  },
  "levels": {
@@ -275,7 +277,8 @@
    "type": "exterior_extension",
    "load_bearing": true,
    "confidence": "funda_indicative",
-   "source": "Funda: storage + kitchen faces are collinear within ~7 cm; ~10° off the house axis. Funda dims along it: 5.19 + 6.75 m (outer)."
+   "source": "Funda: storage + kitchen faces are collinear within ~7 cm; ~10° off the house axis. Funda dims along it: 5.19 + 6.75 m (outer). | 1995 drawing blad 02 (top_view.jpg): inner face x -2045 at the storage front (Funda -2019, agrees); rear inner corner (-4213, 14511) vs Funda (-3953, 14287) = 0.26 m further out, angle 10.4 vs 9.4 deg. Kept Funda (drawing extrapolated 6 m beyond its control points). Drawing: cavity wall ~0.32 m. MEASURE the rear corner.",
+   "confidence_note": "Topology confirmed by the 1995 extension drawing; position from Funda."
   },
   {
    "id": "X_berging_front",
@@ -296,7 +299,8 @@
    "type": "exterior_extension",
    "load_bearing": true,
    "confidence": "funda_indicative",
-   "source": "Funda"
+   "source": "Funda | 1995 drawing blad 02 (top_view.jpg): inner face y 2644, outer 2235 (Funda inner 2490): conflict 0.15 m, kept Funda. Drawing has the exterior door near the end wall (x -1495..-495).",
+   "confidence_note": "Topology confirmed by the 1995 extension drawing; position from Funda."
   },
   {
    "id": "X_berging_kitchen",
@@ -317,7 +321,8 @@
    "type": "partition",
    "load_bearing": "unknown",
    "confidence": "funda_indicative",
-   "source": "Funda"
+   "source": "Funda | 1995 drawing blad 02 (top_view.jpg): kitchen face y 7736, storage face 7591 (Funda 7557/7674): agrees within 4-6 cm. Thin partition with a door from the kitchen.",
+   "confidence_note": "Topology confirmed by the 1995 extension drawing; position from Funda."
   },
   {
    "id": "X_rear_kitchen",
@@ -354,7 +359,8 @@
    "type": "exterior_extension",
    "load_bearing": true,
    "confidence": "funda_indicative",
-   "source": "Funda; mostly glazing with a door pair"
+   "source": "Funda; mostly glazing with a door pair | 1995 drawing blad 02 (top_view.jpg): same faceted layout (solid corner piece, fixed glazing, double doors, steep glazed facet, solid corner pier) but ~0.35-0.4 m towards -x: doors -1990..-359 (Funda -1640..30), steep facet ends at (187, 11551) (Funda 610, 11530). Kept Funda; MEASURE.",
+   "confidence_note": "Topology confirmed by the 1995 extension drawing; position from Funda."
   },
   {
    "id": "X_rear_dining",
@@ -375,7 +381,8 @@
    "type": "exterior_extension",
    "load_bearing": true,
    "confidence": "funda_indicative",
-   "source": "Funda"
+   "source": "Funda | 1995 drawing blad 02 (top_view.jpg): inner face y 10948-11010 (Funda 10820), conflict +0.13-0.19 m, kept Funda. Glazing: fixed 542-1336, double doors 1336-3071, fixed 3071-3962, then solid to the cupboard. Two radiators (?) drawn under the fixed panes.",
+   "confidence_note": "Topology confirmed by the 1995 extension drawing; position from Funda."
   },
   {
    "id": "X_dining_kast",
@@ -396,7 +403,7 @@
    "type": "partition",
    "load_bearing": "unknown",
    "confidence": "estimate",
-   "source": "1985 'plattegrond berging woningtype B' (p19): shed abuts the rear facade and straddles the party wall; outer ~2.2 x 3.15 m scaled at ~1.32 px/cm (±10 cm). Outer right (x≈6430) and rear (y≈11807) match Funda exactly. Left part absorbed into the dining room by the ~1995 extension; remainder is an L-shaped cupboard (confirmed by owner 2026-12-02). Left end x=4110 taken from where the dining rear wall turns solid in Funda."
+   "source": "1985 'plattegrond berging woningtype B' (p19): shed abuts the rear facade and straddles the party wall; outer ~2.2 x 3.15 m scaled at ~1.32 px/cm (±10 cm). Outer right (x≈6430) and rear (y≈11807) match Funda exactly. Left part absorbed into the dining room by the ~1995 extension; remainder is an L-shaped cupboard (confirmed by owner 2026-12-02). Left end x=4110 taken from where the dining rear wall turns solid in Funda. | 1995 drawing blad 02 (top_view.jpg): solid part of the dining rear wall x ~3960-5120, a cavity wall; confirms the solid wall here."
   },
   {
    "id": "X_right",
@@ -417,7 +424,8 @@
    "type": "exterior_extension",
    "load_bearing": true,
    "confidence": "funda_indicative",
-   "source": "Funda"
+   "source": "Funda | 1995 drawing blad 02 (top_view.jpg): cavity wall (2 leaves, ~0.36 m) between the dining room and cupboard 06; dining face x 5095-5123 (Funda 5180). Door from the dining room y ~9860-10690.",
+   "confidence_note": "Topology confirmed by the 1995 extension drawing; position from Funda."
   },
   {
    "id": "X_kast",
@@ -450,7 +458,7 @@
    "type": "former_shed",
    "load_bearing": "unknown",
    "confidence": "estimate",
-   "source": "1985 'plattegrond berging woningtype B' (p19): shed abuts the rear facade and straddles the party wall; outer ~2.2 x 3.15 m scaled at ~1.32 px/cm (±10 cm). Outer right (x≈6430) and rear (y≈11807) match Funda exactly. Left part absorbed into the dining room by the ~1995 extension; remainder is an L-shaped cupboard (confirmed by owner 2026-12-02). Left end x=4110 taken from where the dining rear wall turns solid in Funda."
+   "source": "1985 'plattegrond berging woningtype B' (p19): shed abuts the rear facade and straddles the party wall; outer ~2.2 x 3.15 m scaled at ~1.32 px/cm (±10 cm). Outer right (x≈6430) and rear (y≈11807) match Funda exactly. Left part absorbed into the dining room by the ~1995 extension; remainder is an L-shaped cupboard (confirmed by owner 2026-12-02). Left end x=4110 taken from where the dining rear wall turns solid in Funda. | 1995 drawing blad 02 (top_view.jpg): confirms the L-shape (room 06 'bergruimte'): main part inner x 5459-6271 (Funda 5405-6280), leg behind the dining wall y 11305-11736 (0.43 m deep, model 0.69). The neighbours' (106) garden shed stands directly behind its rear wall (see neighbours.N106_shed)."
   }
  ],
  "openings": [
@@ -955,6 +963,129 @@
    ],
    "confidence": "funda_indicative",
    "note": "Full stair zone incl. under-stair cupboard; ~13–14 risers for 2700 floor-to-floor. Exact run/turn to be measured."
+  }
+ ],
+ "roof_features": [
+  {
+   "id": "RF_lichtstraat",
+   "kind": "rooflight_strip",
+   "name_nl": "lichtstraat",
+   "polygon": [
+    [
+     155,
+     8650
+    ],
+    [
+     4960,
+     8650
+    ],
+    [
+     4960,
+     9490
+    ],
+    [
+     155,
+     9490
+    ]
+   ],
+   "build_up": "lichtdoorlatende platen dubbelwandig (twin-wall translucent sheets), sloping from the old rear facade (~+3.5 m) down to the extension roof edge (+2.8 m)",
+   "confidence": "extension_drawing",
+   "source": "1995 drawing blad 02 (top_view.jpg): dashed rectangle x 155-4960, y 8715-9553 (0.84 m deep) along the outer face of the old rear facade; section details_side_2.jpg. Front edge set to the facade outer face y 8650.",
+   "note": "Owner 2026-12-03: the lichtstraat is still present. Dimensions not yet measured (see docs/validation_todo.md)."
+  },
+  {
+   "id": "RF_flat_roof",
+   "kind": "flat_roof",
+   "name_nl": "plat dak uitbouw",
+   "top_level": 2800,
+   "build_up": "bitumineuze dakbedekking; isolatie Opstalan gdp/18/2,5/pg Rc=2,5; houten balklaag met plafond gipsplaten",
+   "confidence": "extension_drawing",
+   "source": "details_side_2.jpg section (spec text block); level +2800 = top of the roof edge"
+  }
+ ],
+ "drainage": [
+  {
+   "id": "HWA_rear_left",
+   "kind": "downpipe",
+   "point": [
+    -4157,
+    14888
+   ],
+   "confidence": "extension_drawing",
+   "note": "Outside the rear-left corner of the kitchen."
+  },
+  {
+   "id": "HWA_slant_mid",
+   "kind": "downpipe",
+   "point": [
+    -3650,
+    9383
+   ],
+   "confidence": "extension_drawing",
+   "note": "On the outer face of the slanted wall where the extension of no. 102 meets it; may belong to 102 (?)."
+  }
+ ],
+ "construction_extension": {
+  "floor": "Haco combinatievloer Rc=2,5 (insulated prefab floor over a crawl space)",
+  "foundation": "funderingsbalk op palen (foundation beam on piles)",
+  "roof": "see roof_features RF_flat_roof",
+  "floor_level": 0,
+  "roof_edge_level": 2800,
+  "source": "details_side_2.jpg section (1995, probably cut through 108/110; construction is common to all five houses)"
+ },
+ "neighbours": [
+  {
+   "id": "N106_shed",
+   "owner": "Tirol 106",
+   "kind": "garden_shed",
+   "name_nl": "berging 06 (tuinschuur buren)",
+   "polygon": [
+    [
+     4260,
+     11807
+    ],
+    [
+     6280,
+     11807
+    ],
+    [
+     6280,
+     14807
+    ],
+    [
+     4260,
+     14807
+    ]
+   ],
+   "wall_thickness": 100,
+   "top_level": 2400,
+   "door": {
+    "wall_side": "rear (garden)",
+    "x_range": [
+     5300,
+     6200
+    ]
+   },
+   "confidence": "extension_drawing",
+   "note": "Owner 2026-12-03: this shed belongs to the neighbours (106), not to 104. Kept as context only: it stands directly behind 104's rear cupboard (shared/adjacent rear wall at y ~11807) and limits what can be built there. Drawing inner x 4117-6282, y 11884-14812; depth 3000 per the 108/110 shed chain."
+  },
+  {
+   "id": "HWA_shed_east",
+   "kind": "downpipe",
+   "point": [
+    6540,
+    13972
+   ],
+   "confidence": "extension_drawing",
+   "note": "On the east wall of the neighbour's garden shed; belongs to no. 106 (drains its shed/overkapping)."
+  },
+  {
+   "id": "N106_overkapping",
+   "owner": "Tirol 106",
+   "kind": "translucent_canopy",
+   "top_level": 2400,
+   "confidence": "extension_drawing",
+   "note": "'overkapping platen lichtdoorlatend' east of the neighbour's shed."
   }
  ]
 }

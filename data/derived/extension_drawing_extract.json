@@ -1,0 +1,517 @@
+{
+ "source": "data/converted/uitbouw_documenten/top_view.jpg (blad 02, 1995, 1:100)",
+ "method": "homography on the 4 inner corners of the 1985 house (5200 x 8400)",
+ "mm_per_px_approx": 12,
+ "check_residuals_mm": {
+  "party_wall_far_face_front": {
+   "got": [
+    5436,
+    0
+   ],
+   "expected": [
+    5400,
+    null
+   ],
+   "dx": 36,
+   "dy": null
+  },
+  "party_wall_far_face_rear": {
+   "got": [
+    5442,
+    8400
+   ],
+   "expected": [
+    5400,
+    null
+   ],
+   "dx": 42,
+   "dy": null
+  },
+  "front_facade_outer_face": {
+   "got": [
+    2622,
+    -264
+   ],
+   "expected": [
+    null,
+    -250
+   ],
+   "dx": null,
+   "dy": -14
+  },
+  "rear_facade_outer_face": {
+   "got": [
+    2668,
+    8703
+   ],
+   "expected": [
+    null,
+    8650
+   ],
+   "dx": null,
+   "dy": 53
+  },
+  "pier_left_face": {
+   "got": [
+    2570,
+    8545
+   ],
+   "expected": [
+    2600,
+    null
+   ],
+   "dx": -30,
+   "dy": null
+  },
+  "pier_right_face": {
+   "got": [
+    3152,
+    8545
+   ],
+   "expected": [
+    3230,
+    null
+   ],
+   "dx": -78,
+   "dy": null
+  }
+ },
+ "check_rms_mm": 46.6,
+ "check_max_mm": 78,
+ "points_mm": {
+  "end_wall_outer_front": [
+   -414,
+   0
+  ],
+  "end_wall_outer_rear": [
+   -424,
+   8400
+  ],
+  "slant_inner_rear_corner": [
+   -4213,
+   14511
+  ],
+  "slant_inner_y970": [
+   -3632,
+   11674
+  ],
+  "slant_inner_y1470": [
+   -2589,
+   5616
+  ],
+  "slant_inner_storage_front": [
+   -2045,
+   2644
+  ],
+  "slant_outer_rear_corner": [
+   -4427,
+   14724
+  ],
+  "slant_outer_y970": [
+   -3963,
+   11674
+  ],
+  "slant_outer_y1470": [
+   -2901,
+   5616
+  ],
+  "rear_solid_end": [
+   -3167,
+   14762
+  ],
+  "rear_window_door_mullion": [
+   -1990,
+   14323
+  ],
+  "rear_doors_end": [
+   -359,
+   13411
+  ],
+  "rear_steep_end": [
+   187,
+   11551
+  ],
+  "corner_pier_inner": [
+   188,
+   10948
+  ],
+  "dining_glazing_left": [
+   542,
+   10948
+  ],
+  "dining_doors_left": [
+   1336,
+   10948
+  ],
+  "dining_doors_right": [
+   3071,
+   10948
+  ],
+  "dining_glazing_right": [
+   3962,
+   10973
+  ],
+  "dining_rear_wall_right_end": [
+   5123,
+   11010
+  ],
+  "dining_rear_wall_outer": [
+   1948,
+   11305
+  ],
+  "kast_west_wall_dining_face_rear": [
+   5123,
+   11010
+  ],
+  "kast_west_wall_dining_face_front": [
+   5095,
+   8703
+  ],
+  "kast_inner_west_rear": [
+   5499,
+   11736
+  ],
+  "kast_inner_east_rear": [
+   6271,
+   11736
+  ],
+  "kast_inner_east_front": [
+   6223,
+   8703
+  ],
+  "kast_inner_west_front": [
+   5459,
+   8703
+  ],
+  "kast_leg_west_rear": [
+   4153,
+   11736
+  ],
+  "kast_leg_west_front": [
+   4149,
+   11305
+  ],
+  "kast_door_a": [
+   5119,
+   10690
+  ],
+  "kast_door_b": [
+   5109,
+   9858
+  ],
+  "shed_inner_rl": [
+   4145,
+   14812
+  ],
+  "shed_inner_rr": [
+   6282,
+   14812
+  ],
+  "shed_inner_fr": [
+   6236,
+   11884
+  ],
+  "shed_inner_fl": [
+   4117,
+   11884
+  ],
+  "shed_outer_rl": [
+   4011,
+   15001
+  ],
+  "shed_outer_fr": [
+   6381,
+   11736
+  ],
+  "shed_door_a": [
+   5295,
+   14913
+  ],
+  "shed_door_b": [
+   6197,
+   14913
+  ],
+  "storage_rear_wall_kitchen_face": [
+   -1450,
+   7736
+  ],
+  "storage_rear_wall_storage_face": [
+   -1449,
+   7591
+  ],
+  "storage_inner_door_a": [
+   -2114,
+   7664
+  ],
+  "storage_inner_door_b": [
+   -1207,
+   7664
+  ],
+  "storage_front_inner_face": [
+   -1056,
+   2644
+  ],
+  "storage_front_outer_face": [
+   -1054,
+   2235
+  ],
+  "storage_front_door_a": [
+   -1495,
+   2434
+  ],
+  "storage_front_door_b": [
+   -495,
+   2434
+  ],
+  "lichtstraat_rl": [
+   155,
+   9553
+  ],
+  "lichtstraat_rr": [
+   4959,
+   9553
+  ],
+  "lichtstraat_fr": [
+   4949,
+   8715
+  ],
+  "lichtstraat_fl": [
+   157,
+   8715
+  ],
+  "hwa_rear_left_corner": [
+   -4157,
+   14888
+  ],
+  "hwa_slant_wall_mid": [
+   -3650,
+   9383
+  ],
+  "hwa_shed_east": [
+   6540,
+   13972
+  ],
+  "partition_1985_rear_face": [
+   432,
+   3429
+  ]
+ },
+ "points_px": {
+  "end_wall_outer_front": [
+   503,
+   1950
+  ],
+  "end_wall_outer_rear": [
+   505,
+   1238
+  ],
+  "slant_inner_rear_corner": [
+   200,
+   742
+  ],
+  "slant_inner_y970": [
+   244,
+   970
+  ],
+  "slant_inner_y1470": [
+   324,
+   1470
+  ],
+  "slant_inner_storage_front": [
+   367,
+   1722
+  ],
+  "slant_outer_rear_corner": [
+   183,
+   725
+  ],
+  "slant_outer_y970": [
+   217,
+   970
+  ],
+  "slant_outer_y1470": [
+   298,
+   1470
+  ],
+  "rear_solid_end": [
+   285,
+   722
+  ],
+  "rear_window_door_mullion": [
+   380,
+   757
+  ],
+  "rear_doors_end": [
+   512,
+   830
+  ],
+  "rear_steep_end": [
+   556,
+   980
+  ],
+  "corner_pier_inner": [
+   556,
+   1029
+  ],
+  "dining_glazing_left": [
+   585,
+   1029
+  ],
+  "dining_doors_left": [
+   650,
+   1029
+  ],
+  "dining_doors_right": [
+   792,
+   1029
+  ],
+  "dining_glazing_right": [
+   865,
+   1027
+  ],
+  "dining_rear_wall_right_end": [
+   960,
+   1024
+  ],
+  "dining_rear_wall_outer": [
+   700,
+   1000
+  ],
+  "kast_west_wall_dining_face_rear": [
+   960,
+   1024
+  ],
+  "kast_west_wall_dining_face_front": [
+   960,
+   1213
+  ],
+  "kast_inner_west_rear": [
+   990,
+   965
+  ],
+  "kast_inner_east_rear": [
+   1053,
+   965
+  ],
+  "kast_inner_east_front": [
+   1053,
+   1213
+  ],
+  "kast_inner_west_front": [
+   990,
+   1213
+  ],
+  "kast_leg_west_rear": [
+   880,
+   965
+  ],
+  "kast_leg_west_front": [
+   880,
+   1000
+  ],
+  "kast_door_a": [
+   960,
+   1050
+  ],
+  "kast_door_b": [
+   960,
+   1118
+  ],
+  "shed_inner_rl": [
+   877,
+   718
+  ],
+  "shed_inner_rr": [
+   1050,
+   718
+  ],
+  "shed_inner_fr": [
+   1050,
+   953
+  ],
+  "shed_inner_fl": [
+   877,
+   953
+  ],
+  "shed_outer_rl": [
+   866,
+   703
+  ],
+  "shed_outer_fr": [
+   1062,
+   965
+  ],
+  "shed_door_a": [
+   970,
+   710
+  ],
+  "shed_door_b": [
+   1043,
+   710
+  ],
+  "storage_rear_wall_kitchen_face": [
+   420,
+   1293
+  ],
+  "storage_rear_wall_storage_face": [
+   420,
+   1305
+  ],
+  "storage_inner_door_a": [
+   365,
+   1299
+  ],
+  "storage_inner_door_b": [
+   440,
+   1299
+  ],
+  "storage_front_inner_face": [
+   450,
+   1722
+  ],
+  "storage_front_outer_face": [
+   450,
+   1757
+  ],
+  "storage_front_door_a": [
+   413,
+   1740
+  ],
+  "storage_front_door_b": [
+   497,
+   1740
+  ],
+  "lichtstraat_rl": [
+   553,
+   1143
+  ],
+  "lichtstraat_rr": [
+   948,
+   1143
+  ],
+  "lichtstraat_fr": [
+   948,
+   1212
+  ],
+  "lichtstraat_fl": [
+   553,
+   1212
+  ],
+  "hwa_rear_left_corner": [
+   205,
+   712
+  ],
+  "hwa_slant_wall_mid": [
+   240,
+   1157
+  ],
+  "hwa_shed_east": [
+   1072,
+   785
+  ],
+  "partition_1985_rear_face": [
+   575,
+   1655
+  ]
+ }
+}
