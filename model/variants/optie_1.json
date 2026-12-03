@@ -1,0 +1,301 @@
+{
+ "$schema": "variant.schema.json",
+ "name": "optie_1",
+ "title": "Owner sketch option I — island parallel to the opened rear facade, shed as pantry, living at the front",
+ "status": "owner_sketch",
+ "source_sketch": "data/schetsen/optie_1.jpg",
+ "description": "Intent read from the owner's sketch 'Optie I — Begane grond — schaal ca. 1:100' (brief: docs/knowledge/owner_sketches.md §2–3). (1) Functions: living stays in the front of the original house (R_living): L-sofa with its back to the end wall, an armchair angled towards it and a rug; a desk with chair against the party wall between the stair cupboard and the old rear facade line. Kitchen and dining move into the extension: R_kitchen_dining is split at y = 10820 (garden-facade line) into a kitchen zone (incl. the former wall strip of the old rear facade and the footprint of the removed shed walls) and a dining zone in the faceted rear-left bay. The old shed R_kast stays a separate room (lower ceiling) re-zoned as kitchen pantry. (2) Walls: the old rear facade W_rear_orig is removed over its full width (pier included) so living, kitchen and dining become one space; the shed walls towards the kitchen (X_dining_kast and X_right, both dotted on the sketch) are removed; X_kast (shed outer wall), storage walls, hall wall W_entree, WC, meterkast and stair are kept. (3) Kitchen: island parallel to the old rear facade just inside the extension, hob towards the end-wall side and sink in the middle, two bar stools on the living-room side; a column of 4 tall units ('X X X X') against the slanted wall just garden-side of the storage partition; in the shed two '|||' cabinet/shelf strips on its rear wall and a tall fridge/larder column on its outer (party-wall) side. (4) No wet room (not on the sketch). (5) Dining: oval 6-seat table in the rear-left bay near the faceted glazing, long side along the slanted wall. (6) Open questions for the owner: see the 'Open question' items in assumptions.",
+ "assumptions": [
+  "All positions computed in code from plan.json wall faces + library sizes (scratch script gen.py); nothing scaled from the photo. Sketch lengths (e.g. island ~3.3–4.4 m, sofa ~4 m) are NOT adopted.",
+  "Old rear facade: modelled as fully removed incl. the pier x 2600–3230 (sketch shows the whole line dotted with ticks = beam). If the engineer wants the pier kept, re-add a ~630 mm stub; the layout does not depend on it.",
+  "Shed: the sketch draws the party-wall-line wall X_right and the shed front X_dining_kast dotted -> both removed, which also removes the old cupboard door O_kast_door. X_kast (outer shed wall) kept. X_right is tagged load-bearing in plan.json -> engineer.",
+  "Symbols: 'X' boxes = tall units 600 wide (kitchen_run_tall 2400 = 4 units, with oven column); '|||' strips = shallow cabinet/shelf fronts (library 'shelving', 400 deep); the large shaded rectangle in the shed = tall fridge-freezer/larder column (kitchen_run_tall 1200, h 2000 because the shed ceiling is ~2120); '∷' on the island = hob; tap symbol = sink.",
+  "Island: library kitchen_island at w 3000, d 900 (typical), placed 10 mm behind the old wall line (y 8660–9560) so its 1200 working aisle ends at the garden facade (10820). The dark blocks at the island ends on the sketch are read as end panels/stool overhang, not as separate tall blocks (open question).",
+  "Island orientation: the cook works on the garden side facing the living room; stools on the living-room side (sketch). Sink/hob offsets follow the sketch order (hob towards the end-wall side, sink right of centre) with ~750 prep space and >= 300 hob landing between them.",
+  "Tall-unit column starts at slant y ≈ 8200 instead of right at the partition (y 7674) so its front corner clears the existing storage door O_berging_kitchen (x −2300…−1505).",
+  "Storage R_storage kept as a closed room with both existing doors (street door + door to the kitchen); the dash-dot at its front on the sketch is read as the existing street door.",
+  "Dining table: library dining_table_6 (1800x900 + chair zones) as the oval 6-seat table; long axis along y, near the slanted wall in the rear-left bay.",
+  "Living: sofa_corner bounding box (2800x1700) against W_left; armchair rotated 315° towards the sofa; rug 2400 x ~1250 between the sofa and the hall wall. The sketch's dashed circle near the old rear facade (rug or plant) is represented by this rug.",
+  "Hall wall W_entree kept as is (current door O_living_hall).",
+  "No ground-floor bathroom: not on the sketch.",
+  "Fridge in the shed and hob/sink on the island give long work-triangle legs; accepted as the sketch's intent (warning stays visible).",
+  "Underfloor heating milled into the existing screed (no added height); the island and the cabinet strips need pipe-free fixing zones.",
+  "Open question 1: meaning of 'X', '|||', the shed rectangle and the dark island end blocks (tall units? shelves? fridge? end panels?).",
+  "Open question 2: old rear facade — remove the pier x 2600–3230 too, or keep it?",
+  "Open question 3: shed — remove X_right (party-wall line) completely, or only X_dining_kast and keep the door? Shed ceiling ~2.12 m vs 2.35 m kitchen.",
+  "Open question 4: storage — what happens at its front (side-path door kept?) and towards the kitchen (door kept, or partition partly opened as the dotted line may suggest)?",
+  "Open question 5: hall — is the hall wall (x ≈ 3000) kept, replaced by a sliding door, or opened?",
+  "Open question 6: island length (sketch suggests ~3.3–4.4 m; modelled 3.0 m to keep side clearances) and how many stools.",
+  "Open question 7: where does the budgeted ground-floor bathroom go, or is it dropped in this option?",
+  "Open question 8: what is the dashed circle near the old rear facade — rug, plant or side table?"
+ ],
+ "structural_notes": [
+  "Removing the old rear facade W_rear_orig (prefab concrete inner leaf, carries the facade above and possibly floor edges) incl. the pier x 2600–3230 needs a structural engineer: steel beam over ~5.2 m with bearings on the end wall and party wall.",
+  "Removing X_right (tagged load-bearing exterior wall of the extension, in line with the party wall) and X_dining_kast (load-bearing unknown) affects the extension roof / old shed roof support: engineer to confirm, possibly a beam/post.",
+  "End wall W_left and party wall W_party are not opened.",
+  "Items fixed to load-bearing walls (tall units on X_slant, sofa/desk against concrete walls): fixing is fine; no chasing without an engineer."
+ ],
+ "walls_remove": [
+  "W_rear_orig",
+  "X_dining_kast",
+  "X_right"
+ ],
+ "walls_add": [],
+ "openings_remove": [],
+ "openings_add": [],
+ "openings_modify": [],
+ "rooms_remove": [
+  "R_kitchen_dining"
+ ],
+ "rooms_add": [
+  {
+   "id": "R_kitchen",
+   "name_en": "Kitchen (extension + former rear facade strip)",
+   "zone": "kitchen",
+   "polygon": [
+    [
+     -2854.4,
+     7674
+    ],
+    [
+     -371,
+     7674
+    ],
+    [
+     -371,
+     8650
+    ],
+    [
+     0,
+     8650
+    ],
+    [
+     0,
+     8400
+    ],
+    [
+     5200,
+     8400
+    ],
+    [
+     5200,
+     8650
+    ],
+    [
+     5405,
+     8650
+    ],
+    [
+     5405,
+     10970
+    ],
+    [
+     4260,
+     10970
+    ],
+    [
+     4260,
+     10820
+    ],
+    [
+     650,
+     10820
+    ],
+    [
+     -3377.0,
+     10820
+    ]
+   ],
+   "ceiling_height": 2350
+  },
+  {
+   "id": "R_dining",
+   "name_en": "Dining (rear-left bay)",
+   "zone": "dining",
+   "polygon": [
+    [
+     -3377.0,
+     10820
+    ],
+    [
+     650,
+     10820
+    ],
+    [
+     610,
+     11530
+    ],
+    [
+     30,
+     13320
+    ],
+    [
+     -1640,
+     14340
+    ],
+    [
+     -2600,
+     14450
+    ],
+    [
+     -3953,
+     14287
+    ]
+   ],
+   "ceiling_height": 2350
+  }
+ ],
+ "rooms_modify": [
+  {
+   "id": "R_kast",
+   "name_en": "Pantry (old shed, open to the kitchen)",
+   "zone": "kitchen"
+  },
+  {
+   "id": "R_living",
+   "zone": "living"
+  }
+ ],
+ "items": [
+  {
+   "id": "K_tall_col",
+   "type": "kitchen_run_tall",
+   "x": -2823.4,
+   "y": 9440.2,
+   "rotation": 99.43,
+   "w": 2400,
+   "features": [
+    {
+     "role": "oven",
+     "offset": 900
+    }
+   ],
+   "note": "Sketch 'X X X X' column = 4 x 600 tall units (oven/microwave column + tall storage) against X_slant, garden-side of the storage partition; starts where it clears the storage door O_berging_kitchen."
+  },
+  {
+   "id": "K_island",
+   "type": "kitchen_island",
+   "x": 1800,
+   "y": 9110.0,
+   "rotation": 180,
+   "w": 3000,
+   "d": 900,
+   "features": [
+    {
+     "role": "sink",
+     "offset": 900
+    },
+    {
+     "role": "hob",
+     "offset": 2350
+    }
+   ],
+   "note": "Parallel to the old rear facade line; cook faces the living room, hob towards the end-wall side and sink in the middle as on the sketch; 900 deep (common island depth)."
+  },
+  {
+   "id": "K_stool_1",
+   "type": "bar_stool",
+   "x": 1500,
+   "y": 8410,
+   "rotation": 0,
+   "note": "Stool on the living-room side of the island (seating overhang)."
+  },
+  {
+   "id": "K_stool_2",
+   "type": "bar_stool",
+   "x": 2100,
+   "y": 8410,
+   "rotation": 0,
+   "note": "Stool on the living-room side of the island (seating overhang)."
+  },
+  {
+   "id": "P_strip_1",
+   "type": "shelving",
+   "x": 4720.0,
+   "y": 11447.0,
+   "rotation": 0,
+   "w": 900,
+   "note": "Sketch '|||' strip 1 (pantry cabinets/shelves) on the shed's rear wall, leg part."
+  },
+  {
+   "id": "P_strip_2",
+   "type": "shelving",
+   "x": 5842.5,
+   "y": 11447.0,
+   "rotation": 0,
+   "w": 855,
+   "note": "Sketch '|||' strip 2 on the shed's rear wall, party-wall-side part."
+  },
+  {
+   "id": "P_tall_fridge",
+   "type": "kitchen_run_tall",
+   "x": 5960.0,
+   "y": 9927.0,
+   "rotation": 270,
+   "w": 1200,
+   "h": 2000,
+   "features": [
+    {
+     "role": "fridge",
+     "offset": 300
+    }
+   ],
+   "note": "Sketch's large rectangle on the shed's party-wall/outer side = tall fridge-freezer + larder column; h 2000 because the old shed ceiling is ~2120."
+  },
+  {
+   "id": "D_table",
+   "type": "dining_table_6",
+   "x": -2230.0,
+   "y": 12400.0,
+   "rotation": 90,
+   "note": "Oval 6-seat table on the sketch, long side along the slanted wall, in the rear-left bay near the faceted glazing; library rectangle 1800x900 with chair zones."
+  },
+  {
+   "id": "L_sofa",
+   "type": "sofa_corner",
+   "x": 860.0,
+   "y": 2400,
+   "rotation": 90,
+   "note": "L-sofa with its back to the end wall W_left (x = 0), facing into the room; bounding box 2800x1700."
+  },
+  {
+   "id": "L_rug",
+   "type": "rug",
+   "x": 2330.0,
+   "y": 2400,
+   "rotation": 90,
+   "w": 2400,
+   "d": 1200,
+   "note": "Rug in front of the sofa, kept clear of the hall wall W_entree (sketch: round dashed rug)."
+  },
+  {
+   "id": "L_armchair",
+   "type": "armchair",
+   "x": 2700,
+   "y": 4500,
+   "rotation": 315,
+   "note": "Armchair angled towards the sofa as on the sketch."
+  },
+  {
+   "id": "S_desk",
+   "type": "desk",
+   "x": 4840.0,
+   "y": 6800,
+   "rotation": 270,
+   "note": "Desk with chair against the party wall between the stair cupboard and the old rear facade line."
+  }
+ ],
+ "camera": {
+  "location": [
+   3700,
+   5500,
+   1600
+  ],
+  "target": [
+   -1200,
+   12300,
+   1100
+  ],
+  "lens": 18
+ }
+}

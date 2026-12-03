@@ -63,7 +63,11 @@ def opening_boxes(plan: Plan) -> list[dict]:
     return boxes
 
 
-def export_geometry(plan: Plan) -> dict:
+_DEFAULT = object()
+
+
+def export_geometry(plan: Plan, out=_DEFAULT) -> dict:
+    """Build geometry.json; write it to `out` (default model/derived/geometry.json, None = don't write)."""
     geo = {
         "units": "mm",
         "walls": [
@@ -87,8 +91,11 @@ def export_geometry(plan: Plan) -> dict:
         "drainage": [{"id": d["id"], "point": d["point"]} for d in plan.drainage],
         "footprint": _coords(footprint(plan)),
     }
-    DERIVED.mkdir(parents=True, exist_ok=True)
-    (DERIVED / "geometry.json").write_text(json.dumps(geo, indent=1))
+    if out is _DEFAULT:
+        out = DERIVED / "geometry.json"
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(geo, indent=1))
     return geo
 
 

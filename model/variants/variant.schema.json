@@ -1,0 +1,936 @@
+{
+ "$defs": {
+  "CameraSpec": {
+   "additionalProperties": false,
+   "description": "Eye-level camera for the Blender render (mm). Default: chosen by the Blender script.",
+   "properties": {
+    "location": {
+     "maxItems": 3,
+     "minItems": 3,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Location",
+     "type": "array"
+    },
+    "target": {
+     "maxItems": 3,
+     "minItems": 3,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Target",
+     "type": "array"
+    },
+    "lens": {
+     "default": 18,
+     "title": "Lens",
+     "type": "number"
+    }
+   },
+   "required": [
+    "location",
+    "target"
+   ],
+   "title": "CameraSpec",
+   "type": "object"
+  },
+  "Feature": {
+   "additionalProperties": false,
+   "description": "A point of use inside a resizable item (sink/hob/fridge in a kitchen run or island), measured as the\noffset (mm) of its centre from the item's local left end (local -x edge).",
+   "properties": {
+    "role": {
+     "enum": [
+      "sink",
+      "hob",
+      "fridge",
+      "oven",
+      "dishwasher",
+      "tap"
+     ],
+     "title": "Role",
+     "type": "string"
+    },
+    "offset": {
+     "title": "Offset",
+     "type": "number"
+    }
+   },
+   "required": [
+    "role",
+    "offset"
+   ],
+   "title": "Feature",
+   "type": "object"
+  },
+  "FloorBuildup": {
+   "additionalProperties": false,
+   "description": "Underfloor heating build-up. `milled` = pipes milled into the existing screed (no added height).",
+   "properties": {
+    "system": {
+     "default": "milled",
+     "enum": [
+      "milled",
+      "on_screed",
+      "new_screed"
+     ],
+     "title": "System",
+     "type": "string"
+    },
+    "added_height_mm": {
+     "default": 0,
+     "title": "Added Height Mm",
+     "type": "number"
+    },
+    "finish": {
+     "default": "tiles/PVC",
+     "title": "Finish",
+     "type": "string"
+    },
+    "finish_mm": {
+     "default": 10,
+     "title": "Finish Mm",
+     "type": "number"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "title": "FloorBuildup",
+   "type": "object"
+  },
+  "ItemSpec": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "type": {
+     "title": "Type",
+     "type": "string"
+    },
+    "x": {
+     "title": "X",
+     "type": "number"
+    },
+    "y": {
+     "title": "Y",
+     "type": "number"
+    },
+    "rotation": {
+     "default": 0,
+     "title": "Rotation",
+     "type": "number"
+    },
+    "w": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "W"
+    },
+    "d": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "D"
+    },
+    "h": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "H"
+    },
+    "room": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Room"
+    },
+    "features": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/Feature"
+     },
+     "title": "Features",
+     "type": "array"
+    },
+    "label": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Label"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "type",
+    "x",
+    "y"
+   ],
+   "title": "ItemSpec",
+   "type": "object"
+  },
+  "OpeningModify": {
+   "additionalProperties": false,
+   "description": "Change fields of an existing opening (by id). Only the given fields change.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "kind": {
+     "anyOf": [
+      {
+       "enum": [
+        "door",
+        "door_pair",
+        "sliding_door",
+        "window",
+        "opening"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Kind"
+    },
+    "x_range": {
+     "anyOf": [
+      {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "X Range"
+    },
+    "y_range": {
+     "anyOf": [
+      {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Y Range"
+    },
+    "height": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Height"
+    },
+    "sill": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Sill"
+    },
+    "swing": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Swing"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "note": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Note"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "title": "OpeningModify",
+   "type": "object"
+  },
+  "OpeningSpec": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "wall": {
+     "title": "Wall",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "door",
+      "door_pair",
+      "sliding_door",
+      "window",
+      "opening"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "x_range": {
+     "anyOf": [
+      {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "X Range"
+    },
+    "y_range": {
+     "anyOf": [
+      {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Y Range"
+    },
+    "segment": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Segment"
+    },
+    "height": {
+     "default": 2300,
+     "title": "Height",
+     "type": "number"
+    },
+    "sill": {
+     "default": 0,
+     "title": "Sill",
+     "type": "number"
+    },
+    "swing": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Swing"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "confidence": {
+     "default": "design",
+     "title": "Confidence",
+     "type": "string"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "wall",
+    "kind"
+   ],
+   "title": "OpeningSpec",
+   "type": "object"
+  },
+  "RoomModify": {
+   "additionalProperties": false,
+   "description": "Change fields of an existing room (by id), e.g. give it a zone. Only the given fields change.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name_en": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Name En"
+    },
+    "zone": {
+     "anyOf": [
+      {
+       "enum": [
+        "living",
+        "kitchen",
+        "dining",
+        "kitchen_dining",
+        "bathroom",
+        "wc",
+        "utility",
+        "storage",
+        "hall",
+        "circulation",
+        "stair",
+        "study",
+        "bedroom",
+        "technical",
+        "other"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Zone"
+    },
+    "polygon": {
+     "anyOf": [
+      {
+       "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Polygon"
+    },
+    "ceiling_height": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Ceiling Height"
+    },
+    "note": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Note"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "title": "RoomModify",
+   "type": "object"
+  },
+  "RoomSpec": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name_en": {
+     "title": "Name En",
+     "type": "string"
+    },
+    "zone": {
+     "enum": [
+      "living",
+      "kitchen",
+      "dining",
+      "kitchen_dining",
+      "bathroom",
+      "wc",
+      "utility",
+      "storage",
+      "hall",
+      "circulation",
+      "stair",
+      "study",
+      "bedroom",
+      "technical",
+      "other"
+     ],
+     "title": "Zone",
+     "type": "string"
+    },
+    "polygon": {
+     "items": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "type": "array"
+     },
+     "minItems": 3,
+     "title": "Polygon",
+     "type": "array"
+    },
+    "ceiling_height": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Ceiling Height"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name_en",
+    "zone",
+    "polygon"
+   ],
+   "title": "RoomSpec",
+   "type": "object"
+  },
+  "Swing": {
+   "additionalProperties": false,
+   "description": "Door leaf swing. `into` = side of the wall's path direction the leaf opens into ('left'/'right');\n`hinge` = which end of the opening range carries the hinges ('start' = lower x/y value, 'end' = higher).",
+   "properties": {
+    "into": {
+     "enum": [
+      "left",
+      "right"
+     ],
+     "title": "Into",
+     "type": "string"
+    },
+    "hinge": {
+     "default": "start",
+     "enum": [
+      "start",
+      "end"
+     ],
+     "title": "Hinge",
+     "type": "string"
+    }
+   },
+   "required": [
+    "into"
+   ],
+   "title": "Swing",
+   "type": "object"
+  },
+  "WallSpec": {
+   "additionalProperties": false,
+   "description": "A new wall, same shape as a plan.json wall: face path + thickness grown to one side.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "default": "",
+     "title": "Name",
+     "type": "string"
+    },
+    "path": {
+     "items": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "type": "array"
+     },
+     "minItems": 2,
+     "title": "Path",
+     "type": "array"
+    },
+    "thickness": {
+     "default": 70,
+     "title": "Thickness",
+     "type": "number"
+    },
+    "grow": {
+     "enum": [
+      "left",
+      "right"
+     ],
+     "title": "Grow",
+     "type": "string"
+    },
+    "height": {
+     "default": 2450,
+     "title": "Height",
+     "type": "number"
+    },
+    "type": {
+     "default": "partition",
+     "title": "Type",
+     "type": "string"
+    },
+    "load_bearing": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "default": false,
+     "title": "Load Bearing"
+    },
+    "confidence": {
+     "default": "design",
+     "title": "Confidence",
+     "type": "string"
+    },
+    "source": {
+     "default": "variant",
+     "title": "Source",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "path",
+    "grow"
+   ],
+   "title": "WallSpec",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "$Schema"
+  },
+  "name": {
+   "title": "Name",
+   "type": "string"
+  },
+  "title": {
+   "title": "Title",
+   "type": "string"
+  },
+  "status": {
+   "enum": [
+    "example",
+    "owner_sketch",
+    "draft"
+   ],
+   "title": "Status",
+   "type": "string"
+  },
+  "description": {
+   "default": "",
+   "title": "Description",
+   "type": "string"
+  },
+  "base": {
+   "default": "model/plan.json",
+   "title": "Base",
+   "type": "string"
+  },
+  "source_sketch": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Source Sketch"
+  },
+  "assumptions": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Assumptions",
+   "type": "array"
+  },
+  "structural_notes": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Structural Notes",
+   "type": "array"
+  },
+  "walls_remove": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Walls Remove",
+   "type": "array"
+  },
+  "walls_add": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/WallSpec"
+   },
+   "title": "Walls Add",
+   "type": "array"
+  },
+  "openings_remove": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Openings Remove",
+   "type": "array"
+  },
+  "openings_add": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/OpeningSpec"
+   },
+   "title": "Openings Add",
+   "type": "array"
+  },
+  "openings_modify": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/OpeningModify"
+   },
+   "title": "Openings Modify",
+   "type": "array"
+  },
+  "rooms_remove": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Rooms Remove",
+   "type": "array"
+  },
+  "rooms_add": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/RoomSpec"
+   },
+   "title": "Rooms Add",
+   "type": "array"
+  },
+  "rooms_modify": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/RoomModify"
+   },
+   "title": "Rooms Modify",
+   "type": "array"
+  },
+  "items": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/ItemSpec"
+   },
+   "title": "Items",
+   "type": "array"
+  },
+  "floor_buildup": {
+   "$ref": "#/$defs/FloorBuildup",
+   "default": {
+    "system": "milled",
+    "added_height_mm": 0.0,
+    "finish": "tiles/PVC",
+    "finish_mm": 10.0,
+    "note": ""
+   }
+  },
+  "camera": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/CameraSpec"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  }
+ },
+ "required": [
+  "name",
+  "title",
+  "status"
+ ],
+ "title": "Variant",
+ "type": "object"
+}
