@@ -121,34 +121,13 @@ below `funda_indicative` for positions and is used where Funda has nothing.
    remainder of the 1985 's.k.' column (p16, manual p46). The real sizes are 12–19 cm larger than scaled from the 1985 drawing.
 5. **Ceiling heights.** 2.45 m (house) vs 2.35 m (extension) per Funda. Check for a level difference in the floor
    (relevant for underfloor heating screed thickness).
-7. **1995 drawing vs Funda in the extension** (§4b): 0.15–0.4 m differences at the kitchen facade, the dining depth and the
-   storage front. Probably scaling error from extrapolating, or design vs as-built. → two site measurements settle it.
 6. **Load-bearing.** Assumed: party wall and end wall bear the floors. The pier in the old rear facade and the
    lintels over its openings must be checked by a structural engineer before any change.
+7. **1995 drawing vs Funda in the extension** (§4b): 0.15–0.4 m differences at the kitchen facade, the dining depth and the
+   storage front. Probably scaling error from extrapolating, or design vs as-built. → site measurements D1 settle it.
 
-## 6. Site-measurement checklist (laser, mm)
+## 6. Site measurements and open questions
 
-The extension-specific questions and measurements (1995 drawing vs Funda) are collected in [`validation_todo.md`](validation_todo.md).
-
-Priority A (defines the model):
-- [ ] Living room inner width at front, middle and rear (expect 5200)
-- [ ] Living room inner depth along both side walls (expect 8400)
-- [ ] Old rear facade thickness, both openings (width, height) and pier width
-- [ ] Dining zone: depth at left and right, width (expect ~2170 × 4530)
-- [ ] Kitchen: depth along the slanted wall, the 3 rear glazing segments (lengths + angles; measure the diagonals!)
-- [ ] Slanted wall: two offsets from a reference line parallel to the living room (at the storage front and the kitchen rear)
-- [ ] Ceiling heights in the living room, dining and kitchen; floor level step between house and extension
-
-- [ ] Kitchen rear-left inner corner: offsets from the end wall line and the old rear facade (drawing −4213/14511 vs Funda −3953/14287)
-- [ ] Dining depth at the double doors (Funda 2170 vs drawing ≈2300–2360)
-- [ ] Storage front wall: inner face distance from the front facade (Funda 2490 vs drawing 2644)
-
-Priority B:
-- [ ] Lichtstraat: still present? Width, and height at the facade; leaks or condensation?
-- [ ] Downpipe positions (drawing: kitchen rear-left corner, slanted wall at ~9.4 m)
-- [ ] Hall: partition positions, door widths, front door
-- [ ] Stair: start position, width, number of steps, cupboard
-- [ ] Fireplace: width, depth, position
-- [ ] Window sills/heights, radiator positions, sockets, meter cupboard, sewer/stack positions
-
-Enter measured values in `plan.json` with `"confidence": "measured_on_site"`, then run `uv run tirol all`.
+All open questions, owner answers (Q&A log) and site measurements are tracked in one place:
+**[`validation_todo.md`](validation_todo.md)**. Enter measured values in `plan.json` with `"confidence": "measured_on_site"`
+and the date, tick the item there, then run `uv run tirol all`.
