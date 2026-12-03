@@ -8,7 +8,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | # | Step | Status | Where |
 |---|---|---|---|
 | 0 | Project setup, conversions, knowledge base, current-situation model | ✅ done | `main` |
-| 1 | Site measurements (tape measure, optional iPhone LiDAR) | 🟡 ready to measure | `docs/measurement_plan.md` (M01–M108), A4 sheets in `docs/measurement_sheets/`, `model/measurements.csv` → `uv run tirol apply-measurements`; tracker `docs/validation_todo.md` |
+| 1 | Site measurements (tape measure, optional iPhone LiDAR) | 🟡 in progress (M01, M04–M08 applied 2026-12-03) | `docs/measurement_plan.md` (M01–M108), A4 sheets in `docs/measurement_sheets/`, `model/measurements.csv` → `uv run tirol apply-measurements`; tracker `docs/validation_todo.md` |
 | 2 | Extension (1995) drawings → `plan.json` | ✅ done (v0.2) | `docs/knowledge/extension_documents.md`, `src/tirol/extension_drawing.py`; open items in `docs/validation_todo.md` |
 | 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I–III done, IV waiting | `model/variants/` (optie_1–3 + 3 examples), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `model/derived/variants/` |
 | 4 | Structural engineer questions | ⬜ not started | — |
@@ -24,6 +24,8 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 
 ## 1. Site measurements — ready to measure (tooling merged)
 Goal: turn every `funda_indicative` / `estimate` value into `measured_on_site`.
+- 2026-12-03: first readings applied: M01, M04–M08. M02 (outside storage width) and M03 (front facade thickness, ~300?)
+  still open; see the notes in `model/measurements.csv`. M04 + M05 = 1240 vs. 1217 hall width at the front in the model (WC wall).
 - Done: WC corner (WC 1.27 × 0.94 m, block 1.435 m, living-room protrusion 41.7 cm × 1.15 m).
 - Tools: steel tape (5–8 m) with two people, diagonals for non-square spaces (slanted wall, kitchen glazing); optional iPhone
   LiDAR scan (Polycam/RoomPlan) as a cross-check; photo + reference object for details.
@@ -44,12 +46,13 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
 ## 3. Sketches → design variants — options I–III done, IV waiting
 - Done: 4 sketches in `data/schetsen/` (Optie I–III at ca. 1:100, Optie IV freehand/rotated); JPGs in `data/converted/schetsen/`;
   intent per option + open owner questions in `docs/knowledge/owner_sketches.md`.
-- Owner: answer the questions in `owner_sketches.md` §6 (symbols, rear-facade pier, hall wall, option IV, ground-floor bathroom).
+- Owner answered most questions (2026-12-03): old rear facade kept (option IV may remove a column), ground-floor bathroom
+  dropped, second entrance in the storage kept in all options, WC/meterkast stay. Still open: `owner_sketches.md` §6.
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
   stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.
 - Then: one variant per sketch (intent from the sketch, dimensions from `plan.json`), 2–3 alternatives, compare.
-- Open design questions: location of the budgeted ground-floor bathroom; kitchen position; keep/move the WC + shaft;
+- Open design questions: kitchen position; keep/move the WC + shaft;
   what to do with the storage and the cupboard; lichtstraat.
 
 ## 4. Structural engineer — not started

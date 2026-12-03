@@ -57,7 +57,7 @@ def test_party_wall_moves_linked_faces(raw):
     assert get(r, "W_front:path.1.0") == 5385  # outer face of the party wall
     assert get(r, "W_stair:path.2.0") == 5185
     assert max(p[0] for p in get(r, "R_hall:polygon")) == 5185
-    assert get(r, "W_entree:path.0.0") == 2990  # not measured → unchanged
+    assert get(r, "W_entree:path.0.0") == get(raw, "W_entree:path.0.0")  # not measured → unchanged
     assert validate(Plan(r)) == []  # 1985 cross-check is skipped once measured
 
 

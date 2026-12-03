@@ -1,12 +1,12 @@
 id,description,value_mm,measured_on,note
-M01,[Z1/A] Outside: from the house's front-left corner (front facade brick face) along the end facade to the storage front wall's outer face (model ≈ 2440),,,
-M02,"[Z1/A] Outside: storage front width, from the house end facade face to the outer corner of the slanted wall (model ≈ 1876)",,,
-M03,[Z1/B] Front facade thickness at the front-door reveal (inner plaster face to outer brick face) (model ≈ 250),,,
-M04,[Z2/B] Hall: party-wall face to the nearest jamb (reveal) of the front-door opening (model ≈ 300),,,
-M05,"[Z2/B] Front-door opening width between the reveals (wall opening, not the frame's clear width) (model ≈ 900)",,,
-M06,[Z2/B] Front-door opening height (model ≈ 2300),,,
-M07,[Z2/A] Hall width at the back of the hall (~0.2 m before the stair wall): partition face to party-wall face (model ≈ 2140),,,
-M08,"[Z2/A] Hall depth: front wall inner face to the hall face of the cross wall (stair side), along the party wall (model ≈ 2630)",,,
+M01,[Z1/A] Outside: from the house's front-left corner (front facade brick face) along the end facade to the storage front wall's outer face (model ≈ 2440),2415,2026-12-03,
+M02,"[Z1/A] Outside: storage front width, from the house end facade face to the outer corner of the slanted wall (model ≈ 1876)",,,NOT MEASURED outside (hard to reach). Inside: storage wall-to-wall 1600 just behind the door frame (different quantity).
+M03,[Z1/B] Front facade thickness at the front-door reveal (inner plaster face to outer brick face) (model ≈ 250),,,"NOT APPLIED: approx. 'around 300', double brick with cavity; owner unsure what to measure. Model 250 (1985 drawing). Re-measure."
+M04,[Z2/B] Hall: party-wall face to the nearest jamb (reveal) of the front-door opening (model ≈ 300),190,2026-12-03,
+M05,"[Z2/B] Front-door opening width between the reveals (wall opening, not the frame's clear width) (model ≈ 900)",1050,2026-12-03,Owner unsure; wall opening between walls (with M04).
+M06,[Z2/B] Front-door opening height (model ≈ 2300),2380,2026-12-03,Opening incl. transom (bovenlicht); door leaf/frame height 2050.
+M07,[Z2/A] Hall width at the back of the hall (~0.2 m before the stair wall): partition face to party-wall face (model ≈ 2140),2100,2026-12-03,
+M08,"[Z2/A] Hall depth: front wall inner face to the hall face of the cross wall (stair side), along the party wall (model ≈ 2630)",2755,2026-12-03,125 mm deeper than model; re-check.
 M09,[Z2/B] Thickness of the living/hall partition at the living→hall door reveal (model ≈ 70),,,
 M10,[Z2/B] Hall: cross-wall face (stair side) to the nearest jamb of the living→hall door (model ≈ 510),,,
 M11,[Z2/B] Living→hall door opening width (between reveals) (model ≈ 670),,,

@@ -4,10 +4,10 @@
 
 ## Walkway widths
 
-- **info**: front door -> living: narrowest free width 1200 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living`
-- **info**: front door -> kitchen work zone: narrowest free width 1010 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run, K_island`
-- **info**: front door -> garden door O_dining_doors: narrowest free width 1010 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
-- **info**: front door -> garden door O_kitchen_doors: narrowest free width 1010 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
+- **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living`
+- **info**: front door -> kitchen work zone: narrowest free width 920 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run, K_island`
+- **info**: front door -> garden door O_dining_doors: narrowest free width 920 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
+- **info**: front door -> garden door O_kitchen_doors: narrowest free width 920 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
 - **info**: front door -> door O_toilet (wc/bathroom): narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_toilet`
 
@@ -18,10 +18,10 @@
 
 ## Drains and soil stack
 
-- **info**: K_run (kitchen_run, sink): 11422 mm to the soil stack (orthogonal run ~15671 mm); 40 mm pipe at 1:100-1:50 fall needs 157-313 mm drop `K_run, W_shaft`
-- **info**: K_run (kitchen_run, dishwasher): 12076 mm to the soil stack (orthogonal run ~16477 mm); 50 mm pipe at 1:100-1:50 fall needs 165-330 mm drop `K_run, W_shaft`
-- **info**: U_washer (washing_machine): 4151 mm to the soil stack (orthogonal run ~5728 mm); 40 mm pipe at 1:100-1:50 fall needs 57-115 mm drop `U_washer, W_shaft`
-- **info**: U_hp (hp_indoor_unit): 4983 mm to the soil stack (orthogonal run ~7048 mm); 40 mm pipe at 1:100-1:50 fall needs 70-141 mm drop `U_hp, W_shaft`
+- **info**: K_run (kitchen_run, sink): 11432 mm to the soil stack (orthogonal run ~15691 mm); 40 mm pipe at 1:100-1:50 fall needs 157-314 mm drop `K_run, W_shaft`
+- **info**: K_run (kitchen_run, dishwasher): 12086 mm to the soil stack (orthogonal run ~16497 mm); 50 mm pipe at 1:100-1:50 fall needs 165-330 mm drop `K_run, W_shaft`
+- **info**: U_washer (washing_machine): 4168 mm to the soil stack (orthogonal run ~5748 mm); 40 mm pipe at 1:100-1:50 fall needs 57-115 mm drop `U_washer, W_shaft`
+- **info**: U_hp (hp_indoor_unit): 4998 mm to the soil stack (orthogonal run ~7068 mm); 40 mm pipe at 1:100-1:50 fall needs 71-141 mm drop `U_hp, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
@@ -36,28 +36,28 @@
 
 ## Metrics
 
-- Room area: 90.4 m2 (dining 9.8, hall 4.3, kitchen 24.1, living 34.8, stair 2.2, storage 3.4, technical 0.3, utility 10.3, wc 1.2)
+- Room area: 90.5 m2 (dining 9.8, hall 4.5, kitchen 24.1, living 34.7, stair 2.1, storage 3.4, technical 0.3, utility 10.4, wc 1.2)
 - Counts: items 18, walls_removed 0, walls_added 0, openings_removed 0, openings_added 0, openings_modified 0, rooms_removed 2, rooms_added 3
 - Counter length: 5000 mm
 - Work triangle: sink-hob 1350 mm, hob-fridge 2600 mm, fridge-sink 1250 mm, sum 5200 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
-| living | 1200 |
-| kitchen work zone | 1010 |
-| garden door O_dining_doors | 1010 |
-| garden door O_kitchen_doors | 1010 |
+| living | 1210 |
+| kitchen work zone | 920 |
+| garden door O_dining_doors | 920 |
+| garden door O_kitchen_doors | 920 |
 | stair foot F_stair | 1210 |
 | door O_toilet (wc/bathroom) | 1210 |
 
-Soil stack (W_shaft centre) at (2816.5, 1080.0)
+Soil stack (W_shaft centre) at (2836.5, 1080.0)
 
 | Item | Type | Role | Straight (mm) | Orthogonal (mm) | Pipe | Drop 1:100-1:50 (mm) |
 |---|---|---|---:|---:|---:|---:|
-| K_run | kitchen_run | sink | 11422 | 15671 | 40 | 157-313 |
-| K_run | kitchen_run | dishwasher | 12076 | 16477 | 50 | 165-330 |
-| U_washer | washing_machine |  | 4151 | 5728 | 40 | 57-115 |
-| U_hp | hp_indoor_unit |  | 4983 | 7048 | 40 | 70-141 |
+| K_run | kitchen_run | sink | 11432 | 15691 | 40 | 157-314 |
+| K_run | kitchen_run | dishwasher | 12086 | 16497 | 50 | 165-330 |
+| U_washer | washing_machine |  | 4168 | 5748 | 40 | 57-115 |
+| U_hp | hp_indoor_unit |  | 4998 | 7068 | 40 | 71-141 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|
