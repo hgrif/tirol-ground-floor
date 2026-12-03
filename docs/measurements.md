@@ -93,21 +93,14 @@ storage (10.4) plus walls is ≈ 50 m², which fits if "~40" referred to the kit
 6. **Load-bearing.** Assumed: party wall and end wall bear the floors. The pier in the old rear facade and the
    lintels over its openings must be checked by a structural engineer before any change.
 
-## 6. Site-measurement checklist (laser, mm)
+## 6. Site-measurement plan
 
-Priority A (defines the model):
-- [ ] Living room inner width at front, middle and rear (expect 5200)
-- [ ] Living room inner depth along both side walls (expect 8400)
-- [ ] Old rear facade thickness, both openings (width, height) and pier width
-- [ ] Dining zone: depth at left and right, width (expect ~2170 × 4530)
-- [ ] Kitchen: depth along the slanted wall, the 3 rear glazing segments (lengths + angles; measure the diagonals!)
-- [ ] Slanted wall: two offsets from a reference line parallel to the living room (at the storage front and the kitchen rear)
-- [ ] Ceiling heights in the living room, dining and kitchen; floor level step between house and extension
-
-Priority B:
-- [ ] Hall: partition positions, door widths, front door
-- [ ] Stair: start position, width, number of steps, cupboard
-- [ ] Fireplace: width, depth, position
-- [ ] Window sills/heights, radiator positions, sockets, meter cupboard, sewer/stack positions
-
-Enter measured values in `plan.json` with `"confidence": "measured_on_site"`, then run `uv run tirol all`.
+The checklist that used to be here is now a full plan: **[`docs/measurement_plan.md`](measurement_plan.md)**.
+- 108 tape readings (M01…) in walking order over 6 zones, priorities A (geometry) / B (details), each with the model's
+  current value, why it matters and tips. The plan includes diagonals/triangulation for the slanted wall and the kitchen
+  facets, the floor-level step, the L-shaped cupboard leg and an optional LiDAR cross-check.
+- Printable A4 sheets with numbered arrows: [`docs/measurement_sheets/measurement_sheets.pdf`](measurement_sheets/measurement_sheets.pdf).
+- Enter readings in `model/measurements.csv`, then `uv run tirol apply-measurements` (`--dry-run` first). It sets
+  `confidence: measured_on_site`, records the IDs in `measured_by` / `source` / `meta.measurement_log`, and re-validates.
+  Mapping ID → fields: [`docs/measurement_mapping.md`](measurement_mapping.md).
+- Regenerate tables, sheets and mapping after changing plan.json or the registry: `uv run tirol measure-docs`.

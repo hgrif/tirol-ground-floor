@@ -15,7 +15,8 @@ AI does **not** measure by eye. Every dimension lives in `model/plan.json` with 
 - `model/plan.json` — **source of truth** (mm; origin = front-left inner corner of the living room; +x towards the
   party wall, +y towards the garden). Walls are *face* paths + thickness + `grow` side (left/right of path direction).
 - `model/derived/` — generated: `geometry.json` (for Blender), `ground_floor.dxf`, `ground_floor_plan.png`, Blender outputs. Don't hand-edit.
-- `src/tirol/` — `plan.py` (load + geometry), `validate.py`, `export.py`, `render.py`, `funda.py` (pixel extraction from the Funda plan), `cli.py`.
+- `src/tirol/` — `plan.py` (load + geometry), `validate.py`, `export.py`, `render.py`, `funda.py` (pixel extraction from the Funda plan), `cli.py`,
+  `measurements.py` (site-measurement registry M01…), `apply_measurements.py`, `measure_sheet.py`, `measure_doc.py`, `fields.py`.
 - `scripts/` — `ocr_documents.py` (tesseract nld), `blender/` (bpy build + render).
 - `data/` — raw inputs (never modify): `originele_bouw_documenten/*.heic` (49 photos of the 1985 brochure/drawings),
   `funda_ground_floor.webp`, `uitbouw_documenten/` (empty so far), `context/` (inspection, energy report, tracker, earlier sketches).
@@ -26,6 +27,8 @@ AI does **not** measure by eye. Every dimension lives in `model/plan.json` with 
 ```bash
 uv run tirol all          # validate + room table + export (geometry.json, DXF) + render PNG
 uv run tirol validate
+uv run tirol apply-measurements [--dry-run]   # model/measurements.csv → plan.json (docs/measurement_plan.md)
+uv run tirol measure-docs      # regenerate measurement tables, mapping, A4 sheets (docs/measurement_sheets/)
 uv run pytest -q
 uv run python -m tirol.funda   # re-extract polygons from the Funda plan
 uv run python scripts/blender/run.py   # build .blend/.glb + renders (needs Blender)
@@ -39,6 +42,7 @@ uv run python scripts/blender/run.py   # build .blend/.glb + renders (needs Blen
 
 ## Working rules
 - Change geometry only in `plan.json`, then run `uv run tirol all` and look at the PNG.
-- When adding a site measurement, set `confidence: measured_on_site` and note the date.
+- Site measurements go into `model/measurements.csv` and are applied with `uv run tirol apply-measurements` (sets
+  `measured_on_site`, `measured_by`, log). Hand edits: set `confidence: measured_on_site` and note the date.
 - Structural changes (end wall, party wall, pier in the old rear facade, lintels) need a structural engineer.
 - Original photos have EXIF orientation: use `magick … -auto-orient` when cropping.
