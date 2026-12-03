@@ -4,13 +4,13 @@
  "title": "Owner sketch option III — long peninsula from the old shed, storage as second entrance",
  "status": "owner_sketch",
  "source_sketch": "data/schetsen/optie_3.heic",
- "description": "Intent read from the owner's sketch 'Optie III — Begane grond — schaal ca. 1:100' (brief: docs/knowledge/owner_sketches.md §2-3). (1) Functions: living stays at the street side of the house (U-sofa in the front-left against the end wall, under the front window); a desk with chair on the party-wall side between the stair and the 1985 rear wall line, a round rug in the open middle zone; the kitchen moves into the dining strip of the extension and the old shed; the dining table stands in the rear-left corner of the extension (kitchen bay) along the slanted wall; the storage becomes a second entrance / mudroom from the side path. (2) Walls: the 1985 rear wall W_rear_orig is removed (whole wall, incl. the pier: living, kitchen and dining become one space); the shed (R_kast) is opened to the kitchen by removing X_right (shed side part) and X_dining_kast (shed rear part) - the sketch continues the dotted line up to the shed's tall units; X_kast (outer shed wall), the end wall, party wall, stair, WC, meterkast and the hall partition W_entree are kept; the storage partition X_berging_kitchen and its door are kept. (3) Kitchen: one long counter from the shed westwards just garden-side of the old facade line (x 1170-5395, 4.2 m): a 3000 peninsula (library maximum) with the hob and a seating overhang towards the house (2 bar stools on the house side) plus a 1200 base run at the shed end with sink + dishwasher; working aisle 1200 to the dining-strip glazing. In the shed, along its east wall, a 1200 tall-unit column (sketch 'X X': fridge + oven) facing west, forming an L with the counter; in the shed's rear part a small technical corner (heat-pump indoor unit, assumed). (4) No wet room. (5) Storage: cabinet strip with 2 compartments (pantry cupboard + open shelving) on the kitchen side of the storage partition, east of the kept door; the storage itself becomes a mudroom (coat cabinet + bench) reached through the existing front door O_berging_front ('second entrance' triangle on the sketch). (6) Open questions: see assumptions.",
+ "description": "Intent read from the owner's sketch 'Optie III — Begane grond — schaal ca. 1:100' (brief: docs/knowledge/owner_sketches.md §2-3). (1) Functions: living stays at the street side of the house (U-sofa in the front-left against the end wall, under the front window); a desk with chair on the party-wall side between the stair and the 1985 rear wall line, a round rug in the open middle zone; the kitchen moves into the dining strip of the extension and the old shed; the dining table stands in the rear-left corner of the extension (kitchen bay) along the slanted wall; the storage becomes a second entrance / mudroom from the side path. (2) Walls: the 1985 rear wall W_rear_orig is kept with its openings (owner, 2026-12-03); the long counter sits on its line and encloses the pier; the shed (R_kast) is opened to the kitchen by removing X_right (shed side part) and X_dining_kast (shed rear part) - the sketch continues the dotted line up to the shed's tall units; X_kast (outer shed wall), the end wall, party wall, stair, WC, meterkast and the hall partition W_entree are kept; the storage partition X_berging_kitchen and its door are kept. (3) Kitchen: one long counter on the 1985 rear-wall line from the shed westwards (x 1170-5375, 4.2 m): a 3000 peninsula (library maximum) with the hob and a seating overhang towards the house (2 bar stools on the house side) plus a 1200 base run at the shed end with sink + dishwasher; working aisle 1200 to the dining-strip glazing. In the shed, along its east wall, a 1200 tall-unit column (sketch 'X X': fridge + oven) facing west, forming an L with the counter; in the shed's rear part a small technical corner (heat-pump indoor unit, assumed). (4) No wet room. (5) Storage: cabinet strip with 2 compartments (pantry cupboard + open shelving) on the kitchen side of the storage partition, east of the kept door; the storage itself becomes a mudroom (coat cabinet + bench) reached through the existing front door O_berging_front ('second entrance' triangle on the sketch). (6) Open questions: see assumptions.",
  "assumptions": [
   "All dimensions come from model/plan.json (mostly funda_indicative, +-5-10 cm) and the furniture library; item positions were computed in code from wall faces (scratchpad build script), never scaled from the photo. The sketch only gave intent; its proportions are loose (e.g. the dash-dot old-facade line is drawn ~2 m too far towards the street relative to the stair), so positions follow the brief's reading.",
-  "1985 rear wall W_rear_orig removed over the full width incl. the pier x 2600-3230 (default reading of the dash-dot line with ticks = beam above). If the owner/engineer keeps the pier, add it back as a stub; nothing in this layout stands on the pier position except the peninsula's seating side (stools at y ~8470).",
+  "1985 rear wall W_rear_orig kept with its openings (owner, 2026-12-03). The long counter sits on the wall line and encloses the pier x 2600-3230 ('the pier is in the island'). The house reaches the kitchen through O_rear_1 west of the counter (x 220-1170, 950 mm); O_rear_2 east of it is only 660 mm wide and ends at the back of the sink run.",
   "Shed: both X_right and X_dining_kast removed (dotted line on the sketch runs on to the tall units). The existing cupboard door O_kast_door disappears with X_right. X_kast (outer shed wall) kept.",
-  "Long counter: the sketch shows one ~4.5 m peninsula; the library peninsula is max 3000, so it is modelled as a 3000 peninsula (west, hob, seating overhang) + a 1200 kitchen_run (east, sink + dishwasher) on one line with the same working face. Back of the run is open to the house (needs a finished back panel). Total 4225 (x 1170-5395) instead of the brief's ≈ x 700-5200.",
-  "Sink / hob / dishwasher positions are not on the sketch (a grey patch mid-counter may be a sink or hob): chosen as sink + dishwasher at the shed end (shortest route to the shed / existing kitchen services) and hob on the peninsula.",
+  "Long counter: the sketch shows one ~4.5 m peninsula; the library peninsula is max 3000, so it is modelled as a 3000 peninsula (west, encloses the pier, hob east of the pier, seating on the house side) + a 1200 kitchen_run (east, sink + dishwasher) with the same working face (y 9280). Total 4.2 m.",
+  "Sink / hob / dishwasher positions are not on the sketch: sink + dishwasher at the shed end (shortest route to the shed / existing kitchen services), hob on the peninsula just east of the pier (the pier runs up to the ceiling, so nothing can be built on top of it).",
   "Symbol 'X' = tall cabinet/appliance column (fridge + oven), modelled as kitchen_run_tall 1200 lowered to h 2000 to fit the 2120 shed ceiling (library default 2200 does not fit).",
   "The small box with a symbol in the shed's rear corner is read as a technical corner with the heat-pump indoor unit/cylinder (hp_indoor_unit). The installer briefing currently has the HP indoor unit in the attic - this is an assumption.",
   "Cabinet strip '2 compartments': read as a pantry cupboard (wardrobe body) + open shelving, both facing the kitchen against the storage partition X_berging_kitchen, east of its door, which is kept so the mudroom connects to the kitchen.",
@@ -19,12 +19,11 @@
   "Round rug drawn on the sketch at the left in the middle zone: modelled as a 2000x2000 rug (library is rectangular). The brief mentions it 'in front of the desk'; the sketch puts it nearer the end wall.",
   "Dining table: oval with ~6-8 chairs on the sketch; modelled as dining_table_6 (w 2000), long axis along the slanted wall X_slant (rotation ~99.43), 300 walkway between the wall and the chair zone.",
   "Hall partition W_entree kept with its door; the sketch shows the hall wall partly dotted (open question below).",
-  "Ceiling heights set on the new rooms: kitchen and dining 2350 (extension; the 250 strip of the removed old facade is taken into the kitchen zone).",
+  "Ceiling heights set on the new rooms: kitchen and dining 2350 (extension).",
   "Accepted warning: work triangle hob-fridge ~2.78 m (> 2.7 guidance) because the fridge column sits in the shed beyond the counter end; moving the hob further east would cut the sink-hob prep space below 1.2 m. Hob at ~x 3290 on the peninsula, sink at ~x 4565 on the run, dishwasher at the shed end; stools at the west half of the peninsula (sketch shows them nearer the middle) so they are not directly behind the hob.",
   "Accepted warning: the 2.5-seat sofa's front zone overlaps the corner sofa's bounding box - artefact of modelling the U from two library pieces (the U's inner corner is the seat junction).",
   "Accepted warning: R_kast clear height 2120 (< 2300): the shed is used for tall units and the technical corner only, not as a living space.",
   "Modelling detail: a 5 mm joint is left between the peninsula and the run because the facing-counter check reports two end-to-end counter pieces as 'facing counters at 0 mm'.",
-  "Open question 1 (owner): Is the 1985 rear wall removed completely, or does the pier x 2600-3230 stay?",
   "Open question 2 (owner): Is the counter one continuous 4.2-4.5 m peninsula (custom), and where do sink and hob go?",
   "Open question 3 (owner): The box with a symbol in the shed: heat-pump indoor unit / technical space, or something else (e.g. washer/dryer)?",
   "Open question 4 (owner): The triangle at the storage front: the existing side door used as a daily second entrance (mudroom), and bike storage there?",
@@ -34,14 +33,13 @@
   "Open question 8 (owner): Ground-floor bathroom (budgeted) is not in this option - dropped?"
  ],
  "structural_notes": [
-  "W_rear_orig (1985 rear wall) removed over the full width incl. the pier x 2600-3230: it carries the facade and floor edge above; steel beam + bearings on the end wall and party wall -> structural engineer.",
+  "W_rear_orig (1985 rear wall) kept: openings, lintels and the pier x 2600-3230 unchanged. The counter is built around the pier: no fixing/chasing into the pier without the engineer.",
   "X_right and X_dining_kast (shed walls towards the dining strip, ~1995 extension) removed: check whether they carry the shed/extension roof (lintel or beam needed) -> structural engineer + extension drawings.",
   "Storage front door used as a second entrance: check the opening against the extension drawings and the permit (vergunning) of the ~1995 extension; no structural change if the existing door is used as is.",
   "Long counter and tall column are fixed to the floor: keep them out of the underfloor-heating loops (pipe-free zones); the counter's back panel stands free on the house side.",
   "Desk against the load-bearing party wall: no fixing/chasing problem (no pipes in the party wall)."
  ],
  "walls_remove": [
-  "W_rear_orig",
   "X_right",
   "X_dining_kast"
  ],
@@ -51,20 +49,12 @@
  "rooms_add": [
   {
    "id": "R_kitchen",
-   "name_en": "Kitchen (dining strip + old facade line, open to living)",
+   "name_en": "Kitchen (extension strip, counter on the 1985 rear-wall line)",
    "zone": "kitchen",
    "ceiling_height": 2350,
    "polygon": [
     [
-     0,
-     8400
-    ],
-    [
-     5200,
-     8400
-    ],
-    [
-     5200,
+     650,
      8650
     ],
     [
@@ -86,14 +76,6 @@
     [
      650,
      10820
-    ],
-    [
-     650,
-     8650
-    ],
-    [
-     0,
-     8650
     ]
    ]
   },
@@ -179,50 +161,56 @@
   {
    "id": "K_run",
    "type": "kitchen_run",
-   "x": 4795.0,
-   "y": 9310.0,
+   "x": 4775.0,
+   "y": 8970.0,
    "rotation": 180,
    "w": 1200,
    "features": [
     {
-     "role": "dishwasher",
+     "role": "sink",
      "offset": 300
     },
     {
-     "role": "sink",
+     "role": "dishwasher",
      "offset": 850
     }
    ],
-   "note": "East part of the long counter (the library peninsula max is 3000). Sink + dishwasher next to the shed; back side open to the house (end panel / back panel)."
+   "note": "East part of the long counter (library peninsula max 3000), x 4175-5375, back against the end of the 1985 rear wall / party wall (y 8650): sink at the shed end, dishwasher next to it."
   },
   {
    "id": "K_peninsula",
    "type": "kitchen_peninsula",
-   "x": 2690.0,
-   "y": 9170.0,
+   "x": 2670.0,
+   "y": 8830.0,
    "rotation": 180,
    "w": 3000,
    "features": [
     {
      "role": "hob",
-     "offset": 900
+     "offset": 600
     }
    ],
-   "note": "West part of the long counter, working side to the garden, seating overhang on the house side (stools)."
+   "note": "West part of the long counter, ON the 1985 rear-wall line (x 1170-4170, y 8380-9280): it encloses the pier x 2600-3230 (owner, 2026-12-03: 'the pier is in the island'); the pier stays full height and is cladded into the counter, so the hob sits east of it. Working side to the garden, seating overhang on the house side.",
+   "encloses": [
+    "W_rear_orig"
+   ],
+   "room": "R_kitchen"
   },
   {
    "id": "K_stool_1",
    "type": "bar_stool",
    "x": 2390,
-   "y": 8510.0,
-   "rotation": 0
+   "y": 8180.0,
+   "rotation": 0,
+   "note": "Bar stool on the house side of the counter (in the living room, in front of the opening)."
   },
   {
    "id": "K_stool_2",
    "type": "bar_stool",
    "x": 1790,
-   "y": 8510.0,
-   "rotation": 0
+   "y": 8180.0,
+   "rotation": 0,
+   "note": "Bar stool on the house side of the counter (in the living room, in front of the opening)."
   },
   {
    "id": "K_tall",

@@ -215,6 +215,22 @@ class Ctx:
     def hard_bodies_except(self, *ids: str) -> BaseGeometry:
         return unary_union([it.footprint for it in self.hard_floor_items if it.id not in ids])
 
+    def enclosed_walls(self, it: PlacedItem) -> BaseGeometry:
+        """Solids of the walls ``it`` is built around on purpose (``encloses``)."""
+        return unary_union([self.wall_solids[w] for w in it.spec.encloses if w in self.wall_solids])
+
+    def blocking_walls(self, it: PlacedItem) -> BaseGeometry:
+        """Walls that block ``it``'s clearances: an enclosed wall blocks only where it has no floor-level opening."""
+        if not it.spec.encloses:
+            return self.walls_union
+        others = unary_union([ws for wid, ws in self.wall_solids.items() if wid not in it.spec.encloses])
+        return unary_union([others, self.enclosed_walls(it).difference(self.enclosed_gaps(it))])
+
+    def enclosed_gaps(self, it: PlacedItem) -> BaseGeometry:
+        """Floor-level openings in the walls ``it`` encloses: walkable floor between the rooms on both sides."""
+        return unary_union([d.box for d in self.passable if d.wall["id"] in it.spec.encloses
+                            and float(d.opening.get("sill", 0)) <= 0])  # fmt: skip
+
     def free_floor(self, area: BaseGeometry | None = None) -> BaseGeometry:
         base = self.rooms_union if area is None else area
         return base.difference(self.walls_union).difference(self.hard_bodies)

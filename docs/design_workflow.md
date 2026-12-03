@@ -57,7 +57,9 @@ variant.
    puts each item's back 10 mm off a face (`centre = face point + inward normal * (depth/2 + 10)`), with the
    rotation from the inward normal (see the cheat sheet). Use library sizes only (`w` only for resizable types,
    within `min_w..max_w`). For runs/islands, give `features` (sink/hob/fridge/dishwasher/oven offsets from the
-   item's local left end).
+   item's local left end). An item built around part of a wall on purpose (an island around the pier of the 1985 rear
+   wall) lists that wall in `encloses`: the overlap is then info, and the wall's floor-level openings count as floor
+   for its clearances. Keep sinks/hobs off the enclosed part (the pier runs up to the ceiling).
 6. Optional: `camera` (`location`/`target` in mm, eye height ~1600, `lens` 16–18) for the Blender eye-level view,
    and `floor_buildup` if the UFH is not milled into the existing screed.
 7. `uv run tirol check-variant <name>` — fix every **error**; read every warning.

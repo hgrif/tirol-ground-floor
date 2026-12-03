@@ -144,6 +144,9 @@ class ItemSpec(_Strict):
     h: float | None = None
     room: str | None = None  # None -> detected from the position
     features: list[Feature] = []
+    # walls this item is built around on purpose (e.g. an island that encloses a pier): overlap with them is
+    # reported as info instead of an error, and their floor-level openings do not block its clearances
+    encloses: list[str] = []
     label: str | None = None
     note: str = ""
 

@@ -35,8 +35,11 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 
 ## 3. Per option
 ### Option I
-- Kitchen island **parallel** to the 1985 rear wall, in the extension just behind it (x ≈ 0–4400 *(?)*), 2 stools on the
-  living-room side; **tall cabinets** at both ends **[owner]**.
+- Kitchen island **parallel** to the 1985 rear wall, 2 stools; **tall cabinets** at both ends **[owner]**. With the wall kept,
+  the strip behind it (2170 mm) is too shallow for an island + clearances (≈ 3200 mm), so the island sits just past the end
+  of the end wall, over the bay in front of the storage, and people **walk around the end-wall pier** **[owner]**.
+  The owner suggested a ~0.5 m smaller storage; checked in code, it is not needed (the end wall, not the storage, limits
+  the island; the bay already gives the stools 1000 mm), so the storage keeps its size (variant `optie_1`).
 - Old shed: cabinet strips along its rear wall + a tall unit column along its party-wall side.
 - Column of **X tall cabinets** along the slanted wall, just garden-side of the storage partition.
 - Storage kept as a closed room; the area there is **a place to sit or a desk** (to decide) **[owner]**.
@@ -45,7 +48,8 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 - Living: L-sofa + armchair + round rug.
 
 ### Option II
-- Kitchen island **perpendicular** to the 1985 rear wall (along y), 2 stools.
+- Kitchen island **perpendicular** to the 1985 rear wall (along y), 2 stools; **the pier is inside the island** **[owner]**:
+  the island runs through the wall line, the openings on both sides stay walkable.
 - Old shed becomes a **walk-in pantry** (U of shelves, open towards the kitchen).
 - **Kitchen run along the party wall from the pantry to the stair** **[owner]**, with X tall cabinets.
 - Storage partition rebuilt as a **cabinet wall** facing the kitchen; **wider opening from the living room into the storage
@@ -53,7 +57,8 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 - Living: L-sofa on a large rug; 8-seat dining table + round plant/side table in the far corner.
 
 ### Option III
-- Long **peninsula counter** from the shed westwards, 2 stools on the house side.
+- Long **peninsula counter** from the shed westwards, 2 stools on the house side; **the pier is inside the counter**
+  **[owner]**: the counter sits on the 1985 rear-wall line; the house reaches the kitchen through the left opening.
 - Old shed: **tall cabinets** (box + X X column), forming an L with the peninsula; **dead space behind them** **[owner]**.
 - Storage: cabinet strip towards the kitchen like II; second entrance (as in all options).
 - **Under-stair cupboard removed** **[owner]**; desk with chair on the party-wall side between the stair and the 1985 rear
@@ -76,7 +81,7 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 ## 4. Comparison
 | | I | II | III | IV |
 |---|---|---|---|---|
-| Kitchen | island ∥ rear facade | island ⟂ + party-wall run | peninsula from shed | run on slanted wall + island |
+| Kitchen | island ∥ 1985 rear wall | island ⟂ + party-wall run | peninsula from shed | run on slanted wall + island |
 | Old shed | cabinets + tall unit | walk-in pantry | tall cabinets (dead space behind) | open: cabinets or pantry |
 | Storage | kept; seat or desk | cabinet wall + opening from living | cabinet wall | kept |
 | End-wall opening | no | **yes (wide)** | no | no *(?)* |
@@ -97,9 +102,8 @@ Figure: `docs/figures/question_hall_wall_and_pier.png` (current plan + the same 
 1. **Hall wall** (`W_entree`, x ≈ 2990, y ≈ 1150–2700: between the living room and the hall, with the living-room door):
    kept as it is, or changed? In the sketches the line next to the WC block (where the TV is) seems to continue further
    towards the garden *(?)*.
-2. **Column / pier:** the 1985 rear wall has two openings with a pier between them (x 2600–3230, `plan.json` from the 1985
-   drawing). The owner thinks "the column has been removed": already gone today (→ `plan.json` must change, measure on site),
-   or to be removed in option IV (→ structural engineer)?
+2. **Column / pier in option IV:** the pier (x 2600–3230) exists and is built into the island in options II and III
+   **[owner]**. Which column option IV removes (→ structural engineer) is still open; measure the pier on site (M30–M33).
 3. **Under-stair cupboard:** removed in I and III, kept in II, open in IV; a free choice that can be changed for all options
    **[owner]**.
 4. Kitchen symbols (∷, |||, ‡) and the kitchen layout: later, with furniture **[owner]**.
