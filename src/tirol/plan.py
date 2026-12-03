@@ -37,6 +37,14 @@ class Plan:
     def fixtures(self) -> list[dict]:
         return self.raw.get("fixtures", [])
 
+    @property
+    def roof_features(self) -> list[dict]:
+        return self.raw.get("roof_features", [])
+
+    @property
+    def drainage(self) -> list[dict]:
+        return self.raw.get("drainage", [])
+
     def wall(self, wall_id: str) -> dict:
         return next(w for w in self.walls if w["id"] == wall_id)
 
