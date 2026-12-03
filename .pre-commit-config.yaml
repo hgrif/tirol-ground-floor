@@ -1,0 +1,56 @@
+# Local-first pre-commit hooks backed by the project's uv/.venv environment.
+# Works offline from both the main checkout and git worktrees.
+#
+# Install once:  pre-commit install
+# Run manually:  pre-commit run --all-files
+# Full local CI: uv run tirol ci
+default_stages: [pre-commit]
+
+repos:
+  - repo: local
+    hooks:
+      - id: repo-hygiene
+        name: repo hygiene (JSON/TOML/YAML, merge markers, file sizes)
+        entry: python3 scripts/run_in_venv.py python -m tirol.ci --hygiene
+        language: system
+        pass_filenames: true
+
+      - id: raw-data-guard
+        name: protect raw inputs in data/
+        entry: python3 scripts/run_in_venv.py python -m tirol.ci --raw-data-guard
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: ruff-lint
+        name: ruff lint
+        entry: python3 scripts/run_in_venv.py ruff check
+        language: system
+        types_or: [python, pyi]
+
+      - id: ruff-format
+        name: ruff format check
+        entry: python3 scripts/run_in_venv.py ruff format --check
+        language: system
+        types_or: [python, pyi]
+
+      - id: tirol-validate
+        name: validate model/plan.json
+        entry: python3 scripts/run_in_venv.py python -m tirol.cli validate
+        language: system
+        pass_filenames: false
+        files: ^(model/plan\.json|src/tirol/)
+
+      - id: tirol-check-derived
+        name: verify derived geometry, reports & variant schema
+        entry: python3 scripts/run_in_venv.py python -m tirol.cli check-derived
+        language: system
+        pass_filenames: false
+        files: ^(model/|src/tirol/)
+
+      - id: pytest
+        name: pytest suite
+        entry: python3 scripts/run_in_venv.py python -m pytest -q
+        language: system
+        pass_filenames: false
+        files: ^(src/|tests/|model/|pyproject\.toml)

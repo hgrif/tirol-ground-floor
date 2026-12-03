@@ -6,9 +6,17 @@ Measurements:  apply-measurements [--csv PATH] [--dry-run] [--force]
                measurement-template [--force]
 Variants:      variants                      list model/variants/*.json
                check-variant <name>          apply + validate + design checks -> report (exit 1 on errors)
-               render-variant <name>         check + geometry.json + plan.png (model/derived/variants/<name>/)
+               render-variant <name>         check + geometry.json + <name>.dxf + plan.png (model/derived/variants/<name>/)
                variant-all                   render-variant for every variant
                variant-schema                write model/variants/variant.schema.json
+Styles:        styles                        list model/styles/*.json
+               style-palette <dir> [--name N] extract Lab pixel palette + moodboard PNG from inspiration images
+               style-validate <name>         validate a style profile + check any referenced GLB assets
+               style-schema                  write model/styles/style.schema.json
+CAD & All:     cad [options]                 LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM (.FCStd/.step/.ifc/SVG) in parallel
+               render-all [options]          Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
+CI:            check-derived                 verify model/derived/ geometry, reports, and variant schema are in sync
+               ci                            run full local CI (hygiene, ruff, derived sync, pytest)
 """
 
 from __future__ import annotations
@@ -60,11 +68,16 @@ def run_variant(name: str, render_outputs: bool) -> bool:
     out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text(text + "\n")
     if render_outputs:
+        from tirol.cad.dxf import export_variant_dxf
         from tirol.design.render_plan import render_variant_plan
 
         geo = export_variant_geometry(av)
+        dxf = export_variant_dxf(av)
         png = render_variant_plan(av, report)
-        print(f"render: {geo.relative_to(ROOT)}, {png.relative_to(ROOT)}, {(out / 'report.md').relative_to(ROOT)}")
+        print(
+            f"render: {geo.relative_to(ROOT)}, {dxf.relative_to(ROOT)}, {png.relative_to(ROOT)}, "
+            f"{(out / 'report.md').relative_to(ROOT)}"
+        )
     return report.ok
 
 
@@ -90,6 +103,20 @@ def main() -> None:
 
         build_all()
         return
+    if cmd in ("cad", "render-all"):
+        from tirol.cad.parallel import ALL_BACKENDS, CAD_BACKENDS
+        from tirol.cad.parallel import main as parallel_main
+
+        rc = parallel_main(args[1:], default_backends=CAD_BACKENDS if cmd == "cad" else ALL_BACKENDS)
+        raise SystemExit(rc)
+    if cmd == "check-derived":
+        from tirol.ci import main as ci_main
+
+        raise SystemExit(ci_main(["--derived"]))
+    if cmd == "ci":
+        from tirol.ci import main as ci_main
+
+        raise SystemExit(ci_main(args[1:]))
     from tirol.design.apply import VARIANTS_DIR, list_variants
 
     if cmd == "variants":
@@ -109,6 +136,57 @@ def main() -> None:
         p = VARIANTS_DIR / "variant.schema.json"
         p.write_text(json.dumps(json_schema(), indent=1) + "\n")
         print(f"wrote {p.relative_to(ROOT)}")
+    elif cmd == "styles":
+        from tirol.style import list_styles
+
+        print("\n".join(list_styles()) or "(no style profiles in model/styles/)")
+    elif cmd == "style-schema":
+        from tirol.style import STYLES_DIR, style_json_schema
+
+        STYLES_DIR.mkdir(parents=True, exist_ok=True)
+        p = STYLES_DIR / "style.schema.json"
+        p.write_text(json.dumps(style_json_schema(), indent=1) + "\n")
+        print(f"wrote {p.relative_to(ROOT)}")
+    elif cmd == "style-validate":
+        from tirol.style import list_styles, load_style
+
+        if len(args) < 2:
+            raise SystemExit(f"usage: tirol style-validate <name>   (available: {', '.join(list_styles())})")
+        s = load_style(args[1])
+        missing_assets = [f"{k} -> {a.glb}" for k, a in s.furniture_assets.items() if not (ROOT / a.glb).exists()]
+        print(
+            f"style {s.name}: OK ({len(s.palette)} swatches, {len(s.materials)} materials, {len(s.furniture_assets)} GLB bindings)"
+        )
+        if missing_assets:
+            print("WARNING missing GLB assets (will fall back to procedural meshes):")
+            for m in missing_assets:
+                print(f"  - {m}")
+    elif cmd == "style-palette":
+        from pathlib import Path
+
+        from tirol.style.extract import extract_palette
+
+        if len(args) < 2:
+            raise SystemExit("usage: tirol style-palette <image_dir> [--name <profile_name>] [--k 10]")
+        img_dir = Path(args[1])
+        name = img_dir.name
+        k_global = 10
+        i = 2
+        while i < len(args):
+            if args[i] == "--name" and i + 1 < len(args):
+                name = args[i + 1]
+                i += 2
+            elif args[i] == "--k" and i + 1 < len(args):
+                k_global = int(args[i + 1])
+                i += 2
+            else:
+                i += 1
+        summary = extract_palette(img_dir, name=name, k_global=k_global)
+        print(f"extracted palette from {summary['image_count']} images -> {summary['figure']}")
+        for sw in summary["global_palette"]:
+            print(
+                f"  {sw['hex']}  {sw['pixel_share'] * 100:5.1f}%  ({sw['image_count']}/{summary['image_count']} imgs)  {sw['role']:<8} {sw['name']}"
+            )
     else:
         raise SystemExit(__doc__)
 

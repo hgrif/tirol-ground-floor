@@ -1,0 +1,354 @@
+"""Procedural PBR material library for Blender styled renders & conditioning passes (Blender 5.x, bpy/stdlib only).
+
+All colours are converted from sRGB #RRGGBB hex to linear RGB so they render accurately under Blender's AgX transform.
+"""
+
+from __future__ import annotations
+
+import bpy
+
+
+def srgb_to_linear(c: float) -> float:
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def hex_to_linear(hex_color: str) -> tuple[float, float, float]:
+    h = hex_color.strip().lstrip("#")
+    r, g, b = int(h[0:2], 16) / 255.0, int(h[2:4], 16) / 255.0, int(h[4:6], 16) / 255.0
+    return (srgb_to_linear(r), srgb_to_linear(g), srgb_to_linear(b))
+
+
+def _mix_rgba(nt, fac_sock, col_a, col_b):
+    """Version-safe RGBA mix node for Blender 4.x / 5.x (`ShaderNodeMix` with data_type='RGBA')."""
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    a_sock = next(i for i in mix.inputs if i.name == "A" and i.type == "RGBA")
+    b_sock = next(i for i in mix.inputs if i.name == "B" and i.type == "RGBA")
+    out_sock = next(o for o in mix.outputs if o.name == "Result" and o.type == "RGBA")
+    a_sock.default_value = (*col_a, 1.0)
+    b_sock.default_value = (*col_b, 1.0)
+    if fac_sock is not None:
+        nt.links.new(fac_sock, mix.inputs["Factor"])
+    return mix, out_sock
+
+
+def _add_bump(nt, bsdf, height_sock, strength: float, distance: float = 0.015) -> None:
+    if strength <= 0.0:
+        return
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = strength
+    bump.inputs["Distance"].default_value = distance
+    nt.links.new(height_sock, bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+
+
+def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
+    """Create a procedural Principled BSDF material from a StyleProfile MaterialSpec dict."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+
+    c1 = hex_to_linear(spec.get("color", "#D8CEC0"))
+    c2 = (
+        hex_to_linear(spec["secondary_color"]) if spec.get("secondary_color") else tuple(max(0.0, c * 0.88) for c in c1)
+    )
+    rough = float(spec.get("roughness", 0.65))
+    metal = float(spec.get("metallic", 0.0))
+    pattern = spec.get("pattern", "solid")
+    scale = float(spec.get("scale", 1.0))
+    bump_s = float(spec.get("bump_strength", 0.06))
+
+    m.diffuse_color = (*c1, 1.0)
+    bsdf.inputs["Base Color"].default_value = (*c1, 1.0)
+    bsdf.inputs["Roughness"].default_value = rough
+    bsdf.inputs["Metallic"].default_value = metal
+
+    if pattern == "solid":
+        if bump_s > 0.02:
+            coord = nt.nodes.new("ShaderNodeTexCoord")
+            noise = nt.nodes.new("ShaderNodeTexNoise")
+            noise.inputs["Scale"].default_value = 18.0 * scale
+            noise.inputs["Detail"].default_value = 5.0
+            nt.links.new(coord.outputs["Object"], noise.inputs["Vector"])
+            _add_bump(nt, bsdf, noise.outputs["Fac"], bump_s * 0.4, 0.005)
+        return m
+
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    mapping = nt.nodes.new("ShaderNodeMapping")
+    nt.links.new(coord.outputs["Object"], mapping.inputs["Vector"])
+
+    if pattern in ("microcement", "limewash"):
+        # Multi-scale trowel / plaster clouding + subtle roughness variation
+        n_big = nt.nodes.new("ShaderNodeTexNoise")
+        n_big.inputs["Scale"].default_value = (1.4 if pattern == "microcement" else 2.2) * scale
+        n_big.inputs["Detail"].default_value = 8.0
+        n_big.inputs["Roughness"].default_value = 0.65
+        nt.links.new(mapping.outputs["Vector"], n_big.inputs["Vector"])
+
+        _, col_out = _mix_rgba(nt, n_big.outputs["Fac"], c1, c2)
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["To Min"].default_value = max(0.05, rough - 0.08)
+        mr.inputs["To Max"].default_value = min(0.98, rough + 0.08)
+        nt.links.new(n_big.outputs["Fac"], mr.inputs["Value"])
+        nt.links.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
+        _add_bump(nt, bsdf, n_big.outputs["Fac"], bump_s, 0.008)
+
+    elif pattern in ("oak_plank", "oak_herringbone"):
+        # Stretched wood grain along X + plank seam variation
+        mapping.inputs["Scale"].default_value = (0.7 * scale, 5.5 * scale, 1.0 * scale)
+        wave = nt.nodes.new("ShaderNodeTexWave")
+        wave.wave_type = "BANDS"
+        wave.bands_direction = "Y"
+        wave.inputs["Scale"].default_value = 2.6
+        wave.inputs["Distortion"].default_value = 4.5
+        wave.inputs["Detail"].default_value = 5.0
+        nt.links.new(mapping.outputs["Vector"], wave.inputs["Vector"])
+
+        brick = nt.nodes.new("ShaderNodeTexBrick")
+        brick.offset = 0.5
+        brick.inputs["Scale"].default_value = (3.5 if pattern == "oak_herringbone" else 2.2) * scale
+        brick.inputs["Mortar Size"].default_value = 0.008
+        brick.inputs["Mortar Smooth"].default_value = 0.2
+        brick.inputs["Brick Width"].default_value = 0.65 if pattern == "oak_herringbone" else 1.4
+        brick.inputs["Row Height"].default_value = 0.16
+        # Rotate brick coords 45 deg for herringbone feel
+        bmap = nt.nodes.new("ShaderNodeMapping")
+        if pattern == "oak_herringbone":
+            bmap.inputs["Rotation"].default_value = (0.0, 0.0, 0.7854)
+        nt.links.new(coord.outputs["Object"], bmap.inputs["Vector"])
+        nt.links.new(bmap.outputs["Vector"], brick.inputs["Vector"])
+
+        _, grain_col = _mix_rgba(nt, wave.outputs["Fac"], c1, c2)
+        dark_seam = tuple(c * 0.82 for c in c2)
+        mix_seam = nt.nodes.new("ShaderNodeMix")
+        mix_seam.data_type = "RGBA"
+        a_s = next(i for i in mix_seam.inputs if i.name == "A" and i.type == "RGBA")
+        b_s = next(i for i in mix_seam.inputs if i.name == "B" and i.type == "RGBA")
+        out_s = next(o for o in mix_seam.outputs if o.name == "Result" and o.type == "RGBA")
+        nt.links.new(brick.outputs["Fac"], mix_seam.inputs["Factor"])
+        nt.links.new(grain_col, a_s)
+        b_s.default_value = (*dark_seam, 1.0)
+        nt.links.new(out_s, bsdf.inputs["Base Color"])
+        _add_bump(nt, bsdf, wave.outputs["Fac"], bump_s, 0.01)
+
+    elif pattern == "fluted_wood":
+        # Vertical slatted / ribbed oak cladding
+        wave = nt.nodes.new("ShaderNodeTexWave")
+        wave.wave_type = "BANDS"
+        wave.bands_direction = "X"
+        wave.wave_profile = "SIN"
+        wave.inputs["Scale"].default_value = 12.0 * scale
+        wave.inputs["Distortion"].default_value = 0.4
+        nt.links.new(mapping.outputs["Vector"], wave.inputs["Vector"])
+        _, col_out = _mix_rgba(nt, wave.outputs["Fac"], c2, c1)
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        _add_bump(nt, bsdf, wave.outputs["Fac"], max(bump_s, 0.25), 0.018)
+
+    elif pattern == "veined_stone":
+        wave = nt.nodes.new("ShaderNodeTexWave")
+        wave.wave_type = "BANDS"
+        wave.bands_direction = "DIAGONAL"
+        wave.inputs["Scale"].default_value = 1.6 * scale
+        wave.inputs["Distortion"].default_value = 7.5
+        wave.inputs["Detail"].default_value = 6.0
+        nt.links.new(mapping.outputs["Vector"], wave.inputs["Vector"])
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position = 0.72
+        ramp.color_ramp.elements[0].color = (*c1, 1.0)
+        ramp.color_ramp.elements[1].position = 0.96
+        ramp.color_ramp.elements[1].color = (*c2, 1.0)
+        nt.links.new(wave.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+        _add_bump(nt, bsdf, wave.outputs["Fac"], bump_s * 0.5, 0.004)
+
+    elif pattern == "terrazzo":
+        vor = nt.nodes.new("ShaderNodeTexVoronoi")
+        vor.feature = "F1"
+        vor.inputs["Scale"].default_value = 28.0 * scale
+        nt.links.new(mapping.outputs["Vector"], vor.inputs["Vector"])
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.interpolation = "CONSTANT"
+        ramp.color_ramp.elements[0].position = 0.0
+        ramp.color_ramp.elements[0].color = (*c2, 1.0)
+        ramp.color_ramp.elements[1].position = 0.24
+        ramp.color_ramp.elements[1].color = (*c1, 1.0)
+        nt.links.new(vor.outputs["Distance"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+        _add_bump(nt, bsdf, vor.outputs["Distance"], bump_s * 0.4, 0.004)
+
+    elif pattern == "boucle":
+        noise = nt.nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = 42.0 * scale
+        noise.inputs["Detail"].default_value = 10.0
+        noise.inputs["Roughness"].default_value = 0.75
+        nt.links.new(mapping.outputs["Vector"], noise.inputs["Vector"])
+        _, col_out = _mix_rgba(nt, noise.outputs["Fac"], c1, c2)
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        _add_bump(nt, bsdf, noise.outputs["Fac"], max(bump_s, 0.14), 0.012)
+
+    elif pattern == "brushed_metal":
+        mapping.inputs["Scale"].default_value = (1.0, 25.0, 1.0)
+        noise = nt.nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = 14.0 * scale
+        nt.links.new(mapping.outputs["Vector"], noise.inputs["Vector"])
+        bsdf.inputs["Metallic"].default_value = max(metal, 0.85)
+        _add_bump(nt, bsdf, noise.outputs["Fac"], 0.03, 0.003)
+
+    elif pattern == "glass":
+        return architectural_glass(name)
+
+    return m
+
+
+def architectural_glass(name: str = "styled_glass") -> bpy.types.Material:
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    m.diffuse_color = (0.75, 0.86, 0.92, 0.22)
+    bsdf = m.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (0.82, 0.90, 0.94, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.03
+    bsdf.inputs["IOR"].default_value = 1.48
+    bsdf.inputs["Alpha"].default_value = 0.18
+    if "Transmission Weight" in bsdf.inputs:
+        bsdf.inputs["Transmission Weight"].default_value = 0.82
+    if hasattr(m, "surface_render_method"):
+        m.surface_render_method = "BLENDED"
+    return m
+
+
+def warm_emission(name: str = "styled_bulb", strength: float = 12.0) -> bpy.types.Material:
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (1.0, 0.92, 0.78, 1.0)
+    if "Emission Color" in bsdf.inputs:
+        bsdf.inputs["Emission Color"].default_value = (1.0, 0.84, 0.62, 1.0)
+        bsdf.inputs["Emission Strength"].default_value = strength
+    return m
+
+
+def art_canvas(name: str, primary_hex: str, secondary_hex: str, bg_hex: str = "#F3EFE8") -> bpy.types.Material:
+    """Playful modern geometric artwork material for wall_art items."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    bsdf.inputs["Roughness"].default_value = 0.85
+
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    vor = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor.inputs["Scale"].default_value = 3.2
+    nt.links.new(coord.outputs["Generated"], vor.inputs["Vector"])
+
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.interpolation = "CONSTANT"
+    c_bg = hex_to_linear(bg_hex)
+    c_p = hex_to_linear(primary_hex)
+    c_s = hex_to_linear(secondary_hex)
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[0].color = (*c_p, 1.0)
+    e1 = ramp.color_ramp.elements.new(0.35)
+    e1.color = (*c_s, 1.0)
+    ramp.color_ramp.elements[-1].position = 0.62
+    ramp.color_ramp.elements[-1].color = (*c_bg, 1.0)
+    nt.links.new(vor.outputs["Distance"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    return m
+
+
+def build_style_palette(style: dict) -> dict[str, bpy.types.Material]:
+    """Build all named Blender materials from a loaded StyleProfile JSON dict."""
+    mats_spec = style.get("materials", {})
+    defaults = {
+        "floor": {"color": "#D8CEC0", "pattern": "microcement", "roughness": 0.42},
+        "walls": {"color": "#F3EFE8", "pattern": "limewash", "roughness": 0.88},
+        "ceiling": {"color": "#FAF8F4", "pattern": "solid", "roughness": 0.92},
+        "window_frames": {"color": "#343331", "pattern": "solid", "roughness": 0.45, "metallic": 0.15},
+        "baseboards": {"color": "#EFEAE1", "pattern": "solid", "roughness": 0.55},
+        "kitchen_fronts": {"color": "#7D8B74", "pattern": "solid", "roughness": 0.48},
+        "kitchen_island_fronts": {"color": "#C29B6C", "pattern": "fluted_wood", "roughness": 0.52},
+        "kitchen_worktop": {"color": "#F0ECE4", "pattern": "veined_stone", "roughness": 0.28},
+        "sofa_fabric": {"color": "#E2DBD0", "pattern": "boucle", "roughness": 0.94},
+        "dining_wood": {"color": "#C29B6C", "pattern": "oak_plank", "roughness": 0.48},
+        "dining_chairs": {"color": "#3C3A37", "pattern": "solid", "roughness": 0.60},
+        "rug": {"color": "#EAE2D3", "pattern": "boucle", "roughness": 0.96},
+        "stair": {"color": "#BC9668", "pattern": "oak_plank", "roughness": 0.50},
+        "storage_fronts": {"color": "#E8E2D7", "pattern": "solid", "roughness": 0.55},
+        "accent_primary": {"color": "#C86D51", "pattern": "boucle", "roughness": 0.85},
+        "accent_secondary": {"color": "#D9A441", "pattern": "solid", "roughness": 0.78},
+        "metal_hardware": {"color": "#383430", "pattern": "brushed_metal", "roughness": 0.30, "metallic": 0.85},
+        "foliage": {"color": "#55714A", "pattern": "solid", "roughness": 0.65},
+    }
+    out: dict[str, bpy.types.Material] = {}
+    for key, dspec in defaults.items():
+        merged = {**dspec, **mats_spec.get(key, {})}
+        out[key] = build_pbr_material(f"style_{key}", merged)
+    # Extra built-ins
+    out["glass"] = architectural_glass("style_glass")
+    out["ceramic_white"] = build_pbr_material("style_ceramic_white", {"color": "#F7F6F2", "roughness": 0.22})
+    out["hob_glass"] = build_pbr_material("style_hob_glass", {"color": "#18181A", "roughness": 0.08, "metallic": 0.1})
+    out["screen_dark"] = build_pbr_material("style_screen_dark", {"color": "#141517", "roughness": 0.14})
+    out["bulb_glow"] = warm_emission("style_bulb_glow", strength=10.0)
+    out["soil"] = build_pbr_material("style_soil", {"color": "#4A3A2B", "roughness": 0.95})
+    out["terrace"] = build_pbr_material(
+        "style_terrace", {"color": "#B8B0A2", "secondary_color": "#A39B8D", "pattern": "microcement", "roughness": 0.85}
+    )
+    out["garden_green"] = build_pbr_material(
+        "style_garden_green", {"color": "#5C7847", "secondary_color": "#476035", "pattern": "boucle", "roughness": 0.9}
+    )
+    out["art"] = art_canvas(
+        "style_art",
+        mats_spec.get("accent_primary", defaults["accent_primary"])["color"],
+        mats_spec.get("accent_secondary", defaults["accent_secondary"])["color"],
+        mats_spec.get("walls", defaults["walls"])["color"],
+    )
+    return out
+
+
+# --------------------------------------------------------------------------- conditioning pass override materials
+def clay_override_material() -> bpy.types.Material:
+    m = bpy.data.materials.new("_pass_clay")
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (0.78, 0.77, 0.75, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.82
+    return m
+
+
+def depth_override_material(near_m: float = 0.4, far_m: float = 13.0) -> bpy.types.Material:
+    """Camera-space normalized depth shader (bright = close, dark = far) for Depth ControlNet / Flux Depth."""
+    m = bpy.data.materials.new("_pass_depth")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    cam = nt.nodes.new("ShaderNodeCameraData")
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.clamp = True
+    mr.inputs["From Min"].default_value = near_m
+    mr.inputs["From Max"].default_value = far_m
+    mr.inputs["To Min"].default_value = 1.0
+    mr.inputs["To Max"].default_value = 0.0
+    nt.links.new(cam.outputs["View Z Depth"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], em.inputs["Color"])
+    nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
+    return m
+
+
+def white_emission_material() -> bpy.types.Material:
+    """Flat white background material for crisp black-on-white Freestyle edge/lineart passes."""
+    m = bpy.data.materials.new("_pass_edges_bg")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+    em.inputs["Strength"].default_value = 1.0
+    nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
+    return m

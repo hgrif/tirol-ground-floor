@@ -1,0 +1,214 @@
+"""Layer-2 AI mood-render prompt builder and side-by-side comparison sheet compositors.
+
+Remember the project rule: AI mood renders explore atmosphere, materials, and lighting ONLY.
+Dimensions, clearances, wall positions, and furniture sizes always come from model/plan.json + Blender.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+from tirol.style.model import StyleProfile
+
+DISCLAIMER = (
+    "AI mood render = atmosphere & material inspiration only. "
+    "All dimensions, clearances & structure come from model/plan.json and Blender."
+)
+
+
+def _load_font(size: int):
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
+
+
+def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str = "eye_level") -> str:
+    """Build a deterministic architectural-preserving mood-render prompt from variant geometry + StyleProfile."""
+    vinfo = variant_geo.get("variant") or {}
+    vtitle = vinfo.get("title", vinfo.get("name", "Tirol 104 ground floor"))
+    rooms = ", ".join(f"{r['name']} (ceiling {r['ceiling_height'] / 1000:.2f} m)" for r in variant_geo.get("rooms", []))
+    items = variant_geo.get("items", [])
+    item_summary = ", ".join(sorted({it.get("name", it.get("type", "")) for it in items})[:14])
+
+    palette_str = ", ".join(f"{s.name} ({s.hex})" for s in style.palette[:8]) if style.palette else ""
+    mat_lines = []
+    for key in (
+        "floor",
+        "walls",
+        "kitchen_fronts",
+        "kitchen_island_fronts",
+        "kitchen_worktop",
+        "sofa_fabric",
+        "dining_wood",
+        "accent_primary",
+        "accent_secondary",
+    ):
+        m = style.materials.get(key)
+        if m:
+            desc = f"{key.replace('_', ' ')}: {m.pattern.replace('_', ' ')} {m.color}"
+            if m.note:
+                desc += f" ({m.note})"
+            mat_lines.append(desc)
+    motifs_str = ", ".join(f"{m.name} ({m.frequency})" for m in style.motifs)
+
+    camera_hint = {
+        "living_to_kitchen": "Eye-level interior view from the living room looking through the 1985 rear-wall openings and pier toward the kitchen and garden extension.",
+        "kitchen_to_dining": "Eye-level interior view from the kitchen looking toward the dining area in the faceted rear-left glazed bay and garden.",
+        "dining_to_living": "Eye-level interior view from the rear dining bay looking back past the kitchen island/peninsula into the living room.",
+        "living_front": "Eye-level interior view across the living room toward the sofa, rug, TV wall, and front facade window.",
+    }.get(camera_name, f"Eye-level interior view ({camera_name}).")
+
+    lines = [
+        f"Photorealistic architectural interior photograph of a renovated 1985 Dutch end-of-terrace ground floor ({vtitle}).",
+        camera_hint,
+        "",
+        "STRICT GEOMETRY LOCK (do NOT change the base Blender render geometry):",
+        "- Keep exact camera perspective, wall positions, structural pier in the 1985 rear wall, ceiling heights (2.45 m house / 2.35 m extension), door/window openings, slanted left extension wall, faceted rear garden glazing, and exact furniture positions and proportions.",
+        f"- Rooms in layout: {rooms}.",
+        f"- Key placed items: {item_summary}.",
+        "",
+        f"STYLE DIRECTION ({style.title}):",
+        style.ai_prompt_style or style.description,
+    ]
+    if palette_str:
+        lines.append(f"- Colour palette: {palette_str}.")
+    if mat_lines:
+        lines.append("- Materials: " + "; ".join(mat_lines) + ".")
+    if motifs_str:
+        lines.append(f"- Recurring & playful motifs: {motifs_str}.")
+    lines.append(
+        f"- Lighting: natural Utrecht daylight ({style.lighting.preset}) streaming through the rear garden glazing and overhead lichtstraat, balanced with warm {style.lighting.interior_kelvin}K architectural pendant and accent lighting."
+    )
+    if style.ai_prompt_negative:
+        lines.append(f"- Avoid: {style.ai_prompt_negative}.")
+    return "\n".join(lines).strip() + "\n"
+
+
+def compose_comparison_strip(
+    blender_img: Path,
+    mood_img: Path,
+    out_path: Path,
+    title: str = "",
+    cell_w: int = 1280,
+) -> Path:
+    """Create a side-by-side [Blender Styled (Exact Geometry) | AI Mood Render (Atmosphere Only)] PNG."""
+    with Image.open(blender_img) as a, Image.open(mood_img) as b:
+        im_a = a.convert("RGB")
+        im_b = b.convert("RGB")
+        # Match heights cleanly
+        target_h = round(cell_w * im_a.height / max(1, im_a.width))
+        im_a = im_a.resize((cell_w, target_h), Image.Resampling.LANCZOS)
+        im_b = im_b.resize((cell_w, target_h), Image.Resampling.LANCZOS)
+
+    pad = 16
+    title_h = 46 if title else 0
+    cap_h = 34
+    foot_h = 38
+    w = pad * 3 + cell_w * 2
+    h = title_h + pad + cap_h + target_h + foot_h + pad
+
+    canvas = Image.new("RGB", (w, h), "#FAF9F6")
+    draw = ImageDraw.Draw(canvas)
+    f_title = _load_font(24)
+    f_cap = _load_font(18)
+    f_foot = _load_font(15)
+
+    y = pad
+    if title:
+        draw.text((pad, y), title, fill="#1E1E1E", font=f_title)
+        y += title_h
+
+    draw.text((pad, y + 4), "Layer 1 - Blender Styled (Exact Dimensions)", fill="#1E1E1E", font=f_cap)
+    draw.text((pad * 2 + cell_w, y + 4), "Layer 2 - AI Mood Render (Atmosphere Only)", fill="#1E1E1E", font=f_cap)
+    y += cap_h
+
+    canvas.paste(im_a, (pad, y))
+    canvas.paste(im_b, (pad * 2 + cell_w, y))
+    y += target_h + 10
+
+    draw.text((pad, y), DISCLAIMER, fill="#666666", font=f_foot)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(out_path, optimize=True)
+    return out_path
+
+
+def compose_variant_grid(
+    columns: list[tuple[str, dict[str, Path]]],
+    camera_order: list[str],
+    out_path: Path,
+    title: str = "",
+    cell_w: int = 860,
+) -> Path | None:
+    """Combine matching camera renders across multiple variants into one comparison matrix (rows=cameras, cols=variants)."""
+    if not columns or not camera_order:
+        return None
+
+    loaded: list[list[Image.Image | None]] = []
+    row_heights: list[int] = []
+    for cam in camera_order:
+        row_imgs: list[Image.Image | None] = []
+        max_h = 0
+        for _, cam_map in columns:
+            p = cam_map.get(cam)
+            if p and p.exists():
+                with Image.open(p) as im:
+                    rgb = im.convert("RGB")
+                    rgb.thumbnail((cell_w, cell_w), Image.Resampling.LANCZOS)
+                    max_h = max(max_h, rgb.height)
+                    row_imgs.append(rgb)
+            else:
+                row_imgs.append(None)
+        if max_h > 0:
+            loaded.append(row_imgs)
+            row_heights.append(max_h)
+
+    if not loaded:
+        return None
+
+    pad = 14
+    title_h = 46 if title else 0
+    col_header_h = 34
+    row_label_h = 28
+    n_cols = len(columns)
+    total_w = pad + n_cols * (cell_w + pad)
+    total_h = title_h + pad + col_header_h + sum(row_label_h + rh + pad for rh in row_heights) + pad
+
+    sheet = Image.new("RGB", (total_w, total_h), "#FAF9F6")
+    draw = ImageDraw.Draw(sheet)
+    f_title = _load_font(24)
+    f_col = _load_font(20)
+    f_row = _load_font(16)
+
+    y = pad
+    if title:
+        draw.text((pad, y), title, fill="#1E1E1E", font=f_title)
+        y += title_h
+
+    for j, (vname, _) in enumerate(columns):
+        x = pad + j * (cell_w + pad)
+        draw.text((x, y + 2), vname, fill="#1E1E1E", font=f_col)
+    y += col_header_h
+
+    valid_cams = [
+        cam
+        for cam, _ in zip(camera_order, range(len(camera_order)))
+        if any(cm.get(cam) and cm[cam].exists() for _, cm in columns)
+    ]
+    for cam, row_imgs, rh in zip(valid_cams, loaded, row_heights):
+        draw.text((pad, y + 2), cam.replace("_", " "), fill="#444444", font=f_row)
+        y += row_label_h
+        for j, im in enumerate(row_imgs):
+            x = pad + j * (cell_w + pad)
+            if im is not None:
+                sheet.paste(im, (x + (cell_w - im.width) // 2, y + (rh - im.height) // 2))
+            else:
+                draw.rectangle([x, y, x + cell_w, y + rh], outline="#CCCCCC", width=2)
+                draw.text((x + 20, y + rh // 2), "(not rendered)", fill="#888888", font=f_row)
+        y += rh + pad
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(out_path, optimize=True)
+    return out_path

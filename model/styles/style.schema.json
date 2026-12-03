@@ -1,0 +1,379 @@
+{
+ "$defs": {
+  "AssetBinding": {
+   "additionalProperties": false,
+   "description": "Maps a library item type to a local CC0 .glb asset, always scaled to the variant's exact mm dimensions.",
+   "properties": {
+    "glb": {
+     "title": "Glb",
+     "type": "string"
+    },
+    "fit_mode": {
+     "default": "exact_bbox",
+     "enum": [
+      "exact_bbox",
+      "fit_aspect"
+     ],
+     "title": "Fit Mode",
+     "type": "string"
+    },
+    "front_axis": {
+     "default": "-y",
+     "enum": [
+      "-y",
+      "+y",
+      "-x",
+      "+x"
+     ],
+     "title": "Front Axis",
+     "type": "string"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "glb"
+   ],
+   "title": "AssetBinding",
+   "type": "object"
+  },
+  "ColorSwatch": {
+   "additionalProperties": false,
+   "properties": {
+    "hex": {
+     "title": "Hex",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "role": {
+     "default": "neutral",
+     "enum": [
+      "neutral",
+      "wood",
+      "accent",
+      "metal",
+      "foliage"
+     ],
+     "title": "Role",
+     "type": "string"
+    },
+    "pixel_share": {
+     "default": 0.0,
+     "maximum": 1.0,
+     "minimum": 0.0,
+     "title": "Pixel Share",
+     "type": "number"
+    },
+    "image_count": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Image Count",
+     "type": "integer"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "hex",
+    "name"
+   ],
+   "title": "ColorSwatch",
+   "type": "object"
+  },
+  "LightingSpec": {
+   "additionalProperties": false,
+   "description": "Daylight & interior lighting settings for Utrecht (52.06 N, 5.13 E).\n\n`garden_azimuth_deg` is the compass bearing of +y (the rear garden): 0 = North, 90 = East, 180 = South, 270 = West.",
+   "properties": {
+    "garden_azimuth_deg": {
+     "default": 90.0,
+     "exclusiveMaximum": 360.0,
+     "minimum": 0.0,
+     "title": "Garden Azimuth Deg",
+     "type": "number"
+    },
+    "latitude_deg": {
+     "default": 52.06,
+     "title": "Latitude Deg",
+     "type": "number"
+    },
+    "preset": {
+     "default": "afternoon",
+     "enum": [
+      "morning",
+      "afternoon",
+      "overcast",
+      "evening"
+     ],
+     "title": "Preset",
+     "type": "string"
+    },
+    "interior_kelvin": {
+     "default": 2800,
+     "maximum": 6500,
+     "minimum": 2000,
+     "title": "Interior Kelvin",
+     "type": "integer"
+    },
+    "interior_boost": {
+     "default": 1.0,
+     "maximum": 5.0,
+     "minimum": 0.0,
+     "title": "Interior Boost",
+     "type": "number"
+    },
+    "sun_energy": {
+     "default": 3.2,
+     "maximum": 15.0,
+     "minimum": 0.0,
+     "title": "Sun Energy",
+     "type": "number"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "title": "LightingSpec",
+   "type": "object"
+  },
+  "MaterialSpec": {
+   "additionalProperties": false,
+   "properties": {
+    "color": {
+     "title": "Color",
+     "type": "string"
+    },
+    "secondary_color": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Secondary Color"
+    },
+    "roughness": {
+     "default": 0.65,
+     "maximum": 1.0,
+     "minimum": 0.0,
+     "title": "Roughness",
+     "type": "number"
+    },
+    "metallic": {
+     "default": 0.0,
+     "maximum": 1.0,
+     "minimum": 0.0,
+     "title": "Metallic",
+     "type": "number"
+    },
+    "pattern": {
+     "default": "solid",
+     "enum": [
+      "solid",
+      "microcement",
+      "oak_plank",
+      "oak_herringbone",
+      "limewash",
+      "veined_stone",
+      "terrazzo",
+      "boucle",
+      "fluted_wood",
+      "brushed_metal",
+      "glass"
+     ],
+     "title": "Pattern",
+     "type": "string"
+    },
+    "scale": {
+     "default": 1.0,
+     "exclusiveMinimum": 0.0,
+     "title": "Scale",
+     "type": "number"
+    },
+    "bump_strength": {
+     "default": 0.08,
+     "maximum": 1.0,
+     "minimum": 0.0,
+     "title": "Bump Strength",
+     "type": "number"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "color"
+   ],
+   "title": "MaterialSpec",
+   "type": "object"
+  },
+  "MotifSpec": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "frequency": {
+     "default": "recurring",
+     "enum": [
+      "recurring",
+      "accent",
+      "one_off"
+     ],
+     "title": "Frequency",
+     "type": "string"
+    },
+    "applies_to": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Applies To",
+     "type": "array"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "title": "MotifSpec",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "$Schema"
+  },
+  "name": {
+   "title": "Name",
+   "type": "string"
+  },
+  "title": {
+   "title": "Title",
+   "type": "string"
+  },
+  "status": {
+   "default": "draft",
+   "enum": [
+    "starter",
+    "owner_profile",
+    "draft"
+   ],
+   "title": "Status",
+   "type": "string"
+  },
+  "description": {
+   "default": "",
+   "title": "Description",
+   "type": "string"
+  },
+  "inspiration_dir": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Inspiration Dir"
+  },
+  "source_images": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Source Images",
+   "type": "array"
+  },
+  "palette": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/ColorSwatch"
+   },
+   "title": "Palette",
+   "type": "array"
+  },
+  "materials": {
+   "additionalProperties": {
+    "$ref": "#/$defs/MaterialSpec"
+   },
+   "title": "Materials",
+   "type": "object"
+  },
+  "lighting": {
+   "$ref": "#/$defs/LightingSpec",
+   "default": {
+    "garden_azimuth_deg": 90.0,
+    "latitude_deg": 52.06,
+    "preset": "afternoon",
+    "interior_kelvin": 2800,
+    "interior_boost": 1.0,
+    "sun_energy": 3.2,
+    "note": ""
+   }
+  },
+  "furniture_assets": {
+   "additionalProperties": {
+    "$ref": "#/$defs/AssetBinding"
+   },
+   "title": "Furniture Assets",
+   "type": "object"
+  },
+  "motifs": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/MotifSpec"
+   },
+   "title": "Motifs",
+   "type": "array"
+  },
+  "ai_prompt_style": {
+   "default": "",
+   "title": "Ai Prompt Style",
+   "type": "string"
+  },
+  "ai_prompt_negative": {
+   "default": "changed wall layout, missing structural pier, altered window positions, extra rooms, distorted perspective, fisheye lens, text overlays, watermarks, cluttered mess",
+   "title": "Ai Prompt Negative",
+   "type": "string"
+  }
+ },
+ "required": [
+  "name",
+  "title"
+ ],
+ "title": "StyleProfile",
+ "type": "object"
+}

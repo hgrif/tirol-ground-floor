@@ -435,6 +435,35 @@
    "rotation": 99.43,
    "w": 2000,
    "note": "Oval 6-8 seat table on the sketch; library 6-seat, long axis along the slanted wall."
+  },
+  {
+   "id": "V_pendant_dining",
+   "type": "pendant_light",
+   "x": -2110.0,
+   "y": 12345.8,
+   "rotation": 99.43,
+   "w": 550,
+   "style_tag": "accent_primary",
+   "note": "Sculptural pendant suspended above the dining table."
+  },
+  {
+   "id": "V_pendant_peninsula",
+   "type": "pendant_light",
+   "x": 1950.0,
+   "y": 8960.0,
+   "rotation": 180,
+   "w": 900,
+   "d": 320,
+   "note": "Pendant light over the garden/working half of the peninsula counter, clear of W_rear_orig."
+  },
+  {
+   "id": "V_plant_bay",
+   "type": "plant",
+   "x": -400.0,
+   "y": 13100.0,
+   "rotation": 0,
+   "w": 500,
+   "note": "Indoor potted plant near the faceted garden glazing."
   }
  ],
  "walls_add": [
@@ -613,5 +642,59 @@
    "kind": "opening",
    "note": "Existing storage doorway kept as a frameless opening behind the cabinet-strip door (its leaf moves to the cabinet front plane, O_strip_door)."
   }
- ]
+ ],
+ "cameras": {
+  "living_to_kitchen": {
+   "location": [
+    1000,
+    4600,
+    1550
+   ],
+   "target": [
+    3600,
+    9600,
+    1050
+   ],
+   "lens": 20
+  },
+  "kitchen_to_dining": {
+   "location": [
+    3800,
+    10100,
+    1550
+   ],
+   "target": [
+    -2000,
+    12100,
+    1000
+   ],
+   "lens": 21
+  },
+  "dining_to_living": {
+   "location": [
+    -2900,
+    13600,
+    1550
+   ],
+   "target": [
+    2000,
+    7800,
+    1050
+   ],
+   "lens": 20
+  },
+  "living_front": {
+   "location": [
+    3500,
+    5400,
+    1550
+   ],
+   "target": [
+    1100,
+    1200,
+    950
+   ],
+   "lens": 20
+  }
+ }
 }

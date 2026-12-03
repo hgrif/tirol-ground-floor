@@ -657,6 +657,34 @@
    "y": 3050.0,
    "rotation": 270,
    "note": "TV unit (owner) against the hall wall / glass wall of the extended hall, facing the sofa; y 2150-3950 keeps it clear of the hall door."
+  },
+  {
+   "id": "V_pendant_dining",
+   "type": "pendant_light",
+   "x": -2349.0,
+   "y": 12320.2,
+   "rotation": 99.43,
+   "w": 600,
+   "style_tag": "accent_primary",
+   "note": "Sculptural pendant suspended above the 8-seat dining table."
+  },
+  {
+   "id": "V_pendant_island",
+   "type": "pendant_light",
+   "x": 2860.0,
+   "y": 7750.0,
+   "rotation": 90,
+   "w": 900,
+   "note": "Pendant light above the house-side end of the kitchen island."
+  },
+  {
+   "id": "V_plant_bay",
+   "type": "plant",
+   "x": -400.0,
+   "y": 13100.0,
+   "rotation": 0,
+   "w": 550,
+   "note": "Round plant in the far dining corner (as drawn on the sketch)."
   }
  ],
  "camera": {
@@ -671,5 +699,59 @@
    1150
   ],
   "lens": 18
+ },
+ "cameras": {
+  "living_to_kitchen": {
+   "location": [
+    1200,
+    3800,
+    1550
+   ],
+   "target": [
+    3400,
+    8600,
+    1100
+   ],
+   "lens": 20
+  },
+  "kitchen_to_dining": {
+   "location": [
+    1400,
+    9800,
+    1550
+   ],
+   "target": [
+    -2100,
+    12100,
+    1000
+   ],
+   "lens": 21
+  },
+  "dining_to_living": {
+   "location": [
+    -2900,
+    13600,
+    1550
+   ],
+   "target": [
+    1800,
+    7400,
+    1050
+   ],
+   "lens": 20
+  },
+  "living_front": {
+   "location": [
+    3600,
+    5000,
+    1550
+   ],
+   "target": [
+    1100,
+    1200,
+    950
+   ],
+   "lens": 20
+  }
  }
 }

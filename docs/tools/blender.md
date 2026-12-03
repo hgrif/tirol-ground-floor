@@ -110,7 +110,7 @@ camera. Then put any real change back into `plan.json` or `build_model.py`. Both
 LLM-generated Python inside Blender without guards, so open a **copy** of `ground_floor.blend`. The file can be
 regenerated at any time, but other `.blend` files you have open are at risk.
 
-These are manual steps. This repo does not change any Claude/MCP configuration.
+These are manual steps. This repo does not change any Claude/Antigravity MCP configuration.
 
 ### Official Blender Lab MCP server (needs Blender 5.1+; 5.3 is installed)
 
@@ -118,8 +118,11 @@ These are manual steps. This repo does not change any Claude/MCP configuration.
    Blender Lab repository (drag its link into Blender, as the Blender Lab page describes) and install
    "MCP Server".
 2. Enable the add-on and start the server from its panel. It listens on `localhost:9876`.
-3. In Claude: use the official "Blender" connector (Claude for Creative Work), or register the server in
-   Claude Code with the command from the Blender Lab page (`claude mcp add ...`).
+3. Register the server in your client:
+   - **Claude**: use the official "Blender" connector (Claude for Creative Work), or register it in Claude Code with
+     the command from the Blender Lab page (`claude mcp add ...`).
+   - **Antigravity**: add the Blender Lab Streamable HTTP endpoint (or stdio command from the Blender Lab page) under
+     `mcpServers` in `~/.gemini/config/mcp_config.json`.
 4. Open a copy: `cp model/derived/ground_floor.blend /tmp/inspect.blend && open -a Blender /tmp/inspect.blend`.
 
 Tools include `execute_blender_code`, scene/object summaries, viewport screenshots and renders, and search in the
@@ -130,6 +133,19 @@ bundled bpy API docs.
 ```sh
 uvx mcp-for-blender setup                    # installs/updates the Blender add-on
 claude mcp add blender uvx mcp-for-blender   # registers the MCP server with Claude Code (run it yourself)
+```
+
+For **Antigravity**, add the same stdio server to `~/.gemini/config/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "blender": {
+      "command": "uvx",
+      "args": ["mcp-for-blender"]
+    }
+  }
+}
 ```
 
 In Blender, open the sidebar (N) → BlenderMCP tab → "Connect to Claude". It works with Blender 3.0+ and has extra

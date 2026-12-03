@@ -136,56 +136,6 @@
         {"n": 13, "tag": "Pier removed", "sketch": [956, 1320], "render": "opening:O_rear_merged",
          "note": "The middle column goes (owner): both openings become one. Beam + bearings + temporary propping: structural engineer."}
       ]
-    },
-    {
-      "name": "example_a_kitchen_in_extension",
-      "title": "EXAMPLE A (not the owner's design): open kitchen with island in the extension, living at the front",
-      "sketch": null,
-      "lines": [{"n": "A", "tag": "1985 rear wall", "render": "wall:W_rear_orig", "note": "Kept, unchanged."}],
-      "markers": [
-        {"n": 1, "tag": "Tall units", "render": "item:K_tall", "note": "1200 oven + fridge block on the slanted wall."},
-        {"n": 2, "tag": "Kitchen run", "render": "item:K_run", "note": "3000 run with sink, dishwasher and hob on the slanted wall."},
-        {"n": 3, "tag": "Island", "render": "item:K_island", "note": "2000 island parallel to the run, 1200 aisle."},
-        {"n": 4, "tag": "Dining (4)", "render": "item:D_table", "note": "In the strip in front of the garden doors."},
-        {"n": 5, "tag": "TV", "render": "item:L_tv", "note": "On the end wall."},
-        {"n": 6, "tag": "Sofa", "render": "item:L_sofa", "note": "Facing the TV, 950 walkway along the stair wall."},
-        {"n": 7, "tag": "Bookcases + chair", "render": "item:L_book_2", "note": "Reading corner towards the rear openings."},
-        {"n": 8, "tag": "Utility", "render": "room:R_utility", "offset": [0, -1200], "note": "Storage as utility: washer, dryer, optional HP unit, UFH manifold."},
-        {"n": 9, "tag": "Old shed", "render": "room:R_kast", "offset": [0, -500], "note": "Unchanged cupboard."}
-      ]
-    },
-    {
-      "name": "example_b_wet_room_near_stack",
-      "title": "EXAMPLE B (not the owner's design): wet room behind the pipe shaft, kitchen run in the extension",
-      "sketch": null,
-      "lines": [{"n": "A", "tag": "1985 rear wall", "render": "wall:W_rear_orig", "note": "Kept, unchanged."}],
-      "markers": [
-        {"n": 1, "tag": "Wet room", "render": "room:R_wetroom", "offset": [0, 300], "note": "3.4 m² (shower, toilet, basin) behind the shaft. The owner has since dropped the ground-floor bathroom."},
-        {"n": 2, "tag": "Hall door moved", "render": "opening:O_hall_living_new", "note": "New hall door next to the stair."},
-        {"n": 3, "tag": "Window seat", "render": "item:L_bench", "note": "In the front window bay."},
-        {"n": 4, "tag": "TV + sofa", "render": "item:L_coffee", "note": "TV on the end wall, sofa opposite."},
-        {"n": 5, "tag": "Bookcases", "render": "item:L_book_2", "note": "Along the end wall."},
-        {"n": 6, "tag": "Kitchen run", "render": "item:K_run", "note": "Tall units + 3000 run on the slanted wall, no island."},
-        {"n": 7, "tag": "Dining (4)", "render": "item:D_table", "note": "In front of the garden doors."},
-        {"n": 8, "tag": "Garden chairs", "render": "item:L_armchair_1", "note": "In the free kitchen bay."},
-        {"n": 9, "tag": "Utility", "render": "room:R_utility", "offset": [0, -1200], "note": "Washer, dryer, UFH manifold."}
-      ]
-    },
-    {
-      "name": "example_c_kitchen_front_living_rear",
-      "title": "EXAMPLE C (not the owner's design): kitchen at the front, living in the extension, bathroom in the storage",
-      "sketch": null,
-      "lines": [{"n": "A", "tag": "1985 rear wall", "render": "wall:W_rear_orig", "note": "Kept, unchanged."}],
-      "markers": [
-        {"n": 1, "tag": "L-kitchen", "render": "item:K_run_front", "note": "Run under the front window (sink) + run along the end wall (hob), close to the soil stack."},
-        {"n": 2, "tag": "Tall units", "render": "item:K_tall", "note": "Fridge + oven on the end wall."},
-        {"n": 3, "tag": "Dining (6)", "render": "item:D_table", "note": "Middle of the house."},
-        {"n": 4, "tag": "Sofa", "render": "item:L_sofa", "note": "Living in the extension, facing the TV."},
-        {"n": 5, "tag": "TV", "render": "item:L_tv", "note": "On the slanted wall."},
-        {"n": 6, "tag": "Armchairs", "render": "item:L_armchair_1", "note": "In the strip in front of the garden doors."},
-        {"n": 7, "tag": "Bathroom", "render": "room:R_bathroom", "offset": [0, 300], "note": "About 4 m² in the storage. Long drain run; the owner has since dropped the ground-floor bathroom."},
-        {"n": 8, "tag": "Utility", "render": "room:R_utility", "offset": [0, -300], "note": "Washer, dryer, HP unit; the bathroom is reached through it."}
-      ]
     }
   ]
 }
