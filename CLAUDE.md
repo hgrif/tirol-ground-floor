@@ -21,7 +21,7 @@ AI does **not** measure by eye. Every dimension lives in `model/plan.json` with 
 - `src/tirol/` — `plan.py` (load + geometry), `validate.py`, `export.py`, `render.py`, `funda.py` (pixel extraction from the Funda plan), `cli.py`.
 - `scripts/` — `ocr_documents.py` (tesseract nld), `blender/` (bpy build + render).
 - `data/` — raw inputs (never modify): `originele_bouw_documenten/*.heic` (49 photos of the 1985 brochure/drawings),
-  `funda_ground_floor.webp`, `uitbouw_documenten/` (empty so far), `context/` (inspection, energy report, tracker, earlier sketches).
+  `funda_ground_floor.webp`, `uitbouw_documenten/` (1995 extension drawings, 5 sheets), `context/` (inspection, energy report, tracker, earlier sketches).
   `data/converted/` = JPG/PNG conversions, OCR text, extracted text of the context docs.
 - `docs/` — `roadmap.md`, `measurements.md`, `knowledge/` (structured facts with page citations), `sources/` (document catalogue), `research/`, `tools/`.
 
