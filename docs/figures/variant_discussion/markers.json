@@ -73,7 +73,7 @@
         {"n": "B", "tag": "New glass wall", "sketch": [[440, 845], [995, 835]], "render": "wall:G_living",
          "note": "Owner (2026-12-03): the dash-dot line is a glass wall. Modelled end wall to party wall at y 6900–7000, about 1 m in front of the counter for the stools. Door 930 in line with the free part of the rear-wall opening (no door position on the sketch); fixed glass beside it."},
         {"n": "C", "tag": "Extended hall: glass wall", "sketch": [[770, 1120], [905, 1120]], "render": "wall:G_hall",
-         "note": "Owner (2026-12-03): the hall now continues alongside the stair to its garden end. Glass wall in line with the old hall wall and across the stair's garden end."}
+         "note": "Owner (2026-12-03): the hall continues alongside the stair, but shorter, as on the sketch: it now ends halfway along the stair (y 3950, was 5160), with the hall door in that end. The rest of the stair gets glass along its open side towards the living room. Exact length to confirm."}
       ],
       "markers": [
         {"n": 1, "tag": "Counter through the wall + 2 stools", "sketch": [780, 600], "render": "item:K_counter", "offset": [-1100, 100],
