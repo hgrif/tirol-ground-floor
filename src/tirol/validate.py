@@ -50,9 +50,10 @@ def validate(plan: Plan) -> list[str]:
     # Cross-check against the 1985 drawing: inner width 5200, inner depth 8400.
     living = room_polygon(next(r for r in plan.rooms if r["id"] == "R_living"))
     minx, miny, maxx, maxy = living.bounds
-    if abs((maxx - minx) - 5200) > 20:
+    # Once measured on site, the tape wins over the drawing: skip the cross-check (apply-measurements reports it).
+    if "measured_by" not in plan.wall("W_party") and abs((maxx - minx) - 5200) > 20:
         issues.append(f"living room width {maxx - minx:.0f} != 5200 (1985 drawing)")
-    if abs((maxy - miny) - 8400) > 20:
+    if "measured_by" not in plan.wall("W_rear_orig") and abs((maxy - miny) - 8400) > 20:
         issues.append(f"living room depth {maxy - miny:.0f} != 8400 (1985 drawing)")
     return issues
 

@@ -1,4 +1,5 @@
-"""`uv run tirol <command>` — validate | export | render | rooms | all."""
+"""`uv run tirol <command>` — validate | export | render | rooms | all
+| apply-measurements [--csv PATH] [--dry-run] [--force] | measure-docs | measurement-template [--force]."""
 
 from __future__ import annotations
 
@@ -12,6 +13,22 @@ from tirol.validate import validate
 
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if cmd == "apply-measurements":
+        from tirol.apply_measurements import main as apply_main
+
+        apply_main(sys.argv[2:])
+        return
+    if cmd == "measurement-template":
+        from tirol.apply_measurements import CSV_PATH, write_template
+
+        ok = write_template(force="--force" in sys.argv)
+        print(f"{CSV_PATH} {'written' if ok else 'exists (use --force to overwrite — this wipes entered values!)'}")
+        return
+    if cmd == "measure-docs":
+        from tirol.measure_doc import build_all
+
+        build_all()
+        return
     plan = Plan.load()
     if cmd in ("validate", "all"):
         issues = validate(plan)
