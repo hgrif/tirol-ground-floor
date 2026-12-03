@@ -1,4 +1,13 @@
-# Optional 3D Furniture Assets (`.glb`)
+# 3D Furniture Assets (`.glb`)
+
+## In use
+`manifest.json` lists the Poly Haven (CC0) models and HDRI in this repo; `uv run python scripts/fetch_assets.py`
+re-downloads them (glTF 1k textures, packed to `.glb` with Blender). Both style profiles bind them under
+`furniture_assets`; `dining_chair` is also used for the chairs around dining tables and `sofa_pillows` for the
+pillows on procedural sofas. Binding options: `fit_mode` (`exact_bbox` | `fit_aspect` | `fit_footprint`),
+`front_axis`, `repeat: "auto"` (row of copies along a long item), `clamp_top_mm` (pendant cord vs ceiling), `yaw_deg`.
+The HDRI is set in the style's `lighting.hdri`; it is visible to the camera and reflections only.
+
 
 By default, `scripts/blender/furniture.py` generates detailed procedural 3D meshes strictly sized to the mm
 dimensions in `model/variants/<name>.json` and `src/tirol/design/library.py` — so styled renders work completely
