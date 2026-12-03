@@ -8,7 +8,7 @@
 
 ## Clearance zones
 
-- **warning**: K_island (kitchen_island): back clearance (1000 mm) 24% blocked by W_left, W_rear_orig `K_island, W_left, W_rear_orig`
+- **warning**: K_island (kitchen_island): back clearance (1000 mm) 26% blocked by W_rear_orig `K_island, W_rear_orig`
 - **warning**: L_sofa_front (sofa_2): front clearance (450 mm) 50% blocked by L_sofa `L_sofa_front, L_sofa`
 
 ## Walkway widths
@@ -22,7 +22,7 @@
 
 ## Kitchen
 
-- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1450, hob-fridge 1867, fridge-sink 3294, sum 6611 mm `K_island, K_tall_col`
+- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1450, hob-fridge 3393, fridge-sink 4835, sum 9678 mm `K_island, K_tall_col`
 
 ## Structure
 
@@ -45,7 +45,7 @@
 - Room area: 90.6 m2 (dining 13.2, hall 4.5, kitchen 32.4, living 27.8, stair 2.1, storage 9.2, technical 0.3, wc 1.2)
 - Counts: items 12, walls_removed 4, walls_added 2, openings_removed 4, openings_added 6, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3000 mm
-- Work triangle: sink-hob 1450 mm, hob-fridge 1867 mm, fridge-sink 3294 mm, sum 6611 mm
+- Work triangle: sink-hob 1450 mm, hob-fridge 3393 mm, fridge-sink 4835 mm, sum 9678 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
