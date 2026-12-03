@@ -2,98 +2,102 @@
 
 Sources: `data/schetsen/optie_1.jpg`, `optie_2.jpg`, `optie_3.heic`, `optie_4.heic` (raw, never modify);
 auto-oriented JPGs in `data/converted/schetsen/`. Options I–III are labelled "Optie I/II/III — Begane grond — schaal ca. 1:100",
-drawn on tracing paper over a tape measure. Option IV is an unlabelled freehand sketch on pink paper.
+drawn on tracing paper over a tape measure. Option IV is a rougher, unlabelled freehand sketch on pink paper
+(rotated upright by the owner on 2026-12-03).
 
-**Use:** these sketches give *intent* (what goes where, which walls go), not dimensions. Every size in a variant comes
-from `model/plan.json` and the furniture library (CLAUDE.md core principle). Readings marked *(?)* are my interpretation
-and need the owner to confirm (see §6).
+**Use:** these sketches give *intent* (what goes where, which walls change), not dimensions. Every size in a variant comes
+from `model/plan.json` and the furniture library (CLAUDE.md core principle). Owner answers of 2026-12-03 are marked
+**[owner]**; readings marked *(?)* are still my interpretation (open questions in §6).
 
-## 1. Orientation and notation (options I–III)
-- Same orientation as the `plan.json` render: street/front facade at the bottom, garden at the top, extension with the
-  slanted wall on the left, party wall on the right. Front door ▲ at bottom right (current hall).
-- Solid line = wall that stays or is new. Dotted / dash-dot line = removed wall, open boundary or glazing.
-  Dash-dot with small ticks across the old rear facade *(?)* = wall removed, beam/lintel above.
-- Furniture is drawn: oval dining table + chairs, L/U sofa, armchair, round rug/plant, bar stools at counters.
-- Kitchen symbols *(?)*: box with **X** = tall cabinet / built-in appliance column; **∷** = hob; **⊓/⊐ with a tap** = sink;
-  **|||** ticks in a strip = shelving/cabinet fronts.
+## 1. Orientation and notation
+- All four sketches use the orientation of the `plan.json` render: street/front facade at the bottom, garden at the top,
+  extension with the slanted wall on the left, party wall on the right. Front door ▲ at bottom right (current hall).
+- Solid line = wall. Dotted / dash-dot line = open boundary, opening or glazing. The dash-dot line with ticks along the old
+  rear facade (y ≈ 8400) = the **existing openings in a wall that stays** **[owner]**.
+- **X** = tall cabinet **[owner]**. Other kitchen symbols (∷, |||, ‡) are placeholders: the kitchen layout is worked out
+  later, when furniture is placed **[owner]**.
+- Furniture drawn: oval/round dining table + chairs, L/U sofa, armchair, round rug/plant, bar stools at counters,
+  TV (grey strip against the wall next to the WC block) **[owner]**.
 
-## 2. Common to options I–III
-| Element | Sketch intent |
+## 2. Decisions for all options [owner]
+| Element | Decision |
 |---|---|
-| Old rear facade (y ≈ 8400, pier x 2600–3230) | Removed over (almost) the full width: living room, kitchen and dining become one space. **Structural engineer** (step 4). |
-| Extension rear (angled glazing) | Kept as the glazed rear; dining table in the rear-left corner of the extension, facing the garden. |
-| Old shed / cupboard (right rear) | Becomes part of the kitchen; its wall towards the kitchen is opened. |
-| Living room (front-left of the house) | Large sofa (L or U) against the end wall (x = 0), facing into the room; living stays at the street side. |
-| Stair | Existing stair kept (party-wall side, y ≈ 2700–5100). |
-| WC + meterkast | Kept at the front, next to the hall (≈ current position: WC x 2600–4000); thick wall stub on its left. |
-| Hall | Hall wall towards the living room (x ≈ 3000) shown dotted / with a sliding door or wardrobe strip *(?)*; hall becomes more open to the living room. |
-| Ground-floor bathroom (budgeted) | **Not shown** in I–III. |
+| Old rear facade (y ≈ 8400, pier x 2600–3230) | **Kept**, with its existing openings. Option IV may remove "a column" *(?)* (§6) → structural engineer. |
+| Extension rear glazing | Kept; possibly (partly) replaced by a sliding door. |
+| Ground-floor bathroom | **Dropped.** |
+| Second entrance (existing door at the front of the storage, to the side path) | Kept in **all** options, also where the sketch does not mark it. |
+| Stair | Existing stair kept. |
+| WC + meterkast | Kept at the front, current position (also in option IV, where they are not drawn). |
+| Old shed / cupboard (right rear) | Part of the kitchen (I–III); open in IV (cabinets or pantry). |
+| Living room | I–III: at the front of the house, large sofa against the end wall (x = 0), facing a TV on the wall next to the WC block. |
 
 ## 3. Per option
 ### Option I
-- Kitchen island **parallel** to the old rear facade, in the extension just behind it (≈ y 9400–10000, x ≈ 0–4400), hob + sink
-  on it, 2 stools on the living-room side, tall end blocks.
-- Old shed: two **|||** cabinet strips along its rear wall + a tall unit/fridge column along its party-wall side.
-- Column of **X** tall cabinets along the slanted wall, just garden-side of the storage partition (y ≈ 7600–8900).
-- Storage (extension front) **kept** as a closed room; wall to the living room stays; front side dash-dot = door/opening
-  to the side path *(?)*; partition to the kitchen mostly dotted *(?)*.
-- Party-wall side between stair and old rear facade: small **desk with chair** (≈ y 6000–7200).
+- Kitchen island **parallel** to the old rear facade, in the extension just behind it (x ≈ 0–4400 *(?)*), 2 stools on the
+  living-room side; **tall cabinets** at both ends **[owner]**.
+- Old shed: cabinet strips along its rear wall + a tall unit column along its party-wall side.
+- Column of **X tall cabinets** along the slanted wall, just garden-side of the storage partition.
+- Storage kept as a closed room; the area there is **a place to sit or a desk** (to decide) **[owner]**.
+- **Under-stair cupboard removed** **[owner]**; desk with chair on the party-wall side between the stair and the old rear
+  facade **[owner]**.
 - Living: L-sofa + armchair + round rug.
 
 ### Option II
-- Kitchen island **perpendicular** to the rear facade (along y, ≈ x 2700–3300, y 8600–10800), hob at the house end, 2 stools.
+- Kitchen island **perpendicular** to the old rear facade (along y), 2 stools.
 - Old shed becomes a **walk-in pantry** (U of shelves, open towards the kitchen).
-- **Kitchen run along the party wall** from the shed down into the house (≈ y 5500–8400): hob/oven, 2 × X tall units,
-  sink *(?)*, ending at the stair.
-- Storage partition moved/rebuilt as a **cabinet wall** (3 compartments) facing the kitchen; **new door from the living room
-  into the storage** through the end wall (x = 0, ≈ y 6500–7300) → **end-wall opening, structural engineer**.
+- **Kitchen run along the party wall from the pantry to the stair** **[owner]**, with X tall cabinets.
+- Storage partition rebuilt as a **cabinet wall** facing the kitchen; **wider opening from the living room into the storage
+  through the end wall (x = 0)** **[owner]** → **structural engineer**.
 - Living: L-sofa on a large rug; 8-seat dining table + round plant/side table in the far corner.
 
 ### Option III
-- Long **peninsula counter** from the shed westwards (≈ x 700–5200, y 9400–10000), 2 stools on the house side.
-- Old shed: small technical/utility corner *(?)* (box with a symbol) + **X X** tall-unit column on its kitchen side,
-  forming an L with the peninsula.
-- Storage: cabinet strip (2 compartments) towards the kitchen like II, but **second entrance ▲ at the storage front**
-  (from the side path): storage becomes entrance/mudroom/bike storage *(?)*.
-- Party-wall side between stair and old rear facade: **desk with chair** (like I).
-- Living: **U-sofa** in the front-left; round rug in front of the desk.
+- Long **peninsula counter** from the shed westwards, 2 stools on the house side.
+- Old shed: **tall cabinets** (box + X X column), forming an L with the peninsula; **dead space behind them** **[owner]**.
+- Storage: cabinet strip towards the kitchen like II; second entrance (as in all options).
+- **Under-stair cupboard removed** **[owner]**; desk with chair on the party-wall side between the stair and the old rear
+  facade **[owner]**.
+- Living: **U-sofa** in the front-left.
 
-### Option IV (freehand, rotated)
-Rotated ~90° clockwise relative to I–III *(?)*: street on the left, garden on the right, extension along the top, party wall
-at the bottom. Reading with low confidence:
-- **Living moves to the rear** of the house (L-sofa in the garden-side half), with a long **kitchen run against the slanted
-  extension wall** and an island/bench on the line of the old rear facade; round dining table (6 seats) in the far
-  extension corner; a curved walking route from living to table.
-- **Front half split in two** by a cabinet wall (with **|||** fronts): one room with a large rectangle + chair (bed or desk:
-  **study / guest room / bedroom** *(?)*), and the other with the stair.
-- Storage at the front of the extension drawn dash-dot (removed / merged *(?)*).
-- This is the only option that may make room for a **ground-floor bedroom/bathroom**. Needs the owner's explanation before
-  it can be modelled.
+### Option IV (rough — more to fill in)
+- **Living area in the extension behind the house**: L-sofa on the party-wall side, behind the old rear facade.
+- **Kitchen ("K") as a long run against the slanted extension wall** (garden side of the storage) + a **kitchen island**
+  **[owner]** between the run and the sofa.
+- Round dining table (≈ 6 seats) in the rear-left corner of the extension. The curved line is a walking route: ignore it
+  **[owner]**.
+- Old rear facade kept with openings; **a column may be removed** **[owner]**: which one is open (§6).
+- Storage **kept** **[owner]**.
+- Old shed: not considered yet; could hold cabinets or a pantry **[owner]**.
+- Front part of the house (old living room): cabinet wall with ||| fronts beside the stair; against the front facade a
+  **desk**, or a low cabinet or a couch; the space could also be a **kids' play room** **[owner]**.
+- WC + meterkast: draw them in at their current position **[owner]**.
 
 ## 4. Comparison
 | | I | II | III | IV |
 |---|---|---|---|---|
-| Kitchen | island ∥ rear facade | island ⟂ + party-wall run | peninsula from shed | run on slanted wall |
-| Old shed | cabinets + tall unit | walk-in pantry | tall units + utility | ? |
-| Storage | kept, closed | cabinets + door from living | cabinets + own front door | removed? |
-| End-wall opening | no | **yes** | no | ? |
-| Old rear facade removed | yes | yes | yes | yes |
-| Desk | party wall | — | party wall | front room |
-| Living position | front | front | front | **rear** |
+| Kitchen | island ∥ rear facade | island ⟂ + party-wall run | peninsula from shed | run on slanted wall + island |
+| Old shed | cabinets + tall unit | walk-in pantry | tall cabinets (dead space behind) | open: cabinets or pantry |
+| Storage | kept; seat or desk | cabinet wall + opening from living | cabinet wall | kept |
+| End-wall opening | no | **yes (wide)** | no | no *(?)* |
+| Old rear facade | kept | kept | kept | kept, column removed? |
+| Under-stair cupboard | **removed** | kept | **removed** | open |
+| Living position | front | front | front | **extension, behind the house** |
 
 ## 5. Implications for step 3 (variant checks)
-- All options: wide opening in the old rear facade → engineer question (pier x 2600–3230, lintels).
-- Option II: kitchen run on the party wall → check walkway between run and island (≥ 900–1000 mm) and between run and stair;
-  water/drain path to the soil stack.
-- Option I/III: island/peninsula ≈ 4.4–4.5 m long → check walkway to the old-rear-facade line and to the dining zone.
-- Option III: second entrance → check the storage front opening against the extension drawings (step 2) and permits.
+- Option II: wide opening in the end wall → structural engineer (step 4). Kitchen run on the party wall → check walkway
+  between run and island (≥ 900–1000 mm) and at the stair; water/drain path to the soil stack.
+- Option IV: removing a column in the old rear facade → structural engineer.
+- Option I/III: island/peninsula ≈ 4.4–4.5 m long → check walkways to the old-rear-facade openings and the dining zone.
+- All: walking routes through the existing openings in the old rear facade (their widths from `plan.json`).
 - Underfloor heating: counters/islands fixed to the floor need pipe-free zones.
 
-## 6. Questions for the owner
-1. Meaning of **X**, **∷**, **|||** and **‡** in the kitchen runs (tall unit? hob? shelves? sink?).
-2. Old rear facade: fully removed, or keep the pier (x 2600–3230)?
-3. Hall: is the x ≈ 3000 hall wall removed, replaced by a sliding door, or a wardrobe?
-4. Option I storage: what happens at its front (door to the side path?) and towards the kitchen?
-5. Option III: is the ▲ at the storage front a new front entrance?
-6. Option IV: orientation correct? Is the front room a bedroom (with the budgeted bathroom), a study, or a guest room?
-7. Where does the budgeted ground-floor bathroom go in options I–III, or is it dropped?
+## 6. Still open
+Figure: `docs/figures/question_hall_wall_and_pier.png` (current plan + the same spots in each sketch).
+1. **Hall wall** (`W_entree`, x ≈ 2990, y ≈ 1150–2700: between the living room and the hall, with the living-room door):
+   kept as it is, or changed? In the sketches the line next to the WC block (where the TV is) seems to continue further
+   towards the garden *(?)*.
+2. **Column / pier:** the old rear facade has two openings with a pier between them (x 2600–3230, `plan.json` from the 1985
+   drawing). The owner thinks "the column has been removed": already gone today (→ `plan.json` must change, measure on site),
+   or to be removed in option IV (→ structural engineer)?
+3. **Under-stair cupboard:** removed in I and III, kept in II, open in IV; a free choice that can be changed for all options
+   **[owner]**.
+4. Kitchen symbols (∷, |||, ‡) and the kitchen layout: later, with furniture **[owner]**.
