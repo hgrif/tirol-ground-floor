@@ -94,7 +94,9 @@ def _box_poly(b: dict) -> Polygon:
     ca, sa = math.cos(b["angle_rad"]), math.sin(b["angle_rad"])
     hl, hd = b["length"] / 2, b["depth"] / 2
     cx, cy = b["center"]
-    return Polygon([(cx + ca * u - sa * v, cy + sa * u + ca * v) for u, v in [(-hl, -hd), (hl, -hd), (hl, hd), (-hl, hd)]])
+    return Polygon(
+        [(cx + ca * u - sa * v, cy + sa * u + ca * v) for u, v in [(-hl, -hd), (hl, -hd), (hl, hd), (-hl, hd)]]
+    )
 
 
 def _iter_polygons(geom) -> list[Polygon]:
@@ -150,9 +152,7 @@ def _wall_layer_and_hatch(wall: dict, added_ids: set[str]) -> tuple[str, str, fl
 
 
 def _draw_walls(msp, plan: Plan, boxes: list[dict], added_ids: set[str]) -> None:
-    cutters = [
-        _box_poly(b) for b in boxes if b.get("z0", 0) <= PLAN_CUT_Z_MM and b.get("z1", 2100) >= PLAN_CUT_Z_MM
-    ]
+    cutters = [_box_poly(b) for b in boxes if b.get("z0", 0) <= PLAN_CUT_Z_MM and b.get("z1", 2100) >= PLAN_CUT_Z_MM]
     cutter_union = unary_union(cutters) if cutters else None
     for w in plan.walls:
         solid = wall_solid(w)
@@ -415,9 +415,9 @@ def _draw_context_and_services(msp, plan: Plan, av: AppliedVariant | None) -> No
                 msp.add_line(pts[0], pts[2], dxfattribs={"layer": "A-ROOF"})
                 msp.add_line(pts[1], pts[3], dxfattribs={"layer": "A-ROOF"})
             c = room_polygon(f).representative_point()
-            msp.add_text(
-                f.get("name_nl", f["id"]), height=95, dxfattribs={"layer": "A-ROOF"}
-            ).set_placement((c.x, c.y), align=TextEntityAlignment.MIDDLE_CENTER)
+            msp.add_text(f.get("name_nl", f["id"]), height=95, dxfattribs={"layer": "A-ROOF"}).set_placement(
+                (c.x, c.y), align=TextEntityAlignment.MIDDLE_CENTER
+            )
     for n in plan.raw.get("neighbours", []):
         if "polygon" in n:
             msp.add_lwpolyline(n["polygon"], close=True, dxfattribs={"layer": "A-NEIGH"})

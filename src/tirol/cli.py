@@ -11,6 +11,8 @@ Variants:      variants                      list model/variants/*.json
                variant-schema                write model/variants/variant.schema.json
 CAD & All:     cad [options]                 LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM (.FCStd/.step/.ifc/SVG) in parallel
                render-all [options]          Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
+CI:            check-derived                 verify model/derived/ geometry, reports, and variant schema are in sync
+               ci                            run full local CI (hygiene, ruff, derived sync, pytest)
 """
 
 from __future__ import annotations
@@ -103,6 +105,14 @@ def main() -> None:
 
         rc = parallel_main(args[1:], default_backends=CAD_BACKENDS if cmd == "cad" else ALL_BACKENDS)
         raise SystemExit(rc)
+    if cmd == "check-derived":
+        from tirol.ci import main as ci_main
+
+        raise SystemExit(ci_main(["--derived"]))
+    if cmd == "ci":
+        from tirol.ci import main as ci_main
+
+        raise SystemExit(ci_main(args[1:]))
     from tirol.design.apply import VARIANTS_DIR, list_variants
 
     if cmd == "variants":

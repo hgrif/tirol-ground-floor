@@ -363,7 +363,9 @@ def execute(config: RunConfig) -> list[BackendOutcome]:
             return _run_librecad_job(target, allow_fallback=config.allow_fallback)
         if backend == "freecad":
             return _run_freecad_job(target)
-        return BackendOutcome(target=target.name, backend=backend, status="FAILED", message=f"unknown backend {backend}")
+        return BackendOutcome(
+            target=target.name, backend=backend, status="FAILED", message=f"unknown backend {backend}"
+        )
 
     results_map: dict[tuple[str, str], BackendOutcome] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=config.workers) as pool:
@@ -375,7 +377,9 @@ def execute(config: RunConfig) -> list[BackendOutcome]:
             except Exception as exc:  # noqa: BLE001
                 out = BackendOutcome(target=key[0], backend=key[1], status="FAILED", message=str(exc))
             results_map[key] = out
-            print(f"[{out.backend:<8}] {out.target:<28} {out.status:<7} ({out.elapsed_s:5.1f}s) {out.message}", flush=True)
+            print(
+                f"[{out.backend:<8}] {out.target:<28} {out.status:<7} ({out.elapsed_s:5.1f}s) {out.message}", flush=True
+            )
 
     for t, b in jobs:
         outcomes.append(results_map[(t.name, b)])

@@ -35,4 +35,6 @@ packages = ["src/tirol"]
 tirol = "tirol.cli:main"
 
 [tool.ruff]
+target-version = "py312"
 line-length = 120
+extend-exclude = [".worktrees", ".claude"]
