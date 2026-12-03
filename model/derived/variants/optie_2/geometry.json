@@ -761,7 +761,7 @@
   },
   {
    "id": "R_pantry_o2",
-   "name": "Walk-in pantry (old shed)",
+   "name": "Sitting nook (old shed, open to the dining strip)",
    "polygon": [
     [
      5180.0,
@@ -797,7 +797,7 @@
     ]
    ],
    "ceiling_height": 2120,
-   "zone": "storage"
+   "zone": "living"
   }
  ],
  "openings": [
@@ -2037,107 +2037,72 @@
    "feature_offsets": []
   },
   {
-   "id": "P_shelf_front",
-   "type": "shelving",
-   "name": "Utility shelving",
-   "category": "storage",
+   "id": "P_sofa",
+   "type": "sofa_2",
+   "name": "Sofa, 2.5 seats",
+   "category": "living",
    "polygon": [
     [
-     5415.0,
-     9037.0
+     6160.0,
+     10707.0
     ],
     [
-     5415.0,
-     8637.0
+     6160.0,
+     11657.0
     ],
     [
-     6270.0,
-     8637.0
+     4260.0,
+     11657.0
     ],
     [
-     6270.0,
-     9037.0
+     4260.0,
+     10707.0
     ]
    ],
    "center": [
-    5842.5,
-    8837.0
-   ],
-   "rotation_deg": 180.0,
-   "w": 855.0,
-   "d": 400,
-   "z0": 0,
-   "h": 2000,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "P_shelf_rear",
-   "type": "shelving",
-   "name": "Utility shelving",
-   "category": "storage",
-   "polygon": [
-    [
-     6270.0,
-     11247.0
-    ],
-    [
-     6270.0,
-     11647.0
-    ],
-    [
-     4470.0,
-     11647.0
-    ],
-    [
-     4470.0,
-     11247.0
-    ]
-   ],
-   "center": [
-    5370.0,
-    11447.0
+    5210.0,
+    11182.0
    ],
    "rotation_deg": 0.0,
-   "w": 1800.0,
-   "d": 400,
+   "w": 1900,
+   "d": 950,
    "z0": 0,
-   "h": 2000,
+   "h": 800,
    "features": {},
    "feature_offsets": []
   },
   {
-   "id": "P_shelf_side",
-   "type": "shelving",
-   "name": "Utility shelving",
-   "category": "storage",
+   "id": "P_armchair",
+   "type": "armchair",
+   "name": "Armchair",
+   "category": "living",
    "polygon": [
     [
-     5870.0,
-     9737.0
+     5430.0,
+     9375.0
     ],
     [
-     6270.0,
-     9737.0
+     6280.0,
+     9375.0
     ],
     [
-     6270.0,
-     10547.0
+     6280.0,
+     10225.0
     ],
     [
-     5870.0,
-     10547.0
+     5430.0,
+     10225.0
     ]
    ],
    "center": [
-    6070.0,
-    10142.0
+    5855.0,
+    9800.0
    ],
    "rotation_deg": 270.0,
-   "w": 810.0,
-   "d": 400,
+   "w": 850,
+   "d": 850,
    "z0": 0,
-   "h": 2000,
+   "h": 900,
    "features": {},
    "feature_offsets": []
   },
@@ -2705,7 +2670,7 @@
  ],
  "variant": {
   "name": "optie_2",
-  "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run, walk-in pantry, extended hall",
+  "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run, sitting nook in the old shed, extended hall",
   "status": "owner_sketch",
   "camera": {
    "location": [
