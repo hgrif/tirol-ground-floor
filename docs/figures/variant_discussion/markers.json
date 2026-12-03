@@ -40,34 +40,27 @@
     },
     {
       "name": "optie_2",
-      "title": "Option II: island perpendicular to the rear wall, party-wall run, walk-in pantry",
+      "title": "Option II: island perpendicular to the rear wall, party-wall run, walk-in pantry, extended hall",
       "sketch": {"file": "data/schetsen/optie_2.jpg", "crop": [540, 1020, 1260, 1840]},
       "lines": [
-        {"n": "A", "tag": "1985 rear wall (kept)", "sketch": null, "render": "wall:W_rear_orig",
-         "note": "Not drawn on this sketch. Modelled at y 8400–8650; the island runs through it and encloses the pier (owner)."},
-        {"n": "B", "tag": "Living / kitchen boundary", "sketch": [[490, 1098], [1010, 1098]], "render": [[0, 5160], [4200, 5160]],
-         "note": "Dash-dot line read as the open boundary between living and kitchen, on the stair-wall line (y 5160). Could it be the rear wall instead?"}
+        {"n": "A", "tag": "1985 rear wall (kept)", "sketch": null, "render": "wall:W_rear_orig", "note": "Not drawn on this sketch. Modelled at y 8400–8650; the island runs through it and encloses the pier (owner)."},
+        {"n": "B", "tag": "Glass wall living | kitchen", "sketch": [[490, 1098], [1010, 1098]], "render": "wall:G_living", "note": "Owner (2026-12-03): a glass wall here too, as in Option I. Modelled on the stair-wall line (y 5060–5160), end wall to the extended hall, fixed glass with a 930 door in the middle (the door is an assumption: confirm)."},
+        {"n": "C", "tag": "Glass wall hall | living", "sketch": null, "render": "wall:G_hall", "note": "Owner (2026-12-03): the hall is extended alongside the stair; a fixed glass wall separates it from the living room (x 3030–3100, y 2825–5160)."}
       ],
       "markers": [
-        {"n": 1, "tag": "Island (perpendicular) + 2 stools", "sketch": [850, 760], "render": "item:K_island",
-         "note": "2800 long, along y, through the rear-wall line with the pier inside. Hob at the house end; stools on the end-wall side; 1210 aisle to the run."},
-        {"n": 2, "tag": "Party-wall run (X X)", "sketch": [1060, 1010], "render": "item:K_tall",
-         "note": "Sink + dishwasher at the stair end, 2 tall columns (fridge, oven), then a short base run. It cannot extend past the stair wall (y 5160)."},
-        {"n": 3, "tag": "Walk-in pantry", "sketch": [1120, 540], "render": "room:R_pantry_o2", "offset": [0, -500],
-         "note": "Old shed with a U of shelves, open along its whole kitchen side (X_right + X_dining_kast removed)."},
-        {"n": 4, "tag": "Dining (8)", "sketch": [300, 400], "render": "item:D_table", "note": "Table 2200 long for 8 seats, parallel to the slanted wall."},
-        {"n": 5, "tag": "Plant / side table", "sketch": [150, 160], "render": [-3500, 14000],
-         "note": "Not modelled (no library item). What is it?"},
-        {"n": 6, "tag": "L-sofa on rug", "sketch": [600, 1450], "render": "item:L_sofa", "note": "Corner sofa with its back to the end wall, short leg along the front window, coffee table."},
-        {"n": 7, "tag": "Cabinet wall (3)", "sketch": [310, 770], "render": "item:S_cab_2",
-         "note": "3 wardrobes on the kitchen side of the storage partition; the storage door to the kitchen is closed up."},
-        {"n": 8, "tag": "New end-wall door", "sketch": [478, 965], "render": "opening:O_end_wall_storage",
-         "note": "Living room to storage through the end wall: modelled as a 900 door. Wider opening? Needs a structural engineer."},
-        {"n": 9, "tag": "Stair", "sketch": [1060, 1365], "render": "room:R_stair", "offset": [0, -700], "note": "Under-stair cupboard kept in this option."},
+        {"n": 1, "tag": "Island + 2 stools", "sketch": [850, 760], "render": "item:K_island", "note": "2800 long, along y, through the rear-wall line with the pier inside; 1210 aisle to the run. Hob at the house end, across the sink (owner). Stools moved to the garden end on the end-wall side, behind the 1985 rear wall as on the sketch (owner: 'wrong side')."},
+        {"n": 2, "tag": "Party-wall run (X X)", "sketch": [1060, 1010], "render": "item:K_run_sink", "note": "From the stair to the rear wall (owner): base units 600 at the stair end, fridge + oven column in the middle, then dishwasher + sink (the small square with the line) opposite the hob."},
+        {"n": 3, "tag": "Walk-in pantry", "sketch": [1120, 540], "render": "room:R_pantry_o2", "offset": [0, -500], "note": "Old shed with a U of shelves, open along its whole kitchen side (X_right + X_dining_kast removed)."},
+        {"n": 4, "tag": "Dining (8)", "sketch": [300, 400], "render": "item:D_table", "note": "Table 2200 long for 8 seats, parallel to the slanted wall; moved ~700 towards the street and ~500 towards the party wall so it sits more centrally in the bay (owner)."},
+        {"n": 5, "tag": "Plant", "sketch": [150, 160], "render": "item:D_plant", "note": "A plant (owner): new library item plant_floor (500×500), in the rear-left corner of the dining bay."},
+        {"n": 6, "tag": "L-sofa + rug", "sketch": [600, 1450], "render": "item:L_sofa", "note": "Now an L as on the sketch (owner): 3-seat (2300) along the end wall + 2.5-seat (1900) under the front window, rug and coffee table in front. Library sizes; no L-sofa item in the library."},
+        {"n": 7, "tag": "Cabinet wall (3)", "sketch": [310, 770], "render": "item:S_cab_2", "note": "3 wardrobes on the kitchen side of the storage partition, extended towards the garden so the fronts line up with the 1985 rear wall (owner). Done by moving the partition ~370 towards the garden (storage gets larger); storage door to the kitchen closed up."},
+        {"n": 8, "tag": "End-wall door (standard)", "sketch": [478, 965], "render": "opening:O_end_wall_storage", "note": "Standard 900 door from the kitchen side into the storage (owner). Opening in the load-bearing end wall: structural engineer."},
+        {"n": 9, "tag": "Stair", "sketch": [1060, 1365], "render": "room:R_stair", "offset": [0, -700], "note": "Under-stair cupboard kept; its door now opens onto the extended hall."},
         {"n": 10, "tag": "WC + meterkast", "sketch": [925, 1645], "render": "room:R_toilet", "offset": [-450, 0], "note": "Unchanged."},
-        {"n": 11, "tag": "Solid line: TV?", "sketch": [830, 1400], "render": [3050, 2100],
-         "note": "Line next to the sofa, parallel to the hall wall: TV unit or something else? (open question 6). Not modelled."},
-        {"n": 12, "tag": "Front door", "sketch": [1065, 1805], "render": "opening:O_front_door", "offset": [0, -450], "note": "Unchanged."}
+        {"n": 11, "tag": "TV unit", "sketch": [830, 1400], "render": "item:L_tv", "note": "TV unit (owner), against the hall wall / glass wall of the extended hall, facing the long sofa leg; kept clear of the hall door."},
+        {"n": 12, "tag": "Front door", "sketch": [1065, 1805], "render": "opening:O_front_door", "offset": [0, -450], "note": "Unchanged."},
+        {"n": 13, "tag": "Extended hall + glass door", "sketch": null, "render": "opening:O_hall_glass_door", "offset": [0, -600], "note": "Owner (2026-12-03): the hall continues alongside the stair to the kitchen, with a glass door (930) at its garden-side end. The hall's old rear wall segment is removed."}
       ]
     },
     {
