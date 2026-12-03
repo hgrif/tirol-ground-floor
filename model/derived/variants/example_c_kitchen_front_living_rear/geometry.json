@@ -1704,7 +1704,17 @@
      1853.0,
      320.0
     ]
-   }
+   },
+   "feature_offsets": [
+    {
+     "role": "sink",
+     "offset": 1300.0
+    },
+    {
+     "role": "dishwasher",
+     "offset": 700.0
+    }
+   ]
   },
   {
    "id": "K_run_side",
@@ -1743,7 +1753,13 @@
      320.0,
      1540.0
     ]
-   }
+   },
+   "feature_offsets": [
+    {
+     "role": "hob",
+     "offset": 900.0
+    }
+   ]
   },
   {
    "id": "K_tall",
@@ -1786,7 +1802,17 @@
      320.0,
      3340.0
     ]
-   }
+   },
+   "feature_offsets": [
+    {
+     "role": "fridge",
+     "offset": 300.0
+    },
+    {
+     "role": "oven",
+     "offset": 900.0
+    }
+   ]
   },
   {
    "id": "D_table",
@@ -1820,7 +1846,8 @@
    "d": 900,
    "z0": 0,
    "h": 750,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "H_book_1",
@@ -1854,7 +1881,8 @@
    "d": 300,
    "z0": 0,
    "h": 2020,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "H_book_2",
@@ -1888,7 +1916,8 @@
    "d": 300,
    "z0": 0,
    "h": 2020,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_tv",
@@ -1922,7 +1951,8 @@
    "d": 420,
    "z0": 0,
    "h": 500,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_sofa",
@@ -1956,7 +1986,8 @@
    "d": 950,
    "z0": 0,
    "h": 800,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_coffee",
@@ -1990,7 +2021,8 @@
    "d": 600,
    "z0": 0,
    "h": 420,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_armchair_1",
@@ -2024,7 +2056,8 @@
    "d": 850,
    "z0": 0,
    "h": 900,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_armchair_2",
@@ -2058,7 +2091,8 @@
    "d": 850,
    "z0": 0,
    "h": 900,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "B_shower",
@@ -2092,7 +2126,8 @@
    "d": 900,
    "z0": 0,
    "h": 2000,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "B_toilet",
@@ -2126,7 +2161,8 @@
    "d": 540,
    "z0": 0,
    "h": 400,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "B_basin",
@@ -2160,7 +2196,8 @@
    "d": 460,
    "z0": 0,
    "h": 850,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "U_washer",
@@ -2194,7 +2231,8 @@
    "d": 620,
    "z0": 0,
    "h": 850,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "U_dryer",
@@ -2228,7 +2266,8 @@
    "d": 640,
    "z0": 0,
    "h": 850,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "U_hp",
@@ -2262,7 +2301,8 @@
    "d": 700,
    "z0": 0,
    "h": 1850,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "H_manifold",
@@ -2296,7 +2336,8 @@
    "d": 150,
    "z0": 300,
    "h": 700,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "U_shelf",
@@ -2330,7 +2371,8 @@
    "d": 400,
    "z0": 0,
    "h": 2000,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   }
  ],
  "variant": {

@@ -9,6 +9,10 @@ Variants:      variants                      list model/variants/*.json
                render-variant <name>         check + geometry.json + plan.png (model/derived/variants/<name>/)
                variant-all                   render-variant for every variant
                variant-schema                write model/variants/variant.schema.json
+Styles:        styles                        list model/styles/*.json
+               style-palette <dir> [--name N] extract Lab pixel palette + moodboard PNG from inspiration images
+               style-validate <name>         validate a style profile + check any referenced GLB assets
+               style-schema                  write model/styles/style.schema.json
 """
 
 from __future__ import annotations
@@ -109,6 +113,57 @@ def main() -> None:
         p = VARIANTS_DIR / "variant.schema.json"
         p.write_text(json.dumps(json_schema(), indent=1) + "\n")
         print(f"wrote {p.relative_to(ROOT)}")
+    elif cmd == "styles":
+        from tirol.style import list_styles
+
+        print("\n".join(list_styles()) or "(no style profiles in model/styles/)")
+    elif cmd == "style-schema":
+        from tirol.style import STYLES_DIR, style_json_schema
+
+        STYLES_DIR.mkdir(parents=True, exist_ok=True)
+        p = STYLES_DIR / "style.schema.json"
+        p.write_text(json.dumps(style_json_schema(), indent=1) + "\n")
+        print(f"wrote {p.relative_to(ROOT)}")
+    elif cmd == "style-validate":
+        from tirol.style import list_styles, load_style
+
+        if len(args) < 2:
+            raise SystemExit(f"usage: tirol style-validate <name>   (available: {', '.join(list_styles())})")
+        s = load_style(args[1])
+        missing_assets = [f"{k} -> {a.glb}" for k, a in s.furniture_assets.items() if not (ROOT / a.glb).exists()]
+        print(
+            f"style {s.name}: OK ({len(s.palette)} swatches, {len(s.materials)} materials, {len(s.furniture_assets)} GLB bindings)"
+        )
+        if missing_assets:
+            print("WARNING missing GLB assets (will fall back to procedural meshes):")
+            for m in missing_assets:
+                print(f"  - {m}")
+    elif cmd == "style-palette":
+        from pathlib import Path
+
+        from tirol.style.extract import extract_palette
+
+        if len(args) < 2:
+            raise SystemExit("usage: tirol style-palette <image_dir> [--name <profile_name>] [--k 10]")
+        img_dir = Path(args[1])
+        name = img_dir.name
+        k_global = 10
+        i = 2
+        while i < len(args):
+            if args[i] == "--name" and i + 1 < len(args):
+                name = args[i + 1]
+                i += 2
+            elif args[i] == "--k" and i + 1 < len(args):
+                k_global = int(args[i + 1])
+                i += 2
+            else:
+                i += 1
+        summary = extract_palette(img_dir, name=name, k_global=k_global)
+        print(f"extracted palette from {summary['image_count']} images -> {summary['figure']}")
+        for sw in summary["global_palette"]:
+            print(
+                f"  {sw['hex']}  {sw['pixel_share'] * 100:5.1f}%  ({sw['image_count']}/{summary['image_count']} imgs)  {sw['role']:<8} {sw['name']}"
+            )
     else:
         raise SystemExit(__doc__)
 

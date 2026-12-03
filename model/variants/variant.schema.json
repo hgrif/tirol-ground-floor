@@ -217,6 +217,18 @@
      "default": null,
      "title": "Label"
     },
+    "style_tag": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Style Tag"
+    },
     "note": {
      "default": "",
      "title": "Note",
@@ -932,6 +944,14 @@
     }
    ],
    "default": null
+  },
+  "cameras": {
+   "additionalProperties": {
+    "$ref": "#/$defs/CameraSpec"
+   },
+   "default": {},
+   "title": "Cameras",
+   "type": "object"
   }
  },
  "required": [

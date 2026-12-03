@@ -256,6 +256,7 @@
    "x": 2700,
    "y": 4500,
    "rotation": 315,
+   "style_tag": "accent_primary",
    "note": "Armchair angled towards the sofa as on the sketch."
   },
   {
@@ -265,6 +266,34 @@
    "y": 6800,
    "rotation": 270,
    "note": "Desk with chair against the party wall between the stair cupboard and the 1985 rear wall line."
+  },
+  {
+   "id": "V_pendant_dining",
+   "type": "pendant_light",
+   "x": -2230.0,
+   "y": 12400.0,
+   "rotation": 90,
+   "w": 550,
+   "style_tag": "accent_primary",
+   "note": "Sculptural pendant suspended above the dining table."
+  },
+  {
+   "id": "V_pendant_island",
+   "type": "pendant_light",
+   "x": -50.0,
+   "y": 9150.0,
+   "rotation": 180,
+   "w": 1100,
+   "note": "Linear/paired pendant suspended above the kitchen island."
+  },
+  {
+   "id": "V_plant_bay",
+   "type": "plant",
+   "x": -400.0,
+   "y": 13100.0,
+   "rotation": 0,
+   "w": 500,
+   "note": "Indoor potted plant near the faceted garden glazing."
   }
  ],
  "camera": {
@@ -279,5 +308,59 @@
    1100
   ],
   "lens": 18
+ },
+ "cameras": {
+  "living_to_kitchen": {
+   "location": [
+    2800,
+    5200,
+    1550
+   ],
+   "target": [
+    -400,
+    10800,
+    1050
+   ],
+   "lens": 20
+  },
+  "kitchen_to_dining": {
+   "location": [
+    1700,
+    9950,
+    1550
+   ],
+   "target": [
+    -2100,
+    12100,
+    1000
+   ],
+   "lens": 21
+  },
+  "dining_to_living": {
+   "location": [
+    -2900,
+    13600,
+    1550
+   ],
+   "target": [
+    1600,
+    6800,
+    1050
+   ],
+   "lens": 20
+  },
+  "living_front": {
+   "location": [
+    3700,
+    6200,
+    1550
+   ],
+   "target": [
+    1100,
+    1500,
+    950
+   ],
+   "lens": 20
+  }
  }
 }

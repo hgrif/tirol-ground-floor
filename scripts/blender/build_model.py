@@ -29,6 +29,13 @@ import bpy
 from mathutils import Euler, Vector
 from mathutils.bvhtree import BVHTree
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import furniture as styled_furniture
+import materials as styled_materials
+
 MM = 0.001  # mm -> m
 
 WALL_COLOURS = {  # by wall "type" in geometry.json; original house = cool greys, extension = warm
@@ -93,12 +100,33 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--geometry", default=str(root / "model/derived/geometry.json"))
     p.add_argument("--out", default=str(root / "model/derived"))
     p.add_argument("--no-render", action="store_true", help="build + save .blend/.glb only")
-    p.add_argument("--samples", type=int, default=32, help="EEVEE render samples")
-    p.add_argument("--engine", choices=["eevee", "workbench"], default="eevee")
+    p.add_argument("--samples", type=int, default=32, help="EEVEE/Cycles render samples")
+    p.add_argument("--engine", choices=["eevee", "cycles", "workbench"], default="eevee")
     p.add_argument("--blend-name", default="ground_floor", help="stem of the .blend/.glb files in --out")
     p.add_argument("--angles", type=int, default=4,
                    help="extra cut-away bird's-eye views around the floor -> renders/angles/ (0 = none)")  # fmt: skip
+    p.add_argument("--style", default=None, help="style profile name or path (enables styled architectural mode)")
+    p.add_argument("--lighting", choices=["morning", "afternoon", "overcast", "evening"], default=None,
+                   help="override style profile lighting preset")  # fmt: skip
+    p.add_argument("--passes", action="store_true",
+                   help="export pixel-aligned clay, depth and Freestyle edge passes per eye-level camera")  # fmt: skip
+    p.add_argument("--renders-subdir", default="renders",
+                   help="subdirectory inside --out for rendered PNGs (default: renders)")  # fmt: skip
     return p.parse_args(argv)
+
+
+def load_style_json(style_arg: str | None) -> dict | None:
+    if not style_arg:
+        return None
+    p = Path(style_arg)
+    if not p.exists():
+        root = Path(__file__).resolve().parents[2]
+        cand = root / "model/styles" / f"{p.stem}.json"
+        if cand.exists():
+            p = cand
+    if not p.exists():
+        raise SystemExit(f"style profile not found: {style_arg}")
+    return json.loads(p.read_text())
 
 
 def reset_scene() -> None:
@@ -282,7 +310,80 @@ def apply_boolean(target, cutter) -> None:
 
 
 # --------------------------------------------------------------------------- build
-def build(geo: dict) -> dict:
+def _add_opening_frame(o: dict, coll, frame_mat, glass_mat) -> None:
+    """Build architectural perimeter frame, mullions, and glass pane for windows and glazed garden doors."""
+    z0, z1 = o["z0"] * MM, o["z1"] * MM
+    cx, cy = o["center"][0] * MM, o["center"][1] * MM
+    length = o["length"] * MM
+    ang = o["angle_rad"]
+    ca, sa = math.cos(ang), math.sin(ang)
+    ft = 0.055  # frame member thickness (55 mm)
+    fd = 0.095  # frame depth (95 mm)
+    oid = o["id"]
+
+    def _bar(suffix: str, u: float, zc: float, sx: float, sy: float, sz: float, mat):
+        ob = box(f"{oid}_{suffix}", (cx + u * ca, cy + u * sa, zc), (sx, sy, sz), ang, coll, mat)
+        ob["kind"] = "frame" if mat is frame_mat else "glass"
+        return ob
+
+    # Left & right jambs, head, sill/threshold
+    _bar("jamb_l", -length / 2 + ft / 2, (z0 + z1) / 2, ft, fd, z1 - z0, frame_mat)
+    _bar("jamb_r", length / 2 - ft / 2, (z0 + z1) / 2, ft, fd, z1 - z0, frame_mat)
+    _bar("head", 0.0, z1 - ft / 2, length, fd, ft, frame_mat)
+    _bar("sill", 0.0, z0 + ft / 2, length, fd + (0.04 if z0 > 0.1 else 0.0), ft, frame_mat)
+
+    # Mullions on wide windows / double garden doors
+    n_panes = 2 if o["kind"] in ("door_pair", "sliding_door") or length > 1.35 else 1
+    if length > 2.2:
+        n_panes = 3
+    for k in range(1, n_panes):
+        u = -length / 2 + length * k / n_panes
+        _bar(f"mullion_{k}", u, (z0 + z1) / 2, ft * 0.85, fd * 0.85, z1 - z0 - 2 * ft, frame_mat)
+
+    # Glass pane inside frame
+    _bar("glass", 0.0, (z0 + z1) / 2, max(length - 2 * ft, 0.05), 0.018, max(z1 - z0 - 2 * ft, 0.05), glass_mat)
+
+
+def _build_exterior_context(bounds, coll, mats: dict) -> None:
+    """Simple terrace, green garden lawn, and warm timber fence backdrop outside glazed facades."""
+    minx, miny, maxx, maxy = bounds
+    # Garden terrace right behind extension (+y) + lush lawn beyond
+    terrace_poly = [
+        [(minx - 3.0) / MM, (maxy - 5.5) / MM],
+        [(maxx + 3.0) / MM, (maxy - 5.5) / MM],
+        [(maxx + 3.0) / MM, (maxy + 2.8) / MM],
+        [(minx - 3.0) / MM, (maxy + 2.8) / MM],
+    ]
+    prism("Ext_terrace", terrace_poly, -0.08, -0.03, coll, mats["terrace"])
+
+    lawn_poly = [
+        [(minx - 8.0) / MM, (miny - 8.0) / MM],
+        [(maxx + 8.0) / MM, (miny - 8.0) / MM],
+        [(maxx + 8.0) / MM, (maxy + 12.0) / MM],
+        [(minx - 8.0) / MM, (maxy + 12.0) / MM],
+    ]
+    prism("Ext_lawn", lawn_poly, -0.14, -0.09, coll, mats["garden_green"])
+
+    # Soft garden hedge/fence backdrop at rear & left so eye-level glazing sees natural greenery
+    box(
+        "Ext_rear_hedge",
+        ((minx + maxx) / 2, maxy + 6.5, 1.15),
+        (maxx - minx + 12.0, 0.6, 2.3),
+        0.0,
+        coll,
+        mats["foliage"],
+    )
+    box(
+        "Ext_left_hedge",
+        (minx - 3.2, (miny + maxy) / 2 + 2.0, 1.1),
+        (0.6, maxy - miny + 10.0, 2.2),
+        0.0,
+        coll,
+        mats["foliage"],
+    )
+
+
+def build(geo: dict, style: dict | None = None) -> dict:
     assert geo.get("units", "mm") == "mm", "geometry.json is expected in mm"
     cols = {n: collection(n) for n in ["Walls", "Floors", "Openings", "Fixtures", "Labels", "Cameras", "Lights"]}
     cols["WallsCutaway"] = collection("WallsCutaway")
@@ -290,20 +391,28 @@ def build(geo: dict) -> dict:
     cols["Ceilings"] = collection("Ceilings")
     report: dict = {"warnings": []}
 
+    styled = style is not None
+    smats = styled_materials.build_style_palette(style) if styled else {}
+
     # walls
     wall_mats = {t: material(f"wall_{t}", rgb) for t, rgb in WALL_COLOURS.items()}
     walls = []
     for w in geo["walls"]:
-        mat = wall_mats.get(w["type"]) or wall_mats.setdefault(w["type"], material(f"wall_{w['type']}", (0.7,) * 3))
-        if w.get("status") == "added":  # variant: new wall
-            mat = wall_mats.get("_added") or wall_mats.setdefault("_added", material("wall_added", ADDED_WALL_COLOUR))
+        if styled:
+            mat = smats["walls"]
+        else:
+            mat = wall_mats.get(w["type"]) or wall_mats.setdefault(w["type"], material(f"wall_{w['type']}", (0.7,) * 3))
+            if w.get("status") == "added":  # variant: new wall
+                mat = wall_mats.get("_added") or wall_mats.setdefault(
+                    "_added", material("wall_added", ADDED_WALL_COLOUR)
+                )
         ob = prism(w["id"], w["polygon"], 0.0, w["height"] * MM, cols["Walls"], mat)
         ob["wall_type"] = w["type"]
         if "status" in w:
             ob["status"] = w["status"]
         walls.append(ob)
 
-    if geo.get("removed_walls"):  # variant: ghosts of removed walls (low, translucent red)
+    if geo.get("removed_walls") and not styled:  # diagnostic mode only: ghosts of removed walls
         cols["RemovedWalls"] = collection("RemovedWalls")
         ghost = material("wall_removed_ghost", REMOVED_WALL_COLOUR, roughness=0.6, alpha=0.45)
         for w in geo["removed_walls"]:
@@ -312,7 +421,7 @@ def build(geo: dict) -> dict:
             ob["status"] = "removed"
 
     # openings: cutter boxes (kept, as wireframes, in the Openings collection) + boolean difference
-    glass = material("glass", (0.65, 0.82, 0.95), roughness=0.05, alpha=0.35)
+    glass = smats["glass"] if styled else material("glass", (0.65, 0.82, 0.95), roughness=0.05, alpha=0.35)
     for o in geo["openings"]:
         z0, z1 = o["z0"] * MM, o["z1"] * MM
         z0c = z0 - 0.05 if o["z0"] <= 0 else z0  # avoid coplanar faces with the wall bottom
@@ -334,7 +443,9 @@ def build(geo: dict) -> dict:
         for w in hit:
             apply_boolean(w, cut)
         cut.hide_set(True)  # keep the cutter in the .blend (Alt+H to show) but out of the .glb / renders
-        if o["kind"] == "window":  # thin glass pane in the middle of the wall
+        if styled and o["kind"] in ("window", "door_pair", "sliding_door"):
+            _add_opening_frame(o, cols["Openings"], smats["window_frames"], glass)
+        elif o["kind"] == "window":  # diagnostic thin glass pane in the middle of the wall
             pane = box(
                 f"{o['id']}_glass",
                 (cx, cy, (z0 + z1) / 2),
@@ -351,13 +462,20 @@ def build(geo: dict) -> dict:
         sectioned_copy(w, PLAN_CUT_Z, cols["WallsPlanCut"], "_plan")
         sectioned_copy(w, CUTAWAY_Z, cols["WallsCutaway"], "_cut")
 
-    # floors + labels
+    # floors + ceilings + labels
     label_mat = material("label", (0.08, 0.08, 0.1), roughness=1.0)
-    ceiling_mat = material("ceiling", (0.95, 0.95, 0.93), roughness=0.9)
+    ceiling_mat = smats["ceiling"] if styled else material("ceiling", (0.95, 0.95, 0.93), roughness=0.9)
+    if styled and geo.get("footprint"):  # seamless subfloor under wall doorway thresholds
+        prism("Floor_threshold_slab", geo["footprint"], -0.024, -0.002, cols["Floors"], smats["floor"])
     item_rings = [clean_ring(it["polygon"]) for it in geo.get("items", []) if it.get("z0", 0) < 1000]
+    ceilings_objs = []
     for i, r in enumerate(geo["rooms"]):
-        rgb = ZONE_COLOURS.get(r.get("zone") or "", ROOM_COLOURS[i % len(ROOM_COLOURS)])
-        mat = material(f"floor_{r['id']}", rgb, roughness=0.9)
+        if styled:
+            z = r.get("zone") or ""
+            mat = smats["terrace"] if z in ("storage", "technical", "utility") else smats["floor"]
+        else:
+            rgb = ZONE_COLOURS.get(r.get("zone") or "", ROOM_COLOURS[i % len(ROOM_COLOURS)])
+            mat = material(f"floor_{r['id']}", rgb, roughness=0.9)
         fl = prism(f"{r['id']}_floor", r["polygon"], -0.02, 0.0, cols["Floors"], mat)
         fl["room_name"] = r["name"]
         fl["ceiling_height_m"] = r["ceiling_height"] * MM
@@ -375,17 +493,34 @@ def build(geo: dict) -> dict:
         lab.location = (x, y, 0.005)
         cols["Labels"].objects.link(lab)
         ceil_z = r["ceiling_height"] * MM
-        prism(f"{r['id']}_ceiling", r["polygon"], ceil_z, ceil_z + 0.02, cols["Ceilings"], ceiling_mat)
+        c_ob = prism(f"{r['id']}_ceiling", r["polygon"], ceil_z, ceil_z + 0.08, cols["Ceilings"], ceiling_mat)
+        ceilings_objs.append(c_ob)
 
-    # roof features (lichtstraat): a thin translucent slab just above the extension ceiling
+    # roof features (lichtstraat): cut actual opening in ceilings so daylight pours in!
     for rf in geo.get("roof_features", []):
         if rf["kind"] == "rooflight_strip":
-            ob = prism(rf["id"], rf["polygon"], 2.60, 2.63, cols["Openings"], glass)
-            ob["kind"] = "glass"
+            if styled:
+                rf_cut = prism(f"{rf['id']}_cut", rf["polygon"], 2.20, 2.75, cols["Openings"])
+                rf_cut.hide_render = True
+                bpy.context.view_layer.update()
+                for c_ob in ceilings_objs:
+                    if overlaps(bbox2d(c_ob), bbox2d(rf_cut)) and meshes_intersect(c_ob, rf_cut):
+                        apply_boolean(c_ob, rf_cut)
+                rf_cut.hide_set(True)
+                # Skylight glass + frame kerb
+                ob = prism(rf["id"], rf["polygon"], 2.58, 2.61, cols["Openings"], glass)
+                ob["kind"] = "glass"
+            else:
+                ob = prism(rf["id"], rf["polygon"], 2.60, 2.63, cols["Openings"], glass)
+                ob["kind"] = "glass"
 
     # fixtures
-    fix_mat = material("fixture_hatched", (0.62, 0.64, 0.68), roughness=0.9, hatch=True)
-    stair_mat = material("stair", (0.70, 0.62, 0.52), roughness=0.7)
+    fix_mat = (
+        smats["storage_fronts"]
+        if styled
+        else material("fixture_hatched", (0.62, 0.64, 0.68), roughness=0.9, hatch=True)
+    )
+    stair_mat = smats["stair"] if styled else material("stair", (0.70, 0.62, 0.52), roughness=0.7)
     for f in geo["fixtures"]:
         kind = f["kind"].lower()
         if "stair" in kind:
@@ -404,9 +539,23 @@ def build(geo: dict) -> dict:
 
     if geo.get("items"):
         cols["Items"] = collection("Items")
-        build_items(geo["items"], cols["Items"])
+        if styled:
+            for it in geo["items"]:
+                try:
+                    styled_furniture.build_styled_item(it, cols["Items"], smats, style)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[build_model] WARNING styled item {it.get('id')}: {e!r}; fallback block")
+                    f = ItemFrame(it, cols["Items"])
+                    f.box(0, 0, 0.0, f.w, f.d, f.h, smats["storage_fronts"])
+        else:
+            build_items(geo["items"], cols["Items"])
 
-    report["bounds"] = footprint_bounds(geo)
+    bounds = footprint_bounds(geo)
+    if styled:
+        cols["Exterior"] = collection("Exterior")
+        _build_exterior_context(bounds, cols["Exterior"], smats)
+
+    report["bounds"] = bounds
     return report
 
 
@@ -690,34 +839,119 @@ def variant_eye_camera(variant: dict) -> dict:
     return cam
 
 
-def setup_scene(bounds, cols, engine: str, samples: int, variant: dict | None = None, angles: int = 0) -> dict:
+def _setup_styled_lighting(cols, geo: dict, style: dict, lighting_override: str | None) -> None:
+    """Utrecht daylight + warm interior architectural lights driven by StyleProfile."""
+    s = bpy.context.scene
+    lcfg = style.get("lighting") or {}
+    preset = lighting_override or lcfg.get("preset", "afternoon")
+    garden_az = float(lcfg.get("garden_azimuth_deg", 90.0))  # compass bearing of +y
+    boost = float(lcfg.get("interior_boost", 1.0))
+    sun_energy = float(lcfg.get("sun_energy", 3.2))
+
+    # Utrecht (~52 deg N): approximate sun compass bearing & elevation per preset
+    sun_presets = {
+        "morning": (115.0, 32.0, (1.0, 0.96, 0.90), 1.0, (0.76, 0.85, 0.96), 0.75),
+        "afternoon": (215.0, 38.0, (1.0, 0.93, 0.84), 1.0, (0.78, 0.86, 0.95), 0.70),
+        "overcast": (180.0, 50.0, (0.95, 0.97, 1.0), 0.45, (0.86, 0.88, 0.92), 0.95),
+        "evening": (260.0, 12.0, (1.0, 0.72, 0.48), 0.25, (0.20, 0.26, 0.42), 0.22),
+    }
+    sun_bearing, elev_deg, sun_rgb, sun_mul, sky_rgb, sky_strength = sun_presets.get(preset, sun_presets["afternoon"])
+
+    world = bpy.data.worlds.new("World")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (*sky_rgb, 1.0)
+    world.node_tree.nodes["Background"].inputs["Strength"].default_value = sky_strength
+    s.world = world
+
+    # Convert compass bearing relative to +y (garden_az) into Blender Z rotation
+    rel_az_rad = math.radians(garden_az - sun_bearing)
+    sun = bpy.data.lights.new("Sun", "SUN")
+    sun.energy = sun_energy * sun_mul
+    sun.color = sun_rgb
+    sun.angle = math.radians(14.0 if preset == "overcast" else 3.5)
+    sun_ob = bpy.data.objects.new("Sun", sun)
+    sun_ob.rotation_euler = Euler((math.radians(90.0 - elev_deg), 0.0, rel_az_rad))
+    cols["Lights"].objects.link(sun_ob)
+
+    # Soft architectural ceiling fill area lights (living, kitchen/dining, rear bay)
+    warm_rgb = (1.0, 0.89, 0.76) if preset == "evening" else (1.0, 0.94, 0.86)
+    fill_mul = 1.6 if preset == "evening" else 1.0
+    area_specs = [
+        ("Area_living_front", (2.1, 2.6, 2.38), 2.4, 2.2, 32.0),
+        ("Area_living_rear", (2.6, 6.4, 2.38), 2.6, 2.2, 36.0),
+        ("Area_kitchen_strip", (1.6, 9.7, 2.28), 3.4, 1.6, 40.0),
+        ("Area_dining_bay", (-1.8, 12.2, 2.28), 2.4, 2.2, 30.0),
+        ("Area_storage", (-1.2, 5.0, 2.25), 1.2, 2.0, 18.0),
+    ]
+    for name, loc, sx, sy, energy in area_specs:
+        la = bpy.data.lights.new(name, "AREA")
+        la.shape = "RECTANGLE"
+        la.size = sx
+        la.size_y = sy
+        la.energy = energy * fill_mul * boost
+        la.color = warm_rgb
+        ob = bpy.data.objects.new(name, la)
+        ob.location = loc
+        ob.rotation_euler = Euler((0.0, 0.0, 0.0))  # points straight down (-Z)
+        ob["interior_fill"] = True
+        cols["Lights"].objects.link(ob)
+
+    # Warm accent point lights inside every pendant_light & floor_lamp
+    for idx, it in enumerate(geo.get("items", [])):
+        if it.get("type") in ("pendant_light", "floor_lamp"):
+            pl = bpy.data.lights.new(f"Practical_{idx}", "POINT")
+            pl.energy = (45.0 if preset == "evening" else 22.0) * boost
+            pl.color = (1.0, 0.83, 0.62)
+            pl.shadow_soft_size = 0.25
+            ob = bpy.data.objects.new(f"Practical_{idx}", pl)
+            z = (it.get("z0", 0.0) + it.get("h", 300.0) * 0.2) * MM
+            if it.get("type") == "floor_lamp":
+                z = (it.get("h", 1650.0) - 240.0) * MM
+            ob.location = (it["center"][0] * MM, it["center"][1] * MM, z)
+            cols["Lights"].objects.link(ob)
+
+
+def setup_scene(
+    bounds,
+    cols,
+    engine: str,
+    samples: int,
+    variant: dict | None = None,
+    angles: int = 0,
+    geo: dict | None = None,
+    style: dict | None = None,
+    lighting_override: str | None = None,
+) -> dict:
     s = bpy.context.scene
     minx, miny, maxx, maxy = bounds
     cx, cy = (minx + maxx) / 2, (miny + maxy) / 2
     w, d = maxx - minx, maxy - miny
 
-    world = bpy.data.worlds.new("World")
-    world.use_nodes = True
-    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.92, 0.93, 0.95, 1)
-    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.5
-    s.world = world
+    if style is not None:
+        _setup_styled_lighting(cols, geo or {}, style, lighting_override)
+    else:
+        world = bpy.data.worlds.new("World")
+        world.use_nodes = True
+        world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.92, 0.93, 0.95, 1)
+        world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.5
+        s.world = world
 
-    sun = bpy.data.lights.new("Sun", "SUN")
-    sun.energy = 2.2
-    sun.angle = math.radians(8)
-    sun_ob = bpy.data.objects.new("Sun", sun)
-    sun_ob.rotation_euler = Euler((math.radians(40), math.radians(15), math.radians(-35)))
-    cols["Lights"].objects.link(sun_ob)
-    # soft interior fill so rooms are not black in the perspective views
-    for i, (lx, ly) in enumerate([(2.6, 2.5), (2.6, 6.5), (1.5, 11.0), (-1.2, 5.0)]):
-        pl = bpy.data.lights.new(f"Fill{i}", "POINT")
-        pl.energy = 60
-        pl.shadow_soft_size = 1.0
-        o = bpy.data.objects.new(f"Fill{i}", pl)
-        o.location = (lx, ly, 2.1)
-        cols["Lights"].objects.link(o)
+        sun = bpy.data.lights.new("Sun", "SUN")
+        sun.energy = 2.2
+        sun.angle = math.radians(8)
+        sun_ob = bpy.data.objects.new("Sun", sun)
+        sun_ob.rotation_euler = Euler((math.radians(40), math.radians(15), math.radians(-35)))
+        cols["Lights"].objects.link(sun_ob)
+        # soft interior fill so rooms are not black in the perspective views
+        for i, (lx, ly) in enumerate([(2.6, 2.5), (2.6, 6.5), (1.5, 11.0), (-1.2, 5.0)]):
+            pl = bpy.data.lights.new(f"Fill{i}", "POINT")
+            pl.energy = 60
+            pl.shadow_soft_size = 1.0
+            o = bpy.data.objects.new(f"Fill{i}", pl)
+            o.location = (lx, ly, 2.1)
+            cols["Lights"].objects.link(o)
 
-    if variant is not None:  # variant: top view, bird's-eye with furniture, one eye-level view
+    if variant is not None:  # variant: top view, bird's-eye with furniture, eye-level camera(s)
         eye = variant_eye_camera(variant)
         cams = {
             "top_ortho": add_camera(
@@ -738,6 +972,22 @@ def setup_scene(bounds, cols, engine: str, samples: int, variant: dict | None = 
                 lens=eye["lens"],
             ),
         }
+        named_cams = variant.get("cameras") if isinstance(variant.get("cameras"), dict) else {}
+        for cname, cspec in named_cams.items():
+            if not isinstance(cspec, dict):
+                continue
+            loc = cspec.get("location")
+            tgt = cspec.get("target")
+            if isinstance(loc, (list, tuple)) and isinstance(tgt, (list, tuple)) and len(loc) >= 2 and len(tgt) >= 2:
+                loc3 = (*loc, 1550.0)[:3]
+                tgt3 = (*tgt, 1050.0)[:3]
+                cams[f"eye/{cname}"] = add_camera(
+                    f"Cam_eye_{cname}",
+                    cols["Cameras"],
+                    tuple(c * MM for c in loc3),
+                    target=tuple(c * MM for c in tgt3),
+                    lens=float(cspec.get("lens", 20.0)),
+                )
     else:
         cams = base_cameras(cols, cx, cy, w, d, miny)
     cams.update(orbit_cameras(cols, bounds, angles))
@@ -794,7 +1044,18 @@ def orbit_cameras(cols, bounds, n: int) -> dict:
 
 
 def configure_engine(s, engine: str, samples: int) -> None:
-    if engine == "eevee":
+    if engine == "cycles":
+        s.render.engine = "CYCLES"
+        s.cycles.device = "CPU"
+        s.cycles.samples = samples
+        if hasattr(s.cycles, "use_denoising"):
+            s.cycles.use_denoising = True
+        if hasattr(s.cycles, "max_bounces"):
+            s.cycles.max_bounces = 6
+            s.cycles.diffuse_bounces = 3
+            s.cycles.glossy_bounces = 2
+            s.cycles.transmission_bounces = 4
+    elif engine == "eevee":
         ids = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
         s.render.engine = "BLENDER_EEVEE" if "BLENDER_EEVEE" in ids else "BLENDER_EEVEE_NEXT"
         s.eevee.taa_render_samples = samples
@@ -812,52 +1073,212 @@ def configure_engine(s, engine: str, samples: int) -> None:
     s.render.film_transparent = False
 
 
-def render_all(out: Path, cams: dict, cols: dict, aspect_top: float, variant: bool = False) -> list[Path]:
+def render_conditioning_passes(rdir: Path, cams: dict, cols: dict, res: tuple[int, int] = (1536, 1024)) -> list[Path]:
+    """Render pixel-aligned clay.png, depth.png, and Freestyle edges.png for each eye-level camera."""
     s = bpy.context.scene
-    rdir = out / "renders"
+    vl = bpy.context.view_layer
+    lc = {c.name: c for c in vl.layer_collection.children}
+
+    eye_keys = sorted(k for k in cams if k.startswith("eye/"))
+    if not eye_keys and "eye_level" in cams:
+        eye_keys = ["eye_level"]
+    if not eye_keys:
+        return []
+
+    # Save current engine / world / view settings so we restore them cleanly
+    orig_engine = s.render.engine
+    orig_vt = s.view_settings.view_transform
+    orig_bg_col = tuple(s.world.node_tree.nodes["Background"].inputs["Color"].default_value)
+    orig_bg_str = s.world.node_tree.nodes["Background"].inputs["Strength"].default_value
+
+    # Use EEVEE for fast passes unless Cycles was requested (e.g. headless CPU without GPU/Metal)
+    use_cycles = orig_engine == "CYCLES"
+    if not use_cycles:
+        ids = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
+        eevee_id = "BLENDER_EEVEE" if "BLENDER_EEVEE" in ids else "BLENDER_EEVEE_NEXT"
+        s.render.engine = eevee_id
+    s.render.resolution_x, s.render.resolution_y = res
+    s.render.resolution_percentage = 100
+
+    for name in ["Walls", "WallsPlanCut", "WallsCutaway"]:
+        lc[name].exclude = name != "Walls"
+    lc["Ceilings"].exclude = False
+    lc["Labels"].exclude = True
+    if "Exterior" in lc:
+        lc["Exterior"].exclude = True  # keep conditioning passes strictly on interior + openings
+
+    # Hide glass panes during clay/depth/edges so windows don't occlude depth or edges
+    glass_obs = [ob for ob in cols["Openings"].objects if ob.get("kind") == "glass"]
+    for ob in glass_obs:
+        ob.hide_render = True
+
+    clay_mat = styled_materials.clay_override_material()
+    depth_mat = styled_materials.depth_override_material(near_m=0.4, far_m=13.0)
+    white_mat = styled_materials.white_emission_material()
+
+    # Configure Freestyle lineset once
+    s.render.line_thickness = 1.4
+    if vl.freestyle_settings.linesets:
+        ls = vl.freestyle_settings.linesets[0]
+    else:
+        ls = vl.freestyle_settings.linesets.new("ArchEdges")
+    ls.select_silhouette = True
+    ls.select_border = True
+    ls.select_crease = True
+    ls.select_edge_mark = False
+    ls.select_material_boundary = False
+    vl.freestyle_settings.crease_angle = math.radians(135.0)
+    if ls.linestyle is None:
+        ls.linestyle = bpy.data.linestyles.new("ArchLineStyle")
+    ls.linestyle.color = (0.0, 0.0, 0.0)
+    ls.linestyle.thickness = 1.4
+
+    def _set_pass_samples(n_eevee: int, n_cycles: int, denoise: bool = False) -> None:
+        if use_cycles:
+            s.cycles.samples = n_cycles
+            if hasattr(s.cycles, "use_denoising"):
+                s.cycles.use_denoising = denoise
+        else:
+            s.eevee.taa_render_samples = n_eevee
+
+    orig_cycles_samples = s.cycles.samples if use_cycles else 32
+    orig_cycles_denoise = getattr(s.cycles, "use_denoising", True) if use_cycles else True
+
+    out_files: list[Path] = []
+    for key in eye_keys:
+        cam_name = key.split("/", 1)[1] if "/" in key else key
+        pdir = rdir / "passes" / cam_name
+        pdir.mkdir(parents=True, exist_ok=True)
+        s.camera = cams[key]
+
+        # 1. Clay pass
+        _set_pass_samples(16, 12, denoise=True)
+        s.render.use_freestyle = False
+        s.view_settings.view_transform = orig_vt
+        s.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.95, 0.96, 0.98, 1.0)
+        s.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.85
+        vl.material_override = clay_mat
+        f_clay = pdir / "clay.png"
+        s.render.filepath = str(f_clay)
+        bpy.ops.render.render(write_still=True)
+        out_files.append(f_clay)
+
+        # 2. Depth pass (linear grayscale: bright = near, dark = far)
+        _set_pass_samples(8, 4, denoise=False)
+        s.view_settings.view_transform = "Standard"
+        s.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.0, 0.0, 0.0, 1.0)
+        s.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.0
+        vl.material_override = depth_mat
+        f_depth = pdir / "depth.png"
+        s.render.filepath = str(f_depth)
+        bpy.ops.render.render(write_still=True)
+        out_files.append(f_depth)
+
+        # 3. Freestyle edges pass (crisp black lines on white)
+        _set_pass_samples(4, 1, denoise=False)
+        s.view_settings.view_transform = "Standard"
+        s.world.node_tree.nodes["Background"].inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+        s.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.0
+        vl.material_override = white_mat
+        s.render.use_freestyle = True
+        f_edges = pdir / "edges.png"
+        s.render.filepath = str(f_edges)
+        bpy.ops.render.render(write_still=True)
+        out_files.append(f_edges)
+        print(f"[build_model] rendered passes -> {pdir}/{{clay,depth,edges}}.png")
+
+    # Restore everything cleanly
+    vl.material_override = None
+    s.render.use_freestyle = False
+    s.render.engine = orig_engine
+    if use_cycles:
+        s.cycles.samples = orig_cycles_samples
+        if hasattr(s.cycles, "use_denoising"):
+            s.cycles.use_denoising = orig_cycles_denoise
+    s.view_settings.view_transform = orig_vt
+    s.world.node_tree.nodes["Background"].inputs["Color"].default_value = orig_bg_col
+    s.world.node_tree.nodes["Background"].inputs["Strength"].default_value = orig_bg_str
+    for ob in glass_obs:
+        ob.hide_render = False
+    if "Exterior" in lc:
+        lc["Exterior"].exclude = False
+    return out_files
+
+
+def render_all(
+    out: Path,
+    cams: dict,
+    cols: dict,
+    aspect_top: float,
+    variant: bool = False,
+    styled: bool = False,
+    renders_subdir: str = "renders",
+    export_passes: bool = False,
+) -> list[Path]:
+    s = bpy.context.scene
+    rdir = out / renders_subdir
     rdir.mkdir(parents=True, exist_ok=True)
     lc = {c.name: c for c in bpy.context.view_layer.layer_collection.children}
-    # shot: (resolution, visible wall collection, ceilings?, label z)
+    eye_res = (1280, 854) if styled else (1920, 1280)
+    # shot: (resolution, visible wall collection, ceilings?, label z, exterior?)
     shots = [
-        ("top_ortho", (round(2000 * aspect_top), 2000), "WallsPlanCut", False, LABEL_Z_TOP),
-        ("living_to_garden", (1920, 1280), "Walls", True, 0.005),
-        ("birdseye_cutaway", (1920, 1440), "WallsCutaway", False, 0.005),
+        ("top_ortho", (round(2000 * aspect_top), 2000), "WallsPlanCut", False, LABEL_Z_TOP, False),
+        ("living_to_garden", eye_res, "Walls", True, 0.005, styled),
+        ("birdseye_cutaway", (1920, 1440), "WallsCutaway", False, 0.005, False),
     ]
     if variant:  # labels would float inside furniture in the perspective views: show them only on top
-        shots = [
-            ("top_ortho", (round(2000 * aspect_top), 2000), "WallsPlanCut", False, LABEL_Z_TOP),
-            ("birdseye", (1920, 1440), "WallsCutaway", False, None),
-            ("eye_level", (1920, 1280), "Walls", True, None),
-        ]
+        named_eyes = sorted(k for k in cams if k.startswith("eye/"))
+        if styled and named_eyes:
+            shots = [
+                ("birdseye", (1280, 960), "WallsCutaway", False, None, False),
+                *[(k, eye_res, "Walls", True, None, True) for k in named_eyes],
+            ]
+        else:
+            shots = [
+                ("top_ortho", (round(2000 * aspect_top), 2000), "WallsPlanCut", False, LABEL_Z_TOP, False),
+                ("birdseye", (1920, 1440), "WallsCutaway", False, None, False),
+                ("eye_level", eye_res, "Walls", True, None, styled),
+            ]
     orbit_label_z = None if variant else 0.005
-    shots += [(k, (1440, 1080), "WallsCutaway", False, orbit_label_z) for k in cams if k.startswith("angles/")]
-    angles_dir = rdir / "angles"
-    if angles_dir.is_dir():  # drop views of an earlier run with a different --angles
-        for old in angles_dir.glob("*.png"):
-            old.unlink()
-    angles_dir.mkdir(exist_ok=True)
+    if not styled:
+        shots += [
+            (k, (1440, 1080), "WallsCutaway", False, orbit_label_z, False) for k in cams if k.startswith("angles/")
+        ]
+        angles_dir = rdir / "angles"
+        if angles_dir.is_dir():  # drop views of an earlier run with a different --angles
+            for old in angles_dir.glob("*.png"):
+                old.unlink()
+        angles_dir.mkdir(exist_ok=True)
     files = []
     wall_sets = ["Walls", "WallsPlanCut", "WallsCutaway"]
-    for key, (rx, ry), wall_set, ceilings, label_z in shots:
+    for key, (rx, ry), wall_set, ceilings, label_z, show_ext in shots:
         for name in wall_sets:
             lc[name].exclude = name != wall_set
         lc["Ceilings"].exclude = not ceilings
         lc["Labels"].exclude = label_z is None  # variant perspective views: no labels inside furniture
+        if "Exterior" in lc:
+            lc["Exterior"].exclude = not show_ext
         for lab in cols["Labels"].objects:
             lab.location.z = label_z if label_z is not None else 0.005
         if s.render.engine == "BLENDER_WORKBENCH":  # workbench shadows would print the lifted labels on the floor
             s.display.shading.show_shadows = label_z != LABEL_Z_TOP
-        for ob in cols["Openings"].objects:  # glass panes stick out above a cut-away wall
-            if ob.get("kind") == "glass":
-                ob.hide_render = wall_set == "WallsCutaway"
+        for ob in cols["Openings"].objects:  # glass/frames stick out above a cut-away wall
+            if ob.get("kind") in ("glass", "frame"):
+                ob.hide_render = wall_set in ("WallsCutaway", "WallsPlanCut")
+        for ob in cols["Lights"].objects:  # hide interior ceiling fill lights during open-top cut-away views
+            if ob.get("interior_fill"):
+                ob.hide_render = not ceilings
         s.camera = cams[key]
         s.render.resolution_x, s.render.resolution_y = rx, ry
         s.render.resolution_percentage = 100
         f = rdir / f"{key}.png"
+        f.parent.mkdir(parents=True, exist_ok=True)
         s.render.filepath = str(f)
         bpy.ops.render.render(write_still=True)
         files.append(f)
         print(f"[build_model] rendered {f}")
+    if export_passes:
+        files += render_conditioning_passes(rdir, cams, cols, res=eye_res)
     lc["Walls"].exclude = False
     for name in ["WallsPlanCut", "WallsCutaway", "Ceilings"]:
         lc[name].exclude = True
@@ -890,15 +1311,26 @@ def main() -> None:
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     geo = json.loads(Path(args.geometry).read_text())
+    style = load_style_json(args.style)
 
     reset_scene()
-    report = build(geo)
+    report = build(geo, style=style)
     cols = {c.name: c for c in bpy.data.collections}
     lc = {c.name: c for c in bpy.context.view_layer.layer_collection.children}
     for name in ["WallsPlanCut", "WallsCutaway", "Ceilings"]:
         lc[name].exclude = True
     variant = geo.get("variant") if isinstance(geo.get("variant"), dict) else None
-    scene_info = setup_scene(report["bounds"], cols, args.engine, args.samples, variant, angles=args.angles)
+    scene_info = setup_scene(
+        report["bounds"],
+        cols,
+        args.engine,
+        args.samples,
+        variant,
+        angles=args.angles,
+        geo=geo,
+        style=style,
+        lighting_override=args.lighting,
+    )
 
     for w in report["warnings"]:
         print(f"[build_model] WARNING {w}")
@@ -907,12 +1339,23 @@ def main() -> None:
 
     if variant is not None:
         print(f"[build_model] variant {variant.get('name')}: {len(geo.get('items', []))} items, "
-              f"{len(geo.get('removed_walls', []))} removed walls")  # fmt: skip
-    glb, blend = out / f"{args.blend_name}.glb", out / f"{args.blend_name}.blend"
+              f"{len(geo.get('removed_walls', []))} removed walls"
+              + (f", style={style.get('name')}" if style else ""))  # fmt: skip
+    stem = f"{args.blend_name}_{style['name']}" if style else args.blend_name
+    glb, blend = out / f"{stem}.glb", out / f"{stem}.blend"
     export_glb(glb)
     print(f"[build_model] exported {glb}")
     if not args.no_render:
-        render_all(out, scene_info["cams"], cols, scene_info["aspect_top"], variant=variant is not None)
+        render_all(
+            out,
+            scene_info["cams"],
+            cols,
+            scene_info["aspect_top"],
+            variant=variant is not None,
+            styled=style is not None,
+            renders_subdir=args.renders_subdir,
+            export_passes=args.passes,
+        )
     bpy.context.preferences.filepaths.save_version = 0  # no .blend1 backups
     bpy.ops.wm.save_as_mainfile(filepath=str(blend), compress=True)
     print(f"[build_model] saved {blend}")

@@ -1,0 +1,119 @@
+"""Tests for roadmap step 5: style profiles, Lab pixel palette extraction, mood compositors, and styled Blender CLI."""
+
+from __future__ import annotations
+
+import importlib.util
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from tirol.design.apply import apply_variant, load_variant, variant_geometry
+from tirol.style import STYLES_DIR, StyleProfile, hex_to_rgb01, list_styles, load_style, style_json_schema
+from tirol.style.extract import extract_palette
+from tirol.style.mood import build_mood_prompt, compose_comparison_strip, compose_variant_grid
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_starter_styles_load_and_validate():
+    names = list_styles()
+    assert "warm_minimal_playful" in names
+    assert "warm_oak_playful" in names
+    for name in names:
+        s = load_style(name)
+        assert isinstance(s, StyleProfile)
+        assert s.name == name
+        assert "floor" in s.materials and "walls" in s.materials
+        assert len(s.palette) >= 5
+    schema = style_json_schema()
+    assert "properties" in schema and "materials" in schema["properties"]
+    assert (STYLES_DIR / "style.schema.json").exists()
+
+
+def test_hex_to_rgb01():
+    assert hex_to_rgb01("#FFFFFF") == (1.0, 1.0, 1.0)
+    assert hex_to_rgb01("#000000") == (0.0, 0.0, 0.0)
+    r, g, b = hex_to_rgb01("#C86D51")
+    assert 0.75 < r < 0.80 and 0.40 < g < 0.45 and 0.30 < b < 0.35
+
+
+def test_extract_palette_from_synthetic_images(tmp_path):
+    """Verify pixel-computed CIE Lab k-means recovers known dominant colours and recurrence counts."""
+    img_dir = tmp_path / "insp"
+    img_dir.mkdir()
+    # Two synthetic swatch images sharing warm sand (#D8CEC0) + terracotta (#C86D51), plus one unique sage (#7D8B74)
+    a = np.zeros((120, 120, 3), dtype=np.uint8)
+    a[:80, :, :] = (216, 206, 192)  # #D8CEC0
+    a[80:, :, :] = (200, 109, 81)  # #C86D51
+    Image.fromarray(a).save(img_dir / "01_living.png")
+
+    b = np.zeros((120, 120, 3), dtype=np.uint8)
+    b[:70, :, :] = (216, 206, 192)  # #D8CEC0
+    b[70:100, :, :] = (125, 139, 116)  # #7D8B74
+    b[100:, :, :] = (200, 109, 81)  # #C86D51
+    Image.fromarray(b).save(img_dir / "02_kitchen.jpg")
+
+    conv = tmp_path / "conv"
+    fig = tmp_path / "palette.png"
+    summary = extract_palette(img_dir, name="test_set", k_global=3, k_per_image=3, out_converted=conv, out_figure=fig)
+    assert summary["image_count"] == 2
+    assert len(summary["global_palette"]) == 3
+    assert fig.exists() and (conv / "palette_summary.json").exists()
+    # Dominant swatch should be close to warm sand (~#D8CEC0) and present in both images
+    top = summary["global_palette"][0]
+    assert top["image_count"] == 2
+    assert top["pixel_share"] > 0.50
+
+
+def test_variant_multi_cameras_and_mood_prompt():
+    av = apply_variant(load_variant("optie_1"))
+    geo = variant_geometry(av)
+    cams = geo["variant"].get("cameras") or {}
+    assert {"living_to_kitchen", "kitchen_to_dining", "dining_to_living", "living_front"} <= set(cams)
+    # Features offsets are exported for Blender sink/hob/oven placement
+    island = next(it for it in geo["items"] if it["id"] == "K_island")
+    assert any(f["role"] == "sink" for f in island["feature_offsets"])
+    assert any(f["role"] == "hob" for f in island["feature_offsets"])
+
+    style = load_style("warm_minimal_playful")
+    prompt = build_mood_prompt(geo, style, "living_to_kitchen")
+    assert "STRICT GEOMETRY LOCK" in prompt
+    assert style.title in prompt
+    assert "#D8CEC0" in prompt
+
+
+def test_comparison_compositors(tmp_path):
+    a = tmp_path / "blender.png"
+    b = tmp_path / "mood.png"
+    Image.new("RGB", (600, 400), (220, 210, 195)).save(a)
+    Image.new("RGB", (600, 400), (195, 150, 120)).save(b)
+    strip = compose_comparison_strip(a, b, tmp_path / "strip.png", title="Test Strip", cell_w=300)
+    assert strip.exists()
+    with Image.open(strip) as im:
+        assert im.width == 16 * 3 + 300 * 2
+
+    grid = compose_variant_grid(
+        [("optie_1", {"living_to_kitchen": a}), ("optie_2", {"living_to_kitchen": b})],
+        ["living_to_kitchen"],
+        tmp_path / "grid.png",
+        title="Compare",
+        cell_w=300,
+    )
+    assert grid is not None and grid.exists()
+
+
+def test_blender_run_styled_args():
+    spec = importlib.util.spec_from_file_location("blender_run_styled", ROOT / "scripts/blender/run.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+
+    _, jobs, extra = mod.parse(["--variant", "optie_1", "--style", "warm_minimal_playful", "--passes", "--compare"])
+    assert mod.extract_style_name(extra) == "warm_minimal_playful"
+    assert mod.renders_subdir_for(extra) == "renders/styled_warm_minimal_playful"
+    cmd = mod.blender_cmd("blender", jobs[0], extra)
+    assert "--style" in cmd and "warm_minimal_playful" in cmd
+    assert "--renders-subdir" in cmd and "renders/styled_warm_minimal_playful" in cmd
+    assert "--compare" not in cmd
