@@ -94,13 +94,17 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 - Living: **U-sofa** in the front-left.
 
 ### Option IV (rough — more to fill in)
-- **Living area in the extension behind the house**: L-sofa on the party-wall side, behind the 1985 rear wall.
+- The horizontal line across the sketch (line A) is **not** the 1985 rear wall but an **indicative line from the shrunk
+  storage to the end of the stair**; everything moves towards the street **[owner, 2026-12-03]**.
+- **Living area behind the stair** (rear half of the original house): L-sofa on the party-wall side, facing a TV / low
+  unit on line A.
 - **Kitchen ("K") as a long run against the slanted extension wall** (garden side of the storage) + a **kitchen island**
-  **[owner]** between the run and the sofa.
+  **[owner]** between the run and the sofa. The island stands **at the place of the end wall**: the end wall gets an
+  opening **from line A to the corner pier**, which stays **[owner, 2026-12-03]** → structural engineer.
 - Round dining table (≈ 6 seats) in the rear-left corner of the extension. The curved line is a walking route: ignore it
   **[owner]**.
 - 1985 rear wall kept; **the middle column (pier x 2600–3230) is removed**, both openings merge **[owner, 2026-12-03]** (variant `optie_4`).
-- Storage **kept** **[owner]**.
+- Storage **kept**, **shrunk** to line A (garden end of the stair) **[owner, 2026-12-03]**.
 - Old shed: **cabinets** **[owner, 2026-12-03]**.
 - Front part of the house (old living room): cabinet wall with ||| fronts beside the stair; against the front facade a
   **desk**, or a low cabinet or a couch; the space could also be a **kids' play room** **[owner]**.
@@ -111,11 +115,11 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 |---|---|---|---|---|
 | Kitchen | island ∥ 1985 rear wall | island ⟂ + party-wall run | peninsula from shed | run on slanted wall + island |
 | Old shed | cabinets + tall unit | walk-in pantry | tall cabinets (dead space behind) | cabinets |
-| Storage | kept; seat or desk | cabinet wall + opening from living | cabinet wall | kept |
-| End-wall opening | no | **yes (wide)** | no | no *(?)* |
+| Storage | kept; seat or desk | cabinet wall + opening from living | cabinet wall | shrunk to the stair end |
+| End-wall opening | no | **yes (wide)** | no | **yes (line A to corner pier, island across it)** |
 | 1985 rear wall | kept | kept | kept | kept, middle pier removed |
 | Under-stair cupboard | **removed** | kept | **removed** | open |
-| Living position | front | front | front | **extension, behind the house** |
+| Living position | front | front | front | **rear half of the house, behind the stair** |
 
 ## 5. Implications for step 3 (variant checks)
 - Option II: wide opening in the end wall → structural engineer (step 4). Kitchen run on the party wall → check walkway

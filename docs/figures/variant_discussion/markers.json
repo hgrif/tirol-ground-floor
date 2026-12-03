@@ -655,7 +655,7 @@
       1000
      ],
      "render": "item:K_run",
-     "note": "Starts at the shrunk storage (y ~5200): tall fridge + oven column, then a 3000 run with dishwasher, sink and hob (hob moved from the island) against the slanted wall. Wall cabinets above. Sink/hob positions are my assumption."
+     "note": "Starts at the shrunk storage (y ~5200): tall fridge + oven column, then a 3000 run with dishwasher, sink and hob (hob in the run) against the slanted wall. Wall cabinets above. Sink/hob positions are my assumption."
     },
     {
      "n": 2,
@@ -665,7 +665,7 @@
       980
      ],
      "render": "item:K_island",
-     "note": "2000 island parallel to the run (1215 aisle), stools on the living side. It cannot move towards the street with the rest: beside the end wall there is only ~2.0–2.6 m, so it stays just past the end wall, opposite the garden end of the run. Now a prep/serving counter (no hob)."
+     "note": "Moved to the place of the end wall (owner): the end wall is opened from line A to the corner pier (3.24 m; the pier stays), so the island stands across the old wall line, opposite the run (1212 aisle). Stools on the living side; prep/serving counter, hob stays in the run (could go back onto the island). End-wall opening: structural engineer."
     },
     {
      "n": 3,
@@ -782,7 +782,7 @@
      "tag": "Pier removed",
      "sketch": null,
      "render": "opening:O_rear_merged",
-     "note": "The middle column goes (owner): both openings become one ~4.6 m opening x 220–4830 between the living area and the extension. Beam + bearings + temporary propping: structural engineer. Not drawn on the sketch."
+     "note": "The middle column goes (owner): both openings become one ~4.6 m opening x 220–4830 between the living area and the extension. Beam + bearings + temporary propping: structural engineer. With the end-wall opening, only the corner pier (end wall × 1985 rear wall) is left. Not drawn on the sketch."
     }
    ]
   }
