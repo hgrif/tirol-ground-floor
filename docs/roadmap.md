@@ -17,6 +17,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 
 ## 0. Foundation — done
 - uv project, `tirol` CLI (validate / rooms / export / render), tests, Blender 5.3 pipeline (`scripts/blender/run.py`).
+  The stair is modelled as an open wooden flight (treads + thin risers on two sloping stringers, open underneath).
 - 1985 documents converted + OCR + catalogued (`docs/sources/`, `docs/knowledge/technical_description_1985.md`,
   `original_drawing_dimensions.md`); house context (`docs/knowledge/house_context.md`).
 - `model/plan.json` v0.x: original house from the 1985 drawing (inner 5200 × 8400), extension from the calibrated Funda plan,
