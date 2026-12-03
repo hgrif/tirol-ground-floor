@@ -1,4 +1,4 @@
-# Ground-floor measurements — Tirol 104 (v0.1, 2026-12-02)
+# Ground-floor measurements — Tirol 104 (v0.2, 2026-12-03)
 
 Source of truth: [`model/plan.json`](../model/plan.json). This page explains where each number comes from.
 Regenerate tables/plots with `uv run tirol all` → `model/derived/ground_floor_plan.png`.
@@ -53,9 +53,12 @@ at the scale level. Local positions (walls drawn by a draughtsman) have an estim
 | Stair + under-stair cupboard | 2.2 | 0.92 × 2.38 | 2.45 | Funda |
 | Kitchen + dining (extension) | 33.9 | 9.13 × 6.78 | 2.35 | Funda |
 | Storage / berging (extension) | 10.4 | 2.46 × 5.07 | 2.35 | Funda |
-| Cupboard = remainder of 1985 shed (L-shaped) | 3.4 | 2.02 × 3.03 | 2.12 | 1985 p19 + Funda (estimate) |
-| **Total net** | **89.3** | | | |
-| Gross footprint incl. walls | ≈ 107.8 | | | |
+| Cupboard = remainder of 1985 shed (L-shaped, room 06) | 3.4 | 2.02 × 3.03 | 2.12 | 1985 p19 + Funda (estimate); L-shape confirmed by the 1995 drawing |
+| **Total net** | **90.4** | | | |
+| Gross footprint incl. walls | ≈ 107.9 | | | |
+
+The garden shed directly behind the cupboard (room 06 in the 1995 drawing, ≈2.0 × 3.0 m) belongs to the **neighbours at 106**
+(owner, 2026-12-03). It is kept in `plan.json` → `neighbours` as context only and is not part of the rooms above.
 
 Plausibility: the installer briefing gives the extension's flat roof as "~40 m²". Kitchen + dining (33.9) plus
 storage (10.4) plus walls is ≈ 50 m², which fits if "~40" referred to the kitchen/dining roof only. **Verify.**
@@ -72,6 +75,33 @@ storage (10.4) plus walls is ≈ 50 m², which fits if "~40" referred to the kit
 | Fireplace / chimney breast | 668 × 1304, on the end wall at y 4070–5374 | structural/flue constraint |
 | Openings in the original rear facade | 220–2600 and 3230–4830 (pier 2600–3230) | pier is probably structural |
 
+## 4b. Extension drawing 1995 (blad 02, 1:100) — see `docs/knowledge/extension_documents.md`
+
+Permit drawing by architektenburo Huub van der Zee (07/17-03-1995) for Tirol 102–110. It is scaled into plan coordinates by
+`uv run python -m tirol.extension_drawing`: a homography on the 1985 house corners, check RMS 47 mm (max 78 mm). The extension
+lies up to 6 m outside those corners, so expect 0.1–0.25 m error at the far rear-left. Confidence level `extension_drawing` ranks
+below `funda_indicative` for positions and is used where Funda has nothing.
+
+- **Confirmed:**
+  - storage/kitchen partition (within 4–6 cm)
+  - slanted wall at the storage front (3 cm)
+  - L-shaped cupboard
+  - faceted kitchen facade (solid corner, fixed glazing, double doors, steep glazed facet, corner pier)
+  - dining glazing (fixed / double doors / fixed / solid)
+  - cavity walls
+- **Added:**
+  - lichtstraat (`roof_features.RF_lichtstraat`, 0.84 m deep along the old rear facade, twin-wall translucent sheets)
+  - flat-roof build-up (Opstalan, Rc 2.5, roof edge +2.80)
+  - Haco combination floor (Rc 2.5) on a foundation beam on piles
+  - two downpipes (`drainage`)
+  - the neighbours' (106) garden shed, canopy and downpipe, under `neighbours` as context
+- **Conflicts with Funda (Funda kept):**
+  - kitchen rear-left corner 0.26 m further out
+  - kitchen doors/facets 0.35–0.4 m towards −x
+  - dining rear face 0.13–0.19 m deeper
+  - storage front 0.15 m further back
+  - cupboard leg 0.43 m (model 0.69)
+
 ## 5. Discrepancies and open questions ("Funda klopt niet helemaal")
 
 1. **Hall/partition position.** 1985: the old kitchen/hall partition is at y = 3265. Funda: the hall closes at
@@ -83,13 +113,16 @@ storage (10.4) plus walls is ≈ 50 m², which fits if "~40" referred to the kit
    shed against the rear facade, straddling the party wall (~2.2 × 3.15 m outer). Its outer right side (x≈6430) and rear
    (y≈11807) match Funda exactly. The extension absorbed the left half into the dining room; what remains is an L-shape:
    a leg along the neighbour side (x 5405–6280) plus a ~0.69 m deep leg behind the dining room's solid rear wall
-   (x 4260–5405). Funda missed that second leg. → measure the leg depth and its left end.
+   (x 4260–5405). Funda missed that second leg. **The 1995 drawing confirms the L-shape** (leg ≈0.43 m). The 3.0 m deep garden
+   shed directly behind it belongs to the neighbours at 106. → measure the leg depth and its left end.
 4. **WC / meterkast / shaft — measured (owner, 2026-12-02); matches the 1985 arrangement.** WC 1.27 m (door → far wall) ×
    0.94 m, toilet sideways, door from the hall. Meterkast directly behind (≈0.355 m deep, door to hall). The block reaches
    1.435 m from the front wall in the hall. The 'thick wall' in the living room (41.7 cm × 1.15 m) is the pipe shaft plus the
    remainder of the 1985 's.k.' column (p16, manual p46). The real sizes are 12–19 cm larger than scaled from the 1985 drawing.
 5. **Ceiling heights.** 2.45 m (house) vs 2.35 m (extension) per Funda. Check for a level difference in the floor
    (relevant for underfloor heating screed thickness).
+7. **1995 drawing vs Funda in the extension** (§4b): 0.15–0.4 m differences at the kitchen facade, the dining depth and the
+   storage front. Probably scaling error from extrapolating, or design vs as-built. → two site measurements settle it.
 6. **Load-bearing.** Assumed: party wall and end wall bear the floors. The pier in the old rear facade and the
    lintels over its openings must be checked by a structural engineer before any change.
 
@@ -104,7 +137,13 @@ Priority A (defines the model):
 - [ ] Slanted wall: two offsets from a reference line parallel to the living room (at the storage front and the kitchen rear)
 - [ ] Ceiling heights in the living room, dining and kitchen; floor level step between house and extension
 
+- [ ] Kitchen rear-left inner corner: offsets from the end wall line and the old rear facade (drawing −4213/14511 vs Funda −3953/14287)
+- [ ] Dining depth at the double doors (Funda 2170 vs drawing ≈2300–2360)
+- [ ] Storage front wall: inner face distance from the front facade (Funda 2490 vs drawing 2644)
+
 Priority B:
+- [ ] Lichtstraat: still present? Width, and height at the facade; leaks or condensation?
+- [ ] Downpipe positions (drawing: kitchen rear-left corner, slanted wall at ~9.4 m)
 - [ ] Hall: partition positions, door widths, front door
 - [ ] Stair: start position, width, number of steps, cupboard
 - [ ] Fireplace: width, depth, position

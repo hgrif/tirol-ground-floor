@@ -81,6 +81,10 @@ def export_geometry(plan: Plan) -> dict:
         ],
         "openings": opening_boxes(plan),
         "fixtures": [{"id": f["id"], "kind": f["kind"], "polygon": f["polygon"]} for f in plan.fixtures],
+        "roof_features": [
+            {"id": f["id"], "kind": f["kind"], "polygon": f["polygon"]} for f in plan.roof_features if "polygon" in f
+        ],
+        "drainage": [{"id": d["id"], "point": d["point"]} for d in plan.drainage],
         "footprint": _coords(footprint(plan)),
     }
     DERIVED.mkdir(parents=True, exist_ok=True)

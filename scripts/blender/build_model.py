@@ -308,6 +308,12 @@ def build(geo: dict) -> dict:
         ceil_z = r["ceiling_height"] * MM
         prism(f"{r['id']}_ceiling", r["polygon"], ceil_z, ceil_z + 0.02, cols["Ceilings"], ceiling_mat)
 
+    # roof features (lichtstraat): a thin translucent slab just above the extension ceiling
+    for rf in geo.get("roof_features", []):
+        if rf["kind"] == "rooflight_strip":
+            ob = prism(rf["id"], rf["polygon"], 2.60, 2.63, cols["Openings"], glass)
+            ob["kind"] = "glass"
+
     # fixtures
     fix_mat = material("fixture_hatched", (0.62, 0.64, 0.68), roughness=0.9, hatch=True)
     stair_mat = material("stair", (0.70, 0.62, 0.52), roughness=0.7)

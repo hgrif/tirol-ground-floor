@@ -80,3 +80,15 @@ Abbreviations: TO = Technische Omschrijving, HL = Handleiding, BG = begane grond
 - Type B plans p.16-p.18 are drawn as one house with a **double-line wall on the left side**. That wall has a thick inner leaf plus a thin outer line that wraps around the front and rear corners. This looks like an end wall (eindwand) with cavity and brick outer leaf. The right-hand wall is a single thick wall, which looks like the party wall. This reading of the drawing is an interpretation. TO 1.01 (p.20) says both types also occur mirrored, so check whether Tirol 104 matches the drawn or the mirrored version on site.
 - The TO says the gasbeton flue openings are shown on the drawings ("Plaats als op tekening aangegeven", p.23; HL p.10 / p.45). On the type B plans they appear as dashed squares with an X: two on the 1e verdieping (p.17) and two on the 2e verdieping (p.18). The ground-floor plan p.16 does not show them.
 - p.16 and p.17 have later handwritten notes (blue pen, pencil). They are not part of the original print. See `docs/knowledge/original_drawing_dimensions.md`.
+
+## Extension (uitbouw) drawing, 1995
+
+Five photos in `data/uitbouw_documenten/` (raw HEIC/JPEG). Auto-oriented JPGs are in `data/converted/uitbouw_documenten/`. All of them show parts of **blad 02**, "gewijzigde toestand" 1:100, dated 07-03-1995 and revised 17-03-1995, for Tirol 102–110. Architect: architektenburo Huub van der Zee bv. Contractor: bouwbedrijf Elberse bv. Transcription and scaling: `docs/knowledge/extension_documents.md`.
+
+| File | Content | Relevance |
+|---|---|---|
+| top_view.jpg | Plan of 104 + 106: rooms 01–07, lichtstraat, hwa, slanted wall, kitchen facets, cupboard 06 and the neighbours' shed 06 | **high** (scaled into plan.json) |
+| overview.jpg | Whole sheet: plans 102–110, elevations, section, situatie 1:1000, legend, title block | med (5400 chains, context) |
+| details_specs.jpg | Section with spec notes, 8900/4900/6200 chains, legend, title block | high (construction) |
+| details_side.jpg | Zijgevel (probably the row end at 110) | low |
+| details_side_2.jpg | Section with the spec text (roof, lichtstraat, floor, foundation; levels +2800/+2400) | high (construction) |
