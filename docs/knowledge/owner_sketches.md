@@ -41,8 +41,23 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
   The owner suggested a ~0.5 m smaller storage; checked in code, it is not needed (the end wall, not the storage, limits
   the island; the bay already gives the stools 1000 mm), so the storage keeps its size (variant `optie_1`).
 - Old shed: cabinet strips along its rear wall + a tall unit column along its party-wall side.
-- Column of **X tall cabinets** along the slanted wall, just garden-side of the storage partition.
-- Storage kept as a closed room; the area there is **a place to sit or a desk** (to decide) **[owner]**.
+- Column of **X tall cabinets** along the slanted wall, just garden-side of the storage partition; the **fridge goes in
+  these tall units**, not in the shed **[owner, 2026-12-03]**. The column **runs along the slanted wall starting right
+  at the (reduced) storage partition**, as drawn **[owner, 2026-12-03]**: `optie_1` has 4 × 600 there, oven in unit 2,
+  fridge in unit 3.
+- Storage kept as a closed room with **nothing extra in it** (no seat or desk) **[owner, 2026-12-03]**.
+- Old shed: **both walls towards the kitchen removed** (`X_right`, `X_dining_kast`) **[owner, 2026-12-03]** → structural engineer.
+- The dashed circle in the living room is **a plant** **[owner, 2026-12-03]**.
+- The **top-left corner of the original house becomes a pier** (left of the existing pier x 2600–3230), with an opening
+  in the end wall below it so you can walk to the storage and the island is no longer in the way **[owner, 2026-12-03]**.
+  The dark block at the island's left end on the sketch is this pier. The storage is **reduced** for it **[owner]**:
+  variant `optie_1` moves the partition 500 mm towards the street (the owner's earlier ~0.5 m; exact amount to confirm)
+  and adds a 900 mm opening in the end wall (y 7174–8074) with the pier as a placeholder up to the 1985 rear wall
+  → structural engineer.
+- The dash-dot line across the house (street side of the island) is **not** the 1985 rear wall but a **new glass wall
+  that closes off the living room** (end wall to party wall) **[owner, 2026-12-03]**: **in line with the reduced storage
+  partition**, **fixed glass with a door in the middle** as drawn **[owner]**. Modelled in `optie_1` as `G_living`
+  (y 7074–7174, 930 door centred). Whether the dash-dot lines in II and III are glass walls too is still open.
 - **Under-stair cupboard removed** **[owner]**; desk with chair on the party-wall side between the stair and the 1985 rear
   wall **[owner]**.
 - Living: L-sofa + armchair + round rug.
