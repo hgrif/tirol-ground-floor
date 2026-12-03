@@ -10,9 +10,9 @@
   "1985 rear wall W_rear_orig kept with both openings and the pier x 2600-3230 (owner, 2026-12-03). The strip behind it (2170 mm to the garden facade) is too shallow for an island with its clearances (back 1000 + island 900-1000 + front 1200), so the island has its working side to the garden and no seating on the street side. People walk around the end-wall pier (end wall + wall stub, x -371..220) as the owner described.",
   "Shed: the sketch draws the party-wall-line wall X_right and the shed front X_dining_kast dotted -> both removed, which also removes the old cupboard door O_kast_door. X_kast (outer shed wall) kept. X_right is tagged load-bearing in plan.json -> engineer.",
   "Symbols: 'X' boxes = tall units 600 wide (kitchen_run_tall 2400 = 4 units, with oven column); '|||' strips = shallow cabinet/shelf fronts (library 'shelving', 400 deep); the large shaded rectangle in the shed = tall fridge-freezer/larder column (kitchen_run_tall 1200, h 2000 because the shed ceiling is ~2120); '∷' on the island = hob; tap symbol = sink.",
-  "Island (owner 2026-12-03: 'more in line with the sketch'): library kitchen_island w 3000, d 900, x 0..3000, y 8700-9600, its west end in line with the inner face of the end wall as on the sketch; 1220 working aisle to the garden facade (10820). It stands 50 mm behind the 1985 rear wall, so opening O_rear_1 is closed off by the island's back; the way in is around its west end (the bay by the new corner pier) or through O_rear_2 past its east end (x 3000 vs pier/opening at 3230). Stools: no room on the street side (rear wall), so 2 stools at the west end of the island. Previous position x -1550..1450 with stools in the bay.",
+  "Island (owner 2026-12-03: 'more in line with the sketch'): library kitchen_island w 3000, d 900, x 0..3000, y 8700-9600, its west end in line with the inner face of the end wall as on the sketch; 1220 working aisle to the garden facade (10820). It stands 50 mm behind the 1985 rear wall, so opening O_rear_1 is closed off by the island's back; the way in is around its west end (the bay by the new corner pier) or through O_rear_2 past its east end (x 3000 vs pier/opening at 3230). No stools (owner 2026-12-03: 'remove the chairs, similar to the sketch'). Previous position x -1550..1450 with stools in the bay.",
   "Storage size: the owner suggested a ~0.5 m smaller storage. Checked in code (partition moved 0-900 mm in 100 mm steps, island searched over position and length): it changes nothing, because the end wall (to y 8650) stops the island from moving further towards the street, and the bay already gives the stools 1000 mm. Storage kept at its current size.",
-  "Island orientation: the cook works on the garden side facing the living room; stools on the living-room side (sketch). Sink/hob offsets follow the sketch order (hob towards the end-wall side, sink right of centre) with ~750 prep space and >= 300 hob landing between them.",
+  "Island orientation: the cook works on the garden side facing the living room. Sink/hob offsets follow the sketch order (hob towards the end-wall side, sink right of centre) with ~750 prep space and >= 300 hob landing between them.",
   "Tall units along the slanted wall X_slant, starting at the reduced storage partition as on the sketch (owner, 2026-12-03): 4 x 600 ('X X X X'), street end 10 mm off the partition face (y 7184), running towards the garden to y ~9550. The storage door stays at the east end of the partition (x -1460..-665), clear of the column.",
   "Storage R_storage kept as a closed room with both existing doors (street door + door to the kitchen); the dash-dot at its front on the sketch is read as the existing street door.",
   "Dining table: library dining_table_6 (1800x900 + chair zones) as the oval 6-seat table; long axis parallel to the slanted wall (rotation 99.43, owner 2026-12-03), in the rear-left bay.",
@@ -28,7 +28,7 @@
   "Storage: nothing extra there, no seat or desk (owner, 2026-12-03); it stays plain storage.",
   "New glass wall G_living closing off the living room (owner, 2026-12-03): on the line of the storage partition, end wall to party wall, fixed glass with a 930 door in the middle (as on the sketch). 100 thick, y 7074-7174; modelled as a light partition with two full-height fixed-glass panes + door.",
   "Storage reduced (owner, 2026-12-03): partition moved 500 towards the street (y 7057-7174; 500 = the owner's earlier ~0.5 m suggestion, exact amount to confirm). The storage door moves with it.",
-  "Corner pier (owner, 2026-12-03): the top-left corner of the original house becomes a pier; a new 900 opening in the end wall W_left (y 7174-8074) gives a walkway from the kitchen strip to the bay and the storage door. Pier y 8074-8650 is a placeholder size -> structural engineer.",
+  "Corner pier (owner, 2026-12-03): the top-left corner of the original house becomes a pier; a new 900 opening in the end wall W_left (y 7174-8074) gives a walkway from the kitchen strip to the bay and the storage door. Pier y 8074-8650 is a placeholder size -> structural engineer. Update (owner 2026-12-03): opening widened to y 7174-8400 (1226 clear); the pier is reduced to a column, the corner block 371 x 250 (y 8400-8650).",
   "Open question 4: storage — what happens at its front (side-path door kept?) and towards the kitchen (door kept, or partition partly opened as the dotted line may suggest)?",
   "Open question 5: hall — is the hall wall (x ≈ 3000) kept, replaced by a sliding door, or opened?",
   "Ground-floor bathroom dropped (owner, 2026-12-03)."
@@ -36,7 +36,7 @@
  "structural_notes": [
   "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230, lintels): no structural work there.",
   "Removing X_right (tagged load-bearing exterior wall of the extension, in line with the party wall) and X_dining_kast (load-bearing unknown) affects the extension roof / old shed roof support: engineer to confirm, possibly a beam/post.",
-  "End wall W_left (load-bearing) gets a new 900 opening at y 7174-8074 next to a corner pier (owner): lintel/beam and pier size -> structural engineer. Party wall W_party is not opened.",
+  "End wall W_left (load-bearing) gets a new 1226 opening at y 7174-8400; only the corner block (371 x 250, where it meets the 1985 rear wall) stays as a column (owner): beam, column size and foundation -> structural engineer. Party wall W_party is not opened.",
   "Items fixed to load-bearing walls (tall units on X_slant, sofa/desk against concrete walls): fixing is fine; no chasing without an engineer."
  ],
  "walls_remove": [
@@ -152,10 +152,10 @@
    "kind": "opening",
    "y_range": [
     7174,
-    8074
+    8400
    ],
    "height": 2300,
-   "note": "New opening in the end wall between the glass-wall line and the new corner pier (owner): 900 clear walkway to the storage. Corner pier y 8074-8650 (placeholder size) -> structural engineer."
+   "note": "New opening in the end wall between the glass-wall line and the corner column (owner 2026-12-03: '13 wider, pier a thinner column'): 1226 clear, y 7174-8400. The remaining pier is only the corner block where the end wall meets the 1985 rear wall (371 x 250, y 8400-8650), i.e. a column. Beam over the opening + column: structural engineer."
   },
   {
    "id": "O_living_hall_new",
@@ -401,23 +401,7 @@
      "offset": 2350
     }
    ],
-   "note": "Parallel to the 1985 rear wall, x -1550..1450 / y 8700-9600: just garden-side of the end of the end wall (y 8650), so it spans the bay in front of the storage and the strip behind the wall. Cook faces the house; stools on the street side in the bay; people walk around the end-wall pier (x -371..220) into the opening O_rear_1. 900 deep; 1200 working aisle to the garden facade."
-  },
-  {
-   "id": "K_stool_1",
-   "type": "bar_stool",
-   "x": -250,
-   "y": 8930,
-   "rotation": 90,
-   "note": "Stool on the street side of the island, in the bay in front of the storage."
-  },
-  {
-   "id": "K_stool_2",
-   "type": "bar_stool",
-   "x": -250,
-   "y": 9370,
-   "rotation": 90,
-   "note": "Stool on the street side of the island, in the bay in front of the storage."
+   "note": "Parallel to the 1985 rear wall, x 0..3000 / y 8700-9600: west end in line with the end wall, as on the sketch (owner). No stools (owner: 'remove the chairs, similar to the sketch')."
   },
   {
    "id": "P_strip_1",
