@@ -166,11 +166,11 @@ def check_kitchen(ctx: Ctx, metrics: dict) -> list[Finding]:
         strip = Polygon([(cx + ax * s * hw + nx * r * reach, cy + ay * s * hw + ny * r * reach)
                          for s, r in ((-1, -1), (1, -1), (1, 1), (-1, 1))])  # fmt: skip
         for other in counters + [it for it in ctx.av.items if it.lib.key in ("kitchen_run_tall", "fridge_tall")]:
-            if other.id == isl.id or not other.footprint.intersects(strip):
-                continue
+            if other.id == isl.id or other.footprint.intersection(strip).area < 0.05 * other.footprint.area:
+                continue  # beside the island's ends, not facing it
             dist = isl.footprint.distance(other.footprint)
-            if dist >= 2000:
-                continue
+            if dist >= 2000 or dist <= 20:
+                continue  # far away, or joined end to end into one continuous counter
             sev = "error" if dist < ISLAND_ERROR else "warning" if dist < ISLAND_WARN else "info"
             mid = LineString([isl.footprint.centroid, other.footprint.centroid]).interpolate(0.5, normalized=True)
             out.append(Finding("kitchen", sev, f"{isl.id} <-> {other.id}: {dist:.0f} mm between facing counters "
@@ -258,7 +258,7 @@ def check_drains(ctx: Ctx, metrics: dict) -> list[Finding]:
         return [Finding("soil_stack", "warning", "no W_shaft in the base plan: drain distances not computed")]
     rows = []
     for it in ctx.av.items:
-        if not it.lib.drain:
+        if not it.has_drain:
             continue
         feats = {r: p for r, p in it.feature_points().items() if r in ("sink", "dishwasher", "tap")}
         if it.spec.features and not feats:

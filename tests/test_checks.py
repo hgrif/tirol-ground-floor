@@ -183,3 +183,16 @@ def test_floor_buildup_headroom_and_riser():
 def test_wet_item_against_party_wall_note():
     r = run(items=[{"id": "wm", "type": "washing_machine", "x": 4880, "y": 7000, "rotation": 270}])
     assert has(r, "structure", "info", "wm", "W_party", text="no pipe chases")
+
+
+def test_counters_joined_end_to_end_are_not_facing():
+    from tirol.design.apply import apply_variant
+    from tirol.design.checks import check_variant
+    from tirol.design.model import Variant
+
+    v = Variant.model_validate({"name": "t", "title": "t", "status": "draft", "items": [
+        {"id": "pen", "type": "kitchen_peninsula", "x": 2000, "y": 9500, "w": 2000, "rotation": 180},
+        {"id": "run", "type": "kitchen_run", "x": 3600, "y": 9500, "w": 1200, "d": 900, "rotation": 180},
+    ]})  # fmt: skip
+    msgs = [f.message for f in check_variant(apply_variant(v)).findings if f.check == "kitchen"]
+    assert not any("facing counters" in m for m in msgs), msgs
