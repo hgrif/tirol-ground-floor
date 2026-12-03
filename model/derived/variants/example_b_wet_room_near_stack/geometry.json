@@ -1144,6 +1144,46 @@
    ]
   }
  ],
+ "roof_features": [
+  {
+   "id": "RF_lichtstraat",
+   "kind": "rooflight_strip",
+   "polygon": [
+    [
+     155,
+     8650
+    ],
+    [
+     4960,
+     8650
+    ],
+    [
+     4960,
+     9490
+    ],
+    [
+     155,
+     9490
+    ]
+   ]
+  }
+ ],
+ "drainage": [
+  {
+   "id": "HWA_rear_left",
+   "point": [
+    -4157,
+    14888
+   ]
+  },
+  {
+   "id": "HWA_slant_mid",
+   "point": [
+    -3650,
+    9383
+   ]
+  }
+ ],
  "footprint": [
   [
    -4300.9,
