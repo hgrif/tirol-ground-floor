@@ -92,6 +92,6 @@ def point_refs(raw: dict, eid: str) -> list[tuple[str, list[float]]]:
     return out
 
 
-def num(v: float) -> int | float:
+def num(v: float) -> int:
     """Round to whole mm and store as int (tape precision)."""
-    return int(round(v))
+    return round(v)
