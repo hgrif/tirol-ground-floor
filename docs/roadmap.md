@@ -1,6 +1,6 @@
 # Roadmap — Tirol 104 ground-floor redesign
 
-Status as of 2026-12-03. Update this file when a step changes status. Context: `CLAUDE.md`, research in `docs/research/`.
+Status as of 2026-12-03 (after merging all side sessions). Update this file when a step changes status. Context: `CLAUDE.md`, research in `docs/research/`.
 
 Principle: AI does not measure by eye. Every number lives in `model/plan.json` with a `confidence` tag; changes are checked in
 code (`uv run tirol all`) and visually (renders) before anything is decided.
@@ -8,9 +8,9 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | # | Step | Status | Where |
 |---|---|---|---|
 | 0 | Project setup, conversions, knowledge base, current-situation model | ✅ done | `main` |
-| 1 | Site measurements (tape measure, optional iPhone LiDAR) | 🟡 partial | `docs/measurements.md` §6; branch `claude/measurement-plan-9838e8` |
-| 2 | Extension (1995) drawings → `plan.json` | 🟡 partial | branch `claude/extension-docs-ab764c` |
-| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 started | branch `claude/design-variants-b86bc3` (tooling); 4 sketches in `data/schetsen/`, brief in `docs/knowledge/owner_sketches.md` |
+| 1 | Site measurements (tape measure, optional iPhone LiDAR) | 🟡 ready to measure | `docs/measurement_plan.md` (M01–M108), A4 sheets in `docs/measurement_sheets/`, `model/measurements.csv` → `uv run tirol apply-measurements`; tracker `docs/validation_todo.md` |
+| 2 | Extension (1995) drawings → `plan.json` | ✅ done (v0.2) | `docs/knowledge/extension_documents.md`, `src/tirol/extension_drawing.py`; open items in `docs/validation_todo.md` |
+| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I–III done, IV waiting | `model/variants/` (optie_1–3 + 3 examples), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `model/derived/variants/` |
 | 4 | Structural engineer questions | ⬜ not started | — |
 | 5 | Style profile + furnishing + visualisation | ⬜ not started | — |
 | 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | ⬜ not started | — |
@@ -70,9 +70,5 @@ milling for underfloor heating; permit check for any footprint change.
 - Per chosen variant: dimensioned plan (PNG/PDF), DXF, optionally IFC (Bonsai/ifcopenshell), wall demolition/new-build plan,
   wet-room and services positions; inputs for kitchen supplier, installer (underfloor heating, heat pump) and contractor.
 
-## Branches not yet in `main`
-| Branch | State |
-|---|---|
-| `claude/measurement-plan-9838e8` | 1 commit (`src/tirol/fields.py`) |
-| `claude/extension-docs-ab764c` | 1 commit (draft doc, scaling script, extract JSON) + uncommitted plan/render edits in its worktree |
-| `claude/design-variants-b86bc3` | 1 commit (variant format, furniture library, apply/export, CLI); checks + render still stubs; session active |
+## Merged branches
+All side-session branches were merged into `main` on 2026-12-03: `claude/extension-docs-ab764c`, `claude/measurement-plan-9838e8`, `claude/design-variants-b86bc3`. After the merge: 79 tests pass, all six variants check with 0 errors against plan.json v0.2, measurement specs resolve against v0.2.
