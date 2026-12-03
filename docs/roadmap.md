@@ -1,0 +1,76 @@
+# Roadmap — Tirol 104 ground-floor redesign
+
+Status as of 2026-12-03. Update this file when a step changes status. Context: `CLAUDE.md`, research in `docs/research/`.
+
+Principle: AI does not measure by eye. Every number lives in `model/plan.json` with a `confidence` tag; changes are checked in
+code (`uv run tirol all`) and visually (renders) before anything is decided.
+
+| # | Step | Status | Where |
+|---|---|---|---|
+| 0 | Project setup, conversions, knowledge base, current-situation model | ✅ done | `main` |
+| 1 | Site measurements (tape measure, optional iPhone LiDAR) | 🟡 partial | `docs/measurements.md` §6; branch `claude/measurement-plan-9838e8` |
+| 2 | Extension (1995) drawings → `plan.json` | 🟡 partial | branch `claude/extension-docs-ab764c` |
+| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 started | branch `claude/design-variants-b86bc3`; sketches not yet in `data/schetsen/` |
+| 4 | Structural engineer questions | ⬜ not started | — |
+| 5 | Style profile + furnishing + visualisation | ⬜ not started | — |
+| 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | ⬜ not started | — |
+
+## 0. Foundation — done
+- uv project, `tirol` CLI (validate / rooms / export / render), tests, Blender 5.3 pipeline (`scripts/blender/run.py`).
+- 1985 documents converted + OCR + catalogued (`docs/sources/`, `docs/knowledge/technical_description_1985.md`,
+  `original_drawing_dimensions.md`); house context (`docs/knowledge/house_context.md`).
+- `model/plan.json` v0.x: original house from the 1985 drawing (inner 5200 × 8400), extension from the calibrated Funda plan,
+  L-shaped cupboard = remainder of the 1985 shed, WC/meterkast/shaft measured by the owner; kitchen run, fridge and chimney removed.
+
+## 1. Site measurements — partial
+Goal: turn every `funda_indicative` / `estimate` value into `measured_on_site`.
+- Done: WC corner (WC 1.27 × 0.94 m, block 1.435 m, living-room protrusion 41.7 cm × 1.15 m).
+- Tools: steel tape (5–8 m) with two people, diagonals for non-square spaces (slanted wall, kitchen glazing); optional iPhone
+  LiDAR scan (Polycam/RoomPlan) as a cross-check; photo + reference object for details.
+- To build (branch has only `src/tirol/fields.py`): `docs/measurement_plan.md` with numbered points (A/B priority),
+  printable sheets in `docs/measurement_sheets/`, `model/measurements.csv`, `uv run tirol apply-measurements` + tests.
+- Priority A items: old rear-facade openings + pier, dining depth/width, kitchen glazing segments + diagonals, slanted wall
+  offsets, ceiling heights + floor step house/extension, cupboard leg behind the dining room, WC width, meterkast depth.
+- Done when: priority-A items measured and applied, `tirol all` passes, renders checked.
+
+## 2. Extension drawings → plan.json — partial
+Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraat, hwa, room 06 = cupboard/shed).
+- Branch has: draft `docs/knowledge/extension_documents.md`, `src/tirol/extension_drawing.py` (homography scaling),
+  `data/derived/extension_drawing_extract.json`, comparison table. Uncommitted `plan.json`/render edits in its worktree are unreviewed.
+- To do: finish the transcription (all dimensions, specs, roof build-up), decide per element (current vs drawing),
+  update `plan.json` with `confidence: extension_drawing`, add roof features (lichtstraat, downpipes, overkapping),
+  update `docs/measurements.md` + `docs/sources/`, rebuild + check renders, merge into `main`.
+
+## 3. Sketches → design variants — started
+- Owner: add sketch photos to `data/schetsen/` (photo straight from above).
+- Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
+  clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
+  stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.
+- Then: one variant per sketch (intent from the sketch, dimensions from `plan.json`), 2–3 alternatives, compare.
+- Open design questions: location of the budgeted ground-floor bathroom; kitchen position; keep/move the WC + shaft;
+  what to do with the storage and the cupboard; lichtstraat.
+
+## 4. Structural engineer — not started
+Prepare a question list + drawings (from `plan.json`/DXF) for an engineer:
+- pier (x 2600–3230) and lintels in the old rear facade; can openings be widened?
+- confirm floors span side-to-side (party wall / end wall, 20 cm concrete) and that 7 cm gypsum partitions are free to remove;
+- extension foundation, flat-roof capacity for heat-pump/air-con outdoor units;
+- any opening in the end wall (kopgevel).
+Also: asbestos inventory (1985 build, never investigated) before demolition; locate CV pipes cast into the floors before
+milling for underfloor heating; permit check for any footprint change.
+
+## 5. Style + furnishing + visualisation — not started
+- 10–30 inspiration images → style profile (palette computed from pixels, materials, furniture types, light).
+- Furniture placement per variant as data, checked against clearances; Blender materials/lighting (EEVEE/Cycles).
+- AI mood renders on top of Blender clay renders with depth/line conditioning; never decide sizes from an AI image.
+
+## 6. Hand-off — not started
+- Per chosen variant: dimensioned plan (PNG/PDF), DXF, optionally IFC (Bonsai/ifcopenshell), wall demolition/new-build plan,
+  wet-room and services positions; inputs for kitchen supplier, installer (underfloor heating, heat pump) and contractor.
+
+## Branches not yet in `main`
+| Branch | State |
+|---|---|
+| `claude/measurement-plan-9838e8` | 1 commit (`src/tirol/fields.py`) |
+| `claude/extension-docs-ab764c` | 1 commit (draft doc, scaling script, extract JSON) + uncommitted plan/render edits in its worktree |
+| `claude/design-variants-b86bc3` | no commits; uncommitted `src/tirol/design/` in its worktree |

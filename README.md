@@ -2,6 +2,7 @@
 
 Data-first model of the ground floor of Tirol 104 (Utrecht) for redesign and furnishing.
 
+- **Roadmap:** [docs/roadmap.md](docs/roadmap.md)
 - **Measurements & open questions:** [docs/measurements.md](docs/measurements.md)
 - **Source of truth:** [model/plan.json](model/plan.json) → `uv run tirol all`
 - **Knowledge:** [docs/knowledge/](docs/knowledge/) · **Sources:** [docs/sources/](docs/sources/)

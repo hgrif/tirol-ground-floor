@@ -6,6 +6,9 @@ slanted plot boundary. The renovation (incl. underfloor heating, heat pump) is p
 
 **Language: English** for all docs, code, comments and chat (sources are Dutch; quote Dutch terms where useful).
 
+## Roadmap
+Steps, status and open branches: `docs/roadmap.md` — keep it updated when a step changes.
+
 ## Core principle
 AI does **not** measure by eye. Every dimension lives in `model/plan.json` with a `confidence` tag and a source:
 `measured_on_site` > `original_drawing` > `funda_indicative` (±5–10 cm) > `estimate`. Measure in code
@@ -20,7 +23,7 @@ AI does **not** measure by eye. Every dimension lives in `model/plan.json` with 
 - `data/` — raw inputs (never modify): `originele_bouw_documenten/*.heic` (49 photos of the 1985 brochure/drawings),
   `funda_ground_floor.webp`, `uitbouw_documenten/` (empty so far), `context/` (inspection, energy report, tracker, earlier sketches).
   `data/converted/` = JPG/PNG conversions, OCR text, extracted text of the context docs.
-- `docs/` — `measurements.md`, `knowledge/` (structured facts with page citations), `sources/` (document catalogue), `research/`, `tools/`.
+- `docs/` — `roadmap.md`, `measurements.md`, `knowledge/` (structured facts with page citations), `sources/` (document catalogue), `research/`, `tools/`.
 
 ## Commands
 ```bash
