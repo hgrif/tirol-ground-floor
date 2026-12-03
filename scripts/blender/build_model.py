@@ -30,6 +30,7 @@ from mathutils import Euler, Vector
 from mathutils.bvhtree import BVHTree
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPT_DIR.parents[1]
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
@@ -943,12 +944,46 @@ def _setup_styled_lighting(cols, geo: dict, style: dict, lighting_override: str 
 
     world = bpy.data.worlds.new("World")
     world.use_nodes = True
-    world.node_tree.nodes["Background"].inputs["Color"].default_value = (*sky_rgb, 1.0)
-    world.node_tree.nodes["Background"].inputs["Strength"].default_value = sky_strength
+    bg = world.node_tree.nodes["Background"]
+    bg.inputs["Color"].default_value = (*sky_rgb, 1.0)
+    bg.inputs["Strength"].default_value = sky_strength
     s.world = world
 
     # Convert compass bearing relative to +y (garden_az) into Blender Z rotation
     rel_az_rad = math.radians(garden_az - sun_bearing)
+
+    # Optional HDRI sky: real sky gradient + clouds for daylight through the glazing and in reflections.
+    hdri = lcfg.get("hdri")
+    hdri_path = (ROOT / hdri) if hdri and not Path(hdri).is_absolute() else (Path(hdri) if hdri else None)
+    if hdri_path is not None and hdri_path.exists():
+        nt = world.node_tree
+        env = nt.nodes.new("ShaderNodeTexEnvironment")
+        env.image = bpy.data.images.load(str(hdri_path), check_existing=True)
+        mapping = nt.nodes.new("ShaderNodeMapping")
+        texco = nt.nodes.new("ShaderNodeTexCoord")
+        mapping.inputs["Rotation"].default_value[2] = rel_az_rad + math.radians(
+            float(lcfg.get("hdri_rotation_deg", 0.0))
+        )
+        nt.links.new(texco.outputs["Generated"], mapping.inputs["Vector"])
+        nt.links.new(mapping.outputs["Vector"], env.inputs["Vector"])
+        # Camera + reflection rays see the HDRI (sky and clouds through the glazing, glints on glass and metal);
+        # diffuse light keeps the preset's flat sky colour, so a blue sky does not cool the whole interior.
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        see = nt.nodes.new("ShaderNodeMath")
+        see.operation = "MAXIMUM"
+        nt.links.new(lp.outputs["Is Camera Ray"], see.inputs[0])
+        nt.links.new(lp.outputs["Is Glossy Ray"], see.inputs[1])
+        hdri_bg = nt.nodes.new("ShaderNodeBackground")
+        nt.links.new(env.outputs["Color"], hdri_bg.inputs["Color"])
+        # presets were tuned for a flat sky colour at ~0.7: keep the same relative dimming (evening, overcast)
+        hdri_bg.inputs["Strength"].default_value = float(lcfg.get("hdri_strength", 1.0)) * sky_strength / 0.70
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(see.outputs["Value"], mix.inputs["Fac"])
+        nt.links.new(bg.outputs["Background"], mix.inputs[1])
+        nt.links.new(hdri_bg.outputs["Background"], mix.inputs[2])
+        nt.links.new(mix.outputs["Shader"], nt.nodes["World Output"].inputs["Surface"])
+    elif hdri:
+        print(f"[lighting] WARNING HDRI not found: {hdri_path}; using flat sky colour (run scripts/fetch_assets.py)")
     sun = bpy.data.lights.new("Sun", "SUN")
     sun.energy = sun_energy * sun_mul
     sun.color = sun_rgb

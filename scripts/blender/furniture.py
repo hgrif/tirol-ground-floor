@@ -18,14 +18,20 @@ MM = 0.001
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def _box_mesh(name: str, bevel: float = 0.0) -> bpy.types.Mesh:
+def _box_mesh(name: str, bevel: float = 0.0, size=(1.0, 1.0, 1.0)) -> bpy.types.Mesh:
+    """Box mesh of the real `size` (m), so `bevel` is a true radius in metres (rounded cushions stay round)."""
     me = bpy.data.meshes.new(name)
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
+    bmesh.ops.scale(bm, vec=Vector(size), verts=bm.verts)
     if bevel > 0.0:
-        bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bevel, segments=2, affect="EDGES", clamp_overlap=True)
+        r = min(bevel, 0.45 * min(size))
+        segs = 4 if r >= 0.02 else 2
+        bmesh.ops.bevel(bm, geom=bm.edges[:], offset=r, segments=segs, affect="EDGES", clamp_overlap=True)
     bm.to_mesh(me)
     bm.free()
+    for poly in me.polygons:
+        poly.use_smooth = bevel >= 0.02
     return me
 
 
@@ -70,8 +76,11 @@ class StyledItemFrame:
 
     def box(self, lx, ly, z0, w, d, h, mat, bevel: float = 0.0, extra_rot=(0.0, 0.0, 0.0)) -> bpy.types.Object:
         self.n += 1
-        me = _box_mesh(f"{self.it['id']}_{self.n:02d}", bevel=bevel)
-        return self._place(f"{self.it['id']}_{self.n:02d}", me, lx, ly, z0, w, d, h, mat, extra_rot=extra_rot)
+        size = (max(w, 0.002), max(d, 0.002), max(h, 0.002))
+        me = _box_mesh(f"{self.it['id']}_{self.n:02d}", bevel=bevel, size=size)
+        ob = self._place(f"{self.it['id']}_{self.n:02d}", me, lx, ly, z0, w, d, h, mat, extra_rot=extra_rot)
+        ob.scale = (1.0, 1.0, 1.0)
+        return ob
 
     def cyl(self, lx, ly, z0, w, d, h, mat, segments: int = 28) -> bpy.types.Object:
         self.n += 1
@@ -95,37 +104,43 @@ class StyledItemFrame:
 
 
 # --------------------------------------------------------------------------- optional GLB asset loader
-def try_import_glb(it: dict, coll: bpy.types.Collection, style: dict) -> bool:
-    """If `style['furniture_assets']` maps this item's type to an existing local .glb, import & fit to exact mm."""
-    binding = (style.get("furniture_assets") or {}).get(it.get("type", ""))
-    if not isinstance(binding, dict) or not binding.get("glb"):
-        return False
-    glb_path = Path(binding["glb"])
-    if not glb_path.is_absolute():
-        glb_path = ROOT / glb_path
-    if not glb_path.exists():
-        print(f"[furniture] WARNING GLB asset missing for {it['id']} ({it['type']}): {glb_path}; using procedural")
-        return False
+_GLB_CACHE: dict[tuple[str, str], tuple[bpy.types.Mesh, tuple[float, float, float]]] = {}
+_ACTIVE_STYLE: dict = {}
 
+
+def _binding(style: dict, key: str) -> dict | None:
+    b = (style.get("furniture_assets") or {}).get(key)
+    if not isinstance(b, dict) or not b.get("glb"):
+        return None
+    p = Path(b["glb"])
+    p = p if p.is_absolute() else ROOT / p
+    if not p.exists():
+        print(f"[furniture] WARNING GLB asset missing for {key}: {p}; using procedural")
+        return None
+    return {**b, "_path": str(p)}
+
+
+def _load_glb_mesh(path: str, front_axis: str) -> tuple[bpy.types.Mesh, tuple[float, float, float]]:
+    """Import a .glb once: join its meshes, turn its front to local -y, origin at bottom-centre. Cached."""
+    key = (path, front_axis)
+    if key in _GLB_CACHE:
+        return _GLB_CACHE[key]
     before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=str(glb_path))
+    bpy.ops.import_scene.gltf(filepath=path)
     imported = [o for o in bpy.data.objects if o not in before]
+    imported_names = [o.name for o in imported]  # objects get freed by join(): keep names, not references
     meshes = [o for o in imported if o.type == "MESH"]
     if not meshes:
         for o in imported:
             bpy.data.objects.remove(o, do_unlink=True)
-        return False
-
-    # Move meshes into target collection and drop empty helper roots
-    for o in meshes:
-        for c in list(o.users_collection):
-            c.objects.unlink(o)
-        coll.objects.link(o)
-    for o in imported:
-        if o not in meshes:
-            bpy.data.objects.remove(o, do_unlink=True)
-
-    # Join multiple meshes cleanly into one object for predictable scaling & transforms
+        raise RuntimeError(f"no meshes in {path}")
+    scene_coll = bpy.context.scene.collection
+    for o in meshes:  # bake parent transforms, then detach from helper empties
+        mw = o.matrix_world.copy()
+        o.parent = None
+        o.matrix_world = mw
+        if o.name not in scene_coll.objects:
+            scene_coll.objects.link(o)
     bpy.ops.object.select_all(action="DESELECT")
     for o in meshes:
         o.select_set(True)
@@ -133,45 +148,142 @@ def try_import_glb(it: dict, coll: bpy.types.Collection, style: dict) -> bool:
     if len(meshes) > 1:
         bpy.ops.object.join()
     ob = bpy.context.view_layer.objects.active
-    ob.name = f"{it['id']}_glb"
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    rot = {"-y": 0.0, "+y": math.pi, "+x": -math.pi / 2, "-x": math.pi / 2}.get(front_axis, 0.0)
+    me = ob.data
+    if rot:
+        from mathutils import Matrix
 
-    # Align front axis to local -y
-    rot_map = {"-y": 0.0, "+y": math.pi, "+x": -math.pi / 2, "-x": math.pi / 2}
-    fa = binding.get("front_axis", "-y")
-    if rot_map.get(fa, 0.0) != 0.0:
-        ob.rotation_euler = Euler((0.0, 0.0, rot_map[fa]))
-        bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
-
-    # Normalize origin to bottom-centre
-    pts = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
-    min_x, max_x = min(p.x for p in pts), max(p.x for p in pts)
-    min_y, max_y = min(p.y for p in pts), max(p.y for p in pts)
-    min_z, max_z = min(p.z for p in pts), max(p.z for p in pts)
-    bw, bd, bh = max(max_x - min_x, 1e-4), max(max_y - min_y, 1e-4), max(max_z - min_z, 1e-4)
-    cx, cy = (min_x + max_x) / 2, (min_y + max_y) / 2
-    for v in ob.data.vertices:
+        me.transform(Matrix.Rotation(rot, 4, "Z"))
+    xs = [v.co.x for v in me.vertices]
+    ys = [v.co.y for v in me.vertices]
+    zs = [v.co.z for v in me.vertices]
+    cx, cy, z0 = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, min(zs)
+    for v in me.vertices:
         v.co.x -= cx
         v.co.y -= cy
-        v.co.z -= min_z
-    ob.data.update()
+        v.co.z -= z0
+    me.update()
+    dims = (max(max(xs) - min(xs), 1e-4), max(max(ys) - min(ys), 1e-4), max(max(zs) - min(zs), 1e-4))
+    me.name = f"glb_{Path(path).stem}"
+    me.use_fake_user = True
+    for nm in imported_names:
+        if nm in bpy.data.objects:
+            bpy.data.objects.remove(bpy.data.objects[nm], do_unlink=True)
+    _GLB_CACHE[key] = (me, dims)
+    return me, dims
 
-    tw, td, th = it["w"] * MM, it["d"] * MM, it["h"] * MM
+
+def place_glb(
+    binding: dict,
+    coll: bpy.types.Collection,
+    name: str,
+    center_xy: tuple[float, float],
+    z0: float,
+    yaw: float,
+    box: tuple[float, float, float],
+    tags: dict | None = None,
+) -> bpy.types.Object:
+    """Place one copy of a bound .glb (metres, world frame) scaled into `box` (w, d, h) per its fit_mode."""
+    me, (bw, bd, bh) = _load_glb_mesh(binding["_path"], binding.get("front_axis", "-y"))
+    tw, td, th = box
     sx, sy, sz = tw / bw, td / bd, th / bh
-    if binding.get("fit_mode") == "fit_aspect":
-        s = min(sx, sy, sz)
-        ob.scale = (s, s, s)
+    mode = binding.get("fit_mode", "exact_bbox")
+    clamp = binding.get("clamp_top_mm")
+    if mode == "fit_aspect":
+        scale = (min(sx, sy, sz),) * 3
+    elif mode == "fit_footprint":
+        scale = (min(sx, sy),) * 3
     else:
         ratio = max(sx, sy, sz) / max(min(sx, sy, sz), 1e-4)
         if ratio > 1.15:
-            print(f"[furniture] NOTE {it['id']} GLB aspect stretch {ratio:.2f}x (consider fit_mode='fit_aspect')")
-        ob.scale = (sx, sy, sz)
+            print(f"[furniture] NOTE {name} GLB aspect stretch {ratio:.2f}x (consider fit_mode='fit_aspect')")
+        scale = (sx, sy, sz)
+    if clamp is not None and z0 + bh * scale[2] > clamp * MM:
+        # e.g. a pendant cord through the ceiling: squash everything above the ceiling onto it (own mesh copy)
+        me = me.copy()
+        me.use_fake_user = False
+        top = (clamp * MM - z0) / scale[2]
+        for v in me.vertices:
+            v.co.z = min(v.co.z, top)
+        me.update()
+    ob = bpy.data.objects.new(name, me)
+    ob.location = (center_xy[0], center_xy[1], z0)
+    ob.rotation_euler = Euler((0.0, 0.0, yaw + math.radians(binding.get("yaw_deg", 0.0))))
+    ob.scale = scale
+    coll.objects.link(ob)
+    for k, v in (tags or {}).items():
+        ob[k] = v
+    return ob
 
-    ob.location = (it["center"][0] * MM, it["center"][1] * MM, it.get("z0", 0.0) * MM)
-    ob.rotation_euler = Euler((0.0, 0.0, math.radians(it.get("rotation_deg", 0.0))))
-    ob["item_id"] = it["id"]
-    ob["item_type"] = it.get("type", "")
-    ob["category"] = it.get("category", "")
+
+def try_import_glb(it: dict, coll: bpy.types.Collection, style: dict) -> bool:
+    """If `style['furniture_assets']` binds this item's type to a local .glb, place it inside the item's exact mm box.
+
+    `repeat: "auto"` turns a long item (w > 1.4 d, e.g. a twin pendant over an island) into round(w/d) copies.
+    """
+    binding = _binding(style, it.get("type", ""))
+    if binding is None:
+        return False
+    f = StyledItemFrame(it, coll)
+    n = 1
+    if binding.get("repeat") == "auto" and f.w > 1.4 * f.d:
+        n = max(2, round(f.w / f.d))
+    tags = {"item_id": it["id"], "item_type": it.get("type", ""), "category": it.get("category", "")}
+    ca, sa = math.cos(f.a), math.sin(f.a)
+    for k in range(n):
+        lx = -f.w / 2 + f.w * (k + 0.5) / n
+        place_glb(
+            binding,
+            coll,
+            f"{it['id']}_glb{k}",
+            (f.cx + lx * ca, f.cy + lx * sa),
+            f.z0,
+            f.a,
+            (f.w / n, f.d, f.h),
+            tags,
+        )
+    return True
+
+
+def _glb_chair(f: StyledItemFrame, lx: float, ly: float, yaw_deg: float) -> bool:
+    """Dining chair at the table's local (lx, ly) from the style's `dining_chair` asset, if bound."""
+    binding = _binding(_ACTIVE_STYLE, "dining_chair")
+    if binding is None:
+        return False
+    ca, sa = math.cos(f.a), math.sin(f.a)
+    # procedural chairs have their back at local +y; GLB chairs face -y, so the same yaw applies
+    place_glb(
+        {**binding, "fit_mode": "fit_aspect"},
+        f.coll,
+        f"{f.it['id']}_chair{f.n:02d}",
+        (f.cx + lx * ca - ly * sa, f.cy + lx * sa + ly * ca),
+        0.0,
+        f.a + math.radians(yaw_deg),
+        (0.46, 0.58, 0.98),
+        {"item_id": f.it["id"], "item_type": "dining_chair", "category": "dining"},
+    )
+    f.n += 1
+    return True
+
+
+def _glb_pillow(f: StyledItemFrame, lx: float, ly: float, z0: float, yaw_deg: float = 0.0) -> bool:
+    """Throw pillow (style `sofa_pillows` asset) on a sofa seat, if bound."""
+    binding = _binding(_ACTIVE_STYLE, "sofa_pillows")
+    if binding is None:
+        return False
+    ca, sa = math.cos(f.a), math.sin(f.a)
+    place_glb(
+        {**binding, "fit_mode": "fit_aspect"},
+        f.coll,
+        f"{f.it['id']}_pillow{f.n:02d}",
+        (f.cx + lx * ca - ly * sa, f.cy + lx * sa + ly * ca),
+        f.z0 + z0,
+        f.a + math.radians(yaw_deg),
+        (0.62, 0.40, 0.42),
+        {"item_id": f.it["id"], "item_type": "sofa_pillows", "category": "living"},
+    )
+    f.n += 1
     return True
 
 
@@ -213,7 +325,9 @@ def _add_cabinet_seams(
 
 
 def _dining_chair_styled(f: StyledItemFrame, lx: float, ly: float, yaw_deg: float, mat_seat, mat_leg) -> None:
-    """Sculpted dining chair facing local -y rotated by yaw_deg in the table's frame."""
+    """Sculpted dining chair facing local -y rotated by yaw_deg in the table's frame (or the style's GLB chair)."""
+    if _glb_chair(f, lx, ly, yaw_deg):
+        return
     rad = math.radians(yaw_deg)
     ca, sa = math.cos(rad), math.sin(rad)
 
@@ -282,10 +396,17 @@ def build_person(it: dict, coll: bpy.types.Collection) -> None:
 
 def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.types.Material], style: dict) -> None:
     """Build an enriched procedural (or GLB-backed) furniture item in Blender styled mode."""
+    global _ACTIVE_STYLE
+    _ACTIVE_STYLE = style
     if str(it.get("type", "")).startswith("person_"):
         build_person(it, coll)
         return
     if try_import_glb(it, coll, style):
+        if it.get("type") == "tv_unit":  # the bound cabinet carries no TV: add the screen on top
+            f = StyledItemFrame(it, coll)
+            tv_w = min(1.45, f.w * 0.8)
+            f.box(0, f.d / 2 - 0.10, f.h + 0.05, tv_w, 0.035, 0.82, mats["screen_dark"])
+            f.box(0, f.d / 2 - 0.10, f.h, 0.30, 0.14, 0.05, mats["metal_hardware"])
         return
 
     f = StyledItemFrame(it, coll)
@@ -403,7 +524,9 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
             f.box(0, d / 2 - back / 2, leg_h, w, back, h - leg_h, fab, bevel=0.06)
             f.box(-w / 2 + arm / 2, main_ly, leg_h, arm, main_d, 0.62 - leg_h, fab, bevel=0.05)
             f.box(w / 2 - arm / 2, main_ly, leg_h, arm, main_d, 0.62 - leg_h, fab, bevel=0.05)
-            # Playful throw pillows!
+            # Playful throw pillows (GLB pair if the style binds `sofa_pillows`)
+            if _glb_pillow(f, -w / 2 + arm + 0.36, d / 2 - back - 0.20, seat_h):
+                return
             f.box(
                 -w / 2 + arm + 0.28,
                 d / 2 - back - 0.09,
@@ -439,7 +562,9 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
             f.box(0, d / 2 - back / 2, leg_h, w, back, h - leg_h, fab, bevel=0.06)
             for sgn in (-1, 1):
                 f.box(sgn * (w / 2 - arm / 2), 0.0, leg_h, arm, d, 0.62 - leg_h, fab, bevel=0.05)
-            if t != "armchair":
+            if t != "armchair" and _glb_pillow(f, -w / 2 + arm + 0.36, d / 2 - back - 0.20, seat_h):
+                pass
+            elif t != "armchair":
                 f.box(
                     -w / 2 + arm + 0.25,
                     d / 2 - back - 0.08,
