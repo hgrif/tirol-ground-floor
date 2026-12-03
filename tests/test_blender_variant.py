@@ -63,3 +63,26 @@ def test_all_variants(run, monkeypatch):
 def test_variant_needs_a_name(run):
     with pytest.raises(SystemExit):
         run.parse(["--variant"])
+
+
+def test_contact_sheet(run, tmp_path):
+    from PIL import Image
+
+    renders = tmp_path / "renders"
+    (renders / "angles").mkdir(parents=True)
+    shots = [("top_ortho", (600, 1000)), ("birdseye", (1920, 1440)), ("angles/rear_left", (1440, 1080)),
+             ("angles/front_left", (1440, 1080))]  # fmt: skip
+    for name, size in shots:
+        Image.new("RGB", size, "gray").save(renders / f"{name}.png")
+    Image.new("RGB", (10, 10)).save(renders / "overview.png")  # an earlier sheet is not put on the new one
+    assert [f.relative_to(renders).as_posix() for f in run.overview_sources(renders)] == [
+        "birdseye.png", "top_ortho.png", "angles/front_left.png", "angles/rear_left.png",
+    ]  # fmt: skip
+    out = run.contact_sheet(renders, cols=2, cell_w=200, title="t")
+    assert out == renders / "overview.png"
+    with Image.open(out) as im:
+        assert im.width == 12 + 2 * (200 + 12)
+
+
+def test_contact_sheet_without_renders(run, tmp_path):
+    assert run.contact_sheet(tmp_path / "missing") is None
