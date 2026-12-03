@@ -4,7 +4,7 @@ Redesigning the ground floor (begane grond) of Tirol 104, Utrecht: a 1985 end-of
 52 Premiekoop B woningen, Complex II, block D, Lunetten) with a ~1995 single-storey side/rear extension on a
 slanted plot boundary. The renovation (incl. underfloor heating, heat pump) is planned for spring 2027.
 
-**Language: English** for all docs, code, comments and chat (sources are Dutch; quote Dutch terms where useful).
+**Language: English** for all docs, code, comments and chat, even if the user opens in Dutch (sources are Dutch; quote Dutch terms where useful).
 
 ## Roadmap
 Steps, status and open branches: `docs/roadmap.md` — keep it updated when a step changes.
@@ -62,3 +62,4 @@ Sketch → variant workflow: `docs/design_workflow.md` (read intent from sketche
   `measured_on_site`, `measured_by`, log). Hand edits: set `confidence: measured_on_site` and note the date.
 - Structural changes (end wall, party wall, pier in the 1985 rear wall, lintels) need a structural engineer.
 - Original photos have EXIF orientation: use `magick … -auto-orient` when cropping.
+- Do implementation work in git worktrees (not directly on `main` in the main checkout) and merge back when done; fan out parallelisable work (document transcription, Blender renders, context summaries, variant checks) to subagents where possible.
