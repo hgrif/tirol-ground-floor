@@ -939,19 +939,19 @@ def build_specs() -> list[Spec]:
     rear_scope = ["W_left", "W_party", "R_kitchen_dining", "X_right", "X_kast", "R_kast"]
     coord(
         "A",
-        "Inner depth of the house (1985: 8400); position of the old rear facade.",
+        "Inner depth of the house (1985: 8400); position of the 1985 rear wall.",
         [
             Reading(
                 "M26",
                 "Z3",
-                "Living depth along the left wall (~10 cm from it): front wall face to old rear facade face",
+                "Living depth along the left wall (~10 cm from it): front wall face to 1985 rear wall face",
                 lambda r: [dim((110, 0), (110, g(r, RY)))],
                 tip="Use the 8 m/10 m tape; keep it on the floor along the skirting and read at the far face.",
             ),
             Reading(
                 "M27",
                 "Z3",
-                "Living depth at the pier (x≈2.8 m): living face of the shaft/WC block to old rear facade face (pier)",
+                "Living depth at the pier (x≈2.8 m): living face of the shaft/WC block to 1985 rear wall face (pier)",
                 lambda r: [dim((2800, g(r, "W_shaft:path.0.1") + g(r, "W_shaft:thickness")), (2800, g(r, RY)))],
                 base=[(1, "W_shaft:path.0.1"), (1, "W_shaft:thickness")],
             ),
@@ -977,12 +977,12 @@ def build_specs() -> list[Spec]:
     )
     coord(
         "B",
-        "Old rear facade thickness (1985: 250; Funda ~300) → dining-zone depth chain.",
+        "1985 rear wall thickness (1985: 250; Funda ~300) → dining-zone depth chain.",
         [
             Reading(
                 "M29",
                 "Z3",
-                "Old rear facade thickness at the reveal of the left opening",
+                "1985 rear wall thickness at the reveal of the left opening",
                 lambda r: [pt((_x_open(r, "O_rear_1", 1) - 80, g(r, RY) + g(r, RT) / 2))],
                 tip=TIP_REVEAL,
             )
@@ -998,12 +998,12 @@ def build_specs() -> list[Spec]:
     ):
         coord(
             "B",
-            "Openings in the old rear facade and the pier between them (structural — engineer).",
+            "Openings in the 1985 rear wall and the pier between them (structural — engineer).",
             [
                 Reading(
                     rid,
                     "Z3",
-                    f"Cumulative from the left wall along the old rear facade: to the {label}",
+                    f"Cumulative from the left wall along the 1985 rear wall: to the {label}",
                     _cum_marker(oid, i, int(rid[1:]) - 30),
                     tip="Hook the tape on the left wall once and read all four jambs without moving it (cumulative).",
                 )
@@ -1013,7 +1013,7 @@ def build_specs() -> list[Spec]:
     for rid, oid in (("M34", "O_rear_1"), ("M35", "O_rear_2")):
         coord(
             "B",
-            "Lintel height of the old rear openings.",
+            "Lintel height of the 1985 rear-wall openings.",
             [
                 Reading(
                     rid,
@@ -1100,7 +1100,7 @@ def build_specs() -> list[Spec]:
             Reading(
                 "M42",
                 "Z3",
-                "Old rear facade face to the rear face of the stair enclosure, along the party wall",
+                "1985 rear wall face to the rear face of the stair enclosure, along the party wall",
                 lambda r: [dim((g(r, PX) - 150, g(r, SY)), (g(r, PX) - 150, g(r, RY)))],
                 base=[(1, RY)],
                 sign=-1,
@@ -1245,7 +1245,7 @@ def build_specs() -> list[Spec]:
             Reading(
                 "M52",
                 "Z4",
-                "Dining side: from the kitchen-side face of the old end wall (its rear corner) along the old rear facade to the left jamb of the left opening",
+                "Dining side: from the kitchen-side face of the old end wall (its rear corner) along the 1985 rear wall to the left jamb of the left opening",
                 lambda r: [
                     dim((-g(r, LT), g(r, RY) + g(r, RT) + 120), (_x_open(r, "O_rear_1", 0), g(r, RY) + g(r, RT) + 120))
                 ],
@@ -1270,7 +1270,7 @@ def build_specs() -> list[Spec]:
             Reading(
                 "M53",
                 "Z4",
-                "Dining width along the old rear facade: end-wall corner (kitchen side) to the right wall (cupboard wall)",
+                "Dining width along the 1985 rear wall: end-wall corner (kitchen side) to the right wall (cupboard wall)",
                 lambda r: [dim((-g(r, LT), g(r, RY) + g(r, RT) + 300), (g(r, XR), g(r, RY) + g(r, RT) + 300))],
                 base=[(-1, LT)],
             )
@@ -1288,7 +1288,7 @@ def build_specs() -> list[Spec]:
             Reading(
                 "M54",
                 "Z4",
-                "Dining depth at x≈0.8 m: old rear facade (dining face) to the rear wall face",
+                "Dining depth at x≈0.8 m: 1985 rear wall (dining face) to the rear wall face",
                 lambda r: [dim((800, g(r, RY) + g(r, RT)), (800, g(r, DY)))],
                 base=[(1, RY), (1, RT)],
             )
@@ -1306,7 +1306,7 @@ def build_specs() -> list[Spec]:
             Reading(
                 "M55",
                 "Z4",
-                "Dining depth at x≈4.8 m: old rear facade (dining face) to the rear wall (in front of the cupboard leg)",
+                "Dining depth at x≈4.8 m: 1985 rear wall (dining face) to the rear wall (in front of the cupboard leg)",
                 lambda r: [dim((4800, g(r, RY) + g(r, RT)), (4800, g(r, KY)))],
                 base=[(1, RY), (1, RT)],
             )
@@ -1433,7 +1433,7 @@ def build_specs() -> list[Spec]:
             Reading(
                 "M65",
                 "Z4",
-                "Old rear facade (dining face) along the right wall to the nearest jamb of the cupboard door",
+                "1985 rear wall (dining face) along the right wall to the nearest jamb of the cupboard door",
                 lambda r: [dim((g(r, XR) - 150, g(r, RY) + g(r, RT)), (g(r, XR) - 150, _y_open(r, "O_kast_door", 0)))],
                 base=[(1, RY), (1, RT)],
             )

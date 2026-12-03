@@ -32,7 +32,7 @@
 
 ## Structure
 
-- **warning**: W_rear_orig removed: the old rear facade carries the facade above; pier + lintels: structural engineer `W_rear_orig`
+- **warning**: W_rear_orig removed: the 1985 rear wall carries the facade above; pier + lintels: structural engineer `W_rear_orig`
 - **warning**: W_rear_orig (former_exterior) removed: load-bearing - needs structural engineer `W_rear_orig`
 - **warning**: X_dining_kast (partition) removed: load-bearing status unknown - needs structural engineer `X_dining_kast`
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`

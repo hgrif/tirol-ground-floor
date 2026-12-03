@@ -110,7 +110,7 @@ variant.
   (e.g. "L-kitchen corner", "long drain run accepted").
 - **info** — metrics and reminders (walkway widths, drain distances, items against load-bearing walls, floor
   build-up).
-- **Structural** findings (removed walls, openings in the old rear facade, pier x 2600–3230, lintels,
+- **Structural** findings (removed walls, openings in the 1985 rear wall, pier x 2600–3230, lintels,
   core-drilling the prefab floor) always go to the **structural engineer**; they are never "fixed" in the model.
 - **Drains:** the soil stack is the centre of `W_shaft` (≈ 2817, 1080). The report gives straight and
   orthogonal (pipe-route) distances and the fall a pipe needs (1:100–1:50). Toilet > ~4 m from the stack means a
@@ -152,7 +152,7 @@ the garden.
 | W_front inner face | y = 0 (wall y −250..0) | front window x 190–2570 (sill 900), front door x 4000–4900 |
 | W_left (end wall) | inner face x = 0, outer face x = −371 (storage/kitchen side) | load-bearing, thickness estimate |
 | W_party face | x = 5200 (wall 5200..5400) | load-bearing; no pipes in it |
-| W_rear_orig (old rear facade) | y 8400..8650 | openings x 220–2600 and 3230–4830; **pier x 2600–3230** (engineer) |
+| W_rear_orig (1985 rear wall) | y 8400..8650 | openings x 220–2600 and 3230–4830; **pier x 2600–3230** (engineer) |
 | WC block | WC inside x 2643..3913, y 0..940; W_wc_living face x = 2573 (y 0..940) | measured 2026-12-02 |
 | Pipe shaft W_shaft | x 2573..3060, y 1010..1150; living-room face y = 1150 (x 2573..2990) | **soil stack ≈ (2817, 1080)** |
 | Meterkast | x 3060..3913, y 1010..1365 | sewer leaves at the street side mid-width (1985 p42) |

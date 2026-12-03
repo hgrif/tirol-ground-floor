@@ -16,7 +16,7 @@
  ],
  "structural_notes": [
   "Load-bearing: concrete party wall (W_party) and end wall (W_left) carry the side-to-side floor spans; neither is touched.",
-  "The pier x 2600-3230 and the lintels in the old rear facade (W_rear_orig) are kept as they are. Widening the openings or removing the pier is possible in principle but needs a structural engineer (steel beam + bearing).",
+  "The pier x 2600-3230 and the lintels in the 1985 rear wall (W_rear_orig) are kept as they are. Widening the openings or removing the pier is possible in principle but needs a structural engineer (steel beam + bearing).",
   "New partitions are 7 cm gypsum on the floor slab (non-load-bearing). The shaft W_shaft and the remainder of the 1985 column behind it are kept untouched."
  ],
  "walls_add": [

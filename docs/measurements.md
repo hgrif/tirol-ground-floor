@@ -68,7 +68,7 @@ storage (10.4) plus walls is ≈ 50 m², which fits if "~40" referred to the kit
 | Element | Value | Notes |
 |---|---|---|
 | Dining zone interior width (x 650 → 5180) | ≈ 4530 | Funda "4.49 m" |
-| Dining zone depth (old rear face 8650 → rear glazing 10820) | ≈ 2170 | |
+| Dining zone depth (1985 rear wall face 8650 → rear glazing 10820) | ≈ 2170 | |
 | Kitchen max depth (y 7674 → 14450) | ≈ 6.8 m | |
 | Slanted left wall | ≈ 10° off the house axis, ≈ 12.4 m long (inner face), collinear for storage + kitchen | Funda outer chain 5.19 + 6.75 m |
 | Storage front width | ≈ 1620 | Funda "1.61 m" |
@@ -90,7 +90,7 @@ below `funda_indicative` for positions and is used where Funda has nothing.
   - dining glazing (fixed / double doors / fixed / solid)
   - cavity walls
 - **Added:**
-  - lichtstraat (`roof_features.RF_lichtstraat`, 0.84 m deep along the old rear facade, twin-wall translucent sheets)
+  - lichtstraat (`roof_features.RF_lichtstraat`, 0.84 m deep along the 1985 rear wall, twin-wall translucent sheets)
   - flat-roof build-up (Opstalan, Rc 2.5, roof edge +2.80)
   - Haco combination floor (Rc 2.5) on a foundation beam on piles
   - two downpipes (`drainage`)
@@ -107,7 +107,7 @@ below `funda_indicative` for positions and is used where Funda has nothing.
 1. **Hall/partition position.** 1985: the old kitchen/hall partition is at y = 3265. Funda: the hall closes at
    y ≈ 2650–2700, and the stair cupboard has its door from the living room. Either the layout was changed or
    Funda is wrong. → measure.
-2. **Wall thicknesses.** Funda draws the end wall at ≈ 0.37 m and the old rear facade at ≈ 0.30 m. The drawing
+2. **Wall thicknesses.** Funda draws the end wall at ≈ 0.37 m and the 1985 rear wall at ≈ 0.30 m. The drawing
    says 25 cm for the facades. The end wall thickness is unknown (assumed 371).
 3. **Rear cupboard = remainder of the 1985 shed — RESOLVED in v0.2 (estimate).** The 1985 shed drawing (p19) puts each
    shed against the rear facade, straddling the party wall (~2.2 × 3.15 m outer). Its outer right side (x≈6430) and rear
@@ -121,7 +121,7 @@ below `funda_indicative` for positions and is used where Funda has nothing.
    remainder of the 1985 's.k.' column (p16, manual p46). The real sizes are 12–19 cm larger than scaled from the 1985 drawing.
 5. **Ceiling heights.** 2.45 m (house) vs 2.35 m (extension) per Funda. Check for a level difference in the floor
    (relevant for underfloor heating screed thickness).
-6. **Load-bearing.** Assumed: party wall and end wall bear the floors. The pier in the old rear facade and the
+6. **Load-bearing.** Assumed: party wall and end wall bear the floors. The pier in the 1985 rear wall and the
    lintels over its openings must be checked by a structural engineer before any change.
 7. **1995 drawing vs Funda in the extension** (§4b): 0.15–0.4 m differences at the kitchen facade, the dining depth and the
    storage front. Probably scaling error from extrapolating, or design vs as-built. → site measurements D1 settle it.

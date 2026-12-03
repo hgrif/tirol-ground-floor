@@ -39,7 +39,7 @@ CHECKS = {
     "party_wall_far_face_rear": ((989, 1238), (5400, None)),
     "front_facade_outer_face": ((760, 1973), (None, -250)),  # 250 mm facade (1985)
     "rear_facade_outer_face": ((760, 1213), (None, 8650)),
-    "pier_left_face": ((752, 1226), (2600, None)),  # pier in the old rear facade (Funda)
+    "pier_left_face": ((752, 1226), (2600, None)),  # pier in the 1985 rear wall (Funda)
     "pier_right_face": ((800, 1226), (3230, None)),
 }
 
@@ -63,7 +63,7 @@ POINTS_PX = {
     "rear_doors_end": (512, 830),  # end of the double doors; steep glazed facet starts
     "rear_steep_end": (556, 980),  # end of the steep glazed facet at the corner pier
     "corner_pier_inner": (556, 1029),  # room-side corner of the pier between kitchen facet and dining glazing
-    # rear wall of the dining zone (behind the old rear facade), inner face
+    # rear wall of the dining zone (behind the 1985 rear wall), inner face
     "dining_glazing_left": (585, 1029),
     "dining_doors_left": (650, 1029),
     "dining_doors_right": (792, 1029),
@@ -99,7 +99,7 @@ POINTS_PX = {
     "storage_front_outer_face": (450, 1757),
     "storage_front_door_a": (413, 1740),
     "storage_front_door_b": (497, 1740),
-    # lichtstraat (dashed rectangle over the old rear facade zone)
+    # lichtstraat (dashed rectangle over the 1985 rear wall zone)
     "lichtstraat_rl": (553, 1143),
     "lichtstraat_rr": (948, 1143),
     "lichtstraat_fr": (948, 1212),
