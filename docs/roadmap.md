@@ -54,6 +54,9 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
   stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.
+- Discussion sheets (2026-12-03): sketch next to the top-down render with matching numbered markers and a legend, per variant
+  + option IV (sketch only): `docs/figures/variant_discussion/<name>.png`, markers in `markers.json`, build with
+  `uv run python scripts/variant_discussion.py`.
 - Then: one variant per sketch (intent from the sketch, dimensions from `plan.json`), 2–3 alternatives, compare.
 - Open design questions: kitchen position; keep/move the WC + shaft;
   what to do with the storage and the cupboard; lichtstraat.

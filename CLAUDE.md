@@ -40,6 +40,7 @@ uv run tirol check-variant <name>      # design variant: apply + checks -> model
 uv run tirol render-variant <name>     # + geometry.json, plan.png, plan_compare.png
 uv run tirol variant-all               # all variants in model/variants/
 uv run python scripts/blender/run.py --variant <name>   # Blender top/bird's-eye/eye-level renders of a variant
+uv run python scripts/variant_discussion.py [name]      # sketch | render discussion sheets (docs/figures/variant_discussion/)
 ```
 
 ## Design variants
