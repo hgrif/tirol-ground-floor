@@ -92,10 +92,15 @@ def test_build_web_generates_complete_static_site(tmp_path: Path) -> None:
     assert (out_dir / living_view["mood"]["src"]).is_file()
     assert living_view["w"] <= 800
 
-    # Single-camera fallback (eye_level) for optie_4
-    assert "eye_level" in v4["geometry"]["cameras"]
+    # Multi-camera styled renders + paired AI mood render for optie_4
+    assert {"living_to_kitchen", "kitchen_to_dining", "dining_to_living", "living_front"} <= set(
+        v4["geometry"]["cameras"]
+    )
     v4_views = v4["styles"]["warm_minimal_playful"]["views"]
-    assert any(v["id"] == "eye_level" and v["camera_id"] == "eye_level" for v in v4_views)
+    v4_living = next(v for v in v4_views if v["id"] == "living_to_kitchen")
+    assert (out_dir / v4_living["src"]).is_file()
+    assert "mood" in v4_living
+    assert (out_dir / v4_living["mood"]["src"]).is_file()
 
     # 2D plans converted to WebP
     assert (out_dir / v1["plan_images"]["plan"]["src"]).is_file()
