@@ -625,17 +625,90 @@ def adjacent_ceiling(poly_mm, rooms, tol_mm=50.0) -> float:
     return (min(hs) if hs else 2400) * MM
 
 
+STAIR_TREAD_T = 0.040  # tread thickness (m)
+STAIR_NOSING = 0.020  # tread overhang past the riser board
+STAIR_RISER_T = 0.018  # thin riser board
+STAIR_STRINGER_W = 0.040  # stringer thickness (x)
+STAIR_STRINGER_D = 0.280  # stringer depth, measured perpendicular to the pitch
+STAIR_STRINGER_UP = 0.050  # stringer top edge above the nosing line
+
+
+def _extruded_x(bm, profile_yz, xa: float, xb: float) -> None:
+    """Add a closed solid to bm: a convex (y, z) profile (metres) extruded along x from xa to xb."""
+    if signed_area(profile_yz) < 0:  # counter-clockwise in (y, z) -> the +x cap faces +x
+        profile_yz = list(reversed(profile_yz))
+    a = [bm.verts.new((xa, y, z)) for y, z in profile_yz]
+    b = [bm.verts.new((xb, y, z)) for y, z in profile_yz]
+    bm.faces.new(list(reversed(a)))  # normal -x
+    bm.faces.new(b)  # normal +x
+    n = len(profile_yz)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((a[i], a[j], b[j], b[i]))
+
+
+def _mesh_object(name: str, bm, coll, mat) -> bpy.types.Object:
+    bm.normal_update()
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(name, me)
+    coll.objects.link(ob)
+    if mat:
+        me.materials.append(mat)
+    return ob
+
+
 def build_stair(f: dict, coll, mat) -> None:
-    """Straight flight of steps over the fixture's bbox, rising towards +y (rear)."""
+    """Open wooden straight flight over the fixture's bbox, rising towards +y (rear).
+
+    Per step a 40 mm tread slab (own going + small nosing) and a thin riser board ({id}_stepNN), carried by two
+    sloping stringers along the long sides of the bbox ({id}_stringer_L/R). The volume under the flight is open.
+    """
     ring = clean_ring(f["polygon"])
     xs, ys = [p[0] for p in ring], [p[1] for p in ring]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
     going, riser = 0.22, 0.19
     n = max(1, round((y1 - y0) / going))
     g = (y1 - y0) / n
+    sw = min(STAIR_STRINGER_W, (x1 - x0) / 4)
+    xi0, xi1 = x0 + sw, x1 - sw  # treads and risers span between the stringers
+
+    def rect(ya, yb, za, zb):  # (y, z) rectangle
+        return [(ya, za), (yb, za), (yb, zb), (ya, zb)]
+
     for k in range(n):
-        poly = [[x0 / MM, (y0 + k * g) / MM], [x1 / MM, (y0 + k * g) / MM], [x1 / MM, y1 / MM], [x0 / MM, y1 / MM]]
-        ob = prism(f"{f['id']}_step{k + 1:02d}", poly, k * riser, (k + 1) * riser, coll, mat)
+        yf = y0 + k * g  # riser line of step k
+        zt = (k + 1) * riser  # top of tread k
+        bm = bmesh.new()
+        _extruded_x(bm, rect(max(y0, yf - STAIR_NOSING), yf + g, zt - STAIR_TREAD_T, zt), xi0, xi1)  # tread
+        _extruded_x(bm, rect(yf, yf + STAIR_RISER_T, k * riser, zt - STAIR_TREAD_T), xi0, xi1)  # riser board
+        ob = _mesh_object(f"{f['id']}_step{k + 1:02d}", bm, coll, mat)
+        ob["kind"] = f["kind"]
+
+    # stringers: a band of depth STAIR_STRINGER_D below a top edge STAIR_STRINGER_UP above the nosing line,
+    # clipped to the floor (z = 0), the bbox ends (y0, y1) and just above the top tread
+    slope = riser / g
+    dz = STAIR_STRINGER_D * math.hypot(1.0, slope)  # vertical depth of the band
+    top_cap = n * riser + STAIR_STRINGER_UP
+
+    def z_top(y):
+        return (y - y0) * slope + riser + STAIR_STRINGER_UP
+
+    y_floor = min(y1, y0 + max(0.0, dz - z_top(y0)) / slope)  # bottom edge meets z = 0
+    y_cap = min(y1, y0 + (top_cap - z_top(y0)) / slope)  # top edge meets the cap
+    prof = [(y0, 0.0), (y_floor, 0.0), (y1, max(0.0, min(top_cap, z_top(y1) - dz))), (y1, top_cap),
+            (y_cap, top_cap), (y0, z_top(y0))]
+    clean: list[tuple[float, float]] = []
+    for p in prof:
+        if not clean or math.dist(p, clean[-1]) > 1e-6:
+            clean.append(p)
+    if len(clean) > 2 and math.dist(clean[0], clean[-1]) < 1e-6:
+        clean.pop()
+    for side, (xa, xb) in (("L", (x0, x0 + sw)), ("R", (x1 - sw, x1))):
+        bm = bmesh.new()
+        _extruded_x(bm, clean, xa, xb)
+        ob = _mesh_object(f"{f['id']}_stringer_{side}", bm, coll, mat)
         ob["kind"] = f["kind"]
 
 
