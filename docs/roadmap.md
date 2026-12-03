@@ -22,7 +22,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 - `model/plan.json` v0.x: original house from the 1985 drawing (inner 5200 × 8400), extension from the calibrated Funda plan,
   L-shaped cupboard = remainder of the 1985 shed, WC/meterkast/shaft measured by the owner; kitchen run, fridge and chimney removed.
 
-## 1. Site measurements — partial
+## 1. Site measurements — ready to measure (tooling merged)
 Goal: turn every `funda_indicative` / `estimate` value into `measured_on_site`.
 - Done: WC corner (WC 1.27 × 0.94 m, block 1.435 m, living-room protrusion 41.7 cm × 1.15 m).
 - Tools: steel tape (5–8 m) with two people, diagonals for non-square spaces (slanted wall, kitchen glazing); optional iPhone
@@ -33,7 +33,7 @@ Goal: turn every `funda_indicative` / `estimate` value into `measured_on_site`.
   offsets, ceiling heights + floor step house/extension, cupboard leg behind the dining room, WC width, meterkast depth.
 - Done when: priority-A items measured and applied, `tirol all` passes, renders checked.
 
-## 2. Extension drawings → plan.json — partial
+## 2. Extension drawings → plan.json — done (v0.2 merged)
 Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraat, hwa, room 06 = cupboard/shed).
 - Branch has: draft `docs/knowledge/extension_documents.md`, `src/tirol/extension_drawing.py` (homography scaling),
   `data/derived/extension_drawing_extract.json`, comparison table. Uncommitted `plan.json`/render edits in its worktree are unreviewed.
@@ -41,7 +41,7 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
   update `plan.json` with `confidence: extension_drawing`, add roof features (lichtstraat, downpipes, overkapping),
   update `docs/measurements.md` + `docs/sources/`, rebuild + check renders, merge into `main`.
 
-## 3. Sketches → design variants — started
+## 3. Sketches → design variants — options I–III done, IV waiting
 - Done: 4 sketches in `data/schetsen/` (Optie I–III at ca. 1:100, Optie IV freehand/rotated); JPGs in `data/converted/schetsen/`;
   intent per option + open owner questions in `docs/knowledge/owner_sketches.md`.
 - Owner: answer the questions in `owner_sketches.md` §6 (symbols, rear-facade pier, hall wall, option IV, ground-floor bathroom).
