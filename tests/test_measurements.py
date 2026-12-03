@@ -1,0 +1,222 @@
+import copy
+import math
+
+import pytest
+
+from tirol.apply_measurements import Row, apply, coverage, read_csv, write_template
+from tirol.fields import get
+from tirol.measurements import (
+    READINGS,
+    SPECS,
+    MeasurementError,
+    SlantWall,
+    circle_intersection,
+    expected_all,
+    kitchen_anchor,
+)
+from tirol.plan import Plan
+from tirol.validate import validate
+
+
+def rows(**vals):
+    return {k: Row(k, float(v), "2027-03-14") for k, v in vals.items()}
+
+
+@pytest.fixture
+def raw():
+    return Plan.load().raw
+
+
+def test_registry_ids_unique_and_contiguous():
+    ids = [r.id for s in SPECS for r in s.readings]
+    assert len(ids) == len(set(ids)) == len(READINGS)
+    assert {int(i[1:]) for i in ids} == set(range(1, len(ids) + 1))
+
+
+def test_every_marker_draws(raw):
+    for rd, _ in READINGS.values():
+        for prim in rd.marker(raw):
+            assert prim[0] in ("dim", "diag", "pt")
+
+
+def test_model_values_roundtrip(raw):
+    """Feeding the model's own predictions back in must leave the plan unchanged (slanted wall: refit within 60 mm)."""
+    exp = expected_all(raw)
+    res = apply(raw, rows(**{k: v for k, v in exp.items() if v is not None}))
+    for ref, (old, new) in res.changes.items():
+        tol = 60 if ref.startswith("X_slant:path") else 5  # Funda points are not exactly collinear
+        assert abs(new - old) <= tol, (ref, old, new)
+    assert validate(Plan(res.raw)) == []
+    assert all(abs(v - m) < 1 for _, v, m in res.checks)
+
+
+def test_party_wall_moves_linked_faces(raw):
+    res = apply(raw, rows(M24=5180, M25=5190))
+    r = res.raw
+    assert get(r, "W_party:path.0.0") == get(r, "W_party:path.1.0") == 5185
+    assert get(r, "W_front:path.1.0") == 5385  # outer face of the party wall
+    assert get(r, "W_stair:path.2.0") == 5185
+    assert max(p[0] for p in get(r, "R_hall:polygon")) == 5185
+    assert get(r, "W_entree:path.0.0") == 2990  # not measured → unchanged
+    assert validate(Plan(r)) == []  # 1985 cross-check is skipped once measured
+
+
+def test_chain_hall_width_after_party_and_thickness(raw):
+    res = apply(raw, rows(M24=5185, M07=2100, M09=100))
+    r = res.raw
+    ex, et = get(r, "W_entree:path.0.0"), get(r, "W_entree:thickness")
+    assert et == 100
+    assert ex + et + 2100 == 5185
+    assert get(r, "W_entree:path.1.0") == ex
+    hall_face_pts = [p for p in get(r, "R_hall:polygon") if p[0] < 3500 and p[1] > 1400]
+    assert all(p[0] == ex + et for p in hall_face_pts)
+    assert get(r, "W_mk:path.2.0") == ex + et
+
+
+def test_end_wall_thickness_from_pier(raw):
+    res = apply(raw, rows(M30=230, M52=640))
+    r = res.raw
+    assert get(r, "W_left:thickness") == 410
+    assert get(r, "W_front:path.0.0") == -410
+    assert get(r, "X_berging_kitchen:path.1.0") == -410
+    assert [-410, 7674] in get(r, "R_kitchen_dining:polygon")
+
+
+def test_kitchen_trilateration_recovers_corners(raw):
+    r0 = copy.deepcopy(raw)
+    A = kitchen_anchor(r0)
+    pts = [list(p) for p in get(r0, "X_rear_kitchen:path")]
+    target = copy.deepcopy(pts)
+    target[4] = [pts[4][0] + 40, pts[4][1] - 30]
+    target[3] = [pts[3][0] - 25, pts[3][1] + 50]
+    target[0] = [pts[0][0] + 60, pts[0][1] - 40]
+    vals = {}
+    n = 78
+    for idx in (4, 3, 2, 1, 0):
+        vals[f"M{n}"] = math.dist(target[idx + 1], target[idx])
+        vals[f"M{n + 1}"] = math.dist(A, target[idx])
+        n += 2
+    res = apply(raw, rows(**vals))
+    got = get(res.raw, "X_rear_kitchen:path")
+    for idx in (4, 3, 2, 1):
+        assert math.dist(got[idx], target[idx]) <= 2, idx
+    # P0 is also refitted onto the slanted wall line only if storage widths are given; here it stays the trilaterated point
+    assert math.dist(got[0], target[0]) <= 2
+    poly = get(res.raw, "R_kitchen_dining:polygon")
+    assert any(math.dist(p, target[3]) <= 2 for p in poly)
+
+
+def test_kitchen_inconsistent_readings_raise(raw):
+    with pytest.raises(MeasurementError):
+        apply(raw, rows(M78=100, M79=8000))
+
+
+def test_slant_wall_fit_and_thickness(raw):
+    """Synthetic straight slanted wall at 9° → widths + outside width reproduce it."""
+    r0 = raw
+    xe = -get(r0, "W_left:thickness")
+    yF, yP = get(r0, "X_berging_front:path.0.1"), get(r0, "X_berging_kitchen:path.0.1")
+    yK = yP + get(r0, "X_berging_kitchen:thickness")
+    ys = yF - get(r0, "X_berging_front:thickness")
+    b = -math.tan(math.radians(9))
+    a = -1950 - b * yF  # inner face passes through (-1950, yF)
+
+    def line(y):
+        return a + b * y
+
+    t = 320
+    out = xe - (line(ys) - t / math.cos(math.atan(b)))
+    res = apply(raw, rows(M95=xe - line(yF), M96=xe - line(yP), M92=xe - line(yK), M02=out))
+    r = res.raw
+    (x1, y1), (x2, y2) = get(r, "X_slant:path")
+    assert y1 == pytest.approx(yF - 320, abs=1) and x1 == pytest.approx(line(y1), abs=1)  # overhang kept
+    assert x2 == pytest.approx(line(y2), abs=1)
+    p0 = get(r, "X_rear_kitchen:path.0")
+    assert p0[0] == pytest.approx(line(p0[1]), abs=1) and y2 - p0[1] == 310
+    assert get(r, "X_slant:thickness") == pytest.approx(t, abs=2)
+    assert get(r, "X_berging_front:path.1.0") == pytest.approx(line(yF), abs=1)
+    assert validate(Plan(r)) == []
+    assert SlantWall.current_line(r)[1] == pytest.approx(b, abs=1e-3)
+
+
+def test_circle_intersection_picks_nearest():
+    p = circle_intersection((0, 0), 5, (8, 0), 5, near=(4, 2))
+    assert p == pytest.approx((4, 3))
+    p = circle_intersection((0, 0), 5, (8, 0), 5, near=(4, -2))
+    assert p == pytest.approx((4, -3))
+
+
+def test_idempotent(raw):
+    vals = rows(M24=5185, M26=8390, M07=2120, M53=5560, M70=3000, M71=700)
+    once = apply(raw, vals).raw
+    twice = apply(once, vals)
+    assert twice.changes == {}
+    assert twice.raw["walls"] == once["walls"] and twice.raw["rooms"] == once["rooms"]
+
+
+def test_traceability_and_confidence(raw):
+    res = apply(raw, rows(M24=5185, M25=5195))
+    party = next(w for w in res.raw["walls"] if w["id"] == "W_party")
+    assert party["measured_by"] == {"M24": "2027-03-14", "M25": "2027-03-14"}
+    assert party["source"].endswith("| site: M24 2027-03-14, M25 2027-03-14")
+    # W_party's path end also depends on the rear-facade depth (M26/M27) → only partly measured
+    assert party["confidence"] == "original_drawing"
+    assert "W_party" in res.partial
+    log = {e["id"]: e for e in res.raw["meta"]["measurement_log"]}
+    assert log["M24"]["fields"]["W_party:path.0.0"] == [5200, 5190]
+
+    full = apply(res.raw, rows(M24=5185, M25=5195, M26=8400))
+    party = next(w for w in full.raw["walls"] if w["id"] == "W_party")
+    assert party["confidence"] == "measured_on_site"
+    assert party["confidence_before_site"] == "original_drawing"
+    door = apply(raw, rows(M13=110, M14=730)).raw
+    o = next(o for o in door["openings"] if o["id"] == "O_toilet")
+    assert o["y_range"] == [110, 840] and o["confidence"] == "funda_indicative"  # height (M?) not yet measured
+
+
+def test_coverage_includes_everything_with_geometry(raw):
+    cov = coverage(raw)
+    for lst in ("walls", "rooms", "openings"):
+        for el in raw[lst]:
+            assert el["id"] in cov, el["id"]
+
+
+def test_check_residual_reported(raw):
+    res = apply(raw, rows(M28=9900))
+    ((rid, v, m),) = res.checks
+    assert rid == "M28" and v - m == pytest.approx(9900 - math.hypot(5200, 8400))
+    assert res.changes == {}
+
+
+def test_new_fields_and_fixtures(raw):
+    res = apply(raw, rows(M51=-15, M17=300, M18=1800, M19=600, M20=500, M22=14, M48=2800, M49=80, M50=110))
+    r = res.raw
+    assert r["levels"]["extension_floor_offset"] == -15
+    hatch = next(f for f in r["fixtures"] if f["id"] == "F_hatch")
+    assert hatch["polygon"][1] == [4900, 1800] and hatch["confidence"] == "measured_on_site"
+    assert next(f for f in r["fixtures"] if f["id"] == "F_stair")["risers"] == 14
+    assert validate(Plan(r)) == []
+
+
+def test_csv_template_and_read(tmp_path, raw):
+    p = tmp_path / "m.csv"
+    assert write_template(p, raw)
+    assert not write_template(p, raw)  # never overwrite entered values by accident
+    text = p.read_text().splitlines()
+    assert text[0] == "id,description,value_mm,measured_on,note"
+    assert len(text) == len(READINGS) + 2
+    lines = [text[0], "M24,x,5185,2027-03-14,ok", "M25,x,,,", "N01,radiator,600,2027-03-14,living front wall"]
+    p.write_text("\n".join(lines))
+    readings, notes = read_csv(p)
+    assert set(readings) == {"M24"} and readings["M24"].value == 5185
+    assert notes[0].note == "living front wall"
+    res = apply(raw, readings, notes)
+    assert res.raw["meta"]["site_notes"][0]["id"] == "N01"
+    p.write_text("\n".join([text[0], "M999,x,1,,"]))
+    with pytest.raises(MeasurementError):
+        read_csv(p)
+
+
+def test_suspicious_reading_warns(raw):
+    res = apply(raw, rows(M26=8900))
+    assert any("M26" in w for w in res.warnings)

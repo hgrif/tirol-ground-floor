@@ -128,6 +128,13 @@ below `funda_indicative` for positions and is used where Funda has nothing.
 
 ## 6. Site measurements and open questions
 
-All open questions, owner answers (Q&A log) and site measurements are tracked in one place:
-**[`validation_todo.md`](validation_todo.md)**. Enter measured values in `plan.json` with `"confidence": "measured_on_site"`
-and the date, tick the item there, then run `uv run tirol all`.
+- **How to measure:** [`docs/measurement_plan.md`](measurement_plan.md) — 108 tape readings (M01…) in walking order over 6 zones,
+  priorities A (geometry) / B (details), each with the model's current value, why it matters and tips (diagonals/triangulation
+  for the slanted wall and kitchen facets, floor-level step, L-shaped cupboard leg, optional LiDAR cross-check).
+  Printable A4 sheets: [`docs/measurement_sheets/measurement_sheets.pdf`](measurement_sheets/measurement_sheets.pdf).
+- **Entering readings:** fill `model/measurements.csv`, then `uv run tirol apply-measurements` (`--dry-run` first). It sets
+  `confidence: measured_on_site`, records the IDs in `measured_by` / `source` / `meta.measurement_log`, and re-validates.
+  Mapping ID → fields: [`docs/measurement_mapping.md`](measurement_mapping.md). Regenerate tables/sheets/mapping after
+  changing plan.json or the registry: `uv run tirol measure-docs`.
+- **Tracking open questions and answers:** [`validation_todo.md`](validation_todo.md) is the single tracker (Q&A log,
+  open questions, which measurements are done). Tick items there after applying readings.
