@@ -47,6 +47,7 @@ def _i(key, name, cat, w, d, h, **kw) -> LibraryItem:
     return LibraryItem(key, name, cat, w, d, h, **kw)
 
 
+# fmt: off
 _ITEMS = [
     # --- kitchen (runs are resizable; place sink/hob/fridge positions as `features`) ---------------------------
     _i("kitchen_run", "Kitchen base run (worktop)", "kitchen", 2400, 620, 900, clearance={"front": 900},
@@ -137,6 +138,7 @@ _ITEMS = [
     _i("ufh_manifold", "Underfloor-heating manifold (verdeler) in cabinet", "technical", 700, 150, 700, z0=300,
        clearance={"front": 500}, note="Wall-mounted; central position keeps loop lengths short."),
 ]
+# fmt: on
 
 LIBRARY: dict[str, LibraryItem] = {it.key: it for it in _ITEMS}
 

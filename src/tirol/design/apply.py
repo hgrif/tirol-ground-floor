@@ -203,6 +203,15 @@ def apply_variant(variant: Variant, base: Plan | None = None) -> AppliedVariant:
         raw["rooms"].append(d)
         av.added_rooms.append(d)
 
+    rooms_by_id = {r["id"]: r for r in raw["rooms"]}
+    for m in variant.rooms_modify:
+        if m.id not in rooms_by_id:
+            raise KeyError(f"{variant.name}: cannot modify unknown room {m.id}")
+        r = rooms_by_id[m.id]
+        for k, val in m.model_dump(exclude_none=True, exclude={"id"}).items():
+            r[k] = [list(p) for p in val] if k == "polygon" else val
+        r["modified_by_variant"] = True
+
     # items
     for spec in variant.items:
         lib = get(spec.type)
@@ -255,10 +264,13 @@ def variant_geometry(av: AppliedVariant) -> dict:
             "d": it.d,
             "z0": it.z0,
             "h": it.h,
+            "features": {k: [round(x, 1), round(y, 1)] for k, (x, y) in it.feature_points().items()},
         }
         for it in av.items
     ]
     geo["variant"] = {"name": av.name, "title": av.variant.title, "status": av.variant.status}
+    if av.variant.camera:
+        geo["variant"]["camera"] = av.variant.camera.model_dump()
     return geo
 
 
