@@ -45,7 +45,7 @@ Point = tuple[float, float]
 
 
 class _Strict(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
 
 class WallSpec(_Strict):
@@ -114,6 +114,17 @@ class RoomSpec(_Strict):
     note: str = ""
 
 
+class RoomModify(_Strict):
+    """Change fields of an existing room (by id), e.g. give it a zone. Only the given fields change."""
+
+    id: str
+    name_en: str | None = None
+    zone: Zone | None = None
+    polygon: list[Point] | None = None
+    ceiling_height: float | None = None
+    note: str | None = None
+
+
 class Feature(_Strict):
     """A point of use inside a resizable item (sink/hob/fridge in a kitchen run or island), measured as the
     offset (mm) of its centre from the item's local left end (local -x edge)."""
@@ -147,7 +158,16 @@ class FloorBuildup(_Strict):
     note: str = ""
 
 
+class CameraSpec(_Strict):
+    """Eye-level camera for the Blender render (mm). Default: chosen by the Blender script."""
+
+    location: tuple[float, float, float]
+    target: tuple[float, float, float]
+    lens: float = 18
+
+
 class Variant(_Strict):
+    schema_ref: str | None = Field(default=None, alias="$schema")  # editor hint, e.g. "variant.schema.json"
     name: str
     title: str
     status: VariantStatus
@@ -164,8 +184,10 @@ class Variant(_Strict):
     openings_modify: list[OpeningModify] = []
     rooms_remove: list[str] = []
     rooms_add: list[RoomSpec] = []
+    rooms_modify: list[RoomModify] = []
     items: list[ItemSpec] = []
     floor_buildup: FloorBuildup = FloorBuildup()
+    camera: CameraSpec | None = None
 
     @model_validator(mode="after")
     def _status_label(self) -> Variant:

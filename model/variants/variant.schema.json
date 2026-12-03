@@ -1,5 +1,56 @@
 {
  "$defs": {
+  "CameraSpec": {
+   "additionalProperties": false,
+   "description": "Eye-level camera for the Blender render (mm). Default: chosen by the Blender script.",
+   "properties": {
+    "location": {
+     "maxItems": 3,
+     "minItems": 3,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Location",
+     "type": "array"
+    },
+    "target": {
+     "maxItems": 3,
+     "minItems": 3,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Target",
+     "type": "array"
+    },
+    "lens": {
+     "default": 18,
+     "title": "Lens",
+     "type": "number"
+    }
+   },
+   "required": [
+    "location",
+    "target"
+   ],
+   "title": "CameraSpec",
+   "type": "object"
+  },
   "Feature": {
    "additionalProperties": false,
    "description": "A point of use inside a resizable item (sink/hob/fridge in a kitchen run or island), measured as the\noffset (mm) of its centre from the item's local left end (local -x edge).",
@@ -416,6 +467,111 @@
    "title": "OpeningSpec",
    "type": "object"
   },
+  "RoomModify": {
+   "additionalProperties": false,
+   "description": "Change fields of an existing room (by id), e.g. give it a zone. Only the given fields change.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name_en": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Name En"
+    },
+    "zone": {
+     "anyOf": [
+      {
+       "enum": [
+        "living",
+        "kitchen",
+        "dining",
+        "kitchen_dining",
+        "bathroom",
+        "wc",
+        "utility",
+        "storage",
+        "hall",
+        "circulation",
+        "stair",
+        "study",
+        "bedroom",
+        "technical",
+        "other"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Zone"
+    },
+    "polygon": {
+     "anyOf": [
+      {
+       "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Polygon"
+    },
+    "ceiling_height": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Ceiling Height"
+    },
+    "note": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Note"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "title": "RoomModify",
+   "type": "object"
+  },
   "RoomSpec": {
    "additionalProperties": false,
    "properties": {
@@ -609,6 +765,18 @@
  },
  "additionalProperties": false,
  "properties": {
+  "$schema": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "$Schema"
+  },
   "name": {
    "title": "Name",
    "type": "string"
@@ -720,6 +888,14 @@
    "title": "Rooms Add",
    "type": "array"
   },
+  "rooms_modify": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/RoomModify"
+   },
+   "title": "Rooms Modify",
+   "type": "array"
+  },
   "items": {
    "default": [],
    "items": {
@@ -737,6 +913,17 @@
     "finish_mm": 10.0,
     "note": ""
    }
+  },
+  "camera": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/CameraSpec"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
   }
  },
  "required": [

@@ -29,7 +29,17 @@ uv run tirol validate
 uv run pytest -q
 uv run python -m tirol.funda   # re-extract polygons from the Funda plan
 uv run python scripts/blender/run.py   # build .blend/.glb + renders (needs Blender)
+uv run tirol check-variant <name>      # design variant: apply + checks -> model/derived/variants/<name>/report.md
+uv run tirol render-variant <name>     # + geometry.json, plan.png, plan_compare.png
+uv run tirol variant-all               # all variants in model/variants/
+uv run python scripts/blender/run.py --variant <name>   # Blender top/bird's-eye/eye-level renders of a variant
 ```
+
+## Design variants
+`model/variants/<name>.json` = base plan.json + changes as data (walls/openings/rooms removed/added/modified,
+furniture from `src/tirol/design/library.py`). Format: `src/tirol/design/model.py`; checks: `checks*.py`.
+Sketch → variant workflow: `docs/design_workflow.md` (read intent from sketches, never dimensions).
+`example_*` variants are illustrations derived from documented constraints, not the owner's design.
 
 ## Key facts
 - Original house: inner 5200 × 8400 mm, facades 250, party wall 200, floor-to-floor 2700 (1985 drawing, p.16/p.15).

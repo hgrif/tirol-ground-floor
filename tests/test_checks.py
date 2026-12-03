@@ -1,0 +1,185 @@
+"""Design checks against the real base plan with small hand-built variants."""
+
+from __future__ import annotations
+
+from tirol.design.apply import apply_variant
+from tirol.design.checks import Report, check_variant
+from tirol.design.model import Variant
+
+
+def run(**changes) -> Report:
+    v = Variant.model_validate({"name": "t", "title": "test", "status": "draft", **changes})
+    return check_variant(apply_variant(v))
+
+
+def has(report: Report, check: str, severity: str, *ids: str, text: str = "") -> bool:
+    return any(
+        f.check == check and f.severity == severity and set(ids) <= set(f.ids) and text in f.message
+        for f in report.findings
+    )
+
+
+# --- a kitchen in the extension: run against X_right (front faces -x), island facing it, fridge at the rear ------
+KITCHEN = [
+    {"id": "run", "type": "kitchen_run", "x": 4870, "y": 9750, "rotation": 270, "w": 2100,
+     "features": [{"role": "sink", "offset": 400}, {"role": "dishwasher", "offset": 1000}]},
+    {"id": "island", "type": "kitchen_island", "x": 2860, "y": 9700, "rotation": 90, "w": 2000,
+     "features": [{"role": "hob", "offset": 1000}]},
+    {"id": "fridge", "type": "fridge_tall", "x": 1000, "y": 10510, "rotation": 0},
+]  # fmt: skip
+
+
+def test_no_changes_no_errors():
+    r = run()
+    assert r.ok, r.to_text()
+    assert not [f for f in r.findings if f.severity == "warning"], r.to_text()
+    routes = r.metrics["routes_mm"]
+    assert {"living", "stair foot F_stair", "garden door O_dining_doors"} <= routes.keys()
+    assert all(w >= 900 for w in routes.values())
+    assert r.metrics["sanitary_rooms"]["R_toilet"]["kind"] == "wc"
+    assert 85 < r.metrics["total_room_area_m2"] < 100
+    text = r.to_text()
+    assert "0 errors" in text and "## Walkway widths" in text and "## Metrics" in text
+
+
+def test_sofa_in_party_wall_is_error():
+    r = run(items=[{"id": "sofa", "type": "sofa_3", "x": 5150, "y": 6500, "rotation": 270}])
+    assert not r.ok
+    assert has(r, "items", "error", "sofa", "W_party")
+    finding = next(f for f in r.findings if f.check == "items" and "sofa" in f.ids)
+    assert finding.where == (5150, 6500)
+
+
+def test_item_overlap_and_ceiling():
+    r = run(items=[
+        {"id": "pax", "type": "wardrobe", "x": -1000, "y": 3000, "rotation": 90, "h": 2360},
+        {"id": "a1", "type": "armchair", "x": 1000, "y": 4000},
+        {"id": "a2", "type": "armchair", "x": 1400, "y": 4000},
+    ])  # fmt: skip
+    assert has(r, "items", "error", "pax", text="ceiling")
+    assert has(r, "items", "error", "a1", "a2", text="hard bodies overlap")
+
+
+def test_soft_items_and_rug_may_overlap():
+    r = run(items=[
+        {"id": "rug", "type": "rug", "x": 1500, "y": 5000},
+        {"id": "table", "type": "coffee_table", "x": 1500, "y": 5000},
+        {"id": "sofa", "type": "sofa_3", "x": 1500, "y": 6500, "rotation": 180},
+    ])  # fmt: skip
+    assert r.ok, r.to_text()
+    assert not any(f.check == "items" for f in r.findings)
+
+
+def test_clearance_blocked_is_warning():
+    r = run(items=[
+        {"id": "tv", "type": "tv_unit", "x": 1500, "y": 7000, "rotation": 0},
+        {"id": "chair", "type": "armchair", "x": 1500, "y": 6300},
+    ])  # fmt: skip
+    assert has(r, "clearances", "warning", "tv", "chair", text="blocked")
+
+
+def test_toilet_far_from_stack_warns_and_reports_distance():
+    r = run(items=[{"id": "wc", "type": "toilet_floor", "x": -2000, "y": 9500, "rotation": 90}])
+    assert has(r, "soil_stack", "warning", "wc")
+    row = next(d for d in r.metrics["drains"] if d["id"] == "wc")
+    assert row["manhattan_mm"] > row["euclid_mm"] > 4000
+    assert row["pipe_mm"] == 110
+    assert has(r, "soil_stack", "info", text="systeemvloer")
+
+
+def test_toilet_near_stack_is_info():
+    r = run(items=[{"id": "wc", "type": "toilet_wall_hung", "x": 3300, "y": 270, "rotation": 180}])
+    assert has(r, "soil_stack", "info", "wc")
+    assert not has(r, "soil_stack", "warning", "wc")
+
+
+def test_removing_party_wall_is_structural_error():
+    r = run(walls_remove=["W_party"])
+    assert has(r, "structure", "error", "W_party", text="structural engineer")
+
+
+def test_removing_rear_wall_and_pier_opening_warn():
+    r = run(walls_remove=["W_rear_orig"])
+    assert has(r, "structure", "warning", "W_rear_orig", text="pier + lintels")
+    assert has(r, "geometry", "info", text="openings removed with their wall")
+    r2 = run(openings_modify=[{"id": "O_rear_1", "x_range": [220, 3000]}])
+    assert has(r2, "structure", "warning", "O_rear_1", "W_rear_orig", text="pier")
+
+
+def test_opening_in_party_wall_is_error():
+    r = run(openings_add=[{"id": "O_new", "wall": "W_party", "kind": "door", "y_range": [6000, 6900]}])
+    assert has(r, "structure", "error", "O_new", "W_party")
+    assert has(r, "door_swings", "info", "O_new", text="swing not specified")
+
+
+def test_kitchen_triangle_and_island():
+    r = run(items=KITCHEN)
+    wt = r.metrics["work_triangle"]
+    assert set(wt) == {"sink-hob", "hob-fridge", "fridge-sink", "sum"}
+    assert 2000 < wt["sink-hob"] < 2200
+    assert wt["fridge-sink"] > 2700
+    assert has(r, "kitchen", "warning", text="work triangle outside guidance")
+    assert has(r, "kitchen", "warning", "island", text="crosses")
+    # 1200 between the run front (x 4560) and the island front (x 3860) -> no warning, only info
+    assert has(r, "kitchen", "info", "island", "run", text="1200 mm")
+    assert r.metrics["counter_length_mm"] == 4100
+    drains = {(d["id"], d["role"]) for d in r.metrics["drains"]}
+    assert {("run", "sink"), ("run", "dishwasher")} <= drains
+
+
+def test_island_too_close_is_error():
+    items = [dict(KITCHEN[0]), dict(KITCHEN[1], x=2860 + 400)]
+    r = run(items=items)
+    assert has(r, "kitchen", "error", "island", "run")
+
+
+def test_hob_landing_and_prep_space():
+    r = run(items=[{"id": "run", "type": "kitchen_run", "x": 4870, "y": 9750, "rotation": 270, "w": 2100,
+                    "features": [{"role": "hob", "offset": 350}, {"role": "sink", "offset": 1100}]}])  # fmt: skip
+    assert has(r, "kitchen", "warning", "run", text="landing")
+    assert has(r, "kitchen", "warning", "run", text="prep space")
+    assert has(r, "kitchen", "warning", "run", text="counter length")
+
+
+def test_door_swing_blocked_by_item():
+    r = run(
+        openings_modify=[{"id": "O_living_hall", "swing": {"into": "left", "hinge": "start"}}],
+        items=[{"id": "chair", "type": "armchair", "x": 2500, "y": 1800, "rotation": 90}],
+    )
+    assert has(r, "door_swings", "error", "O_living_hall", "chair")
+    r2 = run(openings_modify=[{"id": "O_living_hall", "swing": {"into": "right", "hinge": "start"}}])
+    assert not any(f.check == "door_swings" and f.severity != "info" for f in r2.findings), r2.to_text()
+
+
+def test_narrow_hall_route_warning():
+    r = run(items=[{"id": "shelf", "type": "shelving", "x": 5000, "y": 1200, "rotation": 270}])
+    assert 800 <= r.metrics["routes_mm"]["living"] < 900
+    assert has(r, "walkways", "warning", "O_front_door", text="living")
+
+
+def test_blocked_route_is_error():
+    r = run(items=[{"id": "shelf", "type": "wardrobe", "x": 4600, "y": 1200, "w": 1200}])
+    assert has(r, "walkways", "error", "O_front_door")
+
+
+def test_small_wc_is_error():
+    r = run(
+        rooms_remove=["R_toilet"],
+        rooms_add=[{"id": "R_wc", "name_en": "WC", "zone": "wc", "polygon": [[2643, 0], [3443, 0], [3443, 940],
+                                                                           [2643, 940]]}],
+        items=[{"id": "wc", "type": "toilet_wall_hung", "x": 3043, "y": 270, "rotation": 180}],
+    )  # fmt: skip
+    assert has(r, "sanitary", "error", "R_wc", text="Bouwbesluit")
+    assert has(r, "sanitary", "info", "R_wc", text="turning circle")
+
+
+def test_floor_buildup_headroom_and_riser():
+    r = run(floor_buildup={"system": "new_screed", "added_height_mm": 60})
+    assert has(r, "floor", "warning", "R_kitchen_dining", text="clear height")
+    assert has(r, "floor", "warning", "F_stair", text="first riser")
+    assert r.metrics["clear_height_mm"]["R_living"] == 2390
+
+
+def test_wet_item_against_party_wall_note():
+    r = run(items=[{"id": "wm", "type": "washing_machine", "x": 4880, "y": 7000, "rotation": 270}])
+    assert has(r, "structure", "info", "wm", "W_party", text="no pipe chases")
