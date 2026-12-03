@@ -10,7 +10,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 0 | Project setup, conversions, knowledge base, current-situation model | ✅ done | `main` |
 | 1 | Site measurements (tape measure, optional iPhone LiDAR) | 🟡 in progress (M01, M04–M08 applied 2026-12-03) | `docs/measurement_plan.md` (M01–M108), A4 sheets in `docs/measurement_sheets/`, `model/measurements.csv` → `uv run tirol apply-measurements`; tracker `docs/validation_todo.md` |
 | 2 | Extension (1995) drawings → `plan.json` | ✅ done (v0.2) | `docs/knowledge/extension_documents.md`, `src/tirol/extension_drawing.py`; open items in `docs/validation_todo.md` |
-| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I–III done, IV waiting | `model/variants/` (optie_1–3 + 3 examples), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `model/derived/variants/` |
+| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I–III done, IV waiting | `model/variants/` (optie_1–3), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `model/derived/variants/` |
 | 4 | Structural engineer questions | ⬜ not started | — |
 | 5 | Style profile + furnishing + visualisation | 🟡 in progress (Phase 1 pipeline + starter renders for optie_1–3 done; Phase 2 awaiting photos in `data/inspiratie/`) | `src/tirol/style/`, `model/styles/`, `scripts/blender/{materials,furniture}.py`, `docs/style_workflow.md`, `model/derived/variants/compare_warm_minimal_playful*.png` |
 | 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | 🟡 CAD pipeline ready (`tirol cad` / `tirol render-all`) | `docs/tools/cad.md`, `src/tirol/cad/`, `scripts/cad/build_freecad.py` |

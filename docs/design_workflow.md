@@ -9,14 +9,6 @@ The rule from the research (docs/research/): **AI reads intent from a sketch, it
 dimension comes from `plan.json` (wall/room ids and coordinates) and from the library (item sizes and
 clearances). Positions are computed in code, then validated and rendered.
 
-Worked examples (status `example`, not the owner's design):
-
-| Variant | Idea |
-|---|---|
-| `example_a_kitchen_in_extension` | Kitchen (tall units + run on the slanted wall + island) in the extension, dining at the garden doors, living in the whole house, storage = utility |
-| `example_b_wet_room_near_stack` | Wet room behind the pipe shaft (toilet 0.35 m from the stack), hall door moved, kitchen run without island in the extension |
-| `example_c_kitchen_front_living_rear` | L-kitchen at the front near stack/sewer, living in the extension, storage split into bathroom + utility (long drain run) |
-
 ## 1. The sketch photo
 
 - Put it in `data/schetsen/` as `YYYY-MM-DD_<topic>[_n].jpg` (see `data/schetsen/README.md`). Top-down, whole
@@ -43,11 +35,11 @@ variant.
 
 ## 3. Build the variant (step by step)
 
-1. Copy the closest example (or the minimal template below) to `model/variants/<name>.json`; `name` must equal
+1. Copy the closest existing variant (or the minimal template below) to `model/variants/<name>.json`; `name` must equal
    the file name.
 2. Set `status: "owner_sketch"` (or `"draft"` for your own exploration) and `source_sketch:
-   "data/schetsen/<file>"`. Only worked examples use `status: "example"`, and their title must contain
-   "EXAMPLE" (the validator enforces it).
+   "data/schetsen/<file>"`. (`status: "example"` is reserved for illustrations,
+   whose title must contain "EXAMPLE"; the validator enforces it. There are none at the moment.)
 3. List removals by id: `walls_remove`, `openings_remove`, `rooms_remove`. Removing a wall removes its openings.
 4. List additions: `walls_add` (face `path` + `thickness` + `grow` side, like plan.json), `openings_add` (on a
    wall id, positioned with `x_range` / `y_range` on an axis-aligned segment, or `segment` index), with a
