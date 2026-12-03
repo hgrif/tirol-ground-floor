@@ -1,0 +1,270 @@
+"""Apply a variant to the base plan: produce a new `Plan` plus placed items and a change log.
+
+    av = apply_variant(load_variant("example_a_open_kitchen"))
+    av.plan            # Plan with walls/openings/rooms changed (same dict shape as plan.json)
+    av.items           # PlacedItem: library spec + shapely footprint + clearance zones
+    av.removed_walls   # base wall dicts that were removed (for highlighting)
+
+The base plan.json is never modified.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import math
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from shapely import affinity
+from shapely.geometry import Point as ShpPoint
+from shapely.geometry import Polygon, box
+
+from tirol.design.library import LibraryItem, get
+from tirol.design.model import ItemSpec, Variant
+from tirol.plan import ROOT, Plan, room_polygon, wall_solid
+
+VARIANTS_DIR = ROOT / "model/variants"
+VARIANTS_DERIVED = ROOT / "model/derived/variants"
+SIDES = ("front", "back", "left", "right")
+
+
+@dataclass
+class PlacedItem:
+    spec: ItemSpec
+    lib: LibraryItem
+    w: float
+    d: float
+    h: float
+    footprint: Polygon
+    clearances: dict[str, Polygon]  # side -> free-floor zone
+    room: str | None
+
+    @property
+    def id(self) -> str:
+        return self.spec.id
+
+    @property
+    def z0(self) -> float:
+        return self.lib.z0
+
+    def local_to_world(self, lx: float, ly: float) -> tuple[float, float]:
+        """Item-frame point (origin = centre, front at -y) to plan coordinates."""
+        a = math.radians(self.spec.rotation)
+        return (
+            self.spec.x + lx * math.cos(a) - ly * math.sin(a),
+            self.spec.y + lx * math.sin(a) + ly * math.cos(a),
+        )
+
+    def feature_points(self) -> dict[str, tuple[float, float]]:
+        """World position of each role (sink/hob/fridge/...): features of a run, or the item itself."""
+        pts = {f.role: self.local_to_world(f.offset - self.w / 2, 0) for f in self.spec.features}
+        if self.lib.role and self.lib.role not in pts:
+            pts[self.lib.role] = (self.spec.x, self.spec.y)
+        return pts
+
+    def front_direction(self) -> tuple[float, float]:
+        a = math.radians(self.spec.rotation)
+        return (math.sin(a), -math.cos(a))
+
+
+@dataclass
+class AppliedVariant:
+    variant: Variant
+    base: Plan
+    plan: Plan
+    items: list[PlacedItem]
+    removed_walls: list[dict] = field(default_factory=list)
+    added_walls: list[dict] = field(default_factory=list)
+    removed_openings: list[dict] = field(default_factory=list)
+    added_openings: list[dict] = field(default_factory=list)
+    modified_openings: list[dict] = field(default_factory=list)
+    removed_rooms: list[dict] = field(default_factory=list)
+    added_rooms: list[dict] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+
+    @property
+    def name(self) -> str:
+        return self.variant.name
+
+
+def variant_path(name_or_path: str | Path) -> Path:
+    p = Path(name_or_path)
+    if p.suffix == ".json" and p.exists():
+        return p
+    return VARIANTS_DIR / f"{p.stem}.json"
+
+
+def load_variant(name_or_path: str | Path) -> Variant:
+    path = variant_path(name_or_path)
+    if not path.exists():
+        raise FileNotFoundError(f"variant not found: {path}")
+    v = Variant.model_validate_json(path.read_text())
+    if v.name != path.stem:
+        raise ValueError(f"variant name {v.name!r} must equal its file name {path.stem!r}")
+    return v
+
+
+def list_variants() -> list[str]:
+    return sorted(p.stem for p in VARIANTS_DIR.glob("*.json") if not p.name.endswith(".schema.json"))
+
+
+def item_geometry(spec: ItemSpec, lib: LibraryItem) -> tuple[float, float, float, Polygon, dict[str, Polygon]]:
+    w = spec.w if spec.w is not None else lib.w
+    d = spec.d if spec.d is not None else lib.d
+    h = spec.h if spec.h is not None else lib.h
+    if (spec.w is not None and spec.w != lib.w or spec.d is not None and spec.d != lib.d) and not lib.resizable:
+        raise ValueError(f"item {spec.id}: {lib.key} is not resizable (library {lib.w}x{lib.d})")
+    if (lib.min_w and w < lib.min_w) or (lib.max_w and w > lib.max_w):
+        raise ValueError(f"item {spec.id}: width {w} outside {lib.key} range {lib.min_w}..{lib.max_w}")
+    local = {"body": box(-w / 2, -d / 2, w / 2, d / 2)}
+    for side, c in lib.clearance.items():
+        if c <= 0:
+            continue
+        local[side] = {
+            "front": box(-w / 2, -d / 2 - c, w / 2, -d / 2),
+            "back": box(-w / 2, d / 2, w / 2, d / 2 + c),
+            "left": box(-w / 2 - c, -d / 2, -w / 2, d / 2),
+            "right": box(w / 2, -d / 2, w / 2 + c, d / 2),
+        }[side]
+    world = {
+        k: affinity.translate(affinity.rotate(g, spec.rotation, origin=(0, 0)), spec.x, spec.y)
+        for k, g in local.items()
+    }
+    body = world.pop("body")
+    return w, d, h, body, world
+
+
+def _room_of(pt: ShpPoint, plan: Plan) -> str | None:
+    for r in plan.rooms:
+        if room_polygon(r).buffer(1).contains(pt):
+            return r["id"]
+    return None
+
+
+def apply_variant(variant: Variant, base: Plan | None = None) -> AppliedVariant:
+    base = base or Plan.load(ROOT / variant.base)
+    raw = copy.deepcopy(base.raw)
+    av = AppliedVariant(variant=variant, base=base, plan=Plan(raw), items=[])
+
+    def _take(collection: list[dict], ids: list[str], what: str) -> list[dict]:
+        known = {o["id"] for o in collection}
+        missing = [i for i in ids if i not in known]
+        if missing:
+            raise KeyError(f"{variant.name}: cannot remove unknown {what} {missing}")
+        removed = [o for o in collection if o["id"] in ids]
+        collection[:] = [o for o in collection if o["id"] not in ids]
+        return removed
+
+    # walls
+    av.removed_walls = _take(raw["walls"], variant.walls_remove, "wall")
+    for w in variant.walls_add:
+        d = w.model_dump()
+        d["path"] = [list(p) for p in d["path"]]
+        d["added_by_variant"] = True
+        raw["walls"].append(d)
+        av.added_walls.append(d)
+
+    # openings: removing a wall removes its openings
+    gone = {w["id"] for w in av.removed_walls}
+    orphan = [o["id"] for o in raw["openings"] if o["wall"] in gone and o["id"] not in variant.openings_remove]
+    if orphan:
+        av.notes.append(f"openings removed with their wall: {orphan}")
+    av.removed_openings = _take(raw["openings"], list(variant.openings_remove) + orphan, "opening")
+    by_id = {o["id"]: o for o in raw["openings"]}
+    for m in variant.openings_modify:
+        if m.id not in by_id:
+            raise KeyError(f"{variant.name}: cannot modify unknown opening {m.id}")
+        o = by_id[m.id]
+        before = copy.deepcopy(o)
+        for k, val in m.model_dump(exclude_none=True, exclude={"id"}).items():
+            o[k] = list(val) if isinstance(val, tuple) else val
+        o["modified_by_variant"] = True
+        av.modified_openings.append({"before": before, "after": o})
+    for op in variant.openings_add:
+        d = op.model_dump(exclude_none=True)
+        for k in ("x_range", "y_range"):
+            if k in d:
+                d[k] = list(d[k])
+        d["added_by_variant"] = True
+        raw["openings"].append(d)
+        av.added_openings.append(d)
+
+    # rooms
+    av.removed_rooms = _take(raw["rooms"], variant.rooms_remove, "room")
+    for r in variant.rooms_add:
+        d = r.model_dump()
+        d["polygon"] = [list(p) for p in d["polygon"]]
+        if d["ceiling_height"] is None:
+            c = Polygon(d["polygon"]).representative_point()
+            src = [b for b in base.rooms if room_polygon(b).buffer(1).contains(c)]
+            d["ceiling_height"] = src[0].get("ceiling_height", 2350) if src else 2350
+        d["added_by_variant"] = True
+        raw["rooms"].append(d)
+        av.added_rooms.append(d)
+
+    # items
+    for spec in variant.items:
+        lib = get(spec.type)
+        w, d, h, body, clear = item_geometry(spec, lib)
+        room = spec.room or _room_of(ShpPoint(spec.x, spec.y), av.plan)
+        av.items.append(PlacedItem(spec, lib, w, d, h, body, clear, room))
+
+    ids = [i.id for i in av.items]
+    dupes = {i for i in ids if ids.count(i) > 1}
+    if dupes:
+        raise ValueError(f"{variant.name}: duplicate item ids {sorted(dupes)}")
+    return av
+
+
+def soil_stack_point(plan: Plan) -> tuple[float, float]:
+    """Centre of the pipe shaft (W_shaft) that holds the soil/vent stack, from the base geometry."""
+    shaft = next((w for w in plan.walls if w["id"] == "W_shaft"), None)
+    if shaft is None:
+        raise KeyError("W_shaft (soil stack) not in plan")
+    c = wall_solid(shaft).centroid
+    return (round(c.x, 1), round(c.y, 1))
+
+
+def variant_geometry(av: AppliedVariant) -> dict:
+    """geometry.json for the variant (same shape as the base export) plus items and change markers."""
+    from tirol.export import export_geometry
+
+    geo = export_geometry(av.plan, out=None)
+    added_w = {w["id"] for w in av.added_walls}
+    for w in geo["walls"]:
+        w["status"] = "added" if w["id"] in added_w else "existing"
+    geo["removed_walls"] = [
+        {"id": w["id"], "polygon": [[round(x, 1), round(y, 1)] for x, y in list(wall_solid(w).exterior.coords)[:-1]],
+         "height": w["height"], "type": w["type"]}
+        for w in av.removed_walls
+    ]  # fmt: skip
+    zones = {r["id"]: r.get("zone") for r in av.plan.rooms}
+    for r in geo["rooms"]:
+        r["zone"] = zones.get(r["id"])
+    geo["items"] = [
+        {
+            "id": it.id,
+            "type": it.lib.key,
+            "name": it.spec.label or it.lib.name,
+            "category": it.lib.category,
+            "polygon": [[round(x, 1), round(y, 1)] for x, y in list(it.footprint.exterior.coords)[:-1]],
+            "center": [it.spec.x, it.spec.y],
+            "rotation_deg": it.spec.rotation,
+            "w": it.w,
+            "d": it.d,
+            "z0": it.z0,
+            "h": it.h,
+        }
+        for it in av.items
+    ]
+    geo["variant"] = {"name": av.name, "title": av.variant.title, "status": av.variant.status}
+    return geo
+
+
+def export_variant_geometry(av: AppliedVariant) -> Path:
+    out = VARIANTS_DERIVED / av.name
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / "geometry.json"
+    path.write_text(json.dumps(variant_geometry(av), indent=1))
+    return path

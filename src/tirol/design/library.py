@@ -1,0 +1,157 @@
+"""Furniture / fixture library: typical Dutch / IKEA-scale dimensions (mm) and required clearances.
+
+Clearances are free floor zones next to the item, keyed by side of the item's own frame (front = local -y, see
+`tirol.design.model`). They are design guidance, not law. Sources / rationale:
+
+- Kitchen: 600 deep base units (IKEA METOD 60 cm + ~2 cm front); worktop height 900; free floor in front of a
+  counter >= 900 (one person), >= 1200 between two runs or a run and an island (two people / open dishwasher).
+  Work triangle (sink-hob-fridge) legs 1200-2700, sum 4000-7900 (classic NKBA guidance). Landing space >= 300-400
+  each side of the hob; >= 600 prep space between sink and hob.
+- Sanitary: Bouwbesluit 2012 toilet room >= 0.85 x 1.2 m (Bbl keeps this); bathroom >= 1.6 m2 with width >= 0.8 m.
+  Common NEN 1814 / Woonkeur-style practice: free zone 600-800 deep in front of a toilet, washbasin and shower
+  entry; 700 x 900 free in front of a shower (dressing); 900 in front of a washing machine (door + basket).
+  Wheelchair (Woonkeur) zones are larger: 1500 turning circle - reported as info only.
+- Living / dining: >= 750 behind a dining chair to a wall, >= 900 to pass behind a seated person; 400-450 between
+  sofa and coffee table; 900 main walking routes (800 minimum, 1200 comfortable).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+Category = str  # kitchen | appliance | sanitary | living | dining | storage | technical | bedroom | study
+
+
+@dataclass(frozen=True)
+class LibraryItem:
+    key: str
+    name: str
+    category: Category
+    w: float  # along local x
+    d: float  # along local y (front at -y)
+    h: float
+    clearance: dict[str, float] = field(default_factory=dict)  # front/back/left/right -> mm free floor
+    z0: float = 0  # bottom (wall-hung items)
+    resizable: bool = False
+    min_w: float | None = None
+    max_w: float | None = None
+    wet: bool = False  # needs water supply
+    drain: bool = False  # needs a drain (relevant for the soil-stack distance)
+    role: str | None = None  # sink | hob | fridge | oven | dishwasher  (work triangle) for single units
+    counter: bool = False  # part of a counter run (worktop)
+    soft: bool = False  # may stand inside another item's clearance zone (rug, coffee table, chairs, stool)
+    note: str = ""
+
+
+def _i(key, name, cat, w, d, h, **kw) -> LibraryItem:
+    return LibraryItem(key, name, cat, w, d, h, **kw)
+
+
+_ITEMS = [
+    # --- kitchen (runs are resizable; place sink/hob/fridge positions as `features`) ---------------------------
+    _i("kitchen_run", "Kitchen base run (worktop)", "kitchen", 2400, 620, 900, clearance={"front": 900},
+       resizable=True, min_w=600, max_w=8000, counter=True, wet=True, drain=True,
+       note="IKEA METOD base 60 cm + front. Features: sink/hob/dishwasher offsets along the run."),
+    _i("kitchen_run_tall", "Tall kitchen units (oven/fridge columns)", "kitchen", 1200, 620, 2200,
+       clearance={"front": 900}, resizable=True, min_w=600, max_w=3600,
+       note="METOD high cabinets 60 cm wide; 2200 fits under a 2350 ceiling with a 150 filler."),
+    _i("kitchen_island", "Kitchen island", "kitchen", 2400, 1000, 900,
+       clearance={"front": 1200, "back": 1000, "left": 900, "right": 900}, resizable=True, min_w=1200,
+       max_w=3600, counter=True,
+       note="Front = working side (1200 to the opposite run). Back = seating overhang side (1000)."),
+    _i("kitchen_peninsula", "Kitchen peninsula / breakfast bar", "kitchen", 1800, 900, 900,
+       clearance={"front": 1200, "back": 900}, resizable=True, min_w=900, max_w=3000, counter=True),
+    _i("wall_cabinets", "Kitchen wall cabinets", "kitchen", 2400, 370, 800, z0=1450, resizable=True,
+       min_w=400, max_w=8000, note="Wall-hung; does not block the floor."),
+    _i("sink_unit", "Sink base unit", "kitchen", 800, 620, 900, clearance={"front": 900}, role="sink",
+       wet=True, drain=True, counter=True),
+    _i("hob_unit", "Hob base unit (induction 60/80)", "kitchen", 800, 620, 900, clearance={"front": 900},
+       role="hob", counter=True),
+    _i("dishwasher", "Dishwasher (integrated)", "appliance", 600, 620, 900, clearance={"front": 1100},
+       role="dishwasher", wet=True, drain=True, counter=True, note="Open door needs ~600 + standing room."),
+    _i("fridge_tall", "Fridge-freezer, integrated column", "appliance", 600, 620, 2000,
+       clearance={"front": 1000}, role="fridge"),
+    _i("fridge_american", "American fridge-freezer (freestanding)", "appliance", 910, 740, 1780,
+       clearance={"front": 1100}, role="fridge"),
+    _i("oven_column", "Oven / microwave column", "kitchen", 600, 620, 2200, clearance={"front": 1000},
+       role="oven"),
+    _i("bar_stool", "Bar stool", "dining", 400, 400, 750, soft=True),
+    # --- dining -----------------------------------------------------------------------------------------------
+    _i("dining_table_4", "Dining table, 4 seats", "dining", 1400, 900, 750,
+       clearance={"front": 750, "back": 750}, resizable=True, min_w=1200, max_w=1600,
+       note="Clearance = chair zone; chairs are part of the table item."),
+    _i("dining_table_6", "Dining table, 6 seats", "dining", 1800, 900, 750,
+       clearance={"front": 750, "back": 750, "left": 600, "right": 600}, resizable=True, min_w=1600,
+       max_w=2200),
+    _i("dining_table_round", "Round dining table D120 (4-5 seats)", "dining", 1200, 1200, 750,
+       clearance={"front": 750, "back": 750, "left": 750, "right": 750}),
+    _i("dining_chair", "Dining chair", "dining", 450, 500, 900, soft=True),
+    _i("bench", "Bench", "dining", 1400, 400, 450, clearance={"front": 400}, resizable=True),
+    # --- living -----------------------------------------------------------------------------------------------
+    _i("sofa_2", "Sofa, 2.5 seats", "living", 1900, 950, 800, clearance={"front": 450}),
+    _i("sofa_3", "Sofa, 3 seats", "living", 2300, 950, 800, clearance={"front": 450}),
+    _i("sofa_corner", "Corner sofa (bounding box)", "living", 2800, 1700, 800, clearance={"front": 450},
+       note="L-shape drawn as its bounding box; place the chaise towards local +x."),
+    _i("armchair", "Armchair", "living", 850, 850, 900, clearance={"front": 450}),
+    _i("coffee_table", "Coffee table", "living", 1200, 600, 420, soft=True),
+    _i("tv_unit", "TV / media unit", "living", 1800, 420, 500, clearance={"front": 600}),
+    _i("bookcase", "Bookcase (BILLY-size)", "storage", 800, 300, 2020, clearance={"front": 600}),
+    _i("sideboard", "Sideboard", "storage", 1600, 450, 800, clearance={"front": 700}),
+    _i("rug", "Rug", "living", 2000, 3000, 5, soft=True, resizable=True),
+    _i("stove", "Wood/pellet stove (if any)", "living", 600, 500, 1100, clearance={"front": 800}),
+    # --- study / bedroom (ground-floor flexibility, e.g. future bedroom) ---------------------------------------
+    _i("desk", "Desk + chair zone", "study", 1400, 700, 750, clearance={"front": 900}),
+    _i("bed_double", "Double bed 160x200", "bedroom", 1600, 2000, 500,
+       clearance={"front": 600, "left": 600, "right": 600}, note="Front = foot end."),
+    # --- storage ----------------------------------------------------------------------------------------------
+    _i("wardrobe", "Wardrobe (PAX 100x58x201)", "storage", 1000, 600, 2010, clearance={"front": 900},
+       resizable=True, min_w=500, max_w=4000, note="Use the 201 cm height: 236 cm does not fit 2.35 m ceilings."),
+    _i("coat_cabinet", "Coat / shoe cabinet (hall)", "storage", 800, 400, 2000, clearance={"front": 700},
+       resizable=True),
+    _i("shelving", "Utility shelving", "storage", 1000, 400, 2000, clearance={"front": 700}, resizable=True),
+    # --- sanitary ---------------------------------------------------------------------------------------------
+    _i("toilet_wall_hung", "Toilet, wall-hung (incl. frame)", "sanitary", 400, 540, 400,
+       clearance={"front": 600}, wet=True, drain=True,
+       note="Bouwbesluit toilet room >= 0.85 x 1.2 m; free zone >= 600 deep, ~800 wide in front."),
+    _i("toilet_floor", "Toilet, floor-standing", "sanitary", 380, 680, 780, clearance={"front": 600}, wet=True,
+       drain=True),
+    _i("washbasin", "Washbasin (wall-hung 60)", "sanitary", 600, 460, 850, clearance={"front": 700}, wet=True,
+       drain=True),
+    _i("washbasin_double", "Double washbasin unit", "sanitary", 1200, 460, 850, clearance={"front": 700},
+       wet=True, drain=True, resizable=True, min_w=1000, max_w=1600),
+    _i("hand_basin", "Hand basin (fonteintje)", "sanitary", 400, 250, 850, clearance={"front": 500}, wet=True,
+       drain=True),
+    _i("shower", "Shower (tray or tiled, glass screen)", "sanitary", 900, 900, 2000,
+       clearance={"front": 700}, wet=True, drain=True, resizable=True, min_w=800, max_w=1600,
+       note="Walk-in: >= 900 x 1200 incl. screen. 700 x 900 dressing zone in front."),
+    _i("bathtub", "Bathtub 170x75", "sanitary", 1700, 750, 600, clearance={"front": 700}, wet=True, drain=True),
+    _i("washing_machine", "Washing machine", "appliance", 600, 620, 850, clearance={"front": 900}, wet=True,
+       drain=True),
+    _i("dryer", "Tumble dryer (heat pump)", "appliance", 600, 640, 850, clearance={"front": 900}),
+    _i("washer_dryer_stack", "Washer + dryer stacked", "appliance", 600, 650, 1750, clearance={"front": 900},
+       wet=True, drain=True),
+    # --- technical --------------------------------------------------------------------------------------------
+    _i("hp_indoor_unit", "Heat-pump indoor unit / hot-water cylinder (~200 l)", "technical", 600, 700, 1850,
+       clearance={"front": 700}, wet=True, drain=True,
+       note="Typical air-water split/monobloc indoor module with integrated tank; service space in front."),
+    _i("ufh_manifold", "Underfloor-heating manifold (verdeler) in cabinet", "technical", 700, 150, 700, z0=300,
+       clearance={"front": 500}, note="Wall-mounted; central position keeps loop lengths short."),
+]
+
+LIBRARY: dict[str, LibraryItem] = {it.key: it for it in _ITEMS}
+
+
+def get(key: str) -> LibraryItem:
+    try:
+        return LIBRARY[key]
+    except KeyError:
+        raise KeyError(f"unknown library item type {key!r}; known: {sorted(LIBRARY)}") from None
+
+
+def table() -> list[dict]:
+    """Library as rows (for docs / reports)."""
+    return [
+        {"key": it.key, "name": it.name, "category": it.category, "w": it.w, "d": it.d, "h": it.h,
+         "clearance": it.clearance, "resizable": it.resizable}
+        for it in _ITEMS
+    ]  # fmt: skip

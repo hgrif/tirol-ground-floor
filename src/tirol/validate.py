@@ -9,7 +9,8 @@ from tirol.plan import Plan, room_polygon, wall_solid
 TOL_OVERLAP_M2 = 0.02  # allow tiny overlaps from face-line rounding
 
 
-def validate(plan: Plan) -> list[str]:
+def validate(plan: Plan, check_1985: bool = True) -> list[str]:
+    """Geometry sanity checks. `check_1985=False` skips the 1985 living-room cross-check (for variants)."""
     issues: list[str] = []
     ids = [w["id"] for w in plan.walls] + [r["id"] for r in plan.rooms] + [o["id"] for o in plan.openings]
     dupes = {i for i in ids if ids.count(i) > 1}
@@ -48,7 +49,10 @@ def validate(plan: Plan) -> list[str]:
             issues.append(f"opening {o['id']}: y_range {o['y_range']} outside wall span {miny:.0f}..{maxy:.0f}")
 
     # Cross-check against the 1985 drawing: inner width 5200, inner depth 8400.
-    living = room_polygon(next(r for r in plan.rooms if r["id"] == "R_living"))
+    living_room = next((r for r in plan.rooms if r["id"] == "R_living"), None)
+    if living_room is None or not check_1985:
+        return issues
+    living = room_polygon(living_room)
     minx, miny, maxx, maxy = living.bounds
     if abs((maxx - minx) - 5200) > 20:
         issues.append(f"living room width {maxx - minx:.0f} != 5200 (1985 drawing)")
