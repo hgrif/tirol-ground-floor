@@ -1845,104 +1845,69 @@
    ]
   },
   {
-   "id": "P_strip_1",
-   "type": "shelving",
-   "name": "Utility shelving",
-   "category": "storage",
-   "polygon": [
-    [
-     5170.0,
-     11247.0
-    ],
-    [
-     5170.0,
-     11647.0
-    ],
-    [
-     4270.0,
-     11647.0
-    ],
-    [
-     4270.0,
-     11247.0
-    ]
-   ],
-   "center": [
-    4720.0,
-    11447.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 900.0,
-   "d": 400,
-   "z0": 0,
-   "h": 2000,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "P_strip_2",
-   "type": "shelving",
-   "name": "Utility shelving",
-   "category": "storage",
-   "polygon": [
-    [
-     6270.0,
-     11247.0
-    ],
-    [
-     6270.0,
-     11647.0
-    ],
-    [
-     5415.0,
-     11647.0
-    ],
-    [
-     5415.0,
-     11247.0
-    ]
-   ],
-   "center": [
-    5842.5,
-    11447.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 855.0,
-   "d": 400,
-   "z0": 0,
-   "h": 2000,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "P_tall_fridge",
+   "id": "P_cab_rear",
    "type": "kitchen_run_tall",
    "name": "Tall kitchen units (oven/fridge columns)",
    "category": "kitchen",
    "polygon": [
     [
-     5650.0,
-     9327.0
+     6280.0,
+     11037.0
     ],
     [
-     6270.0,
-     9327.0
+     6280.0,
+     11657.0
     ],
     [
-     6270.0,
-     10527.0
+     4260.0,
+     11657.0
     ],
     [
-     5650.0,
-     10527.0
+     4260.0,
+     11037.0
     ]
    ],
    "center": [
-    5960.0,
-    9927.0
+    5270.0,
+    11347.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 2020.0,
+   "d": 620,
+   "z0": 0,
+   "h": 2000.0,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "P_cab_outer",
+   "type": "kitchen_run_tall",
+   "name": "Tall kitchen units (oven/fridge columns)",
+   "category": "kitchen",
+   "polygon": [
+    [
+     5660.0,
+     8627.0
+    ],
+    [
+     6280.0,
+     8627.0
+    ],
+    [
+     6280.0,
+     11037.0
+    ],
+    [
+     5660.0,
+     11037.0
+    ]
+   ],
+   "center": [
+    5970.0,
+    9832.0
    ],
    "rotation_deg": 270.0,
-   "w": 1200.0,
+   "w": 2410.0,
    "d": 620,
    "z0": 0,
    "h": 2000.0,
