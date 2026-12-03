@@ -415,7 +415,19 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
     tag = it.get("style_tag")
     accent_mat = mats.get(tag) if tag and tag in mats else None
 
-    if t in ("kitchen_run", "kitchen_peninsula", "sink_unit", "hob_unit", "dishwasher") or (
+    if t == "kitchen_counter_through_wall":
+        plinth, top = 0.10, 0.04
+        front_mat = accent_mat or mats["kitchen_island_fronts"]
+        # Working side on local -y (600 mm garden side), wall band in middle, 400 mm stool overhang on local +y
+        body_d = max(0.60, d - 0.26)
+        body_ly = -d / 2 + body_d / 2
+        f.box(0, body_ly, 0.0, w - 0.08, body_d - 0.08, plinth, mats["metal_hardware"])
+        f.box(0, body_ly, plinth, w - 0.02, body_d, h - plinth - top, front_mat, bevel=0.008)
+        _add_cabinet_seams(f, -d / 2 + 0.004, plinth, h - plinth - top, mats, w_span=w - 0.02)
+        f.box(0, 0, h - top, w, d, top, mats["kitchen_worktop"], bevel=0.008)
+        _add_kitchen_features(f, mats, h, ly_center=-d / 2 + 0.30)
+
+    elif t in ("kitchen_run", "kitchen_peninsula", "sink_unit", "hob_unit", "dishwasher") or (
         cat == "kitchen"
         and t not in ("kitchen_island", "kitchen_run_tall", "wall_cabinets", "oven_column")
         and h <= 1.0
@@ -582,11 +594,17 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         wood = accent_mat or mats["dining_wood"]
         chair_mat = mats["dining_chairs"]
         is_oval = t == "dining_table_oval" or "oval" in it.get("name", "").lower()
-        if t == "dining_table_round":
-            f.cyl(0, 0, h - 0.04, w, d, 0.04, wood, segments=36)
-            f.cyl(0, 0, 0.0, 0.18, 0.18, h - 0.04, wood, segments=24)
-            for lx, ly, yaw in [(0, -1, 0), (0, 1, 180), (-1, 0, -90), (1, 0, 90)]:
-                _dining_chair_styled(f, lx * (w / 2 + 0.14), ly * (d / 2 + 0.14), yaw, chair_mat, wood)
+        if t.startswith("dining_table_round"):
+            f.cyl(0, 0, h - 0.04, w, d, 0.04, wood, segments=40)
+            f.cyl(0, 0, 0.0, 0.22 if w >= 1.35 else 0.18, 0.22 if d >= 1.35 else 0.18, h - 0.04, wood, segments=28)
+            n_chairs = 6 if (t == "dining_table_round_d140" or w >= 1.35) else 4
+            r_chair = max(w, d) / 2 + 0.20
+            for k in range(n_chairs):
+                theta = math.radians(360.0 * k / n_chairs)
+                # Backrest is at chair local +y, so outward radial vector (cos, sin) needs yaw = theta - 90 deg
+                yaw = math.degrees(theta) - 90.0
+                cmat = mats["accent_primary"] if (n_chairs == 6 and k % 3 == 0) else chair_mat
+                _dining_chair_styled(f, r_chair * math.cos(theta), r_chair * math.sin(theta), yaw, cmat, wood)
             return
         if is_oval:
             f.cyl(0, 0, h - 0.038, w, d, 0.038, wood, segments=44)
@@ -605,13 +623,17 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
             _dining_chair_styled(f, -(w / 2 + 0.24), 0.0, 90.0, mats["accent_primary"], wood)
             _dining_chair_styled(f, (w / 2 + 0.24), 0.0, -90.0, mats["accent_primary"], wood)
 
-    elif t == "desk":
+    elif t == "dining_chair":
+        _dining_chair_styled(f, 0.0, 0.0, 0.0, accent_mat or mats["dining_chairs"], mats["dining_wood"])
+
+    elif t in ("desk", "desk_160x80"):
         wood = accent_mat or mats["dining_wood"]
         f.box(0, 0, h - 0.035, w, d, 0.035, wood, bevel=0.008)
         for sx in (-w / 2 + 0.06, w / 2 - 0.06):
             for sy in (-d / 2 + 0.06, d / 2 - 0.06):
                 f.cyl(sx, sy, 0.0, 0.035, 0.035, h - 0.035, mats["metal_hardware"], segments=12)
-        _dining_chair_styled(f, 0.0, -d / 2 - 0.18, 0.0, mats["dining_chairs"], mats["metal_hardware"])
+        if t == "desk":
+            _dining_chair_styled(f, 0.0, -d / 2 - 0.18, 0.0, mats["dining_chairs"], mats["metal_hardware"])
         # Minimal monitor / lamp touch
         f.box(0.0, d * 0.22, h, 0.52, 0.025, 0.34, mats["screen_dark"])
         f.cyl(w * 0.34, d * 0.22, h, 0.14, 0.14, 0.02, mats["accent_secondary"], segments=18)
@@ -661,7 +683,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         f.cyl(0, 0, h - 0.30, w * 0.9, d * 0.9, 0.28, accent_mat or mats["accent_secondary"], segments=28)
         f.sphere(0, 0, h - 0.24, 0.12, 0.12, 0.12, mats["bulb_glow"])
 
-    elif t == "plant":
+    elif t in ("plant", "plant_floor"):
         # Ceramic planter pot + organic clustered foliage
         pot_h = min(0.42, h * 0.30)
         pot_d = min(w, d) * 0.72
@@ -713,6 +735,18 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
     elif t in ("washbasin", "washbasin_double", "hand_basin"):
         f.box(0, 0, 0.55, w, d, 0.28, mats["dining_wood"], bevel=0.008)
         f.box(0, 0, 0.83, w, d, 0.05, mats["ceramic_white"], bevel=0.01)
+
+    elif t == "bike_parking":
+        # Minimalist bicycle silhouette (two wheels + slim frame + handlebar + saddle)
+        wheel_d = 0.66
+        wx = w * 0.31
+        for sx in (-wx, wx):
+            f.box(sx, 0.0, 0.0, wheel_d, 0.05, wheel_d, mats["metal_hardware"], bevel=0.02)
+        f.box(0.0, 0.0, wheel_d * 0.48, wx * 1.9, 0.04, 0.045, mats["accent_secondary"])
+        f.box(wx * 0.72, 0.0, wheel_d * 0.5, 0.04, 0.04, h - wheel_d * 0.52, mats["metal_hardware"])
+        f.box(wx * 0.72, 0.0, h - 0.06, 0.045, min(0.54, d * 0.9), 0.04, mats["metal_hardware"])
+        f.box(-wx * 0.25, 0.0, wheel_d * 0.5, 0.04, 0.04, 0.42, mats["metal_hardware"])
+        f.box(-wx * 0.25, 0.0, wheel_d * 0.5 + 0.42, 0.24, 0.14, 0.05, mats["dining_wood"], bevel=0.01)
 
     else:
         # Clean styled fallback block

@@ -239,6 +239,11 @@
    "fit_mode": "fit_aspect",
    "note": "Poly Haven potted_plant_02 (CC0)"
   },
+  "plant_floor": {
+   "glb": "assets/furniture/potted_plant_02.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven potted_plant_02 (CC0)"
+  },
   "tv_unit": {
    "glb": "assets/furniture/modern_wooden_cabinet.glb",
    "fit_mode": "fit_aspect",
