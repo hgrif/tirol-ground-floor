@@ -1,23 +1,24 @@
 # check-variant optie_3: OK
 
-**0 errors, 4 warnings, 18 info**
+**0 errors, 5 warnings, 18 info**
 
 ## Geometry validity
 
-- **info**: openings removed with their wall: ['O_kast_door']
+- **info**: openings removed with their wall: ['O_living_hall', 'O_stair_kast', 'O_kast_door']
 
 ## Items in rooms
 
-- **info**: K_peninsula (kitchen_peninsula) is built around W_rear_orig on purpose (0.157 m2 of wall inside it) `K_peninsula, W_rear_orig`
+- **info**: K_counter (kitchen_counter_through_wall) is built around W_rear_orig on purpose (0.247 m2 of wall inside it) `K_counter, W_rear_orig`
 
 ## Clearance zones
 
-- **warning**: L_sofa_front (sofa_2): front clearance (450 mm) 90% blocked by L_sofa_corner `L_sofa_front, L_sofa_corner`
+- **warning**: K_counter_shed (kitchen_run): front clearance (900 mm) 58% blocked by K_tall `K_counter_shed, K_tall`
+- **warning**: L_sofa_front (sofa_2): front clearance (450 mm) 50% blocked by L_sofa `L_sofa_front, L_sofa`
 
 ## Walkway widths
 
 - **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living`
-- **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run, K_peninsula`
+- **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_counter, K_counter_shed`
 - **info**: front door -> garden door O_dining_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
 - **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
@@ -25,21 +26,21 @@
 
 ## Kitchen
 
-- **info**: work triangle OK: sink-hob 1511, hob-fridge 2635, fridge-sink 1313, sum 5460 mm `K_run, K_peninsula, K_tall`
+- **info**: work triangle OK: sink-hob 1200, hob-fridge 2628, fridge-sink 1563, sum 5391 mm `K_counter, K_tall`
 
 ## Drains and soil stack
 
-- **info**: K_run (kitchen_run, sink): 8201 mm to the soil stack (orthogonal run ~10128 mm); 40 mm pipe at 1:100-1:50 fall needs 101-203 mm drop `K_run, W_shaft`
-- **info**: K_run (kitchen_run, dishwasher): 8069 mm to the soil stack (orthogonal run ~9578 mm); 50 mm pipe at 1:100-1:50 fall needs 96-192 mm drop `K_run, W_shaft`
-- **info**: T_hp (hp_indoor_unit): 10363 mm to the soil stack (orthogonal run ~11950 mm); 40 mm pipe at 1:100-1:50 fall needs 120-239 mm drop `T_hp, W_shaft`
+- **info**: K_counter (kitchen_counter_through_wall, sink): 7772 mm to the soil stack (orthogonal run ~9408 mm); 40 mm pipe at 1:100-1:50 fall needs 94-188 mm drop `K_counter, W_shaft`
+- **info**: K_counter (kitchen_counter_through_wall, dishwasher): 7650 mm to the soil stack (orthogonal run ~8808 mm); 50 mm pipe at 1:100-1:50 fall needs 88-176 mm drop `K_counter, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
 
 - **warning**: X_dining_kast (partition) removed: load-bearing status unknown - needs structural engineer `X_dining_kast`
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
-- **info**: K_run (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_run, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): K_run (W_party, W_rear_orig); K_peninsula (W_rear_orig); T_hp (X_rear_dining); L_sofa_front (W_front, W_left); L_sofa_corner (W_left); S_desk (W_party); C_shelves (W_left); M_coats (W_left); M_bench (W_left) `K_run, W_party, W_rear_orig, K_peninsula, T_hp, X_rear_dining, L_sofa_front, W_front, W_left, L_sofa_corner, S_desk, C_shelves, M_coats, M_bench`
+- **info**: K_counter (kitchen_counter_through_wall) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter, W_party`
+- **info**: K_counter_shed (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter_shed, W_party`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): K_counter (W_party, W_rear_orig); K_counter_shed (W_party, W_rear_orig); C_shed_cabinet (X_rear_dining); C_strip_w (X_slant); C_strip_e (W_left); M_bike_1 (W_left); M_bike_2 (W_left); L_sofa_front (W_front, W_left); L_sofa (W_left); S_desk (W_party) `K_counter, W_party, W_rear_orig, K_counter_shed, C_shed_cabinet, X_rear_dining, C_strip_w, X_slant, C_strip_e, W_left, M_bike_1, M_bike_2, L_sofa_front, W_front, L_sofa, S_desk`
 
 ## Floor build-up / headroom
 
@@ -50,10 +51,10 @@
 
 ## Metrics
 
-- Room area: 91.1 m2 (dining 24.1, hall 14.9, kitchen 13.9, living 34.7, stair 2.1, technical 0.3, wc 1.2)
-- Counts: items 16, walls_removed 2, walls_added 0, openings_removed 1, openings_added 0, openings_modified 0, rooms_removed 1, rooms_added 2
-- Counter length: 4200 mm
-- Work triangle: sink-hob 1511 mm, hob-fridge 2635 mm, fridge-sink 1313 mm, sum 5460 mm
+- Room area: 90.7 m2 (dining 24.1, hall 17.7, kitchen 21.2, living 24.2, stair 2.1, technical 0.3, wc 1.2)
+- Counts: items 18, walls_removed 4, walls_added 3, openings_removed 3, openings_added 5, openings_modified 0, rooms_removed 1, rooms_added 3
+- Counter length: 5095 mm
+- Work triangle: sink-hob 1200 mm, hob-fridge 2628 mm, fridge-sink 1563 mm, sum 5391 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
@@ -68,12 +69,11 @@ Soil stack (W_shaft centre) at (2836.5, 1080.0)
 
 | Item | Type | Role | Straight (mm) | Orthogonal (mm) | Pipe | Drop 1:100-1:50 (mm) |
 |---|---|---|---:|---:|---:|---:|
-| K_run | kitchen_run | sink | 8201 | 10128 | 40 | 101-203 |
-| K_run | kitchen_run | dishwasher | 8069 | 9578 | 50 | 96-192 |
-| T_hp | hp_indoor_unit |  | 10363 | 11950 | 40 | 120-239 |
+| K_counter | kitchen_counter_through_wall | sink | 7772 | 9408 | 40 | 94-188 |
+| K_counter | kitchen_counter_through_wall | dishwasher | 7650 | 8808 | 50 | 88-176 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|
 | R_toilet | wc | 940 x 1270 | 1.19 |  |
 
-- Clear height after floor build-up: R_living 2450, R_hall 2450, R_toilet 2450, R_meterkast 2450, R_stair 2450, R_storage 2350, R_kast 2120, R_kitchen 2350, R_dining 2350
+- Clear height after floor build-up: R_living 2450, R_hall 2450, R_toilet 2450, R_meterkast 2450, R_stair 2450, R_storage 2350, R_kast 2120, R_kitchen 2350, R_dining 2350, R_kitchen_strip 2450

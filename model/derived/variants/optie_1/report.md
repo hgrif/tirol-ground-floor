@@ -1,6 +1,6 @@
 # check-variant optie_1: OK
 
-**0 errors, 9 warnings, 14 info**
+**0 errors, 9 warnings, 11 info**
 
 ## Geometry validity
 
@@ -19,12 +19,6 @@
 - **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
 - **info**: front door -> door O_toilet (wc/bathroom): narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_toilet`
-
-## Door swings
-
-- **info**: O_berging_kitchen_new: swing not specified (cannot check the leaf) `O_berging_kitchen_new`
-- **info**: O_glass_door: swing not specified (cannot check the leaf) `O_glass_door`
-- **info**: O_living_hall_new: swing not specified (cannot check the leaf) `O_living_hall_new`
 
 ## Kitchen
 
