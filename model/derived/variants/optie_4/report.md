@@ -1,6 +1,6 @@
 # check-variant optie_4: OK
 
-**0 errors, 6 warnings, 19 info**
+**0 errors, 6 warnings, 20 info**
 
 ## Geometry validity
 
@@ -10,6 +10,7 @@
 
 - **info**: K_island (kitchen_island) is built around W_left on purpose (0.000 m2 of wall inside it) `K_island, W_left`
 - **info**: K_stool_1 (bar_stool) is built around W_left on purpose (0.000 m2 of wall inside it) `K_stool_1, W_left`
+- **info**: V_pendant_island (pendant_light) is built around W_left on purpose (0.000 m2 of wall inside it) `V_pendant_island, W_left`
 
 ## Clearance zones
 
@@ -54,7 +55,7 @@
 ## Metrics
 
 - Room area: 91.0 m2 (hall 4.5, kitchen_dining 29.8, living 26.7, stair 2.1, storage 8.7, study 17.8, technical 0.3, wc 1.2)
-- Counts: items 13, walls_removed 2, walls_added 1, openings_removed 4, openings_added 3, openings_modified 0, rooms_removed 1, rooms_added 3
+- Counts: items 16, walls_removed 2, walls_added 1, openings_removed 4, openings_added 3, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 5000 mm
 - Work triangle: sink-hob 1250 mm, hob-fridge 2550 mm, fridge-sink 1300 mm, sum 5100 mm
 

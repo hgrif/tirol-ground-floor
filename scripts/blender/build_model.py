@@ -318,8 +318,9 @@ def _add_opening_frame(o: dict, coll, frame_mat, glass_mat) -> None:
     length = o["length"] * MM
     ang = o["angle_rad"]
     ca, sa = math.cos(ang), math.sin(ang)
-    ft = 0.055  # frame member thickness (55 mm)
-    fd = 0.095  # frame depth (95 mm)
+    is_interior_partition = o.get("depth", 250.0) * MM < 0.16
+    ft = 0.036 if is_interior_partition else 0.055  # slender steel profile for interior glass walls
+    fd = min(0.08, max(0.055, o.get("depth", 100.0) * MM - 0.03)) if is_interior_partition else 0.095
     oid = o["id"]
 
     def _bar(suffix: str, u: float, zc: float, sx: float, sy: float, sz: float, mat):
@@ -343,6 +344,27 @@ def _add_opening_frame(o: dict, coll, frame_mat, glass_mat) -> None:
 
     # Glass pane inside frame
     _bar("glass", 0.0, (z0 + z1) / 2, max(length - 2 * ft, 0.05), 0.018, max(z1 - z0 - 2 * ft, 0.05), glass_mat)
+
+
+def _add_door_frame(o: dict, coll, frame_mat) -> None:
+    """Build sleek dark-bronze jambs + head around an open interior glass-wall doorway (keeps sightline clear)."""
+    z0, z1 = o["z0"] * MM, o["z1"] * MM
+    cx, cy = o["center"][0] * MM, o["center"][1] * MM
+    length = o["length"] * MM
+    ang = o["angle_rad"]
+    ca, sa = math.cos(ang), math.sin(ang)
+    ft = 0.036
+    fd = min(0.08, max(0.055, o.get("depth", 100.0) * MM - 0.03))
+    oid = o["id"]
+
+    def _bar(suffix: str, u: float, zc: float, sx: float, sy: float, sz: float):
+        ob = box(f"{oid}_{suffix}", (cx + u * ca, cy + u * sa, zc), (sx, sy, sz), ang, coll, frame_mat)
+        ob["kind"] = "frame"
+        return ob
+
+    _bar("jamb_l", -length / 2 + ft / 2, (z0 + z1) / 2, ft, fd, z1 - z0)
+    _bar("jamb_r", length / 2 - ft / 2, (z0 + z1) / 2, ft, fd, z1 - z0)
+    _bar("head", 0.0, z1 - ft / 2, length, fd, ft)
 
 
 def _build_exterior_context(bounds, coll, mats: dict) -> None:
@@ -446,6 +468,8 @@ def build(geo: dict, style: dict | None = None) -> dict:
         cut.hide_set(True)  # keep the cutter in the .blend (Alt+H to show) but out of the .glb / renders
         if styled and o["kind"] in ("window", "door_pair", "sliding_door"):
             _add_opening_frame(o, cols["Openings"], smats["window_frames"], glass)
+        elif styled and o["kind"] == "door" and ("glass" in o["id"].lower() or o["id"] == "O_hall_door"):
+            _add_door_frame(o, cols["Openings"], smats["window_frames"])
         elif o["kind"] == "window":  # diagnostic thin glass pane in the middle of the wall
             pane = box(
                 f"{o['id']}_glass",
@@ -541,12 +565,14 @@ def build(geo: dict, style: dict | None = None) -> dict:
     if geo.get("items"):
         cols["Items"] = collection("Items")
         if styled:
+            cols["ScaleFigures"] = collection("ScaleFigures")
             for it in geo["items"]:
+                target_coll = cols["ScaleFigures"] if str(it.get("type", "")).startswith("person_") else cols["Items"]
                 try:
-                    styled_furniture.build_styled_item(it, cols["Items"], smats, style)
+                    styled_furniture.build_styled_item(it, target_coll, smats, style)
                 except Exception as e:  # noqa: BLE001
                     print(f"[build_model] WARNING styled item {it.get('id')}: {e!r}; fallback block")
-                    f = ItemFrame(it, cols["Items"])
+                    f = ItemFrame(it, target_coll)
                     f.box(0, 0, 0.0, f.w, f.d, f.h, smats["storage_fronts"])
         else:
             build_items(geo["items"], cols["Items"])
@@ -661,7 +687,7 @@ def build_item(it: dict, coll) -> None:
             f.box(w / 2 - 0.45, -d / 2 + 0.45, 0.0, 0.9, 0.9, 0.42, fabric)
     elif t.startswith("dining_table") or t == "desk":
         legs = 0.06
-        if t == "dining_table_round":
+        if t.startswith("dining_table_round"):
             f.box(0, 0, h - 0.04, w, d, 0.04, wood, cyl=True)
             f.box(0, 0, 0.0, 0.12, 0.12, h - 0.04, wood, cyl=True)
             for lx, ly in [(0, -1), (0, 1), (-1, 0), (1, 0)]:
@@ -1223,6 +1249,8 @@ def render_conditioning_passes(rdir: Path, cams: dict, cols: dict, res: tuple[in
         lc[name].exclude = name != "Walls"
     lc["Ceilings"].exclude = False
     lc["Labels"].exclude = True
+    if "ScaleFigures" in lc:
+        lc["ScaleFigures"].exclude = True  # keep conditioning passes free of low-poly mannequins
     if "Exterior" in lc:
         lc["Exterior"].exclude = True  # keep conditioning passes strictly on interior + openings
 
@@ -1377,6 +1405,9 @@ def render_all(
         lc["Labels"].exclude = label_z is None  # variant perspective views: no labels inside furniture
         if "Exterior" in lc:
             lc["Exterior"].exclude = not show_ext
+        if "ScaleFigures" in lc:
+            # Show scale figures in styled bird's-eye overview, hide in styled eye-level shots so mannequins don't block lenses
+            lc["ScaleFigures"].exclude = styled and ceilings
         for lab in cols["Labels"].objects:
             lab.location.z = label_z if label_z is not None else 0.005
         if s.render.engine == "BLENDER_WORKBENCH":  # workbench shadows would print the lifted labels on the floor

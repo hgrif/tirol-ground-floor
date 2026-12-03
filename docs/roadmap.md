@@ -12,7 +12,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 2 | Extension (1995) drawings → `plan.json` | ✅ done (v0.2) | `docs/knowledge/extension_documents.md`, `src/tirol/extension_drawing.py`; open items in `docs/validation_todo.md` |
 | 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I–III done, IV waiting | `model/variants/` (optie_1–3), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `model/derived/variants/` |
 | 4 | Structural engineer questions | ⬜ not started | — |
-| 5 | Style profile + furnishing + visualisation | 🟡 in progress (Phase 1 pipeline + starter renders for optie_1–3 done; Phase 2 awaiting photos in `data/inspiratie/`) | `src/tirol/style/`, `model/styles/`, `scripts/blender/{materials,furniture}.py`, `docs/style_workflow.md`, `model/derived/variants/compare_warm_minimal_playful*.png` |
+| 5 | Style profile + furnishing + visualisation | 🟡 in progress (Phase 1 pipeline + Cycles/AI mood renders for optie_1–4 done; Phase 2 awaiting photos in `data/inspiratie/`) | `src/tirol/style/`, `model/styles/`, `scripts/blender/{materials,furniture}.py`, `docs/style_workflow.md`, `model/derived/variants/compare_warm_minimal_playful*.png` |
 | 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | 🟡 CAD pipeline ready (`tirol cad` / `tirol render-all`) | `docs/tools/cad.md`, `src/tirol/cad/`, `scripts/cad/build_freecad.py` |
 
 ## 0. Foundation — done
@@ -92,7 +92,8 @@ milling for underfloor heating; permit check for any footprint change.
     optional CC0 `.glb` asset loader (`assets/furniture/`), mullions/skylight cutout/garden backdrop, Cycles & EEVEE
     support, Utrecht sun lighting, and pixel-aligned `clay`/`depth`/`edges`/`prompt.txt` conditioning passes.
   - Generated styled Cycles renders, conditioning passes, Layer-2 AI mood renders, and side-by-side comparison matrices
-    across `optie_1`, `optie_2`, and `optie_3` (`model/derived/variants/compare_warm_minimal_playful*.png`).
+    across `optie_1`–`optie_4` (`model/derived/variants/compare_warm_minimal_playful*.png`); updated for owner feedback,
+    steel glass partitions, Poly Haven furniture, round D140 table, through-wall counter, and `optie_4` multi-camera set.
   - Realistic furniture (2026-12-03): 8 Poly Haven CC0 models in `assets/furniture/` (dining chair, bar stool,
     pendant, plant, TV cabinet/sideboard, armchair, coffee table, throw pillows) bound in both styles; the GLB loader
     caches models, reuses the chair asset around dining tables, repeats a model along long items (twin pendants) and
