@@ -65,7 +65,15 @@ def render(plan: Plan, out=None, title="Tirol 104 — ground floor (current situ
         if "polygon" in n:
             ax.add_patch(MplPolygon(n["polygon"], closed=True, fc="none", ec="#9ca3af", lw=0.8, ls=":"))
             c = room_polygon(n).representative_point()
-            ax.text(c.x, c.y, f"{n['owner']}\n{n['kind'].replace('_', ' ')}", ha="center", va="center", fontsize=6, color="#6b7280")
+            ax.text(
+                c.x,
+                c.y,
+                f"{n['owner']}\n{n['kind'].replace('_', ' ')}",
+                ha="center",
+                va="center",
+                fontsize=6,
+                color="#6b7280",
+            )
     for d in plan.drainage:
         ax.plot(*d["point"], "o", ms=4, color="#0369a1")
         ax.text(d["point"][0] + 120, d["point"][1], "hwa", fontsize=6, color="#0369a1", va="center")

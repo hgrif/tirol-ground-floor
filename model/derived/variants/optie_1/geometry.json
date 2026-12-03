@@ -1779,7 +1779,17 @@
      -2616.7,
      8122.5
     ]
-   }
+   },
+   "feature_offsets": [
+    {
+     "role": "fridge",
+     "offset": 1500.0
+    },
+    {
+     "role": "oven",
+     "offset": 900.0
+    }
+   ]
   },
   {
    "id": "K_island",
@@ -1822,7 +1832,17 @@
      650.0,
      9150.0
     ]
-   }
+   },
+   "feature_offsets": [
+    {
+     "role": "sink",
+     "offset": 900.0
+    },
+    {
+     "role": "hob",
+     "offset": 2350.0
+    }
+   ]
   },
   {
    "id": "K_stool_1",
@@ -1856,7 +1876,8 @@
    "d": 400,
    "z0": 0,
    "h": 750,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "K_stool_2",
@@ -1890,7 +1911,8 @@
    "d": 400,
    "z0": 0,
    "h": 750,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "P_strip_1",
@@ -1924,7 +1946,8 @@
    "d": 400,
    "z0": 0,
    "h": 2000,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "P_strip_2",
@@ -1958,7 +1981,8 @@
    "d": 400,
    "z0": 0,
    "h": 2000,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "P_tall_fridge",
@@ -1992,7 +2016,8 @@
    "d": 620,
    "z0": 0,
    "h": 2000.0,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "D_table",
@@ -2026,7 +2051,8 @@
    "d": 900,
    "z0": 0,
    "h": 750,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_sofa_front",
@@ -2060,7 +2086,8 @@
    "d": 950,
    "z0": 0,
    "h": 800,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_sofa",
@@ -2094,7 +2121,8 @@
    "d": 950,
    "z0": 0,
    "h": 800,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_armchair",
@@ -2128,7 +2156,9 @@
    "d": 850,
    "z0": 0,
    "h": 900,
-   "features": {}
+   "features": {},
+   "feature_offsets": [],
+   "style_tag": "accent_primary"
   },
   {
    "id": "S_desk",
@@ -2162,7 +2192,114 @@
    "d": 700,
    "z0": 0,
    "h": 750,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "V_pendant_dining",
+   "type": "pendant_light",
+   "name": "Pendant light (ceiling-hung)",
+   "category": "living",
+   "polygon": [
+    [
+     -2005.0,
+     12675.0
+    ],
+    [
+     -2455.0,
+     12675.0
+    ],
+    [
+     -2455.0,
+     12125.0
+    ],
+    [
+     -2005.0,
+     12125.0
+    ]
+   ],
+   "center": [
+    -2230.0,
+    12400.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 550.0,
+   "d": 450,
+   "z0": 1820,
+   "h": 240,
+   "features": {},
+   "feature_offsets": [],
+   "style_tag": "accent_primary"
+  },
+  {
+   "id": "V_pendant_island",
+   "type": "pendant_light",
+   "name": "Pendant light (ceiling-hung)",
+   "category": "living",
+   "polygon": [
+    [
+     950.0,
+     9375.0
+    ],
+    [
+     950.0,
+     8925.0
+    ],
+    [
+     2050.0,
+     8925.0
+    ],
+    [
+     2050.0,
+     9375.0
+    ]
+   ],
+   "center": [
+    1500.0,
+    9150.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 1100.0,
+   "d": 450,
+   "z0": 1820,
+   "h": 240,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "V_plant_bay",
+   "type": "plant",
+   "name": "Indoor potted plant",
+   "category": "living",
+   "polygon": [
+    [
+     -150.0,
+     12875.0
+    ],
+    [
+     -150.0,
+     13325.0
+    ],
+    [
+     -650.0,
+     13325.0
+    ],
+    [
+     -650.0,
+     12875.0
+    ]
+   ],
+   "center": [
+    -400.0,
+    13100.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 500.0,
+   "d": 450,
+   "z0": 0,
+   "h": 1450,
+   "features": {},
+   "feature_offsets": []
   }
  ],
  "variant": {
@@ -2181,6 +2318,60 @@
     1100.0
    ],
    "lens": 18.0
+  },
+  "cameras": {
+   "living_to_kitchen": {
+    "location": [
+     2800.0,
+     5200.0,
+     1550.0
+    ],
+    "target": [
+     -400.0,
+     10800.0,
+     1050.0
+    ],
+    "lens": 20.0
+   },
+   "kitchen_to_dining": {
+    "location": [
+     1700.0,
+     9950.0,
+     1550.0
+    ],
+    "target": [
+     -2100.0,
+     12100.0,
+     1000.0
+    ],
+    "lens": 21.0
+   },
+   "dining_to_living": {
+    "location": [
+     -2900.0,
+     13600.0,
+     1550.0
+    ],
+    "target": [
+     1600.0,
+     6800.0,
+     1050.0
+    ],
+    "lens": 20.0
+   },
+   "living_front": {
+    "location": [
+     3700.0,
+     6200.0,
+     1550.0
+    ],
+    "target": [
+     1100.0,
+     1500.0,
+     950.0
+    ],
+    "lens": 20.0
+   }
   }
  }
 }

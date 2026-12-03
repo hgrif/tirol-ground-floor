@@ -1658,7 +1658,17 @@
      -2765.3,
      9090.2
     ]
-   }
+   },
+   "feature_offsets": [
+    {
+     "role": "oven",
+     "offset": 300.0
+    },
+    {
+     "role": "fridge",
+     "offset": 900.0
+    }
+   ]
   },
   {
    "id": "K_run",
@@ -1701,7 +1711,17 @@
      -2978.3,
      10372.7
     ]
-   }
+   },
+   "feature_offsets": [
+    {
+     "role": "dishwasher",
+     "offset": 300.0
+    },
+    {
+     "role": "sink",
+     "offset": 1000.0
+    }
+   ]
   },
   {
    "id": "K_wall_cab",
@@ -1735,7 +1755,8 @@
    "d": 370,
    "z0": 1450,
    "h": 800,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "K_island",
@@ -1774,7 +1795,13 @@
      -939.7,
      10457.9
     ]
-   }
+   },
+   "feature_offsets": [
+    {
+     "role": "hob",
+     "offset": 1000.0
+    }
+   ]
   },
   {
    "id": "K_stool_1",
@@ -1808,7 +1835,8 @@
    "d": 400,
    "z0": 0,
    "h": 750,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "K_stool_2",
@@ -1842,7 +1870,8 @@
    "d": 400,
    "z0": 0,
    "h": 750,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "D_table",
@@ -1876,7 +1905,8 @@
    "d": 1400,
    "z0": 0,
    "h": 750,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_sofa",
@@ -1910,7 +1940,8 @@
    "d": 1700,
    "z0": 0,
    "h": 800,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_rug",
@@ -1944,7 +1975,8 @@
    "d": 1700.0,
    "z0": 0,
    "h": 5,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "S_desk",
@@ -1978,7 +2010,8 @@
    "d": 700,
    "z0": 0,
    "h": 750,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "P_cabinets",
@@ -2012,7 +2045,8 @@
    "d": 600,
    "z0": 0,
    "h": 2010,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "C_cabinet_wall",
@@ -2046,7 +2080,8 @@
    "d": 600,
    "z0": 0,
    "h": 2010,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   }
  ],
  "variant": {

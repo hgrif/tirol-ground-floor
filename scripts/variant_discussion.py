@@ -15,6 +15,7 @@ the same orthographic framing as scripts/blender/build_model.py (centre of the f
 
 from __future__ import annotations
 
+import itertools
 import json
 import subprocess
 import sys
@@ -119,13 +120,16 @@ def marker(d: ImageDraw.ImageDraw, xy, n, tag: str | None, r: int = 21, color=RE
 
 
 def dashed(d: ImageDraw.ImageDraw, pts, color, width=7, dash=22, gap=12) -> None:
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+    for (x0, y0), (x1, y1) in itertools.pairwise(pts):
         L = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
         t = 0.0
         while t < L:
             t1 = min(t + dash, L)
-            d.line((x0 + (x1 - x0) * t / L, y0 + (y1 - y0) * t / L, x0 + (x1 - x0) * t1 / L, y0 + (y1 - y0) * t1 / L),
-                   fill=color, width=width)
+            d.line(
+                (x0 + (x1 - x0) * t / L, y0 + (y1 - y0) * t / L, x0 + (x1 - x0) * t1 / L, y0 + (y1 - y0) * t1 / L),
+                fill=color,
+                width=width,
+            )
             t = t1 + gap
 
 
@@ -228,8 +232,11 @@ def build_sheet(sheet: dict) -> Path:
     canvas.paste(left, (MARGIN, y0))
     canvas.paste(right, (MARGIN * 2 + left.width, y0))
     d.rectangle((MARGIN, y0, MARGIN + left.width, y0 + PANEL_H), outline=(200, 200, 205), width=2)
-    d.rectangle((MARGIN * 2 + left.width, y0, MARGIN * 2 + left.width + right.width, y0 + PANEL_H),
-                outline=(200, 200, 205), width=2)
+    d.rectangle(
+        (MARGIN * 2 + left.width, y0, MARGIN * 2 + left.width + right.width, y0 + PANEL_H),
+        outline=(200, 200, 205),
+        width=2,
+    )
     fcap = font(20)
     d.text((MARGIN, y0 + PANEL_H + 12), left_cap, fill=GREY, font=fcap)
     d.text((MARGIN * 2 + left.width, y0 + PANEL_H + 12), right_cap, fill=GREY, font=fcap)

@@ -84,6 +84,9 @@ _ITEMS = [
     _i("dining_table_6", "Dining table, 6 seats", "dining", 1800, 900, 750,
        clearance={"front": 750, "back": 750, "left": 600, "right": 600}, resizable=True, min_w=1600,
        max_w=2200),
+    _i("dining_table_oval", "Oval dining table, 6-8 seats", "dining", 2000, 1000, 750,
+       clearance={"front": 750, "back": 750, "left": 600, "right": 600}, resizable=True, min_w=1600,
+       max_w=2400, note="Softened oval silhouette matching owner sketches; chairs included."),
     _i("dining_table_round", "Round dining table D120 (4-5 seats)", "dining", 1200, 1200, 750,
        clearance={"front": 750, "back": 750, "left": 750, "right": 750}),
     _i("dining_chair", "Dining chair", "dining", 450, 500, 900, soft=True),
@@ -99,6 +102,13 @@ _ITEMS = [
     _i("bookcase", "Bookcase (BILLY-size)", "storage", 800, 300, 2020, clearance={"front": 600}),
     _i("sideboard", "Sideboard", "storage", 1600, 450, 800, clearance={"front": 700}),
     _i("rug", "Rug", "living", 2000, 3000, 5, soft=True, resizable=True),
+    _i("rug_round", "Round rug", "living", 2000, 2000, 5, soft=True, resizable=True, min_w=1200, max_w=3200),
+    _i("pendant_light", "Pendant light (ceiling-hung)", "living", 450, 450, 240, z0=1820, soft=True,
+       resizable=True, min_w=200, max_w=1400, note="Suspended above dining table or kitchen island; does not block floor."),
+    _i("floor_lamp", "Floor lamp", "living", 400, 400, 1650, soft=True),
+    _i("plant", "Indoor potted plant", "living", 450, 450, 1450, soft=True, resizable=True, min_w=250, max_w=800),
+    _i("wall_art", "Framed wall art", "living", 1000, 40, 1100, z0=1000, soft=True, resizable=True,
+       min_w=400, max_w=2000, note="Wall-hung art frame; does not block floor."),
     _i("stove", "Wood/pellet stove (if any)", "living", 600, 500, 1100, clearance={"front": 800}),
     # --- study / bedroom (ground-floor flexibility, e.g. future bedroom) ---------------------------------------
     _i("desk", "Desk + chair zone", "study", 1400, 700, 750, clearance={"front": 900}),
@@ -191,8 +201,16 @@ LIBRARY.update({it.key: it for it in _ITEMS_OPTIE_4})
 
 # --- appended: owner-feedback items (option II, 2026-12-03) -----------------------------------------------------
 _EXTRA_ITEMS_OPTIE_2 = [
-    _i("plant_floor", "Floor plant in a pot (large)", "living", 500, 500, 1400, soft=True,
-       note="Indicative footprint (pot ~D45-50); owner's round symbol on the sketches."),
+    _i(
+        "plant_floor",
+        "Floor plant in a pot (large)",
+        "living",
+        500,
+        500,
+        1400,
+        soft=True,
+        note="Indicative footprint (pot ~D45-50); owner's round symbol on the sketches.",
+    ),
 ]
 for _it in _EXTRA_ITEMS_OPTIE_2:
     if _it.key in LIBRARY:

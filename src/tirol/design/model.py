@@ -148,6 +148,7 @@ class ItemSpec(_Strict):
     # reported as info instead of an error, and their floor-level openings do not block its clearances
     encloses: list[str] = []
     label: str | None = None
+    style_tag: str | None = None  # optional style/accent tag for Blender styled mode (e.g. "accent_primary", "fluted")
     note: str = ""
 
 
@@ -191,6 +192,7 @@ class Variant(_Strict):
     items: list[ItemSpec] = []
     floor_buildup: FloorBuildup = FloorBuildup()
     camera: CameraSpec | None = None
+    cameras: dict[str, CameraSpec] = {}  # optional named eye-level cameras for multi-view Blender renders
 
     @model_validator(mode="after")
     def _status_label(self) -> Variant:

@@ -70,7 +70,7 @@ def load_bearing_state(wall: dict) -> Literal["yes", "unknown", "no"]:
 
 
 def is_rug(it: PlacedItem) -> bool:
-    return it.lib.key == "rug" or it.h <= 20
+    return it.lib.key.startswith("rug") or it.h <= 20
 
 
 def blocks_floor(it: PlacedItem) -> bool:

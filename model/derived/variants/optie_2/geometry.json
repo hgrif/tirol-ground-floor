@@ -1840,7 +1840,8 @@
    "d": 620,
    "z0": 0,
    "h": 900,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "K_tall",
@@ -1883,7 +1884,17 @@
      4880.0,
      6070.0
     ]
-   }
+   },
+   "feature_offsets": [
+    {
+     "role": "fridge",
+     "offset": 300.0
+    },
+    {
+     "role": "oven",
+     "offset": 900.0
+    }
+   ]
   },
   {
    "id": "K_run_sink",
@@ -1926,7 +1937,17 @@
      4880.0,
      7270.0
     ]
-   }
+   },
+   "feature_offsets": [
+    {
+     "role": "sink",
+     "offset": 420.0
+    },
+    {
+     "role": "dishwasher",
+     "offset": 1120.0
+    }
+   ]
   },
   {
    "id": "K_wall_cab",
@@ -1960,7 +1981,8 @@
    "d": 370,
    "z0": 1450,
    "h": 800,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "K_island",
@@ -1999,7 +2021,13 @@
      2860.0,
      7720.0
     ]
-   }
+   },
+   "feature_offsets": [
+    {
+     "role": "hob",
+     "offset": 700.0
+    }
+   ]
   },
   {
    "id": "K_stool_1",
@@ -2033,7 +2061,8 @@
    "d": 400,
    "z0": 0,
    "h": 750,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "K_stool_2",
@@ -2067,7 +2096,8 @@
    "d": 400,
    "z0": 0,
    "h": 750,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "P_shelf_front",
@@ -2101,7 +2131,8 @@
    "d": 400,
    "z0": 0,
    "h": 2000,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "P_shelf_rear",
@@ -2135,7 +2166,8 @@
    "d": 400,
    "z0": 0,
    "h": 2000,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "P_shelf_side",
@@ -2169,7 +2201,8 @@
    "d": 400,
    "z0": 0,
    "h": 2000,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "S_cab_1",
@@ -2203,7 +2236,8 @@
    "d": 600,
    "z0": 0,
    "h": 2010,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "S_cab_2",
@@ -2237,7 +2271,8 @@
    "d": 600,
    "z0": 0,
    "h": 2010,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "S_cab_3",
@@ -2271,7 +2306,8 @@
    "d": 600,
    "z0": 0,
    "h": 2010,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "D_table",
@@ -2305,7 +2341,8 @@
    "d": 900,
    "z0": 0,
    "h": 750,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "D_plant",
@@ -2339,7 +2376,8 @@
    "d": 500,
    "z0": 0,
    "h": 1400,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_sofa_front",
@@ -2373,7 +2411,8 @@
    "d": 950,
    "z0": 0,
    "h": 800,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_sofa",
@@ -2407,7 +2446,8 @@
    "d": 950,
    "z0": 0,
    "h": 800,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_rug",
@@ -2441,7 +2481,8 @@
    "d": 3000.0,
    "z0": 0,
    "h": 5,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "L_tv",
@@ -2475,7 +2516,114 @@
    "d": 420,
    "z0": 0,
    "h": 500,
-   "features": {}
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "V_pendant_dining",
+   "type": "pendant_light",
+   "name": "Pendant light (ceiling-hung)",
+   "category": "living",
+   "polygon": [
+    [
+     -2176.2,
+     12653.0
+    ],
+    [
+     -2620.1,
+     12579.3
+    ],
+    [
+     -2521.8,
+     11987.4
+    ],
+    [
+     -2077.9,
+     12061.1
+    ]
+   ],
+   "center": [
+    -2349.0,
+    12320.2
+   ],
+   "rotation_deg": 99.43,
+   "w": 600.0,
+   "d": 450,
+   "z0": 1820,
+   "h": 240,
+   "features": {},
+   "feature_offsets": [],
+   "style_tag": "accent_primary"
+  },
+  {
+   "id": "V_pendant_island",
+   "type": "pendant_light",
+   "name": "Pendant light (ceiling-hung)",
+   "category": "living",
+   "polygon": [
+    [
+     3085.0,
+     8200.0
+    ],
+    [
+     2635.0,
+     8200.0
+    ],
+    [
+     2635.0,
+     7300.0
+    ],
+    [
+     3085.0,
+     7300.0
+    ]
+   ],
+   "center": [
+    2860.0,
+    7750.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 900.0,
+   "d": 450,
+   "z0": 1820,
+   "h": 240,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "V_plant_bay",
+   "type": "plant",
+   "name": "Indoor potted plant",
+   "category": "living",
+   "polygon": [
+    [
+     -125.0,
+     12875.0
+    ],
+    [
+     -125.0,
+     13325.0
+    ],
+    [
+     -675.0,
+     13325.0
+    ],
+    [
+     -675.0,
+     12875.0
+    ]
+   ],
+   "center": [
+    -400.0,
+    13100.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 550.0,
+   "d": 450,
+   "z0": 0,
+   "h": 1450,
+   "features": {},
+   "feature_offsets": []
   }
  ],
  "variant": {
@@ -2494,6 +2642,60 @@
     1150.0
    ],
    "lens": 18.0
+  },
+  "cameras": {
+   "living_to_kitchen": {
+    "location": [
+     1200.0,
+     3800.0,
+     1550.0
+    ],
+    "target": [
+     3400.0,
+     8600.0,
+     1100.0
+    ],
+    "lens": 20.0
+   },
+   "kitchen_to_dining": {
+    "location": [
+     1400.0,
+     9800.0,
+     1550.0
+    ],
+    "target": [
+     -2100.0,
+     12100.0,
+     1000.0
+    ],
+    "lens": 21.0
+   },
+   "dining_to_living": {
+    "location": [
+     -2900.0,
+     13600.0,
+     1550.0
+    ],
+    "target": [
+     1800.0,
+     7400.0,
+     1050.0
+    ],
+    "lens": 20.0
+   },
+   "living_front": {
+    "location": [
+     3600.0,
+     5000.0,
+     1550.0
+    ],
+    "target": [
+     1100.0,
+     1200.0,
+     950.0
+    ],
+    "lens": 20.0
+   }
   }
  }
 }

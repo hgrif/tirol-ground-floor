@@ -1,6 +1,6 @@
 """Design checks for a variant (`uv run tirol check-variant <name>`).
 
-    report = check_variant(apply_variant(load_variant("example_a_open_kitchen")))
+    report = check_variant(apply_variant(load_variant("optie_1")))
     report.ok, report.findings, report.metrics, report.to_text()
 
 Checks (each Finding has a `check` name, severity, ids and a plan point `where` for markers):

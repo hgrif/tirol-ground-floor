@@ -1,0 +1,545 @@
+"""Enriched dimension-locked 3D furniture builders & optional GLB asset loader for Blender styled mode.
+
+Every procedural piece and every imported GLB asset is strictly constrained to the item's exact `(w, d, h)`
+dimensions from `geometry.json` (derived from `model/variants/<name>.json` + `src/tirol/design/library.py`).
+Runs inside Blender's bundled Python (bpy + mathutils + stdlib only).
+"""
+
+from __future__ import annotations
+
+import math
+from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Euler, Vector
+
+MM = 0.001
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _box_mesh(name: str, bevel: float = 0.0) -> bpy.types.Mesh:
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    if bevel > 0.0:
+        bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bevel, segments=2, affect="EDGES", clamp_overlap=True)
+    bm.to_mesh(me)
+    bm.free()
+    return me
+
+
+class StyledItemFrame:
+    """Local frame of a placed item: origin = footprint centre, width along local x, depth along local y,
+    FRONT at local -y, rotated `rotation_deg` counter-clockwise. All helper inputs are in metres."""
+
+    def __init__(self, it: dict, coll: bpy.types.Collection):
+        self.it, self.coll = it, coll
+        self.cx, self.cy = it["center"][0] * MM, it["center"][1] * MM
+        self.a = math.radians(it.get("rotation_deg", 0.0))
+        self.w, self.d, self.h = it["w"] * MM, it["d"] * MM, it["h"] * MM
+        self.z0 = it.get("z0", 0.0) * MM
+        self.n = 0
+
+    def _place(
+        self,
+        name: str,
+        me: bpy.types.Mesh,
+        lx: float,
+        ly: float,
+        z0: float,
+        sx: float,
+        sy: float,
+        sz: float,
+        mat,
+        extra_rot=(0.0, 0.0, 0.0),
+    ):
+        ca, sa = math.cos(self.a), math.sin(self.a)
+        loc = (self.cx + lx * ca - ly * sa, self.cy + lx * sa + ly * ca, self.z0 + z0 + sz / 2)
+        ob = bpy.data.objects.new(name, me)
+        ob.location = loc
+        ob.rotation_euler = Euler((extra_rot[0], extra_rot[1], self.a + extra_rot[2]))
+        ob.scale = (max(sx, 0.002), max(sy, 0.002), max(sz, 0.002))
+        self.coll.objects.link(ob)
+        if mat is not None:
+            me.materials.append(mat)
+        ob["item_id"] = self.it["id"]
+        ob["item_type"] = self.it.get("type", "")
+        ob["category"] = self.it.get("category", "")
+        return ob
+
+    def box(self, lx, ly, z0, w, d, h, mat, bevel: float = 0.0, extra_rot=(0.0, 0.0, 0.0)) -> bpy.types.Object:
+        self.n += 1
+        me = _box_mesh(f"{self.it['id']}_{self.n:02d}", bevel=bevel)
+        return self._place(f"{self.it['id']}_{self.n:02d}", me, lx, ly, z0, w, d, h, mat, extra_rot=extra_rot)
+
+    def cyl(self, lx, ly, z0, w, d, h, mat, segments: int = 28) -> bpy.types.Object:
+        self.n += 1
+        name = f"{self.it['id']}_{self.n:02d}"
+        me = bpy.data.meshes.new(name)
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=segments, radius1=0.5, radius2=0.5, depth=1.0)
+        bm.to_mesh(me)
+        bm.free()
+        return self._place(name, me, lx, ly, z0, w, d, h, mat)
+
+    def sphere(self, lx, ly, z0, w, d, h, mat, segments: int = 18) -> bpy.types.Object:
+        self.n += 1
+        name = f"{self.it['id']}_{self.n:02d}"
+        me = bpy.data.meshes.new(name)
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=segments, v_segments=12, radius=0.5)
+        bm.to_mesh(me)
+        bm.free()
+        return self._place(name, me, lx, ly, z0, w, d, h, mat)
+
+
+# --------------------------------------------------------------------------- optional GLB asset loader
+def try_import_glb(it: dict, coll: bpy.types.Collection, style: dict) -> bool:
+    """If `style['furniture_assets']` maps this item's type to an existing local .glb, import & fit to exact mm."""
+    binding = (style.get("furniture_assets") or {}).get(it.get("type", ""))
+    if not isinstance(binding, dict) or not binding.get("glb"):
+        return False
+    glb_path = Path(binding["glb"])
+    if not glb_path.is_absolute():
+        glb_path = ROOT / glb_path
+    if not glb_path.exists():
+        print(f"[furniture] WARNING GLB asset missing for {it['id']} ({it['type']}): {glb_path}; using procedural")
+        return False
+
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(glb_path))
+    imported = [o for o in bpy.data.objects if o not in before]
+    meshes = [o for o in imported if o.type == "MESH"]
+    if not meshes:
+        for o in imported:
+            bpy.data.objects.remove(o, do_unlink=True)
+        return False
+
+    # Move meshes into target collection and drop empty helper roots
+    for o in meshes:
+        for c in list(o.users_collection):
+            c.objects.unlink(o)
+        coll.objects.link(o)
+    for o in imported:
+        if o not in meshes:
+            bpy.data.objects.remove(o, do_unlink=True)
+
+    # Join multiple meshes cleanly into one object for predictable scaling & transforms
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in meshes:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
+    if len(meshes) > 1:
+        bpy.ops.object.join()
+    ob = bpy.context.view_layer.objects.active
+    ob.name = f"{it['id']}_glb"
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+
+    # Align front axis to local -y
+    rot_map = {"-y": 0.0, "+y": math.pi, "+x": -math.pi / 2, "-x": math.pi / 2}
+    fa = binding.get("front_axis", "-y")
+    if rot_map.get(fa, 0.0) != 0.0:
+        ob.rotation_euler = Euler((0.0, 0.0, rot_map[fa]))
+        bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
+
+    # Normalize origin to bottom-centre
+    pts = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+    min_x, max_x = min(p.x for p in pts), max(p.x for p in pts)
+    min_y, max_y = min(p.y for p in pts), max(p.y for p in pts)
+    min_z, max_z = min(p.z for p in pts), max(p.z for p in pts)
+    bw, bd, bh = max(max_x - min_x, 1e-4), max(max_y - min_y, 1e-4), max(max_z - min_z, 1e-4)
+    cx, cy = (min_x + max_x) / 2, (min_y + max_y) / 2
+    for v in ob.data.vertices:
+        v.co.x -= cx
+        v.co.y -= cy
+        v.co.z -= min_z
+    ob.data.update()
+
+    tw, td, th = it["w"] * MM, it["d"] * MM, it["h"] * MM
+    sx, sy, sz = tw / bw, td / bd, th / bh
+    if binding.get("fit_mode") == "fit_aspect":
+        s = min(sx, sy, sz)
+        ob.scale = (s, s, s)
+    else:
+        ratio = max(sx, sy, sz) / max(min(sx, sy, sz), 1e-4)
+        if ratio > 1.15:
+            print(f"[furniture] NOTE {it['id']} GLB aspect stretch {ratio:.2f}x (consider fit_mode='fit_aspect')")
+        ob.scale = (sx, sy, sz)
+
+    ob.location = (it["center"][0] * MM, it["center"][1] * MM, it.get("z0", 0.0) * MM)
+    ob.rotation_euler = Euler((0.0, 0.0, math.radians(it.get("rotation_deg", 0.0))))
+    ob["item_id"] = it["id"]
+    ob["item_type"] = it.get("type", "")
+    ob["category"] = it.get("category", "")
+    return True
+
+
+# --------------------------------------------------------------------------- enriched procedural builders
+def _add_kitchen_features(f: StyledItemFrame, mats: dict, y_top: float, ly_center: float = 0.0) -> None:
+    """Place sink + Quooker tap and induction hob at exact local offsets from `feature_offsets`."""
+    for feat in f.it.get("feature_offsets", []):
+        role = feat.get("role")
+        lx = -f.w / 2 + float(feat.get("offset", 0.0)) * MM
+        if role == "sink":
+            # Recessed dark basin + brushed bronze/black Quooker gooseneck tap
+            f.box(lx, ly_center, y_top - 0.008, 0.54, 0.40, 0.016, mats["metal_hardware"])
+            f.box(lx, ly_center, y_top - 0.002, 0.48, 0.34, 0.012, mats["hob_glass"])
+            # Tap stem + curved spout on back edge of sink
+            ty = ly_center + 0.22
+            f.cyl(lx, ty, y_top, 0.032, 0.032, 0.28, mats["metal_hardware"], segments=16)
+            f.box(lx, ty - 0.075, y_top + 0.265, 0.026, 0.16, 0.026, mats["metal_hardware"])
+            f.cyl(lx, ty - 0.14, y_top + 0.21, 0.024, 0.024, 0.07, mats["metal_hardware"], segments=16)
+        elif role == "hob":
+            # Flush black glass induction hob (760 x 520 mm)
+            hw = min(0.76, f.w * 0.45)
+            hd = min(0.50, f.d * 0.65)
+            f.box(lx, ly_center, y_top, hw, hd, 0.008, mats["hob_glass"], bevel=0.02)
+            for dx in (-hw * 0.24, hw * 0.24):
+                for dy in (-hd * 0.22, hd * 0.22):
+                    f.cyl(
+                        lx + dx, ly_center + dy, y_top + 0.007, 0.15, 0.15, 0.003, mats["metal_hardware"], segments=20
+                    )
+
+
+def _add_cabinet_seams(
+    f: StyledItemFrame, ly_face: float, z0: float, h: float, mats: dict, w_span: float | None = None
+) -> None:
+    span = w_span or f.w
+    n_mod = max(1, round(span / 0.60))
+    for k in range(1, n_mod):
+        lx = -span / 2 + span * k / n_mod
+        f.box(lx, ly_face, z0, 0.005, 0.008, h, mats["metal_hardware"])
+
+
+def _dining_chair_styled(f: StyledItemFrame, lx: float, ly: float, yaw_deg: float, mat_seat, mat_leg) -> None:
+    """Sculpted dining chair facing local -y rotated by yaw_deg in the table's frame."""
+    rad = math.radians(yaw_deg)
+    ca, sa = math.cos(rad), math.sin(rad)
+
+    def _pt(dx: float, dy: float):
+        return lx + dx * ca - dy * sa, ly + dx * sa + dy * ca
+
+    cw, cd = 0.44, 0.44
+    # 4 tapered wooden/dark legs
+    for sx in (-0.18, 0.18):
+        for sy in (-0.18, 0.18):
+            px, py = _pt(sx, sy)
+            f.cyl(px, py, 0.0, 0.032, 0.032, 0.44, mat_leg, segments=12)
+    # Seat cushion
+    f.box(lx, ly, 0.43, cw, cd, 0.045, mat_seat, bevel=0.08, extra_rot=(0.0, 0.0, rad))
+    # Backrest posts + curved-feel horizontal back panel
+    bx, by = _pt(0.0, 0.19)
+    f.box(bx, by, 0.47, cw, 0.045, 0.36, mat_seat, bevel=0.08, extra_rot=(0.0, 0.0, rad))
+
+
+def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.types.Material], style: dict) -> None:
+    """Build an enriched procedural (or GLB-backed) furniture item in Blender styled mode."""
+    if try_import_glb(it, coll, style):
+        return
+
+    f = StyledItemFrame(it, coll)
+    t, cat = it.get("type", ""), it.get("category", "")
+    w, d, h = f.w, f.d, f.h
+    tag = it.get("style_tag")
+    accent_mat = mats.get(tag) if tag and tag in mats else None
+
+    if t in ("kitchen_run", "kitchen_peninsula", "sink_unit", "hob_unit", "dishwasher") or (
+        cat == "kitchen"
+        and t not in ("kitchen_island", "kitchen_run_tall", "wall_cabinets", "oven_column")
+        and h <= 1.0
+        and f.z0 == 0
+    ):
+        plinth, top = 0.10, 0.04
+        front_mat = accent_mat or (
+            mats["kitchen_island_fronts"] if t == "kitchen_peninsula" else mats["kitchen_fronts"]
+        )
+        f.box(0, 0.03, 0.0, w - 0.02, d - 0.08, plinth, mats["metal_hardware"])  # recessed plinth
+        f.box(0, 0.01, plinth, w, d - 0.02, h - plinth - top, front_mat, bevel=0.008)  # carcass/fronts
+        _add_cabinet_seams(f, -d / 2 + 0.004, plinth, h - plinth - top, mats)
+        f.box(0, 0, h - top, w + 0.01, d + 0.01, top, mats["kitchen_worktop"], bevel=0.008)
+        _add_kitchen_features(f, mats, h)
+
+    elif t == "kitchen_island":
+        plinth, top = 0.10, 0.04
+        front_mat = accent_mat or mats["kitchen_island_fronts"]
+        # Base carcass recessed on seating side (+y) for knee overhang
+        body_d = max(0.56, d - 0.26)
+        body_ly = -d / 2 + body_d / 2
+        f.box(0, body_ly, 0.0, w - 0.08, body_d - 0.08, plinth, mats["metal_hardware"])
+        f.box(0, body_ly, plinth, w - 0.02, body_d, h - plinth - top, front_mat, bevel=0.008)
+        _add_cabinet_seams(f, -d / 2 + 0.004, plinth, h - plinth - top, mats, w_span=w - 0.02)
+        f.box(0, 0, h - top, w, d, top, mats["kitchen_worktop"], bevel=0.008)
+        _add_kitchen_features(f, mats, h, ly_center=body_ly * 0.5)
+
+    elif t in ("kitchen_run_tall", "oven_column", "fridge_tall", "fridge_american"):
+        plinth = 0.10
+        front_mat = accent_mat or mats["kitchen_fronts"]
+        f.box(0, 0.03, 0.0, w - 0.02, d - 0.08, plinth, mats["metal_hardware"])
+        f.box(0, 0, plinth, w, d, h - plinth, front_mat, bevel=0.006)
+        _add_cabinet_seams(f, -d / 2 - 0.001, plinth, h - plinth, mats)
+        # Oven window at exact offset if present
+        for feat in it.get("feature_offsets", []):
+            if feat.get("role") == "oven":
+                lx = -w / 2 + float(feat["offset"]) * MM
+                f.box(lx, -d / 2 - 0.005, 0.90, 0.54, 0.016, 0.56, mats["hob_glass"], bevel=0.01)
+                f.box(lx, -d / 2 - 0.022, 1.40, 0.44, 0.016, 0.018, mats["metal_hardware"])
+
+    elif t == "wall_cabinets":
+        front_mat = accent_mat or mats["kitchen_fronts"]
+        f.box(0, 0, 0.0, w, d, h, front_mat, bevel=0.006)
+        _add_cabinet_seams(f, -d / 2 - 0.001, 0.0, h, mats)
+
+    elif t == "bar_stool":
+        # 4 slender bronze/black legs + footrest ring + warm oak round seat
+        leg_r = min(w, d) * 0.38
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                f.cyl(sx * leg_r, sy * leg_r, 0.0, 0.024, 0.024, h - 0.05, mats["metal_hardware"], segments=12)
+        f.box(0, 0, 0.24, leg_r * 2.0, leg_r * 2.0, 0.018, mats["metal_hardware"])
+        f.cyl(0, 0, h - 0.05, w * 0.92, d * 0.92, 0.05, accent_mat or mats["dining_wood"], segments=28)
+
+    elif t.startswith("sofa") or t == "armchair":
+        fab = accent_mat or mats["sofa_fabric"]
+        leg_h = 0.11
+        seat_h = 0.43
+        arm = min(0.18, w * 0.16)
+        back = min(0.24, d * 0.26)
+        if t == "sofa_corner":
+            # Build genuine L-shape inside bounding box: main run along +y back, chaise on +x side!
+            main_d = min(0.96, d * 0.56)
+            main_ly = d / 2 - main_d / 2
+            chaise_w = min(0.98, w * 0.36)
+            chaise_lx = w / 2 - chaise_w / 2
+            # Legs strictly under the L-shaped body (none in the empty front-left corner)
+            for sx, sy in [
+                (-w / 2 + 0.10, d / 2 - 0.10),
+                (-w / 2 + 0.10, d / 2 - main_d + 0.10),
+                (w / 2 - 0.10, d / 2 - 0.10),
+                (w / 2 - 0.10, -d / 2 + 0.10),
+                (w / 2 - chaise_w + 0.10, -d / 2 + 0.10),
+            ]:
+                f.cyl(sx, sy, 0.0, 0.04, 0.04, leg_h, mats["dining_wood"], segments=12)
+            # Base frames
+            f.box(0, main_ly, leg_h, w, main_d, 0.14, fab, bevel=0.03)
+            f.box(chaise_lx, 0, leg_h, chaise_w, d, 0.14, fab, bevel=0.03)
+            # Seat cushions
+            n_cush = 3
+            cw = (w - 2 * arm) / n_cush
+            for k in range(n_cush):
+                cx = -w / 2 + arm + cw * (k + 0.5)
+                f.box(
+                    cx,
+                    main_ly - back * 0.35,
+                    leg_h + 0.14,
+                    cw - 0.02,
+                    main_d - back,
+                    seat_h - leg_h - 0.14,
+                    fab,
+                    bevel=0.05,
+                )
+            # Chaise forward cushion
+            f.box(
+                chaise_lx - arm * 0.4,
+                -d / 2 + (d - main_d) / 2,
+                leg_h + 0.14,
+                chaise_w - arm,
+                d - main_d + 0.04,
+                seat_h - leg_h - 0.14,
+                fab,
+                bevel=0.05,
+            )
+            # Backrest + arms
+            f.box(0, d / 2 - back / 2, leg_h, w, back, h - leg_h, fab, bevel=0.06)
+            f.box(-w / 2 + arm / 2, main_ly, leg_h, arm, main_d, 0.62 - leg_h, fab, bevel=0.05)
+            f.box(w / 2 - arm / 2, main_ly, leg_h, arm, main_d, 0.62 - leg_h, fab, bevel=0.05)
+            # Playful throw pillows!
+            f.box(
+                -w / 2 + arm + 0.28,
+                d / 2 - back - 0.09,
+                seat_h,
+                0.42,
+                0.14,
+                0.36,
+                mats["accent_primary"],
+                bevel=0.06,
+                extra_rot=(0.15, 0.0, 0.12),
+            )
+            f.box(
+                w / 2 - arm - 0.32,
+                d / 2 - back - 0.09,
+                seat_h,
+                0.38,
+                0.14,
+                0.34,
+                mats["accent_secondary"],
+                bevel=0.06,
+                extra_rot=(0.15, 0.0, -0.14),
+            )
+        else:
+            for sx in (-w / 2 + 0.10, w / 2 - 0.10):
+                for sy in (-d / 2 + 0.10, d / 2 - 0.10):
+                    f.cyl(sx, sy, 0.0, 0.04, 0.04, leg_h, mats["dining_wood"], segments=12)
+            f.box(0, 0, leg_h, w, d, 0.14, fab, bevel=0.03)
+            n_cush = 1 if t == "armchair" else (2 if t == "sofa_2" else 3)
+            cw = (w - 2 * arm) / n_cush
+            for k in range(n_cush):
+                cx = -w / 2 + arm + cw * (k + 0.5)
+                f.box(cx, -back * 0.4, leg_h + 0.14, cw - 0.02, d - back, seat_h - leg_h - 0.14, fab, bevel=0.05)
+            f.box(0, d / 2 - back / 2, leg_h, w, back, h - leg_h, fab, bevel=0.06)
+            for sgn in (-1, 1):
+                f.box(sgn * (w / 2 - arm / 2), 0.0, leg_h, arm, d, 0.62 - leg_h, fab, bevel=0.05)
+            if t != "armchair":
+                f.box(
+                    -w / 2 + arm + 0.25,
+                    d / 2 - back - 0.08,
+                    seat_h,
+                    0.38,
+                    0.14,
+                    0.34,
+                    mats["accent_primary"],
+                    bevel=0.06,
+                )
+            else:
+                f.box(0, d / 2 - back - 0.07, seat_h, 0.34, 0.12, 0.30, mats["accent_secondary"], bevel=0.06)
+
+    elif t.startswith("dining_table"):
+        wood = accent_mat or mats["dining_wood"]
+        chair_mat = mats["dining_chairs"]
+        is_oval = t == "dining_table_oval" or "oval" in it.get("name", "").lower()
+        if t == "dining_table_round":
+            f.cyl(0, 0, h - 0.04, w, d, 0.04, wood, segments=36)
+            f.cyl(0, 0, 0.0, 0.18, 0.18, h - 0.04, wood, segments=24)
+            for lx, ly, yaw in [(0, -1, 0), (0, 1, 180), (-1, 0, -90), (1, 0, 90)]:
+                _dining_chair_styled(f, lx * (w / 2 + 0.14), ly * (d / 2 + 0.14), yaw, chair_mat, wood)
+            return
+        if is_oval:
+            f.cyl(0, 0, h - 0.038, w, d, 0.038, wood, segments=44)
+        else:
+            f.box(0, 0, h - 0.038, w, d, 0.038, wood, bevel=0.012)
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                f.cyl(sx * (w * 0.36), sy * (d * 0.34), 0.0, 0.055, 0.055, h - 0.038, wood, segments=14)
+        n = 3 if (t in ("dining_table_6", "dining_table_oval") or w >= 1.7) else 2
+        for k in range(n):
+            lx = -w * 0.38 + (w * 0.76) * (k / max(1, n - 1)) if n > 1 else 0.0
+            # Backrest is at chair local +y, so a chair on -y side needs yaw=180 (back away from table), +y side yaw=0
+            _dining_chair_styled(f, lx, -(d / 2 + 0.22), 180.0, chair_mat, wood)
+            _dining_chair_styled(f, lx, (d / 2 + 0.22), 0.0, chair_mat, wood)
+        if w >= 2.0:
+            _dining_chair_styled(f, -(w / 2 + 0.24), 0.0, 90.0, mats["accent_primary"], wood)
+            _dining_chair_styled(f, (w / 2 + 0.24), 0.0, -90.0, mats["accent_primary"], wood)
+
+    elif t == "desk":
+        wood = accent_mat or mats["dining_wood"]
+        f.box(0, 0, h - 0.035, w, d, 0.035, wood, bevel=0.008)
+        for sx in (-w / 2 + 0.06, w / 2 - 0.06):
+            for sy in (-d / 2 + 0.06, d / 2 - 0.06):
+                f.cyl(sx, sy, 0.0, 0.035, 0.035, h - 0.035, mats["metal_hardware"], segments=12)
+        _dining_chair_styled(f, 0.0, -d / 2 - 0.18, 0.0, mats["dining_chairs"], mats["metal_hardware"])
+        # Minimal monitor / lamp touch
+        f.box(0.0, d * 0.22, h, 0.52, 0.025, 0.34, mats["screen_dark"])
+        f.cyl(w * 0.34, d * 0.22, h, 0.14, 0.14, 0.02, mats["accent_secondary"], segments=18)
+
+    elif t == "coffee_table":
+        wood = accent_mat or mats["dining_wood"]
+        f.cyl(0, 0, h - 0.035, w, d, 0.035, wood, segments=36)
+        for sx in (-w * 0.28, w * 0.28):
+            for sy in (-d * 0.25, d * 0.25):
+                f.cyl(sx, sy, 0.0, 0.04, 0.04, h - 0.035, wood, segments=12)
+        # Playful ceramic bowl accent
+        f.cyl(w * 0.15, 0.0, h, 0.22, 0.22, 0.08, mats["accent_primary"], segments=22)
+
+    elif t == "tv_unit":
+        f.box(0, 0, 0.12, w, d, h - 0.12, mats["kitchen_island_fronts"], bevel=0.008)
+        for sx in (-w / 2 + 0.10, w / 2 - 0.10):
+            for sy in (-d / 2 + 0.08, d / 2 - 0.08):
+                f.cyl(sx, sy, 0.0, 0.03, 0.03, 0.12, mats["metal_hardware"], segments=12)
+        tv_w = min(1.45, w * 0.8)
+        f.box(0, d / 2 - 0.10, h + 0.05, tv_w, 0.035, 0.82, mats["screen_dark"])
+        f.box(0, d / 2 - 0.10, h, 0.30, 0.14, 0.05, mats["metal_hardware"])
+
+    elif t in ("rug", "rug_round"):
+        mat_r = accent_mat or mats["rug"]
+        if t == "rug_round" or (abs(w - d) < 0.05 and "round" in it.get("name", "").lower()):
+            f.cyl(0, 0, 0.0, w, d, max(h, 0.012), mat_r, segments=48)
+        else:
+            f.box(0, 0, 0.0, w, d, max(h, 0.012), mat_r, bevel=0.01)
+
+    elif t == "pendant_light":
+        shade_mat = accent_mat or mats["metal_hardware"]
+        if w > d * 1.4:
+            # Linear or twin pendant over an island
+            for sx in (-w * 0.28, w * 0.28):
+                f.cyl(sx, 0, h * 0.35, 0.014, 0.014, 0.65, mats["metal_hardware"], segments=10)
+                f.cyl(sx, 0, 0.04, 0.28, 0.28, 0.18, shade_mat, segments=28)
+                f.sphere(sx, 0, 0.0, 0.12, 0.12, 0.10, mats["bulb_glow"])
+        else:
+            # Sculptural dome pendant over a dining table
+            f.cyl(0, 0, h * 0.4, 0.014, 0.014, 0.65, mats["metal_hardware"], segments=10)
+            f.cyl(0, 0, 0.06, w * 0.92, d * 0.92, h * 0.55, shade_mat, segments=32)
+            f.sphere(0, 0, 0.0, w * 0.32, d * 0.32, 0.12, mats["bulb_glow"])
+
+    elif t == "floor_lamp":
+        f.cyl(0, 0, 0.0, w * 0.75, d * 0.75, 0.03, mats["metal_hardware"], segments=24)
+        f.cyl(0, 0, 0.03, 0.025, 0.025, h - 0.32, mats["metal_hardware"], segments=12)
+        f.cyl(0, 0, h - 0.30, w * 0.9, d * 0.9, 0.28, accent_mat or mats["accent_secondary"], segments=28)
+        f.sphere(0, 0, h - 0.24, 0.12, 0.12, 0.12, mats["bulb_glow"])
+
+    elif t == "plant":
+        # Ceramic planter pot + organic clustered foliage
+        pot_h = min(0.42, h * 0.30)
+        pot_d = min(w, d) * 0.72
+        f.cyl(0, 0, 0.0, pot_d, pot_d, pot_h, mats["walls"], segments=24)
+        f.cyl(0, 0, pot_h - 0.03, pot_d * 0.92, pot_d * 0.92, 0.04, mats["soil"], segments=20)
+        f.cyl(0, 0, pot_h, 0.045, 0.045, h * 0.42, mats["dining_wood"], segments=10)
+        crown_z = pot_h + h * 0.30
+        crown_r = min(w, d) * 0.48
+        offsets = [
+            (0.0, 0.0, 0.22, 1.0),
+            (crown_r * 0.45, crown_r * 0.2, 0.08, 0.75),
+            (-crown_r * 0.42, crown_r * 0.3, 0.12, 0.78),
+            (crown_r * 0.2, -crown_r * 0.42, 0.04, 0.72),
+            (-crown_r * 0.3, -crown_r * 0.35, 0.16, 0.70),
+        ]
+        for ox, oy, oz, sc in offsets:
+            f.sphere(ox, oy, crown_z + oz, crown_r * 1.2 * sc, crown_r * 1.2 * sc, h * 0.30 * sc, mats["foliage"])
+
+    elif t == "wall_art":
+        f.box(0, 0, 0.0, w, d, h, mats["dining_wood"], bevel=0.005)
+        f.box(0, -d * 0.35, 0.04, w - 0.08, d * 0.4, h - 0.08, mats["art"])
+
+    elif t in ("shelving", "bookcase"):
+        wood = accent_mat or mats["dining_wood"]
+        # Open uprights + 5 shelves + playful decor/book blocks
+        f.box(-w / 2 + 0.018, 0, 0, 0.032, d, h, wood)
+        f.box(w / 2 - 0.018, 0, 0, 0.032, d, h, wood)
+        n_sh = 5
+        for k in range(n_sh):
+            sz = 0.08 + (h - 0.12) * k / (n_sh - 1)
+            f.box(0, 0, sz, w - 0.04, d - 0.01, 0.025, wood)
+
+    elif t in ("wardrobe", "coat_cabinet"):
+        front_mat = accent_mat or mats["storage_fronts"]
+        f.box(0, 0.02, 0.0, w - 0.02, d - 0.06, 0.08, mats["baseboards"])
+        f.box(0, 0, 0.08, w, d, h - 0.08, front_mat, bevel=0.006)
+        _add_cabinet_seams(f, -d / 2 - 0.001, 0.08, h - 0.08, mats)
+
+    elif t == "bench":
+        wood = accent_mat or mats["dining_wood"]
+        f.box(0, 0, h - 0.045, w, d, 0.045, wood, bevel=0.01)
+        for sx in (-w / 2 + 0.08, w / 2 - 0.08):
+            f.box(sx, 0, 0.0, 0.045, d - 0.06, h - 0.045, wood)
+
+    elif t in ("toilet_wall_hung", "toilet_floor"):
+        f.box(0, d / 2 - 0.08, 0.0, w, 0.16, 1.10, mats["walls"])
+        f.cyl(0, -0.06, 0.22, w * 0.85, d * 0.72, 0.20, mats["ceramic_white"], segments=24)
+
+    elif t in ("washbasin", "washbasin_double", "hand_basin"):
+        f.box(0, 0, 0.55, w, d, 0.28, mats["dining_wood"], bevel=0.008)
+        f.box(0, 0, 0.83, w, d, 0.05, mats["ceramic_white"], bevel=0.01)
+
+    else:
+        # Clean styled fallback block
+        mat_fb = accent_mat or mats["storage_fronts"]
+        f.box(0, 0, 0.0, w, d, h, mat_fb, bevel=0.006)

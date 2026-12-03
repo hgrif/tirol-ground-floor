@@ -1,0 +1,247 @@
+{
+ "$schema": "style.schema.json",
+ "name": "warm_minimal_playful",
+ "title": "Starter Style — Warm Scandinavian / Modern Dutch + Playful Accents",
+ "status": "starter",
+ "description": "Initial starter style profile combining Warm Scandinavian / Japandi (natural light oak, warm limewash neutrals, soft woven textiles) and Modern Dutch warm minimalism (seamless sand-beige cast floor / gietvloer compatible with milled-in UFH, sleek matte cabinetry) lifted with playful accents (terracotta coral, sage/olive green, ochre yellow, curved silhouettes, sculptural pendants).",
+ "inspiration_dir": "data/inspiratie",
+ "source_images": [],
+ "palette": [
+  {
+   "hex": "#F3EFE8",
+   "name": "Warm chalk plaster",
+   "role": "neutral",
+   "pixel_share": 0.28,
+   "note": "Primary matte wall tone across living room and extension"
+  },
+  {
+   "hex": "#D8CEC0",
+   "name": "Warm sand microcement",
+   "role": "neutral",
+   "pixel_share": 0.22,
+   "note": "Seamless UFH-compatible cast floor (gietvloer / microcement) unifying house and extension"
+  },
+  {
+   "hex": "#C29B6C",
+   "name": "Natural European oak",
+   "role": "wood",
+   "pixel_share": 0.16,
+   "note": "Dining table, slatted TV unit, stair treads, cabinet accents"
+  },
+  {
+   "hex": "#E6E0D5",
+   "name": "Oatmeal linen / boucle",
+   "role": "neutral",
+   "pixel_share": 0.10,
+   "note": "Large family sofa upholstery and woven rug"
+  },
+  {
+   "hex": "#7D8B74",
+   "name": "Muted sage green",
+   "role": "foliage",
+   "pixel_share": 0.08,
+   "note": "Matte kitchen cabinetry / tall units + indoor greenery"
+  },
+  {
+   "hex": "#C86D51",
+   "name": "Playful terracotta coral",
+   "role": "accent",
+   "pixel_share": 0.06,
+   "note": "Playful pop: accent armchair / cushions / framed art / pendant detail"
+  },
+  {
+   "hex": "#D9A441",
+   "name": "Warm ochre yellow",
+   "role": "accent",
+   "pixel_share": 0.05,
+   "note": "Secondary playful accent: cushions, ceramic objects, wall art"
+  },
+  {
+   "hex": "#2F2E2C",
+   "name": "Soft charcoal / bronze",
+   "role": "metal",
+   "pixel_share": 0.05,
+   "note": "Window frames, bar stool legs, Quooker tap, slim handles"
+  }
+ ],
+ "materials": {
+  "floor": {
+   "color": "#D8CEC0",
+   "secondary_color": "#CFC3B3",
+   "roughness": 0.42,
+   "pattern": "microcement",
+   "scale": 1.6,
+   "bump_strength": 0.04,
+   "note": "Seamless warm sand-greige PU cast floor / microcement (UFH-compatible, ~6k budget tier)"
+  },
+  "walls": {
+   "color": "#F3EFE8",
+   "secondary_color": "#EAE4DA",
+   "roughness": 0.88,
+   "pattern": "limewash",
+   "scale": 2.2,
+   "bump_strength": 0.05,
+   "note": "Matte warm chalk-white plaster / subtle limewash"
+  },
+  "ceiling": {
+   "color": "#FAF8F4",
+   "roughness": 0.92,
+   "pattern": "solid",
+   "bump_strength": 0.01
+  },
+  "window_frames": {
+   "color": "#343331",
+   "roughness": 0.45,
+   "metallic": 0.15,
+   "pattern": "solid",
+   "note": "Slim matte dark-bronze / charcoal architectural window & door frames"
+  },
+  "baseboards": {
+   "color": "#EFEAE1",
+   "roughness": 0.55,
+   "pattern": "solid"
+  },
+  "kitchen_fronts": {
+   "color": "#7D8B74",
+   "secondary_color": "#6E7B66",
+   "roughness": 0.48,
+   "pattern": "solid",
+   "note": "Matte muted sage-green kitchen fronts (IKEA METOD / custom fronts, ~12k budget)"
+  },
+  "kitchen_island_fronts": {
+   "color": "#C29B6C",
+   "secondary_color": "#AD8658",
+   "roughness": 0.52,
+   "pattern": "fluted_wood",
+   "scale": 1.0,
+   "bump_strength": 0.14,
+   "note": "Warm ribbed/fluted natural oak island cladding (wraps the 1985 pier cleanly in options II/III)"
+  },
+  "kitchen_worktop": {
+   "color": "#F0ECE4",
+   "secondary_color": "#CFC7BA",
+   "roughness": 0.28,
+   "pattern": "veined_stone",
+   "scale": 2.0,
+   "bump_strength": 0.03,
+   "note": "Warm honed composite / Taj Mahal quartz-look worktop"
+  },
+  "sofa_fabric": {
+   "color": "#E2DBD0",
+   "secondary_color": "#D4CBBF",
+   "roughness": 0.94,
+   "pattern": "boucle",
+   "scale": 3.5,
+   "bump_strength": 0.12,
+   "note": "Textured warm oatmeal boucle / heavy linen family sofa"
+  },
+  "dining_wood": {
+   "color": "#C29B6C",
+   "secondary_color": "#A67F52",
+   "roughness": 0.48,
+   "pattern": "oak_plank",
+   "scale": 1.5,
+   "bump_strength": 0.08,
+   "note": "Matte oiled European oak dining table & desks"
+  },
+  "dining_chairs": {
+   "color": "#3C3A37",
+   "secondary_color": "#C29B6C",
+   "roughness": 0.60,
+   "pattern": "solid",
+   "note": "Mix of warm charcoal & oak dining chairs (playful mix-and-match friendly)"
+  },
+  "rug": {
+   "color": "#EAE2D3",
+   "secondary_color": "#D5C4AD",
+   "roughness": 0.96,
+   "pattern": "boucle",
+   "scale": 2.5,
+   "bump_strength": 0.16,
+   "note": "Plush warm woven wool rug with subtle organic pattern"
+  },
+  "stair": {
+   "color": "#BC9668",
+   "secondary_color": "#A27C50",
+   "roughness": 0.50,
+   "pattern": "oak_plank",
+   "scale": 1.4,
+   "bump_strength": 0.07
+  },
+  "storage_fronts": {
+   "color": "#E8E2D7",
+   "roughness": 0.55,
+   "pattern": "solid",
+   "note": "Calm warm-greige handleless wardrobe & pantry fronts blending into the walls"
+  },
+  "accent_primary": {
+   "color": "#C86D51",
+   "secondary_color": "#B55B40",
+   "roughness": 0.85,
+   "pattern": "boucle",
+   "scale": 3.0,
+   "bump_strength": 0.10,
+   "note": "Playful terracotta coral for accent armchair, cushions, pendant dome, and art"
+  },
+  "accent_secondary": {
+   "color": "#D9A441",
+   "secondary_color": "#C28F32",
+   "roughness": 0.78,
+   "pattern": "solid",
+   "note": "Warm ochre/mustard accent for playful cushions, ceramics, and graphic art"
+  },
+  "metal_hardware": {
+   "color": "#383430",
+   "roughness": 0.30,
+   "metallic": 0.85,
+   "pattern": "brushed_metal",
+   "note": "Brushed dark bronze / matte black Quooker tap, stool frames, lamp stems"
+  },
+  "foliage": {
+   "color": "#55714A",
+   "secondary_color": "#3F5736",
+   "roughness": 0.65,
+   "pattern": "solid",
+   "note": "Large architectural indoor plants (Ficus / olive / strelitzia)"
+  }
+ },
+ "lighting": {
+  "garden_azimuth_deg": 90.0,
+  "latitude_deg": 52.06,
+  "preset": "afternoon",
+  "interior_kelvin": 2800,
+  "interior_boost": 1.0,
+  "sun_energy": 3.2,
+  "note": "Garden (+y) provisionally set to East (90 deg) from Energielabel facades; confirm with owner."
+ },
+ "furniture_assets": {},
+ "motifs": [
+  {
+   "name": "Seamless warm microcement floor connecting house and extension",
+   "frequency": "recurring",
+   "applies_to": ["floor"]
+  },
+  {
+   "name": "Ribbed / fluted natural oak island cladding + matte sage cabinetry",
+   "frequency": "recurring",
+   "applies_to": ["kitchen_island", "kitchen_peninsula", "kitchen_run"]
+  },
+  {
+   "name": "Curved / organic dining table & round rug softening the slanted extension geometry",
+   "frequency": "recurring",
+   "applies_to": ["dining_table", "rug"]
+  },
+  {
+   "name": "Playful terracotta coral & ochre accents (statement armchair, cushions, colourful graphic art, ceramic pendant)",
+   "frequency": "accent",
+   "applies_to": ["armchair", "wall_art", "pendant_light"]
+  },
+  {
+   "name": "Lush potted indoor plants near the faceted garden glazing",
+   "frequency": "accent",
+   "applies_to": ["plant"]
+  }
+ ],
+ "ai_prompt_style": "Warm Scandinavian-Japandi meets modern Dutch warm minimalism with playful character: seamless warm sand-beige microcement floor (gietvloer) running continuously across living room and extension, matte warm chalk-white plaster walls, natural oiled European oak dining table and fluted oak kitchen island paired with matte muted sage-green kitchen cabinetry and honed warm-veined stone worktop, oatmeal boucle family sofa, and playful colour accents in terracotta coral and warm ochre (statement armchair, textured throw pillows, colourful modern graphic framed art, sculptural ceramic pendant lamps, lush indoor plants in matte ceramic planters). Architectural photography, Kinfolk / vtwonen editorial aesthetic, natural daylight, realistic soft shadows, 24mm tilt-shift architectural lens, crisp verticals.",
+ "ai_prompt_negative": "changed wall layout, missing structural pier in rear wall, altered window or door positions, extra rooms, dark oppressive mood, grey cold industrial look, cluttered mess, fisheye distortion, text overlays, watermarks"
+}

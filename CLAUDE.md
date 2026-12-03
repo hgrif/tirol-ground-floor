@@ -4,7 +4,7 @@ Redesigning the ground floor (begane grond) of Tirol 104, Utrecht: a 1985 end-of
 52 Premiekoop B woningen, Complex II, block D, Lunetten) with a ~1995 single-storey side/rear extension on a
 slanted plot boundary. The renovation (incl. underfloor heating, heat pump) is planned for spring 2027.
 
-**Language: English** for all docs, code, comments and chat (sources are Dutch; quote Dutch terms where useful).
+**Language: English** for all docs, code, comments and chat, even if the user opens in Dutch (sources are Dutch; quote Dutch terms where useful).
 
 ## Roadmap
 Steps, status and open branches: `docs/roadmap.md` — keep it updated when a step changes.
@@ -30,24 +30,28 @@ AI does **not** measure by eye. Every dimension lives in `model/plan.json` with 
 ```bash
 uv run tirol all          # validate + room table + export (geometry.json, DXF) + render PNG
 uv run tirol validate
+uv run tirol check-derived     # verify model/derived/ geometry, variant reports & schema are in sync
+uv run tirol ci                # full local CI: hygiene, ruff lint/format, derived sync, pytest
+pre-commit run --all-files     # run all pre-commit hooks (install once with `pre-commit install`)
 uv run tirol apply-measurements [--dry-run]   # model/measurements.csv → plan.json (docs/measurement_plan.md)
 uv run tirol measure-docs      # regenerate measurement tables, mapping, A4 sheets (docs/measurement_sheets/)
 uv run pytest -q
 uv run python -m tirol.funda   # re-extract polygons from the Funda plan
 uv run python scripts/blender/run.py   # build .blend/.glb + renders (needs Blender); also renders/angles/ (4 cut-away
                                        # views around the floor, --angles N, 0 = off) and renders/overview.png (contact sheet)
-uv run tirol check-variant <name>      # design variant: apply + checks -> model/derived/variants/<name>/report.md
-uv run tirol render-variant <name>     # + geometry.json, plan.png, plan_compare.png
+uv run tirol check-variant <name>      # design variant: apply + checks -> report.md
+uv run tirol render-variant <name>     # + geometry.json, <name>.dxf, plan.png, plan_compare.png
 uv run tirol variant-all               # all variants in model/variants/
 uv run python scripts/blender/run.py --variant <name>   # Blender top/bird's-eye/eye-level renders of a variant
 uv run python scripts/variant_discussion.py [name]      # sketch | render discussion sheets (docs/figures/variant_discussion/)
+uv run tirol cad [--variant <name> | --all-variants | --all]        # LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM in parallel
+uv run tirol render-all [--variant <name> | --all-variants | --all] # Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
 ```
 
 ## Design variants
 `model/variants/<name>.json` = base plan.json + changes as data (walls/openings/rooms removed/added/modified,
 furniture from `src/tirol/design/library.py`). Format: `src/tirol/design/model.py`; checks: `checks*.py`.
 Sketch → variant workflow: `docs/design_workflow.md` (read intent from sketches, never dimensions).
-`example_*` variants are illustrations derived from documented constraints, not the owner's design.
 
 ## Key facts
 - Original house: inner 5200 × 8400 mm, facades 250, party wall 200, floor-to-floor 2700 (1985 drawing, p.16/p.15).
@@ -63,3 +67,4 @@ Sketch → variant workflow: `docs/design_workflow.md` (read intent from sketche
   `measured_on_site`, `measured_by`, log). Hand edits: set `confidence: measured_on_site` and note the date.
 - Structural changes (end wall, party wall, pier in the 1985 rear wall, lintels) need a structural engineer.
 - Original photos have EXIF orientation: use `magick … -auto-orient` when cropping.
+- Do implementation work in git worktrees (not directly on `main` in the main checkout) and merge back when done; fan out parallelisable work (document transcription, Blender renders, context summaries, variant checks) to subagents where possible.

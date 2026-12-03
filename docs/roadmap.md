@@ -10,10 +10,10 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 0 | Project setup, conversions, knowledge base, current-situation model | ✅ done | `main` |
 | 1 | Site measurements (tape measure, optional iPhone LiDAR) | 🟡 in progress (M01, M04–M08 applied 2026-12-03) | `docs/measurement_plan.md` (M01–M108), A4 sheets in `docs/measurement_sheets/`, `model/measurements.csv` → `uv run tirol apply-measurements`; tracker `docs/validation_todo.md` |
 | 2 | Extension (1995) drawings → `plan.json` | ✅ done (v0.2) | `docs/knowledge/extension_documents.md`, `src/tirol/extension_drawing.py`; open items in `docs/validation_todo.md` |
-| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I–III done, IV waiting | `model/variants/` (optie_1–3 + 3 examples), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `model/derived/variants/` |
+| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I–III done, IV waiting | `model/variants/` (optie_1–3), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `model/derived/variants/` |
 | 4 | Structural engineer questions | ⬜ not started | — |
-| 5 | Style profile + furnishing + visualisation | ⬜ not started | — |
-| 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | ⬜ not started | — |
+| 5 | Style profile + furnishing + visualisation | 🟡 in progress (Phase 1 pipeline + starter renders for optie_1–3 done; Phase 2 awaiting photos in `data/inspiratie/`) | `src/tirol/style/`, `model/styles/`, `scripts/blender/{materials,furniture}.py`, `docs/style_workflow.md`, `model/derived/variants/compare_warm_minimal_playful*.png` |
+| 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | 🟡 CAD pipeline ready (`tirol cad` / `tirol render-all`) | `docs/tools/cad.md`, `src/tirol/cad/`, `scripts/cad/build_freecad.py` |
 
 ## 0. Foundation — done
 - uv project, `tirol` CLI (validate / rooms / export / render), tests, Blender 5.3 pipeline (`scripts/blender/run.py`).
@@ -76,10 +76,24 @@ Prepare a question list + drawings (from `plan.json`/DXF) for an engineer:
 Also: asbestos inventory (1985 build, never investigated) before demolition; locate CV pipes cast into the floors before
 milling for underfloor heating; permit check for any footprint change.
 
-## 5. Style + furnishing + visualisation — not started
-- 10–30 inspiration images → style profile (palette computed from pixels, materials, furniture types, light).
-- Furniture placement per variant as data, checked against clearances; Blender materials/lighting (EEVEE/Cycles).
-- AI mood renders on top of Blender clay renders with depth/line conditioning; never decide sizes from an AI image.
+## 5. Style + furnishing + visualisation — in progress (Phase 1 done)
+- Done (Phase 1, 2026-12-03):
+  - Pixel-based CIE Lab palette extractor (`tirol style-palette`, `src/tirol/style/extract.py`), `StyleProfile` schema
+    (`model/styles/style.schema.json`, `tirol style-validate`), starter profiles `warm_minimal_playful` (microcement)
+    and `warm_oak_playful` (oak herringbone), and workflow guide (`docs/style_workflow.md`).
+  - Multi-camera support (`cameras` in `Variant`) + decor/lighting library items (`dining_table_oval`, `rug_round`,
+    `pendant_light`, `floor_lamp`, `plant`, `wall_art`); added 4 consistent eye-level views + pendants/plant to
+    `optie_1`, `optie_2`, `optie_3` (all 0 errors).
+  - Upgraded Blender pipeline (`scripts/blender/materials.py`, `furniture.py`, `build_model.py`, `run.py`): procedural
+    PBR materials, dimension-locked enriched furniture (sinks/Quooker taps/hobs/ovens from exact `features` offsets) +
+    optional CC0 `.glb` asset loader (`assets/furniture/`), mullions/skylight cutout/garden backdrop, Cycles & EEVEE
+    support, Utrecht sun lighting, and pixel-aligned `clay`/`depth`/`edges`/`prompt.txt` conditioning passes.
+  - Generated styled Cycles renders, conditioning passes, Layer-2 AI mood renders, and side-by-side comparison matrices
+    across `optie_1`, `optie_2`, and `optie_3` (`model/derived/variants/compare_warm_minimal_playful*.png`).
+- Next (Phase 2):
+  - Drop 10–30 inspiration photos into `data/inspiratie/`, run `tirol style-palette data/inspiratie --name tirol_main`,
+    synthesize `model/styles/tirol_main.json`, incorporate any kept/new furniture pieces, confirm garden compass
+    orientation (`garden_azimuth_deg`), and regenerate the final comparative visualisations.
 
 ## 6. Hand-off — not started
 - Per chosen variant: dimensioned plan (PNG/PDF), DXF, optionally IFC (Bonsai/ifcopenshell), wall demolition/new-build plan,
