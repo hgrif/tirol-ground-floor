@@ -10,7 +10,7 @@
   "1985 rear wall W_rear_orig kept with both openings and the pier x 2600-3230 (owner, 2026-12-03). The strip behind it (2170 mm to the garden facade) is too shallow for an island with its clearances (back 1000 + island 900-1000 + front 1200), so the island has its working side to the garden and no seating on the street side. People walk around the end-wall pier (end wall + wall stub, x -371..220) as the owner described.",
   "Shed: the sketch draws the party-wall-line wall X_right and the shed front X_dining_kast dotted -> both removed, which also removes the old cupboard door O_kast_door. X_kast (outer shed wall) kept. X_right is tagged load-bearing in plan.json -> engineer.",
   "Symbols: 'X' boxes = tall units 600 wide (kitchen_run_tall 2400 = 4 units, with oven column); '|||' strips = shallow cabinet/shelf fronts (library 'shelving', 400 deep); the large shaded rectangle in the shed = tall fridge-freezer/larder column (kitchen_run_tall 1200, h 2000 because the shed ceiling is ~2120); '∷' on the island = hob; tap symbol = sink.",
-  "Island (owner 2026-12-03: 'more in line with the sketch'): library kitchen_island w 3000, d 900, x 0..3000, y 8700-9600, its west end in line with the inner face of the end wall as on the sketch; 1220 working aisle to the garden facade (10820). It stands 50 mm behind the 1985 rear wall, so opening O_rear_1 is closed off by the island's back; the way in is around its west end (the bay by the new corner pier) or through O_rear_2 past its east end (x 3000 vs pier/opening at 3230). No stools (owner 2026-12-03: 'remove the chairs, similar to the sketch'). Previous position x -1550..1450 with stools in the bay.",
+  "Island (owner 2026-12-03): extends to the outsides of both piers - from the outer face of the corner column (x -371, end wall) to the east side of the middle pier (x 3230): library kitchen_island w 3600 (its maximum; west end at x -370, 1 mm inside the column face), d 900, y 8700-9600; 1220 working aisle to the garden facade (10820). It stands 50 mm behind the 1985 rear wall, so it closes off O_rear_1 and runs past the corner column; the way in from the house is through O_rear_2 (x 3230-4830) past its east end, which lines up with the pier. Sink (x 2100) and hob (x 650) unchanged. No stools (owner 2026-12-03). Earlier: x 0..3000, before that x -1550..1450 with stools in the bay.",
   "Storage size: the owner suggested a ~0.5 m smaller storage. Checked in code (partition moved 0-900 mm in 100 mm steps, island searched over position and length): it changes nothing, because the end wall (to y 8650) stops the island from moving further towards the street, and the bay already gives the stools 1000 mm. Storage kept at its current size.",
   "Island orientation: the cook works on the garden side facing the living room. Sink/hob offsets follow the sketch order (hob towards the end-wall side, sink right of centre) with ~750 prep space and >= 300 hob landing between them.",
   "Tall units along the slanted wall X_slant, starting at the reduced storage partition as on the sketch (owner, 2026-12-03): 4 x 600 ('X X X X'), street end 10 mm off the partition face (y 7184), running towards the garden to y ~9550. The storage door stays at the east end of the partition (x -1460..-665), clear of the column.",
@@ -386,22 +386,22 @@
   {
    "id": "K_island",
    "type": "kitchen_island",
-   "x": 1500.0,
+   "x": 1430.0,
    "y": 9150.0,
    "rotation": 180,
-   "w": 3000,
+   "w": 3600,
    "d": 900,
    "features": [
     {
      "role": "sink",
-     "offset": 900
+     "offset": 1130
     },
     {
      "role": "hob",
-     "offset": 2350
+     "offset": 2580
     }
    ],
-   "note": "Parallel to the 1985 rear wall, x 0..3000 / y 8700-9600: west end in line with the end wall, as on the sketch (owner). No stools (owner: 'remove the chairs, similar to the sketch')."
+   "note": "Parallel to the 1985 rear wall, x -370..3230 (library max 3600) / y 8700-9600: from the outer face of the corner column (end wall) to the garden-side end of the middle pier, i.e. to the outsides of both piers (owner 2026-12-03). Sink and hob kept at the same place. No stools (owner)."
   },
   {
    "id": "P_strip_1",
@@ -486,7 +486,7 @@
   {
    "id": "V_pendant_island",
    "type": "pendant_light",
-   "x": 1500.0,
+   "x": 1430.0,
    "y": 9150.0,
    "rotation": 180,
    "w": 1100,
