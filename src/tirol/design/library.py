@@ -157,3 +157,15 @@ def table() -> list[dict]:
          "clearance": it.clearance, "resizable": it.resizable}
         for it in _ITEMS
     ]  # fmt: skip
+
+
+# --- appended block: items added for variant optie_4 (owner sketch option IV) ---------------------------------
+# fmt: off
+_ITEMS_OPTIE_4 = [
+    _i("dining_table_round_d140", "Round dining table D140 (6 seats)", "dining", 1400, 1400, 750,
+       clearance={"front": 750, "back": 750, "left": 750, "right": 750},
+       note="Round table for 6 (option IV); chairs are part of the table item; needs ~2.9 x 2.9 m incl. chairs."),
+]
+# fmt: on
+_ITEMS.extend(_ITEMS_OPTIE_4)
+LIBRARY.update({it.key: it for it in _ITEMS_OPTIE_4})
