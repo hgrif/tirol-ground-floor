@@ -30,6 +30,9 @@ AI does **not** measure by eye. Every dimension lives in `model/plan.json` with 
 ```bash
 uv run tirol all          # validate + room table + export (geometry.json, DXF) + render PNG
 uv run tirol validate
+uv run tirol check-derived     # verify model/derived/ geometry, variant reports & schema are in sync
+uv run tirol ci                # full local CI: hygiene, ruff lint/format, derived sync, pytest
+pre-commit run --all-files     # run all pre-commit hooks (install once with `pre-commit install`)
 uv run tirol apply-measurements [--dry-run]   # model/measurements.csv → plan.json (docs/measurement_plan.md)
 uv run tirol measure-docs      # regenerate measurement tables, mapping, A4 sheets (docs/measurement_sheets/)
 uv run pytest -q

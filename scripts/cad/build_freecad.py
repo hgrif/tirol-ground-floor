@@ -352,7 +352,11 @@ def build(geometry_path: Path, out_dir: Path, name: str) -> None:
     # 4. Base fixtures
     for f in geo.get("fixtures", []):
         kind = f.get("kind", "")
-        solid = _stair_shape(f["polygon"]) if "stair" in kind.lower() else _poly_solid(f["polygon"], 0.0, _fixture_height(kind))
+        solid = (
+            _stair_shape(f["polygon"])
+            if "stair" in kind.lower()
+            else _poly_solid(f["polygon"], 0.0, _fixture_height(kind))
+        )
         if solid is None:
             continue
         obj = _add_part(doc, g_fixtures, f["id"], solid, ifc_type="BuildingElementProxy", props={"FixtureKind": kind})
@@ -438,7 +442,9 @@ def build(geometry_path: Path, out_dir: Path, name: str) -> None:
                 # Project top-down onto XY plane; flip Y in SVG via direction (0, 0, 1)
                 frag = TechDraw.projectToSVG(comp_plan, FreeCAD.Vector(0, 0, 1))
                 svg_plan = out_dir / "freecad_plan.svg"
-                svg_plan.write_text(_wrap_hlr_svg(frag, f"{title_base} — FreeCAD Plan Cut (z=1200 mm)", stroke_ratio=0.0020))
+                svg_plan.write_text(
+                    _wrap_hlr_svg(frag, f"{title_base} — FreeCAD Plan Cut (z=1200 mm)", stroke_ratio=0.0020)
+                )
                 print(f"[freecad] exported {svg_plan}", flush=True)
             except Exception as exc:  # noqa: BLE001
                 print(f"[freecad] WARN plan SVG failed: {exc}", flush=True)
@@ -452,7 +458,9 @@ def build(geometry_path: Path, out_dir: Path, name: str) -> None:
                 comp_iso.Placement = FreeCAD.Placement(FreeCAD.Vector(0, 0, 0), rot_x.multiply(rot_z))
                 frag = TechDraw.projectToSVG(comp_iso, FreeCAD.Vector(0, 0, 1))
                 svg_iso = out_dir / "freecad_iso.svg"
-                svg_iso.write_text(_wrap_hlr_svg(frag, f"{title_base} — FreeCAD Isometric Cutaway", stroke_ratio=0.0015))
+                svg_iso.write_text(
+                    _wrap_hlr_svg(frag, f"{title_base} — FreeCAD Isometric Cutaway", stroke_ratio=0.0015)
+                )
                 print(f"[freecad] exported {svg_iso}", flush=True)
             except Exception as exc:  # noqa: BLE001
                 print(f"[freecad] WARN iso SVG failed: {exc}", flush=True)
