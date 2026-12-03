@@ -25,7 +25,8 @@
   "Ceiling heights set on the new rooms: kitchen and dining 2350 (extension), kitchen strip 2450 (house).",
   "Accepted warning: R_kast clear height 2120 (< 2300): the shed holds the tall units and a cupboard only.",
   "Modelling detail: a 5 mm joint is left between K_counter and K_counter_shed because two end-to-end counter pieces are otherwise reported as facing counters at 0 mm.",
-  "Ground-floor bathroom: not in this option (as option I, where the owner dropped it)."
+  "Ground-floor bathroom: not in this option (as option I, where the owner dropped it).",
+  "Hall length (owner 2026-12-03: 'the hallway is shorter in the sketch'): the extended hall now ends at y 3950, halfway along the stair run (F_stair y 2825-5080), instead of at the stair's garden end (5160). The rule is the stair midpoint; the sketch gives intent only. The hall door (930) stays in the hall's garden-side end; the stair's upper half gets fixed glass along its open side towards the living room (also the balustrade), and the glass under the top of the stair stays. Living room +1.4 m2. To confirm: exact hall length."
  ],
  "structural_notes": [
   "W_rear_orig (1985 rear wall) kept: openings, lintels and the pier x 2600-3230 unchanged. The counter is built around the pier and fills the openings' floor band: no fixing/chasing into the pier without the engineer.",
@@ -173,6 +174,14 @@
     ],
     [
      3030,
+     3950
+    ],
+    [
+     4210,
+     3950
+    ],
+    [
+     4210,
      5160
     ],
     [
@@ -188,7 +197,7 @@
      6900
     ]
    ],
-   "note": "Ends at the extended hall (x 3030) and at the glass wall G_living (y 6900)."
+   "note": "Ends at the (shortened) extended hall and the glass along the stair, and at the glass wall G_living (y 6900)."
   },
   {
    "id": "R_hall",
@@ -212,11 +221,11 @@
     ],
     [
      4280,
-     5090
+     3880
     ],
     [
      3100,
-     5090
+     3880
     ],
     [
      3100,
@@ -489,7 +498,7 @@
   },
   {
    "id": "G_hall",
-   "name": "Glass wall of the extended hall (along the stair and across its garden end)",
+   "name": "Glass wall of the extended hall (shortened: ends halfway along the stair, then glass along the stair's open side and across its garden end)",
    "path": [
     [
      3030,
@@ -497,6 +506,14 @@
     ],
     [
      3030,
+     3950
+    ],
+    [
+     4210,
+     3950
+    ],
+    [
+     4210,
      5160
     ],
     [
@@ -509,7 +526,7 @@
    "height": 2450,
    "type": "partition",
    "load_bearing": false,
-   "source": "variant: owner 2026-12-03 (hallway extended alongside the stair, door on the garden side); first segment in line with W_entree, second on the line of the old under-stair cupboard rear (W_stair)"
+   "source": "variant: owner 2026-12-03 (hallway extended alongside the stair, door on the garden side); first segment in line with W_entree, second on the line of the old under-stair cupboard rear (W_stair); shortened to the stair's midpoint (owner 2026-12-03: 'the hallway is shorter in the sketch')"
   },
   {
    "id": "G_living",
@@ -560,7 +577,7 @@
    "kind": "window",
    "y_range": [
     2825,
-    5090
+    3880
    ],
    "height": 2400,
    "sill": 0,
@@ -582,16 +599,28 @@
    "note": "Hall -> living door at the garden-side end of the extended hall (owner 2026-12-03), 930 frame, glass; opens into the hall so its leaf stays clear of the desk."
   },
   {
-   "id": "O_hall_glass_end",
+   "id": "O_hall_glass_stair",
+   "wall": "G_hall",
+   "kind": "window",
+   "y_range": [
+    3950,
+    5160
+   ],
+   "height": 2400,
+   "sill": 0,
+   "note": "Fixed glass along the open side of the stair's upper half, now facing the living room (also its balustrade)."
+  },
+  {
+   "id": "O_hall_glass_top",
    "wall": "G_hall",
    "kind": "window",
    "x_range": [
-    4110,
+    4210,
     5200
    ],
    "height": 2400,
    "sill": 0,
-   "note": "Fixed glass under the top end of the stair."
+   "note": "Fixed glass under the top end of the stair (as before)."
   },
   {
    "id": "O_glass_door",
