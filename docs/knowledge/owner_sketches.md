@@ -10,10 +10,12 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 **[owner]**; readings marked *(?)* are still my interpretation (open questions in §6).
 
 ## 1. Orientation and notation
+- Terms: **1985 rear wall** = rear facade of the original house (y ≈ 8400–8650, `W_rear_orig`), an interior wall between
+  house and extension since the extension was built. **Extension rear glazing** = the garden-side glazing of the extension.
 - All four sketches use the orientation of the `plan.json` render: street/front facade at the bottom, garden at the top,
   extension with the slanted wall on the left, party wall on the right. Front door ▲ at bottom right (current hall).
-- Solid line = wall. Dotted / dash-dot line = open boundary, opening or glazing. The dash-dot line with ticks along the old
-  rear facade (y ≈ 8400) = the **existing openings in a wall that stays** **[owner]**.
+- Solid line = wall. Dotted / dash-dot line = open boundary, opening or glazing. The dash-dot line with ticks along the 1985
+  rear wall (y ≈ 8400) = the **existing openings in a wall that stays** **[owner]**.
 - **X** = tall cabinet **[owner]**. Other kitchen symbols (∷, |||, ‡) are placeholders: the kitchen layout is worked out
   later, when furniture is placed **[owner]**.
 - Furniture drawn: oval/round dining table + chairs, L/U sofa, armchair, round rug/plant, bar stools at counters,
@@ -22,7 +24,7 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 ## 2. Decisions for all options [owner]
 | Element | Decision |
 |---|---|
-| Old rear facade (y ≈ 8400, pier x 2600–3230) | **Kept**, with its existing openings. Option IV may remove "a column" *(?)* (§6) → structural engineer. |
+| 1985 rear wall (y ≈ 8400, pier x 2600–3230) | **Kept**, with its existing openings. Option IV may remove "a column" *(?)* (§6) → structural engineer. |
 | Extension rear glazing | Kept; possibly (partly) replaced by a sliding door. |
 | Ground-floor bathroom | **Dropped.** |
 | Second entrance (existing door at the front of the storage, to the side path) | Kept in **all** options, also where the sketch does not mark it. |
@@ -33,17 +35,17 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 
 ## 3. Per option
 ### Option I
-- Kitchen island **parallel** to the old rear facade, in the extension just behind it (x ≈ 0–4400 *(?)*), 2 stools on the
+- Kitchen island **parallel** to the 1985 rear wall, in the extension just behind it (x ≈ 0–4400 *(?)*), 2 stools on the
   living-room side; **tall cabinets** at both ends **[owner]**.
 - Old shed: cabinet strips along its rear wall + a tall unit column along its party-wall side.
 - Column of **X tall cabinets** along the slanted wall, just garden-side of the storage partition.
 - Storage kept as a closed room; the area there is **a place to sit or a desk** (to decide) **[owner]**.
-- **Under-stair cupboard removed** **[owner]**; desk with chair on the party-wall side between the stair and the old rear
-  facade **[owner]**.
+- **Under-stair cupboard removed** **[owner]**; desk with chair on the party-wall side between the stair and the 1985 rear
+  wall **[owner]**.
 - Living: L-sofa + armchair + round rug.
 
 ### Option II
-- Kitchen island **perpendicular** to the old rear facade (along y), 2 stools.
+- Kitchen island **perpendicular** to the 1985 rear wall (along y), 2 stools.
 - Old shed becomes a **walk-in pantry** (U of shelves, open towards the kitchen).
 - **Kitchen run along the party wall from the pantry to the stair** **[owner]**, with X tall cabinets.
 - Storage partition rebuilt as a **cabinet wall** facing the kitchen; **wider opening from the living room into the storage
@@ -54,17 +56,17 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 - Long **peninsula counter** from the shed westwards, 2 stools on the house side.
 - Old shed: **tall cabinets** (box + X X column), forming an L with the peninsula; **dead space behind them** **[owner]**.
 - Storage: cabinet strip towards the kitchen like II; second entrance (as in all options).
-- **Under-stair cupboard removed** **[owner]**; desk with chair on the party-wall side between the stair and the old rear
-  facade **[owner]**.
+- **Under-stair cupboard removed** **[owner]**; desk with chair on the party-wall side between the stair and the 1985 rear
+  wall **[owner]**.
 - Living: **U-sofa** in the front-left.
 
 ### Option IV (rough — more to fill in)
-- **Living area in the extension behind the house**: L-sofa on the party-wall side, behind the old rear facade.
+- **Living area in the extension behind the house**: L-sofa on the party-wall side, behind the 1985 rear wall.
 - **Kitchen ("K") as a long run against the slanted extension wall** (garden side of the storage) + a **kitchen island**
   **[owner]** between the run and the sofa.
 - Round dining table (≈ 6 seats) in the rear-left corner of the extension. The curved line is a walking route: ignore it
   **[owner]**.
-- Old rear facade kept with openings; **a column may be removed** **[owner]**: which one is open (§6).
+- 1985 rear wall kept with openings; **a column may be removed** **[owner]**: which one is open (§6).
 - Storage **kept** **[owner]**.
 - Old shed: not considered yet; could hold cabinets or a pantry **[owner]**.
 - Front part of the house (old living room): cabinet wall with ||| fronts beside the stair; against the front facade a
@@ -78,16 +80,16 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 | Old shed | cabinets + tall unit | walk-in pantry | tall cabinets (dead space behind) | open: cabinets or pantry |
 | Storage | kept; seat or desk | cabinet wall + opening from living | cabinet wall | kept |
 | End-wall opening | no | **yes (wide)** | no | no *(?)* |
-| Old rear facade | kept | kept | kept | kept, column removed? |
+| 1985 rear wall | kept | kept | kept | kept, column removed? |
 | Under-stair cupboard | **removed** | kept | **removed** | open |
 | Living position | front | front | front | **extension, behind the house** |
 
 ## 5. Implications for step 3 (variant checks)
 - Option II: wide opening in the end wall → structural engineer (step 4). Kitchen run on the party wall → check walkway
   between run and island (≥ 900–1000 mm) and at the stair; water/drain path to the soil stack.
-- Option IV: removing a column in the old rear facade → structural engineer.
-- Option I/III: island/peninsula ≈ 4.4–4.5 m long → check walkways to the old-rear-facade openings and the dining zone.
-- All: walking routes through the existing openings in the old rear facade (their widths from `plan.json`).
+- Option IV: removing a column in the 1985 rear wall → structural engineer.
+- Option I/III: island/peninsula ≈ 4.4–4.5 m long → check walkways to the 1985-rear-wall openings and the dining zone.
+- All: walking routes through the existing openings in the 1985 rear wall (their widths from `plan.json`).
 - Underfloor heating: counters/islands fixed to the floor need pipe-free zones.
 
 ## 6. Still open
@@ -95,7 +97,7 @@ Figure: `docs/figures/question_hall_wall_and_pier.png` (current plan + the same 
 1. **Hall wall** (`W_entree`, x ≈ 2990, y ≈ 1150–2700: between the living room and the hall, with the living-room door):
    kept as it is, or changed? In the sketches the line next to the WC block (where the TV is) seems to continue further
    towards the garden *(?)*.
-2. **Column / pier:** the old rear facade has two openings with a pier between them (x 2600–3230, `plan.json` from the 1985
+2. **Column / pier:** the 1985 rear wall has two openings with a pier between them (x 2600–3230, `plan.json` from the 1985
    drawing). The owner thinks "the column has been removed": already gone today (→ `plan.json` must change, measure on site),
    or to be removed in option IV (→ structural engineer)?
 3. **Under-stair cupboard:** removed in I and III, kept in II, open in IV; a free choice that can be changed for all options

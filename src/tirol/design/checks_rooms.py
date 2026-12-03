@@ -300,7 +300,7 @@ def check_structure(ctx: Ctx) -> list[Finding]:
         state = load_bearing_state(w)
         where = centre_of(wall_solid(w))
         if w["id"] == "W_rear_orig":
-            out.append(Finding("structure", "warning", "W_rear_orig removed: the old rear facade carries the facade "
+            out.append(Finding("structure", "warning", "W_rear_orig removed: the 1985 rear wall carries the facade "
                                "above; pier + lintels: structural engineer", [w["id"]], where))  # fmt: skip
         if state == "no":
             continue

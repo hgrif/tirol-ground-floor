@@ -15,7 +15,7 @@
  ],
  "structural_notes": [
   "Load-bearing: concrete party wall (W_party) and end wall (W_left) carry the side-to-side floor spans; neither is touched.",
-  "The pier x 2600-3230 and the lintels in the old rear facade (W_rear_orig) are kept as they are. Widening the openings or removing the pier is possible in principle but needs a structural engineer (steel beam + bearing).",
+  "The pier x 2600-3230 and the lintels in the 1985 rear wall (W_rear_orig) are kept as they are. Widening the openings or removing the pier is possible in principle but needs a structural engineer (steel beam + bearing).",
   "The slanted extension wall X_slant is load-bearing for the flat roof; wall cabinets need fixings suited to its (unknown) inner leaf."
  ],
  "rooms_remove": [

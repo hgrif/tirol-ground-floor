@@ -32,7 +32,7 @@ The client names on the title block are private persons and are left out here. (
 
 ## Construction specs (details_side_2.jpg, text block right of the section)
 
-- Lichtstraat (roof light strip): "lichtdoorlatende platen dubbelwandig", i.e. twin-wall translucent sheets (polycarbonate). It slopes from the old rear facade, at about +3.5 m, down to the extension roof. It is about 0.83 m wide.
+- Lichtstraat (roof light strip): "lichtdoorlatende platen dubbelwandig", i.e. twin-wall translucent sheets (polycarbonate). It slopes from the 1985 rear wall, at about +3.5 m, down to the extension roof. It is about 0.83 m wide.
 - Flat roof: "bitumineuze dakbedekking; isolatie Opstalan gdp/18/2,5/pg Rc=2,5; balklaag met plafond gipsplaten". So bitumen roofing on insulation with Rc = 2.5, on timber joists, with a plasterboard ceiling.
 - Floor: "Haco combinatievloer Rc=2,5", an insulated prefab floor over a crawl space.
 - Foundation: "funderingsbalk op palen" (foundation beam on piles).

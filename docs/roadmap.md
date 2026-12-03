@@ -32,7 +32,7 @@ Goal: turn every `funda_indicative` / `estimate` value into `measured_on_site`.
   LiDAR scan (Polycam/RoomPlan) as a cross-check; photo + reference object for details.
 - Tooling (merged): `docs/measurement_plan.md` (M01–M108, A/B priority), A4 sheets in `docs/measurement_sheets/`,
   `model/measurements.csv` → `uv run tirol apply-measurements` + tests.
-- Priority A items: old rear-facade openings + pier, dining depth/width, kitchen glazing segments + diagonals, slanted wall
+- Priority A items: 1985 rear-wall openings + pier, dining depth/width, kitchen glazing segments + diagonals, slanted wall
   offsets, ceiling heights + floor step house/extension, cupboard leg behind the dining room, WC width, meterkast depth.
 - Done when: priority-A items measured and applied, `tirol all` passes, renders checked.
 
@@ -47,7 +47,7 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
 ## 3. Sketches → design variants — options I–III done, IV waiting
 - Done: 4 sketches in `data/schetsen/` (Optie I–III at ca. 1:100, Optie IV freehand/rotated); JPGs in `data/converted/schetsen/`;
   intent per option + open owner questions in `docs/knowledge/owner_sketches.md`.
-- Owner answered most questions (2026-12-03): old rear facade kept (option IV may remove a column), ground-floor bathroom
+- Owner answered most questions (2026-12-03): 1985 rear wall kept (option IV may remove a column), ground-floor bathroom
   dropped, second entrance in the storage kept in all options, WC/meterkast stay. Still open: `owner_sketches.md` §6.
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
@@ -58,7 +58,7 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
 
 ## 4. Structural engineer — not started
 Prepare a question list + drawings (from `plan.json`/DXF) for an engineer:
-- pier (x 2600–3230) and lintels in the old rear facade; can openings be widened?
+- pier (x 2600–3230) and lintels in the 1985 rear wall; can openings be widened?
 - confirm floors span side-to-side (party wall / end wall, 20 cm concrete) and that 7 cm gypsum partitions are free to remove;
 - extension foundation, flat-roof capacity for heat-pump/air-con outdoor units;
 - any opening in the end wall (kopgevel).

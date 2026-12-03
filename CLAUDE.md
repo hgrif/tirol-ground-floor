@@ -51,11 +51,13 @@ Sketch → variant workflow: `docs/design_workflow.md` (read intent from sketche
 - Original house: inner 5200 × 8400 mm, facades 250, party wall 200, floor-to-floor 2700 (1985 drawing, p.16/p.15).
 - Funda plan calibrated at 94.35 px/m and consistent with the 1985 drawing at the scale level; local positions indicative.
 - Ceiling heights (Funda): house 2.45 m, extension 2.35 m, rear cupboard 2.12 m.
+- Terms: **1985 rear wall** (`W_rear_orig`, y 8400–8650) = the original house's rear facade, an interior wall since the
+  extension; two openings + pier x 2600–3230. Not the **extension rear glazing** (garden side, slanted/faceted).
 - Open discrepancies + site-measurement checklist: `docs/measurements.md` §5–6.
 
 ## Working rules
 - Change geometry only in `plan.json`, then run `uv run tirol all` and look at the PNG.
 - Site measurements go into `model/measurements.csv` and are applied with `uv run tirol apply-measurements` (sets
   `measured_on_site`, `measured_by`, log). Hand edits: set `confidence: measured_on_site` and note the date.
-- Structural changes (end wall, party wall, pier in the old rear facade, lintels) need a structural engineer.
+- Structural changes (end wall, party wall, pier in the 1985 rear wall, lintels) need a structural engineer.
 - Original photos have EXIF orientation: use `magick … -auto-orient` when cropping.

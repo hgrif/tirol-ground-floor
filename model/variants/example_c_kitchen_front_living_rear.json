@@ -16,7 +16,7 @@
  ],
  "structural_notes": [
   "Load-bearing: concrete party wall (W_party) and end wall (W_left) carry the side-to-side floor spans; neither is touched.",
-  "The pier x 2600-3230 and the lintels in the old rear facade (W_rear_orig) are kept as they are. Widening the openings or removing the pier is possible in principle but needs a structural engineer (steel beam + bearing).",
+  "The pier x 2600-3230 and the lintels in the 1985 rear wall (W_rear_orig) are kept as they are. Widening the openings or removing the pier is possible in principle but needs a structural engineer (steel beam + bearing).",
   "Closing the storage street door changes the extension facade (non-structural infill, check lintel).",
   "New partition in the storage is 7 cm gypsum, non-load-bearing; the slanted wall X_slant is not touched."
  ],

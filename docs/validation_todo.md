@@ -33,7 +33,7 @@ Background: `docs/measurements.md` (discrepancies §5), `docs/knowledge/extensio
 
 ## C. Structural (for the structural engineer, not the owner)
 
-- [ ] Is the pier in the old rear facade (x ≈ 2600–3230) load-bearing? Lintels over both openings.
+- [ ] Is the pier in the 1985 rear wall (x ≈ 2600–3230) load-bearing? Lintels over both openings.
 - [ ] Party wall and end wall bear the floors (assumed, 1985 TO). Confirm before any opening.
 - [ ] CV pipes are cast into the floors (1985 TO p.27): locate them before milling for underfloor heating.
 
@@ -43,10 +43,10 @@ Background: `docs/measurements.md` (discrepancies §5), `docs/knowledge/extensio
 
 | # | Measure | Model (Funda) | Drawing 1995 | Element |
 |---|---|---|---|---|
-| D1.1 | Kitchen rear-left inner corner: offset from the line of the end wall's outer face (x) and from the old rear facade (y) | (−3953, 14287) | (−4213, 14511) | `X_slant`, `X_rear_kitchen` |
+| D1.1 | Kitchen rear-left inner corner: offset from the line of the end wall's outer face (x) and from the 1985 rear wall (y) | (−3953, 14287) | (−4213, 14511) | `X_slant`, `X_rear_kitchen` |
 | D1.2 | Slanted wall angle: two offsets from a reference line parallel to the living room, at the storage front and at the kitchen rear | 9.4° | 10.4° | `X_slant` |
 | D1.3 | Kitchen faceted rear wall: the jambs of the double doors and the length of every facet (measure the diagonals) | doors −1640…30 | doors −1990…−359 | `X_rear_kitchen`, `O_kitchen_*` |
-| D1.4 | Dining depth: from the old rear facade (outer face) to the inside of the rear glazing, at the left and right ends | 2170 | ≈2300–2360 | `X_rear_dining` |
+| D1.4 | Dining depth: from the 1985 rear wall (outer face) to the inside of the rear glazing, at the left and right ends | 2170 | ≈2300–2360 | `X_rear_dining` |
 | D1.5 | Dining width, and the glazing / door widths in the dining rear wall | 4530 | — | `X_rear_dining`, `O_dining_*` |
 | D1.6 | Storage front wall: distance of its inner face from the front facade line, and its thickness | 2490 | 2644 (wall ≈0.4 m?) | `X_berging_front` |
 | D1.7 | Storage exterior door: position along the front wall, and width | x −1820…−1110 | x −1495…−495 | `O_berging_front` |
@@ -61,7 +61,7 @@ Background: `docs/measurements.md` (discrepancies §5), `docs/knowledge/extensio
 - [ ] D2.1 Living room inner width at the front, middle and rear (expect 5200)
 - [ ] D2.2 Living room inner depth along both side walls (expect 8400)
 - [ ] D2.3 End wall thickness, e.g. at the storage door (model 371 estimate; drawing 1995 ≈415–425)
-- [ ] D2.4 Old rear facade: thickness, both openings (width, height), pier width (model: openings 220–2600 and 3230–4830)
+- [ ] D2.4 1985 rear wall: thickness, both openings (width, height), pier width (model: openings 220–2600 and 3230–4830)
 - [ ] D2.5 Ceiling heights in the living room; floor level step between the house and the extension
 
 ### D3. Original house (priority B)
