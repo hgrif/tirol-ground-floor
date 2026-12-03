@@ -37,8 +37,22 @@
      "render": "wall:G_living",
      "note": "Owner (2026-12-03): a new glass wall that closes off the living room, end wall to party wall, in line with the reduced storage partition (y 7074–7174). Fixed glass with a 930 door in the middle, as on the sketch."
     },
-        {"n": "C", "tag": "End-wall opening 1.23 m", "sketch": null, "render": [[-185, 7174], [-185, 8400]],
-         "note": "Opening O_endwall_corner in the end wall, 1226 mm clear (y 7174–8400), from the glass-wall line to the corner column. The top-down render shows the lintel over it, so it looks closed there."}
+    {
+     "n": "C",
+     "tag": "End-wall opening 1.23 m",
+     "sketch": null,
+     "render": [
+      [
+       -185,
+       7174
+      ],
+      [
+       -185,
+       8400
+      ]
+     ],
+     "note": "Opening O_endwall_corner in the end wall, 1226 mm clear (y 7174–8400), from the glass-wall line to the corner column. The top-down render shows the lintel over it, so it looks closed there."
+    }
    ],
    "markers": [
     {
@@ -223,22 +237,6 @@
      "sketch": null,
      "render": "wall:W_rear_orig",
      "note": "Not drawn on this sketch. Modelled at y 8400–8650; the island runs through it and encloses the pier (owner)."
-    },
-    {
-     "n": "B",
-     "tag": "Glass wall living | kitchen",
-     "sketch": [
-      [
-       490,
-       1098
-      ],
-      [
-       1010,
-       1098
-      ]
-     ],
-     "render": "wall:G_living",
-     "note": "Owner (2026-12-03): a glass wall here too, as in Option I. Modelled on the stair-wall line (y 5060–5160), end wall to the extended hall, fixed glass with a 930 door in the middle (the door is an assumption: confirm)."
     },
     {
      "n": "C",
