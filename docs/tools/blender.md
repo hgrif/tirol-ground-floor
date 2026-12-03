@@ -32,6 +32,7 @@ uv run python scripts/blender/run.py --refresh       # first `tirol all`, then b
 uv run python scripts/blender/run.py --no-render     # .blend + .glb only
 uv run python scripts/blender/run.py --engine workbench   # fallback if EEVEE fails headless
 uv run python scripts/blender/run.py --samples 64    # smoother EEVEE renders
+uv run python scripts/blender/run.py --variant <name>   # a design variant, see "Variants" below
 
 # the same without the wrapper
 blender -b --python-exit-code 1 -P scripts/blender/build_model.py -- \
@@ -68,6 +69,39 @@ Renders use EEVEE with the AgX view transform. `--engine workbench` is a fallbac
   rear openings and the garden. Shown with ceilings.
 - `birdseye_cutaway.png`: perspective from the front-left and above, with walls cut at 2.0 m, no ceilings and glass
   hidden.
+
+## Variants
+
+A design variant (`model/variants/<name>.json`, see `src/tirol/design/`) is built with the same script.
+`tirol render-variant` writes `model/derived/variants/<name>/geometry.json`: the base shape plus
+`walls[].status`, `removed_walls`, `rooms[].zone`, `items` and `variant`. `build_model.py` switches to variant mode
+when the geometry has a `variant` key.
+
+```sh
+uv run python scripts/blender/run.py --variant <name>            # render-variant <name>, then build + render
+uv run python scripts/blender/run.py --variant path/to/x.json    # a variant file outside model/variants/
+uv run python scripts/blender/run.py --all-variants              # every model/variants/*.json
+uv run python scripts/blender/run.py --variant <name> --engine workbench   # other args pass through
+```
+
+A non-zero exit of `render-variant` (design-check errors) only prints a note: the 3D build still runs as long
+as `geometry.json` was written. Outputs in `model/derived/variants/<name>/`:
+
+- `<name>.blend`, `<name>.glb`
+- `renders/top_ortho.png`: plan cut at 1.2 m with room labels (placed in free floor, away from furniture).
+- `renders/birdseye.png`: bird's-eye cut-away (walls at 2.0 m) with the furniture, no labels.
+- `renders/eye_level.png`: 1.6 m eye height from the living room towards the kitchen/dining extension. Override
+  per variant with an optional `variant.camera = {"location": [x, y, z], "target": [x, y, z], "lens": mm}`
+  (mm, z may be omitted: 1600 / 1000), read defensively.
+
+Extra collections and materials in variant mode:
+
+| Collection / material | Contents |
+|-----------------------|----------|
+| `Items`        | Low-poly furniture per item, rotated by `rotation_deg` around its centre (width along local x, depth along local y, front at local -y). Kitchen counters and islands get a dark worktop slab; sofas are seat + back + arms; dining tables are top + legs with 4-6 chairs; toilets, basins, baths in white; the shower is a tray plus a glass screen; beds have a mattress and headboard. Anything else is a block in its category colour (kitchen blue-grey, appliance light grey, sanitary white, living green, dining wood, storage sand, technical orange, bedroom lilac, study blue). Custom properties: `item_id`, `item_type`, `category`. |
+| `RemovedWalls` | Translucent red 0.3 m high ghosts of the walls the variant removes. |
+| `wall_added`   | Walls with `status: added` are green. |
+| Floors         | Coloured by room `zone` (fixed palette, the same in every variant); rooms without a zone use the base palette. |
 
 ## Optional: inspect interactively through a Blender MCP server
 
