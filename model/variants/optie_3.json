@@ -473,6 +473,38 @@
    "rotation": 0,
    "w": 500,
    "note": "Indoor potted plant near the faceted garden glazing."
+  },
+  {
+   "id": "H_cook",
+   "type": "person_standing",
+   "x": 3000,
+   "y": 9550,
+   "rotation": 0,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Working at the counter (garden side)"
+  },
+  {
+   "id": "H_living",
+   "type": "person_standing",
+   "x": 1600,
+   "y": 3500,
+   "rotation": 0,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing in the living room"
+  },
+  {
+   "id": "H_child",
+   "type": "person_child",
+   "x": 3300,
+   "y": 4600,
+   "rotation": 90,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Child in the living room"
+  },
+  {
+   "id": "H_dining",
+   "type": "person_standing",
+   "x": -950,
+   "y": 12100,
+   "rotation": 270,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing beside the dining table"
   }
  ],
  "walls_add": [

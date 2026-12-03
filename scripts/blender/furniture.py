@@ -233,8 +233,58 @@ def _dining_chair_styled(f: StyledItemFrame, lx: float, ly: float, yaw_deg: floa
     f.box(bx, by, 0.47, cw, 0.045, 0.36, mat_seat, bevel=0.08, extra_rot=(0.0, 0.0, rad))
 
 
+# --------------------------------------------------------------------------- scale figures (people)
+_PERSON_MATS: dict[str, bpy.types.Material] = {}
+
+
+def _person_mat(key: str, rgb) -> bpy.types.Material:
+    """Matte, untextured 'architectural model' material, so figures read as scale, not as decoration."""
+    if key not in _PERSON_MATS:
+        m = bpy.data.materials.new(f"person_{key}")
+        m.use_nodes = True
+        bsdf = m.node_tree.nodes.get("Principled BSDF")
+        if bsdf is not None:
+            bsdf.inputs["Base Color"].default_value = (*rgb, 1.0)
+            bsdf.inputs["Roughness"].default_value = 0.85
+        m.diffuse_color = (*rgb, 1.0)
+        _PERSON_MATS[key] = m
+    return _PERSON_MATS[key]
+
+
+def build_person(it: dict, coll: bpy.types.Collection) -> None:
+    """Stylised standing figure inside the item's exact w x d x h box, facing the item's front (local -y).
+
+    Proportions as fractions of the height H (adult ~7.5 heads; a child gets a relatively bigger head).
+    Used by both the plain and the styled Blender build, so every render shows the same people.
+    """
+    f = StyledItemFrame(it, coll)
+    w, d, H = f.w, f.d, f.h
+    child = it.get("type") == "person_child"
+    body = _person_mat("child" if child else "adult", (0.74, 0.62, 0.50) if child else (0.50, 0.55, 0.60))
+    skin = _person_mat("head", (0.86, 0.83, 0.78))
+    head_h = (0.17 if child else 0.13) * H
+    leg_h = (0.45 if child else 0.47) * H
+    neck_h = 0.03 * H
+    torso_top = H - head_h - neck_h
+    torso_h = torso_top - leg_h
+    leg_w = 0.24 * w
+    for sx in (-1, 1):  # legs, slightly apart
+        f.cyl(sx * 0.13 * w, 0.0, 0.0, leg_w, 0.55 * d, leg_h + 0.02, body, segments=16)
+    f.cyl(0, 0, leg_h - 0.04 * H, 0.62 * w, 0.70 * d, 0.06 * H, body, segments=20)  # hips
+    f.cyl(0, 0, leg_h, 0.68 * w, 0.78 * d, torso_h - 0.04 * H, body, segments=24)  # torso
+    f.sphere(0, 0, torso_top - 0.08 * H, 0.80 * w, 0.80 * d, 0.10 * H, body)  # shoulders
+    arm_w = 0.17 * w
+    for sx in (-1, 1):  # arms hanging along the body
+        f.cyl(sx * (w / 2 - arm_w / 2), 0.0, torso_top - 0.36 * H, arm_w, 0.45 * d, 0.34 * H, body, segments=12)
+    f.cyl(0, 0, torso_top - 0.01, 0.20 * w, 0.30 * d, neck_h + 0.02, skin, segments=12)  # neck
+    f.sphere(0, -0.03 * d, H - head_h, min(0.40 * w, 0.70 * head_h), min(0.80 * d, 0.85 * head_h), head_h, skin)
+
+
 def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.types.Material], style: dict) -> None:
     """Build an enriched procedural (or GLB-backed) furniture item in Blender styled mode."""
+    if str(it.get("type", "")).startswith("person_"):
+        build_person(it, coll)
+        return
     if try_import_glb(it, coll, style):
         return
 

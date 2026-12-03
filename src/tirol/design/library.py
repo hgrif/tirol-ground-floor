@@ -217,3 +217,21 @@ for _it in _EXTRA_ITEMS_OPTIE_2:
         raise ValueError(f"duplicate library key {_it.key!r}")
     _ITEMS.append(_it)
     LIBRARY[_it.key] = _it
+
+# --- scale figures (people) for a sense of scale in plans and renders --------------------------------------------
+# fmt: off
+_ITEMS_PEOPLE = [
+    _i("person_standing", "Person, standing (scale figure, 1.75 m)", "people", 500, 300, 1750, soft=True,
+       note="Scale figure only: no clearance, ignored by the checks. Footprint = shoulder width x body depth; "
+            "front = the side the person faces."),
+    _i("person_child", "Child, standing (scale figure, 1.20 m)", "people", 340, 220, 1200, soft=True,
+       note="Scale figure only (about 7 years old)."),
+]
+# fmt: on
+_ITEMS.extend(_ITEMS_PEOPLE)
+LIBRARY.update({it.key: it for it in _ITEMS_PEOPLE})
+
+
+def is_person(key: str) -> bool:
+    """Scale figure: drawn for a sense of scale, never an obstacle or a furniture finding."""
+    return key.startswith("person_")
