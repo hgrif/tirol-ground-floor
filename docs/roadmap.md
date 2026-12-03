@@ -23,6 +23,9 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 - `model/plan.json` v0.x: original house from the 1985 drawing (inner 5200 × 8400), extension from the calibrated Funda plan,
   L-shaped cupboard = remainder of the 1985 shed, WC/meterkast/shaft measured by the owner; kitchen run, fridge and chimney removed.
 
+- 2026-12-03: scale figures (`person_standing` 1.75 m, `person_child` 1.20 m) in all four variants: drawn in the plan
+  PNGs and Blender renders, ignored by the checks and left out of the DXF/FreeCAD hand-off.
+
 ## 1. Site measurements — in progress (first readings applied)
 Goal: turn every `funda_indicative` / `estimate` value into `measured_on_site`.
 - 2026-12-03: first readings applied: M01, M04–M08. M02 (outside storage width) and M03 (front facade thickness, ~300?)
