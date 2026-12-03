@@ -196,3 +196,23 @@ def test_counters_joined_end_to_end_are_not_facing():
     ]})  # fmt: skip
     msgs = [f.message for f in check_variant(apply_variant(v)).findings if f.check == "kitchen"]
     assert not any("facing counters" in m for m in msgs), msgs
+
+
+# --- an island built around the pier of the 1985 rear wall ----------------------------------------------------
+PIER_ISLAND = {"id": "island", "type": "kitchen_island", "x": 2860, "y": 8420, "rotation": 90, "w": 2800,
+               "room": "R_living"}  # fmt: skip
+
+
+def test_island_through_pier_without_encloses_is_error():
+    r = run(items=[PIER_ISLAND])
+    assert has(r, "items", "error", "island", "W_rear_orig", text="intersects wall")
+
+
+def test_island_enclosing_pier_is_info():
+    r = run(items=[{**PIER_ISLAND, "encloses": ["W_rear_orig"]}])
+    assert r.ok, r.to_text()
+    assert has(r, "items", "info", "island", "W_rear_orig", text="built around")
+    # only the pier (630 x 250) counts as wall inside it, not the openings beside it
+    assert any("0.157 m2" in f.message for f in r.findings if "built around" in f.message)
+    # the openings next to the pier are floor for its clearances
+    assert not has(r, "clearances", "warning", "island")

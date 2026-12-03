@@ -197,6 +197,14 @@
      "title": "Features",
      "type": "array"
     },
+    "encloses": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Encloses",
+     "type": "array"
+    },
     "label": {
      "anyOf": [
       {

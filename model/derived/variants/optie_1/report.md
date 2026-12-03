@@ -1,10 +1,14 @@
 # check-variant optie_1: OK
 
-**0 errors, 6 warnings, 11 info**
+**0 errors, 5 warnings, 11 info**
 
 ## Geometry validity
 
-- **info**: openings removed with their wall: ['O_rear_1', 'O_rear_2', 'O_kast_door']
+- **info**: openings removed with their wall: ['O_kast_door']
+
+## Clearance zones
+
+- **warning**: K_island (kitchen_island): back clearance (1000 mm) 24% blocked by W_left, W_rear_orig `K_island, W_left, W_rear_orig`
 
 ## Walkway widths
 
@@ -17,12 +21,10 @@
 
 ## Kitchen
 
-- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1450, hob-fridge 5133, fridge-sink 3731, sum 10314 mm `K_island, P_tall_fridge`
+- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1450, hob-fridge 6944, fridge-sink 5516, sum 13910 mm `K_island, P_tall_fridge`
 
 ## Structure
 
-- **warning**: W_rear_orig removed: the 1985 rear wall carries the facade above; pier + lintels: structural engineer `W_rear_orig`
-- **warning**: W_rear_orig (former_exterior) removed: load-bearing - needs structural engineer `W_rear_orig`
 - **warning**: X_dining_kast (partition) removed: load-bearing status unknown - needs structural engineer `X_dining_kast`
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): K_tall_col (X_slant); L_sofa (W_left); S_desk (W_party) `K_tall_col, X_slant, L_sofa, W_left, S_desk, W_party`
@@ -36,10 +38,10 @@
 
 ## Metrics
 
-- Room area: 92.4 m2 (dining 13.2, hall 4.5, kitchen 26.1, living 34.7, stair 2.1, storage 10.4, technical 0.3, wc 1.2)
-- Counts: items 12, walls_removed 3, walls_added 0, openings_removed 3, openings_added 0, openings_modified 0, rooms_removed 1, rooms_added 2
+- Room area: 91.1 m2 (dining 13.2, hall 4.5, kitchen 24.8, living 34.7, stair 2.1, storage 10.4, technical 0.3, wc 1.2)
+- Counts: items 12, walls_removed 2, walls_added 0, openings_removed 1, openings_added 0, openings_modified 0, rooms_removed 1, rooms_added 2
 - Counter length: 3000 mm
-- Work triangle: sink-hob 1450 mm, hob-fridge 5133 mm, fridge-sink 3731 mm, sum 10314 mm
+- Work triangle: sink-hob 1450 mm, hob-fridge 6944 mm, fridge-sink 5516 mm, sum 13910 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|

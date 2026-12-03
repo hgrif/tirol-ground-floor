@@ -49,6 +49,8 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
   intent per option + open owner questions in `docs/knowledge/owner_sketches.md`.
 - Owner answered most questions (2026-12-03): 1985 rear wall kept (option IV may remove a column), ground-floor bathroom
   dropped, second entrance in the storage kept in all options, WC/meterkast stay. Still open: `owner_sketches.md` §6.
+- Variants I–III updated to keep the 1985 rear wall (2026-12-03): II and III build the pier into the island/counter
+  (item field `encloses`), I moves the island past the end of the end wall (storage keeps its size); all 0 errors.
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
   stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.

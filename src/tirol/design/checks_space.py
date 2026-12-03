@@ -48,12 +48,18 @@ def check_items(ctx: Ctx) -> list[Finding]:
                 out.append(Finding("items", "error", f"{it.id} ({it.lib.key}, wall-hung) lies partly outside the "
                                    f"building ({outside / 1e6:.2f} m2)", [it.id], where))  # fmt: skip
         else:
-            outside = fp.difference(inside).area
+            outside = fp.difference(inside).difference(ctx.enclosed_walls(it)).area
             if outside > 1:
                 out.append(Finding("items", "error", f"{it.id} ({it.lib.key}) lies partly outside the rooms "
                                    f"({outside / 1e6:.3f} m2 outside)", [it.id], where))  # fmt: skip
         if not is_rug(it):
             hits = [wid for wid, ws in ctx.wall_solids.items() if fp.buffer(-TOL).intersects(ws)]
+            built_around = [w for w in hits if w in it.spec.encloses]
+            if built_around:
+                ov = fp.intersection(ctx.enclosed_walls(it).difference(ctx.enclosed_gaps(it))).area / 1e6
+                out.append(Finding("items", "info", f"{it.id} ({it.lib.key}) is built around {', '.join(built_around)} "
+                                   f"on purpose ({ov:.3f} m2 of wall inside it)", [it.id, *built_around], where))  # fmt: skip
+            hits = [w for w in hits if w not in it.spec.encloses]
             if hits:
                 ov = fp.intersection(ctx.walls_union).area / 1e6
                 out.append(Finding("items", "error", f"{it.id} ({it.lib.key}) intersects wall(s) {', '.join(hits)} "
@@ -102,7 +108,9 @@ def check_clearances(ctx: Ctx) -> list[Finding]:
             z = zone.buffer(-TOL, join_style="mitre")
             if z.is_empty or z.area <= 0:
                 continue
-            blocked = unary_union([z.difference(ctx.rooms_union), z.intersection(ctx.walls_union),
+            walls = ctx.blocking_walls(it)
+            floor = unary_union([ctx.rooms_union, ctx.enclosed_gaps(it)]) if it.spec.encloses else ctx.rooms_union
+            blocked = unary_union([z.difference(floor), z.intersection(walls),
                                    z.intersection(others)])  # fmt: skip
             frac = blocked.area / z.area
             if frac > 0.02:
@@ -111,7 +119,7 @@ def check_clearances(ctx: Ctx) -> list[Finding]:
                     for o in ctx.hard_floor_items
                     if o.id != it.id and o.id not in corner and o.footprint.intersects(z)
                 ]
-                culprits += [w for w, ws in ctx.wall_solids.items() if ws.intersects(z)]
+                culprits += [w for w, ws in ctx.wall_solids.items() if ws.intersection(walls).intersects(z)]
                 out.append(Finding("clearances", "warning",
                                    f"{it.id} ({it.lib.key}): {side} clearance ({it.lib.clearance[side]:.0f} mm) "
                                    f"{frac:.0%} blocked" + (f" by {', '.join(culprits)}" if culprits else
