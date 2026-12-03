@@ -30,8 +30,12 @@ def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str =
     vinfo = variant_geo.get("variant") or {}
     vtitle = vinfo.get("title", vinfo.get("name", "Tirol 104 ground floor"))
     rooms = ", ".join(f"{r['name']} (ceiling {r['ceiling_height'] / 1000:.2f} m)" for r in variant_geo.get("rooms", []))
-    items = variant_geo.get("items", [])
+    items = [it for it in variant_geo.get("items", []) if not str(it.get("type", "")).startswith("person_")]
     item_summary = ", ".join(sorted({it.get("name", it.get("type", "")) for it in items})[:14])
+    opening_ids = {o.get("id", "") for o in variant_geo.get("openings", [])}
+    wall_ids = {w.get("id", "") for w in variant_geo.get("walls", [])}
+    pier_removed = "O_rear_merged" in opening_ids or "pier removed" in vtitle.lower()
+    has_glass_walls = any(wid.startswith("G_") for wid in wall_ids)
 
     palette_str = ", ".join(f"{s.name} ({s.hex})" for s in style.palette[:8]) if style.palette else ""
     mat_lines = []
@@ -61,12 +65,18 @@ def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str =
         "living_front": "Eye-level interior view across the living room toward the sofa, rug, TV wall, and front facade window.",
     }.get(camera_name, f"Eye-level interior view ({camera_name}).")
 
+    rear_wall_lock = (
+        "wide merged ~4.6 m opening in the 1985 rear wall (middle pier removed)"
+        if pier_removed
+        else "structural pier in the 1985 rear wall"
+    )
+    glass_wall_lock = ", interior dark-steel glass partition walls (stalen pui)" if has_glass_walls else ""
     lines = [
         f"Photorealistic architectural interior photograph of a renovated 1985 Dutch end-of-terrace ground floor ({vtitle}).",
         camera_hint,
         "",
         "STRICT GEOMETRY LOCK (do NOT change the base Blender render geometry):",
-        "- Keep exact camera perspective, wall positions, structural pier in the 1985 rear wall, ceiling heights (2.45 m house / 2.35 m extension), door/window openings, slanted left extension wall, faceted rear garden glazing, and exact furniture positions and proportions.",
+        f"- Keep exact camera perspective, wall positions, {rear_wall_lock}{glass_wall_lock}, ceiling heights (2.45 m house / 2.35 m extension), door/window openings, slanted left extension wall, faceted rear garden glazing, and exact furniture positions and proportions.",
         f"- Rooms in layout: {rooms}.",
         f"- Key placed items: {item_summary}.",
         "",

@@ -488,6 +488,37 @@
    "y": 12600,
    "rotation": 270,
    "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing beside the round table"
+  },
+  {
+   "id": "V_pendant_dining",
+   "type": "pendant_light",
+   "x": -2260.0,
+   "y": 12900.0,
+   "rotation": 0,
+   "w": 550,
+   "style_tag": "accent_primary",
+   "note": "Sculptural pendant suspended above the round D140 dining table."
+  },
+  {
+   "id": "V_pendant_island",
+   "type": "pendant_light",
+   "x": -409.4,
+   "y": 7244.0,
+   "rotation": 279.43,
+   "w": 1100,
+   "encloses": [
+    "W_left"
+   ],
+   "note": "Linear/paired pendant suspended above the kitchen island (spans the opened end wall W_left)."
+  },
+  {
+   "id": "V_plant_bay",
+   "type": "plant",
+   "x": -450.0,
+   "y": 13200.0,
+   "rotation": 0,
+   "w": 500,
+   "note": "Indoor potted plant near the faceted garden glazing."
   }
  ],
  "camera": {
@@ -502,5 +533,59 @@
    1000
   ],
   "lens": 18
+ },
+ "cameras": {
+  "living_to_kitchen": {
+   "location": [
+    2300,
+    5450,
+    1550
+   ],
+   "target": [
+    -1600,
+    9600,
+    1050
+   ],
+   "lens": 19
+  },
+  "kitchen_to_dining": {
+   "location": [
+    800,
+    9600,
+    1550
+   ],
+   "target": [
+    -2100,
+    12600,
+    1000
+   ],
+   "lens": 20
+  },
+  "dining_to_living": {
+   "location": [
+    -2900,
+    13800,
+    1550
+   ],
+   "target": [
+    2200,
+    7400,
+    1050
+   ],
+   "lens": 20
+  },
+  "living_front": {
+   "location": [
+    1200,
+    8400,
+    1550
+   ],
+   "target": [
+    3600,
+    5600,
+    950
+   ],
+   "lens": 20
+  }
  }
 }

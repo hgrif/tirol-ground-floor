@@ -661,8 +661,8 @@
   {
    "id": "V_pendant_dining",
    "type": "pendant_light",
-   "x": -2349.0,
-   "y": 12320.2,
+   "x": -1850.0,
+   "y": 11600.0,
    "rotation": 99.43,
    "w": 600,
    "style_tag": "accent_primary",
@@ -774,16 +774,16 @@
   },
   "living_front": {
    "location": [
-    3600,
-    5000,
+    2550,
+    4650,
     1550
    ],
    "target": [
     1100,
-    1200,
+    1400,
     950
    ],
-   "lens": 20
+   "lens": 19
   }
  }
 }
