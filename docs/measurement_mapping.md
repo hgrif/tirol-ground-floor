@@ -10,7 +10,7 @@ Specs are applied repeatedly until nothing changes, which resolves chains (e.g. 
 
 | Readings | Kind | Target = formula | Fields set (incl. linked) |
 |---|---|---|---|
-| M01 | coord | `X_berging_front:path.0.1` = − `W_front:thickness` + `X_berging_front:thickness` + reading | `R_storage:polygon.0.1`<br>`R_storage:polygon.1.1`<br>`X_berging_front:path.0.1`<br>`X_berging_front:path.1.1` |
+| M01 | coord | `X_berging_front:path.0.1` = − `W_front:thickness` + `X_berging_front:thickness` + reading | `R_storage:polygon.0.1`<br>`R_storage:polygon.1.1`<br>`X_berging_front:path.0.1`<br>`X_berging_front:path.1.1`<br>`X_slant:path.0.1` |
 | M02, M92, M95, M96 | solver | least-squares line x = a + b·y through (xe − M95, front face), (xe − M96, partition), (xe − M92, partition kitchen face), P0 (if M86+M87); xe = −`W_left:thickness`. Thickness = (line(y_out) − (xe − M02))·cos θ | `R_kitchen_dining:polygon.0.0`<br>`R_kitchen_dining:polygon.10.0`<br>`R_storage:polygon.0.0`<br>`R_storage:polygon.3.0`<br>`X_berging_front:path.1.0`<br>`X_berging_kitchen:path.0.0`<br>`X_rear_kitchen:path.0.0`<br>`X_slant:path.0.0`<br>`X_slant:path.0.1`<br>`X_slant:path.1.0`<br>`X_slant:path.1.1`<br>`X_slant:thickness` |
 | M03 | coord | `W_front:thickness` = reading | `W_front:thickness` |
 | M04 | coord | `O_front_door:x_range.1` = `W_party:path.0.0` − reading | `O_front_door:x_range.1` |

@@ -21,6 +21,172 @@
    "2026-12-02 (owner): existing kitchen run, tall fridge cabinet and chimney breast removed from the model (to be demolished / not relevant for the new design).",
    "Owner 2026-12-02: the hall was altered after 1985 (living→hall door and under-stair cupboard door moved). Use Funda/site for current door positions, not the 1985 drawing.",
    "2026-12-03: 1995 extension drawing processed (docs/knowledge/extension_documents.md). It confirms the extension topology and adds the lichtstraat (roof_features) and downpipes (drainage). The garden shed (06) behind the rear cupboard belongs to the neighbours at 106 (owner, 2026-12-03); it is kept under `neighbours` as context only. Where its scaled positions conflict with Funda (kitchen facets ~0.35-0.4 m, dining depth +0.13-0.19 m, storage front +0.15 m) the Funda values are kept and the conflict is noted per element; measure on site."
+  ],
+  "measurement_log": [
+   {
+    "id": "M01",
+    "value_mm": 2415.0,
+    "measured_on": "2026-12-03",
+    "note": "",
+    "fields": {
+     "R_storage:polygon.0.1": [
+      2491,
+      2466
+     ],
+     "R_storage:polygon.1.1": [
+      2491,
+      2466
+     ],
+     "X_berging_front:path.0.1": [
+      2490,
+      2465
+     ],
+     "X_berging_front:path.1.1": [
+      2490,
+      2465
+     ],
+     "X_slant:path.0.1": [
+      2170,
+      2145
+     ]
+    }
+   },
+   {
+    "id": "M04",
+    "value_mm": 190.0,
+    "measured_on": "2026-12-03",
+    "note": "",
+    "fields": {
+     "O_front_door:x_range.1": [
+      4900,
+      5010
+     ]
+    }
+   },
+   {
+    "id": "M05",
+    "value_mm": 1050.0,
+    "measured_on": "2026-12-03",
+    "note": "Owner unsure; wall opening between walls (with M04).",
+    "fields": {
+     "O_front_door:x_range.0": [
+      4000,
+      3960
+     ]
+    }
+   },
+   {
+    "id": "M06",
+    "value_mm": 2380.0,
+    "measured_on": "2026-12-03",
+    "note": "Opening incl. transom (bovenlicht); door leaf/frame height 2050.",
+    "fields": {
+     "O_front_door:height": [
+      2300,
+      2380
+     ]
+    }
+   },
+   {
+    "id": "M07",
+    "value_mm": 2100.0,
+    "measured_on": "2026-12-03",
+    "note": "",
+    "fields": {
+     "R_hall:polygon.3.0": [
+      3060,
+      3100
+     ],
+     "R_hall:polygon.4.0": [
+      3060,
+      3100
+     ],
+     "R_living:polygon.3.0": [
+      2990,
+      3030
+     ],
+     "R_living:polygon.4.0": [
+      2990,
+      3030
+     ],
+     "R_meterkast:polygon.0.0": [
+      3060,
+      3100
+     ],
+     "R_meterkast:polygon.3.0": [
+      3060,
+      3100
+     ],
+     "W_entree:path.0.0": [
+      2990,
+      3030
+     ],
+     "W_entree:path.1.0": [
+      2990,
+      3030
+     ],
+     "W_mk:path.2.0": [
+      3060,
+      3100
+     ],
+     "W_shaft:path.1.0": [
+      3060,
+      3100
+     ]
+    }
+   },
+   {
+    "id": "M08",
+    "value_mm": 2755.0,
+    "measured_on": "2026-12-03",
+    "note": "125 mm deeper than model; re-check.",
+    "fields": {
+     "F_stair:polygon.0.1": [
+      2700,
+      2825
+     ],
+     "F_stair:polygon.1.1": [
+      2700,
+      2825
+     ],
+     "R_hall:polygon.2.1": [
+      2610,
+      2735
+     ],
+     "R_hall:polygon.3.1": [
+      2610,
+      2735
+     ],
+     "R_living:polygon.4.1": [
+      2700,
+      2825
+     ],
+     "R_living:polygon.5.1": [
+      2700,
+      2825
+     ],
+     "R_stair:polygon.0.1": [
+      2700,
+      2825
+     ],
+     "R_stair:polygon.1.1": [
+      2700,
+      2825
+     ],
+     "W_entree:path.1.1": [
+      2700,
+      2825
+     ],
+     "W_entree:path.2.1": [
+      2700,
+      2825
+     ],
+     "W_stair:path.0.1": [
+      2700,
+      2825
+     ]
+    }
+   }
   ]
  },
  "levels": {
@@ -121,16 +287,16 @@
    "name": "Partition living | meterkast + hall (with door)",
    "path": [
     [
-     2990,
+     3030,
      1150
     ],
     [
-     2990,
-     2700
+     3030,
+     2825
     ],
     [
      4200,
-     2700
+     2825
     ]
    ],
    "thickness": 70,
@@ -139,7 +305,12 @@
    "type": "partition",
    "load_bearing": false,
    "confidence": "funda_indicative",
-   "source": "p23: gypsum 7 cm. Hall closing at ~2700 per Funda (1985 drawing: 3265). Verify."
+   "source": "p23: gypsum 7 cm. Hall closing at ~2700 per Funda (1985 drawing: 3265). Verify. | site: M07 2026-12-03, M08 2026-12-03",
+   "measured_by": {
+    "M07": "2026-12-03",
+    "M08": "2026-12-03"
+   },
+   "confidence_before_site": "funda_indicative"
   },
   {
    "id": "W_toilet",
@@ -179,7 +350,7 @@
      1365
     ],
     [
-     3060,
+     3100,
      1365
     ]
    ],
@@ -189,7 +360,10 @@
    "type": "partition",
    "load_bearing": false,
    "confidence": "measured_on_site",
-   "source": "Block (WC + meterkast) extends 1.435 m from the front wall on the hall side (owner 2026-12-02). Meterkast inside depth derived 0.355 m (1985: ≈0.35)."
+   "source": "Block (WC + meterkast) extends 1.435 m from the front wall on the hall side (owner 2026-12-02). Meterkast inside depth derived 0.355 m (1985: ≈0.35). | site: M07 2026-12-03",
+   "measured_by": {
+    "M07": "2026-12-03"
+   }
   },
   {
    "id": "W_stair",
@@ -197,7 +371,7 @@
    "path": [
     [
      4200,
-     2700
+     2825
     ],
     [
      4200,
@@ -214,7 +388,11 @@
    "type": "partition",
    "load_bearing": false,
    "confidence": "funda_indicative",
-   "source": "gypsum block 7 cm (p23); position per Funda"
+   "source": "gypsum block 7 cm (p23); position per Funda | site: M08 2026-12-03",
+   "measured_by": {
+    "M08": "2026-12-03"
+   },
+   "confidence_before_site": "funda_indicative"
   },
   {
    "id": "W_wc_living",
@@ -246,7 +424,7 @@
      1010
     ],
     [
-     3060,
+     3100,
      1010
     ]
    ],
@@ -256,7 +434,10 @@
    "type": "shaft",
    "load_bearing": false,
    "confidence": "measured_on_site",
-   "source": "Living-room faces: 41.7 cm protrusion, 1.15 m from front wall (owner 2026-12-02). 1985 p16: pipe shaft square between WC and m.k., s.k. column beside it (ran to ~1.9 m); manual p46: shaft panel removable. Contains soil/vent stack — relocating it is plumbing work."
+   "source": "Living-room faces: 41.7 cm protrusion, 1.15 m from front wall (owner 2026-12-02). 1985 p16: pipe shaft square between WC and m.k., s.k. column beside it (ran to ~1.9 m); manual p46: shaft panel removable. Contains soil/vent stack — relocating it is plumbing work. | site: M07 2026-12-03",
+   "measured_by": {
+    "M07": "2026-12-03"
+   }
   },
   {
    "id": "X_slant",
@@ -264,7 +445,7 @@
    "path": [
     [
      -1940,
-     2170
+     2145
     ],
     [
      -4005,
@@ -277,8 +458,12 @@
    "type": "exterior_extension",
    "load_bearing": true,
    "confidence": "funda_indicative",
-   "source": "Funda: storage + kitchen faces are collinear within ~7 cm; ~10° off the house axis. Funda dims along it: 5.19 + 6.75 m (outer). | 1995 drawing blad 02 (top_view.jpg): inner face x -2045 at the storage front (Funda -2019, agrees); rear inner corner (-4213, 14511) vs Funda (-3953, 14287) = 0.26 m further out, angle 10.4 vs 9.4 deg. Kept Funda (drawing extrapolated 6 m beyond its control points). Drawing: cavity wall ~0.32 m. MEASURE the rear corner.",
-   "confidence_note": "Topology confirmed by the 1995 extension drawing; position from Funda."
+   "source": "Funda: storage + kitchen faces are collinear within ~7 cm; ~10° off the house axis. Funda dims along it: 5.19 + 6.75 m (outer). | 1995 drawing blad 02 (top_view.jpg): inner face x -2045 at the storage front (Funda -2019, agrees); rear inner corner (-4213, 14511) vs Funda (-3953, 14287) = 0.26 m further out, angle 10.4 vs 9.4 deg. Kept Funda (drawing extrapolated 6 m beyond its control points). Drawing: cavity wall ~0.32 m. MEASURE the rear corner. | site: M01 2026-12-03",
+   "confidence_note": "Topology confirmed by the 1995 extension drawing; position from Funda.",
+   "measured_by": {
+    "M01": "2026-12-03"
+   },
+   "confidence_before_site": "funda_indicative"
   },
   {
    "id": "X_berging_front",
@@ -286,11 +471,11 @@
    "path": [
     [
      -371,
-     2490
+     2465
     ],
     [
      -1993,
-     2490
+     2465
     ]
    ],
    "thickness": 300,
@@ -299,8 +484,12 @@
    "type": "exterior_extension",
    "load_bearing": true,
    "confidence": "funda_indicative",
-   "source": "Funda | 1995 drawing blad 02 (top_view.jpg): inner face y 2644, outer 2235 (Funda inner 2490): conflict 0.15 m, kept Funda. Drawing has the exterior door near the end wall (x -1495..-495).",
-   "confidence_note": "Topology confirmed by the 1995 extension drawing; position from Funda."
+   "source": "Funda | 1995 drawing blad 02 (top_view.jpg): inner face y 2644, outer 2235 (Funda inner 2490): conflict 0.15 m, kept Funda. Drawing has the exterior door near the end wall (x -1495..-495). | site: M01 2026-12-03",
+   "confidence_note": "Topology confirmed by the 1995 extension drawing; position from Funda.",
+   "measured_by": {
+    "M01": "2026-12-03"
+   },
+   "confidence_before_site": "funda_indicative"
   },
   {
    "id": "X_berging_kitchen",
@@ -505,12 +694,19 @@
    "wall": "W_front",
    "kind": "door",
    "x_range": [
-    4000,
-    4900
+    3960,
+    5010
    ],
-   "height": 2300,
+   "height": 2380,
    "sill": 0,
-   "confidence": "funda_indicative"
+   "confidence": "measured_on_site",
+   "measured_by": {
+    "M04": "2026-12-03",
+    "M05": "2026-12-03",
+    "M06": "2026-12-03"
+   },
+   "source": "site: M04 2026-12-03, M05 2026-12-03, M06 2026-12-03",
+   "confidence_before_site": "funda_indicative"
   },
   {
    "id": "O_living_hall",
@@ -686,16 +882,16 @@
      1150
     ],
     [
-     2990,
+     3030,
      1150
     ],
     [
-     2990,
-     2700
+     3030,
+     2825
     ],
     [
      4200,
-     2700
+     2825
     ],
     [
      4200,
@@ -713,7 +909,13 @@
      0,
      8400
     ]
-   ]
+   ],
+   "measured_by": {
+    "M07": "2026-12-03",
+    "M08": "2026-12-03"
+   },
+   "source": "site: M07 2026-12-03, M08 2026-12-03",
+   "confidence_before_site": "original_drawing+funda"
   },
   {
    "id": "R_hall",
@@ -732,14 +934,14 @@
     ],
     [
      5200,
-     2610
+     2735
     ],
     [
-     3060,
-     2610
+     3100,
+     2735
     ],
     [
-     3060,
+     3100,
      1435
     ],
     [
@@ -747,7 +949,13 @@
      1435
     ]
    ],
-   "note": "Width 1.22 m beside the WC block (Funda 1.23)."
+   "note": "Width 1.22 m beside the WC block (Funda 1.23).",
+   "measured_by": {
+    "M07": "2026-12-03",
+    "M08": "2026-12-03"
+   },
+   "source": "site: M07 2026-12-03, M08 2026-12-03",
+   "confidence_before_site": "funda_indicative"
   },
   {
    "id": "R_toilet",
@@ -783,7 +991,7 @@
    "confidence": "measured_on_site (derived)",
    "polygon": [
     [
-     3060,
+     3100,
      1010
     ],
     [
@@ -795,11 +1003,16 @@
      1365
     ],
     [
-     3060,
+     3100,
      1365
     ]
    ],
-   "note": "Behind the WC (owner). Depth ~0.40 m assumed. Gas/electric/water entry; main sewer leaves at the street side mid-width (1985 p42)."
+   "note": "Behind the WC (owner). Depth ~0.40 m assumed. Gas/electric/water entry; main sewer leaves at the street side mid-width (1985 p42).",
+   "measured_by": {
+    "M07": "2026-12-03"
+   },
+   "source": "site: M07 2026-12-03",
+   "confidence_before_site": "measured_on_site (derived)"
   },
   {
    "id": "R_stair",
@@ -810,11 +1023,11 @@
    "polygon": [
     [
      4280,
-     2700
+     2825
     ],
     [
      5200,
-     2700
+     2825
     ],
     [
      5200,
@@ -824,7 +1037,12 @@
      4280,
      5080
     ]
-   ]
+   ],
+   "measured_by": {
+    "M08": "2026-12-03"
+   },
+   "source": "site: M08 2026-12-03",
+   "confidence_before_site": "funda_indicative"
   },
   {
    "id": "R_kitchen_dining",
@@ -888,11 +1106,11 @@
    "polygon": [
     [
      -1993,
-     2491
+     2466
     ],
     [
      -371,
-     2491
+     2466
     ],
     [
      -371,
@@ -902,7 +1120,12 @@
      -2835,
      7557
     ]
-   ]
+   ],
+   "measured_by": {
+    "M01": "2026-12-03"
+   },
+   "source": "site: M01 2026-12-03",
+   "confidence_before_site": "funda_indicative"
   },
   {
    "id": "R_kast",
@@ -946,11 +1169,11 @@
    "polygon": [
     [
      4280,
-     2700
+     2825
     ],
     [
      5200,
-     2700
+     2825
     ],
     [
      5200,
@@ -962,7 +1185,12 @@
     ]
    ],
    "confidence": "funda_indicative",
-   "note": "Full stair zone incl. under-stair cupboard; ~13–14 risers for 2700 floor-to-floor. Exact run/turn to be measured."
+   "note": "Full stair zone incl. under-stair cupboard; ~13–14 risers for 2700 floor-to-floor. Exact run/turn to be measured.",
+   "measured_by": {
+    "M08": "2026-12-03"
+   },
+   "source": "site: M08 2026-12-03",
+   "confidence_before_site": "funda_indicative"
   }
  ],
  "roof_features": [

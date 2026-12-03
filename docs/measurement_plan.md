@@ -166,7 +166,7 @@ determines. The sheets show the same values.
 
 | ID | P | What to measure | Model now (confidence) | Why it matters | Tips |
 |---|---|---|---|---|---|
-| **M01** | A | Outside: from the house's front-left corner (front facade brick face) along the end facade to the storage front wall's outer face | 2440 (funda_indicative) | Fixes the storage front wall (and so the start of the slanted wall) relative to the house. | Hook the tape on the front corner, run it along the end facade at ~1 m height. |
+| **M01** | A | Outside: from the house's front-left corner (front facade brick face) along the end facade to the storage front wall's outer face | 2415 (funda_indicative) | Fixes the storage front wall (and so the start of the slanted wall) relative to the house. | Hook the tape on the front corner, run it along the end facade at ~1 m height. |
 | **M02** | A | Outside: storage front width, from the house end facade face to the outer corner of the slanted wall | 1876 (funda_indicative) | Defines the slanted wall on the plot boundary (thickness from M02; line from M92, M95, M96 + kitchen P0). | Along the storage front wall outside, square to the end facade. Gives the slanted wall's thickness. |
 | **M03** | B | Front facade thickness at the front-door reveal (inner plaster face to outer brick face) | 250 (original_drawing) | Facade build-up; also the zero for M01 (front corner). | Measure at the side of the opening (the reveal), square to the wall, from finished face to finished face; ignore frames and sills that stick out. |
 
@@ -176,18 +176,18 @@ determines. The sheets show the same values.
 
 | ID | P | What to measure | Model now (confidence) | Why it matters | Tips |
 |---|---|---|---|---|---|
-| **M04** | B | Hall: party-wall face to the nearest jamb (reveal) of the front-door opening | 300 (funda_indicative) | Front door position (new hall layout / threshold for underfloor heating). |  |
-| **M05** | B | Front-door opening width between the reveals (wall opening, not the frame's clear width) | 900 (funda_indicative) | Front door opening width. | Note the frame's clear width in the note column too. |
-| **M06** | B | Front-door opening height | 2300 (funda_indicative) | Door height (3D model). | Floor finish to the underside of the opening (head/lintel or top of frame rebate). |
-| **M07** | A | Hall width at the back of the hall (~0.2 m before the stair wall): partition face to party-wall face | 2140 (funda_indicative) | Position of the living/hall partition (Funda vs 1985 disagree; hall was altered). |  |
-| **M08** | A | Hall depth: front wall inner face to the hall face of the cross wall (stair side), along the party wall | 2630 (funda_indicative) | Depth of the hall = where the stair enclosure starts (1985: 3265, Funda: 2700). |  |
+| **M04** | B | Hall: party-wall face to the nearest jamb (reveal) of the front-door opening | 190 (measured_on_site) | Front door position (new hall layout / threshold for underfloor heating). |  |
+| **M05** | B | Front-door opening width between the reveals (wall opening, not the frame's clear width) | 1050 (measured_on_site) | Front door opening width. | Note the frame's clear width in the note column too. |
+| **M06** | B | Front-door opening height | 2380 (measured_on_site) | Door height (3D model). | Floor finish to the underside of the opening (head/lintel or top of frame rebate). |
+| **M07** | A | Hall width at the back of the hall (~0.2 m before the stair wall): partition face to party-wall face | 2100 (funda_indicative) | Position of the living/hall partition (Funda vs 1985 disagree; hall was altered). |  |
+| **M08** | A | Hall depth: front wall inner face to the hall face of the cross wall (stair side), along the party wall | 2755 (funda_indicative) | Depth of the hall = where the stair enclosure starts (1985: 3265, Funda: 2700). |  |
 | **M09** | B | Thickness of the living/hall partition at the living→hall door reveal | 70 (funda_indicative) | Partition thickness (7 cm gypsum per 1985 spec — verify). | Measure at the side of the opening (the reveal), square to the wall, from finished face to finished face; ignore frames and sills that stick out. |
-| **M10** | B | Hall: cross-wall face (stair side) to the nearest jamb of the living→hall door | 510 (funda_indicative) | Current living→hall door position (moved after 1985). |  |
+| **M10** | B | Hall: cross-wall face (stair side) to the nearest jamb of the living→hall door | 635 (funda_indicative) | Current living→hall door position (moved after 1985). |  |
 | **M11** | B | Living→hall door opening width (between reveals) | 670 (funda_indicative) | Door width. |  |
 | **M12** | B | Living→hall door opening height | 2300 (funda_indicative) | Door height. | Floor finish to the underside of the opening (head/lintel or top of frame rebate). |
 | **M13** | B | Hall: front wall inner face to the nearest jamb of the WC door | 100 (funda_indicative) | WC door position. |  |
 | **M14** | B | WC door opening width (between reveals) | 740 (funda_indicative) | WC door width. |  |
-| **M15** | B | Hall: partition face (living/hall wall) to the nearest jamb of the meter-cupboard door | 140 (estimate) | Meter-cupboard door (keep it accessible; gas/electric entry). |  |
+| **M15** | B | Hall: partition face (living/hall wall) to the nearest jamb of the meter-cupboard door | 100 (estimate) | Meter-cupboard door (keep it accessible; gas/electric entry). |  |
 | **M16** | B | Meter-cupboard door opening width | 600 (estimate) | Meter-cupboard door width. |  |
 | **M17** | B | Crawl hatch: party-wall face to the nearest hatch edge | — (not in model yet) (new) | Crawl-space hatch (kruipluik): must stay reachable after the new floor; access for floor insulation. | 1985 spec puts the hatch in the hall. If it is elsewhere, measure from the two nearest walls and say which in the note. |
 | **M18** | B | Crawl hatch: front wall inner face to the nearest hatch edge | — (not in model yet) (new) | Crawl-space hatch (kruipluik): must stay reachable after the new floor; access for floor insulation. |  |
@@ -222,7 +222,7 @@ determines. The sheets show the same values.
 | **M38** | B | Front window: floor to top of the inner sill (bottom of the opening) | 900 (funda_indicative) | Window sill height (furniture, radiator/convector under the window). |  |
 | **M39** | B | Front window: floor to the top of the opening | 2400 (funda_indicative) | Window head height. | Floor finish to the underside of the opening (head/lintel or top of frame rebate). |
 | **M40** | A | Left wall face to the living-room face of the stair enclosure (at ~4 m from the front) | 4200 (funda_indicative) | Position of the stair enclosure (living-room side). |  |
-| **M41** | A | Left wall face to the living-room face of the living/hall partition (at ~2 m from the front) *(check, not applied)* | 2990 (funda_indicative) | Closes the loop with the hall width (M07): living + partition + hall = house width. |  |
+| **M41** | A | Left wall face to the living-room face of the living/hall partition (at ~2 m from the front) *(check, not applied)* | 3030 (funda_indicative) | Closes the loop with the hall width (M07): living + partition + hall = house width. |  |
 | **M42** | A | Old rear facade face to the rear face of the stair enclosure, along the party wall | 3240 (funda_indicative) | Rear end of the stair enclosure (Funda '3.24' segment / handwritten 324 on the 1985 drawing). |  |
 | **M43** | B | Stair enclosure rear face to the nearest jamb of the under-stair cupboard door | 130 (funda_indicative) | Under-stair cupboard door position. |  |
 | **M44** | B | Under-stair cupboard door opening width | 790 (funda_indicative) | Cupboard door width. |  |
@@ -287,7 +287,7 @@ determines. The sheets show the same values.
 | **M89** | B | Kitchen door-pair opening height | 2300 (funda_indicative) | Kitchen door height. | Floor finish to the underside of the opening (head/lintel or top of frame rebate). |
 | **M90** | B | Kitchen glazing: floor to the bottom of the glazing/frame | 0 (funda_indicative) | Kitchen glazing sill. |  |
 | **M91** | B | Kitchen glazing: floor to the top of the opening | 2300 (funda_indicative) | Kitchen glazing head. | Floor finish to the underside of the opening (head/lintel or top of frame rebate). |
-| **M92** | A | Kitchen width along the storage partition: end-wall face (x = outer face of the old end wall) to the slanted wall face | 2483 (funda_indicative) | Defines the slanted wall on the plot boundary (thickness from M02; line from M92, M95, M96 + kitchen P0). | Keep the tape against the partition so it stays square to the end wall. |
+| **M92** | A | Kitchen width along the storage partition: end-wall face (x = outer face of the old end wall) to the slanted wall face | 2486 (funda_indicative) | Defines the slanted wall on the plot boundary (thickness from M02; line from M92, M95, M96 + kitchen P0). | Keep the tape against the partition so it stays square to the end wall. |
 
 ### Z6 — Storage (berging) & slanted wall
 
@@ -295,11 +295,11 @@ determines. The sheets show the same values.
 
 | ID | P | What to measure | Model now (confidence) | Why it matters | Tips |
 |---|---|---|---|---|---|
-| **M93** | A | Storage depth along the end wall: front wall inner face to the partition face | 5067 (funda_indicative) | Storage depth = position of the storage/kitchen partition. |  |
-| **M94** | A | Storage diagonal: front-right corner (front wall × end wall) to rear-left corner (partition × slanted wall) *(check, not applied)* | 5634 (funda_indicative) | Storage diagonal: checks that the front wall is square to the end wall. |  |
+| **M93** | A | Storage depth along the end wall: front wall inner face to the partition face | 5092 (funda_indicative) | Storage depth = position of the storage/kitchen partition. |  |
+| **M94** | A | Storage diagonal: front-right corner (front wall × end wall) to rear-left corner (partition × slanted wall) *(check, not applied)* | 5657 (funda_indicative) | Storage diagonal: checks that the front wall is square to the end wall. |  |
 | **M95** | A | Storage front width (inside): end-wall face to the slanted wall face, along the front wall | 1622 (funda_indicative) | Defines the slanted wall on the plot boundary (thickness from M02; line from M92, M95, M96 + kitchen P0). | At ~1 m height, tape against the front wall. |
-| **M96** | A | Storage rear width (inside): end-wall face to the slanted wall face, along the partition to the kitchen | 2464 (funda_indicative) | Defines the slanted wall on the plot boundary (thickness from M02; line from M92, M95, M96 + kitchen P0). |  |
-| **M97** | A | Storage diagonal: rear-right corner (partition × end wall) to front-left corner (front wall × slanted wall) *(check, not applied)* | 5320 (funda_indicative) | Second storage diagonal: with M94 shows whether the partition is square too. |  |
+| **M96** | A | Storage rear width (inside): end-wall face to the slanted wall face, along the partition to the kitchen | 2466 (funda_indicative) | Defines the slanted wall on the plot boundary (thickness from M02; line from M92, M95, M96 + kitchen P0). |  |
+| **M97** | A | Storage diagonal: rear-right corner (partition × end wall) to front-left corner (front wall × slanted wall) *(check, not applied)* | 5344 (funda_indicative) | Second storage diagonal: with M94 shows whether the partition is square too. |  |
 | **M98** | B | Storage/kitchen partition thickness at the door reveal | 117 (funda_indicative) | Storage/kitchen partition thickness. | Measure at the side of the opening (the reveal), square to the wall, from finished face to finished face; ignore frames and sills that stick out. |
 | **M99** | B | Storage front wall thickness at the front-door reveal | 300 (funda_indicative) | Storage front wall thickness (also used by M01). | Measure at the side of the opening (the reveal), square to the wall, from finished face to finished face; ignore frames and sills that stick out. |
 | **M100** | B | End-wall face along the front wall to the nearest jamb of the storage front door | 739 (funda_indicative) | Storage front door position. |  |

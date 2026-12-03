@@ -566,7 +566,11 @@ def build_specs() -> list[Spec]:
             )
         ],
         BF,
-        [Near(1, [(1, BF)], ["X_berging_front", "R_storage"])],
+        [
+            Near(1, [(1, BF)], ["X_berging_front", "R_storage"]),
+            # the slanted wall starts at the storage front's outer face: keep it there
+            Near(1, [(1, BF), (-1, BFT)], ["X_slant"], tol=40),
+        ],
     )
     S.append(
         SlantWall(

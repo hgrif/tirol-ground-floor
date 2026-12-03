@@ -100,11 +100,11 @@
    "polygon": [
     [
      -1993.0,
-     2491.0
+     2466.0
     ],
     [
      -371.0,
-     2491.0
+     2466.0
     ],
     [
      -371.0,
@@ -198,7 +198,7 @@
    "id": "L_sofa",
    "type": "sofa_3",
    "x": 2765.0,
-   "y": 3950,
+   "y": 4050,
    "rotation": 270,
    "note": "Back to the walkway (950) along the stair wall."
   },

@@ -3,7 +3,7 @@
  "name": "example_b_wet_room_near_stack",
  "title": "EXAMPLE B - ground-floor wet room behind the pipe shaft, kitchen run in the extension",
  "status": "example",
- "description": "A 2.09 x 1.48 m (3.1 m2) wet room (compact shower 800 x 780, wall-hung toilet, washbasin) is built directly behind the pipe shaft W_shaft with three new 7 cm gypsum partitions; its east wall is the existing hall wall W_entree. The toilet stands against the shaft face, ~0.35 m from the soil stack; washbasin and shower drains are within ~2.1 m. Because the wet room swallows the living-room nook the current hall door opened into, the hall door moves to the short W_entree segment at y = 2700 (opens into the hall, beside the stair). The front window bay (1.08 m deep) becomes a window seat. Living stays in the middle of the house; the kitchen is a single run (1200 tall units + 3000 base run) along the slanted wall without an island, the dining table stands in the dining strip in front of the garden doors and two garden chairs use the free kitchen bay. Storage = utility (washer, dryer, UFH manifold, shelving).",
+ "description": "A 2.13 x 1.61 m (3.4 m2) wet room (compact shower 800 x 780, wall-hung toilet, washbasin) is built directly behind the pipe shaft W_shaft with three new 7 cm gypsum partitions; its east wall is the existing hall wall W_entree. The toilet stands against the shaft face, ~0.35 m from the soil stack; washbasin and shower drains are within ~2.1 m. Because the wet room swallows the living-room nook the current hall door opened into, the hall door moves to the short W_entree segment at y = 2825 (opens into the hall, beside the stair). The front window bay (1.08 m deep) becomes a window seat. Living stays in the middle of the house; the kitchen is a single run (1200 tall units + 3000 base run) along the slanted wall without an island, the dining table stands in the dining strip in front of the garden doors and two garden chairs use the free kitchen bay. Storage = utility (washer, dryer, UFH manifold, shelving).",
  "assumptions": [
   "Derived only from documented constraints (model/plan.json, docs/knowledge/*.md, docs/measurements.md) and the furniture library; it is NOT the owner's design and no sketch was used.",
   "All wall positions are as in plan.json (mostly funda_indicative, +-5-10 cm): re-check clearances after the site measurements of docs/measurements.md section 6.",
@@ -49,7 +49,7 @@
     ],
     [
      900,
-     2700
+     2825
     ]
    ],
    "thickness": 70,
@@ -64,11 +64,11 @@
    "path": [
     [
      830,
-     2630
+     2755
     ],
     [
-     2990,
-     2630
+     3030,
+     2755
     ]
    ],
    "thickness": 70,
@@ -149,15 +149,15 @@
     ],
     [
      4200.0,
-     2700.0
+     2825.0
     ],
     [
-     2990.0,
-     2700.0
+     3030.0,
+     2825.0
     ],
     [
      830.0,
-     2700.0
+     2825.0
     ],
     [
      830.0,
@@ -176,16 +176,16 @@
    "zone": "bathroom",
    "polygon": [
     [
-     2990.0,
+     3030.0,
      1150.0
     ],
     [
-     2990.0,
-     2630.0
+     3030.0,
+     2755.0
     ],
     [
      900.0,
-     2630.0
+     2755.0
     ],
     [
      900.0,
@@ -201,11 +201,11 @@
    "polygon": [
     [
      -1993.0,
-     2491.0
+     2466.0
     ],
     [
      -371.0,
-     2491.0
+     2466.0
     ],
     [
      -371.0,

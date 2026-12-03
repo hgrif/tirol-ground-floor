@@ -12,7 +12,7 @@
 
 ## Walkway widths
 
-- **info**: front door -> living: narrowest free width 1200 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living`
+- **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living`
 - **info**: front door -> kitchen work zone: narrowest free width 1190 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run, K_peninsula`
 - **info**: front door -> garden door O_dining_doors: narrowest free width 1190 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
 - **info**: front door -> garden door O_kitchen_doors: narrowest free width 1190 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
@@ -25,9 +25,9 @@
 
 ## Drains and soil stack
 
-- **info**: K_run (kitchen_run, dishwasher): 8540 mm to the soil stack (orthogonal run ~10508 mm); 50 mm pipe at 1:100-1:50 fall needs 105-210 mm drop `K_run, W_shaft`
-- **info**: K_run (kitchen_run, sink): 8410 mm to the soil stack (orthogonal run ~9958 mm); 40 mm pipe at 1:100-1:50 fall needs 100-199 mm drop `K_run, W_shaft`
-- **info**: T_hp (hp_indoor_unit): 10366 mm to the soil stack (orthogonal run ~11970 mm); 40 mm pipe at 1:100-1:50 fall needs 120-239 mm drop `T_hp, W_shaft`
+- **info**: K_run (kitchen_run, dishwasher): 8534 mm to the soil stack (orthogonal run ~10488 mm); 50 mm pipe at 1:100-1:50 fall needs 105-210 mm drop `K_run, W_shaft`
+- **info**: K_run (kitchen_run, sink): 8405 mm to the soil stack (orthogonal run ~9938 mm); 40 mm pipe at 1:100-1:50 fall needs 99-199 mm drop `K_run, W_shaft`
+- **info**: T_hp (hp_indoor_unit): 10363 mm to the soil stack (orthogonal run ~11950 mm); 40 mm pipe at 1:100-1:50 fall needs 120-239 mm drop `T_hp, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
@@ -47,27 +47,27 @@
 
 ## Metrics
 
-- Room area: 92.3 m2 (dining 24.1, hall 14.6, kitchen 15.2, living 34.8, stair 2.2, technical 0.3, wc 1.2)
+- Room area: 92.4 m2 (dining 24.1, hall 14.9, kitchen 15.2, living 34.7, stair 2.1, technical 0.3, wc 1.2)
 - Counts: items 16, walls_removed 3, walls_added 0, openings_removed 3, openings_added 0, openings_modified 0, rooms_removed 1, rooms_added 2
 - Counter length: 4200 mm
 - Work triangle: sink-hob 1263 mm, hob-fridge 2779 mm, fridge-sink 1549 mm, sum 5591 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
-| living | 1200 |
+| living | 1210 |
 | kitchen work zone | 1190 |
 | garden door O_dining_doors | 1190 |
 | garden door O_kitchen_doors | 1190 |
 | stair foot F_stair | 1210 |
 | door O_toilet (wc/bathroom) | 1210 |
 
-Soil stack (W_shaft centre) at (2816.5, 1080.0)
+Soil stack (W_shaft centre) at (2836.5, 1080.0)
 
 | Item | Type | Role | Straight (mm) | Orthogonal (mm) | Pipe | Drop 1:100-1:50 (mm) |
 |---|---|---|---:|---:|---:|---:|
-| K_run | kitchen_run | dishwasher | 8540 | 10508 | 50 | 105-210 |
-| K_run | kitchen_run | sink | 8410 | 9958 | 40 | 100-199 |
-| T_hp | hp_indoor_unit |  | 10366 | 11970 | 40 | 120-239 |
+| K_run | kitchen_run | dishwasher | 8534 | 10488 | 50 | 105-210 |
+| K_run | kitchen_run | sink | 8405 | 9938 | 40 | 99-199 |
+| T_hp | hp_indoor_unit |  | 10363 | 11950 | 40 | 120-239 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|
