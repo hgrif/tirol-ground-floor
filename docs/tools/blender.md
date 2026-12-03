@@ -50,7 +50,7 @@ runs Blender with `--factory-startup` and `--python-exit-code 1`, so a Python er
 | `Openings`     | The cutter boxes (hidden, wireframe, not rendered or exported; press Alt+H in the viewport to show them) and a 20 mm glass pane for every `window`. Each cutter has a custom property `kind`. |
 | `Floors`       | A 20 mm slab per room (top at z = 0) with its own pale material. Custom properties: `room_name`, `ceiling_height_m`. |
 | `Ceilings`     | A 20 mm slab per room at `ceiling_height`. Used only for the interior render, and excluded from the view layer otherwise. |
-| `Fixtures`     | Grey blocks with a diagonal hatch shader: counter 0.9 m, tall cabinet/fridge 1.9 m, chimney breast up to the adjacent ceiling, anything else 1.1 m. A fixture whose `kind` contains "stair" becomes a flight of steps (going 220 mm, riser 190 mm) rising towards +y. |
+| `Fixtures`     | Grey blocks with a diagonal hatch shader: counter 0.9 m, tall cabinet/fridge 1.9 m, chimney breast up to the adjacent ceiling, anything else 1.1 m. A fixture whose `kind` contains "stair" becomes an open wooden flight (treads + thin riser boards on two sloping stringers, open underneath; going 220 mm, riser 190 mm) rising towards +y. |
 | `Labels`       | A text object per room ("name + area m²"), placed at an interior point of the polygon. |
 | `WallsPlanCut` | Copies of the walls cut at 1.2 m with the section capped, for the top view (the architectural plan convention, so openings show as gaps). |
 | `WallsCutaway` | Copies of the walls cut at 2.0 m, for the bird's-eye cut-away. |
