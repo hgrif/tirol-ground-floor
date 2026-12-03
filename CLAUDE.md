@@ -47,6 +47,7 @@ uv run python scripts/blender/run.py --variant <name>   # Blender top/bird's-eye
 uv run python scripts/variant_discussion.py [name]      # sketch | render discussion sheets (docs/figures/variant_discussion/)
 uv run tirol cad [--variant <name> | --all-variants | --all]        # LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM in parallel
 uv run tirol render-all [--variant <name> | --all-variants | --all] # Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
+uv run tirol build-web [--out site] [--serve]                       # static shareable HTML/CSS/JS viewer (docs/tools/web_viewer.md)
 ```
 
 ## Design variants

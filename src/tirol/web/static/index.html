@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tirol 104 · Ground-Floor Redesign</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">104</div>
+          <div>
+            <h1 id="project-title">Tirol 104 · Ground-Floor Redesign</h1>
+            <p id="project-subtitle" class="subtitle">Interactive layout, camera pins &amp; styled render explorer</p>
+          </div>
+        </div>
+
+        <nav class="mode-nav" aria-label="View modes">
+          <button type="button" class="mode-btn is-active" data-mode="explore">Explore</button>
+          <button type="button" class="mode-btn" data-mode="compare">Compare Options</button>
+          <button type="button" class="mode-btn" data-mode="notes">Plan &amp; Notes</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div id="style-picker-wrap" class="style-picker-wrap" hidden>
+            <label for="style-select" class="sr-only">Style profile</label>
+            <select id="style-select" class="select-input"></select>
+          </div>
+          <button type="button" id="palette-btn" class="ghost-btn" title="View style palette">
+            <span id="palette-dots" class="palette-dots" aria-hidden="true"></span>
+            <span class="btn-label">Palette</span>
+          </button>
+          <button type="button" id="share-btn" class="ghost-btn" title="Copy direct link to this view">
+            <span class="btn-label">Copy Link</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="palette-drawer" class="palette-drawer" hidden>
+        <div class="palette-drawer-inner">
+          <div class="palette-header">
+            <div>
+              <h2 id="palette-title">Style Profile</h2>
+              <p id="palette-desc" class="muted"></p>
+            </div>
+            <button type="button" id="palette-close" class="icon-btn" aria-label="Close palette">&times;</button>
+          </div>
+          <div id="palette-swatches" class="palette-swatches"></div>
+        </div>
+      </div>
+
+      <div class="variant-bar" id="variant-bar" role="tablist" aria-label="Design options"></div>
+    </header>
+
+    <main class="main-content">
+      <!-- MODE 1: EXPLORE -->
+      <section id="view-explore" class="view-section">
+        <div class="variant-banner">
+          <div>
+            <div class="variant-banner-eyebrow">
+              <span id="explore-variant-badge" class="pill pill-accent"></span>
+              <span id="explore-check-badge" class="pill"></span>
+              <span id="explore-area-badge" class="pill"></span>
+            </div>
+            <h2 id="explore-variant-title" class="variant-title"></h2>
+          </div>
+          <div class="banner-shortcuts muted">
+            <span>Keys: <kbd>1</kbd>–<kbd>4</kbd> option · <kbd>&larr;</kbd><kbd>&rarr;</kbd> view</span>
+          </div>
+        </div>
+
+        <div class="explore-grid">
+          <!-- Left: Interactive Floor Plan -->
+          <article class="card plan-card">
+            <div class="card-header">
+              <div class="card-header-title">
+                <h3>Floor Plan</h3>
+                <span class="muted small">Click a camera pin to view</span>
+              </div>
+              <div class="segmented" id="plan-mode-tabs" role="tablist">
+                <button type="button" class="seg-btn is-active" data-plan-mode="svg">Interactive</button>
+                <button type="button" class="seg-btn" data-plan-mode="plan">2D Plan</button>
+                <button type="button" class="seg-btn" data-plan-mode="compare">vs Existing</button>
+              </div>
+            </div>
+
+            <div class="plan-viewport" id="plan-viewport">
+              <div id="svg-plan-wrap" class="svg-plan-wrap"></div>
+              <div id="raster-plan-wrap" class="raster-plan-wrap" hidden>
+                <img id="raster-plan-img" alt="2D floor plan" loading="lazy">
+                <button type="button" id="plan-zoom-btn" class="floating-zoom-btn" title="Open fullscreen">Expand</button>
+              </div>
+            </div>
+
+            <div class="plan-footer">
+              <div class="plan-toggles" id="svg-layer-toggles">
+                <label class="toggle-chip"><input type="checkbox" id="toggle-furniture" checked> Furniture</label>
+                <label class="toggle-chip"><input type="checkbox" id="toggle-removed" checked> Removed walls</label>
+                <label class="toggle-chip"><input type="checkbox" id="toggle-cameras" checked> Cameras</label>
+              </div>
+              <div id="plan-inspector" class="plan-inspector muted">
+                Hover rooms or furniture for exact mm dimensions
+              </div>
+            </div>
+          </article>
+
+          <!-- Right: Styled Render Stage -->
+          <article class="card stage-card">
+            <div class="card-header">
+              <div class="card-header-title">
+                <h3 id="stage-view-title">Styled Render</h3>
+                <span id="stage-view-meta" class="muted small"></span>
+              </div>
+              <div class="stage-controls">
+                <div class="segmented" id="mood-mode-tabs" hidden>
+                  <button type="button" class="seg-btn is-active" data-mood-mode="slider">Wipe Slider</button>
+                  <button type="button" class="seg-btn" data-mood-mode="styled">Styled</button>
+                  <button type="button" class="seg-btn" data-mood-mode="mood">AI Mood</button>
+                  <button type="button" class="seg-btn" data-mood-mode="side">Side by Side</button>
+                </div>
+                <button type="button" id="stage-zoom-btn" class="ghost-btn small-btn" title="Open fullscreen">Fullscreen</button>
+              </div>
+            </div>
+
+            <div id="stage-canvas" class="stage-canvas"></div>
+
+            <div class="stage-strip-wrap">
+              <div class="strip-label-row">
+                <span class="small muted">Styled views</span>
+                <div class="strip-nav">
+                  <button type="button" id="prev-view-btn" class="icon-btn" aria-label="Previous view">&larr;</button>
+                  <button type="button" id="next-view-btn" class="icon-btn" aria-label="Next view">&rarr;</button>
+                </div>
+              </div>
+              <div id="thumb-strip" class="thumb-strip"></div>
+
+              <details id="diag-details" class="diag-details" hidden>
+                <summary class="small muted">Diagnostic &amp; cut-away angles</summary>
+                <div id="diag-strip" class="thumb-strip diag-strip"></div>
+              </details>
+            </div>
+          </article>
+        </div>
+
+        <div class="quick-summary-row" id="quick-summary-row"></div>
+      </section>
+
+      <!-- MODE 2: COMPARE VARIANTS -->
+      <section id="view-compare" class="view-section" hidden>
+        <div class="card compare-toolbar-card">
+          <div class="compare-controls">
+            <div class="control-group">
+              <label for="compare-view-select">Camera / View</label>
+              <select id="compare-view-select" class="select-input"></select>
+            </div>
+            <div class="control-group">
+              <label>Display</label>
+              <div class="segmented" id="compare-layout-tabs">
+                <button type="button" class="seg-btn is-active" data-compare-layout="slider">Wipe Slider</button>
+                <button type="button" class="seg-btn" data-compare-layout="side">Side by Side</button>
+                <button type="button" class="seg-btn" data-compare-layout="grid">All Options Grid</button>
+              </div>
+            </div>
+            <div class="control-group pair-pickers" id="compare-pair-pickers">
+              <label for="compare-left-select">Left</label>
+              <select id="compare-left-select" class="select-input"></select>
+              <button type="button" id="compare-swap-btn" class="icon-btn" title="Swap left and right" aria-label="Swap options">&#8646;</button>
+              <label for="compare-right-select">Right</label>
+              <select id="compare-right-select" class="select-input"></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="compare-stage" class="compare-stage"></div>
+      </section>
+
+      <!-- MODE 3: PLAN & NOTES -->
+      <section id="view-notes" class="view-section" hidden>
+        <div class="notes-layout">
+          <div class="notes-main">
+            <article class="card">
+              <div class="card-header">
+                <h3 id="notes-variant-title">Variant Overview</h3>
+                <span id="notes-status-pill" class="pill"></span>
+              </div>
+              <div class="card-body">
+                <p id="notes-description" class="prose"></p>
+                <div id="notes-structural-box" class="callout callout-warning" hidden>
+                  <h4>Structural Engineer Notes</h4>
+                  <ul id="notes-structural-list"></ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>Design Check Findings</h3>
+                <div class="segmented" id="findings-filter-tabs">
+                  <button type="button" class="seg-btn is-active" data-findings-filter="warnings">Warnings &amp; Errors</button>
+                  <button type="button" class="seg-btn" data-findings-filter="all">All</button>
+                </div>
+              </div>
+              <div id="notes-findings" class="card-body findings-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>2D Plans &amp; Existing Comparison</h3>
+              </div>
+              <div id="notes-plans-grid" class="card-body plans-gallery"></div>
+            </article>
+          </div>
+
+          <aside class="notes-sidebar">
+            <article class="card">
+              <div class="card-header"><h3>Key Metrics</h3></div>
+              <div id="notes-metrics" class="card-body"></div>
+            </article>
+            <article class="card">
+              <div class="card-header"><h3>Room Areas</h3></div>
+              <div id="notes-rooms" class="card-body"></div>
+            </article>
+            <article class="card">
+              <div class="card-header"><h3>Walkway Clearances</h3></div>
+              <div id="notes-walkways" class="card-body"></div>
+            </article>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p id="project-note" class="muted small"></p>
+      <p id="build-meta" class="muted small"></p>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Lightbox -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <div class="lightbox-header">
+        <span id="lightbox-caption"></span>
+        <button type="button" id="lightbox-close" class="icon-btn lightbox-close-btn" aria-label="Close">&times;</button>
+      </div>
+      <img id="lightbox-img" alt="">
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Preloaded manifest for zero-server file:// compatibility; falls back to fetch(data/manifest.json) -->
+  <script src="data/manifest.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

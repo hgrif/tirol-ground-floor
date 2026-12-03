@@ -15,6 +15,7 @@ Styles:        styles                        list model/styles/*.json
                style-schema                  write model/styles/style.schema.json
 CAD & All:     cad [options]                 LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM (.FCStd/.step/.ifc/SVG) in parallel
                render-all [options]          Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
+Web showcase:  build-web [options]           build static client-side HTML/CSS/JS viewer (site/) from styled renders
 CI:            check-derived                 verify model/derived/ geometry, reports, and variant schema are in sync
                ci                            run full local CI (hygiene, ruff, derived sync, pytest)
 """
@@ -109,6 +110,10 @@ def main() -> None:
 
         rc = parallel_main(args[1:], default_backends=CAD_BACKENDS if cmd == "cad" else ALL_BACKENDS)
         raise SystemExit(rc)
+    if cmd == "build-web":
+        from tirol.web.build import main as web_main
+
+        raise SystemExit(web_main(args[1:]))
     if cmd == "check-derived":
         from tirol.ci import main as ci_main
 
