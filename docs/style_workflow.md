@@ -40,7 +40,8 @@ Validate any style profile (and check any optional `.glb` asset bindings):
 By default, `scripts/blender/furniture.py` generates detailed procedural furniture locked to each item's exact
 mm dimensions (including sink/Quooker tap, induction hob, and oven windows placed at exact `features` offsets).
 To swap in a downloaded CC0 `.glb` (Poly Haven, BlenderKit, manufacturer BIM), place it in `assets/furniture/`
-and add an entry under `furniture_assets` in your style JSON (see `assets/furniture/README.md`).
+and add an entry under `furniture_assets` in your style JSON (see `assets/furniture/README.md`). The starter styles
+already bind 8 Poly Haven models and an HDRI sky (`lighting.hdri`); list new ones in `assets/furniture/manifest.json`.
 
 ## 4. Layer 1 — Styled Blender Renders & Conditioning Passes
 

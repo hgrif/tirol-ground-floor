@@ -12,7 +12,8 @@
      "default": "exact_bbox",
      "enum": [
       "exact_bbox",
-      "fit_aspect"
+      "fit_aspect",
+      "fit_footprint"
      ],
      "title": "Fit Mode",
      "type": "string"
@@ -27,6 +28,32 @@
      ],
      "title": "Front Axis",
      "type": "string"
+    },
+    "repeat": {
+     "default": "none",
+     "enum": [
+      "none",
+      "auto"
+     ],
+     "title": "Repeat",
+     "type": "string"
+    },
+    "clamp_top_mm": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Clamp Top Mm"
+    },
+    "yaw_deg": {
+     "default": 0.0,
+     "title": "Yaw Deg",
+     "type": "number"
     },
     "note": {
      "default": "",
@@ -135,6 +162,30 @@
      "maximum": 15.0,
      "minimum": 0.0,
      "title": "Sun Energy",
+     "type": "number"
+    },
+    "hdri": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Hdri"
+    },
+    "hdri_strength": {
+     "default": 1.0,
+     "maximum": 10.0,
+     "minimum": 0.0,
+     "title": "Hdri Strength",
+     "type": "number"
+    },
+    "hdri_rotation_deg": {
+     "default": 0.0,
+     "title": "Hdri Rotation Deg",
      "type": "number"
     },
     "note": {
@@ -341,6 +392,9 @@
     "interior_kelvin": 2800,
     "interior_boost": 1.0,
     "sun_energy": 3.2,
+    "hdri": null,
+    "hdri_strength": 1.0,
+    "hdri_rotation_deg": 0.0,
     "note": ""
    }
   },

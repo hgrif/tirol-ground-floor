@@ -93,6 +93,13 @@ milling for underfloor heating; permit check for any footprint change.
     support, Utrecht sun lighting, and pixel-aligned `clay`/`depth`/`edges`/`prompt.txt` conditioning passes.
   - Generated styled Cycles renders, conditioning passes, Layer-2 AI mood renders, and side-by-side comparison matrices
     across `optie_1`, `optie_2`, and `optie_3` (`model/derived/variants/compare_warm_minimal_playful*.png`).
+  - Realistic furniture (2026-12-03): 8 Poly Haven CC0 models in `assets/furniture/` (dining chair, bar stool,
+    pendant, plant, TV cabinet/sideboard, armchair, coffee table, throw pillows) bound in both styles; the GLB loader
+    caches models, reuses the chair asset around dining tables, repeats a model along long items (twin pendants) and
+    clamps pendant cords at the ceiling; HDRI sky (`assets/hdri/`) seen by camera/reflections only, so the interior
+    keeps the warm fill light; true-size rounded edges for procedural cushions. `scripts/fetch_assets.py` rebuilds the
+    assets from `assets/furniture/manifest.json`. Before/after: `docs/figures/realistic_furniture/optie_3_before_after.jpg`.
+    Gaps: Poly Haven has no modern sofa (sofas stay procedural), kitchen/wardrobes stay procedural (exact sizes).
 - Next (Phase 2):
   - Drop 10–30 inspiration photos into `data/inspiratie/`, run `tirol style-palette data/inspiratie --name tirol_main`,
     synthesize `model/styles/tirol_main.json`, incorporate any kept/new furniture pieces, confirm garden compass

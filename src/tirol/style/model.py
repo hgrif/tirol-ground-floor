@@ -99,6 +99,9 @@ class LightingSpec(_Strict):
     interior_kelvin: int = Field(default=2800, ge=2000, le=6500)
     interior_boost: float = Field(default=1.0, ge=0.0, le=5.0)
     sun_energy: float = Field(default=3.2, ge=0.0, le=15.0)
+    hdri: str | None = None  # equirectangular .hdr (repo-relative) for sky light + reflections; None = flat sky colour
+    hdri_strength: float = Field(default=1.0, ge=0.0, le=10.0)
+    hdri_rotation_deg: float = 0.0  # extra Z rotation of the HDRI
     note: str = ""
 
 
@@ -106,8 +109,11 @@ class AssetBinding(_Strict):
     """Maps a library item type to a local CC0 .glb asset, always scaled to the variant's exact mm dimensions."""
 
     glb: str
-    fit_mode: Literal["exact_bbox", "fit_aspect"] = "exact_bbox"
+    fit_mode: Literal["exact_bbox", "fit_aspect", "fit_footprint"] = "exact_bbox"  # footprint: ignore h
     front_axis: Literal["-y", "+y", "-x", "+x"] = "-y"
+    repeat: Literal["none", "auto"] = "none"  # auto: a long item (w > 1.4 d) gets round(w/d) copies along local x
+    clamp_top_mm: float | None = None  # squash geometry above this height onto it (pendant cord vs ceiling)
+    yaw_deg: float = 0.0  # extra rotation of the asset inside its box (e.g. turn a plant for a nicer side)
     note: str = ""
 
 
