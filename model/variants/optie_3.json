@@ -4,44 +4,42 @@
  "title": "Owner sketch option III — long peninsula from the old shed, storage as second entrance",
  "status": "owner_sketch",
  "source_sketch": "data/schetsen/optie_3.heic",
- "description": "Intent read from the owner's sketch 'Optie III — Begane grond — schaal ca. 1:100' (brief: docs/knowledge/owner_sketches.md §2-3). (1) Functions: living stays at the street side of the house (U-sofa in the front-left against the end wall, under the front window); a desk with chair on the party-wall side between the stair and the 1985 rear wall line, a round rug in the open middle zone; the kitchen moves into the dining strip of the extension and the old shed; the dining table stands in the rear-left corner of the extension (kitchen bay) along the slanted wall; the storage becomes a second entrance / mudroom from the side path. (2) Walls: the 1985 rear wall W_rear_orig is kept with its openings (owner, 2026-12-03); the long counter sits on its line and encloses the pier; the shed (R_kast) is opened to the kitchen by removing X_right (shed side part) and X_dining_kast (shed rear part) - the sketch continues the dotted line up to the shed's tall units; X_kast (outer shed wall), the end wall, party wall, stair, WC, meterkast and the hall partition W_entree are kept; the storage partition X_berging_kitchen and its door are kept. (3) Kitchen: one long counter on the 1985 rear-wall line from the shed westwards (x 1170-5375, 4.2 m): a 3000 peninsula (library maximum) with the hob and a seating overhang towards the house (2 bar stools on the house side) plus a 1200 base run at the shed end with sink + dishwasher; working aisle 1200 to the dining-strip glazing. In the shed, along its east wall, a 1200 tall-unit column (sketch 'X X': fridge + oven) facing west, forming an L with the counter; in the shed's rear part a small technical corner (heat-pump indoor unit, assumed). (4) No wet room. (5) Storage: cabinet strip with 2 compartments (pantry cupboard + open shelving) on the kitchen side of the storage partition, east of the kept door; the storage itself becomes a mudroom (coat cabinet + bench) reached through the existing front door O_berging_front ('second entrance' triangle on the sketch). (6) Open questions: see assumptions.",
+ "description": "Intent read from the owner's sketch 'Optie III — Begane grond — schaal ca. 1:100' (brief: docs/knowledge/owner_sketches.md §2-3), updated with the owner's answers of 2026-12-03. (1) Functions: living stays at the street side of the house (L-sofa in the front-left corner, TV on the hall wall where the old hall door was, a smaller round rug, a desk with chair on the party wall behind the stair); a new glass wall (the sketch's dash-dot line) separates the living room from a kitchen strip in front of the 1985 rear wall; the kitchen is one long custom counter on both sides of the 1985 rear wall running into the old shed, with tall units in the shed (L with the counter) and a cupboard in the shed's rear part; dining stays in the rear-left corner of the extension; the storage becomes a second entrance / mudroom with bike storage, with a cabinet strip (the storage door part of it) on its kitchen side. (2) Walls: W_rear_orig kept with its openings; X_right and X_dining_kast removed (shed open to the kitchen); under-stair cupboard W_stair removed; the hall is extended alongside the stair: W_entree is replaced by its solid front part (old door closed up) plus a glass wall G_hall along the stair and across its garden end, with the hall -> living door at that garden-side end; new glass wall G_living (y 6900-7000) with a door in line with O_rear_1. (3) Kitchen: custom counter x 1170-5190, 600 deep on the garden side + the wall band + 400 deep on the house side (stools), continued into the shed to its east wall; sink, dishwasher and hob on the garden side; fridge + oven + larder tall units along the shed's east wall from the counter's garden edge. (4) No wet room. (5) Open questions: see assumptions.",
  "assumptions": [
-  "All dimensions come from model/plan.json (mostly funda_indicative, +-5-10 cm) and the furniture library; item positions were computed in code from wall faces (scratchpad build script), never scaled from the photo. The sketch only gave intent; its proportions are loose (e.g. the dash-dot old-facade line is drawn ~2 m too far towards the street relative to the stair), so positions follow the brief's reading.",
-  "1985 rear wall W_rear_orig kept with its openings (owner, 2026-12-03). The long counter sits on the wall line and encloses the pier x 2600-3230 ('the pier is in the island'). The house reaches the kitchen through O_rear_1 west of the counter (x 220-1170, 950 mm); O_rear_2 east of it is only 660 mm wide and ends at the back of the sink run.",
+  "All dimensions come from model/plan.json (mostly funda_indicative, +-5-10 cm) and the furniture library (common standard sizes); item positions were computed in code from wall faces, never scaled from the photo. The sketch only gave intent; its proportions are loose.",
+  "1985 rear wall W_rear_orig kept with its openings (owner, 2026-12-03). The counter is built through it and encloses the pier x 2600-3230; the stub x 4830-5200 is inside the counter too.",
+  "Glass wall (owner 2026-12-03: the dash-dot line is a glass wall): G_living, end wall to party wall, 100 thick at y 6900-7000. Its position is a design choice, not read from the sketch: ~1 m between the glass and the house-side counter for the stools and the route to O_rear_1. Door 930 at x 230-1160, in line with the free part of O_rear_1 (the sketch shows no door position); fixed glass x 1160-5200; solid post x 0-230. To confirm: position and door.",
+  "Counter (owner: 'can run on both sides of the wall, 60 cm garden side, 40 cm (?) street side'): one custom counter x 1170-5190 (4.0 m), 600 on the garden side + the 250 wall band (filled where it is open) + 400 on the house side = 1250 deep; new library item kitchen_counter_through_wall. It continues into the shed as a 600 run to the shed's east wall (K_counter_shed, x 5195-6270), total 5.1 m. The west end stays at x 1170 so 950 of O_rear_1 stays free as the walkway. Open: is the 400 house-side part shallow cabinets or an open bar overhang for the stools' knees?",
+  "Sink / hob (owner: 'a natural good position on the garden side'): all on the garden side facing the garden glazing: sink ~x 4700 with the dishwasher west of it (~4100), hob ~3500 (east of the pier line, not behind the stools). Work triangle sink-hob 1.2 m, hob-fridge 2.6 m, fridge-sink 1.6 m (sum 5.4 m, within guidance).",
+  "Tall units ('X X', owner: more in line with the sketch): along the shed's east wall starting right at the counter's garden edge (y 9250-11050), so they form an L with the counter as on the sketch: fridge-freezer, oven, larder (3 x 600), lowered to 2000 (shed ceiling 2120). The ~600 at the end of the column (y 11050-11657) is left free so the cupboard next to it stays out of the tall units' front zone.",
+  "Accepted warning: the shed run K_counter_shed's front zone is 58% covered by the tall units: it is the corner where the counter meets the tall-unit column (blind corner unit).",
+  "Shed box = a cupboard (owner, 2026-12-03): wardrobe body 1125 x 580 x 2000 in the shed's rear part against its rear wall, doors towards the kitchen. The heat-pump indoor unit is not on the ground floor (stays in the attic per the installer briefing).",
   "Shed: both X_right and X_dining_kast removed (dotted line on the sketch runs on to the tall units). The existing cupboard door O_kast_door disappears with X_right. X_kast (outer shed wall) kept.",
-  "Long counter: the sketch shows one ~4.5 m peninsula; the library peninsula is max 3000, so it is modelled as a 3000 peninsula (west, encloses the pier, hob east of the pier, seating on the house side) + a 1200 kitchen_run (east, sink + dishwasher) with the same working face (y 9280). Total 4.2 m.",
-  "Sink / hob / dishwasher positions are not on the sketch: sink + dishwasher at the shed end (shortest route to the shed / existing kitchen services), hob on the peninsula just east of the pier (the pier runs up to the ceiling, so nothing can be built on top of it).",
-  "Symbol 'X' = tall cabinet/appliance column (fridge + oven), modelled as kitchen_run_tall 1200 lowered to h 2000 to fit the 2120 shed ceiling (library default 2200 does not fit).",
-  "The small box with a symbol in the shed's rear corner is read as a technical corner with the heat-pump indoor unit/cylinder (hp_indoor_unit). The installer briefing currently has the HP indoor unit in the attic - this is an assumption.",
-  "Cabinet strip '2 compartments': read as a pantry cupboard (wardrobe body) + open shelving, both facing the kitchen against the storage partition X_berging_kitchen, east of its door, which is kept so the mudroom connects to the kitchen.",
-  "Storage becomes a side entrance / mudroom (zone 'hall'): the sketch's triangle at the storage front is read as using the existing street-side door O_berging_front as a second entrance; coat cabinet + bench along the end wall. Bike storage not modelled (no library item).",
-  "U-sofa: no U-sofa in the library; modelled as a 2.5-seat sofa under the front window (back to W_front) + a corner sofa along the end wall with the chaise towards the rear. The corner sofa is a bounding box, so the 2.5-seat's front zone touching it is a modelling artefact of the L-shape.",
-  "Round rug drawn on the sketch at the left in the middle zone: modelled as a 2000x2000 rug (library is rectangular). The brief mentions it 'in front of the desk'; the sketch puts it nearer the end wall.",
-  "Dining table: oval with ~6-8 chairs on the sketch; modelled as dining_table_6 (w 2000), long axis along the slanted wall X_slant (rotation ~99.43), 300 walkway between the wall and the chair zone.",
-  "Hall partition W_entree kept with its door; the sketch shows the hall wall partly dotted (open question below).",
-  "Ceiling heights set on the new rooms: kitchen and dining 2350 (extension).",
-  "Accepted warning: work triangle hob-fridge ~2.78 m (> 2.7 guidance) because the fridge column sits in the shed beyond the counter end; moving the hob further east would cut the sink-hob prep space below 1.2 m. Hob at ~x 3290 on the peninsula, sink at ~x 4565 on the run, dishwasher at the shed end; stools at the west half of the peninsula (sketch shows them nearer the middle) so they are not directly behind the hob.",
-  "Accepted warning: the 2.5-seat sofa's front zone overlaps the corner sofa's bounding box - artefact of modelling the U from two library pieces (the U's inner corner is the seat junction).",
-  "Accepted warning: R_kast clear height 2120 (< 2300): the shed is used for tall units and the technical corner only, not as a living space.",
-  "Modelling detail: a 5 mm joint is left between the peninsula and the run because the facing-counter check reports two end-to-end counter pieces as 'facing counters at 0 mm'.",
-  "Open question 2 (owner): Is the counter one continuous 4.2-4.5 m peninsula (custom), and where do sink and hob go?",
-  "Open question 3 (owner): The box with a symbol in the shed: heat-pump indoor unit / technical space, or something else (e.g. washer/dryer)?",
-  "Open question 4 (owner): The triangle at the storage front: the existing side door used as a daily second entrance (mudroom), and bike storage there?",
-  "Open question 5 (owner): Cabinet strip in the storage: two compartments facing the kitchen (pantry + shelves), or facing the storage? Does the existing door from the storage to the kitchen stay?",
-  "Open question 6 (owner): Hall wall (x ~3000) - kept with the door, replaced by a sliding door or a wardrobe strip, or removed?",
-  "Open question 7 (owner): Should the desk get a room divider/rug of its own, and is the round object near the end wall a rug or a plant?",
-  "Open question 8 (owner): Ground-floor bathroom (budgeted) is not in this option - dropped?"
+  "Cabinet strip (owner: faces the kitchen, the door is part of the cabinet strip, more in line with the sketch): 600 deep wardrobe bodies along the whole kitchen side of the storage partition, from the slanted wall to the end wall, interrupted only by the existing storage door (x -2300..-1505), whose leaf is to be flush with the cabinet fronts (a door in the cabinet wall; the 600 reveal is not modelled).",
+  "Storage = side entrance / mudroom with bike storage (owner, 2026-12-03): coat cabinet and bench removed; two bike places (new library item bike_parking, 1800 x 600) in line along the end wall, free route of >= 1 m from the side-path door O_berging_front to the kitchen door.",
+  "L-sofa (owner: an L like option I): sofa_3 (2300) along the end wall + sofa_2 (1900) under the front window, coffee table in front. Accepted warning: the short leg's front zone overlaps the long leg (inner corner of the L).",
+  "Round rug a bit smaller (owner): 1600 x 1600 (was 2000; library rug is rectangular), near the end wall in the middle zone, as on the sketch.",
+  "Desk (owner: size more in line with the sketch if that is a common size, a chair instead of a box): the sketch draws it about twice as long as deep, so the common 160 x 80 desk (new library item desk_160x80, was 140 x 70) against the party wall between the stair end and the glass wall, with a separate chair item.",
+  "Hall (owner, 2026-12-03: 'hallway has been extended, door on garden side, tv where the door was'): read as the hall continuing past its old rear end alongside the stair (x 3100-4280, y 2735-5090) up to the stair's garden end; the partition to the living room becomes glass (G_hall, 70 thick, in line with W_entree; also across the garden end, fixed glass behind the top of the stair); the hall -> living door (930) moves to that garden-side end (x 3170-4100) and opens into the hall so its leaf stays clear of the desk; the old door in W_entree is closed up and the TV stands there (y 1160-2960: it cannot be centred on the old door because of the shaft corner at y 1150). To confirm: glass or solid for the hall walls, and door width/swing.",
+  "Under-stair cupboard removed (owner, 2026-12-03): W_stair and its door O_stair_kast are removed; the open side of the stair now faces the extended hall. Needs a balustrade/handrail along the open side and guarding where the headroom under the stair is low (not modelled).",
+  "Ceiling heights set on the new rooms: kitchen and dining 2350 (extension), kitchen strip 2450 (house).",
+  "Accepted warning: R_kast clear height 2120 (< 2300): the shed holds the tall units and a cupboard only.",
+  "Modelling detail: a 5 mm joint is left between K_counter and K_counter_shed because two end-to-end counter pieces are otherwise reported as facing counters at 0 mm.",
+  "Ground-floor bathroom: not in this option (as option I, where the owner dropped it)."
  ],
  "structural_notes": [
-  "W_rear_orig (1985 rear wall) kept: openings, lintels and the pier x 2600-3230 unchanged. The counter is built around the pier: no fixing/chasing into the pier without the engineer.",
+  "W_rear_orig (1985 rear wall) kept: openings, lintels and the pier x 2600-3230 unchanged. The counter is built around the pier and fills the openings' floor band: no fixing/chasing into the pier without the engineer.",
   "X_right and X_dining_kast (shed walls towards the dining strip, ~1995 extension) removed: check whether they carry the shed/extension roof (lintel or beam needed) -> structural engineer + extension drawings.",
   "Storage front door used as a second entrance: check the opening against the extension drawings and the permit (vergunning) of the ~1995 extension; no structural change if the existing door is used as is.",
-  "Long counter and tall column are fixed to the floor: keep them out of the underfloor-heating loops (pipe-free zones); the counter's back panel stands free on the house side.",
+  "New glass walls G_living and G_hall are light non-load-bearing partitions; W_stair and W_entree are light partitions too. The stair needs a balustrade on its now open side (Bbl guarding).",
+  "Counter, tall units and cabinets are fixed to the floor: keep them out of the underfloor-heating loops (pipe-free zones).",
   "Desk against the load-bearing party wall: no fixing/chasing problem (no pipes in the party wall)."
  ],
  "walls_remove": [
   "X_right",
-  "X_dining_kast"
+  "X_dining_kast",
+  "W_entree",
+  "W_stair"
  ],
  "rooms_remove": [
   "R_kitchen_dining"
@@ -126,21 +124,122 @@
      14287
     ]
    ]
+  },
+  {
+   "id": "R_kitchen_strip",
+   "name_en": "Kitchen side of the glass wall (stools, route to the kitchen)",
+   "zone": "kitchen",
+   "ceiling_height": 2450,
+   "polygon": [
+    [
+     0,
+     7000
+    ],
+    [
+     5200,
+     7000
+    ],
+    [
+     5200,
+     8400
+    ],
+    [
+     0,
+     8400
+    ]
+   ]
   }
  ],
  "rooms_modify": [
   {
    "id": "R_living",
-   "zone": "living"
+   "zone": "living",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     2573,
+     0
+    ],
+    [
+     2573,
+     1150
+    ],
+    [
+     3030,
+     1150
+    ],
+    [
+     3030,
+     5160
+    ],
+    [
+     5200,
+     5160
+    ],
+    [
+     5200,
+     6900
+    ],
+    [
+     0,
+     6900
+    ]
+   ],
+   "note": "Ends at the extended hall (x 3030) and at the glass wall G_living (y 6900)."
+  },
+  {
+   "id": "R_hall",
+   "name_en": "Hall (extended alongside the stair)",
+   "polygon": [
+    [
+     3983,
+     0
+    ],
+    [
+     5200,
+     0
+    ],
+    [
+     5200,
+     2825
+    ],
+    [
+     4280,
+     2825
+    ],
+    [
+     4280,
+     5090
+    ],
+    [
+     3100,
+     5090
+    ],
+    [
+     3100,
+     1435
+    ],
+    [
+     3983,
+     1435
+    ]
+   ]
+  },
+  {
+   "id": "R_stair",
+   "name_en": "Stair (open, under-stair cupboard removed)"
   },
   {
    "id": "R_kast",
-   "name_en": "Old shed: tall units + technical corner (open to kitchen)",
+   "name_en": "Old shed: tall units + cupboard (open to the kitchen)",
    "zone": "kitchen"
   },
   {
    "id": "R_storage",
-   "name_en": "Side entrance / mudroom (storage)",
+   "name_en": "Side entrance / mudroom + bikes (storage)",
    "zone": "hall"
   }
  ],
@@ -159,86 +258,123 @@
  },
  "items": [
   {
-   "id": "K_run",
-   "type": "kitchen_run",
-   "x": 4775.0,
-   "y": 8970.0,
+   "id": "K_counter",
+   "type": "kitchen_counter_through_wall",
+   "x": 3180.0,
+   "y": 8625.0,
    "rotation": 180,
-   "w": 1200,
-   "features": [
-    {
-     "role": "sink",
-     "offset": 300
-    },
-    {
-     "role": "dishwasher",
-     "offset": 850
-    }
-   ],
-   "note": "East part of the long counter (library peninsula max 3000), x 4175-5375, back against the end of the 1985 rear wall / party wall (y 8650): sink at the shed end, dishwasher next to it."
-  },
-  {
-   "id": "K_peninsula",
-   "type": "kitchen_peninsula",
-   "x": 2670.0,
-   "y": 8830.0,
-   "rotation": 180,
-   "w": 3000,
-   "features": [
-    {
-     "role": "hob",
-     "offset": 600
-    }
-   ],
-   "note": "West part of the long counter, ON the 1985 rear-wall line (x 1170-4170, y 8380-9280): it encloses the pier x 2600-3230 (owner, 2026-12-03: 'the pier is in the island'); the pier stays full height and is cladded into the counter, so the hob sits east of it. Working side to the garden, seating overhang on the house side.",
+   "w": 4020.0,
+   "d": 1250.0,
+   "room": "R_kitchen",
    "encloses": [
     "W_rear_orig"
    ],
-   "room": "R_kitchen"
+   "features": [
+    {
+     "role": "sink",
+     "offset": 490.0
+    },
+    {
+     "role": "dishwasher",
+     "offset": 1090.0
+    },
+    {
+     "role": "hob",
+     "offset": 1690.0
+    }
+   ],
+   "note": "One custom counter on both sides of the 1985 rear wall (owner 2026-12-03): 600 deep working side on the garden side (y 8650-9250), the wall band filled where it is open (pier x 2600-3230 enclosed) and a 400 deep counter on the house side (y 8000-8400) for the stools; x 1170-5190. Sink, dishwasher and hob on the garden side, facing the garden glazing: sink ~x 4700, dishwasher ~4100, hob ~3500 (all legs to the fridge in the shed within 1.2-2.7 m; hob not behind the stools)."
   },
   {
-   "id": "K_stool_1",
-   "type": "bar_stool",
-   "x": 2390,
-   "y": 8180.0,
-   "rotation": 0,
-   "note": "Bar stool on the house side of the counter (in the living room, in front of the opening)."
-  },
-  {
-   "id": "K_stool_2",
-   "type": "bar_stool",
-   "x": 1790,
-   "y": 8180.0,
-   "rotation": 0,
-   "note": "Bar stool on the house side of the counter (in the living room, in front of the opening)."
+   "id": "K_counter_shed",
+   "type": "kitchen_run",
+   "x": 5732.5,
+   "y": 8952.5,
+   "rotation": 180,
+   "w": 1075.0,
+   "d": 585.0,
+   "note": "Continuation of the counter into the shed up to its east wall (dotted on the sketch), same working face; corner unit at the foot of the tall units. 5 mm joint to K_counter (modelling detail)."
   },
   {
    "id": "K_tall",
    "type": "kitchen_run_tall",
    "x": 5960.0,
-   "y": 10240,
+   "y": 10150.0,
    "rotation": 270,
-   "w": 1200,
+   "w": 1800.0,
    "h": 2000,
    "features": [
     {
      "role": "fridge",
-     "offset": 900
+     "offset": 1500.0
     },
     {
      "role": "oven",
-     "offset": 300
+     "offset": 900.0
     }
    ],
-   "note": "'X X' on the sketch: fridge + oven columns. Lowered to 2000 for the 2120 shed ceiling."
+   "note": "'X X' on the sketch: tall units along the shed's east wall, starting right at the counter's garden edge (y 9250-11050) so they form an L with the counter as on the sketch: fridge-freezer, oven column, larder (3 x 600). Lowered to 2000 for the 2120 shed ceiling."
   },
   {
-   "id": "T_hp",
-   "type": "hp_indoor_unit",
-   "x": 4570.0,
-   "y": 11297.0,
+   "id": "C_shed_cabinet",
+   "type": "wardrobe",
+   "x": 4832.5,
+   "y": 11357.0,
    "rotation": 0,
-   "note": "ASSUMPTION: the sketch's small box with a symbol in the shed = heat-pump indoor unit / cylinder."
+   "w": 1125.0,
+   "d": 580.0,
+   "h": 2000,
+   "note": "Owner: the box in the shed is a cupboard. Cabinet in the shed's rear part against its rear wall, doors towards the kitchen; 580 deep so it stays clear of the tall units' front zone; h 2000 (shed ceiling 2120)."
+  },
+  {
+   "id": "K_stool_1",
+   "type": "bar_stool",
+   "x": 1790.0,
+   "y": 7790.0,
+   "rotation": 0,
+   "note": "Bar stool at the 400 house-side counter, between the counter and the new glass wall."
+  },
+  {
+   "id": "K_stool_2",
+   "type": "bar_stool",
+   "x": 2390.0,
+   "y": 7790.0,
+   "rotation": 0,
+   "note": "Bar stool at the 400 house-side counter, between the counter and the new glass wall."
+  },
+  {
+   "id": "C_strip_w",
+   "type": "wardrobe",
+   "x": -2576.5,
+   "y": 7984.0,
+   "rotation": 180,
+   "w": 543.0,
+   "note": "Cabinet strip, part 1: between the slanted wall and the storage door, facing the kitchen."
+  },
+  {
+   "id": "C_strip_e",
+   "type": "wardrobe",
+   "x": -940.5,
+   "y": 7984.0,
+   "rotation": 180,
+   "w": 1119.0,
+   "note": "Cabinet strip, part 2: from the storage door to the end wall, facing the kitchen. With C_strip_w and the door (leaf flush with the cabinet fronts) it reads as one cabinet wall, as on the sketch."
+  },
+  {
+   "id": "M_bike_1",
+   "type": "bike_parking",
+   "x": -681.0,
+   "y": 4015.0,
+   "rotation": 270,
+   "note": "Bike parked along the end wall (owner: the mudroom is also bike storage); walking side towards the slanted wall, free route from the side-path door to the kitchen door."
+  },
+  {
+   "id": "M_bike_2",
+   "type": "bike_parking",
+   "x": -681.0,
+   "y": 5825.0,
+   "rotation": 270,
+   "note": "Bike parked along the end wall (owner: the mudroom is also bike storage); walking side towards the slanted wall, free route from the side-path door to the kitchen door."
   },
   {
    "id": "L_sofa_front",
@@ -246,40 +382,58 @@
    "x": 960.0,
    "y": 485.0,
    "rotation": 180,
-   "note": "Front arm of the U, back to the front facade under the window."
+   "note": "Short leg of the L at the street end: back to the front facade under the window (x 10-1910)."
   },
   {
-   "id": "L_sofa_corner",
-   "type": "sofa_corner",
-   "x": 860.0,
-   "y": 2370.0,
+   "id": "L_sofa",
+   "type": "sofa_3",
+   "x": 485.0,
+   "y": 2110,
    "rotation": 90,
-   "note": "Long side of the U along the end wall; chaise towards the rear = rear arm of the U."
+   "note": "Long leg of the L along the end wall W_left, from the short leg (y 960) to y 3260 (as option I)."
   },
   {
    "id": "L_coffee",
    "type": "coffee_table",
-   "x": 2060,
-   "y": 2070,
-   "rotation": 90
+   "x": 1710,
+   "y": 2110,
+   "rotation": 90,
+   "note": "Coffee table 450 in front of the long leg."
+  },
+  {
+   "id": "L_tv",
+   "type": "tv_unit",
+   "x": 2810.0,
+   "y": 2060,
+   "rotation": 270,
+   "note": "TV on the hall wall where the old hall door was (owner 2026-12-03); the old opening y 1450-2120 is closed up. Pushed towards the garden only as far as the shaft corner (y 1150) requires: y 1160-2960."
   },
   {
    "id": "L_rug",
    "type": "rug",
-   "x": 1500,
-   "y": 6200,
+   "x": 1300,
+   "y": 5950,
    "rotation": 0,
-   "w": 2000,
-   "d": 2000,
-   "note": "Round rug/plant on the sketch; drawn square (library)."
+   "w": 1600,
+   "d": 1600,
+   "note": "Round rug on the sketch, a bit smaller (owner): 1600 x 1600 (was 2000; the library rug is rectangular)."
   },
   {
    "id": "S_desk",
-   "type": "desk",
-   "x": 4840.0,
-   "y": 7015.0,
+   "type": "desk_160x80",
+   "x": 4790.0,
+   "y": 6090.0,
    "rotation": 270,
-   "note": "Desk + chair on the party wall, front to the room."
+   "w": 1600.0,
+   "note": "Desk 160 x 80 (common size; the sketch draws it about twice as long as deep, larger than the old 140 x 70) against the party wall between the stair end and the glass wall."
+  },
+  {
+   "id": "S_chair",
+   "type": "dining_chair",
+   "x": 4130.0,
+   "y": 6090.0,
+   "rotation": 90,
+   "note": "Desk chair as a real chair item (owner: a chair, not a box)."
   },
   {
    "id": "D_table",
@@ -289,41 +443,141 @@
    "rotation": 99.43,
    "w": 2000,
    "note": "Oval 6-8 seat table on the sketch; library 6-seat, long axis along the slanted wall."
+  }
+ ],
+ "walls_add": [
+  {
+   "id": "W_entree_solid",
+   "name": "Hall wall, solid part (old hall door closed up; TV on its living side)",
+   "path": [
+    [
+     3030,
+     1150
+    ],
+    [
+     3030,
+     2825
+    ]
+   ],
+   "thickness": 70,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "source": "variant: owner 2026-12-03 (hall door moved, TV where the door was); = W_entree's first segment"
   },
   {
-   "id": "C_pantry",
-   "type": "wardrobe",
-   "x": -1209.0,
-   "y": 7984.0,
-   "rotation": 180,
-   "w": 547,
-   "note": "Cabinet strip compartment 1 (pantry/closed cupboard), facing the kitchen."
+   "id": "G_hall",
+   "name": "Glass wall of the extended hall (along the stair and across its garden end)",
+   "path": [
+    [
+     3030,
+     2825
+    ],
+    [
+     3030,
+     5160
+    ],
+    [
+     5200,
+     5160
+    ]
+   ],
+   "thickness": 70,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "source": "variant: owner 2026-12-03 (hallway extended alongside the stair, door on the garden side); first segment in line with W_entree, second on the line of the old under-stair cupboard rear (W_stair)"
   },
   {
-   "id": "C_shelves",
-   "type": "shelving",
-   "x": -657.0,
-   "y": 7884.0,
-   "rotation": 180,
-   "w": 547,
-   "note": "Cabinet strip compartment 2 (open shelving), facing the kitchen."
+   "id": "G_living",
+   "name": "Glass wall between living room and kitchen (fixed glass + door)",
+   "path": [
+    [
+     0,
+     7000
+    ],
+    [
+     5200,
+     7000
+    ]
+   ],
+   "thickness": 100,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "source": "variant: owner 2026-12-03 (dash-dot line = glass wall); y 6900-7000, placed so the stools at the house-side counter keep ~1 m (sketch position not scaled)"
+  }
+ ],
+ "openings_remove": [],
+ "openings_add": [
+  {
+   "id": "O_hall_glass",
+   "wall": "G_hall",
+   "kind": "window",
+   "y_range": [
+    2825,
+    5090
+   ],
+   "height": 2400,
+   "sill": 0,
+   "note": "Fixed glass between the extended hall and the living room."
   },
   {
-   "id": "M_coats",
-   "type": "coat_cabinet",
-   "x": -581.0,
-   "y": 3290.0,
-   "rotation": 270,
-   "w": 1200,
-   "note": "Mudroom: coats/shoes at the second entrance."
+   "id": "O_hall_door",
+   "wall": "G_hall",
+   "kind": "door",
+   "x_range": [
+    3170,
+    4100
+   ],
+   "height": 2300,
+   "swing": {
+    "into": "right",
+    "hinge": "start"
+   },
+   "note": "Hall -> living door at the garden-side end of the extended hall (owner 2026-12-03), 930 frame, glass; opens into the hall so its leaf stays clear of the desk."
   },
   {
-   "id": "M_bench",
-   "type": "bench",
-   "x": -581.0,
-   "y": 4790,
-   "rotation": 270,
-   "w": 1200
+   "id": "O_hall_glass_end",
+   "wall": "G_hall",
+   "kind": "window",
+   "x_range": [
+    4110,
+    5200
+   ],
+   "height": 2400,
+   "sill": 0,
+   "note": "Fixed glass under the top end of the stair."
+  },
+  {
+   "id": "O_glass_door",
+   "wall": "G_living",
+   "kind": "door",
+   "x_range": [
+    230,
+    1160
+   ],
+   "height": 2300,
+   "swing": {
+    "into": "left",
+    "hinge": "start"
+   },
+   "note": "Glass door in line with the free part of O_rear_1 (x 220-1170), 930 frame; opens into the kitchen strip (assumption: the sketch shows no door position)."
+  },
+  {
+   "id": "O_glass_r",
+   "wall": "G_living",
+   "kind": "window",
+   "x_range": [
+    1160,
+    5200
+   ],
+   "height": 2400,
+   "sill": 0,
+   "note": "Fixed glass, door to party wall."
   }
  ]
 }
