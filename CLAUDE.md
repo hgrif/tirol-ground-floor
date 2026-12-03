@@ -34,7 +34,8 @@ uv run tirol apply-measurements [--dry-run]   # model/measurements.csv → plan.
 uv run tirol measure-docs      # regenerate measurement tables, mapping, A4 sheets (docs/measurement_sheets/)
 uv run pytest -q
 uv run python -m tirol.funda   # re-extract polygons from the Funda plan
-uv run python scripts/blender/run.py   # build .blend/.glb + renders (needs Blender)
+uv run python scripts/blender/run.py   # build .blend/.glb + renders (needs Blender); also renders/angles/ (4 cut-away
+                                       # views around the floor, --angles N, 0 = off) and renders/overview.png (contact sheet)
 uv run tirol check-variant <name>      # design variant: apply + checks -> model/derived/variants/<name>/report.md
 uv run tirol render-variant <name>     # + geometry.json, plan.png, plan_compare.png
 uv run tirol variant-all               # all variants in model/variants/
