@@ -1,6 +1,6 @@
 # Roadmap — Tirol 104 ground-floor redesign
 
-Status as of 2026-12-03 (after merging all side sessions). Update this file when a step changes status. Context: `CLAUDE.md`, research in `docs/research/`.
+Status as of 2026-12-03 (after merging all side sessions and the first site measurements). Update this file when a step changes status. Context: `CLAUDE.md`, research in `docs/research/`.
 
 Principle: AI does not measure by eye. Every number lives in `model/plan.json` with a `confidence` tag; changes are checked in
 code (`uv run tirol all`) and visually (renders) before anything is decided.
@@ -22,15 +22,16 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 - `model/plan.json` v0.x: original house from the 1985 drawing (inner 5200 × 8400), extension from the calibrated Funda plan,
   L-shaped cupboard = remainder of the 1985 shed, WC/meterkast/shaft measured by the owner; kitchen run, fridge and chimney removed.
 
-## 1. Site measurements — ready to measure (tooling merged)
+## 1. Site measurements — in progress (first readings applied)
 Goal: turn every `funda_indicative` / `estimate` value into `measured_on_site`.
 - 2026-12-03: first readings applied: M01, M04–M08. M02 (outside storage width) and M03 (front facade thickness, ~300?)
   still open; see the notes in `model/measurements.csv`. M04 + M05 = 1240 vs. 1217 hall width at the front in the model (WC wall).
+  M08 hall depth 2755 is 125 mm more than the model (2630): re-check.
 - Done: WC corner (WC 1.27 × 0.94 m, block 1.435 m, living-room protrusion 41.7 cm × 1.15 m).
 - Tools: steel tape (5–8 m) with two people, diagonals for non-square spaces (slanted wall, kitchen glazing); optional iPhone
   LiDAR scan (Polycam/RoomPlan) as a cross-check; photo + reference object for details.
-- To build (branch has only `src/tirol/fields.py`): `docs/measurement_plan.md` with numbered points (A/B priority),
-  printable sheets in `docs/measurement_sheets/`, `model/measurements.csv`, `uv run tirol apply-measurements` + tests.
+- Tooling (merged): `docs/measurement_plan.md` (M01–M108, A/B priority), A4 sheets in `docs/measurement_sheets/`,
+  `model/measurements.csv` → `uv run tirol apply-measurements` + tests.
 - Priority A items: old rear-facade openings + pier, dining depth/width, kitchen glazing segments + diagonals, slanted wall
   offsets, ceiling heights + floor step house/extension, cupboard leg behind the dining room, WC width, meterkast depth.
 - Done when: priority-A items measured and applied, `tirol all` passes, renders checked.
