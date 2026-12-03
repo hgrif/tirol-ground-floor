@@ -10,7 +10,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 0 | Project setup, conversions, knowledge base, current-situation model | ✅ done | `main` |
 | 1 | Site measurements (tape measure, optional iPhone LiDAR) | 🟡 partial | `docs/measurements.md` §6; branch `claude/measurement-plan-9838e8` |
 | 2 | Extension (1995) drawings → `plan.json` | 🟡 partial | branch `claude/extension-docs-ab764c` |
-| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 started | branch `claude/design-variants-b86bc3`; sketches not yet in `data/schetsen/` |
+| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 started | branch `claude/design-variants-b86bc3` (tooling); 4 sketches in `data/schetsen/`, brief in `docs/knowledge/owner_sketches.md` |
 | 4 | Structural engineer questions | ⬜ not started | — |
 | 5 | Style profile + furnishing + visualisation | ⬜ not started | — |
 | 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | ⬜ not started | — |
@@ -42,7 +42,9 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
   update `docs/measurements.md` + `docs/sources/`, rebuild + check renders, merge into `main`.
 
 ## 3. Sketches → design variants — started
-- Owner: add sketch photos to `data/schetsen/` (photo straight from above).
+- Done: 4 sketches in `data/schetsen/` (Optie I–III at ca. 1:100, Optie IV freehand/rotated); JPGs in `data/converted/schetsen/`;
+  intent per option + open owner questions in `docs/knowledge/owner_sketches.md`.
+- Owner: answer the questions in `owner_sketches.md` §6 (symbols, rear-facade pier, hall wall, option IV, ground-floor bathroom).
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
   stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.
@@ -73,4 +75,4 @@ milling for underfloor heating; permit check for any footprint change.
 |---|---|
 | `claude/measurement-plan-9838e8` | 1 commit (`src/tirol/fields.py`) |
 | `claude/extension-docs-ab764c` | 1 commit (draft doc, scaling script, extract JSON) + uncommitted plan/render edits in its worktree |
-| `claude/design-variants-b86bc3` | no commits; uncommitted `src/tirol/design/` in its worktree |
+| `claude/design-variants-b86bc3` | 1 commit (variant format, furniture library, apply/export, CLI); checks + render still stubs; session active |
