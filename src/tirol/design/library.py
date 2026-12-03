@@ -169,3 +169,14 @@ _ITEMS_OPTIE_4 = [
 # fmt: on
 _ITEMS.extend(_ITEMS_OPTIE_4)
 LIBRARY.update({it.key: it for it in _ITEMS_OPTIE_4})
+
+# --- appended: owner-feedback items (option II, 2026-12-03) -----------------------------------------------------
+_EXTRA_ITEMS_OPTIE_2 = [
+    _i("plant_floor", "Floor plant in a pot (large)", "living", 500, 500, 1400, soft=True,
+       note="Indicative footprint (pot ~D45-50); owner's round symbol on the sketches."),
+]
+for _it in _EXTRA_ITEMS_OPTIE_2:
+    if _it.key in LIBRARY:
+        raise ValueError(f"duplicate library key {_it.key!r}")
+    _ITEMS.append(_it)
+    LIBRARY[_it.key] = _it

@@ -70,6 +70,19 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 - Storage partition rebuilt as a **cabinet wall** facing the kitchen; **wider opening from the living room into the storage
   through the end wall (x = 0)** **[owner]** → **structural engineer**.
 - Living: L-sofa on a large rug; 8-seat dining table + round plant/side table in the far corner.
+- Owner answers 2026-12-03 (variant `optie_2`):
+  - The dash-dot line B is a **glass wall** between living and kitchen, as in Option I **[owner]** (`G_living`, stair-wall
+    line y 5060–5160; the 930 door in it is an assumption).
+  - The run goes **all the way from the stair to the pantry**; the **hob is on the island, across the sink**; the sink is
+    the small square with a line in it (near the rear-wall end of the run) **[owner]**.
+  - The end-wall connection to the storage is a **standard door** **[owner]** (900).
+  - The solid line next to the sofa is a **TV** unit; the round object in the dining corner is a **plant** **[owner]**.
+  - Stools were on the wrong side → moved to the garden end of the island; table more central (towards the street and the
+    party wall); sofa closer to the sketched L **[owner]**.
+  - The **hall is extended alongside the stair**: a glass wall between the extended hall and the living room, and a
+    **glass door from the hall into the kitchen** at its garden-side end **[owner]**.
+  - The **cabinet wall is extended towards the garden, in line with the 1985 rear wall** **[owner]**; modelled by moving the
+    storage partition ~370 mm towards the garden (to confirm vs deeper cabinets).
 
 ### Option III
 - Long **peninsula counter** from the shed westwards, 2 stools on the house side; **the pier is inside the counter**
