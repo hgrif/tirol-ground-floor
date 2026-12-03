@@ -128,6 +128,8 @@ below `funda_indicative` for positions and is used where Funda has nothing.
 
 ## 6. Site-measurement checklist (laser, mm)
 
+The extension-specific questions and measurements (1995 drawing vs Funda) are collected in [`validation_todo.md`](validation_todo.md).
+
 Priority A (defines the model):
 - [ ] Living room inner width at front, middle and rear (expect 5200)
 - [ ] Living room inner depth along both side walls (expect 8400)

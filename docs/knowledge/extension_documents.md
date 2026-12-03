@@ -79,8 +79,6 @@ Summary: the drawing confirms the topology: the storage, the L-shaped cupboard, 
 - New block `construction_extension` (floor, foundation, roof edge +2800).
 - Funda positions kept for the conflicting rows above. Each extension wall's `source` now records the drawing value and the conflict.
 
-## Open questions for the owner
+## Open questions and measurements
 
-1. Is the lichtstraat still there? Is it the original twin-wall polycarbonate?
-2. Laser-measure the kitchen rear-left corner, the dining depth and the storage front. These settle the 0.15–0.4 m conflicts.
-3. Downpipe on the slanted wall at ~9.4 m: is it ours or no. 102's?
+These are tracked in [`docs/validation_todo.md`](../validation_todo.md). The owner has confirmed two points (2026-12-03): the lichtstraat is still present, and the shed behind the cupboard belongs to the neighbours at 106.

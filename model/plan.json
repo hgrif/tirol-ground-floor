@@ -990,7 +990,8 @@
    ],
    "build_up": "lichtdoorlatende platen dubbelwandig (twin-wall translucent sheets), sloping from the old rear facade (~+3.5 m) down to the extension roof edge (+2.8 m)",
    "confidence": "extension_drawing",
-   "source": "1995 drawing blad 02 (top_view.jpg): dashed rectangle x 155-4960, y 8715-9553 (0.84 m deep) along the outer face of the old rear facade; section details_side_2.jpg. Front edge set to the facade outer face y 8650."
+   "source": "1995 drawing blad 02 (top_view.jpg): dashed rectangle x 155-4960, y 8715-9553 (0.84 m deep) along the outer face of the old rear facade; section details_side_2.jpg. Front edge set to the facade outer face y 8650.",
+   "note": "Owner 2026-12-03: the lichtstraat is still present. Dimensions not yet measured (see docs/validation_todo.md)."
   },
   {
    "id": "RF_flat_roof",
