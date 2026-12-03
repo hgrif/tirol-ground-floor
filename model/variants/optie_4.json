@@ -1,0 +1,337 @@
+{
+ "$schema": "variant.schema.json",
+ "name": "optie_4",
+ "title": "Owner sketch option IV - living in the extension, kitchen run on the slanted wall + island, pier removed",
+ "status": "owner_sketch",
+ "source_sketch": "data/schetsen/optie_4.heic",
+ "description": "Intent read from the owner's rough, unlabelled sketch (pink paper; brief docs/knowledge/owner_sketches.md §2-3 'Option IV'; owner answers 2026-12-03). (1) Functions: the living area moves into the extension behind the house: an L-sofa in the dining strip on the party-wall side, just behind the 1985 rear wall [owner]. The kitchen ('K') is a long run against the slanted extension wall X_slant, garden side of the storage, with a kitchen island between the run and the sofa [owner]. A round dining table for ~6 stands in the rear-left corner of the extension (kitchen bay) [owner]; the curved line on the sketch is a walking route and is ignored [owner]. The front part of the house (old living room) gets a cabinet wall with ||| fronts beside the stair; its use is still OPEN (desk, low cabinet, couch or kids' playroom) - modelled neutrally as a study/flex room with a desk under the front window. WC + meterkast stay [owner]. No bathroom. (2) Walls: the middle column of the 1985 rear wall W_rear_orig - the pier x 2600-3230 between the two openings - is removed [owner], so O_rear_1 and O_rear_2 merge into one ~4.6 m opening O_rear_merged (structural engineer). The old shed becomes cabinets [owner]: its wall towards the living strip (X_right, incl. the old cupboard door) is removed so a run of tall cabinets on the shed's outer wall faces the living area. Storage kept as a closed room with its street door and its door to the kitchen [owner]. (3) Kitchen: single run on the slant (tall fridge + oven column at the storage end, then a 2400 base run with dishwasher + sink) and a 2000 island parallel to it at a 1215 aisle, hob on the island's working side, 2 stools on the living side. (4) No wet room. (5) Furniture: corner sofa + rug, round table D140 (6 seats), shed cabinets, cabinet wall on the stair enclosure, desk.",
+ "assumptions": [
+  "All dimensions come from model/plan.json (mostly funda_indicative, +-5-10 cm) and the furniture library; positions are computed from wall faces, never scaled from the photo. Option IV is a rough freehand sketch: only the arrangement is read from it.",
+  "Pier removed (owner, 2026-12-03: 'the middle one'): O_rear_1 (x 220-2600) and O_rear_2 (x 3230-4830) are replaced by one opening O_rear_merged x 220-4830, height 2300 as the existing openings (the real clear height depends on the beam the engineer designs). The wall stubs at x 0-220 and 4830-5200 stay as bearings.",
+  "Old shed = cabinets (owner, 2026-12-03). Modelled as tall cabinets (PAX-size 600 deep, h 2010 under the ~2120 shed ceiling, 2150 wide) on the shed's outer wall (x 6280), facing the living strip; for that the shed wall X_right (tagged load-bearing) and its door O_kast_door are removed and the shed polygon takes the wall footprint. ALTERNATIVE (less structural work): keep X_right and its door and fit shallow cabinets inside a closed cupboard - only ~875 mm wide, so hardly usable. The shed's leg behind X_dining_kast (y 10970-11657) stays a dead corner.",
+  "Kitchen symbols are placeholders [owner]; sink/hob placement is my assumption: fridge + oven tall column at the storage end of the run, dishwasher next to it, sink in the run, hob on the island facing the run (needs a ceiling or downdraft extractor). The run is limited to 1200 + 2400 so the round table fits in the rear-left corner.",
+  "The run starts at y ~8150 (not at the storage partition y 7674) so its front corner stays clear of the storage door O_berging_kitchen (x -2300..-1505), which is kept.",
+  "Round table: the owner wants ~6 seats -> new library item dining_table_round_d140 (D140 + 750 chair zone all round = ~2.9 m square); placed at (-2260, 12900) where its chair zone clears X_slant, the faceted glazing and the island's end clearance. Main route front door -> kitchen work zone narrows to 920 mm between run and island end/table (>= 900 guidance).",
+  "L-sofa: library corner sofa (2800 x 1700 bounding box) with its back to the garden glazing of the dining strip (the strip is only 2170 deep), chaise on the party-wall side. Its front clearance reaches the 1985 rear wall line, so there is no room for a coffee table; with the pier gone the sofa looks through the merged opening into the front room.",
+  "The sofa stands with its back against the garden door pair O_dining_doors (as on the sketch). The door pair is therefore modelled as fixed glazing (openings_modify kind 'window'); garden access is via the kitchen-bay doors O_kitchen_doors. The owner already considers replacing the extension glazing (e.g. a sliding door elsewhere) - to confirm.",
+  "Double line with a small symbol between the sofa zone and the 1985 rear wall on the sketch: read as a possible TV / media unit, NOT modelled (only ~450 mm remains between the sofa and the rear wall). Where does the TV go?",
+  "Cabinet wall with ||| fronts 'beside the stair': modelled as a 2300 wardrobe run against the living face of the stair enclosure W_stair (x 4200, y 2835-5150), facing the front room. The sketch draws it a little further towards the rear wall; the under-stair cupboard and its door (garden side) are kept.",
+  "Front room (open question, owner 2026-12-03 still to answer): zone 'study' with a desk under the front window is a NEUTRAL placeholder for 'desk, low cabinet, couch or playroom'.",
+  "Footprint: the Funda-based drawing 'Tirol 104 nieuw - optie 4.png' (red lines) shows a bigger extension, and the sketch's garden outline also looks deeper than the current dining strip. NOT modelled: the owner keeps the extension rear glazing in all options (owner_sketches.md §2). To confirm for option IV.",
+  "Hall partition W_entree with its door kept (§6.1 open). Storage kept as storage (no items modelled in it).",
+  "Rooms: R_kitchen_dining is split at x = 650 into R_kitchen (kitchen bay, zone kitchen_dining) and R_living_ext (dining strip, zone living); ceilings 2350 inherited.",
+  "Island aisle set to 1215 (1200 guidance + margin) and island shifted 150 towards the garden so its street-end clearance clears the end of W_left.",
+  "Open question 9 (owner, still open): the front room - desk, low cabinet, couch or kids' playroom?",
+  "Open question: shed - X_right removed for open cabinets (as modelled), or kept closed?",
+  "Open question: are the dining-strip garden doors moved/replaced (the sofa stands in front of them), and where does the TV go?",
+  "Open question: bigger footprint as in 'Tirol 104 nieuw - optie 4.png'?",
+  "Open question (§6.3): under-stair cupboard kept (modelled as kept)?",
+  "Open question (§6.1): hall wall with the living-room door kept as it is?"
+ ],
+ "structural_notes": [
+  "Pier x 2600-3230 in the 1985 rear wall W_rear_orig REMOVED (owner): it carries the facade above (1st/2nd floor) and possibly floor edges; the two lintels become one ~4.6 m opening -> steel beam with bearings on the wall stubs / end wall / party wall (or new posts), temporary propping. STRUCTURAL ENGINEER (roadmap step 4). Measure the pier and stubs on site first (M30-M33).",
+  "Shed wall X_right (tagged load-bearing exterior extension wall, in line with the party wall) removed for the shed cabinets: it supports the extension / old shed roof edge -> engineer to confirm, probably a beam or post.",
+  "Garden door pair O_dining_doors modelled as fixed glazing behind the sofa: any change of the extension glazing needs a check of the lintel/frames of the ~1995 extension.",
+  "Kitchen run, tall column and island are fixed to the floor: keep them out of the underfloor-heating loops; the island needs power + extractor only (hob), no drain.",
+  "Wall cabinets on the slanted wall X_slant (load-bearing for the roof): fixings to suit its unknown inner leaf."
+ ],
+ "walls_remove": [
+  "X_right"
+ ],
+ "walls_add": [],
+ "openings_remove": [
+  "O_rear_1",
+  "O_rear_2"
+ ],
+ "openings_add": [
+  {
+   "id": "O_rear_merged",
+   "wall": "W_rear_orig",
+   "kind": "opening",
+   "x_range": [
+    220,
+    4830
+   ],
+   "height": 2300,
+   "sill": 0,
+   "note": "Owner (2026-12-03): the middle column = the pier x 2600-3230 between O_rear_1 and O_rear_2 is removed; both openings merge into one ~4.6 m opening. New beam + bearings: STRUCTURAL ENGINEER. Height 2300 kept from the existing openings (beam depth to be designed)."
+  }
+ ],
+ "openings_modify": [
+  {
+   "id": "O_dining_doors",
+   "kind": "window",
+   "note": "ASSUMPTION: door pair becomes fixed glazing because the L-sofa stands against it (sketch)."
+  }
+ ],
+ "rooms_remove": [
+  "R_kitchen_dining"
+ ],
+ "rooms_add": [
+  {
+   "id": "R_kitchen",
+   "name_en": "Kitchen + dining (extension bay)",
+   "zone": "kitchen_dining",
+   "ceiling_height": 2350,
+   "polygon": [
+    [
+     -371,
+     8650
+    ],
+    [
+     -371,
+     7674
+    ],
+    [
+     -2854,
+     7674
+    ],
+    [
+     -3953,
+     14287
+    ],
+    [
+     -2600,
+     14450
+    ],
+    [
+     -1640,
+     14340
+    ],
+    [
+     30,
+     13320
+    ],
+    [
+     610,
+     11530
+    ],
+    [
+     650,
+     10820
+    ],
+    [
+     650,
+     8650
+    ]
+   ]
+  },
+  {
+   "id": "R_living_ext",
+   "name_en": "Living (extension strip behind the old rear facade)",
+   "zone": "living",
+   "ceiling_height": 2350,
+   "polygon": [
+    [
+     650,
+     8650
+    ],
+    [
+     5180,
+     8650
+    ],
+    [
+     5180,
+     10820
+    ],
+    [
+     650,
+     10820
+    ]
+   ]
+  }
+ ],
+ "rooms_modify": [
+  {
+   "id": "R_living",
+   "name_en": "Front room: study / flex (TV) room (use open)",
+   "zone": "study"
+  },
+  {
+   "id": "R_storage",
+   "zone": "storage"
+  },
+  {
+   "id": "R_kast",
+   "name_en": "Old shed: cabinet niche (open to the living area, X_right removed)",
+   "zone": "storage",
+   "polygon": [
+    [
+     5180,
+     8650
+    ],
+    [
+     5405,
+     8650
+    ],
+    [
+     5405,
+     8627
+    ],
+    [
+     6280,
+     8627
+    ],
+    [
+     6280,
+     11657
+    ],
+    [
+     4260,
+     11657
+    ],
+    [
+     4260,
+     10970
+    ],
+    [
+     5180,
+     10970
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "K_tall",
+   "type": "kitchen_run_tall",
+   "x": -2716.1,
+   "y": 8794.3,
+   "rotation": 99.43,
+   "w": 1200,
+   "features": [
+    {
+     "role": "oven",
+     "offset": 300
+    },
+    {
+     "role": "fridge",
+     "offset": 900
+    }
+   ],
+   "note": "Tall units at the storage end of the run: oven/microwave column + integrated fridge-freezer."
+  },
+  {
+   "id": "K_run",
+   "type": "kitchen_run",
+   "x": -3011.1,
+   "y": 10570.0,
+   "rotation": 99.43,
+   "w": 2400,
+   "features": [
+    {
+     "role": "dishwasher",
+     "offset": 300
+    },
+    {
+     "role": "sink",
+     "offset": 1000
+    }
+   ],
+   "note": "'K' on the sketch: long run against the slanted wall X_slant. Dishwasher next to the fridge column, sink, then free worktop (prep) towards the garden. ASSUMPTION: sink here, hob on the island."
+  },
+  {
+   "id": "K_wall_cab",
+   "type": "wall_cabinets",
+   "x": -3134.4,
+   "y": 10549.5,
+   "rotation": 99.43,
+   "w": 2400,
+   "note": "Above the run (wall-hung)."
+  },
+  {
+   "id": "K_island",
+   "type": "kitchen_island",
+   "x": -939.7,
+   "y": 10457.9,
+   "rotation": 279.43,
+   "w": 2000,
+   "features": [
+    {
+     "role": "hob",
+     "offset": 1000
+    }
+   ],
+   "note": "Island between the run and the sofa [owner]. Working side faces the run (1200 aisle); hob (ASSUMPTION) on the working side, seating overhang towards the living area."
+  },
+  {
+   "id": "K_stool_1",
+   "type": "bar_stool",
+   "x": -323.0,
+   "y": 11016.6,
+   "rotation": 279.43
+  },
+  {
+   "id": "K_stool_2",
+   "type": "bar_stool",
+   "x": -175.5,
+   "y": 10128.7,
+   "rotation": 279.43
+  },
+  {
+   "id": "D_table",
+   "type": "dining_table_round_d140",
+   "x": -2260,
+   "y": 12900,
+   "rotation": 99.43,
+   "note": "Round table for ~6 in the rear-left corner of the extension [owner]; library D140 (added for option IV)."
+  },
+  {
+   "id": "L_sofa",
+   "type": "sofa_corner",
+   "x": 2790.0,
+   "y": 9960.0,
+   "rotation": 0,
+   "note": "L-sofa on the party-wall side behind the 1985 rear wall [owner]; back to the garden glazing, chaise towards the party-wall side (bounding box); stops before the shed cabinets' front zone."
+  },
+  {
+   "id": "L_rug",
+   "type": "rug",
+   "x": 2490.0,
+   "y": 9760.0,
+   "rotation": 0,
+   "w": 2400,
+   "d": 1700,
+   "note": "Rug under the sofa's front (sketch rectangle)."
+  },
+  {
+   "id": "S_desk",
+   "type": "desk",
+   "x": 1000,
+   "y": 360.0,
+   "rotation": 180,
+   "note": "OPEN (§6.2): the rectangle with a small shape against the front facade, read neutrally as a desk + chair under the front window (front room = study / flex-TV room)."
+  },
+  {
+   "id": "P_cabinets",
+   "type": "wardrobe",
+   "x": 5970,
+   "y": 9735.0,
+   "rotation": 270,
+   "w": 2150,
+   "note": "Old shed = cabinets (owner, 2026-12-03): a run of 600-deep tall cabinets (PAX-size, h 2010 under the ~2120 shed ceiling) against the shed's outer wall, facing the living area through the opened X_right line."
+  },
+  {
+   "id": "C_cabinet_wall",
+   "type": "wardrobe",
+   "x": 3890,
+   "y": 3992.5,
+   "rotation": 270,
+   "w": 2300,
+   "note": "Cabinet wall with ||| fronts beside the stair (sketch): against the living face of the stair enclosure W_stair (x 4200, y 2835-5150), facing the front room. The under-stair cupboard door (garden side, y 5160) is kept."
+  }
+ ],
+ "camera": {
+  "location": [
+   4950,
+   7600,
+   1600
+  ],
+  "target": [
+   -2600,
+   11300,
+   1000
+  ],
+  "lens": 18
+ }
+}

@@ -45,18 +45,23 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
   update `plan.json` with `confidence: extension_drawing`, add roof features (lichtstraat, downpipes, overkapping),
   update `docs/measurements.md` + `docs/sources/`, rebuild + check renders, merge into `main`.
 
-## 3. Sketches → design variants — options I–III done, IV waiting
+## 3. Sketches → design variants — first variants for options I–IV done
 - Done: 4 sketches in `data/schetsen/` (Optie I–III at ca. 1:100, Optie IV freehand/rotated); JPGs in `data/converted/schetsen/`;
   intent per option + open owner questions in `docs/knowledge/owner_sketches.md`.
 - Owner answered most questions (2026-12-03): 1985 rear wall kept (option IV may remove a column), ground-floor bathroom
   dropped, second entrance in the storage kept in all options, WC/meterkast stay. Still open: `owner_sketches.md` §6.
 - Variants I–III updated to keep the 1985 rear wall (2026-12-03): II and III build the pier into the island/counter
   (item field `encloses`), I moves the island past the end of the end wall (storage keeps its size); all 0 errors.
+- Option IV variant `optie_4` (2026-12-03, owner answers): living (L-sofa) in the extension strip, kitchen run on the slanted
+  wall + island, round table D140 for 6 (new library item `dining_table_round_d140`); the **pier x 2600–3230 is removed**
+  (one ~4.6 m opening) and the **old shed holds tall cabinets** (shed wall `X_right` removed) — both → structural engineer.
+  0 errors, 4 structural warnings. Still open: use of the front room (desk / low cabinet / couch / playroom), TV position,
+  garden doors behind the sofa, bigger footprint as in `Tirol 104 nieuw - optie 4.png`.
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
   stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.
 - Discussion sheets (2026-12-03): sketch next to the top-down render with matching numbered markers and a legend, per variant
-  + option IV (sketch only): `docs/figures/variant_discussion/<name>.png`, markers in `markers.json`, build with
+  incl. option IV: `docs/figures/variant_discussion/<name>.png`, markers in `markers.json`, build with
   `uv run python scripts/variant_discussion.py`.
 - Then: one variant per sketch (intent from the sketch, dimensions from `plan.json`), 2–3 alternatives, compare.
 - Open design questions: kitchen position; keep/move the WC + shaft;
