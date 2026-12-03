@@ -212,9 +212,59 @@
   "interior_kelvin": 2800,
   "interior_boost": 1.0,
   "sun_energy": 3.2,
+  "hdri": "assets/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+  "hdri_strength": 1.0,
   "note": "Garden (+y) provisionally set to East (90 deg) from Energielabel facades; confirm with owner."
  },
- "furniture_assets": {},
+ "furniture_assets": {
+  "dining_chair": {
+   "glb": "assets/furniture/dining_chair_02.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven dining_chair_02 (CC0); also used for the chairs around dining tables"
+  },
+  "bar_stool": {
+   "glb": "assets/furniture/metal_stool_01.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven metal_stool_01 (CC0)"
+  },
+  "pendant_light": {
+   "glb": "assets/furniture/modern_ceiling_lamp_01.glb",
+   "fit_mode": "fit_footprint",
+   "repeat": "auto",
+   "clamp_top_mm": 2340,
+   "note": "Poly Haven modern_ceiling_lamp_01 (CC0); long pendants become a row; cord clamped at the 2.35 m extension ceiling"
+  },
+  "plant": {
+   "glb": "assets/furniture/potted_plant_02.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven potted_plant_02 (CC0)"
+  },
+  "tv_unit": {
+   "glb": "assets/furniture/modern_wooden_cabinet.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven modern_wooden_cabinet (CC0); TV screen added procedurally"
+  },
+  "sideboard": {
+   "glb": "assets/furniture/modern_wooden_cabinet.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven modern_wooden_cabinet (CC0)"
+  },
+  "armchair": {
+   "glb": "assets/furniture/modern_arm_chair_01.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven modern_arm_chair_01 (CC0)"
+  },
+  "coffee_table": {
+   "glb": "assets/furniture/coffee_table_round_01.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven coffee_table_round_01 (CC0)"
+  },
+  "sofa_pillows": {
+   "glb": "assets/furniture/throw_pillows_01.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven throw_pillows_01 (CC0), placed on procedural sofas"
+  }
+ },
  "motifs": [
   {
    "name": "Seamless warm microcement floor connecting house and extension",

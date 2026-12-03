@@ -1,0 +1,17 @@
+{
+  "note": "Poly Haven CC0 assets used by the styled Blender renders. Fetch/rebuild with `uv run python scripts/fetch_assets.py`. Licence: CC0 (https://polyhaven.com/license).",
+  "resolution": "1k",
+  "models": {
+    "dining_chair_02": {"use_for": ["dining_chair"], "front_axis": "-y"},
+    "metal_stool_01": {"use_for": ["bar_stool"], "front_axis": "-y"},
+    "modern_ceiling_lamp_01": {"use_for": ["pendant_light"], "front_axis": "-y"},
+    "potted_plant_02": {"use_for": ["plant"], "front_axis": "-y"},
+    "modern_wooden_cabinet": {"use_for": ["tv_unit", "sideboard"], "front_axis": "-y"},
+    "modern_arm_chair_01": {"use_for": ["armchair"], "front_axis": "-y"},
+    "coffee_table_round_01": {"use_for": ["coffee_table"], "front_axis": "-y"},
+    "throw_pillows_01": {"use_for": ["sofa_pillows"], "front_axis": "-y"}
+  },
+  "hdris": {
+    "kloofendal_48d_partly_cloudy_puresky": {"resolution": "2k"}
+  }
+}
