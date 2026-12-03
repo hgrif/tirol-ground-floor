@@ -376,6 +376,8 @@ def build(geometry_path: Path, out_dir: Path, name: str) -> None:
     # 6. Variant furniture items
     if g_items is not None:
         for it in geo.get("items", []):
+            if str(it.get("type", "")).startswith("person_"):  # scale figures: renders only, not the BIM model
+                continue
             z0 = float(it.get("z0", 0.0))
             h = max(float(it.get("h", 800.0)), 10.0)
             solid = _poly_solid(it["polygon"], z0, h)

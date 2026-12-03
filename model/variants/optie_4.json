@@ -319,6 +319,38 @@
    "rotation": 270,
    "w": 2300,
    "note": "Cabinet wall with ||| fronts beside the stair (sketch): against the living face of the stair enclosure W_stair (x 4200, y 2835-5150), facing the front room. The under-stair cupboard door (garden side, y 5160) is kept."
+  },
+  {
+   "id": "H_cook",
+   "type": "person_standing",
+   "x": -2050,
+   "y": 10400,
+   "rotation": 99.43,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Between kitchen run and island, facing the island"
+  },
+  {
+   "id": "H_living",
+   "type": "person_standing",
+   "x": 2500,
+   "y": 5000,
+   "rotation": 180,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing in the front room, facing the garden"
+  },
+  {
+   "id": "H_child",
+   "type": "person_child",
+   "x": 1050,
+   "y": 9700,
+   "rotation": 90,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Child next to the corner sofa"
+  },
+  {
+   "id": "H_dining",
+   "type": "person_standing",
+   "x": -850,
+   "y": 12600,
+   "rotation": 270,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing beside the round table"
   }
  ],
  "camera": {

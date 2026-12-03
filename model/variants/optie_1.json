@@ -500,6 +500,38 @@
    "rotation": 0,
    "w": 500,
    "note": "Indoor potted plant near the faceted garden glazing."
+  },
+  {
+   "id": "H_cook",
+   "type": "person_standing",
+   "x": 1300,
+   "y": 10050,
+   "rotation": 0,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Cooking at the island, facing it"
+  },
+  {
+   "id": "H_living",
+   "type": "person_standing",
+   "x": 2000,
+   "y": 2600,
+   "rotation": 200,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing in the living room"
+  },
+  {
+   "id": "H_child",
+   "type": "person_child",
+   "x": 1300,
+   "y": 3700,
+   "rotation": 180,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Child in the living room, facing the garden"
+  },
+  {
+   "id": "H_dining",
+   "type": "person_standing",
+   "x": -950,
+   "y": 12000,
+   "rotation": 270,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing beside the dining table"
   }
  ],
  "camera": {

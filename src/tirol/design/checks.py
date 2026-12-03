@@ -21,7 +21,7 @@ Thresholds are design guidance (see `tirol.design.library`), not a building perm
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from tirol.design.apply import AppliedVariant
 from tirol.design.checks_common import Ctx, Finding, Severity
@@ -40,6 +40,7 @@ from tirol.design.checks_space import (
     check_items,
     check_walkways,
 )
+from tirol.design.library import is_person
 
 __all__ = ["CHECKS", "Finding", "Report", "Severity", "check_variant"]
 
@@ -133,7 +134,8 @@ class Report:
 
 
 def check_variant(av: AppliedVariant) -> Report:
-    ctx = Ctx(av)
+    # scale figures (people) are for the renders only: never obstacles, never furniture findings
+    ctx = Ctx(replace(av, items=[it for it in av.items if not is_person(it.lib.key)]))
     report = Report(variant=av.name)
     m = report.metrics
     report.findings += check_geometry(ctx)

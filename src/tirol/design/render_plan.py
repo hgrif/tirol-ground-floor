@@ -16,7 +16,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Arc, Circle, Rectangle
+from matplotlib.patches import Arc, Circle, Ellipse, Rectangle
 from matplotlib.patches import Polygon as MplPolygon
 from matplotlib.ticker import FuncFormatter, MultipleLocator
 from shapely.geometry import Point, Polygon
@@ -24,6 +24,7 @@ from shapely.ops import polylabel, unary_union
 
 from tirol.design.apply import VARIANTS_DERIVED, AppliedVariant, PlacedItem, soil_stack_point
 from tirol.design.checks import Finding, Report
+from tirol.design.library import is_person
 from tirol.export import opening_boxes
 from tirol.plan import Plan, footprint, room_polygon, wall_solid
 
@@ -58,6 +59,7 @@ CATEGORY_COLOURS = {
     "technical": "#78716c",
     "bedroom": "#818cf8",
     "study": "#84cc16",
+    "people": "#475569",
 }
 
 WALL_STYLE = {  # state -> (face colour, edge colour, line width)
@@ -246,7 +248,24 @@ def _draw_fixtures(ax, plan: Plan) -> None:
         ax.add_patch(MplPolygon(f["polygon"], closed=True, fc="#e5e7eb", ec="#6b7280", lw=0.5, hatch="///", zorder=2))
 
 
+def _draw_person(ax, it: PlacedItem) -> None:
+    """Top view of a scale figure: shoulders (ellipse), head (circle) and a nose tick towards the front."""
+    col = CATEGORY_COLOURS["people"]
+    rot = it.spec.rotation
+    ax.add_patch(Ellipse((it.spec.x, it.spec.y), it.w, it.d, angle=rot, fc=col, alpha=0.55, ec="#1f2937", lw=0.5,
+                         zorder=11))  # fmt: skip
+    r = 0.30 * it.w
+    ax.add_patch(Circle((it.spec.x, it.spec.y), r, fc="#e2e8f0", ec="#1f2937", lw=0.6, zorder=12))
+    fx, fy = it.front_direction()
+    ax.plot([it.spec.x + fx * r, it.spec.x + fx * r * 1.45], [it.spec.y + fy * r, it.spec.y + fy * r * 1.45],
+            color="#1f2937", lw=0.8, zorder=12)  # fmt: skip
+
+
 def _draw_items(ax, items: list[PlacedItem], mmpt: float) -> None:
+    people = [it for it in items if is_person(it.lib.key)]
+    for it in people:
+        _draw_person(ax, it)
+    items = [it for it in items if not is_person(it.lib.key)]
     for it in items:
         col = CATEGORY_COLOURS.get(it.lib.category, "#9ca3af")
         for zone in it.clearances.values():
@@ -484,7 +503,8 @@ def _draw_panel(ax, av: AppliedVariant, report: Report | None, info: dict) -> No
     p.swatch("modified opening", fc="white", ec=MODIFIED_EC, lw=1.6)
     p.swatch("removed opening (closed up)", fc="white", ec=DEMOLISH_EC, lw=1.0, ls="--", hatch="xx")
 
-    cats = sorted({it.lib.category for it in av.items})
+    cats = sorted({it.lib.category for it in av.items if not is_person(it.lib.key)})
+    cats_people = any(is_person(it.lib.key) for it in av.items)
     if cats:
         p.heading("Items (label = name, w×d cm; ▲ = front)")
         for c in cats:
@@ -494,6 +514,9 @@ def _draw_panel(ax, av: AppliedVariant, report: Report | None, info: dict) -> No
             p.line_swatch("kitchen work triangle (sink–hob–fridge)", color=TRIANGLE_C, lw=1.3, ls=(0, (5, 3)))
         if info.get("stack_runs"):
             p.line_swatch("drain → soil stack (straight-line distance)", color=STACK_C, lw=0.8, ls=(0, (2, 2)))
+        if cats_people:
+            p.swatch("person (scale figure, 1.75 m / child 1.20 m)", fc=CATEGORY_COLOURS["people"], alpha=0.55,
+                     ec="#1f2937", lw=0.5)  # fmt: skip
 
     zones = sorted({r.get("zone") for r in av.plan.rooms if r.get("zone")})
     p.heading("Room zones")
