@@ -834,7 +834,9 @@ def build_stair(f: dict, coll, mat) -> None:
         zt = (k + 1) * riser  # top of tread k
         bm = bmesh.new()
         _extruded_x(bm, rect(max(y0, yf - STAIR_NOSING), yf + g, zt - STAIR_TREAD_T, zt), xi0, xi1)  # tread
-        _extruded_x(bm, rect(yf, yf + STAIR_RISER_T, k * riser, zt - STAIR_TREAD_T), xi0, xi1)  # riser board
+        _extruded_x(
+            bm, rect(yf, yf + STAIR_RISER_T, max(0.0, k * riser - STAIR_TREAD_T), zt - STAIR_TREAD_T), xi0, xi1
+        )  # riser board
         ob = _mesh_object(f"{f['id']}_step{k + 1:02d}", bm, coll, mat)
         ob["kind"] = f["kind"]
 
