@@ -1,0 +1,178 @@
+"""Variant format: `model/variants/<name>.json` = base plan.json + changes described as data.
+
+A variant never copies the base geometry. It lists what is removed, added or modified, plus the furniture and
+fixtures placed with library types (see `tirol.design.library`). Dimensions come from plan.json and the library,
+never from a sketch photo (see docs/design_workflow.md).
+
+Conventions (same as plan.json): mm, origin = front-left inner corner of the living room, +x towards the party
+wall, +y towards the garden.
+
+Item placement: `x, y` = centre of the item's footprint; `rotation` in degrees counter-clockwise. In the item's
+own frame the width runs along local x and the depth along local y, and the **front** (the side you use it from,
+where its clearance zone is) faces local **-y**. So:
+
+    rotation   0  -> front faces -y (towards the street)
+    rotation  90  -> front faces +x (towards the party wall)
+    rotation 180  -> front faces +y (towards the garden)
+    rotation 270  -> front faces -x (towards the end wall / extension)
+"""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+Zone = Literal[
+    "living",
+    "kitchen",
+    "dining",
+    "kitchen_dining",
+    "bathroom",
+    "wc",
+    "utility",
+    "storage",
+    "hall",
+    "circulation",
+    "stair",
+    "study",
+    "bedroom",
+    "technical",
+    "other",
+]
+VariantStatus = Literal["example", "owner_sketch", "draft"]
+Point = tuple[float, float]
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class WallSpec(_Strict):
+    """A new wall, same shape as a plan.json wall: face path + thickness grown to one side."""
+
+    id: str
+    name: str = ""
+    path: list[Point] = Field(min_length=2)
+    thickness: float = 70
+    grow: Literal["left", "right"]
+    height: float = 2450
+    type: str = "partition"
+    load_bearing: bool | str = False
+    confidence: str = "design"
+    source: str = "variant"
+
+
+class Swing(_Strict):
+    """Door leaf swing. `into` = side of the wall's path direction the leaf opens into ('left'/'right');
+    `hinge` = which end of the opening range carries the hinges ('start' = lower x/y value, 'end' = higher)."""
+
+    into: Literal["left", "right"]
+    hinge: Literal["start", "end"] = "start"
+
+
+class OpeningSpec(_Strict):
+    id: str
+    wall: str
+    kind: Literal["door", "door_pair", "sliding_door", "window", "opening"]
+    x_range: tuple[float, float] | None = None
+    y_range: tuple[float, float] | None = None
+    segment: int | None = None
+    height: float = 2300
+    sill: float = 0
+    swing: Swing | None = None
+    confidence: str = "design"
+    note: str = ""
+
+    @model_validator(mode="after")
+    def _one_position(self) -> OpeningSpec:
+        n = sum(v is not None for v in (self.x_range, self.y_range, self.segment))
+        if n != 1:
+            raise ValueError(f"opening {self.id}: give exactly one of x_range / y_range / segment")
+        return self
+
+
+class OpeningModify(_Strict):
+    """Change fields of an existing opening (by id). Only the given fields change."""
+
+    id: str
+    kind: Literal["door", "door_pair", "sliding_door", "window", "opening"] | None = None
+    x_range: tuple[float, float] | None = None
+    y_range: tuple[float, float] | None = None
+    height: float | None = None
+    sill: float | None = None
+    swing: Swing | None = None
+    note: str | None = None
+
+
+class RoomSpec(_Strict):
+    id: str
+    name_en: str
+    zone: Zone
+    polygon: list[Point] = Field(min_length=3)
+    ceiling_height: float | None = None  # None -> inherited from the base room it lies in
+    note: str = ""
+
+
+class Feature(_Strict):
+    """A point of use inside a resizable item (sink/hob/fridge in a kitchen run or island), measured as the
+    offset (mm) of its centre from the item's local left end (local -x edge)."""
+
+    role: Literal["sink", "hob", "fridge", "oven", "dishwasher", "tap"]
+    offset: float
+
+
+class ItemSpec(_Strict):
+    id: str
+    type: str  # key in tirol.design.library.LIBRARY
+    x: float
+    y: float
+    rotation: float = 0
+    w: float | None = None  # override the library width (only for resizable types)
+    d: float | None = None
+    h: float | None = None
+    room: str | None = None  # None -> detected from the position
+    features: list[Feature] = []
+    label: str | None = None
+    note: str = ""
+
+
+class FloorBuildup(_Strict):
+    """Underfloor heating build-up. `milled` = pipes milled into the existing screed (no added height)."""
+
+    system: Literal["milled", "on_screed", "new_screed"] = "milled"
+    added_height_mm: float = 0  # height added on top of the current finished floor (finish included)
+    finish: str = "tiles/PVC"
+    finish_mm: float = 10
+    note: str = ""
+
+
+class Variant(_Strict):
+    name: str
+    title: str
+    status: VariantStatus
+    description: str = ""
+    base: str = "model/plan.json"
+    source_sketch: str | None = None  # e.g. data/schetsen/2027-01-sketch-1.jpg
+    assumptions: list[str] = []
+    structural_notes: list[str] = []
+
+    walls_remove: list[str] = []
+    walls_add: list[WallSpec] = []
+    openings_remove: list[str] = []
+    openings_add: list[OpeningSpec] = []
+    openings_modify: list[OpeningModify] = []
+    rooms_remove: list[str] = []
+    rooms_add: list[RoomSpec] = []
+    items: list[ItemSpec] = []
+    floor_buildup: FloorBuildup = FloorBuildup()
+
+    @model_validator(mode="after")
+    def _status_label(self) -> Variant:
+        if self.status == "example" and "example" not in self.title.lower():
+            raise ValueError("example variants must say 'EXAMPLE' in their title (they are not the owner's design)")
+        return self
+
+
+def json_schema() -> dict:
+    return Variant.model_json_schema()

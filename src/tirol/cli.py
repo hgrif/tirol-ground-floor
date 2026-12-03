@@ -1,17 +1,25 @@
-"""`uv run tirol <command>` — validate | export | render | rooms | all."""
+"""`uv run tirol <command>`.
+
+Base plan:   validate | export | render | rooms | all
+Variants:    variants                      list model/variants/*.json
+             check-variant <name>          apply + validate + design checks -> report (exit 1 on errors)
+             render-variant <name>         check + geometry.json + plan.png (model/derived/variants/<name>/)
+             variant-all                   render-variant for every variant
+             variant-schema                write model/variants/variant.schema.json
+"""
 
 from __future__ import annotations
 
+import json
 import sys
 
 from tirol.export import export_dxf, export_geometry
-from tirol.plan import Plan, footprint, room_table
+from tirol.plan import ROOT, Plan, footprint, room_table
 from tirol.render import render
 from tirol.validate import validate
 
 
-def main() -> None:
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
+def _base(cmd: str) -> None:
     plan = Plan.load()
     if cmd in ("validate", "all"):
         issues = validate(plan)
@@ -34,6 +42,56 @@ def main() -> None:
     if cmd in ("render", "all"):
         render(plan)
         print("render: model/derived/ground_floor_plan.png")
+
+
+def run_variant(name: str, render_outputs: bool) -> bool:
+    """Apply, validate and check a variant; optionally export geometry + render the plan. Returns report.ok."""
+    from tirol.design.apply import VARIANTS_DERIVED, apply_variant, export_variant_geometry, load_variant
+    from tirol.design.checks import check_variant
+
+    av = apply_variant(load_variant(name))
+    report = check_variant(av)
+    text = report.to_text()
+    print(text)
+    out = VARIANTS_DERIVED / av.name
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text(text + "\n")
+    if render_outputs:
+        from tirol.design.render_plan import render_variant_plan
+
+        geo = export_variant_geometry(av)
+        png = render_variant_plan(av, report)
+        print(f"render: {geo.relative_to(ROOT)}, {png.relative_to(ROOT)}, {(out / 'report.md').relative_to(ROOT)}")
+    return report.ok
+
+
+def main() -> None:
+    args = sys.argv[1:]
+    cmd = args[0] if args else "all"
+    if cmd in ("validate", "export", "render", "rooms", "all"):
+        _base(cmd)
+        return
+    from tirol.design.apply import VARIANTS_DIR, list_variants
+
+    if cmd == "variants":
+        print("\n".join(list_variants()) or "(no variants in model/variants/)")
+    elif cmd in ("check-variant", "render-variant"):
+        if len(args) < 2:
+            raise SystemExit(f"usage: tirol {cmd} <name>   (available: {', '.join(list_variants())})")
+        ok = run_variant(args[1], render_outputs=cmd == "render-variant")
+        raise SystemExit(0 if ok else 1)
+    elif cmd == "variant-all":
+        results = {n: run_variant(n, render_outputs=True) for n in list_variants()}
+        print("\n".join(f"{n}: {'OK' if ok else 'ERRORS'}" for n, ok in results.items()))
+        raise SystemExit(0 if all(results.values()) else 1)
+    elif cmd == "variant-schema":
+        from tirol.design.model import json_schema
+
+        p = VARIANTS_DIR / "variant.schema.json"
+        p.write_text(json.dumps(json_schema(), indent=1) + "\n")
+        print(f"wrote {p.relative_to(ROOT)}")
+    else:
+        raise SystemExit(__doc__)
 
 
 if __name__ == "__main__":
