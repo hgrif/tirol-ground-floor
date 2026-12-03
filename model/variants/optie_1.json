@@ -7,10 +7,10 @@
  "description": "Intent read from the owner's sketch 'Optie I — Begane grond — schaal ca. 1:100' (brief: docs/knowledge/owner_sketches.md §2–3). (1) Functions: living stays in the front of the original house (R_living): L-sofa with its back to the end wall, an armchair angled towards it and a rug; a desk with chair against the party wall between the stair cupboard and the 1985 rear wall. Kitchen and dining move into the extension: R_kitchen_dining is split at y = 10820 (garden-facade line) into a kitchen zone (incl. the footprint of the removed shed walls) and a dining zone in the faceted rear-left bay. The old shed R_kast stays a separate room (lower ceiling) re-zoned as kitchen pantry. (2) Walls: the 1985 rear wall W_rear_orig is kept with its two openings and the pier (owner, 2026-12-03); the shed walls towards the kitchen (X_dining_kast and X_right, both dotted on the sketch) are removed; X_kast (shed outer wall), storage walls, hall wall W_entree, WC, meterkast and stair are kept. (3) Kitchen: island parallel to the 1985 rear wall, just past the end of the end wall (spanning the bay in front of the storage and the strip behind the wall), hob towards the end-wall side and sink in the middle, two bar stools on the street side, in the bay in front of the storage; a column of 4 tall units ('X X X X') against the slanted wall just garden-side of the storage partition; in the shed two '|||' cabinet/shelf strips on its rear wall and a tall fridge/larder column on its outer (party-wall) side. (4) No wet room (not on the sketch). (5) Dining: oval 6-seat table in the rear-left bay near the faceted glazing, long side along the slanted wall. (6) Open questions for the owner: see the 'Open question' items in assumptions.",
  "assumptions": [
   "All positions computed in code from plan.json wall faces + library sizes (scratch script gen.py); nothing scaled from the photo. Sketch lengths (e.g. island ~3.3–4.4 m, sofa ~4 m) are NOT adopted.",
-  "1985 rear wall W_rear_orig kept with both openings and the pier x 2600-3230 (owner, 2026-12-03). The strip behind it (2170 mm to the garden facade) is too shallow for an island with its clearances (back 1000 + island 900-1000 + front 1200), so the island moves west, past the end of the end wall (y 8650), where the bay in front of the storage takes the stools. People walk around the end-wall pier (end wall + wall stub, x -371..220) as the owner described.",
+  "1985 rear wall W_rear_orig kept with both openings and the pier x 2600-3230 (owner, 2026-12-03). The strip behind it (2170 mm to the garden facade) is too shallow for an island with its clearances (back 1000 + island 900-1000 + front 1200), so the island has its working side to the garden and no seating on the street side. People walk around the end-wall pier (end wall + wall stub, x -371..220) as the owner described.",
   "Shed: the sketch draws the party-wall-line wall X_right and the shed front X_dining_kast dotted -> both removed, which also removes the old cupboard door O_kast_door. X_kast (outer shed wall) kept. X_right is tagged load-bearing in plan.json -> engineer.",
   "Symbols: 'X' boxes = tall units 600 wide (kitchen_run_tall 2400 = 4 units, with oven column); '|||' strips = shallow cabinet/shelf fronts (library 'shelving', 400 deep); the large shaded rectangle in the shed = tall fridge-freezer/larder column (kitchen_run_tall 1200, h 2000 because the shed ceiling is ~2120); '∷' on the island = hob; tap symbol = sink.",
-  "Island: library kitchen_island w 3000, d 900, x -1550..1450, y 8700-9600; 1200 working aisle to the garden facade (10820). Its east part (x 220-1450) stands 50 mm behind the opening O_rear_1, so 1150 mm of that opening stays free (x 1450-2600). Stools on the street side in the bay (1000 mm deep in front of the storage partition).",
+  "Island (owner 2026-12-03: 'more in line with the sketch'): library kitchen_island w 3000, d 900, x 0..3000, y 8700-9600, its west end in line with the inner face of the end wall as on the sketch; 1220 working aisle to the garden facade (10820). It stands 50 mm behind the 1985 rear wall, so opening O_rear_1 is closed off by the island's back; the way in is around its west end (the bay by the new corner pier) or through O_rear_2 past its east end (x 3000 vs pier/opening at 3230). Stools: no room on the street side (rear wall), so 2 stools at the west end of the island. Previous position x -1550..1450 with stools in the bay.",
   "Storage size: the owner suggested a ~0.5 m smaller storage. Checked in code (partition moved 0-900 mm in 100 mm steps, island searched over position and length): it changes nothing, because the end wall (to y 8650) stops the island from moving further towards the street, and the bay already gives the stools 1000 mm. Storage kept at its current size.",
   "Island orientation: the cook works on the garden side facing the living room; stools on the living-room side (sketch). Sink/hob offsets follow the sketch order (hob towards the end-wall side, sink right of centre) with ~750 prep space and >= 300 hob landing between them.",
   "Tall units along the slanted wall X_slant, starting at the reduced storage partition as on the sketch (owner, 2026-12-03): 4 x 600 ('X X X X'), street end 10 mm off the partition face (y 7184), running towards the garden to y ~9550. The storage door stays at the east end of the partition (x -1460..-665), clear of the column.",
@@ -386,7 +386,7 @@
   {
    "id": "K_island",
    "type": "kitchen_island",
-   "x": -50.0,
+   "x": 1500.0,
    "y": 9150.0,
    "rotation": 180,
    "w": 3000,
@@ -406,17 +406,17 @@
   {
    "id": "K_stool_1",
    "type": "bar_stool",
-   "x": -1200,
-   "y": 8450,
-   "rotation": 0,
+   "x": -250,
+   "y": 8930,
+   "rotation": 90,
    "note": "Stool on the street side of the island, in the bay in front of the storage."
   },
   {
    "id": "K_stool_2",
    "type": "bar_stool",
-   "x": -650,
-   "y": 8450,
-   "rotation": 0,
+   "x": -250,
+   "y": 9370,
+   "rotation": 90,
    "note": "Stool on the street side of the island, in the bay in front of the storage."
   },
   {

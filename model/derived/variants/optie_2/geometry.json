@@ -2444,40 +2444,6 @@
    "features": {}
   },
   {
-   "id": "L_coffee",
-   "type": "coffee_table",
-   "name": "Coffee table",
-   "category": "living",
-   "polygon": [
-    [
-     2010.0,
-     3000.0
-    ],
-    [
-     1410.0,
-     3000.0
-    ],
-    [
-     1410.0,
-     1800.0
-    ],
-    [
-     2010.0,
-     1800.0
-    ]
-   ],
-   "center": [
-    1710.0,
-    2400.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 1200,
-   "d": 600,
-   "z0": 0,
-   "h": 420,
-   "features": {}
-  },
-  {
    "id": "L_tv",
    "type": "tv_unit",
    "name": "TV / media unit",

@@ -488,6 +488,30 @@
    "height": 2450.0,
    "type": "partition",
    "status": "added"
+  },
+  {
+   "id": "C_strip_door_wall",
+   "polygon": [
+    [
+     -2305.0,
+     8284.0
+    ],
+    [
+     -1500.0,
+     8284.0
+    ],
+    [
+     -1500.0,
+     8264.0
+    ],
+    [
+     -2305.0,
+     8264.0
+    ]
+   ],
+   "height": 2350.0,
+   "type": "partition",
+   "status": "added"
   }
  ],
  "rooms": [
@@ -885,7 +909,7 @@
   },
   {
    "id": "O_berging_kitchen",
-   "kind": "door",
+   "kind": "opening",
    "center": [
     -1902.5,
     7615.5
@@ -1051,6 +1075,19 @@
    "angle_rad": 0.0,
    "z0": 0.0,
    "z1": 2400.0
+  },
+  {
+   "id": "O_strip_door",
+   "kind": "door",
+   "center": [
+    -1902.5,
+    8274.0
+   ],
+   "length": 805.0,
+   "depth": 60.0,
+   "angle_rad": 0.0,
+   "z0": 0,
+   "z1": 2010.0
   }
  ],
  "fixtures": [
@@ -2198,40 +2235,6 @@
    "d": 950,
    "z0": 0,
    "h": 800,
-   "features": {}
-  },
-  {
-   "id": "L_coffee",
-   "type": "coffee_table",
-   "name": "Coffee table",
-   "category": "living",
-   "polygon": [
-    [
-     2010.0,
-     2710.0
-    ],
-    [
-     1410.0,
-     2710.0
-    ],
-    [
-     1410.0,
-     1510.0
-    ],
-    [
-     2010.0,
-     1510.0
-    ]
-   ],
-   "center": [
-    1710.0,
-    2110.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 1200,
-   "d": 600,
-   "z0": 0,
-   "h": 420,
    "features": {}
   },
   {
