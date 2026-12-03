@@ -6,10 +6,9 @@ import itertools
 import json
 import math
 
-import ezdxf
 from shapely.geometry import Polygon
 
-from tirol.plan import ROOT, Plan, footprint, room_polygon, wall_solid
+from tirol.plan import ROOT, Plan, footprint, wall_solid
 
 DERIVED = ROOT / "model/derived"
 
@@ -99,27 +98,7 @@ def export_geometry(plan: Plan, out=_DEFAULT) -> dict:
     return geo
 
 
-def export_dxf(plan: Plan) -> None:
-    doc = ezdxf.new(setup=True)
-    doc.units = ezdxf.units.MM
-    msp = doc.modelspace()
-    for layer, colour in [("WALLS", 7), ("ROOMS", 3), ("OPENINGS", 1), ("FIXTURES", 5), ("TEXT", 2)]:
-        doc.layers.add(layer, color=colour)
-    for w in plan.walls:
-        msp.add_lwpolyline(_coords(wall_solid(w)), close=True, dxfattribs={"layer": "WALLS"})
-    for r in plan.rooms:
-        p = room_polygon(r)
-        msp.add_lwpolyline(r["polygon"], close=True, dxfattribs={"layer": "ROOMS"})
-        c = p.representative_point()
-        msp.add_text(f"{r['name_en']} {p.area / 1e6:.1f} m2", height=150, dxfattribs={"layer": "TEXT"}).set_placement(
-            (c.x, c.y), align=ezdxf.enums.TextEntityAlignment.MIDDLE_CENTER
-        )
-    for f in plan.fixtures:
-        msp.add_lwpolyline(f["polygon"], close=True, dxfattribs={"layer": "FIXTURES"})
-    for b in opening_boxes(plan):
-        ca, sa = math.cos(b["angle_rad"]), math.sin(b["angle_rad"])
-        hl, hd = b["length"] / 2, b["depth"] / 2
-        cx, cy = b["center"]
-        pts = [(cx + ca * u - sa * v, cy + sa * u + ca * v) for u, v in [(-hl, -hd), (hl, -hd), (hl, hd), (-hl, hd)]]
-        msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "OPENINGS"})
-    doc.saveas(DERIVED / "ground_floor.dxf")
+def export_dxf(plan: Plan, out=None):
+    from tirol.cad.dxf import export_plan_dxf
+
+    return export_plan_dxf(plan, out=out)

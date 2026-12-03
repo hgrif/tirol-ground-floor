@@ -7,7 +7,11 @@ __pycache__/
 .DS_Store
 scratch/
 *.blend1
+*.FCBak
 
-# design variants: Blender outputs are regenerable (uv run python scripts/blender/run.py --variant <name>)
+# design variants: Blender & FreeCAD binary outputs are regenerable
 model/derived/variants/**/*.blend
 model/derived/variants/**/*.glb
+model/derived/variants/**/*.FCStd
+model/derived/variants/**/*.step
+model/derived/variants/**/*.ifc

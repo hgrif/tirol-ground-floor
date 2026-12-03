@@ -22,7 +22,7 @@ def autorotate(img: Image.Image) -> tuple[Image.Image, int]:
     try:
         osd = pytesseract.image_to_osd(img, config="--psm 0")
         angle = int(re.search(r"Rotate: (\d+)", osd).group(1))
-    except Exception:
+    except (pytesseract.TesseractError, AttributeError, ValueError):
         angle = 0
     return (img.rotate(-angle, expand=True) if angle else img), angle
 
