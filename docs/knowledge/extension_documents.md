@@ -1,6 +1,6 @@
-# Extension (uitbouw, 1995) documents — DRAFT (work in progress)
+# Extension (uitbouw, 1995) documents
 
-Status 2026-12-02: sheets read and the plan scaled. `model/plan.json` is **not yet updated**. See "Still to do" at the end.
+Status 2026-12-03: processed into `model/plan.json` v0.2 (confidence `extension_drawing`).
 
 ## Sheets (all photos of ONE drawing: blad 02)
 
@@ -21,7 +21,7 @@ The client names on the title block are private persons and are left out here. (
 ## Room legend (details_specs.jpg, lower left)
 
 01 verkeersruimte (circulation/hall) · 02 verblijfsruimte (living/kitchen/dining) · 03 toiletruimte · 04 bergruimte (under-stair) ·
-05 meterruimte · 06 bergruimte (rear cupboard and shed) · 07 bergruimte (side storage, Funda "Berging").
+05 meterruimte · 06 bergruimte (104's rear cupboard; the shed behind it is 106's) · 07 bergruimte (side storage, Funda "Berging").
 
 ## Written dimensions and levels
 
@@ -49,7 +49,7 @@ corners of the 1985 house (5200 × 8400). Check points: **RMS 47 mm, max 78 mm**
 
 The extension lies well outside the four control corners, up to 6 m away. Expect errors of 0.1–0.25 m at the far rear-left corner, which is also beyond a fold in the paper.
 
-## Comparison with plan.json v0.1 (draft; decisions pending)
+## Comparison with plan.json v0.1 and decisions taken in v0.2
 
 | Element | Current plan.json (Funda) | Drawing 1995 (scaled) | Diff | Draft decision |
 |---|---|---|---|---|
@@ -62,15 +62,25 @@ The extension lies well outside the four control corners, up to 6 m away. Expect
 | Storage / kitchen wall | y 7557 | y 7591 | +34 | agree |
 | Storage front, inner face | y 2490 | y 2644 | +154 | conflict; measure |
 | Cupboard 06 (lower) | L-shape x 4260–6280, leg 0.69 m | L-shape x 4150–6270; leg y 11305–11736 (0.43 m); main part x 5460–6250 | ≈ ±100 | the drawing confirms the L-shape |
-| **Shed 06 (upper)** | missing | new room, inner ≈ 2.1 × 2.9 m (x 4120–6280, y 11880–14810); door to the garden at x 5300–6200 | — | add as `R_shed` (does it still exist?) |
+| Shed 06 (upper) | missing | inner ≈ 2.1 × 2.9 m (x 4120–6280, y 11880–14810); door to the garden at x 5300–6200 | — | **belongs to the neighbours (106)** (owner, 2026-12-03): kept as context in `neighbours.N106_shed`, not a room of 104 |
 | Lichtstraat | missing | x 155–4960, y 8715–9553 (0.84 m) | — | add to `roof_features` |
-| Downpipes (hwa) | missing | (−4157, 14888) rear-left corner; (−3650, 9383) slanted wall (or 102's?); (6540, 13972) shed east | — | add |
+| Downpipes (hwa) | missing | (−4157, 14888) rear-left corner; (−3650, 9383) slanted wall (or 102's?); (6540, 13972) on the neighbours' shed | — | add the first two to `drainage`; the shed's downpipe goes under `neighbours` |
 | End wall thickness | 371 (estimate) | ≈ 414–424 | +50 | the drawing supports a thick cavity wall |
 
-Summary: the drawing confirms the topology: the storage, the L-shaped cupboard, the faceted kitchen facade with double doors, and the dining glazing (fixed / double doors / fixed). It also adds a **separate garden shed (06)**, the **lichtstraat** and the downpipes. Away from the house its positions differ from Funda by 0.15–0.4 m. The drawing is a 1995 permit design, scaled from a photo far outside its control points. So it does **not** outrank Funda (which Maltipo probably drew from on-site measurements) for positions. Rank it between `original_drawing` and `funda_indicative` for topology and construction, and use it for positions only where Funda has nothing.
+Summary: the drawing confirms the topology: the storage, the L-shaped cupboard, the faceted kitchen facade with double doors, and the dining glazing (fixed / double doors / fixed). It also adds the **lichtstraat** and the downpipes. The separate garden shed (06) behind the cupboard is the neighbours' (106). Away from the house its positions differ from Funda by 0.15–0.4 m. The drawing is a 1995 permit design, scaled from a photo far outside its control points. So it does **not** outrank Funda (which Maltipo probably drew from on-site measurements) for positions. Rank it between `original_drawing` and `funda_indicative` for topology and construction, and use it for positions only where Funda has nothing.
 
-## Still to do (hand-over)
+## What went into plan.json v0.2
 
-1. Add `extension_drawing` to `meta.confidence_levels`. Add `R_shed`, a `roof_features` list (lichtstraat, overkapping) and `hwa` points to plan.json. Keep the Funda positions for the conflicting rows above.
-2. Run `uv run tirol all`, `pytest` and the Blender rebuild, then update `docs/measurements.md` §3–6.
-3. Questions for the owner: Does shed 06 behind the cupboard exist? Is the lichtstraat still there? Take two laser measurements: the kitchen rear corner, and the dining depth.
+- `meta.confidence_levels.extension_drawing`, ranked after `original_drawing`; for positions it ranks below `funda_indicative`.
+- New lists:
+  - `roof_features`: `RF_lichtstraat`, `RF_flat_roof`
+  - `drainage`: 2 × hwa
+  - `neighbours` (context only, no. 106): `N106_shed` (3000 deep, directly behind the cupboard, top +2400), its downpipe, `N106_overkapping`
+- New block `construction_extension` (floor, foundation, roof edge +2800).
+- Funda positions kept for the conflicting rows above. Each extension wall's `source` now records the drawing value and the conflict.
+
+## Open questions for the owner
+
+1. Is the lichtstraat still there? Is it the original twin-wall polycarbonate?
+2. Laser-measure the kitchen rear-left corner, the dining depth and the storage front. These settle the 0.15–0.4 m conflicts.
+3. Downpipe on the slanted wall at ~9.4 m: is it ours or no. 102's?
