@@ -24,13 +24,13 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 ## 2. Decisions for all options [owner]
 | Element | Decision |
 |---|---|
-| 1985 rear wall (y ≈ 8400, pier x 2600–3230) | **Kept**, with its existing openings. Option IV may remove "a column" *(?)* (§6) → structural engineer. |
+| 1985 rear wall (y ≈ 8400, pier x 2600–3230) | **Kept**, with its existing openings. Option IV removes the middle column = the pier between the two openings **[owner, 2026-12-03]** → structural engineer. |
 | Extension rear glazing | Kept; possibly (partly) replaced by a sliding door. |
 | Ground-floor bathroom | **Dropped.** |
 | Second entrance (existing door at the front of the storage, to the side path) | Kept in **all** options, also where the sketch does not mark it. |
 | Stair | Existing stair kept. |
 | WC + meterkast | Kept at the front, current position (also in option IV, where they are not drawn). |
-| Old shed / cupboard (right rear) | Part of the kitchen (I–III); open in IV (cabinets or pantry). |
+| Old shed / cupboard (right rear) | Part of the kitchen (I–III); cabinets in IV **[owner, 2026-12-03]**. |
 | Living room | I–III: at the front of the house, large sofa against the end wall (x = 0), facing a TV on the wall next to the WC block. |
 
 ## 3. Per option
@@ -86,9 +86,9 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
   **[owner]** between the run and the sofa.
 - Round dining table (≈ 6 seats) in the rear-left corner of the extension. The curved line is a walking route: ignore it
   **[owner]**.
-- 1985 rear wall kept with openings; **a column may be removed** **[owner]**: which one is open (§6).
+- 1985 rear wall kept; **the middle column (pier x 2600–3230) is removed**, both openings merge **[owner, 2026-12-03]** (variant `optie_4`).
 - Storage **kept** **[owner]**.
-- Old shed: not considered yet; could hold cabinets or a pantry **[owner]**.
+- Old shed: **cabinets** **[owner, 2026-12-03]**.
 - Front part of the house (old living room): cabinet wall with ||| fronts beside the stair; against the front facade a
   **desk**, or a low cabinet or a couch; the space could also be a **kids' play room** **[owner]**.
 - WC + meterkast: draw them in at their current position **[owner]**.
@@ -97,10 +97,10 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 | | I | II | III | IV |
 |---|---|---|---|---|
 | Kitchen | island ∥ 1985 rear wall | island ⟂ + party-wall run | peninsula from shed | run on slanted wall + island |
-| Old shed | cabinets + tall unit | walk-in pantry | tall cabinets (dead space behind) | open: cabinets or pantry |
+| Old shed | cabinets + tall unit | walk-in pantry | tall cabinets (dead space behind) | cabinets |
 | Storage | kept; seat or desk | cabinet wall + opening from living | cabinet wall | kept |
 | End-wall opening | no | **yes (wide)** | no | no *(?)* |
-| 1985 rear wall | kept | kept | kept | kept, column removed? |
+| 1985 rear wall | kept | kept | kept | kept, middle pier removed |
 | Under-stair cupboard | **removed** | kept | **removed** | open |
 | Living position | front | front | front | **extension, behind the house** |
 
@@ -117,8 +117,9 @@ Figure: `docs/figures/question_hall_wall_and_pier.png` (current plan + the same 
 1. **Hall wall** (`W_entree`, x ≈ 2990, y ≈ 1150–2700: between the living room and the hall, with the living-room door):
    kept as it is, or changed? In the sketches the line next to the WC block (where the TV is) seems to continue further
    towards the garden *(?)*.
-2. **Column / pier in option IV:** the pier (x 2600–3230) exists and is built into the island in options II and III
-   **[owner]**. Which column option IV removes (→ structural engineer) is still open; measure the pier on site (M30–M33).
+2. ~~Column / pier in option IV~~ — answered **[owner, 2026-12-03]**: the middle one (pier x 2600–3230) is removed
+   (→ structural engineer); measure the pier on site (M30–M33). Still open for IV: the front room (desk, low cabinet,
+   couch or kids' playroom?).
 3. **Under-stair cupboard:** removed in I and III, kept in II, open in IV; a free choice that can be changed for all options
    **[owner]**.
 4. Kitchen symbols (∷, |||, ‡) and the kitchen layout: later, with furniture **[owner]**.
