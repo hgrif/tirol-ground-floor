@@ -30,16 +30,21 @@ AI does **not** measure by eye. Every dimension lives in `model/plan.json` with 
 ```bash
 uv run tirol all          # validate + room table + export (geometry.json, DXF) + render PNG
 uv run tirol validate
+uv run tirol check-derived     # verify model/derived/ geometry, variant reports & schema are in sync
+uv run tirol ci                # full local CI: hygiene, ruff lint/format, derived sync, pytest
+pre-commit run --all-files     # run all pre-commit hooks (install once with `pre-commit install`)
 uv run tirol apply-measurements [--dry-run]   # model/measurements.csv → plan.json (docs/measurement_plan.md)
 uv run tirol measure-docs      # regenerate measurement tables, mapping, A4 sheets (docs/measurement_sheets/)
 uv run pytest -q
 uv run python -m tirol.funda   # re-extract polygons from the Funda plan
 uv run python scripts/blender/run.py   # build .blend/.glb + renders (needs Blender); also renders/angles/ (4 cut-away
                                        # views around the floor, --angles N, 0 = off) and renders/overview.png (contact sheet)
-uv run tirol check-variant <name>      # design variant: apply + checks -> model/derived/variants/<name>/report.md
-uv run tirol render-variant <name>     # + geometry.json, plan.png, plan_compare.png
+uv run tirol check-variant <name>      # design variant: apply + checks -> report.md
+uv run tirol render-variant <name>     # + geometry.json, <name>.dxf, plan.png, plan_compare.png
 uv run tirol variant-all               # all variants in model/variants/
 uv run python scripts/blender/run.py --variant <name>   # Blender top/bird's-eye/eye-level renders of a variant
+uv run tirol cad [--variant <name> | --all-variants | --all]        # LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM in parallel
+uv run tirol render-all [--variant <name> | --all-variants | --all] # Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
 ```
 
 ## Design variants
