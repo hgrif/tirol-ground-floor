@@ -326,7 +326,7 @@ def _draw_stack(ax, av: AppliedVariant) -> list[tuple[str, float]]:
         return []
     runs = []
     for it in av.items:
-        if not it.lib.drain:
+        if not it.has_drain:
             continue
         x, y = _drain_point(it)
         d = math.dist((x, y), (sx, sy))

@@ -94,3 +94,12 @@ def test_rooms_modify_sets_zone():
     assert next(r for r in av.plan.rooms if r["id"] == "R_storage")["zone"] == "utility"
     with pytest.raises(KeyError):
         apply_variant(_v(rooms_modify=[{"id": "R_nope", "zone": "utility"}]))
+
+
+def test_run_without_sink_has_no_drain():
+    av = apply_variant(_v(items=[
+        {"id": "a", "type": "kitchen_run", "x": 1000, "y": 9000, "w": 1200},
+        {"id": "b", "type": "kitchen_run", "x": 1000, "y": 9700, "w": 1200, "features": [{"role": "sink", "offset": 400}]},
+        {"id": "c", "type": "toilet_wall_hung", "x": 1000, "y": 6000},
+    ]))  # fmt: skip
+    assert [it.has_drain for it in av.items] == [False, True, True]

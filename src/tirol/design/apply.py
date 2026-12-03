@@ -63,6 +63,15 @@ class PlacedItem:
             pts[self.lib.role] = (self.spec.x, self.spec.y)
         return pts
 
+    @property
+    def has_drain(self) -> bool:
+        """Needs a drain: a drain fixture, or a counter run/island with a sink or dishwasher feature."""
+        if not self.lib.drain:
+            return False
+        if self.lib.counter and self.lib.role is None:
+            return any(f.role in ("sink", "dishwasher") for f in self.spec.features)
+        return True
+
     def front_direction(self) -> tuple[float, float]:
         a = math.radians(self.spec.rotation)
         return (math.sin(a), -math.cos(a))
