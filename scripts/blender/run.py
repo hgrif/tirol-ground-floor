@@ -104,25 +104,51 @@ def list_variants() -> list[str]:
     return _lv()
 
 
+def extract_style_name(extra: list[str]) -> str | None:
+    """Read `--style <name_or_path>` from pass-through args, returning its stem (or None)."""
+    for i, a in enumerate(extra):
+        if a == "--style" and i + 1 < len(extra):
+            return Path(extra[i + 1]).stem
+        if a.startswith("--style="):
+            return Path(a.split("=", 1)[1]).stem
+    return None
+
+
+def renders_subdir_for(extra: list[str]) -> str:
+    for i, a in enumerate(extra):
+        if a == "--renders-subdir" and i + 1 < len(extra):
+            return extra[i + 1]
+        if a.startswith("--renders-subdir="):
+            return a.split("=", 1)[1]
+    style_name = extract_style_name(extra)
+    return f"renders/styled_{style_name}" if style_name else "renders"
+
+
 def blender_cmd(blender: str, job: Job, extra: list[str]) -> list[str]:
+    clean_extra = [a for a in extra if a != "--compare"]
     cmd = [
         blender, "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(SCRIPT), "--",
-        "--geometry", str(job.geometry), "--out", str(job.out), *extra,
+        "--geometry", str(job.geometry), "--out", str(job.out), *clean_extra,
     ]  # fmt: skip
-    if job.variant is not None and not any(a.startswith("--blend-name") for a in extra):
+    if job.variant is not None and not any(a.startswith("--blend-name") for a in clean_extra):
         cmd += ["--blend-name", job.name]
+    if extract_style_name(clean_extra) and not any(a.startswith("--renders-subdir") for a in clean_extra):
+        cmd += ["--renders-subdir", renders_subdir_for(clean_extra)]
     return cmd
 
 
 ORBIT_ORDER = ["front_left", "front_right", "rear_right", "rear_left"]  # as build_model.py renders them
+EYE_ORDER = ["living_to_kitchen", "kitchen_to_dining", "dining_to_living", "living_front"]
 
 
 def overview_sources(renders: Path) -> list[Path]:
-    """The renders that go on the contact sheet: main views by name, then renders/angles/ in orbit order."""
+    """The renders that go on the contact sheet: main views, then eye/* views, then angles/* in orbit order."""
     main = sorted(f for f in renders.glob("*.png") if f.stem != "overview") if renders.is_dir() else []
+    eyes = sorted((renders / "eye").glob("*.png"), key=lambda f: (
+        EYE_ORDER.index(f.stem) if f.stem in EYE_ORDER else len(EYE_ORDER), f.stem))  # fmt: skip
     angles = sorted((renders / "angles").glob("*.png"), key=lambda f: (
         ORBIT_ORDER.index(f.stem) if f.stem in ORBIT_ORDER else len(ORBIT_ORDER), f.stem))  # fmt: skip
-    return main + angles
+    return main + eyes + angles
 
 
 def contact_sheet(renders: Path, cols: int = 3, cell_w: int = 960, title: str = "") -> Path | None:
@@ -172,6 +198,51 @@ def export_variant(job: Job) -> None:
               flush=True)  # fmt: skip
 
 
+def write_pass_prompts(job: Job, renders_dir: Path, style_name: str | None) -> None:
+    """If conditioning passes exist and a style profile is active, write prompt.txt into each passes/<cam>/ dir."""
+    passes_root = renders_dir / "passes"
+    if not style_name or not passes_root.is_dir():
+        return
+    import json
+
+    from tirol.style import load_style
+    from tirol.style.mood import build_mood_prompt
+
+    geo = json.loads(job.geometry.read_text())
+    style = load_style(style_name)
+    for cam_dir in sorted(p for p in passes_root.iterdir() if p.is_dir()):
+        (cam_dir / "prompt.txt").write_text(build_mood_prompt(geo, style, cam_dir.name))
+        print(f"[run] prompt {cam_dir / 'prompt.txt'}", flush=True)
+
+
+def write_comparison_matrix(jobs: list[Job], extra: list[str]) -> Path | None:
+    """Combine styled renders across multiple variants into model/derived/variants/compare_<style>.png."""
+    if len(jobs) < 2 or "--no-render" in extra:
+        return None
+    from tirol.style.mood import compose_variant_grid
+
+    subdir = renders_subdir_for(extra)
+    style_name = extract_style_name(extra) or "diagnostic"
+    cols_data: list[tuple[str, dict[str, Path]]] = []
+    for j in jobs:
+        rdir = j.out / subdir
+        cam_map: dict[str, Path] = {}
+        if (rdir / "birdseye.png").exists():
+            cam_map["birdseye"] = rdir / "birdseye.png"
+        if (rdir / "eye").is_dir():
+            for f in sorted((rdir / "eye").glob("*.png")):
+                cam_map[f.stem] = f
+        elif (rdir / "eye_level.png").exists():
+            cam_map["eye_level"] = rdir / "eye_level.png"
+        cols_data.append((j.name, cam_map))
+    cam_order = ["birdseye", *EYE_ORDER, "eye_level"]
+    out_path = VARIANTS_OUT / f"compare_{style_name}.png"
+    res = compose_variant_grid(cols_data, cam_order, out_path, title=f"Tirol 104 comparison ({style_name})")
+    if res:
+        print(f"[run] compare {res}", flush=True)
+    return res
+
+
 def main() -> None:
     refresh, jobs, extra = parse(sys.argv[1:])
     if refresh:
@@ -179,6 +250,8 @@ def main() -> None:
     if not jobs:
         raise SystemExit("no variants found in model/variants/")
     blender = find_blender()
+    style_name = extract_style_name(extra)
+    subdir = renders_subdir_for(extra)
     failed = []
     for job in jobs:
         if job.variant is not None:
@@ -196,14 +269,19 @@ def main() -> None:
         print("+", " ".join(cmd), flush=True)
         rc = subprocess.run(cmd, check=False, cwd=ROOT).returncode
         if rc == 0 and "--no-render" not in extra:
-            sheet = contact_sheet(job.out / "renders", title=f"Tirol 104 ground floor: {job.name}")
+            rdir = job.out / subdir
+            title = f"Tirol 104 ground floor: {job.name}" + (f" ({style_name})" if style_name else "")
+            sheet = contact_sheet(rdir, title=title)
             if sheet:
                 print(f"[run] overview {sheet}", flush=True)
+            write_pass_prompts(job, rdir, style_name)
         if len(jobs) == 1:
             raise SystemExit(rc)
         if rc != 0:
             failed.append(job.name)
     if len(jobs) > 1:
+        if "--compare" in extra or (style_name and not failed):
+            write_comparison_matrix([j for j in jobs if j.name not in failed], extra)
         print("\n".join(f"{j.name}: {'FAILED' if j.name in failed else 'OK'}" for j in jobs))
     raise SystemExit(1 if failed else 0)
 

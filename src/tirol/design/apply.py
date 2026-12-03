@@ -274,12 +274,16 @@ def variant_geometry(av: AppliedVariant) -> dict:
             "z0": it.z0,
             "h": it.h,
             "features": {k: [round(x, 1), round(y, 1)] for k, (x, y) in it.feature_points().items()},
+            "feature_offsets": [{"role": f.role, "offset": f.offset} for f in it.spec.features],
+            **({"style_tag": it.spec.style_tag} if it.spec.style_tag else {}),
         }
         for it in av.items
     ]
     geo["variant"] = {"name": av.name, "title": av.variant.title, "status": av.variant.status}
     if av.variant.camera:
         geo["variant"]["camera"] = av.variant.camera.model_dump()
+    if av.variant.cameras:
+        geo["variant"]["cameras"] = {k: c.model_dump() for k, c in av.variant.cameras.items()}
     return geo
 
 

@@ -1,0 +1,165 @@
+"""Style profile schema: `model/styles/<name>.json`.
+
+A style profile captures pixel-computed colour palettes, architectural & furniture materials, Utrecht sun/interior
+lighting settings, optional local GLB furniture asset bindings, recurring visual motifs, and AI mood-render prompts.
+It never overrides geometry or dimensions — those live strictly in `model/plan.json` and `model/variants/*.json`.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from tirol.plan import ROOT
+
+STYLES_DIR = ROOT / "model/styles"
+HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
+
+MaterialPattern = Literal[
+    "solid",
+    "microcement",
+    "oak_plank",
+    "oak_herringbone",
+    "limewash",
+    "veined_stone",
+    "terrazzo",
+    "boucle",
+    "fluted_wood",
+    "brushed_metal",
+    "glass",
+]
+SwatchRole = Literal["neutral", "wood", "accent", "metal", "foliage"]
+LightingPreset = Literal["morning", "afternoon", "overcast", "evening"]
+StyleStatus = Literal["starter", "owner_profile", "draft"]
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+
+
+def _validate_hex(v: str) -> str:
+    if not HEX_RE.match(v):
+        raise ValueError(f"expected #RRGGBB hex colour, got {v!r}")
+    return v.upper()
+
+
+def hex_to_rgb01(hex_color: str) -> tuple[float, float, float]:
+    """Convert #RRGGBB (sRGB) to linear-ish 0..1 RGB tuple for Blender / Matplotlib."""
+    h = _validate_hex(hex_color).lstrip("#")
+    return (int(h[0:2], 16) / 255.0, int(h[2:4], 16) / 255.0, int(h[4:6], 16) / 255.0)
+
+
+class ColorSwatch(_Strict):
+    hex: str
+    name: str
+    role: SwatchRole = "neutral"
+    pixel_share: float = Field(default=0.0, ge=0.0, le=1.0)
+    image_count: int = Field(default=0, ge=0)
+    note: str = ""
+
+    @field_validator("hex")
+    @classmethod
+    def _check_hex(cls, v: str) -> str:
+        return _validate_hex(v)
+
+
+class MaterialSpec(_Strict):
+    color: str
+    secondary_color: str | None = None
+    roughness: float = Field(default=0.65, ge=0.0, le=1.0)
+    metallic: float = Field(default=0.0, ge=0.0, le=1.0)
+    pattern: MaterialPattern = "solid"
+    scale: float = Field(default=1.0, gt=0.0)
+    bump_strength: float = Field(default=0.08, ge=0.0, le=1.0)
+    note: str = ""
+
+    @field_validator("color")
+    @classmethod
+    def _check_color(cls, v: str) -> str:
+        return _validate_hex(v)
+
+    @field_validator("secondary_color")
+    @classmethod
+    def _check_secondary(cls, v: str | None) -> str | None:
+        return _validate_hex(v) if v is not None else None
+
+
+class LightingSpec(_Strict):
+    """Daylight & interior lighting settings for Utrecht (52.06 N, 5.13 E).
+
+    `garden_azimuth_deg` is the compass bearing of +y (the rear garden): 0 = North, 90 = East, 180 = South, 270 = West.
+    """
+
+    garden_azimuth_deg: float = Field(default=90.0, ge=0.0, lt=360.0)
+    latitude_deg: float = 52.06
+    preset: LightingPreset = "afternoon"
+    interior_kelvin: int = Field(default=2800, ge=2000, le=6500)
+    interior_boost: float = Field(default=1.0, ge=0.0, le=5.0)
+    sun_energy: float = Field(default=3.2, ge=0.0, le=15.0)
+    note: str = ""
+
+
+class AssetBinding(_Strict):
+    """Maps a library item type to a local CC0 .glb asset, always scaled to the variant's exact mm dimensions."""
+
+    glb: str
+    fit_mode: Literal["exact_bbox", "fit_aspect"] = "exact_bbox"
+    front_axis: Literal["-y", "+y", "-x", "+x"] = "-y"
+    note: str = ""
+
+
+class MotifSpec(_Strict):
+    name: str
+    frequency: Literal["recurring", "accent", "one_off"] = "recurring"
+    applies_to: list[str] = []
+    note: str = ""
+
+
+class StyleProfile(_Strict):
+    schema_ref: str | None = Field(default=None, alias="$schema")
+    name: str
+    title: str
+    status: StyleStatus = "draft"
+    description: str = ""
+    inspiration_dir: str | None = None
+    source_images: list[str] = []
+    palette: list[ColorSwatch] = []
+    materials: dict[str, MaterialSpec] = Field(default_factory=dict)
+    lighting: LightingSpec = LightingSpec()
+    furniture_assets: dict[str, AssetBinding] = Field(default_factory=dict)
+    motifs: list[MotifSpec] = []
+    ai_prompt_style: str = ""
+    ai_prompt_negative: str = (
+        "changed wall layout, missing structural pier, altered window positions, extra rooms, "
+        "distorted perspective, fisheye lens, text overlays, watermarks, cluttered mess"
+    )
+
+
+def style_path(name_or_path: str | Path) -> Path:
+    p = Path(name_or_path)
+    if p.suffix == ".json" and p.exists():
+        return p
+    return STYLES_DIR / f"{p.stem}.json"
+
+
+def load_style(name_or_path: str | Path) -> StyleProfile:
+    path = style_path(name_or_path)
+    if not path.exists():
+        raise FileNotFoundError(f"style profile not found: {path}")
+    s = StyleProfile.model_validate_json(path.read_text())
+    if s.name != path.stem:
+        raise ValueError(f"style name {s.name!r} must equal its file name {path.stem!r}")
+    return s
+
+
+def list_styles() -> list[str]:
+    if not STYLES_DIR.exists():
+        return []
+    return sorted(p.stem for p in STYLES_DIR.glob("*.json") if not p.name.endswith(".schema.json"))
+
+
+def style_json_schema() -> dict:
+    return StyleProfile.model_json_schema()

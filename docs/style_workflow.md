@@ -1,0 +1,75 @@
+# Style, Furnishing & Visualisation Workflow (Roadmap Step 5)
+
+This workflow translates interior inspiration images into a structured, pixel-verified style profile
+(`model/styles/<name>.json`), renders dimensionally exact styled 3D views in Blender (Layer 1), exports
+pixel-aligned conditioning passes (`clay`, `depth`, `edges`, `prompt.txt`), and layers AI mood renders on top
+(Layer 2).
+
+**Core rule:** `model/plan.json` and `model/variants/*.json` remain the sole source of dimensional truth.
+Never decide furniture sizes, wall positions, or clearances from an AI mood render.
+
+---
+
+## 1. Collect 10–30 Inspiration Images
+
+Drop raw photos into `data/inspiratie/` (JPG, PNG, WEBP, or HEIC — never modify originals).
+Run the pixel-based CIE Lab palette extractor:
+
+```bash
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/tirol style-palette data/inspiratie --name tirol_main
+```
+
+This writes:
+- `data/converted/inspiratie/tirol_main/palette_summary.json` (dominant hex swatches, pixel share %, image recurrence, warmth/chroma stats)
+- `docs/figures/style_palette_tirol_main.png` (moodboard + global hex swatch strip)
+
+## 2. Create or Edit a Style Profile (`model/styles/<name>.json`)
+
+Two starter profiles ship out of the box:
+- `warm_minimal_playful` — Warm Scandinavian / Modern Dutch seamless sand microcement floor + matte sage & fluted oak kitchen + playful terracotta/ochre accents
+- `warm_oak_playful` — Light oak herringbone floor + warm putty cabinetry + playful fluted slate-blue island & terracotta accents
+
+Validate any style profile (and check any optional `.glb` asset bindings):
+
+```bash
+.venv/bin/tirol style-validate warm_minimal_playful
+```
+
+## 3. Optional CC0 3D Furniture Assets (`assets/furniture/`)
+
+By default, `scripts/blender/furniture.py` generates detailed procedural furniture locked to each item's exact
+mm dimensions (including sink/Quooker tap, induction hob, and oven windows placed at exact `features` offsets).
+To swap in a downloaded CC0 `.glb` (Poly Haven, BlenderKit, manufacturer BIM), place it in `assets/furniture/`
+and add an entry under `furniture_assets` in your style JSON (see `assets/furniture/README.md`).
+
+## 4. Layer 1 — Styled Blender Renders & Conditioning Passes
+
+Render one variant or compare `optie_1`, `optie_2`, and `optie_3` side-by-side:
+
+```bash
+# Single variant (EEVEE styled + clay/depth/edges conditioning passes + prompts)
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
+    --variant optie_1 --style warm_minimal_playful --passes
+
+# Side-by-side comparison across optie_1, optie_2, optie_3
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
+    --variant optie_1 --variant optie_2 --variant optie_3 \
+    --style warm_minimal_playful --passes --compare
+
+# Photorealistic Cycles render (slower on CPU, physically accurate bounce light)
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
+    --variant optie_1 --style warm_minimal_playful --engine cycles --samples 48 --lighting afternoon
+```
+
+Outputs per variant (leaving diagnostic `renders/` untouched):
+- `model/derived/variants/<name>/renders/styled_<style>/birdseye.png`
+- `model/derived/variants/<name>/renders/styled_<style>/eye/<cam>.png` (`living_to_kitchen`, `kitchen_to_dining`, `dining_to_living`, `living_front`)
+- `model/derived/variants/<name>/renders/styled_<style>/overview.png`
+- `model/derived/variants/<name>/renders/styled_<style>/passes/<cam>/{clay.png,depth.png,edges.png,prompt.txt}`
+- Cross-variant matrix: `model/derived/variants/compare_<style>.png`
+
+## 5. Layer 2 — AI Mood Renders & Verification Strips
+
+Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edges.png`, and `prompt.txt`:
+- **Built-in:** Generate atmospheric mood renders from `eye/<cam>.png` (or `clay.png`) + `prompt.txt` + reference inspiration photos, then composite a side-by-side verification strip using `tirol.style.mood.compose_comparison_strip(...)` (`[Blender Styled | AI Mood Render]`).
+- **External (ComfyUI / Flux Depth / ControlNet):** Load `depth.png` + `edges.png` directly as Depth/Lineart conditioning with `prompt.txt`.
