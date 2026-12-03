@@ -3,10 +3,11 @@
 Run headless (idempotent: the scene is reset on every run):
 
     blender -b -P scripts/blender/build_model.py -- \
-        --geometry model/derived/geometry.json --out model/derived [--no-render] [--samples 32]
+        --geometry model/derived/geometry.json --out model/derived [--no-render] [--samples 32] [--angles 4]
 
 Outputs (in --out):
-    ground_floor.blend, ground_floor.glb, renders/{top_ortho,living_to_garden,birdseye_cutaway}.png
+    ground_floor.blend, ground_floor.glb, renders/{top_ortho,living_to_garden,birdseye_cutaway}.png,
+    renders/angles/{front_left,front_right,rear_right,rear_left}.png (cut-away views all around; --angles N, 0 = off)
     variant geometry (has a "variant" key): <blend-name>.blend/.glb, renders/{top_ortho,birdseye,eye_level}.png,
     plus collections Items (furniture) and RemovedWalls (red ghosts); added walls green, floors by room zone.
 
@@ -95,6 +96,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--samples", type=int, default=32, help="EEVEE render samples")
     p.add_argument("--engine", choices=["eevee", "workbench"], default="eevee")
     p.add_argument("--blend-name", default="ground_floor", help="stem of the .blend/.glb files in --out")
+    p.add_argument("--angles", type=int, default=4,
+                   help="extra cut-away bird's-eye views around the floor -> renders/angles/ (0 = none)")  # fmt: skip
     return p.parse_args(argv)
 
 
@@ -687,7 +690,7 @@ def variant_eye_camera(variant: dict) -> dict:
     return cam
 
 
-def setup_scene(bounds, cols, engine: str, samples: int, variant: dict | None = None) -> dict:
+def setup_scene(bounds, cols, engine: str, samples: int, variant: dict | None = None, angles: int = 0) -> dict:
     s = bpy.context.scene
     minx, miny, maxx, maxy = bounds
     cx, cy = (minx + maxx) / 2, (miny + maxy) / 2
@@ -737,6 +740,7 @@ def setup_scene(bounds, cols, engine: str, samples: int, variant: dict | None = 
         }
     else:
         cams = base_cameras(cols, cx, cy, w, d, miny)
+    cams.update(orbit_cameras(cols, bounds, angles))
     configure_engine(s, engine, samples)
     return {"cams": cams, "aspect_top": w / d}
 
@@ -760,6 +764,33 @@ def base_cameras(cols, cx, cy, w, d, miny) -> dict:
             "Cam_birdseye_cutaway", cols["Cameras"], (cx - 9.0, miny - 9.0, 13.0), target=(cx, cy - 0.5, 0.0), lens=40.0
         ),
     }
+
+
+ORBIT_NAMES = {4: ["front_left", "front_right", "rear_right", "rear_left"]}
+
+
+def orbit_cameras(cols, bounds, n: int) -> dict:
+    """n cut-away bird's-eye cameras evenly around the footprint centre, starting at the front-left corner.
+
+    Same framing as the base bird's-eye (horizontal distance ~ 9 m + half the depth, 13 m up, 40 mm lens).
+    """
+    if n <= 0:
+        return {}
+    minx, miny, maxx, maxy = bounds
+    cx, cy = (minx + maxx) / 2, (miny + maxy) / 2
+    r = math.hypot(9.0, 9.0 + (maxy - miny) / 2)
+    names = ORBIT_NAMES.get(n) or [f"angle_{round(i * 360 / n):03d}" for i in range(n)]
+    cams = {}
+    for i, name in enumerate(names):
+        a = math.radians(225.0 + i * 360.0 / n)  # 225 deg = front-left (-x, -y), then front-right, rear-right, ...
+        cams[f"angles/{name}"] = add_camera(
+            f"Cam_angle_{name}",
+            cols["Cameras"],
+            (cx + r * math.cos(a), cy + r * math.sin(a), 13.0),
+            target=(cx, cy, 0.0),
+            lens=40.0,
+        )
+    return cams
 
 
 def configure_engine(s, engine: str, samples: int) -> None:
@@ -798,6 +829,13 @@ def render_all(out: Path, cams: dict, cols: dict, aspect_top: float, variant: bo
             ("birdseye", (1920, 1440), "WallsCutaway", False, None),
             ("eye_level", (1920, 1280), "Walls", True, None),
         ]
+    orbit_label_z = None if variant else 0.005
+    shots += [(k, (1440, 1080), "WallsCutaway", False, orbit_label_z) for k in cams if k.startswith("angles/")]
+    angles_dir = rdir / "angles"
+    if angles_dir.is_dir():  # drop views of an earlier run with a different --angles
+        for old in angles_dir.glob("*.png"):
+            old.unlink()
+    angles_dir.mkdir(exist_ok=True)
     files = []
     wall_sets = ["Walls", "WallsPlanCut", "WallsCutaway"]
     for key, (rx, ry), wall_set, ceilings, label_z in shots:
@@ -860,7 +898,7 @@ def main() -> None:
     for name in ["WallsPlanCut", "WallsCutaway", "Ceilings"]:
         lc[name].exclude = True
     variant = geo.get("variant") if isinstance(geo.get("variant"), dict) else None
-    scene_info = setup_scene(report["bounds"], cols, args.engine, args.samples, variant)
+    scene_info = setup_scene(report["bounds"], cols, args.engine, args.samples, variant, angles=args.angles)
 
     for w in report["warnings"]:
         print(f"[build_model] WARNING {w}")
