@@ -1007,9 +1007,9 @@
    "kind": "opening",
    "center": [
     -185.5,
-    7624.0
+    7787.0
    ],
-   "length": 900.0,
+   "length": 1226.0,
    "depth": 411,
    "angle_rad": 1.5708,
    "z0": 0,
@@ -1843,76 +1843,6 @@
      "offset": 2350.0
     }
    ]
-  },
-  {
-   "id": "K_stool_1",
-   "type": "bar_stool",
-   "name": "Bar stool",
-   "category": "dining",
-   "polygon": [
-    [
-     -50.0,
-     9130.0
-    ],
-    [
-     -450.0,
-     9130.0
-    ],
-    [
-     -450.0,
-     8730.0
-    ],
-    [
-     -50.0,
-     8730.0
-    ]
-   ],
-   "center": [
-    -250.0,
-    8930.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 400,
-   "d": 400,
-   "z0": 0,
-   "h": 750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "K_stool_2",
-   "type": "bar_stool",
-   "name": "Bar stool",
-   "category": "dining",
-   "polygon": [
-    [
-     -50.0,
-     9570.0
-    ],
-    [
-     -450.0,
-     9570.0
-    ],
-    [
-     -450.0,
-     9170.0
-    ],
-    [
-     -50.0,
-     9170.0
-    ]
-   ],
-   "center": [
-    -250.0,
-    9370.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 400,
-   "d": 400,
-   "z0": 0,
-   "h": 750,
-   "features": {},
-   "feature_offsets": []
   },
   {
    "id": "P_strip_1",
