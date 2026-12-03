@@ -117,25 +117,81 @@ def _fixture_height(kind: str) -> float:
     return 1100.0
 
 
+STAIR_TREAD_T = 40.0  # tread thickness (mm)
+STAIR_NOSING = 20.0  # tread overhang past riser board (mm)
+STAIR_RISER_T = 18.0  # thin riser board (mm)
+STAIR_STRINGER_W = 40.0  # stringer thickness in x (mm)
+STAIR_STRINGER_D = 280.0  # stringer depth perpendicular to pitch (mm)
+STAIR_STRINGER_UP = 50.0  # stringer top edge above nosing line (mm)
+
+
 def _stair_shape(pts: list[list[float]]) -> Part.Shape | None:
-    """Create stepped stair solid rising towards +y (220 mm going, 190 mm riser)."""
+    """Create open wooden straight flight rising towards +y (treads, risers, sloping stringers)."""
     xs = [float(p[0]) for p in pts]
     ys = [float(p[1]) for p in pts]
     x0, x1 = min(xs), max(xs)
     y0, y1 = min(ys), max(ys)
     w = x1 - x0
     run = y1 - y0
-    if w <= 10 or run <= 10:
+    if w <= 10.0 or run <= 10.0:
         return None
+
     going, riser = 220.0, 190.0
-    n_steps = max(1, int(run // going))
-    steps = []
-    for i in range(n_steps):
-        sy0 = y0 + i * going
-        sy1 = min(y1, sy0 + going)
-        h = (i + 1) * riser
-        steps.append(Part.makeBox(w, sy1 - sy0, h, FreeCAD.Vector(x0, sy0, 0.0)))
-    return Part.makeCompound(steps)
+    n = max(1, round(run / going))
+    g = run / n
+    sw = min(STAIR_STRINGER_W, w / 4.0)
+    xi0, xi1 = x0 + sw, x1 - sw
+    iw = xi1 - xi0
+
+    parts: list[Part.Shape] = []
+    for k in range(n):
+        yf = y0 + k * g
+        zt = (k + 1) * riser
+        # Tread slab spanning between stringers
+        ty0 = max(y0, yf - STAIR_NOSING)
+        ty1 = yf + g
+        parts.append(Part.makeBox(iw, ty1 - ty0, STAIR_TREAD_T, FreeCAD.Vector(xi0, ty0, zt - STAIR_TREAD_T)))
+        # Thin riser board lapping cleanly behind the previous tread (starts at z = 0 for k = 0)
+        rz0 = max(0.0, k * riser - STAIR_TREAD_T)
+        rz1 = zt - STAIR_TREAD_T
+        if rz1 > rz0 + 1e-3:
+            parts.append(Part.makeBox(iw, STAIR_RISER_T, rz1 - rz0, FreeCAD.Vector(xi0, yf, rz0)))
+
+    # Two sloping stringers along the left (x0..x0 + sw) and right (x1 - sw..x1) edges
+    slope = riser / g
+    dz = STAIR_STRINGER_D * math.hypot(1.0, slope)
+    top_cap = n * riser + STAIR_STRINGER_UP
+
+    def z_top(y: float) -> float:
+        return (y - y0) * slope + riser + STAIR_STRINGER_UP
+
+    y_floor = min(y1, y0 + max(0.0, dz - z_top(y0)) / slope)
+    y_cap = min(y1, y0 + (top_cap - z_top(y0)) / slope)
+    prof = [
+        (y0, 0.0),
+        (y_floor, 0.0),
+        (y1, max(0.0, min(top_cap, z_top(y1) - dz))),
+        (y1, top_cap),
+        (y_cap, top_cap),
+        (y0, z_top(y0)),
+    ]
+    clean: list[tuple[float, float]] = []
+    for pt in prof:
+        if not clean or math.hypot(pt[0] - clean[-1][0], pt[1] - clean[-1][1]) > 1e-3:
+            clean.append(pt)
+    if len(clean) > 2 and math.hypot(clean[0][0] - clean[-1][0], clean[0][1] - clean[-1][1]) <= 1e-3:
+        clean.pop()
+
+    if len(clean) >= 3:
+        for xa in (x0, x1 - sw):
+            vecs = [FreeCAD.Vector(xa, y, z) for y, z in clean]
+            vecs.append(vecs[0])
+            wire = Part.makePolygon(vecs)
+            face = Part.Face(wire)
+            if not face.isNull():
+                parts.append(face.extrude(FreeCAD.Vector(sw, 0.0, 0.0)))
+
+    return Part.makeCompound(parts) if parts else None
 
 
 def _bbox_overlaps(a: Part.Shape, b: Part.Shape, tol: float = 1.0) -> bool:
@@ -236,7 +292,16 @@ def _wrap_hlr_svg(svg_fragment: str, title: str, stroke_ratio: float = 0.0018) -
 
 
 def _cap_shape_at_z(shape: Part.Shape, z_max: float) -> Part.Shape:
-    """Slice a solid cleanly at z = z_max for plan cut (1200 mm) or cutaway (2000 mm)."""
+    """Slice a solid (or compound of solids) cleanly at z = z_max for plan cut (1200 mm) or cutaway (2000 mm)."""
+    if shape.isNull():
+        return shape
+    if shape.ShapeType == "Compound":
+        kept = []
+        for sub in shape.SubShapes:
+            capped = _cap_shape_at_z(sub, z_max)
+            if not capped.isNull():
+                kept.append(capped)
+        return Part.makeCompound(kept) if kept else Part.Shape()
     bb = shape.BoundBox
     if bb.ZMax <= z_max + 1.0:
         return shape
