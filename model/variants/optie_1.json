@@ -31,7 +31,8 @@
   "Corner pier (owner, 2026-12-03): the top-left corner of the original house becomes a pier; a new 900 opening in the end wall W_left (y 7174-8074) gives a walkway from the kitchen strip to the bay and the storage door. Pier y 8074-8650 is a placeholder size -> structural engineer. Update (owner 2026-12-03): opening widened to y 7174-8400 (1226 clear); the pier is reduced to a column, the corner block 371 x 250 (y 8400-8650).",
   "Open question 4: storage — what happens at its front (side-path door kept?) and towards the kitchen (door kept, or partition partly opened as the dotted line may suggest)?",
   "Open question 5: hall — is the hall wall (x ≈ 3000) kept, replaced by a sliding door, or opened?",
-  "Ground-floor bathroom dropped (owner, 2026-12-03)."
+  "Ground-floor bathroom dropped (owner, 2026-12-03).",
+  "Old shed (owner 2026-12-03, artifact comment: 'make the shed full cabinets, now they seem separate'): the two shelf strips and the larder column are replaced by one continuous L of tall cabinets (kitchen_run_tall, 620 deep, h 2000 under the ~2120 ceiling): rear wall x 4260-6280 and outer wall y 8627-11037, wall to wall. Free floor in front: x ~4260-5660 / the old X_right zone, open to the kitchen. Accepted warning: the rear run's front zone overlaps the outer run at the inner corner of the L (blind corner unit)."
  ],
  "structural_notes": [
   "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230, lintels): no structural work there.",
@@ -404,33 +405,26 @@
    "note": "Parallel to the 1985 rear wall, x -370..3230 (library max 3600) / y 8700-9600: from the outer face of the corner column (end wall) to the garden-side end of the middle pier, i.e. to the outsides of both piers (owner 2026-12-03). Sink and hob kept at the same place. No stools (owner)."
   },
   {
-   "id": "P_strip_1",
-   "type": "shelving",
-   "x": 4720.0,
-   "y": 11447.0,
-   "rotation": 0,
-   "w": 900,
-   "note": "Sketch '|||' strip 1 (pantry cabinets/shelves) on the shed's rear wall, leg part."
-  },
-  {
-   "id": "P_strip_2",
-   "type": "shelving",
-   "x": 5842.5,
-   "y": 11447.0,
-   "rotation": 0,
-   "w": 855,
-   "note": "Sketch '|||' strip 2 on the shed's rear wall, party-wall-side part."
-  },
-  {
-   "id": "P_tall_fridge",
+   "id": "P_cab_rear",
    "type": "kitchen_run_tall",
-   "x": 5960.0,
-   "y": 9927.0,
-   "rotation": 270,
-   "w": 1200,
+   "x": 5270.0,
+   "y": 11347.0,
+   "rotation": 0,
+   "w": 2020,
    "h": 2000,
    "features": [],
-   "note": "Sketch's large rectangle on the shed's party-wall/outer side = tall larder column (the fridge moved to the tall units on the slanted wall, owner 2026-12-03); h 2000 because the old shed ceiling is ~2120."
+   "note": "Shed = one continuous wall of tall cabinets (owner 2026-12-03: 'full cabinets', not separate pieces): along the shed's rear wall, wall to wall (x 4260-6280). h 2000 under the ~2120 shed ceiling."
+  },
+  {
+   "id": "P_cab_outer",
+   "type": "kitchen_run_tall",
+   "x": 5970.0,
+   "y": 9832.0,
+   "rotation": 270,
+   "w": 2410,
+   "h": 2000,
+   "features": [],
+   "note": "Shed = one continuous wall of tall cabinets (owner 2026-12-03): along the shed's outer wall from its street-side wall (y 8627) to the rear run (y 11037), forming an L with it (blind corner). Larder function as before."
   },
   {
    "id": "D_table",
