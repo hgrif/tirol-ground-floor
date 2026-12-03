@@ -1,10 +1,10 @@
 {
  "$schema": "variant.schema.json",
  "name": "optie_2",
- "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run, walk-in pantry, extended hall",
+ "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run, sitting nook in the old shed, extended hall",
  "status": "owner_sketch",
  "source_sketch": "data/schetsen/optie_2.jpg",
- "description": "Owner sketch option II (intent only, no dimensions taken from the photo), updated with the owner's answers of 2026-12-03. The 1985 rear wall W_rear_orig is kept with its two openings and the pier; the kitchen sits in the rear half of the house, the extension strip behind the wall holds the dining corner and leads to the pantry. Living (street side) and kitchen are one open space: no glass wall between them (owner 2026-12-03). The hall is extended alongside the stair (x 3100-4200, y 2825-5160): a fixed glass wall G_hall between it and the living room and a glass door at its garden-side end into the kitchen. Living: L-sofa (3-seat along the end wall + 2.5-seat under the front window), rug and a TV unit (no coffee table, owner 2026-12-03) against the hall wall. Kitchen: a run along the party wall from the stair to the 1985 rear wall (base units, fridge + oven columns, dishwasher + sink), and a 2800 island through the pier perpendicular to the rear wall with the hob across the sink; 2 bar stools on the end-wall side at the garden end of the island. The old shed (R_kast) becomes a walk-in pantry, opened by removing X_right and X_dining_kast. Dining: 8-seat table parallel to the slanted wall, central in the bay, with a plant in the corner. The storage stays closed: the partition moves towards the garden so that the 3-compartment cabinet wall on its kitchen side lines up with the 1985 rear wall; a standard 900 door through the end wall W_left connects the kitchen side of the house to the storage.",
+ "description": "Owner sketch option II (intent only, no dimensions taken from the photo), updated with the owner's answers of 2026-12-03. The 1985 rear wall W_rear_orig is kept with its two openings and the pier; the kitchen sits in the rear half of the house, the extension strip behind the wall holds the dining corner and leads to the pantry. Living (street side) and kitchen are one open space: no glass wall between them (owner 2026-12-03). The hall is extended alongside the stair (x 3100-4200, y 2825-5160): a fixed glass wall G_hall between it and the living room and a glass door at its garden-side end into the kitchen. Living: L-sofa (3-seat along the end wall + 2.5-seat under the front window), rug and a TV unit (no coffee table, owner 2026-12-03) against the hall wall. Kitchen: a run along the party wall from the stair to the 1985 rear wall (base units, fridge + oven columns, dishwasher + sink), and a 2800 island through the pier perpendicular to the rear wall with the hob across the sink; 2 bar stools on the end-wall side at the garden end of the island. The old shed (R_kast) becomes a sitting nook (sofa + armchair, owner 2026-12-03), opened by removing X_right and X_dining_kast. Dining: 8-seat table parallel to the slanted wall, central in the bay, with a plant in the corner. The storage stays closed: the partition moves towards the garden so that the 3-compartment cabinet wall on its kitchen side lines up with the 1985 rear wall; a standard 900 door through the end wall W_left connects the kitchen side of the house to the storage.",
  "assumptions": [
   "All positions computed in code from plan.json wall faces and library sizes, backs 10 mm off faces; the sketch was read for intent only.",
   "1985 rear wall W_rear_orig kept with both openings (x 220-2600, 3230-4830) and the pier x 2600-3230 (owner, 2026-12-03).",
@@ -18,7 +18,7 @@
   "Wet run against the party wall: supply and drain in a pre-wall/plinth, no chases in the party wall; drain via the crawl space to the stack (long run) - to be checked on site.",
   "New end-wall door: standard 900 door (owner), y 6500-7400, leaf opens into the storage, hinges at the partition end.",
   "Cabinet wall (owner: extend it to the garden side, in line with the 1985 rear wall): the storage partition is moved 366 mm towards the garden (kitchen face y 8040) so the 600-deep wardrobe fronts are flush with the 1985 rear wall's garden face (y 8650); the storage grows accordingly. Alternative: keep the partition and use deeper/double-row cabinets. 3 wardrobes of 842 between the slanted wall and W_left.",
-  "Pantry: shelving 400 deep along the shed front wall, outer side wall and rear wall (U open towards the kitchen); 2.12 m ceiling.",
+  "Old shed = sitting nook (owner 2026-12-03, artifact comment): the walk-in pantry shelving is replaced by a 2.5-seat sofa (1900) against the shed's rear wall and an armchair against its outer wall; open towards the dining strip (X_right and X_dining_kast removed); 2.12 m ceiling. The pantry storage is gone: the kitchen keeps its party-wall run, tall units and the storage cabinet wall.",
   "Dining table: dining_table_6 at its max width 2200 for 8 seats, parallel to the slanted wall; moved ~700 towards the street and ~500 towards the party wall to sit more centrally in the dining bay (owner).",
   "The round object in the dining corner is a plant (owner): new library item plant_floor (500x500), in the rear-left corner.",
   "L-sofa closer to the sketch (owner): long leg along the end wall (sofa_3, 2300) + short leg under the front window (sofa_2, 1900), as in Option I; library sizes, no L-sofa item. Accepted warning: the short leg's front zone overlaps the long leg (inner corner of the L). Rug 2000x3000 in front; coffee table removed (owner 2026-12-03).",
@@ -302,8 +302,8 @@
   },
   {
    "id": "R_pantry_o2",
-   "name_en": "Walk-in pantry (old shed)",
-   "zone": "storage",
+   "name_en": "Sitting nook (old shed, open to the dining strip)",
+   "zone": "living",
    "polygon": [
     [
      5180,
@@ -495,31 +495,20 @@
    "note": "Bar stool on the end-wall side at the garden end of the island (behind the 1985 rear wall, as on the sketch), away from the hob."
   },
   {
-   "id": "P_shelf_front",
-   "type": "shelving",
-   "x": 5842.5,
-   "y": 8837.0,
-   "rotation": 180,
-   "w": 855,
-   "note": "Pantry shelving along the shed's front wall (X_kast)."
-  },
-  {
-   "id": "P_shelf_rear",
-   "type": "shelving",
-   "x": 5370.0,
-   "y": 11447.0,
+   "id": "P_sofa",
+   "type": "sofa_2",
+   "x": 5210,
+   "y": 11182,
    "rotation": 0,
-   "w": 1800,
-   "note": "Pantry shelving along the shed's rear wall (X_kast)."
+   "note": "Sitting nook in the old shed (owner 2026-12-03: 'turn the walk-in pantry into a place where we can sit'): 2.5-seat sofa against the shed's rear wall, from its leg end (x 4260), facing the dining strip."
   },
   {
-   "id": "P_shelf_side",
-   "type": "shelving",
-   "x": 6070.0,
-   "y": 10142.0,
+   "id": "P_armchair",
+   "type": "armchair",
+   "x": 5855,
+   "y": 9800.0,
    "rotation": 270,
-   "w": 810,
-   "note": "Pantry shelving along the shed's outer side wall (X_kast); base of the U."
+   "note": "Armchair in the narrow part of the old shed against its outer wall, facing the kitchen side; together with P_sofa the sitting nook."
   },
   {
    "id": "S_cab_1",

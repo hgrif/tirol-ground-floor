@@ -1,6 +1,6 @@
 # check-variant optie_2: OK
 
-**0 errors, 5 warnings, 19 info**
+**0 errors, 6 warnings, 19 info**
 
 ## Geometry validity
 
@@ -16,7 +16,7 @@
 
 ## Walkway widths
 
-- **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living_o2`
+- **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living_o2, R_pantry_o2`
 - **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run_stair, K_run_sink, K_island`
 - **info**: front door -> garden door O_dining_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
 - **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
@@ -42,18 +42,19 @@
 - **warning**: O_end_wall_storage (added) in load-bearing wall W_left: lintel / structural engineer `O_end_wall_storage, W_left`
 - **info**: K_run_stair (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_run_stair, W_party`
 - **info**: K_run_sink (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_run_sink, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): K_run_stair (W_party); K_tall (W_party); K_run_sink (W_party, W_rear_orig); K_wall_cab (W_party, W_rear_orig); K_island (W_rear_orig); P_shelf_front (W_party); S_cab_1 (X_slant); S_cab_3 (W_left); L_sofa_front (W_front, W_left); L_sofa (W_left) `K_run_stair, W_party, K_tall, K_run_sink, W_rear_orig, K_wall_cab, K_island, P_shelf_front, S_cab_1, X_slant, S_cab_3, W_left, L_sofa_front, W_front, L_sofa`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): K_run_stair (W_party); K_tall (W_party); K_run_sink (W_party, W_rear_orig); K_wall_cab (W_party, W_rear_orig); K_island (W_rear_orig); P_sofa (X_rear_dining); S_cab_1 (X_slant); S_cab_3 (W_left); L_sofa_front (W_front, W_left); L_sofa (W_left) `K_run_stair, W_party, K_tall, K_run_sink, W_rear_orig, K_wall_cab, K_island, P_sofa, X_rear_dining, S_cab_1, X_slant, S_cab_3, W_left, L_sofa_front, W_front, L_sofa`
 
 ## Floor build-up / headroom
 
+- **warning**: R_pantry_o2: clear height 2120 mm after +0 mm floor (< 2300 in a living space) `R_pantry_o2`
 - **info**: underfloor heating: system 'milled', +0 mm on the current floor. Milled-in UFH (pipes milled into the existing screed) keeps all floor levels, thresholds and the first riser unchanged.
 - **info**: the level difference between house (ceiling 2.45 m) and extension (2.35 m) must be measured on site (floor levels, not only ceilings) before choosing the build-up.
 - **info**: Bouwbesluit/Bbl clear height for new habitable space is 2600 mm, but for renovating an existing building the 'rechtens verkregen niveau' applies (the existing 2.45 / 2.35 m may stay, not get worse without reason).
 
 ## Metrics
 
-- Room area: 90.9 m2 (dining 33.0, hall 7.0, kitchen 16.9, living 15.1, stair 2.1, storage 15.4, technical 0.3, wc 1.2)
-- Counts: items 22, walls_removed 4, walls_added 4, openings_removed 3, openings_added 4, openings_modified 0, rooms_removed 3, rooms_added 4
+- Room area: 90.9 m2 (dining 33.0, hall 7.0, kitchen 16.9, living 19.2, stair 2.1, storage 11.3, technical 0.3, wc 1.2)
+- Counts: items 21, walls_removed 4, walls_added 4, openings_removed 3, openings_added 4, openings_modified 0, rooms_removed 3, rooms_added 4
 - Counter length: 4820 mm
 - Work triangle: sink-hob 2035 mm, hob-fridge 2277 mm, fridge-sink 1300 mm, sum 5612 mm
 

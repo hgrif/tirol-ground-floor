@@ -220,7 +220,7 @@
   },
   {
    "name": "optie_2",
-   "title": "Option II: island perpendicular to the rear wall, party-wall run, walk-in pantry, extended hall",
+   "title": "Option II: island perpendicular to the rear wall, party-wall run, sitting nook in the old shed, extended hall",
    "sketch": {
     "file": "data/schetsen/optie_2.jpg",
     "crop": [
@@ -269,7 +269,7 @@
     },
     {
      "n": 3,
-     "tag": "Walk-in pantry",
+     "tag": "Sitting nook (old shed)",
      "sketch": [
       1120,
       540
@@ -279,7 +279,7 @@
       0,
       -500
      ],
-     "note": "Old shed with a U of shelves, open along its whole kitchen side (X_right + X_dining_kast removed)."
+     "note": "Owner (2026-12-03): a place to sit instead of the walk-in pantry. 2.5-seat sofa against the shed's rear wall + an armchair against its outer wall, open to the dining strip (X_right + X_dining_kast removed). Ceiling ~2.12 m."
     },
     {
      "n": 4,
@@ -417,22 +417,6 @@
      "note": "Modelled at y 8400–8650 with both openings and the pier; the counter is built through it (pier inside)."
     },
     {
-     "n": "B",
-     "tag": "New glass wall",
-     "sketch": [
-      [
-       440,
-       845
-      ],
-      [
-       995,
-       835
-      ]
-     ],
-     "render": "wall:G_living",
-     "note": "Owner (2026-12-03): the dash-dot line is a glass wall. Modelled end wall to party wall at y 6900–7000, about 1 m in front of the counter for the stools. Door 930 in line with the free part of the rear-wall opening (no door position on the sketch); fixed glass beside it."
-    },
-    {
      "n": "C",
      "tag": "Extended hall: glass wall",
      "sketch": [
@@ -522,7 +506,7 @@
       950
      ],
      "render": "item:S_desk",
-     "note": "Desk 160 × 80 (a common size; the sketch draws it about twice as long as deep), with a chair item instead of the box. On the party wall between the stair and the glass wall."
+     "note": "Desk 160 × 80 (a common size; the sketch draws it about twice as long as deep), with a chair item instead of the box. On the party wall between the stair and the kitchen strip."
     },
     {
      "n": 8,
