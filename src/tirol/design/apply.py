@@ -1,6 +1,6 @@
 """Apply a variant to the base plan: produce a new `Plan` plus placed items and a change log.
 
-    av = apply_variant(load_variant("example_a_open_kitchen"))
+    av = apply_variant(load_variant("optie_1"))
     av.plan            # Plan with walls/openings/rooms changed (same dict shape as plan.json)
     av.items           # PlacedItem: library spec + shapely footprint + clearance zones
     av.removed_walls   # base wall dicts that were removed (for highlighting)

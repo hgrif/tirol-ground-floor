@@ -23,7 +23,7 @@ Turn an owner sketch or redesign idea into a data-driven variant (`model/variant
 1. **Read intent from sketches, never dimensions.** Every wall/room coordinate comes from `model/plan.json` and every item size from `src/tirol/design/library.py`. Record any conflicting sketch numbers in `assumptions` and `docs/measurements.md`, never in the variant geometry.
 2. **Never edit `model/plan.json` for a design idea.** Express changes as removals/additions in `model/variants/<name>.json` (`name` must match filename).
 3. **Compute item placements in code** against wall faces (`centre = face_point + inward_normal * (depth/2 + 10)`). Use `encloses` only when intentionally building around an existing wall/pier (e.g. the 1985 rear-wall pier `x 2600..3230`), keeping sinks/hobs off the enclosed section.
-4. **Preserve `example_*` boundaries:** only worked examples use `status: "example"` (and `"EXAMPLE"` in the title). Owner designs use `status: "owner_sketch"` or `"draft"`.
+4. **Status:** owner designs use `status: "owner_sketch"` or `"draft"`. `status: "example"` (with `"EXAMPLE"` in the title) is reserved for illustrations that are not the owner's design.
 
 ## Steps
 
