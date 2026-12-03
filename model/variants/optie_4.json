@@ -15,7 +15,7 @@
   "Front room (open question, owner 2026-12-03 still to answer): zone 'study' with a desk under the front window is a NEUTRAL placeholder for 'desk, low cabinet, couch or playroom'.",
   "Footprint: the Funda-based drawing 'Tirol 104 nieuw - optie 4.png' (red lines) shows a bigger extension, and the sketch's garden outline also looks deeper than the current dining strip. NOT modelled: the owner keeps the extension rear glazing in all options (owner_sketches.md §2). To confirm for option IV.",
   "Rooms: R_kitchen_dining is split at x = 650 into R_kitchen (kitchen bay, zone kitchen_dining) and R_living_ext (dining strip, zone living); ceilings 2350 inherited.",
-  "Island aisle set to 1215 (1200 guidance + margin) and island shifted 150 towards the garden so its street-end clearance clears the end of W_left.",
+  "Island (owner 2026-12-03, artifact comment): moved to the place of the end wall, which gets an opening O_endwall_wide from line A (y 5160) to the corner pier (y 8400-8650). Rule: island parallel to the run at a 1215 aisle (1200 guidance + margin), centred at y 7244 so its garden-end clearance stays off the corner pier; it spans the end-wall line (x ~ -910..+100).",
   "Open question 9 (owner, still open): the front room - desk, low cabinet, couch or kids' playroom?",
   "Open question: shed - X_right removed for open cabinets (as modelled), or kept closed?",
   "Open question: are the dining-strip garden doors moved/replaced (the sofa stands in front of them), and where does the TV go?",
@@ -23,16 +23,16 @@
   "Open question (§6.3): under-stair cupboard kept (modelled as kept)?",
   "Open question (§6.1): hall wall with the living-room door kept as it is?",
   "Line A (owner 2026-12-03): indicative line from the shrunk storage to the garden end of the stair, y 5160 (W_stair). Storage partition X_berging_kitchen_new at y 5043-5160; storage ~4.7 m2. Storage door O_berging_kitchen_new at its east end (x -1460..-665).",
-  "Kitchen run: K_tall (1200) starts 40 mm past the new partition, then K_run 3000 (dishwasher, sink at 1000, hob at 2250) to y ~9350. Hob moved from the island to the run (ASSUMPTION) because the island cannot move towards the street: run 620 + aisle 1200 + island 1000 needs ~2.8 m and the strip beside the end wall is only ~2.0-2.6 m wide.",
+  "Kitchen run: K_tall (1200) starts 40 mm past the new partition, then K_run 3000 (dishwasher, sink at 1000, hob at 2250) to y ~9350. Hob kept in the run (ASSUMPTION; it was moved there when the island could not follow, and could go back onto the island now that the island stands opposite the run).",
   "L-sofa (2800 x 1700) in the rear half of the original house on the party-wall side (x 2350-5150, y 6550-8250), back towards the merged rear-wall opening; TV unit L_tv on line A (y 5170-5590) facing it. Route along the end-wall side ~2.1 m. The extension strip garden doors O_dining_doors stay a door pair.",
   "Hall partition W_entree with its door kept (§6.1 open). Storage kept as storage (no items modelled in it)."
  ],
  "structural_notes": [
   "Pier x 2600-3230 in the 1985 rear wall W_rear_orig REMOVED (owner): it carries the facade above (1st/2nd floor) and possibly floor edges; the two lintels become one ~4.6 m opening -> steel beam with bearings on the wall stubs / end wall / party wall (or new posts), temporary propping. STRUCTURAL ENGINEER (roadmap step 4). Measure the pier and stubs on site first (M30-M33).",
   "Shed wall X_right (tagged load-bearing exterior extension wall, in line with the party wall) removed for the shed cabinets: it supports the extension / old shed roof edge -> engineer to confirm, probably a beam or post.",
-  "Garden door pair O_dining_doors modelled as fixed glazing behind the sofa: any change of the extension glazing needs a check of the lintel/frames of the ~1995 extension.",
   "Kitchen run, tall column and island are fixed to the floor: keep them out of the underfloor-heating loops; the island needs power + extractor only (hob), no drain.",
-  "Wall cabinets on the slanted wall X_slant (load-bearing for the roof): fixings to suit its unknown inner leaf."
+  "Wall cabinets on the slanted wall X_slant (load-bearing for the roof): fixings to suit its unknown inner leaf.",
+  "End wall W_left (load-bearing gable of the end-of-terrace house) opened over 3240 mm (O_endwall_wide, y 5160-8400) for the island; only the corner pier (x -371..0, y 8400-8650) remains, also carrying the merged 1985 rear-wall beam. Frame/beam, bearings, foundations, temporary propping: STRUCTURAL ENGINEER."
  ],
  "walls_remove": [
   "X_right",
@@ -92,6 +92,17 @@
     "hinge": "end"
    },
    "note": "Storage door to the kitchen at the east end of the shrunk storage's partition, clear of the tall units that now start at the partition (795 frame, as before)."
+  },
+  {
+   "id": "O_endwall_wide",
+   "wall": "W_left",
+   "kind": "opening",
+   "y_range": [
+    5160,
+    8400
+   ],
+   "height": 2300,
+   "note": "Owner 2026-12-03 (artifact comment): opening in the end wall from line A (y 5160, garden end of the stair / shrunk storage) to the corner pier, which stays (x -371..0, y 8400-8650, where the end wall meets the 1985 rear wall). 3240 clear; the island stands across it. End wall is load-bearing: STRUCTURAL ENGINEER."
   }
  ],
  "openings_modify": [],
@@ -355,26 +366,36 @@
   {
    "id": "K_island",
    "type": "kitchen_island",
-   "x": -939.7,
-   "y": 10457.9,
+   "x": -409.4,
+   "y": 7244.0,
    "rotation": 279.43,
    "w": 2000,
    "features": [],
-   "note": "Island between the run and the living area [owner]. Cannot follow the run towards the street: the end wall W_left (to y 8650) leaves only ~2.0-2.6 m beside the run, so it stays just past the end wall, opposite the garden end of the run. Prep/serving counter, stools on the living side."
+   "note": "Island between the run and the living area [owner], parallel to the run at a 1215 aisle. Owner 2026-12-03 (artifact comment): the island moves to where the end wall was - the end wall W_left is opened from line A (y 5160) to the corner pier (y 8400-8650), so the island stands across the end-wall line, as on the sketch. Prep/serving counter (hob stays in the run), stools on the living side.",
+   "room": "R_kitchen",
+   "encloses": [
+    "W_left"
+   ]
   },
   {
    "id": "K_stool_1",
    "type": "bar_stool",
-   "x": -323.0,
-   "y": 11016.6,
-   "rotation": 279.43
+   "x": 207.3,
+   "y": 7802.7,
+   "rotation": 279.43,
+   "encloses": [
+    "W_left"
+   ]
   },
   {
    "id": "K_stool_2",
    "type": "bar_stool",
-   "x": -175.5,
-   "y": 10128.7,
-   "rotation": 279.43
+   "x": 354.8,
+   "y": 6914.8,
+   "rotation": 279.43,
+   "encloses": [
+    "W_left"
+   ]
   },
   {
    "id": "D_table",
