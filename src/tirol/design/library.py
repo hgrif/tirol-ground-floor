@@ -140,6 +140,25 @@ _ITEMS = [
 ]
 # fmt: on
 
+# --- appended for optie_3 owner feedback (2026-12-03) ------------------------------------------------------------
+# fmt: off
+_ITEMS += [
+    _i("kitchen_counter_through_wall", "Custom counter built through the 1985 rear wall (600 + wall + 400)",
+       "kitchen", 4000, 1250, 900, clearance={"front": 1200, "back": 900}, resizable=True, min_w=1200,
+       max_w=6000, counter=True, wet=True, drain=True,
+       note="Owner option III: 600 deep working side (garden), the 250 wall band (openings filled, pier enclosed) "
+            "and a 400 deep counter on the house side. Front = 600 working side; back = 400 side (stools). "
+            "Custom joinery; list the rear wall in `encloses`."),
+    _i("desk_160x80", "Desk 160x80 (top only; place a chair as a separate item)", "study", 1600, 800, 750,
+       clearance={"front": 900}, resizable=True, min_w=1200, max_w=2000,
+       note="Common desk size 160x80 (also 120/140/180 x 80). Front = sitting side."),
+    _i("bike_parking", "Bicycle parking place, one bike (1800 long, 600 handlebar)", "storage", 1800, 600, 1100,
+       clearance={"front": 900}, resizable=True, min_w=1600, max_w=2000,
+       note="One bike along local x; front = the side you stand on to wheel it in/out. Bikes side by side: "
+            "one item per bike at 600 c/c."),
+]
+# fmt: on
+
 LIBRARY: dict[str, LibraryItem] = {it.key: it for it in _ITEMS}
 
 
