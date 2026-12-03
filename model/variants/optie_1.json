@@ -101,6 +101,10 @@
     -665
    ],
    "height": 2300,
+   "swing": {
+    "into": "right",
+    "hinge": "end"
+   },
    "note": "Storage door to the kitchen, moved to the east end of the reduced partition, clear of the tall-unit column on the slanted wall (795 frame, as before)."
   },
   {
@@ -124,6 +128,10 @@
     3065
    ],
    "height": 2300,
+   "swing": {
+    "into": "right",
+    "hinge": "start"
+   },
    "note": "Glass door in the middle, as on the sketch (930 frame)."
   },
   {
@@ -158,6 +166,10 @@
     3985
    ],
    "height": 2300,
+   "swing": {
+    "into": "right",
+    "hinge": "end"
+   },
    "note": "Hall door moved to the hall's garden-side wall (W_entree segment y 2755-2825), centred between x 3100 and 4200; same 670 width as the current door (owner 2026-12-03)."
   }
  ],
