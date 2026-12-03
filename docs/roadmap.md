@@ -13,7 +13,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I–III done, IV waiting | `model/variants/` (optie_1–3 + 3 examples), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `model/derived/variants/` |
 | 4 | Structural engineer questions | ⬜ not started | — |
 | 5 | Style profile + furnishing + visualisation | ⬜ not started | — |
-| 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | ⬜ not started | — |
+| 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | 🟡 CAD pipeline ready (`tirol cad` / `tirol render-all`) | `docs/tools/cad.md`, `src/tirol/cad/`, `scripts/cad/build_freecad.py` |
 
 ## 0. Foundation — done
 - uv project, `tirol` CLI (validate / rooms / export / render), tests, Blender 5.3 pipeline (`scripts/blender/run.py`).

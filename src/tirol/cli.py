@@ -6,9 +6,11 @@ Measurements:  apply-measurements [--csv PATH] [--dry-run] [--force]
                measurement-template [--force]
 Variants:      variants                      list model/variants/*.json
                check-variant <name>          apply + validate + design checks -> report (exit 1 on errors)
-               render-variant <name>         check + geometry.json + plan.png (model/derived/variants/<name>/)
+               render-variant <name>         check + geometry.json + <name>.dxf + plan.png (model/derived/variants/<name>/)
                variant-all                   render-variant for every variant
                variant-schema                write model/variants/variant.schema.json
+CAD & All:     cad [options]                 LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM (.FCStd/.step/.ifc/SVG) in parallel
+               render-all [options]          Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
 """
 
 from __future__ import annotations
@@ -60,11 +62,16 @@ def run_variant(name: str, render_outputs: bool) -> bool:
     out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text(text + "\n")
     if render_outputs:
+        from tirol.cad.dxf import export_variant_dxf
         from tirol.design.render_plan import render_variant_plan
 
         geo = export_variant_geometry(av)
+        dxf = export_variant_dxf(av)
         png = render_variant_plan(av, report)
-        print(f"render: {geo.relative_to(ROOT)}, {png.relative_to(ROOT)}, {(out / 'report.md').relative_to(ROOT)}")
+        print(
+            f"render: {geo.relative_to(ROOT)}, {dxf.relative_to(ROOT)}, {png.relative_to(ROOT)}, "
+            f"{(out / 'report.md').relative_to(ROOT)}"
+        )
     return report.ok
 
 
@@ -90,6 +97,12 @@ def main() -> None:
 
         build_all()
         return
+    if cmd in ("cad", "render-all"):
+        from tirol.cad.parallel import ALL_BACKENDS, CAD_BACKENDS
+        from tirol.cad.parallel import main as parallel_main
+
+        rc = parallel_main(args[1:], default_backends=CAD_BACKENDS if cmd == "cad" else ALL_BACKENDS)
+        raise SystemExit(rc)
     from tirol.design.apply import VARIANTS_DIR, list_variants
 
     if cmd == "variants":
