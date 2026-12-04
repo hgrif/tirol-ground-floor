@@ -108,6 +108,29 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
     **glass door from the hall into the kitchen** at its garden-side end **[owner]**.
   - The **cabinet wall is extended towards the garden, in line with the 1985 rear wall** **[owner]**; modelled by moving the
     storage partition ~370 mm towards the garden (to confirm vs deeper cabinets).
+- **Sketch-pad review of `optie_2`, 2026-12-04** **[owner]** (9 circled notes; the loops only mark *where*, all sizes
+  computed from `plan.json` + library):
+  1. *"Should be 1 L couch (fix this for other variants as well)"*: one L sofa `L_sofa` (library `sofa_l`, legs 950)
+     replaces `L_sofa_front` (sofa_2) + `L_sofa` (sofa_3), same outline as in Option I (along the front facade x 10–1910
+     and the end wall y 10–3260).
+  2. *"This door should be a wall (there's a door on the garden side)"*: the hall door to the living room
+     `O_living_hall` (hall wall `W_entree_o2`, y 1450–2120) is closed into wall; the extended hall reaches the house
+     through its glass door `O_hall_glass_door` at the garden-side end.
+  3. *"Delete these boxes"*: both plants in the dining bay (`V_plant_bay`, `D_plant`) removed.
+  4. *"Fill the gap with the wall"*: the first cabinet of the storage cabinet wall `S_cab_1` is widened (842 → 953) so its
+     front corner touches the slanted wall `X_slant`; the end panel is scribed to the 9.4° angle on site (`encloses`).
+  5. *"Extend the island a bit like this"*: island `K_island` 400 longer at its street end (2800 → 3200, y 6620–9820);
+     the hob stays at y ~7720 across the sink; aisles unchanged (1210).
+  6. *"This cabinet should be taller"*: the stair-end unit of the party-wall run `K_run_stair` is a tall unit (2200), so
+     tall units run from the stair to the dishwasher.
+  7. *"Add a window that almost stretches the length of the full wall"*: NEW window `O_nook_window` in the old shed's
+     garden-facing side wall (`X_kast` segment x 4110–4260, ~550 wide, sill 800, top 2000) → **structural engineer**.
+  8. *"Just have 1 couch (at the left side) and a small table or cabinet or a plant"*: the sitting nook keeps only the
+     sofa `P_sofa` (left end of the shed's rear wall); the armchair is replaced by a low sideboard `P_sideboard` against
+     the outer wall in the narrow part. *(Reading of "left side" = the existing sofa position, to confirm.)*
+  9. *"Cabinets seem to be taller than the wall"*: the cabinets are lower than the ceiling (tall units 2200, wardrobes
+     2010 vs 2450/2350); the bird's-eye/angle renders cut the walls at 2.0 m, so taller units stuck out above the cut.
+     Cut-away height raised to 2.25 m in the Blender builder (all variants).
 
 ### Option III
 - Long **peninsula counter** from the shed westwards, 2 stools on the house side; **the pier is inside the counter**
