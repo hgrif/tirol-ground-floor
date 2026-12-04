@@ -1007,7 +1007,8 @@
    "swing": {
     "into": "right",
     "hinge": "end"
-   }
+   },
+   "leaf": "closed"
   },
   {
    "id": "O_endwall_wide",
