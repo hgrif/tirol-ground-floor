@@ -109,3 +109,47 @@ def test_workers_skip_export_and_auto_threads(run):
     )
     assert cmd_explicit[cmd_explicit.index("--threads") + 1] == "4"
     assert cmd_explicit[cmd_explicit.index("--resolution") + 1] == "1280x854"
+
+
+def test_tall_cabinet_seam_offsets(monkeypatch):
+    import types
+
+    for name in ("bmesh", "bpy", "mathutils"):
+        stub = types.ModuleType(name)
+        if name == "mathutils":
+            stub.Euler = stub.Matrix = stub.Vector = object
+        monkeypatch.setitem(sys.modules, name, stub)
+    spec = importlib.util.spec_from_file_location("blender_furniture", ROOT / "scripts/blender/furniture.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    # optie_3 K_shed_tall: 350 larder + 600 stacked oven/combi + 600 fridge
+    seams = mod._tall_cabinet_seam_offsets(
+        1.55,
+        [
+            {"role": "fridge", "offset": 1250.0},
+            {"role": "oven", "offset": 650.0},
+            {"role": "oven_compact", "offset": 650.0},
+        ],
+    )
+    assert seams == pytest.approx([0.35, 0.95])
+
+    # optie_3 S_shed_cab_rear: 600 freezer + 150 pull-out
+    assert mod._tall_cabinet_seam_offsets(0.75, [{"role": "freezer", "offset": 300.0}]) == pytest.approx([0.60])
+
+    # optie_2 K_shed_tall: 1430 (2 equal doors) + 600 freezer
+    assert mod._tall_cabinet_seam_offsets(2.03, [{"role": "freezer", "offset": 1730.0}]) == pytest.approx([0.715, 1.43])
+
+    # optie_1 K_tall_col: 4 x 600
+    assert mod._tall_cabinet_seam_offsets(
+        2.40,
+        [
+            {"role": "freezer", "offset": 300.0},
+            {"role": "oven", "offset": 900.0},
+            {"role": "oven_compact", "offset": 900.0},
+            {"role": "fridge", "offset": 1500.0},
+        ],
+    ) == pytest.approx([0.60, 1.20, 1.80])
+
+    # No appliance features: equal ~600 mm modules
+    assert mod._tall_cabinet_seam_offsets(1.80, []) == pytest.approx([0.60, 1.20])
