@@ -586,6 +586,58 @@
     950
    ],
    "lens": 20
+  },
+  "backroom_to_street": {
+   "location": [
+    1300,
+    8150,
+    1550
+   ],
+   "target": [
+    1800,
+    0,
+    1050
+   ],
+   "lens": 20
+  },
+  "front_to_garden": {
+   "location": [
+    2300,
+    550,
+    1550
+   ],
+   "target": [
+    2300,
+    11800,
+    1150
+   ],
+   "lens": 18
+  },
+  "entrance_to_stairs": {
+   "location": [
+    4600,
+    300,
+    1600
+   ],
+   "target": [
+    4750,
+    4000,
+    1350
+   ],
+   "lens": 18
+  },
+  "stairs_side": {
+   "location": [
+    1300,
+    3900,
+    1550
+   ],
+   "target": [
+    4740,
+    4000,
+    1300
+   ],
+   "lens": 20
   }
  }
 }

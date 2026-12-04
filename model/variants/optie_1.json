@@ -544,16 +544,16 @@
  "cameras": {
   "living_to_kitchen": {
    "location": [
-    2800,
-    5200,
+    2600,
+    4600,
     1550
    ],
    "target": [
-    -400,
-    10800,
+    2300,
+    11000,
     1050
    ],
-   "lens": 20
+   "lens": 22
   },
   "kitchen_to_dining": {
    "location": [
@@ -591,6 +591,58 @@
     1100,
     1500,
     950
+   ],
+   "lens": 20
+  },
+  "backroom_to_street": {
+   "location": [
+    2600,
+    7500,
+    1550
+   ],
+   "target": [
+    2000,
+    0,
+    1050
+   ],
+   "lens": 20
+  },
+  "front_to_garden": {
+   "location": [
+    2300,
+    1700,
+    1550
+   ],
+   "target": [
+    2500,
+    11800,
+    1150
+   ],
+   "lens": 18
+  },
+  "entrance_to_stairs": {
+   "location": [
+    4600,
+    300,
+    1600
+   ],
+   "target": [
+    4750,
+    4000,
+    1350
+   ],
+   "lens": 18
+  },
+  "stairs_side": {
+   "location": [
+    800,
+    3950,
+    1550
+   ],
+   "target": [
+    4740,
+    3950,
+    1250
    ],
    "lens": 20
   }

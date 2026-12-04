@@ -113,6 +113,8 @@ def parse_args() -> argparse.Namespace:
                    help="export pixel-aligned clay, depth and Freestyle edge passes per eye-level camera")  # fmt: skip
     p.add_argument("--renders-subdir", default="renders",
                    help="subdirectory inside --out for rendered PNGs (default: renders)")  # fmt: skip
+    p.add_argument("--only", default=None,
+                   help="comma-separated shot names to render (e.g. eye/stairs_side,birdseye); default: all")  # fmt: skip
     return p.parse_args(argv)
 
 
@@ -1468,6 +1470,7 @@ def render_all(
     styled: bool = False,
     renders_subdir: str = "renders",
     export_passes: bool = False,
+    only: set[str] | None = None,
 ) -> list[Path]:
     s = bpy.context.scene
     rdir = out / renders_subdir
@@ -1499,10 +1502,12 @@ def render_all(
             (k, (1440, 1080), "WallsCutaway", False, orbit_label_z, False) for k in cams if k.startswith("angles/")
         ]
         angles_dir = rdir / "angles"
-        if angles_dir.is_dir():  # drop views of an earlier run with a different --angles
+        if angles_dir.is_dir() and not only:  # drop views of an earlier run with a different --angles
             for old in angles_dir.glob("*.png"):
                 old.unlink()
         angles_dir.mkdir(exist_ok=True)
+    if only:  # quick iteration on a few cameras: skip the other shots (and don't wipe angles/)
+        shots = [sh for sh in shots if sh[0] in only or sh[0].split("/")[-1] in only]
     files = []
     wall_sets = ["Walls", "WallsPlanCut", "WallsCutaway"]
     for key, (rx, ry), wall_set, ceilings, label_z, show_ext in shots:
@@ -1612,6 +1617,7 @@ def main() -> None:
             styled=style is not None,
             renders_subdir=args.renders_subdir,
             export_passes=args.passes,
+            only={x.strip() for x in args.only.split(",") if x.strip()} if args.only else None,
         )
     bpy.context.preferences.filepaths.save_version = 0  # no .blend1 backups
     bpy.ops.wm.save_as_mainfile(filepath=str(blend), compress=True)
