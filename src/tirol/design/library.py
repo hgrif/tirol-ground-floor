@@ -255,9 +255,9 @@ def is_person(key: str) -> bool:
 _ITEMS_SLATS = [
     _i("slat_screen", "Slatted screen (vertical fins) standing on a counter", "living", 1600, 150, 1400, z0=900,
        resizable=True, min_w=400, max_w=4000,
-       note="Owner reference photo 2026-12-04: vertical painted fins ~40 wide x 150 deep at ~100 c/c, from the "
+       note="Owner reference photo 2026-12-04: vertical painted fins ~30 wide x 150 deep at ~130 c/c (opened up from 40 @ 100, owner 2026-12-04), from the "
             "worktop (z0 = counter height 900) up to the opening head / ceiling. See-through divider, not a wall. "
-            "Optional `slat_pitch` / `slat_w` on the item (mm)."),
+            "Fin size/pitch: SLAT_W / SLAT_PITCH in scripts/blender."),
 ]
 # fmt: on
 _ITEMS.extend(_ITEMS_SLATS)
