@@ -71,6 +71,11 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
   garden doors behind the sofa, bigger footprint as in `Tirol 104 nieuw - optie 4.png`.
   **Paused (2026-12-04, owner):** no further work on option IV and no re-renders of `optie_4` (Blender, styled,
   CAD, compare sheets) until the owner asks; existing renders stay as they are.
+- Living-room sub-variant `optie_1_living` (2026-12-04, owner: "living room always feels small; lots of couch for 5"): optie_1 with only
+  the living furniture changed: 3000 x 2000 L-sofa on the end wall in the 4.2 m-wide middle (y 3.1–6.1) instead of the 2.57 m front
+  alcove, TV unit under the open stair against the party wall (~3.8 m viewing distance; screen at y ~4.6 m where the soffit is
+  > 1.6 m — check in 3D/on site), built-in window bench 2540 x 450, rug 2.5 x 3.5, armchair dropped. 0 errors; no living-room
+  findings. 2D only (no Blender render yet).
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
   stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.
