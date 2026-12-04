@@ -10,7 +10,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 0 | Project setup, conversions, knowledge base, current-situation model | ✅ done | `main` |
 | 1 | Site measurements (tape measure, optional iPhone LiDAR) | 🟡 in progress (M01, M04–M08 applied 2026-12-03) | `docs/measurement_plan.md` (M01–M108), A4 sheets in `docs/measurement_sheets/`, `model/measurements.csv` → `uv run tirol apply-measurements`; tracker `docs/validation_todo.md` |
 | 2 | Extension (1995) drawings → `plan.json` | ✅ done (v0.2) | `docs/knowledge/extension_documents.md`, `src/tirol/extension_drawing.py`; open items in `docs/validation_todo.md` |
-| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I–III done, IV waiting | `model/variants/` (optie_1–3), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `derived/` |
+| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I–III done, IV paused (2026-12-04) | `model/variants/` (optie_1–3), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `derived/` |
 | 4 | Structural engineer questions | ⬜ not started | — |
 | 5 | Style profile + furnishing + visualisation | ✅ Phase 1 & 2 done (`tirol_main` owner profile + real front/rear exteriors rendered across optie_1–4) | `src/tirol/style/`, `model/styles/tirol_main.json`, `data/inspiratie/`, `data/tuin/`, `docs/style_workflow.md`, `derived/_compare/tirol_main*.png` |
 | 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | 🟡 CAD pipeline ready (`tirol cad` / `tirol render-all`) | `docs/tools/cad.md`, `src/tirol/cad/`, `scripts/cad/build_freecad.py` |
@@ -67,6 +67,8 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
   (one ~4.6 m opening) and the **old shed holds tall cabinets** (shed wall `X_right` removed) — both → structural engineer.
   0 errors, 4 structural warnings. Still open: use of the front room (desk / low cabinet / couch / playroom), TV position,
   garden doors behind the sofa, bigger footprint as in `Tirol 104 nieuw - optie 4.png`.
+  **Paused (2026-12-04, owner):** no further work on option IV and no re-renders of `optie_4` (Blender, styled,
+  CAD, compare sheets) until the owner asks; existing renders stay as they are.
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
   stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.
