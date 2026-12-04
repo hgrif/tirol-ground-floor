@@ -32,7 +32,8 @@
   "OPEN QUESTION: ground-floor bathroom (budgeted) is not on this sketch - dropped for option II?",
   "Owner 2026-12-04 (sketch pad 'Cabinets seem to be taller than the wall'): the cut-away height in bird's-eye/angle renders was raised to 2.25 m (Blender builder, all variants). Subsequently, dining cabinets S_cab_1..3 were raised to full 2350 mm ceiling height (custom/scribed joinery under the 2350 mm extension ceiling).",
   "Shed cabinet height (owner 2026-12-04): both shed cabinets (K_shed_tall, S_shed_cab_rear) extend to full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery under the 2120 shed ceiling, accepting the < 50 mm ceiling-margin warning). The 230 mm vertical step between the 2350 extension ceiling and 2120 shed ceiling along x 5200 / y 10820 naturally houses/boxes in the overhead steel beam above the cabinet fronts (exact beam depth to confirm with the structural engineer).",
-  "Front low cabinet (owner 2026-12-04, options II and III): L_bench is a built-in low bench cabinet with drawers (library item bench_cabinet, 2540 x 500 x 450) you can sit on, x 20-2560 between the end wall and the WC wall (the sketch's outline past x 2573 is read as intent: the WC wall stops it). The play zone (L_play_mat, 2200 x 1150) fills the free floor between the cabinet and the chaise foot (y 510-1700); the living rug moved 350 towards the garden. No radiators (underfloor heating), so nothing under the window clashes."
+  "Front low cabinet (owner 2026-12-04, options II and III): L_bench is a built-in low bench cabinet with drawers (library item bench_cabinet, 2540 x 500 x 450) you can sit on, x 20-2560 between the end wall and the WC wall (the sketch's outline past x 2573 is read as intent: the WC wall stops it). The play zone (L_play_mat, 2200 x 1150) fills the free floor between the cabinet and the chaise foot (y 510-1700); the living rug moved 350 towards the garden. No radiators (underfloor heating), so nothing under the window clashes.",
+  "Site measurements 2026-12-04 (M52, M69-M72): end-wall face x -371 -> -380 and the old shed X_kast shifted (east x 6280 -> 6240, back y 11657 -> 11647, rear-leg west x 4260 -> 4200); shed lining/room coordinates in this variant shifted with it (lining inner faces x 6090, y 11497, x 4350). Older coordinates quoted in the text above are pre-measurement."
  ],
  "structural_notes": [
   "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230 and lintels unchanged): no structural work there.",
@@ -100,7 +101,7 @@
      7923
     ],
     [
-     -371,
+     -380,
      7923
     ]
    ],
@@ -137,19 +138,19 @@
    "name": "Internal insulation lining of the old shed (150 mm: 100 PIR + 32 battens + 18 MDF)",
    "path": [
     [
-     4260,
+     4200,
      10820
     ],
     [
-     4260,
-     11657
+     4200,
+     11647
     ],
     [
-     6280,
-     11657
+     6240,
+     11647
     ],
     [
-     6280,
+     6240,
      8627
     ],
     [
@@ -305,11 +306,11 @@
      8040
     ],
     [
-     -371,
+     -380,
      8040
     ],
     [
-     -371,
+     -380,
      8650
     ],
     [
@@ -351,7 +352,7 @@
    "id": "R_pantry_o2",
    "name_en": "Recessed cabinet wall (insulated old shed)",
    "zone": "kitchen",
-   "ceiling_height": 2120,
+   "ceiling_height": 2130,
    "polygon": [
     [
      5200,
@@ -366,19 +367,19 @@
      8777
     ],
     [
-     6130,
+     6090,
      8777
     ],
     [
-     6130,
-     11507
+     6090,
+     11497
     ],
     [
-     4410,
-     11507
+     4350,
+     11497
     ],
     [
-     4410,
+     4350,
      10820
     ],
     [
@@ -423,11 +424,11 @@
      2466
     ],
     [
-     -371,
+     -380,
      2466
     ],
     [
-     -371,
+     -380,
      7923
     ],
     [

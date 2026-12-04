@@ -8,13 +8,13 @@
 
 ## Items in rooms
 
-- **warning**: K_shed_tall (kitchen_run_tall) top at 2120 mm is built to the 2120 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_shed_tall, R_kast`
-- **warning**: S_shed_cab_rear (wardrobe) top at 2120 mm is built to the 2120 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_shed_cab_rear, R_kast`
+- **warning**: K_shed_tall (kitchen_run_tall) top at 2120 mm is built to the 2130 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_shed_tall, R_kast`
+- **warning**: S_shed_cab_rear (wardrobe) top at 2120 mm is built to the 2130 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_shed_cab_rear, R_kast`
 - **info**: K_tall_col (kitchen_run_tall) is built around X_berging_kitchen_new on purpose (0.031 m2 of wall inside it) `K_tall_col, X_berging_kitchen_new`
 
 ## Clearance zones
 
-- **warning**: K_island (kitchen_island): back clearance (1000 mm) 27% blocked by W_left, W_rear_orig `K_island, W_left, W_rear_orig`
+- **warning**: K_island (kitchen_island): back clearance (1000 mm) 28% blocked by W_left, W_rear_orig `K_island, W_left, W_rear_orig`
 
 ## Walkway widths
 
@@ -57,14 +57,14 @@
 
 ## Floor build-up / headroom
 
-- **warning**: R_kast: clear height 2120 mm after +0 mm floor (< 2300 in a living space) `R_kast`
+- **warning**: R_kast: clear height 2130 mm after +0 mm floor (< 2300 in a living space) `R_kast`
 - **info**: underfloor heating: system 'milled', +0 mm on the current floor. Milled-in UFH (pipes milled into the existing screed) keeps all floor levels, thresholds and the first riser unchanged.
 - **info**: the level difference between house (ceiling 2.45 m) and extension (2.35 m) must be measured on site (floor levels, not only ceilings) before choosing the build-up.
 - **info**: Bouwbesluit/Bbl clear height for new habitable space is 2600 mm, but for renovating an existing building the 'rechtens verkregen niveau' applies (the existing 2.45 / 2.35 m may stay, not get worse without reason).
 
 ## Metrics
 
-- Room area: 89.7 m2 (dining 13.2, hall 4.5, kitchen 31.4, living 28.1, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
+- Room area: 89.6 m2 (dining 13.2, hall 4.5, kitchen 31.3, living 28.1, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
 - Counts: items 14, walls_removed 4, walls_added 6, openings_removed 4, openings_added 6, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3600 mm
 - Work triangle: sink-hob 1300 mm, hob-fridge 3885 mm, fridge-sink 2605 mm, sum 7790 mm
@@ -89,4 +89,4 @@ Soil stack (W_shaft centre) at (2836.5, 1080.0)
 |---|---|---|---:|---:|
 | R_toilet | wc | 940 x 1120 | 1.05 | 630 |
 
-- Clear height after floor build-up: R_living 2450, R_hall 2450, R_toilet 2450, R_meterkast 2450, R_stair 2450, R_storage 2350, R_kast 2120, R_kitchen 2350, R_kitchen_strip 2450, R_dining 2350
+- Clear height after floor build-up: R_living 2450, R_hall 2450, R_toilet 2450, R_meterkast 2450, R_stair 2450, R_storage 2350, R_kast 2130, R_kitchen 2350, R_kitchen_strip 2450, R_dining 2350

@@ -11,8 +11,8 @@
 - **warning**: S_cab_1 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_1, R_dining_o2`
 - **warning**: S_cab_2 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_2, R_dining_o2`
 - **warning**: S_cab_3 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_3, R_dining_o2`
-- **warning**: K_shed_tall (kitchen_run_tall) top at 2120 mm is built to the 2120 mm ceiling of R_pantry_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_shed_tall, R_pantry_o2`
-- **warning**: S_shed_cab_rear (wardrobe) top at 2120 mm is built to the 2120 mm ceiling of R_pantry_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_shed_cab_rear, R_pantry_o2`
+- **warning**: K_shed_tall (kitchen_run_tall) top at 2120 mm is built to the 2130 mm ceiling of R_pantry_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_shed_tall, R_pantry_o2`
+- **warning**: S_shed_cab_rear (wardrobe) top at 2120 mm is built to the 2130 mm ceiling of R_pantry_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_shed_cab_rear, R_pantry_o2`
 - **info**: K_island (kitchen_island) is built around W_rear_orig on purpose (0.157 m2 of wall inside it) `K_island, W_rear_orig`
 - **info**: S_cab_1 (wardrobe) is built around X_slant on purpose (0.030 m2 of wall inside it) `S_cab_1, X_slant`
 
@@ -61,14 +61,14 @@
 
 ## Floor build-up / headroom
 
-- **warning**: R_pantry_o2: clear height 2120 mm after +0 mm floor (< 2300 in a living space) `R_pantry_o2`
+- **warning**: R_pantry_o2: clear height 2130 mm after +0 mm floor (< 2300 in a living space) `R_pantry_o2`
 - **info**: underfloor heating: system 'milled', +0 mm on the current floor. Milled-in UFH (pipes milled into the existing screed) keeps all floor levels, thresholds and the first riser unchanged.
 - **info**: the level difference between house (ceiling 2.45 m) and extension (2.35 m) must be measured on site (floor levels, not only ceilings) before choosing the build-up.
 - **info**: Bouwbesluit/Bbl clear height for new habitable space is 2600 mm, but for renovating an existing building the 'rechtens verkregen niveau' applies (the existing 2.45 / 2.35 m may stay, not get worse without reason).
 
 ## Metrics
 
-- Room area: 89.8 m2 (dining 33.0, hall 7.0, kitchen 19.9, living 15.1, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
+- Room area: 89.7 m2 (dining 33.0, hall 7.0, kitchen 19.8, living 15.1, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
 - Counts: items 24, walls_removed 4, walls_added 6, openings_removed 3, openings_added 2, openings_modified 1, rooms_removed 3, rooms_added 4
 - Counter length: 5220 mm
 - Work triangle: sink-hob 2021 mm, hob-fridge 2608 mm, fridge-sink 1600 mm, sum 6229 mm
@@ -95,4 +95,4 @@ Soil stack (W_shaft centre) at (2836.5, 1080.0)
 |---|---|---|---:|---:|
 | R_toilet | wc | 940 x 1120 | 1.05 | 630 |
 
-- Clear height after floor build-up: R_hall 2450, R_toilet 2450, R_meterkast 2450, R_stair 2450, R_storage 2350, R_living_o2 2450, R_kitchen_o2 2450, R_dining_o2 2350, R_pantry_o2 2120
+- Clear height after floor build-up: R_hall 2450, R_toilet 2450, R_meterkast 2450, R_stair 2450, R_storage 2350, R_living_o2 2450, R_kitchen_o2 2450, R_dining_o2 2350, R_pantry_o2 2130

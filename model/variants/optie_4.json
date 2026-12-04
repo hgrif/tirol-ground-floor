@@ -25,7 +25,8 @@
   "Line A (owner 2026-12-03): indicative line from the shrunk storage to the garden end of the stair, y 5160 (W_stair). Storage partition X_berging_kitchen_new at y 5043-5160; storage ~4.7 m2. Storage door O_berging_kitchen_new at its east end (x -1460..-665), drawn closed in 3D (leaf: closed, owner 2026-12-04).",
   "Kitchen run: K_tall (1200) starts 40 mm past the new partition, then K_run 3000 (dishwasher, sink at 1000, hob at 2250) to y ~9350. Hob kept in the run (ASSUMPTION; it was moved there when the island could not follow, and could go back onto the island now that the island stands opposite the run).",
   "L-sofa (owner sketch pad 2026-12-04, Sketch 2): library sofa_l 1630 x 1930 (legs 950) in the extension strip, main run 120 off the garden wall X_rear_dining (x 2300-3930), long leg x 2980-3930 from y 8770. The owner drew it longer (from y ~7000, across the 1985 rear wall) and with its back on the party-wall/shed line: not possible across the wall line, and it would block the shed cabinets - see the L_sofa note. TV unit L_tv on the living face of the kept end-wall section (x 0, y 6575-8375); rug L_rug in front of the sofa. The rear half of the house (R_living_back) is now an open sitting/play area between the front room, kitchen and sofa.",
-  "Hall partition W_entree with its door kept (§6.1 open). Storage kept as storage (no items modelled in it)."
+  "Hall partition W_entree with its door kept (§6.1 open). Storage kept as storage (no items modelled in it).",
+  "Site measurements 2026-12-04 (M52, M69-M72): end-wall face x -371 -> -380 and the old shed X_kast shifted (east x 6280 -> 6240, back y 11657 -> 11647, rear-leg west x 4260 -> 4200); shed lining/room coordinates in this variant shifted with it (lining inner faces x 6090, y 11497, x 4350). Older coordinates quoted in the text above are pre-measurement."
  ],
  "structural_notes": [
   "Pier x 2600-3230 in the 1985 rear wall W_rear_orig REMOVED (owner): it carries the facade above (1st/2nd floor) and possibly floor edges; the two lintels become one ~4.6 m opening -> steel beam with bearings on the wall stubs / end wall / party wall (or new posts), temporary propping. STRUCTURAL ENGINEER (roadmap step 4). Measure the pier and stubs on site first (M30-M33).",
@@ -49,7 +50,7 @@
      5043
     ],
     [
-     -371,
+     -380,
      5043
     ]
    ],
@@ -140,11 +141,11 @@
    "ceiling_height": 2350,
    "polygon": [
     [
-     -371,
+     -380,
      8650
     ],
     [
-     -371,
+     -380,
      5160
     ],
     [
@@ -281,11 +282,11 @@
      2466
     ],
     [
-     -371,
+     -380,
      2466
     ],
     [
-     -371,
+     -380,
      5043
     ],
     [
@@ -312,19 +313,19 @@
      8627
     ],
     [
-     6280,
+     6240,
      8627
     ],
     [
-     6280,
-     11657
+     6240,
+     11647
     ],
     [
-     4260,
-     11657
+     4200,
+     11647
     ],
     [
-     4260,
+     4200,
      10820
     ],
     [
@@ -613,24 +614,24 @@
   {
    "id": "P_cab_outer",
    "type": "kitchen_run_tall",
-   "x": 5970.0,
-   "y": 9832.0,
+   "x": 5930.0,
+   "y": 9827.0,
    "rotation": 270,
-   "w": 2410,
+   "w": 2400,
    "h": 2000,
    "features": [],
-   "note": "Owner sketch pad 2026-12-04 (Sketch 3, 'cabinets like this, similar to other options'): one continuous wall of tall cabinets as in optie_1 - along the shed's outer wall (x 6280) from its street-side wall (y 8627) to the rear run (y 11037). h 2000 under the ~2120 shed ceiling. Replaces the 2150 wardrobe run P_cabinets."
+   "note": "Owner sketch pad 2026-12-04 (Sketch 3, 'cabinets like this, similar to other options'): one continuous wall of tall cabinets as in optie_1 - along the shed's outer wall (x 6240, measured 2026-12-04) from its street-side wall (y 8627) to the rear run (y 11027). h 2000 under the ~2120 shed ceiling. Replaces the 2150 wardrobe run P_cabinets."
   },
   {
    "id": "P_cab_rear",
    "type": "kitchen_run_tall",
-   "x": 5270.0,
-   "y": 11347.0,
+   "x": 5220.0,
+   "y": 11337.0,
    "rotation": 0,
-   "w": 2020,
+   "w": 2040,
    "h": 2000,
    "features": [],
-   "note": "Owner sketch pad 2026-12-04 (Sketch 3): the L's second leg along the shed's rear wall, wall to wall (x 4260-6280), as in optie_1; reachable because X_dining_kast is removed. Blind corner with P_cab_outer."
+   "note": "Owner sketch pad 2026-12-04 (Sketch 3): the L's second leg along the shed's rear wall, wall to wall (x 4200-6240, measured 2026-12-04), as in optie_1; reachable because X_dining_kast is removed. Blind corner with P_cab_outer."
   }
  ],
  "camera": {
