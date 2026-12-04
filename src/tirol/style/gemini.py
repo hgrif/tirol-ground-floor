@@ -2,9 +2,11 @@
 
 Inputs per shot (see docs/style_workflow.md §5):
   1. the Layer-1 styled Blender render `views/<style>/eye/<cam>.png`  (geometry lock)
-  2. the prompt `_work/passes/<style>/<cam>/prompt.txt`, or one built with `build_mood_prompt()`
+  2. a prompt built fresh with `build_mood_prompt(geometry.json, style, cam)` (so prompt wording changes apply
+     without re-running Blender; `_work/passes/.../prompt.txt` is not used)
   3. the style's reference board (rear-facing -> kitchen_dining, front-facing -> living_play)
-  4. the real site exterior photos for that camera direction
+  4. material samples: the texture of every style material with an `ai_prompt` (e.g. the Versailles floor panel)
+  5. the real site exterior photos for that camera direction
 Output: `views/<style>/mood/<cam>_mood.png` (the web viewer pairs it with `eye/<cam>.png`).
 
 Budget guard: every paid call is appended to a JSONL ledger (`.tirol/gemini_spend.jsonl` in the *main*
@@ -160,12 +162,17 @@ class MoodJob:
     prompt: str
     prompt_source: str
     references: list[Path]
+    samples: list[tuple[str, Path]]  # (material name, texture image)
     exterior: list[Path]
     out_mood: Path
 
     @property
     def n_images(self) -> int:
-        return 1 + len(self.references) + len(self.exterior)
+        return 1 + len(self.references) + len(self.samples) + len(self.exterior)
+
+    @property
+    def images(self) -> list[Path]:
+        return [self.base_render, *self.references, *(p for _, p in self.samples), *self.exterior]
 
 
 def reference_boards(style: StyleProfile, camera: str, root: Path = ROOT) -> list[Path]:
@@ -189,12 +196,13 @@ def plan_job(variant: str, camera: str, style_name: str = "tirol_main", root: Pa
             f"no styled base render {base.relative_to(root)} — run "
             f"`uv run python scripts/blender/run.py --variant {variant} --style {style_name} --only {camera}` first"
         )
-    prompt_file = out.passes_dir(style_name) / camera / "prompt.txt"
-    if prompt_file.is_file():
-        prompt, src = prompt_file.read_text(), str(prompt_file.relative_to(root))
-    else:
-        geo = json.loads(out.geometry.read_text())
-        prompt, src = build_mood_prompt(geo, style, camera), "build_mood_prompt(geometry.json)"
+    geo = json.loads(out.geometry.read_text())
+    prompt, src = build_mood_prompt(geo, style, camera), "build_mood_prompt(geometry.json)"
+    samples = [
+        (k.replace("_", " "), root / m.texture)
+        for k, m in style.materials.items()
+        if m.ai_prompt and m.texture and (root / m.texture).is_file()
+    ]
     mood_dir = vdir / "mood"
     return MoodJob(
         variant=variant,
@@ -204,31 +212,36 @@ def plan_job(variant: str, camera: str, style_name: str = "tirol_main", root: Pa
         prompt=prompt,
         prompt_source=src,
         references=reference_boards(style, camera, root),
+        samples=samples,
         exterior=camera_exterior_photos(style, camera, root),
         out_mood=mood_dir / f"{camera}_mood.png",
     )
 
 
 def full_instruction(job: MoodJob) -> str:
-    n_ref = len(job.references)
     lines = [
         "Re-render image 1 as a photorealistic interior photograph.",
         (
             "Image 1 is the exact 3D render of the design: keep its camera, perspective, framing, walls, openings, "
-            "structural elements and every furniture position and proportion exactly as they are."
+            "structural elements and every furniture position and proportion exactly as they are. Do not add "
+            "furniture or objects that are not in image 1."
         ),
     ]
-    if n_ref:
+    i = 2
+    for ref in job.references:
         lines.append(
-            f"Image{'s' if n_ref > 1 else ''} 2{f'-{1 + n_ref}' if n_ref > 1 else ''}: style reference "
-            "board — use only for materials, colours, styling and atmosphere, never for layout."
+            f"Image {i} ({ref.stem}): style reference board — only for colours, styling and atmosphere, "
+            "never for layout or furniture."
         )
-    if job.exterior:
-        first = 2 + n_ref
+        i += 1
+    for name, _ in job.samples:
+        lines.append(f"Image {i}: exact {name} material sample — reproduce this pattern and scale faithfully.")
+        i += 1
+    for ext in job.exterior:
         lines.append(
-            f"Images {first}-{first + len(job.exterior) - 1}: real photos of the site exterior — use only "
-            "for what is visible through the windows."
+            f"Image {i} ({ext.stem}): real photo of the site exterior — only for the view through the windows."
         )
+        i += 1
     lines.append("Output one image with the same aspect ratio as image 1, no text or watermarks.\n")
     return "\n".join(lines) + "\n" + job.prompt
 
@@ -256,7 +269,7 @@ class BudgetExceeded(RuntimeError):
     pass
 
 
-def generate(job: MoodJob, model: str = "flash", image_size: str = "1K", *, budget: float | None = None) -> dict:
+def generate(job: MoodJob, model: str = "pro", image_size: str = "2K", *, budget: float | None = None) -> dict:
     """One paid Gemini call. Checks the budget first, always records usage in the ledger."""
     from google import genai
     from google.genai import types
@@ -273,7 +286,7 @@ def generate(job: MoodJob, model: str = "flash", image_size: str = "1K", *, budg
         raise BudgetExceeded(f"budget: spent €{spent:.2f} + estimate €{est:.2f} > cap €{cap:.2f}")
 
     parts: list = [instruction]
-    for p in [job.base_render, *job.references, *job.exterior]:
+    for p in job.images:
         parts.append(types.Part.from_bytes(data=_image_bytes(p), mime_type="image/jpeg"))
 
     client = genai.Client(api_key=key)
@@ -348,8 +361,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("variant", nargs="?", help="variant name, e.g. optie_1")
     ap.add_argument("--cam", default=",".join(HERO_CAMERAS), help="comma-separated cameras (default: hero shots)")
     ap.add_argument("--style", default="tirol_main")
-    ap.add_argument("--model", choices=sorted(MODELS), default="flash", help="flash = Nano Banana 2, pro = Pro")
-    ap.add_argument("--size", choices=IMAGE_SIZES, default="1K", help="output image size")
+    ap.add_argument("--model", choices=sorted(MODELS), default="pro", help="pro = Nano Banana Pro (default), flash")
+    ap.add_argument("--size", choices=IMAGE_SIZES, default="2K", help="output image size (default 2K)")
     ap.add_argument("--max-images", type=int, default=DEFAULT_MAX_IMAGES, help="refuse runs with more paid calls")
     ap.add_argument("--yes", action="store_true", help="actually call the paid API")
     ap.add_argument("--spend", action="store_true", help="show the spend ledger and exit")
@@ -371,7 +384,7 @@ def main(argv: list[str]) -> int:
         total += est
         print(
             f"{j.variant}/{j.camera}: base {j.base_render.relative_to(ROOT)}, prompt from {j.prompt_source}, "
-            f"{len(j.references)} ref board(s), {len(j.exterior)} site photo(s) -> est. €{est:.3f}"
+            f"{len(j.references)} ref board(s), {len(j.samples)} material sample(s), {len(j.exterior)} site photo(s) -> est. €{est:.3f}"
         )
     print(
         f"model {MODELS[a.model].model_id} @ {a.size}: est. €{total:.2f} for {len(jobs)} image(s); "

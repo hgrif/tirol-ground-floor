@@ -93,9 +93,9 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --angles 0 
   - Prompt: `derived/<name>/_work/passes/<style>/<cam>/prompt.txt`
   - Style reference collages (`tirol_main`): `data/converted/inspiratie/tirol_main/ref_kitchen_dining.png` (rear/kitchen/dining) or `ref_living_play.png` (living/front)
   - Actual site exterior photos: `data/converted/tuin/{back_2,back}.png` (rear-facing) or `front.png` (front-facing)
-- **Generator**: `uv run tirol mood <name> [--cam a,b] [--model flash|pro] [--size 1K|2K]` (dry run; `--yes` = paid
-  Gemini call, refused above the `GEMINI_BUDGET_EUR` cap, default €20; `tirol mood --spend` = ledger). Default to
-  `flash`; use `pro` only for keepers or when the user asks. Never pass `--yes` without the user's go-ahead.
+- **Generator**: `uv run tirol mood <name> [--cam a,b] [--size 1K|2K]` (dry run; `--yes` = paid
+  Gemini call, refused above the `GEMINI_BUDGET_EUR` cap, default €20; `tirol mood --spend` = ledger). Default is
+  Pro 2K (owner choice); use `--model flash` only when the user asks. Never pass `--yes` without the user's go-ahead.
 - **Outputs**: save `derived/<name>/views/<style>/mood/<cam>_mood.png` (only that; no compare strip).
 - **Cross-variant sheets & web viewer**:
   - Update `derived/_compare/<style>.png` and `derived/_compare/<style>_mood.png` with `tirol.style.mood.compose_variant_grid(...)`.

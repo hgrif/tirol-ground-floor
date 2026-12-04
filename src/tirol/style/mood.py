@@ -96,8 +96,17 @@ def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str =
         "",
         "STRICT GEOMETRY LOCK (do NOT change the base Blender render geometry):",
         f"- Keep exact camera perspective, wall positions, {rear_wall_lock}{glass_wall_lock}, ceiling heights (2.45 m house / 2.35 m extension), door/window openings, slanted left extension wall, faceted rear garden glazing, and exact furniture positions and proportions.",
+        (
+            "- Do NOT add, remove or move furniture: show only the items visible in the base render, in the same places;"
+            " keep plain plastered walls plain (no extra windows, doors or glazing)."
+        ),
+        *[
+            f"- {k.replace('_', ' ').upper()} (binding): {m.ai_prompt}."
+            for k, m in style.materials.items()
+            if m.ai_prompt
+        ],
         f"- Rooms in layout: {rooms}.",
-        f"- Key placed items: {item_summary}.",
+        f"- Items in the plan (only those already visible in the base render may appear): {item_summary}.",
         "",
         f"STYLE DIRECTION ({style.title}):",
         style.ai_prompt_style or style.description,

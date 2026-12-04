@@ -78,6 +78,8 @@ class MaterialSpec(_Strict):
     texture: str | None = None  # image_tile: repo-relative image of one tile (square)
     tile_size_mm: float | None = Field(default=None, gt=0.0)  # image_tile: real-world edge length of that tile
     note: str = ""
+    # Layer-2 AI mood: binding wording for this material; with `texture` the image is attached as a sample
+    ai_prompt: str | None = None
 
     @field_validator("color")
     @classmethod
