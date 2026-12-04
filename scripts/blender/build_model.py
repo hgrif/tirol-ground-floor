@@ -375,7 +375,7 @@ def _add_opening_frame(o: dict, coll, frame_mat, glass_mat) -> None:
 
 
 def _add_door_frame(o: dict, coll, frame_mat) -> None:
-    """Build sleek dark-bronze jambs + head around an open interior glass-wall doorway (keeps sightline clear)."""
+    """Build slim off-white jambs + head around an open interior glass-wall doorway (keeps sightline clear)."""
     z0, z1 = o["z0"] * MM, o["z1"] * MM
     cx, cy = o["center"][0] * MM, o["center"][1] * MM
     length = o["length"] * MM
