@@ -22,7 +22,7 @@
   "Open question: bigger footprint as in 'Tirol 104 nieuw - optie 4.png'?",
   "Open question (§6.3): under-stair cupboard kept (modelled as kept)?",
   "Open question (§6.1): hall wall with the living-room door kept as it is?",
-  "Line A (owner 2026-12-03): indicative line from the shrunk storage to the garden end of the stair, y 5160 (W_stair). Storage partition X_berging_kitchen_new at y 5043-5160; storage ~4.7 m2. Storage door O_berging_kitchen_new at its east end (x -1460..-665).",
+  "Line A (owner 2026-12-03): indicative line from the shrunk storage to the garden end of the stair, y 5160 (W_stair). Storage partition X_berging_kitchen_new at y 5043-5160; storage ~4.7 m2. Storage door O_berging_kitchen_new at its east end (x -1460..-665), drawn closed in 3D (leaf: closed, owner 2026-12-04).",
   "Kitchen run: K_tall (1200) starts 40 mm past the new partition, then K_run 3000 (dishwasher, sink at 1000, hob at 2250) to y ~9350. Hob kept in the run (ASSUMPTION; it was moved there when the island could not follow, and could go back onto the island now that the island stands opposite the run).",
   "L-sofa (owner sketch pad 2026-12-04, Sketch 2): library sofa_l 1630 x 1930 (legs 950) in the extension strip, main run 120 off the garden wall X_rear_dining (x 2300-3930), long leg x 2980-3930 from y 8770. The owner drew it longer (from y ~7000, across the 1985 rear wall) and with its back on the party-wall/shed line: not possible across the wall line, and it would block the shed cabinets - see the L_sofa note. TV unit L_tv on the living face of the kept end-wall section (x 0, y 6575-8375); rug L_rug in front of the sofa. The rear half of the house (R_living_back) is now an open sitting/play area between the front room, kitchen and sofa.",
   "Hall partition W_entree with its door kept (§6.1 open). Storage kept as storage (no items modelled in it)."
@@ -113,7 +113,8 @@
     "into": "right",
     "hinge": "end"
    },
-   "note": "Storage door to the kitchen at the east end of the shrunk storage's partition, clear of the tall units that now start at the partition (795 frame, as before)."
+   "leaf": "closed",
+   "note": "Storage door to the kitchen at the east end of the shrunk storage's partition, clear of the tall units that now start at the partition (795 frame, as before). Drawn closed in 3D (owner 2026-12-04)."
   },
   {
    "id": "O_endwall_wide",

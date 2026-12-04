@@ -1018,7 +1018,8 @@
    "swing": {
     "into": "right",
     "hinge": "end"
-   }
+   },
+   "leaf": "closed"
   },
   {
    "id": "O_glass_l",
@@ -1091,7 +1092,8 @@
    "swing": {
     "into": "right",
     "hinge": "end"
-   }
+   },
+   "leaf": "glass"
   }
  ],
  "fixtures": [

@@ -81,7 +81,10 @@ class OpeningSpec(_Strict):
     height: float = 2300
     sill: float = 0
     swing: Swing | None = None
-    leaf: Literal["closed"] | None = None  # "closed": draw a solid door leaf in the opening (3D)
+    # "closed": solid interior door leaf + frame + lever handles;
+    # "glass": glass door leaf in slim frame + vertical pull handles (even in a solid wall);
+    # "cabinet": flush full-height cabinet-style door panel matching adjacent wardrobe fronts
+    leaf: Literal["closed", "glass", "cabinet"] | None = None
     confidence: str = "design"
     note: str = ""
 
@@ -105,7 +108,8 @@ class OpeningModify(_Strict):
     height: float | None = None
     sill: float | None = None
     swing: Swing | None = None
-    leaf: Literal["closed"] | None = None
+    # "closed" | "glass" | "cabinet" (see OpeningSpec.leaf)
+    leaf: Literal["closed", "glass", "cabinet"] | None = None
     note: str | None = None
 
 
