@@ -229,8 +229,8 @@ def test_island_enclosing_pier_is_info():
     r = run(items=[{**PIER_ISLAND, "encloses": ["W_rear_orig"]}])
     assert r.ok, r.to_text()
     assert has(r, "items", "info", "island", "W_rear_orig", text="built around")
-    # only the pier (630 x 250) counts as wall inside it, not the openings beside it
-    assert any("0.157 m2" in f.message for f in r.findings if "built around" in f.message)
+    # only the pier (630 x 265, M29 2026-12-04) counts as wall inside it, not the openings beside it
+    assert any("0.167 m2" in f.message for f in r.findings if "built around" in f.message)
     # the openings next to the pier are floor for its clearances
     assert not has(r, "clearances", "warning", "island")
 

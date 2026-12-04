@@ -155,6 +155,11 @@ def test_idempotent(raw):
 
 
 def test_traceability_and_confidence(raw):
+    # start W_party from its pre-site state: the live plan may already carry site readings on it (M27/M29 2026-12-04)
+    w0 = next(w for w in raw["walls"] if w["id"] == "W_party")
+    w0["confidence"] = w0.pop("confidence_before_site", w0["confidence"])
+    w0.pop("measured_by", None)
+    w0["source"] = w0["source"].split(" | site:")[0]
     res = apply(raw, rows(M24=5185, M25=5195))
     party = next(w for w in res.raw["walls"] if w["id"] == "W_party")
     assert party["measured_by"] == {"M24": "2027-03-14", "M25": "2027-03-14"}

@@ -12,7 +12,7 @@
 - **warning**: S_shed_cab_rear (kitchen_run_tall) top at 2120 mm is built to the 2130 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_shed_cab_rear, R_kast`
 - **warning**: C_strip_w (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `C_strip_w, R_dining`
 - **warning**: C_strip_e (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `C_strip_e, R_dining`
-- **info**: K_counter (kitchen_counter_through_wall) is built around W_rear_orig on purpose (0.247 m2 of wall inside it) `K_counter, W_rear_orig`
+- **info**: K_counter (kitchen_counter_through_wall) is built around W_rear_orig on purpose (0.262 m2 of wall inside it) `K_counter, W_rear_orig`
 - **info**: K_slats (slat_screen) is built around W_rear_orig on purpose (0.000 m2 of wall inside it) `K_slats, W_rear_orig`
 
 ## Walkway widths
@@ -27,7 +27,7 @@
 ## Kitchen
 
 - **info**: kitchen programme complete: sink K_counter, hob K_counter, dishwasher K_counter, fridge K_shed_tall, freezer S_shed_cab_rear, oven K_shed_tall, oven_compact K_shed_tall
-- **info**: work triangle OK: sink-hob 1200, hob-fridge 2208, fridge-sink 1231, sum 4638 mm `K_counter, K_shed_tall`
+- **info**: work triangle OK: sink-hob 1200, hob-fridge 2214, fridge-sink 1242, sum 4656 mm `K_counter, K_shed_tall`
 
 ## Sanitary
 
@@ -64,7 +64,7 @@
 - Room area: 90.0 m2 (dining 23.1, hall 17.2, kitchen 20.1, living 26.1, stair 2.1, technical 0.3, wc 1.1)
 - Counts: items 26, walls_removed 5, walls_added 8, openings_removed 4, openings_added 4, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3600 mm
-- Work triangle: sink-hob 1200 mm, hob-fridge 2208 mm, fridge-sink 1231 mm, sum 4638 mm
+- Work triangle: sink-hob 1200 mm, hob-fridge 2214 mm, fridge-sink 1242 mm, sum 4656 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|

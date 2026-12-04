@@ -26,7 +26,7 @@
   "Kitchen run: K_tall (1200) starts 40 mm past the new partition, then K_run 3000 (dishwasher, sink at 1000, hob at 2250) to y ~9350. Hob kept in the run (ASSUMPTION; it was moved there when the island could not follow, and could go back onto the island now that the island stands opposite the run).",
   "L-sofa (owner sketch pad 2026-12-04, Sketch 2): library sofa_l 1630 x 1930 (legs 950) in the extension strip, main run 120 off the garden wall X_rear_dining (x 2300-3930), long leg x 2980-3930 from y 8770. The owner drew it longer (from y ~7000, across the 1985 rear wall) and with its back on the party-wall/shed line: not possible across the wall line, and it would block the shed cabinets - see the L_sofa note. TV unit L_tv on the living face of the kept end-wall section (x 0, y 6575-8375); rug L_rug in front of the sofa. The rear half of the house (R_living_back) is now an open sitting/play area between the front room, kitchen and sofa.",
   "Hall partition W_entree with its door kept (§6.1 open). Storage kept as storage (no items modelled in it).",
-  "Site measurements 2026-12-04 (M52, M69-M72): end-wall face x -371 -> -380 and the old shed X_kast shifted (east x 6280 -> 6240, back y 11657 -> 11647, rear-leg west x 4260 -> 4200); shed lining/room coordinates in this variant shifted with it (lining inner faces x 6090, y 11497, x 4350). Older coordinates quoted in the text above are pre-measurement."
+  "Site measurements 2026-12-04 (M52, M69-M72): end-wall face x -371 -> -380 and the old shed X_kast shifted (east x 6280 -> 6240, back y 11657 -> 11647, rear-leg west x 4260 -> 4200); shed lining/room coordinates in this variant shifted with it (lining inner faces x 6090, y 11497, x 4350). Older coordinates quoted in the text above are pre-measurement. M29 (2026-12-04): 1985 rear wall 265 thick, so the dining strip's rear wall and the whole shed (walls, lining, pillar, cabinets) moved +15 mm in y."
  ],
  "structural_notes": [
   "Pier x 2600-3230 in the 1985 rear wall W_rear_orig REMOVED (owner): it carries the facade above (1st/2nd floor) and possibly floor edges; the two lintels become one ~4.6 m opening -> steel beam with bearings on the wall stubs / end wall / party wall (or new posts), temporary propping. STRUCTURAL ENGINEER (roadmap step 4). Measure the pier and stubs on site first (M30-M33).",
@@ -142,7 +142,7 @@
    "polygon": [
     [
      -380,
-     8650
+     8665
     ],
     [
      -380,
@@ -174,11 +174,11 @@
     ],
     [
      650,
-     10820
+     10835
     ],
     [
      650,
-     8650
+     8665
     ]
    ]
   },
@@ -190,19 +190,19 @@
    "polygon": [
     [
      650,
-     8650
+     8665
     ],
     [
      5180,
-     8650
+     8665
     ],
     [
      5180,
-     10820
+     10835
     ],
     [
      650,
-     10820
+     10835
     ]
    ]
   },
@@ -302,35 +302,35 @@
    "polygon": [
     [
      5180,
-     8650
+     8665
     ],
     [
      5405,
-     8650
+     8665
     ],
     [
      5405,
-     8627
+     8642
     ],
     [
      6240,
-     8627
+     8642
     ],
     [
      6240,
-     11647
+     11662
     ],
     [
      4200,
-     11647
+     11662
     ],
     [
      4200,
-     10820
+     10835
     ],
     [
      5180,
-     10820
+     10835
     ]
    ]
   },
@@ -615,7 +615,7 @@
    "id": "P_cab_outer",
    "type": "kitchen_run_tall",
    "x": 5930.0,
-   "y": 9827.0,
+   "y": 9842.0,
    "rotation": 270,
    "w": 2400,
    "h": 2000,
@@ -626,7 +626,7 @@
    "id": "P_cab_rear",
    "type": "kitchen_run_tall",
    "x": 5220.0,
-   "y": 11337.0,
+   "y": 11352.0,
    "rotation": 0,
    "w": 2040,
    "h": 2000,
