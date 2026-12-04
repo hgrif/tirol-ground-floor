@@ -246,3 +246,41 @@ def test_cupboard_high_prio_measurements(raw):
     ((rid, v, m),) = res.checks
     assert rid == "M112" and v == 1150 and m == pytest.approx(5405 - 4260)
     assert validate(Plan(res.raw)) == []
+
+
+def test_measure_sheets_fill_recorded_values_and_notes(tmp_path, raw):
+    import matplotlib.pyplot as plt
+
+    from tirol.measure_sheet import build_pages, read_recorded
+
+    csv_file = tmp_path / "measurements.csv"
+    csv_file.write_text(
+        "id,description,value_mm,measured_on,note\n"
+        "M01,front offset,2415,2026-12-03,\n"
+        "M02,storage width,,,NOT MEASURED outside.\n"
+        "M08,hall depth,2755,2026-12-03,125 mm deeper; re-check.\n"
+        "N01,free note,,,ignore on sheets\n"
+    )
+    recorded = read_recorded(csv_file)
+    assert set(recorded) == {"M01", "M02", "M08"}
+    assert recorded["M01"].is_measured and not recorded["M01"].needs_attention
+    assert not recorded["M02"].is_measured and recorded["M02"].needs_attention
+    assert recorded["M08"].is_measured and recorded["M08"].needs_attention
+
+    pages = build_pages(raw, recorded=recorded)
+    by_name = dict(pages)
+    try:
+        ov_texts = [t.get_text() for t in by_name["overview"].texts]
+        assert any("2/" in s and "measured" in s for s in ov_texts)
+
+        z1_texts = [t.get_text() for t in by_name["Z1"].texts]
+        assert "2415" in z1_texts
+        assert "✓ 2026-12-03" in z1_texts
+        assert any("NOT MEASURED outside." in s for s in z1_texts)
+
+        z2_texts = [t.get_text() for t in by_name["Z2"].texts]
+        assert "2755" in z2_texts
+        assert any("re-check." in s for s in z2_texts)
+    finally:
+        for _, fig in pages:
+            plt.close(fig)
