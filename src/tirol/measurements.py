@@ -37,7 +37,7 @@ ZONES = {
     "Z1": "Street side (outside, front-left)",
     "Z2": "Hall, front door, WC & meter-cupboard doors",
     "Z3": "Living room & stair",
-    "Z4": "Dining zone & rear cupboard (+ one garden reading)",
+    "Z4": "Dining zone & rear cupboard (+ garden readings)",
     "Z5": "Kitchen (faceted rear glazing)",
     "Z6": "Storage (berging) & slanted wall",
 }
@@ -1480,8 +1480,8 @@ def build_specs() -> list[Spec]:
         DT,
     )
     coord(
-        "B",
-        "Cupboard door position.",
+        "A",
+        "HIGH PRIO (shed opening): cupboard door position along X_right (needed if widening the doorway instead of demolishing the corner).",
         [
             Reading(
                 "M65",
@@ -1494,8 +1494,8 @@ def build_specs() -> list[Spec]:
         "O_kast_door:y_range.0",
     )
     coord(
-        "B",
-        "Cupboard door width.",
+        "A",
+        "HIGH PRIO (shed opening): cupboard door width.",
         [
             Reading(
                 "M66",
@@ -1510,29 +1510,30 @@ def build_specs() -> list[Spec]:
         "O_kast_door:y_range.1",
     )
     coord(
-        "B",
-        "Cupboard door height.",
+        "A",
+        "HIGH PRIO (shed opening): cupboard door height and lintel clearance.",
         [
             Reading(
                 "M67",
                 "Z4",
                 "Cupboard door opening height",
-                lambda r: [pt((g(r, XR) - 100, sum(g(r, "O_kast_door:y_range")) / 2))],
-                tip=TIP_HEAD,
+                lambda r: [pt((g(r, XR) - 100, _y_open(r, "O_kast_door", 0) + 250))],
+                tip=TIP_HEAD + " Note whether a lintel/beam is visible above the frame and which way the door swings.",
             )
         ],
         "O_kast_door:height",
     )
     coord(
-        "B",
-        "Wall between dining and cupboard (former shed wall).",
+        "A",
+        "HIGH PRIO (structural/thermal): confirms whether X_right is a 1995 load-bearing cavity wall (~300–360 mm) or thin masonry.",
         [
             Reading(
                 "M68",
                 "Z4",
-                "Dining/cupboard wall thickness at the cupboard door reveal",
+                "Dining/cupboard wall thickness (X_right) at the cupboard door reveal",
                 lambda r: [pt((g(r, XR) + g(r, XRT) / 2, _y_open(r, "O_kast_door", 0) - 120))],
-                tip=TIP_REVEAL,
+                tip=TIP_REVEAL
+                + " Crucial: 1995 drawing shows ~360 mm cavity wall. Note wall material/hollow feel in N02.",
             )
         ],
         XRT,
@@ -1540,7 +1541,7 @@ def build_specs() -> list[Spec]:
     )
     coord(
         "A",
-        "Cupboard leg along the neighbour side (remainder of the 1985 shed).",
+        "HIGH PRIO (shed opening): main leg width along neighbour side — fixes usable space after ~100–150 mm interior insulation.",
         [
             Reading(
                 "M69",
@@ -1555,7 +1556,7 @@ def build_specs() -> list[Spec]:
     )
     coord(
         "A",
-        "Cupboard depth (1985 shed rear wall).",
+        "HIGH PRIO (shed opening): full cupboard depth to neighbour 106's shed wall; with M55 + M71 derives X_dining_kast thickness.",
         [
             Reading(
                 "M70",
@@ -1570,17 +1571,16 @@ def build_specs() -> list[Spec]:
     )
     coord(
         "A",
-        "Depth of the cupboard leg behind the dining room (Funda missed it; ~0.69 m?). With M55 + M70 this gives the "
-        "thickness of the dining/cupboard partition.",
+        "HIGH PRIO (blocker for Options II/III): 1995 drawing suggests ~430 mm vs 687 mm modelled — decides if a 950 mm sofa fits after insulation. With M55 + M70 derives X_dining_kast thickness.",
         [
             Reading(
                 "M71",
                 "Z4",
-                "Cupboard leg behind the dining room: depth from its front wall (dining side) to the rear wall",
+                "Cupboard leg behind the dining room: depth from its front wall (X_dining_kast) to the rear wall (X_kast)",
                 lambda r: [dim((4700, g(r, KY) + g(r, KT)), (4700, g(r, CY)))],
                 base=[(1, CY), (-1, KY)],
                 sign=-1,
-                tip="Thickness of the partition = M70 + front − M71 − dining depth; a negative/odd result means a misread.",
+                tip="X_dining_kast thickness = M70 + front − M71 − dining depth (M55); 1995 drawing shows cavity wall (~300–360 mm) and ~430 mm leg depth.",
             )
         ],
         KT,
@@ -1588,7 +1588,7 @@ def build_specs() -> list[Spec]:
     )
     coord(
         "A",
-        "Left end of the cupboard leg.",
+        "HIGH PRIO (shed opening): full rear-leg length along X_kast (sofa width + insulation clearance) and left outer wall position.",
         [
             Reading(
                 "M72",
@@ -1603,9 +1603,18 @@ def build_specs() -> list[Spec]:
         [Near(0, [(1, CL)], ["X_kast", "R_kast", "X_dining_kast", "X_rear_dining"])],
     )
     coord(
-        "B",
-        "Cupboard ceiling (Funda 2.12).",
-        [Reading("M73", "Z4", "Cupboard ceiling height", lambda r: [pt((5850, 10000))], tip=TIP_CEIL)],
+        "A",
+        "HIGH PRIO (headroom trap): cupboard ceiling height (Funda 2.12 m) — a steel corner beam or UFH build-up drops headroom further.",
+        [
+            Reading(
+                "M73",
+                "Z4",
+                "Cupboard ceiling height (check both the main leg and rear leg)",
+                lambda r: [pt((5850, 10000))],
+                tip=TIP_CEIL
+                + " Check both legs; note ceiling material (plasterboard / plywood / exposed joists) and joist span direction in N03.",
+            )
+        ],
         "R_kast:ceiling_height",
     )
     coord(
@@ -1631,8 +1640,8 @@ def build_specs() -> list[Spec]:
         [Fields(["R_storage:ceiling_height"])],
     )
     coord(
-        "B",
-        "Cupboard rear wall thickness (outside reading).",
+        "A",
+        "HIGH PRIO (thermal/window): fixes X_kast outer wall thickness (expected ~100–150 mm single-leaf brick) and garden projection for O_nook_window.",
         [
             Reading(
                 "M75",
@@ -1642,9 +1651,65 @@ def build_specs() -> list[Spec]:
                     dim((g(r, CL) - 300, g(r, DY) + g(r, DT)), (g(r, CL) - 300, g(r, CY) + g(r, "X_kast:thickness")))
                 ],
                 base=[(1, DY), (1, DT), (-1, CY)],
+                tip="Also inspect X_kast brick bond outside (single-leaf Moduna brick, cracks, damp, junction with neighbour 106's shed) in N02/N05.",
             )
         ],
         "X_kast:thickness",
+    )
+    coord(
+        "A",
+        "HIGH PRIO (floor/UFH): 1985 shed has an uninsulated prefab slab on a separate foundation; checks for a level step and UFH feasibility.",
+        [
+            Reading(
+                "M111",
+                "Z4",
+                "Floor step at the cupboard door: cupboard floor minus dining floor (+ = cupboard higher, − = lower)",
+                lambda r: [pt((g(r, XR) + g(r, XRT) / 2, _y_open(r, "O_kast_door", 1) - 160))],
+                tip="Lay a spirit level across the cupboard threshold from the dining floor (+ if cupboard is higher, − if lower). Note floor finish and any threshold/crack in N04.",
+            )
+        ],
+        "levels:cupboard_floor_offset",
+    )
+    check(
+        "A",
+        "HIGH PRIO (L-corner check): verifies squareness (M69 + M112 = M72) and catches a thicker X_right cavity wall (~360 vs 225 mm).",
+        Reading(
+            "M112",
+            "Z4",
+            "Inside the cupboard along the dining rear wall (X_dining_kast): inner L-corner to the leg's left end wall",
+            lambda r: [dim((g(r, XR) + g(r, XRT), g(r, KY) + g(r, KT) + 120), (g(r, CL), g(r, KY) + g(r, KT) + 120))],
+            tip="Hook in the inner L-corner inside the cupboard and measure left to the leg's end wall; M69 + M112 should equal M72.",
+        ),
+        lambda r: g(r, XR) + g(r, XRT) - g(r, CL),
+        "R_kast",
+    )
+    coord(
+        "A",
+        "HIGH PRIO (roof step): height of the extension flat-roof edge outside (+2800 per 1995 drawing); with M114 gives the vertical roof step carried by X_right/X_dining_kast.",
+        [
+            Reading(
+                "M113",
+                "Z4",
+                "GARDEN (outside): terrace paving up to top of the extension flat-roof fascia/edge at the dining/cupboard corner",
+                lambda r: [pt((g(r, CL) - 850, g(r, DY) + g(r, DT) + 180))],
+                tip="Measure M113 and M114 from the exact same terrace tile so M113 − M114 gives the exact roof step (expected ≈ 400 mm). Note terrace-to-indoor floor drop in N05.",
+            )
+        ],
+        "levels:extension_roof_edge_outside",
+    )
+    coord(
+        "A",
+        "HIGH PRIO (roof step/insulation): height of the 1985 shed roof edge outside (+2400 per 1995 drawing); checks roof step (M113 − M114) and warm-roof junction with neighbour 106.",
+        [
+            Reading(
+                "M114",
+                "Z4",
+                "GARDEN (outside): same terrace paving spot up to top of the cupboard/shed roof fascia/edge",
+                lambda r: [pt((g(r, CL) - 850, g(r, CY) + g(r, "X_kast:thickness") + 150))],
+                tip="Measure from the exact same terrace tile as M113. Also note shed roof covering (gravel/bitumen), drainage, and how it meets neighbour 106's shed/canopy in N05.",
+            )
+        ],
+        "levels:shed_roof_edge_outside",
     )
 
     # ---------------- Z5 kitchen ---------------------------------------------------------------------------------

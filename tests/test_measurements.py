@@ -230,3 +230,19 @@ def test_wc_ceiling_koof_measurements(raw):
     assert koof["z0"] == 2185
     assert koof["confidence"] == "measured_on_site"
     assert validate(Plan(res.raw)) == []
+
+
+def test_cupboard_high_prio_measurements(raw):
+    res = apply(raw, rows(M51=-10, M111=-25, M112=1150, M113=2950, M114=2540))
+    lv = res.raw["levels"]
+    assert lv["extension_floor_offset"] == -10
+    assert lv["extension_floor_offset_source"] == "site: M51 2027-03-14"
+    assert lv["cupboard_floor_offset"] == -25
+    assert lv["cupboard_floor_offset_source"] == "site: M111 2027-03-14"
+    assert lv["extension_roof_edge_outside"] == 2950
+    assert lv["extension_roof_edge_outside_source"] == "site: M113 2027-03-14"
+    assert lv["shed_roof_edge_outside"] == 2540
+    assert lv["shed_roof_edge_outside_source"] == "site: M114 2027-03-14"
+    ((rid, v, m),) = res.checks
+    assert rid == "M112" and v == 1150 and m == pytest.approx(5405 - 4260)
+    assert validate(Plan(res.raw)) == []

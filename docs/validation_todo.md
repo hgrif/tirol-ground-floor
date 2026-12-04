@@ -19,9 +19,17 @@ Background: `docs/measurements.md` (discrepancies §5), `docs/knowledge/extensio
 | 2026-12-02 | Is the rear cupboard an L-shape (remainder of the 1985 shed)? | Yes, confirmed (and the 1995 drawing agrees) | `plan.json` X_kast, R_kast |
 | 2026-12-03 | Does the lichtstraat (roof light strip) still exist? | **Yes**, it is still there | `plan.json` roof_features.RF_lichtstraat |
 | 2026-12-03 | Whose is the garden shed (06) behind the rear cupboard? | **The neighbours' (106)** | `plan.json` neighbours.N106_shed (context only) |
+| 2026-12-04 | Where on the extension roof do the heat pump & A/C outdoor units sit? | **Above the side storage (room 07, `R_storage`) against the house end wall** — so their weight is not on the dining/cupboard corner | `docs/knowledge/house_context.md` §4/§6 |
 
 ## B. Open questions (owner)
 
+- [ ] **HIGH PRIO — Rear cupboard (`R_kast`, 1985 shed) full inspection (Z4: `M65`–`M73`, `M75`, `M111`–`M114`, notes `N02`–`N07`):**
+  - [ ] Wall construction: are `X_right` and `X_dining_kast` ~300–360 mm cavity walls (`M68`, `M55+M70+M71`)? Is a lintel visible above `O_kast_door`? Is `X_kast` bare single-leaf Moduna brick or lined/insulated?
+  - [ ] Rear-leg depth (`M71`): ~0.43 m (1995 drawing) or ~0.69 m (model)? Checks sofa feasibility in Options II/III after ~100–150 mm interior insulation.
+  - [ ] Ceiling (`M73`) & joists: finish, height in both legs, joist span direction (if visible).
+  - [ ] Floor (`M111`): level step dining ↔ cupboard, floor finish, coldness/dampness, threshold/expansion joint.
+  - [ ] Roof step & neighbour 106 (`M113`, `M114`, `N05`): outside heights of extension (+2.80 m) vs shed (+2.40 m) roof edges, roof covering, drainage, and junction with neighbour 106's shed/canopy (`N106_overkapping`).
+  - [ ] Services & door (`N06`): cold/musty feel, door swing & type (interior vs insulated exterior), any pipes/electrics/ducts inside.
 - [ ] Is the lichtstraat still the original twin-wall translucent sheeting? What condition is it in (leaks, condensation, yellowing)?
 - [ ] The downpipe on the outside of the slanted wall at y ≈ 9.4 m: is it ours or no. 102's? (`drainage.HWA_slant_mid`)
 - [ ] Is the downpipe at the kitchen's rear-left corner still there? (`drainage.HWA_rear_left`)
@@ -33,6 +41,7 @@ Background: `docs/measurements.md` (discrepancies §5), `docs/knowledge/extensio
 
 ## C. Structural (for the structural engineer, not the owner)
 
+- [ ] **HIGH PRIO — Opening the 1985 shed (`R_kast`):** removing both `X_right` (1995 cavity wall) and `X_dining_kast` removes the corner supporting the +2.80 m extension roof step above the +2.40 m shed roof. Confirm roof joist span direction, required steel corner beam/portal/column, headroom loss below 2.12 m, and whether opening only `X_right` (keeping the corner + `X_dining_kast`) avoids a corner portal.
 - [ ] Is the pier in the 1985 rear wall (x ≈ 2600–3230) load-bearing? Lintels over both openings.
 - [ ] Party wall and end wall bear the floors (assumed, 1985 TO). Confirm before any opening.
 - [ ] CV pipes are cast into the floors (1985 TO p.27): locate them before milling for underfloor heating.

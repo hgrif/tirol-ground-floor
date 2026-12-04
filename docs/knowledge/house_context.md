@@ -111,9 +111,9 @@ Marking: **[?]** = uncertain, inconsistent between sources, or inferred by me.
 | Cavity-wall insulation | Investigated; target Rd 3.5 | Advies p3, p8 |
 | Glazing | All windows to HR++ or triple; single glass first | Advies p3; Briefing s4 |
 | Mechanical ventilation | Demand-controlled; heat recovery (WTW) planned as a separate track | Advies p11; Briefing s4 |
-| Heat pump | Air-water, fully electric, outdoor unit on the **flat roof of the extension**, indoor unit in the attic | Briefing s5.1, s6.3 |
+| Heat pump | Air-water, fully electric, outdoor unit on the **flat roof of the extension above side storage 07 (`R_storage`) against the house end wall** (owner confirmed 2026-12-04; not over the dining/cupboard corner), indoor unit in the attic | Briefing s5.1, s6.3; owner 2026-12-04 |
 | Electric boiler | 200-250 L in the attic; Quooker in the kitchen (separate) | Briefing s5.2 |
-| Multi-split air conditioning | One outdoor unit, also on the extension roof; 3 indoor units on the 1st and 2nd floors | Briefing s5.3 |
+| Multi-split air conditioning | One outdoor unit, also on the extension roof **above side storage 07 (`R_storage`) against the house end wall** (owner confirmed 2026-12-04); 3 indoor units on the 1st and 2nd floors | Briefing s5.3; owner 2026-12-04 |
 | Electrics | Fuse box likely to need 3 extra groups; possibly 1-phase to 3-phase | Briefing s6.4, s7.5 |
 
 ### Budget lines relevant to the ground floor (Tracker, Projecten, incl. VAT)
@@ -166,7 +166,7 @@ This drawing carries little information. Use it only as a possible reference out
 ### Hard constraints
 1. **Underfloor heating at 35-40 °C** over the whole ground floor. The floor build-up (insulation, screed, pipes) needs height. The existing ceilings are low (2.35-2.45 m), so a thick build-up costs headroom. The finished-floor level at thresholds, the staircase base and the French doors must be checked.
 2. **Underside insulation through the crawl space** to Rc >= 3.5 (Advies: Rd 4.5) and a ground foil. It requires crawl-space access. The extension may have no accessible crawl space. [?] Keep the access hatch(es) reachable after the new floor and bathroom are built. Pipes in the crawl space are uninsulated.
-3. **Heat pump and air-conditioning outdoor units on the extension flat roof**, reached via the berging. If the extension is rebuilt or enlarged, the roof must carry the units (weights unknown) and have fixings and penetrations settled **before** the roof is insulated. Noise towards the neighbours and the bedrooms must be checked.
+3. **Heat pump and air-conditioning outdoor units on the extension flat roof above side storage 07 (`R_storage`) against the house end wall** (owner confirmed 2026-12-04; reached via the berging; not over the dining/cupboard corner). If that roof is rebuilt or insulated, it must carry the units (weights unknown) and have fixings and penetrations settled **before** the roof is insulated. Noise towards the neighbours and the bedrooms must be checked.
 4. **The roof must be insulated on the outside** (Keuring) and the roofing replaced within about 5 years, so combine both. Wood-rot repair at the eaves is needed regardless.
 5. **Wet rooms:** a ground-floor bathroom/toilet needs drain falls to the existing sewer (location and depth unknown), ventilation from the mechanical extraction, and earthing (the bathrooms' earthing is "not observable").
 6. **Glazing:** replace all old frames and glass, including the kitchen bay doors and the lichtstraat/atrium glazing (insufficient). New window positions in an enlarged volume must respect the sun-shading advice (overheating risk "Hoog").

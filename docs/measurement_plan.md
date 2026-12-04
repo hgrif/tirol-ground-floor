@@ -23,7 +23,7 @@ with a tape-measured one. Plan for **one to two sessions** with a steel tape and
 - **B — details:** openings (position, width, height, sill), wall thicknesses, door heights, crawl hatch, soil stack,
   stair risers.
 - Walking order: **Z1** street side (outside) → **Z2** hall → **Z3** living room & stair → **Z4** dining & cupboard
-  (+ one garden reading) → **Z5** kitchen → **Z6** storage.
+  (+ garden readings) → **Z5** kitchen → **Z6** storage.
 - Already measured (2026-12-02), no need to redo: WC 1.27 × 0.94 m, WC block 1.435 m from the front wall (hall side),
   living-room protrusion 41.7 cm × 1.15 m.
 
@@ -88,12 +88,17 @@ vertical: one person checks it with the level. Write the floor covering in the n
 opening and measure the gap to the dining floor. Write + if the dining floor is higher and − if it is lower. This
 matters for the screed thickness of the underfloor heating.
 
-**The L-shaped rear cupboard (Z4).** This is the remainder of the 1985 shed. Measure:
-- its leg along the neighbour side: width M69 and full depth M70;
-- the leg behind the dining room: depth M71 and length M72.
-
-Together with the dining depth M55, this also gives the thickness of the wall between the dining room and the leg.
-That leg was missing from the Funda plan.
+**HIGH PRIORITY — The L-shaped rear cupboard / 1985 shed (`R_kast`, Z4).** Opening up this cupboard into the dining/kitchen zone is a structural, thermal and dimensional decision blocker for all four design variants (see `docs/knowledge/extension_documents.md`). Every cupboard reading in Z4 is **priority A (red)** so the whole cupboard is mapped in Session 1:
+- **Wall build-up & corner structure:** measure `X_right` thickness at the door reveal (**M68** — 1995 drawing shows ~360 mm cavity wall vs 225 mm modelled), dining depth **M55**, cupboard full depth **M70**, and rear-leg depth **M71** (together these derive `X_dining_kast` thickness), plus garden-side projection **M75** (`X_kast` brick thickness).
+- **Usable interior footprint (sofa/nook blocker):** main leg width **M69**, full depth **M70**, rear-leg depth **M71** (1995 drawing suggests ~430 mm vs 687 mm modelled — decides whether a 950 mm sofa fits after ~100–150 mm interior insulation), rear-leg length **M72**, and the inner L-corner check **M112** (`M69 + M112 = M72`).
+- **Doorway, headroom & level steps:** door position/width/height (**M65–M67**), cupboard ceiling height in both legs (**M73**, Funda 2.12 m), floor step dining ↔ cupboard (**M111**), and outside roof edges **M113** (extension, +2.80 m) and **M114** (shed, +2.40 m) from the same terrace tile to measure the vertical roof step.
+- **Visual & construction inspection checklist** (record findings in pre-seeded rows **`N02`–`N07`** of `model/measurements.csv` and take phone photos):
+  - **`N02` — Wall materials & lintel:** are `X_right` and `X_dining_kast` hollow cavity walls or solid brick? Plaster/drywall or bare masonry? Is a lintel/beam visible above `O_kast_door`? Is `X_kast` (rear against neighbour 106's shed, right wall, left garden end wall) bare single-leaf Moduna concrete brick ("schoon metselwerk") or insulated/lined? Any cracks, damp or efflorescence?
+  - **`N03` — Ceiling & joist span direction:** ceiling finish inside `R_kast` (plasterboard, exposed plywood, exposed joists)? If joists are visible (or via a lamp opening), which way do they span (left↔right or front↔rear)? Is ceiling height identical in the rear leg?
+  - **`N04` — Floor & foundation:** floor finish inside `R_kast` (bare concrete slab, screed, tiles, laminate)? Noticeably colder/damper than the dining room? Any threshold, step, expansion joint or crack along the doorway?
+  - **`N05` — Roof step & neighbour-106 junction (garden / bedroom window):** roof covering on the shed (gravel/bitumen, condition), terrace-to-indoor floor drop (for M113/M114), how the shed roof meets the +2.80 m extension roof and neighbour 106's shed/canopy (`N106_overkapping`), and where shed rainwater drains (own downpipe or 106's `HWA_shed_east`).
+  - **`N06` — Thermal state, moisture, door & services:** is the cupboard noticeably cold/musty (unheated)? Door swing direction and door type (light hollow interior door vs insulated/weatherstripped exterior door)? Any pipes, radiators, electrics, sockets, light switches or ventilation ducts inside or passing through `R_kast`?
+  - **`N07` — Photos to take:** (1) inside `R_kast` looking into the rear leg with tape held across M71, (2) `O_kast_door` reveal with tape across M68 + threshold (M111), (3) ceiling/walls inside, (4) outside garden corner showing M75 + roof step (M113/M114) and junction with neighbour 106's shed.
 
 **Free notes (radiators, sockets, pipes…).** These are not geometry in plan.json yet. Add rows `N01`, `N02`, … to
 the CSV. Put a number (e.g. distance from a corner) in `value_mm` and write the description in `note`, e.g. *"radiator
@@ -235,9 +240,9 @@ determines. The sheets show the same values.
 | **M49** | B | Soil stack: depth of the pipe centre behind the shaft's living-room face | — (not in model yet) (new) | Soil/vent stack in the shaft: fixes the WC/bathroom drain options. |  |
 | **M50** | B | Soil stack outside diameter | — (not in model yet) (new) | Soil/vent stack in the shaft: fixes the WC/bathroom drain options. |  |
 
-### Z4 — Dining zone & rear cupboard (+ one garden reading)
+### Z4 — Dining zone & rear cupboard (+ garden readings)
 
-25 readings, 11 priority A. Sheet: `docs/measurement_sheets/` page Z4.
+29 readings, 21 priority A. Sheet: `docs/measurement_sheets/` page Z4.
 
 | ID | P | What to measure | Model now (confidence) | Why it matters | Tips |
 |---|---|---|---|---|---|
@@ -255,17 +260,21 @@ determines. The sheets show the same values.
 | **M62** | B | Dining windows: floor to the bottom of the glazing/frame (sill) | 0 (funda_indicative) | Dining window sill. |  |
 | **M63** | B | Dining windows: floor to the top of the opening | 2300 (funda_indicative) | Dining window head. | Floor finish to the underside of the opening (head/lintel or top of frame rebate). |
 | **M64** | B | Dining rear wall thickness at the door-pair reveal | 250 (funda_indicative) | Extension rear wall build-up. | Measure at the side of the opening (the reveal), square to the wall, from finished face to finished face; ignore frames and sills that stick out. |
-| **M65** | B | 1985 rear wall (dining face) along the right wall to the nearest jamb of the cupboard door | 990 (funda_indicative) | Cupboard door position. |  |
-| **M66** | B | Cupboard door opening width | 960 (funda_indicative) | Cupboard door width. |  |
-| **M67** | B | Cupboard door opening height | 2100 (funda_indicative) | Cupboard door height. | Floor finish to the underside of the opening (head/lintel or top of frame rebate). |
-| **M68** | B | Dining/cupboard wall thickness at the cupboard door reveal | 225 (funda_indicative) | Wall between dining and cupboard (former shed wall). | Measure at the side of the opening (the reveal), square to the wall, from finished face to finished face; ignore frames and sills that stick out. |
-| **M69** | A | Inside the cupboard, ~1 m in: cupboard face of the dining wall to the far (neighbour-side) wall | 875 (estimate) | Cupboard leg along the neighbour side (remainder of the 1985 shed). |  |
-| **M70** | A | Inside the cupboard, along the far wall: front wall (house rear facade line) to the rear wall | 3030 (estimate) | Cupboard depth (1985 shed rear wall). |  |
-| **M71** | A | Cupboard leg behind the dining room: depth from its front wall (dining side) to the rear wall | 687 (estimate) | Depth of the cupboard leg behind the dining room (Funda missed it; ~0.69 m?). With M55 + M70 this gives the thickness of the dining/cupboard partition. | Thickness of the partition = M70 + front − M71 − dining depth; a negative/odd result means a misread. |
-| **M72** | A | Cupboard leg: far (neighbour-side) wall along the rear wall to the leg's left end wall | 2020 (estimate) | Left end of the cupboard leg. |  |
-| **M73** | B | Cupboard ceiling height | 2120 (estimate) | Cupboard ceiling (Funda 2.12). | Tape from floor finish to ceiling, ~1 m from walls; hold the tape vertical (use a level). Note floor covering. |
+| **M65** | A | 1985 rear wall (dining face) along the right wall to the nearest jamb of the cupboard door | 990 (funda_indicative) | HIGH PRIO (shed opening): cupboard door position along X_right (needed if widening the doorway instead of demolishing the corner). |  |
+| **M66** | A | Cupboard door opening width | 960 (funda_indicative) | HIGH PRIO (shed opening): cupboard door width. |  |
+| **M67** | A | Cupboard door opening height | 2100 (funda_indicative) | HIGH PRIO (shed opening): cupboard door height and lintel clearance. | Floor finish to the underside of the opening (head/lintel or top of frame rebate). Note whether a lintel/beam is visible above the frame and which way the door swings. |
+| **M68** | A | Dining/cupboard wall thickness (X_right) at the cupboard door reveal | 225 (funda_indicative) | HIGH PRIO (structural/thermal): confirms whether X_right is a 1995 load-bearing cavity wall (~300–360 mm) or thin masonry. | Measure at the side of the opening (the reveal), square to the wall, from finished face to finished face; ignore frames and sills that stick out. Crucial: 1995 drawing shows ~360 mm cavity wall. Note wall material/hollow feel in N02. |
+| **M69** | A | Inside the cupboard, ~1 m in: cupboard face of the dining wall to the far (neighbour-side) wall | 875 (estimate) | HIGH PRIO (shed opening): main leg width along neighbour side — fixes usable space after ~100–150 mm interior insulation. |  |
+| **M70** | A | Inside the cupboard, along the far wall: front wall (house rear facade line) to the rear wall | 3030 (estimate) | HIGH PRIO (shed opening): full cupboard depth to neighbour 106's shed wall; with M55 + M71 derives X_dining_kast thickness. |  |
+| **M71** | A | Cupboard leg behind the dining room: depth from its front wall (X_dining_kast) to the rear wall (X_kast) | 687 (estimate) | HIGH PRIO (blocker for Options II/III): 1995 drawing suggests ~430 mm vs 687 mm modelled — decides if a 950 mm sofa fits after insulation. With M55 + M70 derives X_dining_kast thickness. | X_dining_kast thickness = M70 + front − M71 − dining depth (M55); 1995 drawing shows cavity wall (~300–360 mm) and ~430 mm leg depth. |
+| **M72** | A | Cupboard leg: far (neighbour-side) wall along the rear wall to the leg's left end wall | 2020 (estimate) | HIGH PRIO (shed opening): full rear-leg length along X_kast (sofa width + insulation clearance) and left outer wall position. |  |
+| **M73** | A | Cupboard ceiling height (check both the main leg and rear leg) | 2120 (estimate) | HIGH PRIO (headroom trap): cupboard ceiling height (Funda 2.12 m) — a steel corner beam or UFH build-up drops headroom further. | Tape from floor finish to ceiling, ~1 m from walls; hold the tape vertical (use a level). Note floor covering. Check both legs; note ceiling material (plasterboard / plywood / exposed joists) and joist span direction in N03. |
 | **M74** | A | Dining ceiling height (middle of the dining zone) | 2350 (funda_indicative) | Extension ceiling height (Funda 2.35) → roof/floor build-up. Mean of dining and kitchen. | Tape from floor finish to ceiling, ~1 m from walls; hold the tape vertical (use a level). Note floor covering. |
-| **M75** | B | GARDEN (outside): dining rear facade outer face to the cupboard's rear outer face, along the cupboard leg | 737 (estimate) | Cupboard rear wall thickness (outside reading). |  |
+| **M75** | A | GARDEN (outside): dining rear facade outer face to the cupboard's rear outer face, along the cupboard leg | 737 (estimate) | HIGH PRIO (thermal/window): fixes X_kast outer wall thickness (expected ~100–150 mm single-leaf brick) and garden projection for O_nook_window. | Also inspect X_kast brick bond outside (single-leaf Moduna brick, cracks, damp, junction with neighbour 106's shed) in N02/N05. |
+| **M111** | A | Floor step at the cupboard door: cupboard floor minus dining floor (+ = cupboard higher, − = lower) | — (not in model yet) () | HIGH PRIO (floor/UFH): 1985 shed has an uninsulated prefab slab on a separate foundation; checks for a level step and UFH feasibility. | Lay a spirit level across the cupboard threshold from the dining floor (+ if cupboard is higher, − if lower). Note floor finish and any threshold/crack in N04. |
+| **M112** | A | Inside the cupboard along the dining rear wall (X_dining_kast): inner L-corner to the leg's left end wall *(check, not applied)* | 1145 (estimate) | HIGH PRIO (L-corner check): verifies squareness (M69 + M112 = M72) and catches a thicker X_right cavity wall (~360 vs 225 mm). | Hook in the inner L-corner inside the cupboard and measure left to the leg's end wall; M69 + M112 should equal M72. |
+| **M113** | A | GARDEN (outside): terrace paving up to top of the extension flat-roof fascia/edge at the dining/cupboard corner | — (not in model yet) () | HIGH PRIO (roof step): height of the extension flat-roof edge outside (+2800 per 1995 drawing); with M114 gives the vertical roof step carried by X_right/X_dining_kast. | Measure M113 and M114 from the exact same terrace tile so M113 − M114 gives the exact roof step (expected ≈ 400 mm). Note terrace-to-indoor floor drop in N05. |
+| **M114** | A | GARDEN (outside): same terrace paving spot up to top of the cupboard/shed roof fascia/edge | — (not in model yet) () | HIGH PRIO (roof step/insulation): height of the 1985 shed roof edge outside (+2400 per 1995 drawing); checks roof step (M113 − M114) and warm-roof junction with neighbour 106. | Measure from the exact same terrace tile as M113. Also note shed roof covering (gravel/bitumen), drainage, and how it meets neighbour 106's shed/canopy in N05. |
 
 ### Z5 — Kitchen (faceted rear glazing)
 
