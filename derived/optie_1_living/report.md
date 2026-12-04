@@ -1,6 +1,6 @@
 # check-variant optie_1_living: OK
 
-**0 errors, 11 warnings, 17 info**
+**0 errors, 10 warnings, 17 info**
 
 ## Geometry validity
 
@@ -12,21 +12,24 @@
 
 ## Clearance zones
 
-- **warning**: K_island (kitchen_island): back clearance (1000 mm) 33% blocked by W_left, W_rear_orig `K_island, W_left, W_rear_orig`
-- **warning**: P_cab_rear (kitchen_run_tall): front clearance (900 mm) 30% blocked by P_cab_outer `P_cab_rear, P_cab_outer`
+- **warning**: K_island (kitchen_island): back clearance (1000 mm) 27% blocked by W_left, W_rear_orig `K_island, W_left, W_rear_orig`
 
 ## Walkway widths
 
 - **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living`
-- **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_island`
+- **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_island, P_cab_niche`
 - **info**: front door -> garden door O_dining_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
 - **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
 - **info**: front door -> door O_toilet (wc/bathroom): narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_toilet`
 
+## Door swings
+
+- **warning**: door swings of O_meterkast and O_living_hall_new collide `O_meterkast, O_living_hall_new`
+
 ## Kitchen
 
-- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1450, hob-fridge 3391, fridge-sink 4828, sum 9669 mm `K_island, K_tall_col`
+- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1300, hob-fridge 3885, fridge-sink 2605, sum 7790 mm `K_island, K_tall_col`
 - **info**: kitchen programme complete: sink K_island, hob K_island, dishwasher K_island, fridge K_tall_col, freezer K_tall_col, oven K_tall_col, oven_compact K_tall_col
 
 ## Sanitary
@@ -44,11 +47,10 @@
 ## Structure
 
 - **warning**: X_berging_kitchen (partition) removed: load-bearing status unknown - needs structural engineer `X_berging_kitchen`
-- **warning**: X_dining_kast (partition) removed: load-bearing status unknown - needs structural engineer `X_dining_kast`
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_berging_kitchen_new (added) in possibly load-bearing (unknown) wall X_berging_kitchen_new: lintel / structural engineer `O_berging_kitchen_new, X_berging_kitchen_new`
 - **warning**: O_endwall_corner (added) in load-bearing wall W_left: lintel / structural engineer `O_endwall_corner, W_left`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_tall_col (X_slant); P_cab_rear (X_rear_dining); S_desk (W_party); L_sofa (W_left); L_tv (W_party); L_bench (W_front, W_left) `I_wc_fontein, W_front, K_tall_col, X_slant, P_cab_rear, X_rear_dining, S_desk, W_party, L_sofa, W_left, L_tv, L_bench`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_tall_col (X_slant); S_desk (W_party); L_sofa (W_left); L_tv (W_party); L_bench (W_front, W_left) `I_wc_fontein, W_front, K_tall_col, X_slant, S_desk, W_party, L_sofa, W_left, L_tv, L_bench`
 
 ## Floor build-up / headroom
 
@@ -59,10 +61,10 @@
 
 ## Metrics
 
-- Room area: 90.7 m2 (dining 13.2, hall 4.5, kitchen 32.4, living 28.1, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
-- Counts: items 17, walls_removed 4, walls_added 4, openings_removed 4, openings_added 6, openings_modified 0, rooms_removed 1, rooms_added 3
-- Counter length: 3600 mm
-- Work triangle: sink-hob 1450 mm, hob-fridge 3391 mm, fridge-sink 4828 mm, sum 9669 mm
+- Room area: 88.7 m2 (dining 13.2, hall 4.5, kitchen 30.3, living 28.1, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
+- Counts: items 18, walls_removed 3, walls_added 6, openings_removed 4, openings_added 6, openings_modified 0, rooms_removed 1, rooms_added 3
+- Counter length: 4800 mm
+- Work triangle: sink-hob 1300 mm, hob-fridge 3885 mm, fridge-sink 2605 mm, sum 7790 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
