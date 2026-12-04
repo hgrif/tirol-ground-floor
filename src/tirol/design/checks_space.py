@@ -72,9 +72,14 @@ def check_items(ctx: Ctx) -> list[Finding]:
         else:
             ceiling = float(ctx.rooms_by_id[rid].get("ceiling_height", 2350))
             top = it.z0 + it.h
-            if top > ceiling - CEILING_MARGIN:
-                out.append(Finding("items", "error", f"{it.id} ({it.lib.key}) top at {top:.0f} mm does not fit under "
-                                   f"the {ceiling:.0f} mm ceiling of {rid} (needs {CEILING_MARGIN:.0f} mm margin)",
+            if top > ceiling:
+                out.append(Finding("items", "error", f"{it.id} ({it.lib.key}) top at {top:.0f} mm exceeds "
+                                   f"the {ceiling:.0f} mm ceiling of {rid}",
+                                   [it.id, rid], where))  # fmt: skip
+            elif top > ceiling - CEILING_MARGIN:
+                out.append(Finding("items", "warning", f"{it.id} ({it.lib.key}) top at {top:.0f} mm is built to "
+                                   f"the {ceiling:.0f} mm ceiling of {rid} (< {CEILING_MARGIN:.0f} mm margin; "
+                                   f"custom/scribed ceiling filler needed, verify site ceiling height)",
                                    [it.id, rid], where))  # fmt: skip
 
     items = [it for it in ctx.av.items if not is_rug(it)]

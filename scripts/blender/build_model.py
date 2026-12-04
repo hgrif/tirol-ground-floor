@@ -545,6 +545,24 @@ def _add_glass_leaf(o: dict, coll, frame_mat, glass_mat, handle_mat) -> None:
                          handle_mat, "door_handle")  # fmt: skip
 
 
+def _add_cabinet_door_leaf(o: dict, coll, front_mat, plinth_mat, seam_mat) -> None:
+    """Flush full-height cabinet-style door panel (opening.leaf == "cabinet") matching adjacent wardrobe fronts."""
+    z0, z1 = o["z0"] * MM, o["z1"] * MM
+    length = o["length"] * MM
+    lt = min(0.04, max(0.02, (o.get("depth", 60.0) - 40.0) * MM))
+    plinth_h = min(0.08, max(0.0, z1 - z0))
+    if plinth_h > 0.0:
+        _opening_bar(o, coll, "cabinet_plinth", 0.0, 0.0, z0 + plinth_h / 2, (length, lt, plinth_h), plinth_mat,
+                     "door_leaf")  # fmt: skip
+    panel_h = z1 - (z0 + plinth_h)
+    if panel_h > 0.005:
+        zc = z0 + plinth_h + panel_h / 2
+        _opening_bar(o, coll, "cabinet_panel", 0.0, 0.0, zc, (max(length - 0.006, 0.02), lt, panel_h), front_mat,
+                     "door_leaf")  # fmt: skip
+        for suffix, u in (("cabinet_seam_l", -length / 2 + 0.002), ("cabinet_seam_r", length / 2 - 0.002)):
+            _opening_bar(o, coll, suffix, u, 0.0, zc, (0.004, lt + 0.004, panel_h), seam_mat, "door_leaf")
+
+
 def _add_photo_backdrop(
     name: str,
     corners: list[tuple[float, float, float]],
@@ -787,7 +805,26 @@ def build(geo: dict, style: dict | None = None) -> dict:
         if in_glass_wall and o["kind"] == "window":
             o = {**o, "z1": top / MM}
             z1 = top
-        if o["kind"] == "door" and o.get("depth", 250.0) >= 200:  # exterior door: frame + closed solid leaf
+        leaf = o.get("leaf") if o["kind"] == "door" else None
+        if leaf == "closed":
+            _add_door_frame(o, cols["Openings"], door_mats["frame"])
+            _add_door_leaf(o, cols["Openings"], door_mats["frame"], door_mats["handle"])
+        elif leaf == "glass":
+            if styled:
+                _add_door_frame(o, cols["Openings"], smats["window_frames"])
+                _add_glass_leaf(o, cols["Openings"], smats["window_frames"], glass, door_mats["handle"])
+            else:
+                _add_door_frame(o, cols["Openings"], door_mats["frame"])
+                _add_glass_leaf(o, cols["Openings"], None, glass, None)
+        elif leaf == "cabinet":
+            if styled:
+                front_mat, plinth_mat, seam_mat = smats["storage_fronts"], smats["baseboards"], smats["metal_hardware"]
+            else:
+                front_mat = item_mat("storage")
+                plinth_mat = material("cabinet_door_plinth", (0.85, 0.83, 0.80), roughness=0.6)
+                seam_mat = item_mat("_dark", (0.12, 0.12, 0.13), roughness=0.4)
+            _add_cabinet_door_leaf(o, cols["Openings"], front_mat, plinth_mat, seam_mat)
+        elif o["kind"] == "door" and o.get("depth", 250.0) >= 200:  # exterior door: frame + closed solid leaf
             _add_exterior_door(o, cols["Openings"], door_mats)
         elif styled and o["kind"] in ("window", "door_pair", "sliding_door"):
             _add_opening_frame(o, cols["Openings"], smats["window_frames"], glass)
@@ -799,11 +836,6 @@ def build(geo: dict, style: dict | None = None) -> dict:
                 _add_glass_leaf(o, cols["Openings"], smats["window_frames"], glass, door_mats["handle"])
         elif o["kind"] == "door" and in_glass_wall:  # diagnostic: glass leaf pane
             _add_glass_leaf(o, cols["Openings"], None, glass, None)
-        if o["kind"] == "door" and o.get("leaf") == "closed":
-            leaf_mat = smats["window_frames"] if styled else material("door_leaf", (0.91, 0.89, 0.83), roughness=0.6)
-            handle_mat = material("door_handle", (0.72, 0.72, 0.74), roughness=0.25)
-            _add_door_frame(o, cols["Openings"], leaf_mat)
-            _add_door_leaf(o, cols["Openings"], leaf_mat, handle_mat)
         elif o["kind"] == "window":  # diagnostic thin glass pane in the middle of the wall
             pane = box(
                 f"{o['id']}_glass",
@@ -1205,11 +1237,8 @@ def adjacent_ceiling(poly_mm, rooms, tol_mm=50.0) -> float:
 
 
 STAIR_TREAD_T = 0.040  # tread thickness (m)
+STAIR_STEP_T = STAIR_TREAD_T  # folded-plate / stepped riser slab thickness (m)
 STAIR_NOSING = 0.020  # tread overhang past the riser board
-STAIR_RISER_T = 0.018  # thin riser board
-STAIR_STRINGER_W = 0.040  # stringer thickness (x)
-STAIR_STRINGER_D = 0.280  # stringer depth, measured perpendicular to the pitch
-STAIR_STRINGER_UP = 0.050  # stringer top edge above the nosing line
 
 
 def _extruded_x(bm, profile_yz, xa: float, xb: float) -> None:
@@ -1239,25 +1268,21 @@ def _mesh_object(name: str, bm, coll, mat) -> bpy.types.Object:
 
 
 STAIR_RISER_TARGET = 0.19  # m, target riser height: the riser count follows from the floor-to-floor height
-STAIR_SOFFIT_T = 0.015  # closed underside (plastered board) under the flight
-STAIR_PANEL_T = 0.040  # closed side above the stringer (stair wall up to the first floor), in the stringer's plane
 STAIR_WELL_T = 0.05  # lining of the stairwell above the ground-floor ceiling (eye-level views only)
 FIRST_FLOOR_CEILING = 2.45  # m above the first floor: closes the stairwell at the top (1985 drawing: 2700 - slab)
 
 
 def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=None, panel_mat=None) -> list:
-    """Closed straight flight over the fixture's bbox, rising towards +y (rear) up to the first floor.
+    """Closed straight folded-plate zig-zag flight over the fixture's bbox, rising towards +y (rear) to the first floor.
 
     The riser count follows from `floor_to_floor` (m; 2700 per the 1985 drawing p.15, ~0.19 per riser = 14 risers);
     the last riser lands on the first-floor floor at the garden end of the bbox, so the flight has n - 1 treads over
-    the bbox length. Per tread a 40 mm slab with nosing + a riser board ({id}_stepNN); two sloping stringers along
-    the long sides ({id}_stringer_L/R); a closed soffit under the flight ({id}_soffit), so you cannot look into the
-    stair from below; and on both long sides a closed panel from the stringer up to the first floor
-    ({id}_side_L/R, in `panel_coll`), i.e. the stair side is closed 'upward' while the triangle under the flight
-    stays open (owner, 2026-12-04). Only the treads (and the nosing strip at the top) get `mat` (aubergine); risers,
-    stringers and soffit take `panel_mat` so the flight's front, sides and underside blend in with the wall
-    (owner, 2026-12-04). Returns the side panels (to be sectioned like walls).
+    the bbox length. Treads ({id}_stepNN) and risers/stootborden ({id}_riserNN) span the full stair width x0..x1 with
+    40 mm folded-plate thickness, meeting edge-to-edge with zero gap or overlap so the stepping pattern is visible from
+    the side (no stringers, flat diagonal soffit, or upward triangular side panels). Both treads and risers use `mat`
+    (aubergine). `panel_coll` and `panel_mat` are accepted for call-site compatibility; returns `[]`.
     """
+    del panel_coll, panel_mat
     ring = clean_ring(f["polygon"])
     xs, ys = [p[0] for p in ring], [p[1] for p in ring]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
@@ -1265,99 +1290,31 @@ def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=Non
     riser = floor_to_floor / n_risers
     n = n_risers - 1  # treads; the top riser arrives at the first-floor floor (y1)
     g = (y1 - y0) / n
-    sw = min(STAIR_STRINGER_W, (x1 - x0) / 4)
-    xi0, xi1 = x0 + sw, x1 - sw  # treads and risers span between the stringers
 
     def rect(ya, yb, za, zb):  # (y, z) rectangle
         return [(ya, za), (yb, za), (yb, zb), (ya, zb)]
 
-    body_mat = panel_mat or mat  # everything but the treads blends in with the wall
     for k in range(n):
         yf = y0 + k * g  # riser line of step k
         zt = (k + 1) * riser  # top of tread k
         bm = bmesh.new()
-        _extruded_x(bm, rect(max(y0, yf - STAIR_NOSING), yf + g, zt - STAIR_TREAD_T, zt), xi0, xi1)  # tread
+        _extruded_x(bm, rect(max(y0, yf - STAIR_NOSING), yf + g + STAIR_STEP_T, zt - STAIR_TREAD_T, zt), x0, x1)
         ob = _mesh_object(f"{f['id']}_step{k + 1:02d}", bm, coll, mat)
         ob["kind"] = f["kind"]
         bm = bmesh.new()
-        _extruded_x(
-            bm, rect(yf, yf + STAIR_RISER_T, max(0.0, k * riser - STAIR_TREAD_T), zt - STAIR_TREAD_T), xi0, xi1
-        )  # riser board
-        ob = _mesh_object(f"{f['id']}_riser{k + 1:02d}", bm, coll, body_mat)
+        _extruded_x(bm, rect(yf, yf + STAIR_STEP_T, k * riser, zt - STAIR_TREAD_T), x0, x1)
+        ob = _mesh_object(f"{f['id']}_riser{k + 1:02d}", bm, coll, mat)
         ob["kind"] = f["kind"]
     # top riser + nosing strip at the first-floor edge (the floor itself is part of the stairwell)
     bm = bmesh.new()
-    _extruded_x(bm, rect(y1, y1 + STAIR_RISER_T, n * riser - STAIR_TREAD_T, floor_to_floor - STAIR_TREAD_T), xi0, xi1)
-    ob = _mesh_object(f"{f['id']}_riser{n + 1:02d}", bm, coll, body_mat)
+    _extruded_x(bm, rect(y1, y1 + STAIR_STEP_T, n * riser, floor_to_floor - STAIR_TREAD_T), x0, x1)
+    ob = _mesh_object(f"{f['id']}_riser{n + 1:02d}", bm, coll, mat)
     ob["kind"] = f["kind"]
     bm = bmesh.new()
-    _extruded_x(bm, rect(y1 - STAIR_NOSING, y1 + 0.10, floor_to_floor - STAIR_TREAD_T, floor_to_floor), xi0, xi1)
+    _extruded_x(bm, rect(y1 - STAIR_NOSING, y1 + 0.10, floor_to_floor - STAIR_TREAD_T, floor_to_floor), x0, x1)
     ob = _mesh_object(f"{f['id']}_step{n + 1:02d}", bm, coll, mat)
     ob["kind"] = f["kind"]
-
-    # stringers: a band of depth STAIR_STRINGER_D below a top edge STAIR_STRINGER_UP above the nosing line,
-    # clipped to the floor (z = 0), the bbox ends (y0, y1) and the first-floor level
-    slope = riser / g
-    dz = STAIR_STRINGER_D * math.hypot(1.0, slope)  # vertical depth of the band
-    top_cap = floor_to_floor
-
-    def z_top(y):
-        return (y - y0) * slope + riser + STAIR_STRINGER_UP
-
-    def z_bot(y):
-        return z_top(y) - dz
-
-    y_floor = min(y1, y0 + max(0.0, dz - z_top(y0)) / slope)  # bottom edge meets z = 0
-    y_cap = min(y1, y0 + (top_cap - z_top(y0)) / slope)  # top edge meets the first-floor level
-    prof = [
-        (y0, 0.0),
-        (y_floor, 0.0),
-        (y1, max(0.0, min(top_cap, z_bot(y1)))),
-        (y1, top_cap),
-        (y_cap, top_cap),
-        (y0, z_top(y0)),
-    ]
-    clean = _dedupe(prof)
-    for side, (xa, xb) in (("L", (x0, x0 + sw)), ("R", (x1 - sw, x1))):
-        bm = bmesh.new()
-        _extruded_x(bm, clean, xa, xb)
-        ob = _mesh_object(f"{f['id']}_stringer_{side}", bm, coll, body_mat)
-        ob["kind"] = f["kind"]
-
-    # closed soffit along the stringers' bottom edge: the flight is a closed body, the space below stays open
-    bm = bmesh.new()
-    _extruded_x(
-        bm,
-        [(y_floor, 0.0), (y1, z_bot(y1)), (y1, z_bot(y1) + STAIR_SOFFIT_T), (y_floor, STAIR_SOFFIT_T)],
-        xi0,
-        xi1,
-    )
-    ob = _mesh_object(f"{f['id']}_soffit", bm, coll, body_mat)
-    ob["kind"] = f["kind"]
-
-    # closed sides 'upward': from the stringer's top edge to the first floor (triangle, vertical edge at the foot)
-    panels = []
-    if panel_coll is not None:
-        side_prof = _dedupe([(y0, z_top(y0)), (y_cap, top_cap), (y0, top_cap)])
-        if len(side_prof) == 3:
-            for side, (xa, xb) in (("L", (x0, x0 + STAIR_PANEL_T)), ("R", (x1 - STAIR_PANEL_T, x1))):
-                bm = bmesh.new()
-                _extruded_x(bm, side_prof, xa, xb)
-                ob = _mesh_object(f"{f['id']}_side_{side}", bm, panel_coll, panel_mat or mat)
-                ob["kind"] = f"{f['kind']} (closed side)"
-                ob["wall_type"] = "partition"
-                panels.append(ob)
-    return panels
-
-
-def _dedupe(prof: list[tuple[float, float]]) -> list[tuple[float, float]]:
-    clean: list[tuple[float, float]] = []
-    for p in prof:
-        if not clean or math.dist(p, clean[-1]) > 1e-6:
-            clean.append(p)
-    if len(clean) > 2 and math.dist(clean[0], clean[-1]) < 1e-6:
-        clean.pop()
-    return clean
+    return []
 
 
 def build_stairwell(f: dict, floor_to_floor: float, ceilings: list, ceil_z: float, cols: dict, mat) -> None:

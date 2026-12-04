@@ -124,3 +124,26 @@ def test_camera_orientation_exported():
     cams = variant_geometry(av)["variant"]["cameras"]
     assert "orientation" not in cams["wide"]
     assert cams["tall"]["orientation"] == "portrait"
+
+
+@pytest.mark.parametrize("leaf", ["closed", "glass", "cabinet"])
+def test_opening_leaf_options_exported(leaf):
+    av = apply_variant(
+        _v(
+            walls_add=[{"id": "W_cab", "path": [[0, 5000], [2000, 5000]], "thickness": 20, "grow": "left"}],
+            openings_add=[
+                {"id": "O_new_leaf", "wall": "W_cab", "kind": "door", "x_range": [200, 1000], "leaf": leaf},
+            ],
+            openings_modify=[{"id": "O_living_hall", "leaf": leaf}],
+        )
+    )
+    boxes = {b["id"]: b for b in variant_geometry(av)["openings"]}
+    assert boxes["O_new_leaf"]["leaf"] == leaf
+    assert boxes["O_living_hall"]["leaf"] == leaf
+
+
+def test_opening_leaf_rejects_unknown():
+    with pytest.raises(ValidationError):
+        _v(openings_add=[{"id": "o", "wall": "W_front", "kind": "door", "x_range": [100, 900], "leaf": "folding"}])
+    with pytest.raises(ValidationError):
+        _v(openings_modify=[{"id": "O_living_hall", "leaf": "folding"}])
