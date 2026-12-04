@@ -1155,6 +1155,8 @@ def build_item(it: dict, coll) -> None:
     elif t == "coffee_table":
         f.box(0, 0, h - 0.04, w, d, 0.04, wood)
         f.box(0, 0, 0.0, w - 0.1, d - 0.1, h - 0.04, item_mat("_wood_dark", (0.42, 0.30, 0.20)))
+    elif t == "tv_wall":  # flat panel on the wall: thin dark bezel + screen face
+        f.box(0, 0.005, 0.0, w, d - 0.01, h, dark)
     elif t == "tv_unit":
         f.box(0, 0, 0.0, w, d, h, wood)
         tv_w = min(1.45, w * 0.8)

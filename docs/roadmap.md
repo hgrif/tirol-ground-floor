@@ -84,7 +84,10 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
   a 2 m shift would put the seats beyond the solid TV wall (ends y 2825, glass beyond) - only with the TV moved.
   Follow-up 2026-12-04 (owner): III's glass hall wall next to the TV is solid (O_hall_glass removed; less daylight in
   the hall), TV moved to y 3000 opposite the chaise seats (~2.1 m viewing distance). Both: new library item
-  `tall_wall_cabinet` (600 x 350 x 1800, floating z 350-2150, oak #9C7A55) on the end wall just past the sofa's garden end.
+  `tall_wall_cabinet` (floating z 350-2150, oak #9C7A55) on the end wall; owner moved it to the window end of the chaise,
+  300 wide (a hanging plant is the alternative).
+  Return leg of the sofa shortened to 1700 in both (owner: 'can't really walk past it'): ~1.3 m past its end.
+  TV cabinet removed in both: TV wall-mounted (new library item `tv_wall`, 65", screen centre ~1.17 m); viewing distance ~2.5 m.
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
   stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.
