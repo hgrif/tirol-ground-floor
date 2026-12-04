@@ -16,7 +16,7 @@ A private claude.ai page for drawing ideas over the exact-mm plan of the current
 ## Rebuild after the plan or a variant changes
 
 ```bash
-uv run tirol all && uv run tirol variant-all          # refresh model/derived/**/geometry.json
+uv run tirol all && uv run tirol variant-all          # refresh derived/**/geometry.json
 uv run python scripts/build_sketch_pad.py             # -> site_sketch/{index.html,plans.json}
 ```
 

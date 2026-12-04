@@ -34,13 +34,13 @@ Turn an owner sketch or redesign idea into a data-driven variant (`model/variant
    MPLCONFIGDIR=/tmp/matplotlib .venv/bin/tirol check-variant <name>
    MPLCONFIGDIR=/tmp/matplotlib .venv/bin/tirol render-variant <name>
    ```
-4. Read `model/derived/variants/<name>/report.md` and resolve every **error**; address or document every **warning** in `assumptions`. Structural findings stay documented for the structural engineer.
-5. Visually inspect `model/derived/variants/<name>/plan.png` and `plan_compare.png` with `read_file`.
+4. Read `derived/<name>/report.md` and resolve every **error**; address or document every **warning** in `assumptions`. Structural findings stay documented for the structural engineer.
+5. Visually inspect `derived/<name>/plan/plan.png` and `compare.png` with `read_file`.
 6. Build 3D renders if visual review is needed:
    ```bash
    MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --variant <name>
    ```
-   Inspect `model/derived/variants/<name>/renders/overview.png` (and `eye_level.png` / `top_ortho.png`) with `read_file`.
+   Inspect `derived/<name>/views/neutral/overview.png` (and `eye_level.png` / `top_ortho.png`) with `read_file`.
 7. Verify the variant test suite passes:
    ```bash
    MPLCONFIGDIR=/tmp/matplotlib .venv/bin/pytest -q tests/test_variants.py

@@ -4,10 +4,10 @@
 by hand and copy changes back.
 
 ```
-model/plan.json ──uv run tirol all──▶ model/derived/geometry.json ──blender -b -P build_model.py──▶
-    model/derived/ground_floor.blend   (scene, collections, materials, cameras)
-    model/derived/ground_floor.glb     (glTF 2.0 for web viewers)
-    model/derived/renders/top_ortho.png, living_to_garden.png, birdseye_cutaway.png
+model/plan.json ──uv run tirol all──▶ derived/current/geometry.json ──blender -b -P build_model.py──▶
+    derived/current/model/model.blend   (scene, collections, materials, cameras)
+    derived/current/model/model.glb     (glTF 2.0 for web viewers)
+    derived/current/views/neutral/top_ortho.png, living_to_garden.png, birdseye_cutaway.png
 ```
 
 1. `uv run tirol all` validates `plan.json` and writes `geometry.json` (see `src/tirol/export.py`): walls as
@@ -76,7 +76,7 @@ Renders use EEVEE with the AgX view transform. `--engine workbench` is a fallbac
 ## Variants
 
 A design variant (`model/variants/<name>.json`, see `src/tirol/design/`) is built with the same script.
-`tirol render-variant` writes `model/derived/variants/<name>/geometry.json`: the base shape plus
+`tirol render-variant` writes `derived/<name>/geometry.json`: the base shape plus
 `walls[].status`, `removed_walls`, `rooms[].zone`, `items` and `variant`. `build_model.py` switches to variant mode
 when the geometry has a `variant` key.
 
@@ -88,12 +88,12 @@ uv run python scripts/blender/run.py --variant <name> --engine workbench   # oth
 ```
 
 A non-zero exit of `render-variant` (design-check errors) only prints a note: the 3D build still runs as long
-as `geometry.json` was written. Outputs in `model/derived/variants/<name>/`:
+as `geometry.json` was written. Outputs in `derived/<name>/`:
 
-- `<name>.blend`, `<name>.glb`
-- `renders/top_ortho.png`: plan cut at 1.2 m with room labels (placed in free floor, away from furniture).
-- `renders/birdseye.png`: bird's-eye cut-away (walls at 2.0 m) with the furniture, no labels.
-- `renders/eye_level.png`: 1.6 m eye height from the living room towards the kitchen/dining extension. Override
+- `model/model.blend`, `model/model.glb` (gitignored)
+- `views/neutral/top_ortho.png`: plan cut at 1.2 m with room labels (placed in free floor, away from furniture).
+- `views/neutral/birdseye.png`: bird's-eye cut-away (walls at 2.0 m) with the furniture, no labels.
+- `views/neutral/eye_level.png`: 1.6 m eye height from the living room towards the kitchen/dining extension. Override
   per variant with an optional `variant.camera = {"location": [x, y, z], "target": [x, y, z], "lens": mm}`
   (mm, z may be omitted: 1600 / 1000), read defensively.
 
@@ -110,7 +110,7 @@ Extra collections and materials in variant mode:
 
 Use the headless script for building, and MCP only for inspection: screenshots, asking for dimensions, trying a
 camera. Then put any real change back into `plan.json` or `build_model.py`. Both MCP servers below run
-LLM-generated Python inside Blender without guards, so open a **copy** of `ground_floor.blend`. The file can be
+LLM-generated Python inside Blender without guards, so open a **copy** of `model/model.blend`. The file can be
 regenerated at any time, but other `.blend` files you have open are at risk.
 
 These are manual steps. This repo does not change any Claude/Antigravity MCP configuration.
@@ -126,7 +126,7 @@ These are manual steps. This repo does not change any Claude/Antigravity MCP con
      the command from the Blender Lab page (`claude mcp add ...`).
    - **Antigravity**: add the Blender Lab Streamable HTTP endpoint (or stdio command from the Blender Lab page) under
      `mcpServers` in `~/.gemini/config/mcp_config.json`.
-4. Open a copy: `cp model/derived/ground_floor.blend /tmp/inspect.blend && open -a Blender /tmp/inspect.blend`.
+4. Open a copy: `cp derived/current/model/model.blend /tmp/inspect.blend && open -a Blender /tmp/inspect.blend`.
 
 Tools include `execute_blender_code`, scene/object summaries, viewport screenshots and renders, and search in the
 bundled bpy API docs.

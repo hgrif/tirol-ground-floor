@@ -20,4 +20,4 @@ The shared project rules live in `AGENTS.md` (symlinked to `CLAUDE.md`). Apply t
 
 ## Visual verification
 
-- After changing `model/plan.json` or any `model/variants/*.json`, always inspect the generated 2D PNGs (`model/derived/ground_floor_plan.png`, `model/derived/variants/<name>/plan.png`) and Blender renders with `read_file` rather than assuming geometry is right from numbers alone.
+- After changing `model/plan.json` or any `model/variants/*.json`, always inspect the generated 2D PNGs (`derived/current/plan/plan.png`, `derived/<name>/plan/plan.png`) and Blender renders with `read_file` rather than assuming geometry is right from numbers alone.

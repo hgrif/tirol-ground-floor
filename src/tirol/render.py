@@ -7,11 +7,14 @@ import math
 import matplotlib
 
 matplotlib.use("Agg")
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon as MplPolygon
 
 from tirol.export import opening_boxes
-from tirol.plan import ROOT, Plan, room_polygon, wall_solid
+from tirol.paths import outputs
+from tirol.plan import Plan, room_polygon, wall_solid
 
 CONF_COLOURS = {
     "original_drawing": "#4b5563",
@@ -93,6 +96,7 @@ def render(plan: Plan, out=None, title="Tirol 104 — ground floor (current situ
     ax.set_title(title, fontsize=11)
     ax.set_xlabel("x [mm] → party wall / neighbour")
     ax.set_ylabel("y [mm] → rear garden")
-    out = out or ROOT / "model/derived/ground_floor_plan.png"
+    out = Path(out) if out else outputs().plan_png
+    out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=160, bbox_inches="tight")
     plt.close(fig)

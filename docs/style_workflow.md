@@ -67,12 +67,12 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
     --variant optie_1 --style warm_minimal_playful --engine cycles --samples 48 --lighting afternoon
 ```
 
-Outputs per variant (leaving diagnostic `renders/` untouched):
-- `model/derived/variants/<name>/renders/styled_<style>/birdseye.png`
-- `model/derived/variants/<name>/renders/styled_<style>/eye/<cam>.png` (`living_to_kitchen`, `kitchen_to_dining`, `dining_to_living`, `living_front`, `backroom_to_street`, `front_to_garden`, `entrance_to_stairs`, `stairs_side`; cameras per variant in `cameras` of `model/variants/<name>.json`; iterate on a few with `--only stairs_side,front_to_garden`)
-- `model/derived/variants/<name>/renders/styled_<style>/overview.png`
-- `model/derived/variants/<name>/renders/styled_<style>/passes/<cam>/{clay.png,depth.png,edges.png,prompt.txt}`
-- Cross-variant matrix: `model/derived/variants/compare_<style>.png`
+Outputs per variant (leaving the unstyled `views/neutral/` untouched):
+- `derived/<name>/views/<style>/birdseye.png`
+- `derived/<name>/views/<style>/eye/<cam>.png` (`living_to_kitchen`, `kitchen_to_dining`, `dining_to_living`, `living_front`, `backroom_to_street`, `front_to_garden`, `entrance_to_stairs`, `stairs_side`; cameras per variant in `cameras` of `model/variants/<name>.json`; iterate on a few with `--only stairs_side,front_to_garden`)
+- `derived/<name>/views/<style>/overview.png`
+- `derived/<name>/_work/passes/<style>/<cam>/{clay.png,depth.png,edges.png,prompt.txt}`
+- Cross-variant matrix: `derived/_compare/<style>.png`
 
 ## 5. Layer 2 — AI Mood Renders & Verification Strips
 

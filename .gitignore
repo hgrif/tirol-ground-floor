@@ -11,9 +11,10 @@ site_sketch/
 *.blend1
 *.FCBak
 
-# design variants: Blender & FreeCAD binary outputs are regenerable
-model/derived/variants/**/*.blend
-model/derived/variants/**/*.glb
-model/derived/variants/**/*.FCStd
-model/derived/variants/**/*.step
-model/derived/variants/**/*.ifc
+# derived/ (layout: src/tirol/paths.py): 3D binaries and intermediates are regenerable
+derived/*/model/*.blend
+derived/*/model/*.glb
+derived/*/model/*.FCStd
+derived/*/model/*.step
+derived/*/model/*.ifc
+derived/*/_work/

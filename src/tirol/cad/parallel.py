@@ -23,8 +23,9 @@ from typing import Literal
 from tirol.cad.dxf import export_plan_dxf, export_variant_dxf
 from tirol.cad.freecad import render_freecad
 from tirol.cad.librecad import render_librecad
-from tirol.design.apply import VARIANTS_DERIVED, apply_variant, export_variant_geometry, list_variants, load_variant
-from tirol.export import DERIVED, export_geometry
+from tirol.design.apply import apply_variant, export_variant_geometry, list_variants, load_variant
+from tirol.export import export_geometry
+from tirol.paths import PlanOutputs, outputs
 from tirol.plan import ROOT, Plan
 
 ALL_BACKENDS = ("mpl", "blender", "librecad", "freecad")
@@ -36,11 +37,15 @@ Status = Literal["OK", "SKIPPED", "FAILED"]
 class RenderTarget:
     name: str
     variant: str | None
-    out_dir: Path
-    geometry: Path
-    dxf: Path
-    cad_dir: Path
-    model_stem: str
+    out: PlanOutputs
+
+    @property
+    def geometry(self) -> Path:
+        return self.out.geometry
+
+    @property
+    def dxf(self) -> Path:
+        return self.out.dxf
 
 
 @dataclass
@@ -71,26 +76,9 @@ def _variant_stem(arg: str) -> str:
 
 def make_target(variant: str | None) -> RenderTarget:
     if variant is None:
-        return RenderTarget(
-            name="base",
-            variant=None,
-            out_dir=DERIVED,
-            geometry=DERIVED / "geometry.json",
-            dxf=DERIVED / "ground_floor.dxf",
-            cad_dir=DERIVED / "cad",
-            model_stem="ground_floor",
-        )
+        return RenderTarget(name="current", variant=None, out=outputs())
     stem = _variant_stem(variant)
-    vdir = VARIANTS_DERIVED / stem
-    return RenderTarget(
-        name=stem,
-        variant=variant,
-        out_dir=vdir,
-        geometry=vdir / "geometry.json",
-        dxf=vdir / f"{stem}.dxf",
-        cad_dir=vdir / "cad",
-        model_stem=stem,
-    )
+    return RenderTarget(name=stem, variant=variant, out=outputs(stem))
 
 
 def parse_args(argv: list[str], default_backends: tuple[str, ...] = ALL_BACKENDS) -> RunConfig:
@@ -110,7 +98,7 @@ def parse_args(argv: list[str], default_backends: tuple[str, ...] = ALL_BACKENDS
     i = 0
     while i < len(argv):
         a = argv[i]
-        if a == "base":
+        if a in ("base", "current"):
             include_base = True
         elif a == "--all":
             include_base = True
@@ -218,7 +206,7 @@ def _prep_target(target: RenderTarget, render_mpl: bool, refresh: bool) -> Backe
             if render_mpl:
                 from tirol.render import render
 
-                png = DERIVED / "ground_floor_plan.png"
+                png = target.out.plan_png
                 render(plan, out=png)
                 outputs.append(png)
         else:
@@ -226,8 +214,8 @@ def _prep_target(target: RenderTarget, render_mpl: bool, refresh: bool) -> Backe
 
             av = apply_variant(load_variant(target.variant))
             report = check_variant(av)
-            target.out_dir.mkdir(parents=True, exist_ok=True)
-            report_path = target.out_dir / "report.md"
+            report_path = target.out.report
+            report_path.parent.mkdir(parents=True, exist_ok=True)
             report_path.write_text(report.to_text() + "\n")
             export_variant_geometry(av)
             outputs.append(target.geometry)
@@ -280,9 +268,9 @@ def _run_blender_job(
         outputs = [
             p
             for p in [
-                target.out_dir / f"{target.model_stem}.blend",
-                target.out_dir / f"{target.model_stem}.glb",
-                target.out_dir / "renders/overview.png",
+                target.out.model_dir / f"{PlanOutputs.MODEL_STEM}.blend",
+                target.out.model_dir / f"{PlanOutputs.MODEL_STEM}.glb",
+                target.out.view_dir() / "overview.png",
             ]
             if p.exists()
         ]
@@ -297,7 +285,7 @@ def _run_blender_job(
 
 
 def _run_librecad_job(target: RenderTarget, allow_fallback: bool) -> BackendOutcome:
-    res = render_librecad(target.dxf, target.cad_dir, allow_fallback=allow_fallback)
+    res = render_librecad(target.dxf, target.out.plan_dir, allow_fallback=allow_fallback)
     if res.ok:
         outputs = [p for p in (res.pdf, res.png) if p is not None]
         msg = "OK (librecad)" if res.renderer == "librecad" else f"OK ({res.renderer})"
@@ -316,7 +304,9 @@ def _run_librecad_job(target: RenderTarget, allow_fallback: bool) -> BackendOutc
 
 
 def _run_freecad_job(target: RenderTarget) -> BackendOutcome:
-    res = render_freecad(target.geometry, target.cad_dir, name=target.model_stem)
+    res = render_freecad(
+        target.geometry, target.out.model_dir, name=PlanOutputs.MODEL_STEM, plan_dir=target.out.plan_dir
+    )
     if res.ok:
         outputs = [p for p in (res.fcstd, res.step, res.ifc, res.plan_svg, res.iso_svg) if p is not None]
         return BackendOutcome(

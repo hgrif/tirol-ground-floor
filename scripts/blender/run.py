@@ -5,11 +5,13 @@
     uv run python scripts/blender/run.py --no-render --engine workbench   # extra args go to build_model.py
 
     uv run python scripts/blender/run.py --variant <name>   # `tirol render-variant <name>`, then build + render
-                                                            # into model/derived/variants/<name>/
+                                                            # into derived/<name>/
     uv run python scripts/blender/run.py --all-variants     # the same for every model/variants/*.json
 
-After every successful render, all PNGs in <out>/renders/ and <out>/renders/angles/ (the cut-away views
-around the floor, `--angles N`, default 4, 0 = off) are combined into <out>/renders/overview.png.
+Outputs (layout: src/tirol/paths.py): derived/<name>/model/model.blend/.glb, the renders in
+derived/<name>/views/<style>/ (<style> = "neutral" without --style) and conditioning passes in
+derived/<name>/_work/passes/<style>/. After every successful render, all PNGs of that views folder, its eye/
+and angles/ (cut-away views around the floor, `--angles N`, default 4, 0 = off) are combined into overview.png.
 
 <name> may also be a path to a variant .json (its file stem is the variant name). A variant with design
 errors (non-zero exit of render-variant) is still built, as long as its geometry.json was written.
@@ -29,11 +31,10 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+from tirol.paths import BASE_NAME, PlanOutputs, compare_sheet, outputs
+
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts/blender/build_model.py"
-BASE_GEOMETRY = ROOT / "model/derived/geometry.json"
-BASE_OUT = ROOT / "model/derived"
-VARIANTS_OUT = ROOT / "model/derived/variants"
 CANDIDATES = [
     os.environ.get("BLENDER_BIN"),
     shutil.which("blender"),
@@ -51,15 +52,25 @@ def find_blender() -> str:
 
 @dataclass
 class Job:
-    """One Blender build: optional variant export first, then build_model.py on `geometry` into `out`."""
+    """One Blender build: optional variant export first, then build_model.py into derived/<name>/."""
 
-    geometry: Path
-    out: Path
     variant: str | None = None  # name or path of the variant json (None = base model)
 
     @property
     def name(self) -> str:
-        return "base" if self.variant is None else variant_name(self.variant)
+        return BASE_NAME if self.variant is None else variant_name(self.variant)
+
+    @property
+    def paths(self) -> PlanOutputs:
+        return outputs(self.name)
+
+    @property
+    def geometry(self) -> Path:
+        return self.paths.geometry
+
+    @property
+    def out(self) -> Path:
+        return self.paths.root
 
 
 def variant_name(arg: str) -> str:
@@ -95,8 +106,8 @@ def parse(argv: list[str]) -> tuple[bool, list[Job], list[str]]:
     if all_variants:
         variants += [v for v in list_variants() if v not in variants]
     if not variants and not all_variants:
-        return refresh, [Job(BASE_GEOMETRY, BASE_OUT)], rest
-    jobs = [Job(VARIANTS_OUT / variant_name(v) / "geometry.json", VARIANTS_OUT / variant_name(v), v) for v in variants]
+        return refresh, [Job()], rest
+    jobs = [Job(v) for v in variants]
     return refresh, jobs, rest
 
 
@@ -122,8 +133,7 @@ def renders_subdir_for(extra: list[str]) -> str:
             return extra[i + 1]
         if a.startswith("--renders-subdir="):
             return a.split("=", 1)[1]
-    style_name = extract_style_name(extra)
-    return f"renders/styled_{style_name}" if style_name else "renders"
+    return outputs().view_dir(extract_style_name(extra)).relative_to(outputs().root).as_posix()
 
 
 def extract_workers(extra: list[str]) -> int:
@@ -162,10 +172,10 @@ def blender_cmd(blender: str, job: Job, extra: list[str], *, auto_threads: int |
         blender, "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(SCRIPT), "--",
         "--geometry", str(job.geometry), "--out", str(job.out), *clean_extra,
     ]  # fmt: skip
-    if job.variant is not None and not any(a.startswith("--blend-name") for a in clean_extra):
-        cmd += ["--blend-name", job.name]
-    if extract_style_name(clean_extra) and not any(a.startswith("--renders-subdir") for a in clean_extra):
+    if not any(a.startswith("--renders-subdir") for a in clean_extra):
         cmd += ["--renders-subdir", renders_subdir_for(clean_extra)]
+    if not any(a.startswith("--passes-dir") for a in clean_extra):
+        cmd += ["--passes-dir", str(job.paths.passes_dir(extract_style_name(clean_extra)))]
     if auto_threads and not any(a == "--threads" or a.startswith("--threads=") for a in clean_extra):
         cmd += ["--threads", str(auto_threads)]
     return cmd
@@ -189,7 +199,7 @@ def overview_sources(renders: Path) -> list[Path]:
 
 
 def contact_sheet(renders: Path, cols: int = 3, cell_w: int = 960, title: str = "") -> Path | None:
-    """Combine the renders into renders/overview.png: a grid of `cols` columns, each image captioned."""
+    """Combine the renders into overview.png: a grid of `cols` columns, each image captioned."""
     from PIL import Image, ImageDraw, ImageFont
 
     files = overview_sources(renders)
@@ -235,9 +245,9 @@ def export_variant(job: Job) -> None:
               flush=True)  # fmt: skip
 
 
-def write_pass_prompts(job: Job, renders_dir: Path, style_name: str | None) -> None:
+def write_pass_prompts(job: Job, style_name: str | None) -> None:
     """If conditioning passes exist and a style profile is active, write prompt.txt into each passes/<cam>/ dir."""
-    passes_root = renders_dir / "passes"
+    passes_root = job.paths.passes_dir(style_name)
     if not style_name or not passes_root.is_dir():
         return
     import json
@@ -253,7 +263,7 @@ def write_pass_prompts(job: Job, renders_dir: Path, style_name: str | None) -> N
 
 
 def write_comparison_matrix(jobs: list[Job], extra: list[str]) -> Path | None:
-    """Combine styled renders across multiple variants into model/derived/variants/compare_<style>.png."""
+    """Combine styled renders across multiple variants into derived/_compare/<style>.png."""
     if len(jobs) < 2 or "--no-render" in extra:
         return None
     from tirol.style.mood import compose_variant_grid
@@ -273,7 +283,8 @@ def write_comparison_matrix(jobs: list[Job], extra: list[str]) -> Path | None:
             cam_map["eye_level"] = rdir / "eye_level.png"
         cols_data.append((j.name, cam_map))
     cam_order = ["birdseye", *EYE_ORDER, "eye_level"]
-    out_path = VARIANTS_OUT / f"compare_{style_name}.png"
+    out_path = compare_sheet(style_name)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     res = compose_variant_grid(cols_data, cam_order, out_path, title=f"Tirol 104 comparison ({style_name})")
     if res:
         print(f"[run] compare {res}", flush=True)
@@ -321,7 +332,7 @@ def main() -> None:
             sheet = contact_sheet(rdir, title=title)
             if sheet:
                 print(f"[run] overview {sheet}", flush=True)
-            write_pass_prompts(job, rdir, style_name)
+            write_pass_prompts(job, style_name)
         return job.name, rc
 
     failed: list[str] = []

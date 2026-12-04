@@ -20,7 +20,8 @@ from shapely.geometry import Polygon
 from shapely.ops import polylabel, unary_union
 
 from tirol.design.checks_common import load_bearing_state
-from tirol.export import DERIVED, opening_boxes
+from tirol.export import opening_boxes
+from tirol.paths import outputs
 from tirol.plan import Plan, footprint, room_polygon, wall_solid
 
 if TYPE_CHECKING:
@@ -626,7 +627,7 @@ def export_plan_dxf(plan: Plan, out: Path | None = None) -> Path:
     )
     _finalize_extents(doc, pmin, pmax)
 
-    out_path = Path(out) if out is not None else DERIVED / "ground_floor.dxf"
+    out_path = Path(out) if out is not None else outputs().dxf
     out_path.parent.mkdir(parents=True, exist_ok=True)
     doc.saveas(out_path)
     return out_path
@@ -634,8 +635,6 @@ def export_plan_dxf(plan: Plan, out: Path | None = None) -> Path:
 
 def export_variant_dxf(av: AppliedVariant, out: Path | None = None) -> Path:
     """Export an AppliedVariant as an architectural R2010 DXF with demolition/new walls & furniture."""
-    from tirol.design.apply import VARIANTS_DERIVED
-
     doc = _setup_doc()
     msp = doc.modelspace()
     boxes = opening_boxes(av.plan)
@@ -661,7 +660,7 @@ def export_variant_dxf(av: AppliedVariant, out: Path | None = None) -> Path:
     )
     _finalize_extents(doc, pmin, pmax)
 
-    out_path = Path(out) if out is not None else VARIANTS_DERIVED / av.name / f"{av.name}.dxf"
+    out_path = Path(out) if out is not None else outputs(av.name).dxf
     out_path.parent.mkdir(parents=True, exist_ok=True)
     doc.saveas(out_path)
     return out_path

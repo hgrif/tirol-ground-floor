@@ -4,7 +4,7 @@
     uv run python scripts/variant_discussion.py optie_2    # one sheet
 
 Input:  docs/figures/variant_discussion/markers.json (sketch crop + markers per sheet),
-        model/derived/variants/<name>/renders/top_ortho.png + geometry.json (run scripts/blender/run.py --variant first).
+        derived/<name>/views/neutral/top_ortho.png + geometry.json (run scripts/blender/run.py --variant first).
 Output: docs/figures/variant_discussion/<name>.png
 
 Sketch marker positions are pixel coordinates in the cropped sketch. They are labels for discussion only and are
@@ -25,11 +25,11 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+from tirol.paths import outputs
+
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "docs/figures/variant_discussion"
 SPEC = FIG / "markers.json"
-VARIANTS_OUT = ROOT / "model/derived/variants"
-BASE_GEOMETRY = ROOT / "model/derived/geometry.json"
 
 PANEL_H = 1500
 MARGIN = 40
@@ -197,9 +197,9 @@ def build_sheet(sheet: dict) -> Path:
     name = sheet["name"]
     is_variant = sheet.get("variant", True)
     if is_variant:
-        vdir = VARIANTS_OUT / name
-        geo = json.loads((vdir / "geometry.json").read_text())
-        right = annotate_render(vdir / "renders/top_ortho.png", geo, sheet)
+        vout = outputs(name)
+        geo = json.loads(vout.geometry.read_text())
+        right = annotate_render(vout.view_dir() / "top_ortho.png", geo, sheet)
         right_cap = "Model: Blender top-down render (dimensions from plan.json + furniture library)"
     else:
         right = annotate_render(ROOT / sheet["right"], None, sheet)
@@ -208,7 +208,7 @@ def build_sheet(sheet: dict) -> Path:
         left = annotate_sketch(load_sketch(sheet["sketch"]), sheet)
         left_cap = f"Owner sketch: {sheet['sketch']['file']} (cropped; intent only, not to scale)"
     else:
-        left = Image.open(ROOT / "model/derived/renders/top_ortho.png").convert("RGB")
+        left = Image.open(outputs().view_dir() / "top_ortho.png").convert("RGB")
         left = left.resize((round(left.width * PANEL_H / left.height), PANEL_H), Image.LANCZOS)
         left_cap = "No sketch (worked example). Left: current situation (base model) for reference."
 

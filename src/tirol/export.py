@@ -8,9 +8,10 @@ import math
 
 from shapely.geometry import Polygon
 
-from tirol.plan import ROOT, Plan, footprint, wall_solid
+from tirol.paths import DERIVED, outputs
+from tirol.plan import Plan, footprint, wall_solid
 
-DERIVED = ROOT / "model/derived"
+__all__ = ["DERIVED", "export_dxf", "export_geometry", "opening_boxes"]
 
 
 def _coords(poly: Polygon) -> list[list[float]]:
@@ -66,7 +67,7 @@ _DEFAULT = object()
 
 
 def export_geometry(plan: Plan, out=_DEFAULT) -> dict:
-    """Build geometry.json; write it to `out` (default model/derived/geometry.json, None = don't write)."""
+    """Build geometry.json; write it to `out` (default derived/current/geometry.json, None = don't write)."""
     geo = {
         "units": "mm",
         "walls": [
@@ -91,7 +92,7 @@ def export_geometry(plan: Plan, out=_DEFAULT) -> dict:
         "footprint": _coords(footprint(plan)),
     }
     if out is _DEFAULT:
-        out = DERIVED / "geometry.json"
+        out = outputs().geometry
     if out is not None:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(geo, indent=1))

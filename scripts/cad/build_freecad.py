@@ -8,8 +8,8 @@ Reads `geometry.json` (in mm — native FreeCAD units) and generates:
   - <out>/freecad_iso.svg   headless 3D isometric cutaway hidden-line drawing (HLR SVG)
 
 Invocation:
-  TIROL_FC_GEOMETRY=model/derived/geometry.json \\
-  TIROL_FC_OUT=model/derived/cad \\
+  TIROL_FC_GEOMETRY=derived/current/geometry.json \\
+  TIROL_FC_OUT=derived/current/model \\
   TIROL_FC_NAME=ground_floor \\
   freecadcmd scripts/cad/build_freecad.py
 """
