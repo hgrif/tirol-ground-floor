@@ -62,6 +62,17 @@ def test_item_overlap_and_ceiling():
     assert has(r, "items", "error", "a1", "a2", text="hard bodies overlap")
 
 
+def test_floor_to_ceiling_cabinet_warns_while_taller_errors():
+    r_fit = run(items=[{"id": "cab", "type": "wardrobe", "x": -1000, "y": 3000, "rotation": 90, "h": 2350}])
+    assert r_fit.ok, r_fit.to_text()
+    assert has(r_fit, "items", "warning", "cab", text="ceiling")
+    assert not has(r_fit, "items", "error", "cab", text="ceiling")
+
+    r_tall = run(items=[{"id": "cab", "type": "wardrobe", "x": -1000, "y": 3000, "rotation": 90, "h": 2360}])
+    assert not r_tall.ok
+    assert has(r_tall, "items", "error", "cab", text="ceiling")
+
+
 def test_soft_items_and_rug_may_overlap():
     r = run(items=[
         {"id": "rug", "type": "rug", "x": 1500, "y": 5000},
