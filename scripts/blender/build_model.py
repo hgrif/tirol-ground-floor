@@ -892,6 +892,18 @@ def build(geo: dict, style: dict | None = None) -> dict:
                 sectioned_copy(p, CUTAWAY_Z, cols["WallsCutaway"], "_cut")
             build_stairwell(f, f2f, ceilings_objs, adjacent_ceiling(f["polygon"], geo["rooms"]), cols, panel_mat)
             continue
+        if "z0" in f or "ceiling" in kind or "koof" in kind:
+            z0 = float(f.get("z0", 0.0)) * MM
+            z1 = float(f["z1"]) * MM if "z1" in f else adjacent_ceiling(f["polygon"], geo["rooms"])
+            overhead = z0 >= 1.5
+            # Overhead ceiling koof / bulkhead: goes in Ceilings so top/bird's-eye cutaway views stay open,
+            # and runs up through the ceiling slab so no light slot opens between the koof and ceiling.
+            top = z1 + CEILING_T if overhead else z1
+            target_coll = cols["Ceilings"] if overhead else cols["Fixtures"]
+            koof_mat = ceiling_mat if overhead else fix_mat
+            ob = prism(f["id"], f["polygon"], z0, top, target_coll, koof_mat)
+            ob["kind"] = f["kind"]
+            continue
         if "fireplace" in kind or "chimney" in kind:  # chimney breast runs to the ceiling
             h = adjacent_ceiling(f["polygon"], geo["rooms"])
         elif "counter" in kind:
@@ -1103,7 +1115,7 @@ def build_item(it: dict, coll) -> None:
         f.box(0, 0, 0.0, w, d, max(h, 0.008), item_mat("_rug", (0.78, 0.72, 0.62), roughness=1.0))
     elif t == "toilet_bowl_wall_hung":  # bowl only; the koof behind it is a wall (flush plate on its face)
         f.box(0, 0, 0.22, w, d, 0.18, white)
-        f.box(0, d / 2 + 0.004, 0.95, 0.25, 0.008, 0.17, item_mat("_chrome", (0.75, 0.75, 0.78), roughness=0.15))
+        f.box(0, d / 2 - 0.005, 0.95, 0.25, 0.010, 0.17, white)
     elif t in ("toilet_wall_hung", "toilet_floor"):
         if t == "toilet_wall_hung":
             frame = 0.15
@@ -1528,7 +1540,7 @@ def _setup_styled_lighting(cols, geo: dict, style: dict, lighting_override: str 
         ("Area_dining_bay", (-1.8, 12.2, 2.28), 2.4, 2.2, 30.0),
         ("Area_storage", (-1.2, 5.0, 2.25), 1.2, 2.0, 18.0),
         ("Area_hall", (4.55, 1.45, 2.38), 0.9, 1.8, 9.0),
-        ("Area_toilet", (3.35, 0.47, 2.38), 0.6, 0.5, 4.5),
+        ("Area_toilet", (3.45, 0.47, 2.38), 0.55, 0.5, 5.0),
     ]
     for name, loc, sx, sy, energy in area_specs:
         la = bpy.data.lights.new(name, "AREA")

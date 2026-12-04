@@ -855,7 +855,10 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
 
     elif t == "toilet_bowl_wall_hung":  # bowl only; the koof behind it is a wall (flush plate on its face)
         f.cyl(0, 0, 0.22, w, d, 0.20, mats["ceramic_white"], segments=24)
-        f.box(0, d / 2 + 0.004, 0.95, 0.25, 0.008, 0.17, mats["rvs_fittings"])  # brushed RVS flush plate
+        # Owner choice 2026-12-04: white flush plate (achterplaat / bedieningsplaat), proud of the koof face
+        f.box(0, d / 2 - 0.005, 0.95, 0.25, 0.010, 0.17, mats["ceramic_white"], bevel=0.002)
+        f.box(-0.037, d / 2 - 0.011, 0.9775, 0.105, 0.004, 0.115, mats["ceramic_white"], bevel=0.001)
+        f.box(0.0585, d / 2 - 0.011, 0.9775, 0.062, 0.004, 0.115, mats["ceramic_white"], bevel=0.001)
 
     elif t in ("toilet_wall_hung", "toilet_floor"):
         f.box(0, d / 2 - 0.08, 0.0, w, 0.16, 1.10, mats["walls"])
