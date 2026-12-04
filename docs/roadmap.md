@@ -101,6 +101,9 @@ milling for underfloor heating; permit check for any footprint change.
     keeps the warm fill light; true-size rounded edges for procedural cushions. `scripts/fetch_assets.py` rebuilds the
     assets from `assets/furniture/manifest.json`. Before/after: `docs/figures/realistic_furniture/optie_3_before_after.jpg`.
     Gaps: Poly Haven has no modern sofa (sofas stay procedural), kitchen/wardrobes stay procedural (exact sizes).
+  - Realistic people (2026-12-04): MakeHuman (MPFB 2, CC0 assets) man 1.80 / woman 1.70 / child 1.20 m in
+    `assets/people/` replace the procedural mannequins in plain and styled renders (`scripts/make_people.py`
+    regenerates them; MPFB + asset pack live in git-ignored `.tools/`). optie_4 now also has styled renders.
 - Done (Phase 2, 2026-12-04):
   - Extracted pixel-verified CIE Lab palettes across all 6 Pinterest inspiration boards in `data/inspiratie/` (196 pins:
     `tirol-keuken`, `tirol-woonkamer`, `tirol-hal`, `tirol-speelruimte`, `tirol-tuin`, `tirol-wc-beneden` + combined
