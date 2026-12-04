@@ -693,7 +693,7 @@
   },
   {
    "id": "R_storage",
-   "name": "Side entrance / mudroom + bikes (storage)",
+   "name": "Side entrance / mudroom (storage, empty)",
    "polygon": [
     [
      -1993.0,
@@ -2147,76 +2147,6 @@
    "d": 600,
    "z0": 0,
    "h": 2010,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "M_bike_1",
-   "type": "bike_parking",
-   "name": "Bicycle parking place, one bike (1800 long, 600 handlebar)",
-   "category": "storage",
-   "polygon": [
-    [
-     -981.0,
-     3115.0
-    ],
-    [
-     -381.0,
-     3115.0
-    ],
-    [
-     -381.0,
-     4915.0
-    ],
-    [
-     -981.0,
-     4915.0
-    ]
-   ],
-   "center": [
-    -681.0,
-    4015.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 1800,
-   "d": 600,
-   "z0": 0,
-   "h": 1100,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "M_bike_2",
-   "type": "bike_parking",
-   "name": "Bicycle parking place, one bike (1800 long, 600 handlebar)",
-   "category": "storage",
-   "polygon": [
-    [
-     -981.0,
-     4925.0
-    ],
-    [
-     -381.0,
-     4925.0
-    ],
-    [
-     -381.0,
-     6725.0
-    ],
-    [
-     -981.0,
-     6725.0
-    ]
-   ],
-   "center": [
-    -681.0,
-    5825.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 1800,
-   "d": 600,
-   "z0": 0,
-   "h": 1100,
    "features": {},
    "feature_offsets": []
   },

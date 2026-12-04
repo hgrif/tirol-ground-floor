@@ -4,7 +4,7 @@
  "title": "Owner sketch option III — long peninsula from the old shed, storage as second entrance",
  "status": "owner_sketch",
  "source_sketch": "data/schetsen/optie_3.heic",
- "description": "Intent read from the owner's sketch 'Optie III — Begane grond — schaal ca. 1:100' (brief: docs/knowledge/owner_sketches.md §2-3), updated with the owner's answers of 2026-12-03. (1) Functions: living stays at the street side of the house (L-sofa in the front-left corner, TV on the hall wall where the old hall door was, a smaller round rug, a desk with chair on the party wall behind the stair); the living room runs open into a kitchen strip in front of the 1985 rear wall (no glass wall, owner 2026-12-03); the kitchen is one long custom counter on both sides of the 1985 rear wall running into the old shed, with tall units in the shed (L with the counter) and a cupboard in the shed's rear part; dining stays in the rear-left corner of the extension; the storage becomes a second entrance / mudroom with bike storage, with a cabinet strip (the storage door part of it) on its kitchen side. (2) Walls: W_rear_orig kept with its openings; X_right and X_dining_kast removed (shed open to the kitchen); under-stair cupboard W_stair removed; the hall is extended alongside the stair: W_entree is replaced by its solid front part (old door closed up) plus a glass wall G_hall along the stair and across its garden end, with the hall -> living door at that garden-side end. (3) Kitchen: custom counter x 1170-5190, 600 deep on the garden side + the wall band + 400 deep on the house side (stools), continued into the shed to its east wall; sink, dishwasher and hob on the garden side; fridge + oven + larder tall units along the shed's east wall from the counter's garden edge. (6) Sketch-pad review 2026-12-04: one L-sofa; the old shed becomes a sitting nook (sofa + plant) with a single fridge column connected to the counter (oven under the hob); the cabinet strip's fronts and its integrated storage door are in line with the 1985 rear wall (storage partition moved towards the garden). (4) No wet room. (5) Open questions: see assumptions.",
+ "description": "Intent read from the owner's sketch 'Optie III — Begane grond — schaal ca. 1:100' (brief: docs/knowledge/owner_sketches.md §2-3), updated with the owner's answers of 2026-12-03. (1) Functions: living stays at the street side of the house (L-sofa in the front-left corner, TV on the hall wall where the old hall door was, a smaller round rug, a desk with chair on the party wall behind the stair); the living room runs open into a kitchen strip in front of the 1985 rear wall (no glass wall, owner 2026-12-03); the kitchen is one long custom counter on both sides of the 1985 rear wall running into the old shed, with tall units in the shed (L with the counter) and a cupboard in the shed's rear part; dining stays in the rear-left corner of the extension; the storage becomes a second entrance / mudroom, kept empty (owner 2026-12-04), with a cabinet strip (the storage door part of it) on its kitchen side. (2) Walls: W_rear_orig kept with its openings; X_right and X_dining_kast removed (shed open to the kitchen); under-stair cupboard W_stair removed; the hall is extended alongside the stair: W_entree is replaced by its solid front part (old door closed up) plus a glass wall G_hall along the stair and across its garden end, with the hall -> living door at that garden-side end. (3) Kitchen: custom counter x 1170-5190, 600 deep on the garden side + the wall band + 400 deep on the house side (stools), continued into the shed to its east wall; sink, dishwasher and hob on the garden side; fridge + oven + larder tall units along the shed's east wall from the counter's garden edge. (6) Sketch-pad review 2026-12-04: one L-sofa; the old shed becomes a sitting nook (sofa + plant) with a single fridge column connected to the counter (oven under the hob); the cabinet strip's fronts and its integrated storage door are in line with the 1985 rear wall (storage partition moved towards the garden). (4) No wet room. (5) Open questions: see assumptions.",
  "assumptions": [
   "All dimensions come from model/plan.json (mostly funda_indicative, +-5-10 cm) and the furniture library (common standard sizes); item positions were computed in code from wall faces, never scaled from the photo. The sketch only gave intent; its proportions are loose.",
   "1985 rear wall W_rear_orig kept with its openings (owner, 2026-12-03). The counter is built through it and encloses the pier x 2600-3230; the stub x 4830-5200 is inside the counter too.",
@@ -16,7 +16,7 @@
   "Old shed = sitting nook (owner 2026-12-04, sketch pad: 'Add a couch + space to sit here (similar to option 2)'): the cupboard C_shed_cabinet (owner 2026-12-03: 'the box is a cupboard') is replaced by a 2.5-seat sofa P_sofa against the shed's rear wall (x 4270-6170, y 10707-11657, facing the kitchen) and a plant P_plant beside it, as optie_2's nook; 2.12 m ceiling. The heat-pump indoor unit is not on the ground floor (attic).",
   "Shed: both X_right and X_dining_kast removed (dotted line on the sketch runs on to the tall units). The existing cupboard door O_kast_door disappears with X_right. X_kast (outer shed wall) kept.",
   "Cabinet strip (owner 2026-12-03: faces the kitchen, the door is part of the cabinet strip; 2026-12-04 sketch pad: 'these cabinets should align with the wall'): the storage partition is moved 366 mm towards the garden (X_berging_kitchen -> X_berging_kitchen_o3, kitchen face y 8040, as optie_2) so the 600-deep wardrobe fronts (C_strip_w, C_strip_e) are flush with the 1985 rear wall's garden face (y 8650); strip from the slanted wall to W_left. The storage door O_strip_door (805) sits in that front plane, hinged on the slanted-wall side and opening into the kitchen towards the garden (as sketched); behind it a frameless passage O_strip_passage in the moved partition (600 reveal). The storage (mudroom) grows by ~0.9 m2. Alternative (open): keep the partition and use ~980-deep cabinets.",
-  "Storage = side entrance / mudroom with bike storage (owner, 2026-12-03): coat cabinet and bench removed; two bike places (new library item bike_parking, 1800 x 600) in line along the end wall, free route of >= 1 m from the side-path door O_berging_front to the kitchen door.",
+  "Storage = side entrance / mudroom with bike storage (owner, 2026-12-03): coat cabinet and bench removed; two bike places (new library item bike_parking, 1800 x 600) in line along the end wall, free route of >= 1 m from the side-path door O_berging_front to the kitchen door. Owner 2026-12-04: mudroom emptied - the two bike places M_bike_1/M_bike_2 are removed; nothing is modelled in the storage.",
   "L-sofa (owner 2026-12-03: an L like option I; 2026-12-04 sketch pad: 'Fix the L-coach'): ONE L-shaped sofa L_sofa (library sofa_l, legs 950) as optie_1, along the front facade (x 10-1910) and the end wall (y 10-3260), replacing sofa_2 + sofa_3; no coffee table (owner 2026-12-03).",
   "Round rug a bit smaller (owner): 1600 x 1600 (was 2000; library rug is rectangular), near the end wall in the middle zone, as on the sketch.",
   "Desk (owner: size more in line with the sketch if that is a common size, a chair instead of a box): the sketch draws it about twice as long as deep, so the common 160 x 80 desk (new library item desk_160x80, was 140 x 70) against the party wall between the stair end and the glass wall, with a separate chair item.",
@@ -27,7 +27,7 @@
   "Modelling detail: a 5 mm joint is left between K_counter and K_counter_shed because two end-to-end counter pieces are otherwise reported as facing counters at 0 mm.",
   "Ground-floor bathroom: not in this option (as option I, where the owner dropped it).",
   "Hall length (owner 2026-12-03: 'the hallway is shorter in the sketch'): the extended hall now ends at y 3950, halfway along the stair run (F_stair y 2825-5080), instead of at the stair's garden end (5160). The rule is the stair midpoint; the sketch gives intent only. The hall door (930) stays in the hall's garden-side end; the stair's upper half gets fixed glass along its open side towards the living room (also the balustrade), and the glass under the top of the stair stays. Living room +1.4 m2. To confirm: exact hall length.",
-  "Sketch-pad review 2026-12-04, note 'Remove these cabinets from the mudroom' (two loops): NOT applied, ambiguous. Intersecting the loops with derived/optie_3/geometry.json, the mudroom loop holds only the two bike places M_bike_1/M_bike_2 (the sketch pad draws every item as a plain box, so they read as cabinets) and the other loop holds only the desk S_desk + chair S_chair in the living room; there are no cabinets in either loop. Both were explicit owner requests (bike storage, desk with chair), so they are kept until the owner confirms what should go."
+  "Sketch-pad review 2026-12-04, note 'Remove these cabinets from the mudroom' (two loops): NOT applied, ambiguous. Intersecting the loops with derived/optie_3/geometry.json, the mudroom loop holds only the two bike places M_bike_1/M_bike_2 (the sketch pad draws every item as a plain box, so they read as cabinets) and the other loop holds only the desk S_desk + chair S_chair in the living room; there are no cabinets in either loop. Owner confirmed 2026-12-04: empty the mudroom -> M_bike_1/M_bike_2 removed. The desk + chair in the living room are kept (the note was about the mudroom)."
  ],
  "structural_notes": [
   "W_rear_orig (1985 rear wall) kept: openings, lintels and the pier x 2600-3230 unchanged. The counter is built around the pier and fills the openings' floor band: no fixing/chasing into the pier without the engineer.",
@@ -250,7 +250,7 @@
   },
   {
    "id": "R_storage",
-   "name_en": "Side entrance / mudroom + bikes (storage)",
+   "name_en": "Side entrance / mudroom (storage, empty)",
    "zone": "hall",
    "polygon": [
     [
@@ -428,22 +428,6 @@
    "rotation": 180,
    "w": 1119.0,
    "note": "Cabinet strip, part 2: from the storage door to the end wall W_left, fronts flush with the 1985 rear wall's garden face (y 8650), facing the kitchen. With C_strip_w and the door O_strip_door in the same front plane it reads as one cabinet wall (owner)."
-  },
-  {
-   "id": "M_bike_1",
-   "type": "bike_parking",
-   "x": -681.0,
-   "y": 4015.0,
-   "rotation": 270,
-   "note": "Bike parked along the end wall (owner: the mudroom is also bike storage); walking side towards the slanted wall, free route from the side-path door to the kitchen door."
-  },
-  {
-   "id": "M_bike_2",
-   "type": "bike_parking",
-   "x": -681.0,
-   "y": 5825.0,
-   "rotation": 270,
-   "note": "Bike parked along the end wall (owner: the mudroom is also bike storage); walking side towards the slanted wall, free route from the side-path door to the kitchen door."
   },
   {
    "id": "L_sofa",
