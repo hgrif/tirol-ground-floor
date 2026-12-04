@@ -795,6 +795,10 @@
     add("styled:kitchen_to_dining", "Eye: Kitchen → Dining");
     add("styled:dining_to_living", "Eye: Dining → Living");
     add("styled:living_front", "Eye: Living Front");
+    add("styled:backroom_to_street", "Eye: Back Room → Street");
+    add("styled:front_to_garden", "Eye: Front → Garden");
+    add("styled:entrance_to_stairs", "Eye: Entrance → Stairs");
+    add("styled:stairs_side", "Eye: Stairs (side)");
     add("mood:living_to_kitchen", "AI Mood: Living → Kitchen");
     add("plan:plan", "2D Floor Plan");
     add("plan:compare", "2D Plan vs Existing");
