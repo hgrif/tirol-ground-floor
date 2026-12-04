@@ -63,6 +63,10 @@ def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str =
         "kitchen_to_dining": "Eye-level interior view from the kitchen looking toward the dining area in the faceted rear-left glazed bay and garden.",
         "dining_to_living": "Eye-level interior view from the rear dining bay looking back past the kitchen island/peninsula into the living room.",
         "living_front": "Eye-level interior view across the living room toward the sofa, rug, TV wall, and front facade window.",
+        "backroom_to_street": "Eye-level interior view from the rear half of the original 1985 house looking forward through the living room to the street-facing front window.",
+        "front_to_garden": "Eye-level interior view along the full depth of the house, from just inside the front facade through the living room and kitchen to the garden glazing.",
+        "entrance_to_stairs": "Eye-level interior view from just inside the front door along the narrow entrance hall toward the straight wooden stair rising to the rear.",
+        "stairs_side": "Eye-level interior view from the living side looking sideways at the straight wooden stair along the party wall.",
     }.get(camera_name, f"Eye-level interior view ({camera_name}).")
 
     rear_wall_lock = (

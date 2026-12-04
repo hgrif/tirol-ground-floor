@@ -31,7 +31,10 @@ from tirol.style import STYLES_DIR, list_styles
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 DEFAULT_OUT = ROOT / "site"
 
-EYE_ORDER = ["living_to_kitchen", "kitchen_to_dining", "dining_to_living", "living_front", "eye_level"]
+EYE_ORDER = [
+    "living_to_kitchen", "kitchen_to_dining", "dining_to_living", "living_front",
+    "backroom_to_street", "front_to_garden", "entrance_to_stairs", "stairs_side", "eye_level",
+]  # fmt: skip
 ORBIT_ORDER = ["front_left", "front_right", "rear_right", "rear_left"]
 
 CAMERA_LABELS: dict[str, str] = {
@@ -39,6 +42,10 @@ CAMERA_LABELS: dict[str, str] = {
     "kitchen_to_dining": "Kitchen → Dining",
     "dining_to_living": "Dining → Living",
     "living_front": "Living Front",
+    "backroom_to_street": "Back Room → Street",
+    "front_to_garden": "Front → Garden",
+    "entrance_to_stairs": "Entrance → Stairs",
+    "stairs_side": "Stairs (side)",
     "eye_level": "Eye Level",
     "birdseye": "Bird's-eye",
     "top_ortho": "Top Ortho",
