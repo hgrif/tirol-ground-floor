@@ -83,7 +83,6 @@ def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str =
         "backroom_to_street": "Eye-level interior view from the rear half of the original 1985 house looking forward through the living room to the street-facing front window.",
         "front_to_garden": "Eye-level interior view along the full depth of the house, from just inside the front facade through the living room and kitchen to the garden glazing.",
         "entrance_to_stairs": "Eye-level interior view from just inside the front door along the narrow entrance hall toward the straight aubergine-painted stair rising to the rear.",
-        "stairs_side": "Eye-level interior view from the living side looking sideways at the straight aubergine-painted stair along the party wall.",
         "hall_to_toilet": "Portrait eye-level interior view from the entrance hall looking through the open WC doorway into the compact toilet room with its wall-hung toilet on the koof, white flush plate, overhead ceiling koof at the back wall, and small hand basin (fonteintje) with brushed stainless-steel tap.",
     }.get(camera_name, f"Eye-level interior view ({camera_name}).")
 

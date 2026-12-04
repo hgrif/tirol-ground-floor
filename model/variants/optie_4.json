@@ -738,19 +738,6 @@
    ],
    "lens": 18
   },
-  "stairs_side": {
-   "location": [
-    1300,
-    3900,
-    1550
-   ],
-   "target": [
-    4740,
-    4000,
-    1300
-   ],
-   "lens": 20
-  },
   "dining_wide": {
    "location": [
     -500,

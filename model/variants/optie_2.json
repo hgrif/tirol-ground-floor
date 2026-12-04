@@ -14,7 +14,7 @@
   "1985 rear wall W_rear_orig kept with both openings (x 220-2600, 3230-4830) and the pier x 2600-3230 (owner, 2026-12-03).",
   "Shed (owner 2026-12-04, sketch pad, applies to all options): X_right AND X_dining_kast are removed (O_kast_door goes with X_right); the 200x200 corner pillar W_shed_pillar (x 5200-5400, y 10820-11020) carries the beam along the old X_right line. The shed is lined with 150 mm internal insulation W_shed_insul (100 PIR + 32 battens/service void + 18 MDF; was 120): back wall y 11657->11507, east x 6280->6130, rear-leg west x 4260->4410 (also closes the reveal where X_dining_kast stood) and south y 8627->8777. Two recessed cabinets (not protruding into the room); the green run's fronts are flush with the ORIGINAL HOUSE wall, i.e. the room-side face of the 1985 party wall W_party (x 5200) continued into the extension (owner correction 2026-12-04), so it reads as a continuation of the house wall; the pillar W_shed_pillar is shifted to x 5200-5400 so its face is flush with the same house-wall line (owner 2026-12-04); blue S_shed_cab_rear in the rear leg (x 4420-5190, front y 10820 = dining face of X_rear_dining, 600 deep, 87 mm dead space behind) and green K_shed_tall in the main leg (front x 5200, y 8780-10810, 600 deep, 330 mm service void behind). The corner behind the pillar (x 5380-6130, y 10820-11507) is dead space.",
   "Glass wall living | kitchen REMOVED (owner 2026-12-03, artifact comment: 'remove the glass wall B'): living (street side) and kitchen (rear half of the house) are one open space; the zone boundary stays on the stair-wall line (y 5160). Earlier: G_living with fixed glass + a 930 door (x 0-3030, y 5060-5160).",
-  "Extended hall (owner, 2026-12-03 & 2026-12-04): the hall continues past its old rear wall alongside the stair to y 5060. W_entree is replaced by solid wall W_entree_o2 (x 3030-3100, y 1150-3600, solid run 2450 mm after replacing the street-most ~775 mm glass panel by solid wall on 2026-12-04) and fixed glass wall G_hall (x 3030-3100, y 3600-5160, 1560 mm = 2 panes of 780 mm) towards the living room; G_hall_end (y 5060-5160, x 3100-4200) holds a 930 glass door (x 3185-4115) into the kitchen, opening into the hall. The existing hall door O_living_hall (y 1450-2120) is closed into wall (owner 2026-12-04), so the hall reaches the living room only through the glass door and the kitchen. The under-stair cupboard door O_stair_kast (y 4240-5030) is a closed interior door opening into the extended hall, hinged on the garden side (owner 2026-12-04). Living room loses ~2.6 m2 (14.8 m2).",
+  "Extended hall (owner, 2026-12-03 & 2026-12-04): the hall continues past its old rear wall alongside the stair to y 5060. W_entree is replaced by a full-length solid hall wall W_entree_o2 (x 3030-3100, y 1150-5160, updated 2026-12-04: the full wall behind the TV is solid instead of glass; G_hall / O_hall_glass removed); G_hall_end (y 5060-5160, x 3100-4200) holds a 930 glass door (x 3185-4115) into the kitchen, opening into the hall. The existing hall door O_living_hall (y 1450-2120) is closed into wall (owner 2026-12-04), so the hall reaches the living room only through the glass door and the kitchen. The under-stair cupboard door O_stair_kast (y 4240-5030) is a closed interior door opening into the extended hall, hinged on the garden side (owner 2026-12-04). Living room loses ~2.6 m2 (14.8 m2).",
   "Party-wall run from the stair to the 1985 rear wall (3220 mm, y 5170-8390; updated 2026-12-04): moving the 600 mm tall freezer column into the insulated shed alcove frees up the party wall for tall fridge + stacked oven/oven_compact columns K_tall (1200, y 5170-6370 at the stair end) plus an expanded 2020 mm sink/prep run K_run_sink (y 6370-8390: 400 prep + 600 dishwasher + 600 sink + 420 landing) with matching 2020 mm wall cabinets K_wall_cab. Island stays 3200 (y 6620-9820).",
   "Hob on the island across the sink (owner). The hob centre stays at y 7720 (offset 1100) to keep >= 300 landing to the island's street end and clear of the pier; the sink centre (y 7670) sits nearly dead-opposite the hob (50 mm offset), with fridge at y 6070. Work triangle 2.02 / 2.61 / 1.60 m (sum 6.23 m), all legs within 1.2-2.7 m.",
   "Run and island: 1210 mm aisle (>= 1200). The island encloses the pier; O_rear_1 and O_rear_2 stay walkable on both sides.",
@@ -31,15 +31,15 @@
   "OPEN QUESTION: cabinet wall - move the storage partition (modelled) or deeper cabinets in front of the existing partition?",
   "OPEN QUESTION: ground-floor bathroom (budgeted) is not on this sketch - dropped for option II?",
   "Owner 2026-12-04 (sketch pad 'Cabinets seem to be taller than the wall'): the cut-away height in bird's-eye/angle renders was raised to 2.25 m (Blender builder, all variants). Subsequently, dining cabinets S_cab_1..3 were raised to full 2350 mm ceiling height (custom/scribed joinery under the 2350 mm extension ceiling).",
-  "Shed cabinet height (owner 2026-12-04): the cabinets do NOT run to the ceiling: a ~200 mm horizontal beam/bulkhead sits above the fronts (boxing in the steel beam along the old X_right line and the lintel over the former X_dining_kast opening), so both cabinets are 1920 high = 2120 shed ceiling - 200. The bulkhead is not modelled as geometry (no raised walls/lintels in the variant format).",
-  "Front low cabinet (owner 2026-12-04, options II and III): the window bench L_bench is now a 500 deep (was 450) low storage cabinet with a seat top at 450, x 20-2560 between the end wall and the WC wall (the sketch's outline past x 2573 is read as intent: the WC wall stops it). The play zone (L_play_mat, 2200 x 1150) fills the free floor between the cabinet and the chaise foot (y 510-1700); the living rug moved 350 towards the garden. No radiators (underfloor heating), so nothing under the window clashes."
+  "Shed cabinet height (owner 2026-12-04): both shed cabinets (K_shed_tall, S_shed_cab_rear) extend to full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery under the 2120 shed ceiling, accepting the < 50 mm ceiling-margin warning). The 230 mm vertical step between the 2350 extension ceiling and 2120 shed ceiling along x 5200 / y 10820 naturally houses/boxes in the overhead steel beam above the cabinet fronts (exact beam depth to confirm with the structural engineer).",
+  "Front low cabinet (owner 2026-12-04, options II and III): L_bench is a built-in low bench cabinet with drawers (library item bench_cabinet, 2540 x 500 x 450) you can sit on, x 20-2560 between the end wall and the WC wall (the sketch's outline past x 2573 is read as intent: the WC wall stops it). The play zone (L_play_mat, 2200 x 1150) fills the free floor between the cabinet and the chaise foot (y 510-1700); the living rug moved 350 towards the garden. No radiators (underfloor heating), so nothing under the window clashes."
  ],
  "structural_notes": [
   "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230 and lintels unchanged): no structural work there.",
   "NEW door opening (900 x 2300) in the end wall W_left (load-bearing prefab concrete, x 0) at y 6500-7400 into the storage: lintel / opening in a load-bearing concrete wall -> structural engineer (and check reinforcement).",
   "X_right (former extension side wall, marked load-bearing in plan.json, in line with the party wall) removed to open the shed alcove: replaced by a 200x200 structural corner pillar W_shed_pillar (x 5200-5400, y 10820-11020, height 2350) supporting an overhead steel beam along the removed X_right line from W_party/W_rear_orig to the pillar -> structural engineer to size steel beam, pillar and footing/bearing.",
   "W_shed_insul (150 mm internal wall insulation (100 PIR + battens + 18 MDF) lining the shed's south, east, back and rear-leg west faces, height 2120) is non-load-bearing; check vapour barrier / condensation detailing against the uninsulated single-leaf former shed brickwork.",
-  "Glass walls G_hall, G_hall_end and the solid hall wall W_entree_o2 are non-load-bearing partitions.",
+  "Hall end wall G_hall_end (with glass door) and the solid hall wall W_entree_o2 are non-load-bearing partitions.",
   "Kitchen run and tall units fixed to the party wall W_party: fixing is fine, no pipe chases (use a pre-wall).",
   "Drains from the party-wall run to the soil stack pass the prefab floor: only through existing sleeves/crawl space; core drilling needs the engineer.",
   "X_dining_kast (x 4260-5180, y 10820-10970, partition in plan.json) is now REMOVED to recess the blue cabinet into the rear leg of the old shed: confirm with the engineer that it does not carry the shed roof. A ~200 mm deep beam/bulkhead (underside ~1920) spans above both recessed cabinet fronts (along y 10820 from X_kast to the pillar, and along the old X_right line from W_party/W_rear_orig to the pillar), resting on W_shed_pillar: size and bearing -> structural engineer. Earlier O_nook_window stays dropped."
@@ -53,31 +53,11 @@
  "walls_add": [
   {
    "id": "W_entree_o2",
-   "name": "Hall wall (solid living-side run extended to y 3600 to back the TV unit)",
+   "name": "Hall wall (full-length solid living-side wall behind the TV, y 1150-5160)",
    "path": [
     [
      3030,
      1150
-    ],
-    [
-     3030,
-     3600
-    ]
-   ],
-   "thickness": 70,
-   "grow": "right",
-   "height": 2450,
-   "type": "partition",
-   "load_bearing": false,
-   "source": "variant: owner, 2026-12-03 & 2026-12-04 (extended to y 3600, replacing the street-most glass panel of G_hall so the TV sits fully behind a solid wall)"
-  },
-  {
-   "id": "G_hall",
-   "name": "Glass wall between the extended hall and the living room (2 panes)",
-   "path": [
-    [
-     3030,
-     3600
     ],
     [
      3030,
@@ -89,7 +69,7 @@
    "height": 2450,
    "type": "partition",
    "load_bearing": false,
-   "source": "variant: owner, 2026-12-03 & 2026-12-04 (shortened to y 3600-5160 = 1560 mm, 2 panes of 780 mm)"
+   "source": "variant: owner, 2026-12-03 & 2026-12-04 (full wall behind the TV is solid instead of glass; G_hall / O_hall_glass removed)"
   },
   {
    "id": "G_hall_end",
@@ -228,18 +208,6 @@
    "note": "NEW opening in the load-bearing concrete end wall from the kitchen side into the storage; standard 900 door (owner, 2026-12-03), leaf opens into the storage, hinges on the partition side; drawn as a closed interior door in 3D (owner, 2026-12-04). Structural engineer."
   },
   {
-   "id": "O_hall_glass",
-   "wall": "G_hall",
-   "kind": "window",
-   "y_range": [
-    3600,
-    5160
-   ],
-   "height": 2400,
-   "sill": 0,
-   "note": "Fixed full-height glass between the extended hall and the living room (1560 mm = 2 panes of 780 mm; street-most panel replaced by solid wall W_entree_o2, owner 2026-12-04)."
-  },
-  {
    "id": "O_hall_glass_door",
    "wall": "G_hall_end",
    "kind": "door",
@@ -302,7 +270,7 @@
      5160
     ]
    ],
-   "note": "Ends at the glass wall G_living (y 5060-5160) and the glass wall G_hall of the extended hall (x 3030-3100)."
+   "note": "Ends at the open kitchen zone line (y 5160) and the full-length solid hall wall W_entree_o2 (x 3030-3100)."
   },
   {
    "id": "R_kitchen_o2",
@@ -345,19 +313,11 @@
      8650
     ],
     [
-     5180,
+     5200,
      8650
     ],
     [
-     5180,
-     11507
-    ],
-    [
-     4410,
-     11507
-    ],
-    [
-     4410,
+     5200,
      10820
     ],
     [
@@ -385,7 +345,7 @@
      14287
     ]
    ],
-   "note": "Includes the rear leg of the old shed (x 4410-5180, y 10820-11507) now that X_dining_kast is removed: the recessed cabinet S_shed_cab_rear stands in it, front flush with the extension rear wall face (y 10820)."
+   "note": "Extension dining strip (2350 mm ceiling) ending cleanly at the house-wall line x 5200 and extension rear-wall face y 10820, where the 2120 mm shed alcove R_pantry_o2 begins."
   },
   {
    "id": "R_pantry_o2",
@@ -394,7 +354,7 @@
    "ceiling_height": 2120,
    "polygon": [
     [
-     5180,
+     5200,
      8650
     ],
     [
@@ -414,11 +374,19 @@
      11507
     ],
     [
-     5180,
+     4410,
      11507
     ],
     [
-     5180,
+     4410,
+     10820
+    ],
+    [
+     5200,
+     10820
+    ],
+    [
+     5200,
      11020
     ],
     [
@@ -430,11 +398,19 @@
      10820
     ],
     [
-     5180,
+     5205,
      10820
+    ],
+    [
+     5205,
+     10815
+    ],
+    [
+     5200,
+     10815
     ]
    ],
-   "note": "Insulated old shed (X_right + X_dining_kast removed, 150 mm lining W_shed_insul on the south, east, back and rear-leg west faces, 200x200 pillar W_shed_pillar at x 5200-5400 / y 10820-11020). Filled by the recessed tall cabinet run K_shed_tall (fronts flush on the 1985 party-wall face line x 5200); 330 mm service void behind it and the corner behind the pillar are dead space. ~200 mm bulkhead/beam over the cabinet fronts (underside ~1920)."
+   "note": "Insulated old shed (2120 mm ceiling; X_right + X_dining_kast removed, 150 mm lining W_shed_insul on the south, east, back and rear-leg west faces, notched around 200x200 pillar W_shed_pillar at x 5200-5400 / y 10820-11020). Holds both full-height (2120 mm) recessed cabinets: green tall run K_shed_tall (front on x 5200) and blue rear-leg cabinet S_shed_cab_rear (front on y 10820). The 230 mm ceiling step (2350 -> 2120) runs flush along both cabinet fronts."
   }
  ],
  "rooms_modify": [
@@ -714,14 +690,14 @@
   },
   {
    "id": "L_bench",
-   "type": "bench",
+   "type": "bench_cabinet",
    "x": 1290.0,
    "y": 260.0,
    "rotation": 180,
    "w": 2540,
    "d": 500,
-   "note": "Owner 2026-12-04 (sketch pad, options II and III): low built-in cabinet you can sit on, along the inside of the front facade under the window, x 20-2560 (W_left to W_wc_living), y 10-510 (500 deep), h 450 (seat height; window sill 900 stays clear). Drawers/flaps for toys; upholstered top cushion. Edge of the kids' play zone in front of it.",
-   "label": "Low cabinet / window seat"
+   "note": "Owner 2026-12-04 (options II and III): low built-in cabinets with drawers that you can sit on, along the inside of the front facade under the window, x 20-2560 (W_left to W_wc_living), y 10-510 (500 deep), h 450 (seat height; window sill 900 stays clear). Deep drawers for toys with seat top + cushion. Edge of the kids' play zone in front of it.",
+   "label": "Low drawer cabinets / window seat"
   },
   {
    "id": "L_play_mat",
@@ -800,7 +776,7 @@
    "y": 9795.0,
    "rotation": 270,
    "w": 2030,
-   "h": 1920,
+   "h": 2120,
    "features": [
     {
      "role": "freezer",
@@ -808,7 +784,7 @@
     }
    ],
    "label": "Recessed tall cabinets (green)",
-   "note": "Owner 2026-12-04 (green on the sketch pad): recessed tall cabinet run in the main leg of the old shed, fronts flush with the ORIGINAL HOUSE wall (owner correction 2026-12-04): on the room-side face line of the 1985 party wall W_party (x 5200), continued into the extension, so from the kitchen/dining the cabinet wall reads as a continuation of the house wall; fills the alcove from x 5200 towards the insulated east wall; y 8780-10810 (between the south insulation and the pillar). 600 deep standard carcasses (x 5200-5800). Integrated 600 freezer column at the south (kitchen) end, then larder / pantry bays; one bay can be a pocket-door coffee/appliance garage (replaces the earlier open 1200 coffee niche). 330 mm service void behind (x 5800-6130) = accepted dead space. Not to the ceiling (owner 2026-12-04): a ~200 mm horizontal beam/bulkhead runs above the cabinet fronts on the old wall line (underside ~1920, the steel beam along the removed X_right line boxed in), so cabinet height = 2120 shed ceiling - 200 = 1920. The bulkhead is not modelled as geometry (the variant format has no raised walls/lintels); it is recorded here and in structural_notes."
+   "note": "Owner 2026-12-04 (green on the sketch pad): recessed tall cabinet run in the main leg of the old shed, fronts flush with the ORIGINAL HOUSE wall (owner correction 2026-12-04): on the room-side face line of the 1985 party wall W_party (x 5200), continued into the extension, so from the kitchen/dining the cabinet wall reads as a continuation of the house wall; fills the alcove from x 5200 towards the insulated east wall; y 8780-10810 (between the south insulation and the pillar). 600 deep standard carcasses (x 5200-5800). Integrated 600 freezer column at the south (kitchen) end, then larder / pantry bays; one bay can be a pocket-door coffee/appliance garage (replaces the earlier open 1200 coffee niche). 330 mm service void behind (x 5800-6130) = accepted dead space. Full 2120 mm shed ceiling height (owner 2026-12-04: cabinets extend to the ceiling; overhead steel beam sits in the 230 mm step between the 2350 extension ceiling and 2120 shed ceiling, beam depth to confirm with structural engineer)."
   },
   {
    "id": "S_shed_cab_rear",
@@ -818,9 +794,9 @@
    "rotation": 0,
    "w": 770,
    "d": 600,
-   "h": 1920,
+   "h": 2120,
    "label": "Recessed cabinet (blue)",
-   "note": "Owner 2026-12-04 (blue on the sketch pad): cabinet recessed into the rear leg of the old shed where X_dining_kast stood, front flush with the dining-side face of the extension rear wall X_rear_dining (y 10820), facing the dining strip; x 4420-5190 (10 mm off the 150 lining and 10 mm off the shifted pillar at x 5200), 770 wide, y 10820-11420, 600 deep (standard). 87 mm dead space to the back insulation (y 11507). Not to the ceiling (owner 2026-12-04): a ~200 mm horizontal beam/bulkhead runs above the cabinet fronts on the old wall line (underside ~1920, the steel beam along the removed X_right line boxed in), so cabinet height = 2120 shed ceiling - 200 = 1920. The bulkhead is not modelled as geometry (the variant format has no raised walls/lintels); it is recorded here and in structural_notes."
+   "note": "Owner 2026-12-04 (blue on the sketch pad): cabinet recessed into the rear leg of the old shed where X_dining_kast stood, front flush with the dining-side face of the extension rear wall X_rear_dining (y 10820), facing the dining strip; x 4420-5190 (10 mm off the 150 lining and 10 mm off the shifted pillar at x 5200), 770 wide, y 10820-11420, 600 deep (standard). 87 mm dead space to the back insulation (y 11507). Full 2120 mm shed ceiling height (owner 2026-12-04: cabinets extend to the ceiling; overhead beam sits in the 230 mm step between the 2350 extension ceiling and 2120 shed ceiling, beam depth to confirm with structural engineer)."
   }
  ],
  "camera": {
@@ -927,19 +903,6 @@
     1350
    ],
    "lens": 18
-  },
-  "stairs_side": {
-   "location": [
-    1200,
-    4800,
-    1550
-   ],
-   "target": [
-    4740,
-    4000,
-    1300
-   ],
-   "lens": 22
   },
   "dining_wide": {
    "location": [

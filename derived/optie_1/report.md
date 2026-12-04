@@ -1,6 +1,6 @@
 # check-variant optie_1: OK
 
-**0 errors, 11 warnings, 17 info**
+**0 errors, 13 warnings, 17 info**
 
 ## Geometry validity
 
@@ -8,6 +8,8 @@
 
 ## Items in rooms
 
+- **warning**: K_shed_tall (kitchen_run_tall) top at 2120 mm is built to the 2120 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_shed_tall, R_kast`
+- **warning**: S_shed_cab_rear (wardrobe) top at 2120 mm is built to the 2120 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_shed_cab_rear, R_kast`
 - **info**: K_tall_col (kitchen_run_tall) is built around X_berging_kitchen_new on purpose (0.031 m2 of wall inside it) `K_tall_col, X_berging_kitchen_new`
 
 ## Clearance zones

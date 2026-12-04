@@ -73,7 +73,7 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
 
 Outputs per variant (leaving the unstyled `views/neutral/` untouched):
 - `derived/<name>/views/<style>/birdseye.png`
-- `derived/<name>/views/<style>/eye/<cam>.png` (`living_to_kitchen`, `kitchen_to_dining`, `dining_wide`, `dining_to_living`, `living_front`, `backroom_to_street`, `front_to_garden`, `entrance_to_stairs`, `stairs_side`, `hall_to_toilet`; cameras per variant in `cameras` of `model/variants/<name>.json`; iterate on a few with `--only stairs_side,front_to_garden`)
+- `derived/<name>/views/<style>/eye/<cam>.png` (`living_to_kitchen`, `kitchen_to_dining`, `dining_wide`, `dining_to_living`, `living_front`, `backroom_to_street`, `front_to_garden`, `entrance_to_stairs`, `hall_to_toilet`, `dining_to_shed`; cameras per variant in `cameras` of `model/variants/<name>.json`; iterate on a few with `--only living_front,front_to_garden`)
 - `derived/<name>/views/<style>/overview.png`
 - `derived/<name>/_work/passes/<style>/<cam>/{clay.png,depth.png,edges.png,prompt.txt}`
 - Cross-variant matrix: `derived/_compare/<style>.png`

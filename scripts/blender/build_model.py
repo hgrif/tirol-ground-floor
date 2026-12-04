@@ -140,7 +140,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--passes-dir", default=None,
                    help="folder for --passes output (default: --out/_work/passes/<style or neutral>)")  # fmt: skip
     p.add_argument("--only", default=None,
-                   help="comma-separated shot names to render (e.g. eye/stairs_side,birdseye); default: all")  # fmt: skip
+                   help="comma-separated shot names to render (e.g. eye/living_front,birdseye); default: all")  # fmt: skip
     p.add_argument(
         "--resolution",
         default=f"{DEFAULT_EYE_RES[0]}x{DEFAULT_EYE_RES[1]}",
@@ -890,6 +890,10 @@ def build(geo: dict, style: dict | None = None) -> dict:
         c_ob = prism(f"{r['id']}_ceiling", r["polygon"], ceil_z, ceil_z + CEILING_T, cols["Ceilings"], ceiling_mat)
         ceilings_objs.append(c_ob)
 
+    # Close vertical steps between adjacent rooms with different ceiling heights (e.g. 2350 extension <-> 2120 shed)
+    # so open boundaries never leak sky between ceiling slabs in eye-level views.
+    ceilings_objs.extend(_add_ceiling_steps(geo["rooms"], cols["Ceilings"], ceiling_mat))
+
     # roof features (lichtstraat): cut actual opening in ceilings so daylight pours in!
     for rf in geo.get("roof_features", []):
         if rf["kind"] == "rooflight_strip":
@@ -901,7 +905,10 @@ def build(geo: dict, style: dict | None = None) -> dict:
                     if overlaps(bbox2d(c_ob), bbox2d(rf_cut)) and meshes_intersect(c_ob, rf_cut):
                         apply_boolean(c_ob, rf_cut)
                 rf_cut.hide_set(True)
-                # Skylight glass + frame kerb
+                # Vertical lightwell kerb connecting top of ceiling slab up to the skylight glass (in Ceilings so cutaways stay open)
+                kerb_z0 = adjacent_ceiling(rf["polygon"], geo["rooms"]) + CEILING_T + 0.001
+                _add_rooflight_kerb(rf["id"], rf["polygon"], kerb_z0, 2.61, cols["Ceilings"], ceiling_mat)
+                # Skylight glass
                 ob = prism(rf["id"], rf["polygon"], 2.58, 2.61, cols["Openings"], glass)
                 ob["kind"] = "glass"
             else:
@@ -1152,6 +1159,19 @@ def build_item(it: dict, coll) -> None:
         f.box(0, d / 2 - 0.03, 0.45, w, 0.05, h - 0.45, wood)
     elif t == "bench":
         f.box(0, 0, 0.0, w, d, h, wood)
+    elif t == "bench_cabinet":
+        plinth, top_t = 0.06, 0.04
+        body_h = max(0.15, h - plinth - top_t)
+        f.box(0, 0.02, 0.0, w - 0.02, d - 0.06, plinth, dark)
+        f.box(0, 0.0, plinth, w, d, body_h, body)
+        n_bays = max(2, round(w / 0.65))
+        bay_w = w / n_bays
+        for k in range(n_bays):
+            cx = -w / 2 + (k + 0.5) * bay_w
+            f.box(cx, -d / 2 - 0.008, plinth + body_h - 0.045, min(0.18, bay_w * 0.34), 0.016, 0.012, dark)
+            if k > 0:
+                f.box(-w / 2 + k * bay_w, -d / 2 - 0.002, plinth, 0.006, 0.006, body_h, dark)
+        f.box(0, 0, plinth + body_h, w, d, top_t, wood)
     elif t == "coffee_table":
         f.box(0, 0, h - 0.04, w, d, 0.04, wood)
         f.box(0, 0, 0.0, w - 0.1, d - 0.1, h - 0.04, item_mat("_wood_dark", (0.42, 0.30, 0.20)))
@@ -1255,6 +1275,107 @@ def label_text(name: str, area: float) -> str:
     if len(name) > 18 and "\n" not in name:
         name = name.replace(" + ", " +\n", 1)
     return f"{name}\n{area:.1f} m²"
+
+
+def _poly_edges_with_inward(
+    poly_mm: list,
+) -> list[tuple[tuple[float, float], tuple[float, float], tuple[float, float], tuple[float, float], float]]:
+    """Return edges of a 2D polygon in metres as (p0, p1, unit_tangent, inward_normal, length)."""
+    ring = clean_ring(poly_mm)
+    if len(ring) < 3:
+        return []
+    ccw = signed_area(ring) >= 0.0
+    out = []
+    n_pts = len(ring)
+    for i in range(n_pts):
+        p0 = ring[i]
+        p1 = ring[(i + 1) % n_pts]
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+        length = math.hypot(dx, dy)
+        if length < 1e-4:
+            continue
+        tx, ty = dx / length, dy / length
+        nx, ny = (-ty, tx) if ccw else (ty, -tx)
+        out.append((p0, p1, (tx, ty), (nx, ny), length))
+    return out
+
+
+def _add_ceiling_steps(rooms: list[dict], coll, mat) -> list:
+    """Close open vertical steps between adjacent rooms with different ceiling heights.
+
+    Builds thin vertical fascia panels (40 mm thick, placed on the lower-ceiling side so the front face sits flush
+    on the room boundary) from z_low up through the higher ceiling slab (z_high + CEILING_T). Extended slightly
+    (160 mm) at each end so corners embed cleanly into adjacent walls/pillars/insulation linings.
+    """
+    step_t = 0.04
+    end_ext = 0.16
+    created = []
+    room_edges = [(r, _poly_edges_with_inward(r["polygon"])) for r in rooms]
+    idx = 0
+    for i in range(len(room_edges)):
+        r1, e1s = room_edges[i]
+        for j in range(i + 1, len(room_edges)):
+            r2, e2s = room_edges[j]
+            h1, h2 = float(r1["ceiling_height"]), float(r2["ceiling_height"])
+            if abs(h1 - h2) <= 1.0:
+                continue
+            r_lo, e_lo, r_hi, e_hi = (r1, e1s, r2, e2s) if h1 < h2 else (r2, e2s, r1, e1s)
+            # Start 1 mm above the lower ceiling slab (and inset 1 mm from the shared edge) to prevent Cycles z-fighting.
+            z_lo = float(r_lo["ceiling_height"]) * MM + CEILING_T + 0.001
+            z_hi = float(r_hi["ceiling_height"]) * MM + CEILING_T
+            if z_hi <= z_lo:
+                continue
+            for a0, _a1, (tx, ty), (nx, ny), len_lo in e_lo:
+                for b0, b1, (ux, uy), _bn, _len_hi in e_hi:
+                    if abs(tx * uy - ty * ux) > 1e-2:
+                        continue
+                    perp = abs((b0[0] - a0[0]) * (-ty) + (b0[1] - a0[1]) * tx)
+                    if perp > 0.03:
+                        continue
+                    s0 = (b0[0] - a0[0]) * tx + (b0[1] - a0[1]) * ty
+                    s1 = (b1[0] - a0[0]) * tx + (b1[1] - a0[1]) * ty
+                    ov0 = max(0.0, min(s0, s1))
+                    ov1 = min(len_lo, max(s0, s1))
+                    if ov1 - ov0 <= 0.05:
+                        continue
+                    p_lo = ov0 - end_ext
+                    p_hi = ov1 + end_ext
+                    mid_s = 0.5 * (p_lo + p_hi)
+                    mx = a0[0] + mid_s * tx + (step_t / 2.0 + 0.001) * nx
+                    my = a0[1] + mid_s * ty + (step_t / 2.0 + 0.001) * ny
+                    idx += 1
+                    ob = box(
+                        f"CeilingStep_{r_lo['id']}_{r_hi['id']}_{idx}",
+                        (mx, my, 0.5 * (z_lo + z_hi)),
+                        (p_hi - p_lo, step_t, z_hi - z_lo),
+                        math.atan2(ty, tx),
+                        coll,
+                        mat,
+                    )
+                    created.append(ob)
+    return created
+
+
+def _add_rooflight_kerb(rf_id: str, poly_mm: list, z_lo: float, z_hi: float, coll, mat) -> list:
+    """Build vertical lightwell/kerb walls around a roof opening from ceiling soffit (z_lo) to skylight glass (z_hi)."""
+    if z_hi <= z_lo + 0.01:
+        return []
+    kerb_t = 0.04
+    created = []
+    for k, (p0, _p1, (tx, ty), (nx, ny), length) in enumerate(_poly_edges_with_inward(poly_mm)):
+        # Shift outward (-n) so the clear skylight opening is never narrowed; extend by kerb_t at corners.
+        mx = p0[0] + 0.5 * length * tx - (kerb_t / 2.0) * nx
+        my = p0[1] + 0.5 * length * ty - (kerb_t / 2.0) * ny
+        ob = box(
+            f"{rf_id}_kerb_{k}",
+            (mx, my, 0.5 * (z_lo + z_hi)),
+            (length + 2.0 * kerb_t, kerb_t, z_hi - z_lo),
+            math.atan2(ty, tx),
+            coll,
+            mat,
+        )
+        created.append(ob)
+    return created
 
 
 def adjacent_ceiling(poly_mm, rooms, tol_mm=50.0) -> float:
