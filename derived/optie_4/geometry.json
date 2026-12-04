@@ -402,30 +402,6 @@
    "status": "existing"
   },
   {
-   "id": "X_dining_kast",
-   "polygon": [
-    [
-     5180.0,
-     10820.0
-    ],
-    [
-     4260.0,
-     10820.0
-    ],
-    [
-     4260.0,
-     10970.0
-    ],
-    [
-     5180.0,
-     10970.0
-    ]
-   ],
-   "height": 2600,
-   "type": "partition",
-   "status": "existing"
-  },
-  {
    "id": "X_kast",
    "polygon": [
     [
@@ -693,7 +669,7 @@
   },
   {
    "id": "R_kast",
-   "name": "Old shed: cabinet niche (open to the living area, X_right removed)",
+   "name": "Old shed: L of tall cabinets (open to the living strip, X_right and X_dining_kast removed)",
    "polygon": [
     [
      5180.0,
@@ -721,11 +697,11 @@
     ],
     [
      4260.0,
-     10970.0
+     10820.0
     ],
     [
      5180.0,
-     10970.0
+     10820.0
     ]
    ],
    "ceiling_height": 2120,
@@ -1038,9 +1014,9 @@
    "kind": "opening",
    "center": [
     -185.5,
-    6780.0
+    5855.0
    ],
-   "length": 3240.0,
+   "length": 1390.0,
    "depth": 411,
    "angle_rad": 1.5708,
    "z0": 0,
@@ -1880,101 +1856,31 @@
    "category": "kitchen",
    "polygon": [
     [
-     -738.8,
-     6175.6
+     -1181.0,
+     7100.0
     ],
     [
-     247.7,
-     6339.4
+     -381.0,
+     7100.0
     ],
     [
-     -80.0,
-     8312.4
+     -381.0,
+     8620.0
     ],
     [
-     -1066.5,
-     8148.6
+     -1181.0,
+     8620.0
     ]
    ],
    "center": [
-    -409.4,
-    7244.0
+    -781.0,
+    7860.0
    ],
-   "rotation_deg": 279.43,
-   "w": 2000.0,
-   "d": 1000,
+   "rotation_deg": 270.0,
+   "w": 1520.0,
+   "d": 800.0,
    "z0": 0,
    "h": 900,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "K_stool_1",
-   "type": "bar_stool",
-   "name": "Bar stool",
-   "category": "dining",
-   "polygon": [
-    [
-     42.8,
-     7572.6
-    ],
-    [
-     437.4,
-     7638.2
-    ],
-    [
-     371.8,
-     8032.8
-    ],
-    [
-     -22.8,
-     7967.2
-    ]
-   ],
-   "center": [
-    207.3,
-    7802.7
-   ],
-   "rotation_deg": 279.43,
-   "w": 400,
-   "d": 400,
-   "z0": 0,
-   "h": 750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "K_stool_2",
-   "type": "bar_stool",
-   "name": "Bar stool",
-   "category": "dining",
-   "polygon": [
-    [
-     190.3,
-     6684.7
-    ],
-    [
-     584.9,
-     6750.3
-    ],
-    [
-     519.3,
-     7144.9
-    ],
-    [
-     124.7,
-     7079.3
-    ]
-   ],
-   "center": [
-    354.8,
-    6914.8
-   ],
-   "rotation_deg": 279.43,
-   "w": 400,
-   "d": 400,
-   "z0": 0,
-   "h": 750,
    "features": {},
    "feature_offsets": []
   },
@@ -2020,37 +1926,37 @@
    "category": "living",
    "polygon": [
     [
-     2350.0,
-     8250.0
+     2300.0,
+     10700.0
     ],
     [
-     5150.0,
-     8250.0
+     3930.0,
+     10700.0
     ],
     [
-     5150.0,
-     6550.0
+     3930.0,
+     8770.0
     ],
     [
-     4200.0,
-     6550.0
+     2980.0,
+     8770.0
     ],
     [
-     4200.0,
-     7300.0
+     2980.0,
+     9750.0
     ],
     [
-     2350.0,
-     7300.0
+     2300.0,
+     9750.0
     ]
    ],
    "center": [
-    3750.0,
-    7400.0
+    3115.0,
+    9735.0
    ],
    "rotation_deg": 0.0,
-   "w": 2800.0,
-   "d": 1700.0,
+   "w": 1630.0,
+   "d": 1930.0,
    "z0": 0,
    "h": 800,
    "features": {},
@@ -2064,29 +1970,29 @@
    "category": "living",
    "polygon": [
     [
-     4650.0,
-     6350.0
+     2950.0,
+     8700.0
     ],
     [
-     4650.0,
-     8050.0
+     2950.0,
+     10100.0
     ],
     [
-     2250.0,
-     8050.0
+     1350.0,
+     10100.0
     ],
     [
-     2250.0,
-     6350.0
+     1350.0,
+     8700.0
     ]
    ],
    "center": [
-    3450.0,
-    7200.0
+    2150.0,
+    9400.0
    ],
    "rotation_deg": 0.0,
-   "w": 2400.0,
-   "d": 1700.0,
+   "w": 1600.0,
+   "d": 1400.0,
    "z0": 0,
    "h": 5,
    "features": {},
@@ -2099,27 +2005,27 @@
    "category": "living",
    "polygon": [
     [
-     2850.0,
-     5590.0
+     425.0,
+     8375.0
     ],
     [
-     2850.0,
-     5170.0
+     5.0,
+     8375.0
     ],
     [
-     4650.0,
-     5170.0
+     5.0,
+     6575.0
     ],
     [
-     4650.0,
-     5590.0
+     425.0,
+     6575.0
     ]
    ],
    "center": [
-    3750.0,
-    5380.0
+    215.0,
+    7475.0
    ],
-   "rotation_deg": 180.0,
+   "rotation_deg": 90.0,
    "w": 1800,
    "d": 420,
    "z0": 0,
@@ -2198,41 +2104,6 @@
    "feature_offsets": []
   },
   {
-   "id": "P_cabinets",
-   "type": "wardrobe",
-   "name": "Wardrobe (PAX 100x58x201)",
-   "category": "storage",
-   "polygon": [
-    [
-     5670.0,
-     8660.0
-    ],
-    [
-     6270.0,
-     8660.0
-    ],
-    [
-     6270.0,
-     10810.0
-    ],
-    [
-     5670.0,
-     10810.0
-    ]
-   ],
-   "center": [
-    5970.0,
-    9735.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 2150.0,
-   "d": 600,
-   "z0": 0,
-   "h": 2010,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
    "id": "C_cabinet_wall",
    "type": "wardrobe",
    "name": "Wardrobe (PAX 100x58x201)",
@@ -2268,6 +2139,251 @@
    "feature_offsets": []
   },
   {
+   "id": "S_sofabed",
+   "type": "sofa_3",
+   "name": "Sofa, 3 seats",
+   "category": "living",
+   "polygon": [
+    [
+     960.0,
+     4350.0
+    ],
+    [
+     10.0,
+     4350.0
+    ],
+    [
+     10.0,
+     2050.0
+    ],
+    [
+     960.0,
+     2050.0
+    ]
+   ],
+   "center": [
+    485.0,
+    3200.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 2300,
+   "d": 950,
+   "z0": 0,
+   "h": 800,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "S_books_1",
+   "type": "bookcase",
+   "name": "Bookcase (BILLY-size)",
+   "category": "storage",
+   "polygon": [
+    [
+     305.0,
+     2050.0
+    ],
+    [
+     5.0,
+     2050.0
+    ],
+    [
+     5.0,
+     1250.0
+    ],
+    [
+     305.0,
+     1250.0
+    ]
+   ],
+   "center": [
+    155.0,
+    1650.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 800,
+   "d": 300,
+   "z0": 0,
+   "h": 2020,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "S_books_2",
+   "type": "bookcase",
+   "name": "Bookcase (BILLY-size)",
+   "category": "storage",
+   "polygon": [
+    [
+     305.0,
+     5150.0
+    ],
+    [
+     5.0,
+     5150.0
+    ],
+    [
+     5.0,
+     4350.0
+    ],
+    [
+     305.0,
+     4350.0
+    ]
+   ],
+   "center": [
+    155.0,
+    4750.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 800,
+   "d": 300,
+   "z0": 0,
+   "h": 2020,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "S_armchair",
+   "type": "armchair",
+   "name": "Armchair",
+   "category": "living",
+   "polygon": [
+    [
+     1710.0,
+     860.0
+    ],
+    [
+     1710.0,
+     10.0
+    ],
+    [
+     2560.0,
+     10.0
+    ],
+    [
+     2560.0,
+     860.0
+    ]
+   ],
+   "center": [
+    2135.0,
+    435.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 850,
+   "d": 850,
+   "z0": 0,
+   "h": 900,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "S_lamp",
+   "type": "floor_lamp",
+   "name": "Floor lamp",
+   "category": "living",
+   "polygon": [
+    [
+     2550.0,
+     900.0
+    ],
+    [
+     2550.0,
+     1300.0
+    ],
+    [
+     2150.0,
+     1300.0
+    ],
+    [
+     2150.0,
+     900.0
+    ]
+   ],
+   "center": [
+    2350.0,
+    1100.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 400,
+   "d": 400,
+   "z0": 0,
+   "h": 1650,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "S_rug",
+   "type": "rug_round",
+   "name": "Round rug",
+   "category": "living",
+   "polygon": [
+    [
+     2750.0,
+     2200.0
+    ],
+    [
+     2750.0,
+     4200.0
+    ],
+    [
+     750.0,
+     4200.0
+    ],
+    [
+     750.0,
+     2200.0
+    ]
+   ],
+   "center": [
+    1750.0,
+    3200.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 2000.0,
+   "d": 2000,
+   "z0": 0,
+   "h": 5,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "H_living",
+   "type": "person_standing",
+   "name": "Person, standing (scale figure, 1.75 m)",
+   "category": "people",
+   "polygon": [
+    [
+     1850.0,
+     2450.0
+    ],
+    [
+     1850.0,
+     2150.0
+    ],
+    [
+     2350.0,
+     2150.0
+    ],
+    [
+     2350.0,
+     2450.0
+    ]
+   ],
+   "center": [
+    2100.0,
+    2300.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 500,
+   "d": 300,
+   "z0": 0,
+   "h": 1750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
    "id": "H_cook",
    "type": "person_standing",
    "name": "Person, standing (scale figure, 1.75 m)",
@@ -2295,41 +2411,6 @@
     7000.0
    ],
    "rotation_deg": 99.43,
-   "w": 500,
-   "d": 300,
-   "z0": 0,
-   "h": 1750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "H_living",
-   "type": "person_standing",
-   "name": "Person, standing (scale figure, 1.75 m)",
-   "category": "people",
-   "polygon": [
-    [
-     1250.0,
-     3750.0
-    ],
-    [
-     1250.0,
-     3450.0
-    ],
-    [
-     1750.0,
-     3450.0
-    ],
-    [
-     1750.0,
-     3750.0
-    ]
-   ],
-   "center": [
-    1500.0,
-    3600.0
-   ],
-   "rotation_deg": 180.0,
    "w": 500,
    "d": 300,
    "z0": 0,
@@ -2450,27 +2531,27 @@
    "category": "living",
    "polygon": [
     [
-     -541.2,
-     6664.6
+     -1006.0,
+     7310.0
     ],
     [
-     -97.3,
-     6738.3
+     -556.0,
+     7310.0
     ],
     [
-     -277.6,
-     7823.4
+     -556.0,
+     8410.0
     ],
     [
-     -721.5,
-     7749.7
+     -1006.0,
+     8410.0
     ]
    ],
    "center": [
-    -409.4,
-    7244.0
+    -781.0,
+    7860.0
    ],
-   "rotation_deg": 279.43,
+   "rotation_deg": 270.0,
    "w": 1100.0,
    "d": 450,
    "z0": 1820,
@@ -2512,6 +2593,76 @@
    "h": 1450,
    "features": {},
    "feature_offsets": []
+  },
+  {
+   "id": "P_cab_outer",
+   "type": "kitchen_run_tall",
+   "name": "Tall kitchen units (oven/fridge columns)",
+   "category": "kitchen",
+   "polygon": [
+    [
+     5660.0,
+     8627.0
+    ],
+    [
+     6280.0,
+     8627.0
+    ],
+    [
+     6280.0,
+     11037.0
+    ],
+    [
+     5660.0,
+     11037.0
+    ]
+   ],
+   "center": [
+    5970.0,
+    9832.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 2410.0,
+   "d": 620,
+   "z0": 0,
+   "h": 2000.0,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "P_cab_rear",
+   "type": "kitchen_run_tall",
+   "name": "Tall kitchen units (oven/fridge columns)",
+   "category": "kitchen",
+   "polygon": [
+    [
+     6280.0,
+     11037.0
+    ],
+    [
+     6280.0,
+     11657.0
+    ],
+    [
+     4260.0,
+     11657.0
+    ],
+    [
+     4260.0,
+     11037.0
+    ]
+   ],
+   "center": [
+    5270.0,
+    11347.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 2020.0,
+   "d": 620,
+   "z0": 0,
+   "h": 2000.0,
+   "features": {},
+   "feature_offsets": []
   }
  ],
  "levels": {
@@ -2537,6 +2688,29 @@
     [
      -371.0,
      7674.0
+    ]
+   ],
+   "height": 2600,
+   "type": "partition"
+  },
+  {
+   "id": "X_dining_kast",
+   "polygon": [
+    [
+     5180.0,
+     10820.0
+    ],
+    [
+     4260.0,
+     10820.0
+    ],
+    [
+     4260.0,
+     10970.0
+    ],
+    [
+     5180.0,
+     10970.0
     ]
    ],
    "height": 2600,
