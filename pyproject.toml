@@ -5,6 +5,7 @@ description = "Ground-floor redesign of Tirol 104 (Utrecht): plan.json as source
 requires-python = ">=3.12"
 dependencies = [
     "ezdxf>=1.4.5",
+    "google-genai>=3.7.0",
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",
     "opencv-python-headless>=5.1.0.95",
