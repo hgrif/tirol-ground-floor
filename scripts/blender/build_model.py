@@ -379,9 +379,10 @@ def _add_opening_frame(o: dict, coll, frame_mat, glass_mat) -> None:
         ob["kind"] = "frame" if mat is frame_mat else "glass"
         return ob
 
-    # Left & right jambs, head, sill/threshold
-    _bar("jamb_l", -length / 2 + ft / 2, (z0 + z1) / 2, ft, fd, z1 - z0, frame_mat)
-    _bar("jamb_r", length / 2 - ft / 2, (z0 + z1) / 2, ft, fd, z1 - z0, frame_mat)
+    # Left & right jambs (between sill and head so corners never overlap in Cycles), head, sill/threshold
+    jamb_h = max(z1 - z0 - 2 * ft, 0.02)
+    _bar("jamb_l", -length / 2 + ft / 2, (z0 + z1) / 2, ft, fd, jamb_h, frame_mat)
+    _bar("jamb_r", length / 2 - ft / 2, (z0 + z1) / 2, ft, fd, jamb_h, frame_mat)
     _bar("head", 0.0, z1 - ft / 2, length, fd, ft, frame_mat)
     _bar("sill", 0.0, z0 + ft / 2, length, fd + (0.04 if z0 > 0.1 else 0.0), ft, frame_mat)
 
@@ -413,8 +414,9 @@ def _add_door_frame(o: dict, coll, frame_mat) -> None:
         ob["kind"] = "frame"
         return ob
 
-    _bar("jamb_l", -length / 2 + ft / 2, (z0 + z1) / 2, ft, fd, z1 - z0)
-    _bar("jamb_r", length / 2 - ft / 2, (z0 + z1) / 2, ft, fd, z1 - z0)
+    jamb_h = max(z1 - z0 - ft, 0.02)
+    _bar("jamb_l", -length / 2 + ft / 2, z0 + jamb_h / 2, ft, fd, jamb_h)
+    _bar("jamb_r", length / 2 - ft / 2, z0 + jamb_h / 2, ft, fd, jamb_h)
     _bar("head", 0.0, z1 - ft / 2, length, fd, ft)
 
 
@@ -530,11 +532,12 @@ def _add_glass_leaf(o: dict, coll, frame_mat, glass_mat, handle_mat) -> None:
     lw, lz0, lz1 = length - 2 * ft - 0.006, z0 + 0.01, z1 - ft - 0.004
     if frame_mat is not None:
         st = 0.03  # leaf stiles / rails
+        rail_w = max(lw - 2 * st, 0.02)
         for name, u, zc, sx, sz in (
             ("leaf_stile_l", -lw / 2 + st / 2, (lz0 + lz1) / 2, st, lz1 - lz0),
             ("leaf_stile_r", lw / 2 - st / 2, (lz0 + lz1) / 2, st, lz1 - lz0),
-            ("leaf_rail_t", 0.0, lz1 - st / 2, lw, st),
-            ("leaf_rail_b", 0.0, lz0 + st / 2, lw, st),
+            ("leaf_rail_t", 0.0, lz1 - st / 2, rail_w, st),
+            ("leaf_rail_b", 0.0, lz0 + st / 2, rail_w, st),
         ):
             _opening_bar(o, coll, name, u, 0.0, zc, (sx, 0.04, sz), frame_mat, "frame")
         lw, lz0, lz1 = lw - 2 * st, lz0 + st, lz1 - st
@@ -949,8 +952,8 @@ def build(geo: dict, style: dict | None = None) -> dict:
 
     if geo.get("items"):
         cols["Items"] = collection("Items")
+        cols["ScaleFigures"] = collection("ScaleFigures")
         if styled:
-            cols["ScaleFigures"] = collection("ScaleFigures")
             for it in geo["items"]:
                 target_coll = cols["ScaleFigures"] if str(it.get("type", "")).startswith("person_") else cols["Items"]
                 try:
@@ -960,7 +963,7 @@ def build(geo: dict, style: dict | None = None) -> dict:
                     f = ItemFrame(it, target_coll)
                     f.box(0, 0, 0.0, f.w, f.d, f.h, smats["storage_fronts"])
         else:
-            build_items(geo["items"], cols["Items"])
+            build_items(geo["items"], cols["Items"], scale_coll=cols["ScaleFigures"])
 
     bounds = footprint_bounds(geo)
     if styled:
@@ -1040,12 +1043,14 @@ def _sofa_l(f: ItemFrame, leg: float, fabric) -> None:
     w, d, h = f.w, f.d, f.h
     leg = min(leg, w, d)
     back, arm, seat_h = min(0.22, leg * 0.25), min(0.18, leg * 0.2), 0.42
+    # Disjoint seat, back, and arm boxes (no coplanar overlapping faces in Cycles)
     f.box(-leg / 2, d / 2 - leg / 2, 0.0, w - leg, leg, seat_h, fabric)  # main-run seat (up to the corner block)
     f.box(w / 2 - leg / 2, 0.0, 0.0, leg, d, seat_h, fabric)  # return-leg seat incl. the corner block
-    f.box(-back / 2, d / 2 - back / 2, 0.0, w - back, back, h, fabric)  # back rest along +y
-    f.box(w / 2 - back / 2, 0.0, 0.0, back, d, h, fabric)  # back rest along +x
-    f.box(-w / 2 + arm / 2, d / 2 - leg / 2, 0.0, arm, leg, 0.62, fabric)  # arm at the main run's free end
-    f.box(w / 2 - leg / 2, -d / 2 + arm / 2, 0.0, leg, arm, 0.62, fabric)  # arm at the return leg's free end
+    f.box(-back / 2, d / 2 - back / 2, seat_h, w - back, back, h - seat_h, fabric)  # back rest along +y
+    f.box(w / 2 - back / 2, 0.0, seat_h, back, d, h - seat_h, fabric)  # back rest along +x
+    arm_h = max(0.62 - seat_h, 0.05)
+    f.box(-w / 2 + arm / 2, d / 2 - (leg + back) / 2, seat_h, arm, leg - back, arm_h, fabric)  # arm at main free end
+    f.box(w / 2 - (leg + back) / 2, -d / 2 + arm / 2, seat_h, leg - back, arm, arm_h, fabric)  # arm at return free end
 
 
 def _desk_chair(f: ItemFrame, seat_mat, metal) -> None:
@@ -1185,10 +1190,10 @@ def build_item(it: dict, coll) -> None:
             f.box(0, -d / 2, 0.0, 0.01, 0.006, h, dark)
 
 
-def build_items(items: list[dict], coll) -> None:
+def build_items(items: list[dict], coll, scale_coll=None) -> None:
     for it in items:
         if str(it.get("type", "")).startswith("person_"):  # scale figure: same figure as the styled build
-            styled_furniture.build_person(it, coll)
+            styled_furniture.build_person(it, scale_coll or coll)
             continue
         try:
             build_item(it, coll)
@@ -1998,6 +2003,18 @@ def render_all(
                 ("birdseye", birdseye_res, "WallsCutaway", False, None, False),
                 ("eye_level", eye_res, "Walls", True, None, styled),
             ]
+            if only and named_eyes:
+                shots += [
+                    (
+                        k,
+                        (eye_res[1], eye_res[0]) if cams[k].get("orientation") == "portrait" else eye_res,
+                        "Walls",
+                        True,
+                        None,
+                        False,
+                    )
+                    for k in named_eyes
+                ]
     orbit_label_z = None if variant else 0.005
     if not styled:
         shots += [(k, orbit_res, "WallsCutaway", False, orbit_label_z, False) for k in cams if k.startswith("angles/")]
@@ -2018,8 +2035,8 @@ def render_all(
         if "Exterior" in lc:
             lc["Exterior"].exclude = not show_ext
         if "ScaleFigures" in lc:
-            # Show scale figures in styled bird's-eye overview, hide in styled eye-level shots so mannequins don't block lenses
-            lc["ScaleFigures"].exclude = styled and ceilings
+            # Show scale figures in bird's-eye overviews, hide in styled eye-level & named eye/* shots so mannequins don't block lenses
+            lc["ScaleFigures"].exclude = ceilings and (styled or key.startswith("eye/"))
         for lab in cols["Labels"].objects:
             lab.location.z = label_z if label_z is not None else 0.005
         if s.render.engine == "BLENDER_WORKBENCH":  # workbench shadows would print the lifted labels on the floor
