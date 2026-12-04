@@ -131,6 +131,7 @@
    "texture": "assets/textures/floor_versailles_oak_600.jpg",
    "tile_size_mm": 600,
    "bump_strength": 0.08,
+   "ai_prompt": "natural light oak Versailles parquet in square 60 x 60 cm panels, laid square to the walls in a regular grid of squares across the whole floor (living room and extension, no thresholds); each panel is a square frame of oak boards enclosing an interlaced diagonal lattice of short boards, exactly like the attached floor sample image. NOT herringbone, NOT chevron, NOT long planks or strip flooring, NOT tiles or concrete",
    "note": "Owner choice 2026-12-04: natural oak Versailles parquet panels, 600 x 600 mm (data/inspiratie/floor_wood_60cm_60cm.jpg, square crop in assets/textures/), laid square to the house grid through living room and extension. Colour = pixel median of the panel image (#CCA77B; p20/p80 #C49F73/#D2AF82)."
   },
   "walls": {
@@ -390,5 +391,5 @@
   }
  ],
  "ai_prompt_style": "Warm Dutch eclectic-modern architectural interior inspired by the owner's Tirol Pinterest boards: a sleek all-brushed-stainless-steel (RVS) kitchen island with integrated sink, warm khaki / sand-olive matte handleless kitchen cabinetry with honed warm travertine-veined worktop and brushed stainless steel (RVS) Quooker tap, natural light oak Versailles parquet floor in 60 x 60 cm panels running continuously across living room and extension, warm chalk-putty limewash plaster walls, plush dusty-rose / old-pink crushed velvet modular family sofa, colourful high-pile woven rug, mix-and-match playful dining chairs (warm wood, coral, olive, slate blue), colourful framed gallery wall art, warm ochre/mustard ceramics and desk-nook accents, sculptural warm-glow pendant lamps, and lush indoor plants. Real editorial Dutch residential photography (vtwonen / Eigen Huis & Interieur), warm dappled natural daylight, crisp 24mm tilt-shift verticals, lived-in yet uncluttered warmth.",
- "ai_prompt_negative": "changed wall layout, missing structural pier when present in Blender render, altered window or door positions, extra rooms, generic suburban wooden backyard fence or brick rowhouses behind the back garden, sterile cold grey minimalism, all-beige hotel look, fisheye distortion, text overlays, watermarks"
+ "ai_prompt_negative": "herringbone or chevron parquet, long-plank or strip floorboards, furniture or objects that are not in the base render, new windows or doors in plain plastered walls, changed wall layout, missing structural pier when present in Blender render, altered window or door positions, extra rooms, generic suburban wooden backyard fence or brick rowhouses behind the back garden, sterile cold grey minimalism, all-beige hotel look, fisheye distortion, text overlays, watermarks"
 }

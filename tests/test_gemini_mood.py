@@ -37,6 +37,7 @@ def _job(tmp_path, n_ext=1):
         prompt="STRICT GEOMETRY LOCK\n",
         prompt_source="test",
         references=[],
+        samples=[],
         exterior=ext,
         out_mood=tmp_path / "mood" / "living_to_kitchen_mood.png",
     )
@@ -80,7 +81,7 @@ def test_generate_writes_mood_and_ledger(tmp_path, ledger, monkeypatch):
     calls: list = []
     monkeypatch.setattr(genai, "Client", _fake_client(calls))
     job = _job(tmp_path, n_ext=2)
-    entry = gemini.generate(job, "flash", "1K")
+    entry = gemini.generate(job, "flash", "1K")  # explicit flash still allowed
     assert job.out_mood.is_file()
     assert not (job.out_mood.parent / "living_to_kitchen_compare.png").exists()
     assert len(calls) == 1 and calls[0]["model"] == "gemini-3.1-flash-image"
@@ -131,3 +132,19 @@ def test_load_dotenv_does_not_override_environment(tmp_path, monkeypatch):
 
     assert os.environ["GEMINI_API_KEY"] == "from-env"
     assert gemini.budget_eur() == 12.0
+
+
+def test_plan_job_defaults_to_fresh_prompt_with_binding_floor_and_sample():
+    job = gemini.plan_job("optie_1", "living_to_kitchen", "tirol_main")
+    assert job.prompt_source.startswith("build_mood_prompt")
+    assert "FLOOR (binding)" in job.prompt and "NOT herringbone" in job.prompt
+    assert [name for name, _ in job.samples] == ["floor"]
+    assert job.samples[0][1].name == "floor_versailles_oak_600.jpg"
+    text = gemini.full_instruction(job)
+    assert "floor material sample" in text
+    assert job.images[0] == job.base_render and len(job.images) == job.n_images
+
+
+def test_cli_defaults_to_pro_2k(ledger, monkeypatch, capsys):
+    gemini.main(["optie_1", "--cam", "living_to_kitchen"])
+    assert "gemini-3-pro-image @ 2K" in capsys.readouterr().out
