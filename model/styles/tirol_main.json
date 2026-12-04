@@ -148,11 +148,11 @@
    "bump_strength": 0.01
   },
   "window_frames": {
-   "color": "#3A2C22",
-   "roughness": 0.48,
-   "metallic": 0.12,
+   "color": "#E9E2D4",
+   "roughness": 0.55,
+   "metallic": 0.0,
    "pattern": "solid",
-   "note": "Warm dark-bronze / timber-toned frames (warmer than stark industrial black)"
+   "note": "Off-white / light warm-beige (gebroken wit) window & door frames"
   },
   "baseboards": {
    "color": "#E2DCD2",
@@ -351,7 +351,7 @@
    "applies_to": ["wall_art", "dining_table", "pendant_light", "armchair"]
   },
   {
-   "name": "Warm oak or dark-bronze framed interior glazing and lush indoor greenery connecting seamlessly to the mature wooded garden",
+   "name": "Off-white / light-beige framed glazing and lush indoor greenery connecting seamlessly to the mature wooded garden",
    "frequency": "recurring",
    "applies_to": ["plant", "window_frames"]
   }

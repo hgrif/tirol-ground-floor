@@ -75,10 +75,11 @@
    "bump_strength": 0.01
   },
   "window_frames": {
-   "color": "#302F2D",
-   "roughness": 0.42,
-   "metallic": 0.15,
-   "pattern": "solid"
+   "color": "#E9E2D4",
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "pattern": "solid",
+   "note": "Off-white / light warm-beige (gebroken wit) window & door frames"
   },
   "baseboards": {
    "color": "#F2EEE6",

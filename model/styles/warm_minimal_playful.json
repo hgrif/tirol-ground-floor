@@ -90,11 +90,11 @@
    "bump_strength": 0.01
   },
   "window_frames": {
-   "color": "#343331",
-   "roughness": 0.45,
-   "metallic": 0.15,
+   "color": "#E9E2D4",
+   "roughness": 0.55,
+   "metallic": 0.0,
    "pattern": "solid",
-   "note": "Slim matte dark-bronze / charcoal architectural window & door frames"
+   "note": "Off-white / light warm-beige (gebroken wit) window & door frames"
   },
   "baseboards": {
    "color": "#EFEAE1",

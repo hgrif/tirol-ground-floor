@@ -285,7 +285,7 @@ def build_style_palette(style: dict) -> dict[str, bpy.types.Material]:
         "floor": {"color": "#D8CEC0", "pattern": "microcement", "roughness": 0.42},
         "walls": {"color": "#F3EFE8", "pattern": "limewash", "roughness": 0.88},
         "ceiling": {"color": "#FAF8F4", "pattern": "solid", "roughness": 0.92},
-        "window_frames": {"color": "#343331", "pattern": "solid", "roughness": 0.45, "metallic": 0.15},
+        "window_frames": {"color": "#E9E2D4", "pattern": "solid", "roughness": 0.55, "metallic": 0.0},
         "baseboards": {"color": "#EFEAE1", "pattern": "solid", "roughness": 0.55},
         "kitchen_fronts": {"color": "#7D8B74", "pattern": "solid", "roughness": 0.48},
         "kitchen_island_fronts": {"color": "#C29B6C", "pattern": "fluted_wood", "roughness": 0.52},
