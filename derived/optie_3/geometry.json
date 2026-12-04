@@ -2186,22 +2186,30 @@
    "feature_offsets": []
   },
   {
-   "id": "L_sofa_front",
-   "type": "sofa_2",
-   "name": "Sofa, 2.5 seats",
+   "id": "L_sofa",
+   "type": "sofa_l",
+   "name": "L-shaped corner sofa (one piece)",
    "category": "living",
    "polygon": [
     [
-     10.0,
-     960.0
-    ],
-    [
-     10.0,
-     10.0
-    ],
-    [
      1910.0,
      10.0
+    ],
+    [
+     10.0,
+     10.0
+    ],
+    [
+     10.0,
+     3260.0
+    ],
+    [
+     960.0,
+     3260.0
+    ],
+    [
+     960.0,
+     960.0
     ],
     [
      1910.0,
@@ -2210,50 +2218,16 @@
    ],
    "center": [
     960.0,
-    485.0
+    1635.0
    ],
    "rotation_deg": 180.0,
-   "w": 1900,
-   "d": 950,
+   "w": 1900.0,
+   "d": 3250.0,
    "z0": 0,
    "h": 800,
    "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "L_sofa",
-   "type": "sofa_3",
-   "name": "Sofa, 3 seats",
-   "category": "living",
-   "polygon": [
-    [
-     960.0,
-     3260.0
-    ],
-    [
-     10.0,
-     3260.0
-    ],
-    [
-     10.0,
-     960.0
-    ],
-    [
-     960.0,
-     960.0
-    ]
-   ],
-   "center": [
-    485.0,
-    2110.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 2300,
-   "d": 950,
-   "z0": 0,
-   "h": 800,
-   "features": {},
-   "feature_offsets": []
+   "feature_offsets": [],
+   "l_leg": 950
   },
   {
    "id": "L_tv",

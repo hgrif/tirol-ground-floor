@@ -111,8 +111,9 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 - **Sketch-pad review of `optie_2`, 2026-12-04** **[owner]** (9 circled notes; the loops only mark *where*, all sizes
   computed from `plan.json` + library):
   1. *"Should be 1 L couch (fix this for other variants as well)"*: one L sofa `L_sofa` (library `sofa_l`, legs 950)
-     replaces `L_sofa_front` (sofa_2) + `L_sofa` (sofa_3), same outline as in Option I (along the front facade x 10–1910
-     and the end wall y 10–3260).
+     replaces `L_sofa_front` (sofa_2) + `L_sofa` (sofa_3) in `optie_2` and `optie_3` (same outline as in `optie_1`:
+     along the front facade x 10–1910 and the end wall y 10–3260), and replaces bounding-box `sofa_corner` in `optie_4`
+     (2800 × 1700, true L footprint).
   2. *"This door should be a wall (there's a door on the garden side)"*: the hall door to the living room
      `O_living_hall` (hall wall `W_entree_o2`, y 1450–2120) is closed into wall; the extended hall reaches the house
      through its glass door `O_hall_glass_door` at the garden-side end.
@@ -124,7 +125,8 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
   6. *"This cabinet should be taller"*: the stair-end unit of the party-wall run `K_run_stair` is a tall unit (2200), so
      tall units run from the stair to the dishwasher.
   7. *"Add a window that almost stretches the length of the full wall"*: NEW window `O_nook_window` in the old shed's
-     garden-facing side wall (`X_kast` segment x 4110–4260, ~550 wide, sill 800, top 2000) → **structural engineer**.
+     garden-facing side wall (`X_kast` segment 3, x 4110–4260, y 11090–11600, 510 wide, clear of `X_rear_dining`, sill
+     800, top 2000) → **structural engineer**.
   8. *"Just have 1 couch (at the left side) and a small table or cabinet or a plant"*: the sitting nook keeps only the
      sofa `P_sofa` (left end of the shed's rear wall); the armchair is replaced by a low sideboard `P_sideboard` against
      the outer wall in the narrow part. *(Reading of "left side" = the existing sofa position, to confirm.)*
