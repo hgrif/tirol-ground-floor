@@ -12,7 +12,8 @@ from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Euler, Vector
+import numpy as np
+from mathutils import Euler, Matrix, Vector
 
 MM = 0.001
 ROOT = Path(__file__).resolve().parents[2]
@@ -152,19 +153,26 @@ def _load_glb_mesh(path: str, front_axis: str) -> tuple[bpy.types.Mesh, tuple[fl
     rot = {"-y": 0.0, "+y": math.pi, "+x": -math.pi / 2, "-x": math.pi / 2}.get(front_axis, 0.0)
     me = ob.data
     if rot:
-        from mathutils import Matrix
-
         me.transform(Matrix.Rotation(rot, 4, "Z"))
-    xs = [v.co.x for v in me.vertices]
-    ys = [v.co.y for v in me.vertices]
-    zs = [v.co.z for v in me.vertices]
-    cx, cy, z0 = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, min(zs)
-    for v in me.vertices:
-        v.co.x -= cx
-        v.co.y -= cy
-        v.co.z -= z0
+    n_verts = len(me.vertices)
+    coords = np.empty(n_verts * 3, dtype=np.float32)
+    me.vertices.foreach_get("co", coords)
+    pts = coords.reshape((n_verts, 3))
+    mins = pts.min(axis=0)
+    maxs = pts.max(axis=0)
+    cx, cy, z0 = float((mins[0] + maxs[0]) * 0.5), float((mins[1] + maxs[1]) * 0.5), float(mins[2])
+    me.transform(Matrix.Translation((-cx, -cy, -z0)))
     me.update()
-    dims = (max(max(xs) - min(xs), 1e-4), max(max(ys) - min(ys), 1e-4), max(max(zs) - min(zs), 1e-4))
+    dims = (
+        max(float(maxs[0] - mins[0]), 1e-4),
+        max(float(maxs[1] - mins[1]), 1e-4),
+        max(float(maxs[2] - mins[2]), 1e-4),
+    )
+    # Prevent high-poly emissive GLB parts (e.g. pendant lamp globes) from flooding the Cycles light tree;
+    # they remain visibly glowing while room lighting is provided cleanly by Practical_* point lights.
+    for mat in me.materials:
+        if mat is not None and hasattr(mat, "cycles") and hasattr(mat.cycles, "emission_sampling"):
+            mat.cycles.emission_sampling = "NONE"
     me.name = f"glb_{Path(path).stem}"
     me.use_fake_user = True
     for nm in imported_names:
@@ -204,8 +212,11 @@ def place_glb(
         me = me.copy()
         me.use_fake_user = False
         top = (clamp * MM - z0) / scale[2]
-        for v in me.vertices:
-            v.co.z = min(v.co.z, top)
+        n_verts = len(me.vertices)
+        coords = np.empty(n_verts * 3, dtype=np.float32)
+        me.vertices.foreach_get("co", coords)
+        coords[2::3] = np.minimum(coords[2::3], top)
+        me.vertices.foreach_set("co", coords)
         me.update()
     ob = bpy.data.objects.new(name, me)
     ob.location = (center_xy[0], center_xy[1], z0)

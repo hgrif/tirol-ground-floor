@@ -31,16 +31,19 @@ uv run python scripts/blender/run.py                 # build + glb + 3 renders (
 uv run python scripts/blender/run.py --refresh       # first `tirol all`, then build
 uv run python scripts/blender/run.py --no-render     # .blend + .glb only
 uv run python scripts/blender/run.py --engine workbench   # fallback if EEVEE fails headless
-uv run python scripts/blender/run.py --samples 64    # smoother EEVEE renders
+uv run python scripts/blender/run.py --samples 64    # smoother EEVEE/Cycles renders
+uv run python scripts/blender/run.py --engine cycles --device auto  # uses Metal/GPU when available, CPU fallback
+uv run python scripts/blender/run.py --all-variants --workers 2     # build/render multiple variants in parallel
 uv run python scripts/blender/run.py --variant <name>   # a design variant, see "Variants" below
-
-# the same without the wrapper
-blender -b --python-exit-code 1 -P scripts/blender/build_model.py -- \
-    --geometry model/derived/geometry.json --out model/derived
 ```
 
 `run.py` looks for Blender in this order: `$BLENDER_BIN`, `blender` on PATH, then `/Applications/Blender.app`. It
 runs Blender with `--factory-startup` and `--python-exit-code 1`, so a Python error gives a non-zero exit code.
+Cycles uses persistent BVH/shader data across camera shots, adaptive sampling with tuned interior bounces, thin
+shadow-transparent architectural glass, and fast 0-bounce depth/edge passes (`--device cpu|auto|gpu`, defaulting to
+`cpu` because headless Blender 5.3.0 Cycles Metal can stall on macOS; EEVEE uses Metal directly and renders a full
+styled variant in ~35 s). Styled runs (`--style`) skip the heavy `.glb` re-export by default (pass `--glb` to force
+it, or `--no-glb` to skip `.glb` in any mode).
 
 ## What the script builds
 

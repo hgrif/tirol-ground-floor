@@ -22,6 +22,7 @@ import argparse
 import json
 import math
 import sys
+import time
 from pathlib import Path
 
 import bmesh
@@ -103,6 +104,13 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--no-render", action="store_true", help="build + save .blend/.glb only")
     p.add_argument("--samples", type=int, default=32, help="EEVEE/Cycles render samples")
     p.add_argument("--engine", choices=["eevee", "cycles", "workbench"], default="eevee")
+    p.add_argument(
+        "--device",
+        choices=["cpu", "auto", "gpu"],
+        default="cpu",
+        help="Cycles compute device (default: cpu; auto/gpu enables GPU backends where supported)",
+    )
+    p.add_argument("--threads", type=int, default=0, help="CPU render threads (0 = Blender auto)")
     p.add_argument("--blend-name", default="ground_floor", help="stem of the .blend/.glb files in --out")
     p.add_argument("--angles", type=int, default=4,
                    help="extra cut-away bird's-eye views around the floor -> renders/angles/ (0 = none)")  # fmt: skip
@@ -115,6 +123,9 @@ def parse_args() -> argparse.Namespace:
                    help="subdirectory inside --out for rendered PNGs (default: renders)")  # fmt: skip
     p.add_argument("--only", default=None,
                    help="comma-separated shot names to render (e.g. eye/stairs_side,birdseye); default: all")  # fmt: skip
+    glb_group = p.add_mutually_exclusive_group()
+    glb_group.add_argument("--glb", dest="export_glb", action="store_true", default=None, help="force .glb export")
+    glb_group.add_argument("--no-glb", dest="export_glb", action="store_false", help="skip .glb export")
     return p.parse_args(argv)
 
 
@@ -267,16 +278,30 @@ def interior_point(ring: list[tuple[float, float]], obstacles=()) -> tuple[float
             best = min(best, math.hypot(x - x1 - t * dx, y - y1 - t * dy))
         return best
 
+    minx, maxx = min(xs), max(xs)
+    miny, maxy = min(ys), max(ys)
     best, best_d = (sum(xs) / len(xs), sum(ys) / len(ys)), -1.0
-    n = 40
-    for i in range(n + 1):
-        for j in range(n + 1):
-            x = min(xs) + (max(xs) - min(xs)) * i / n
-            y = min(ys) + (max(ys) - min(ys)) * j / n
+    # 2-stage coarse-to-fine grid search: ~12x faster than a single 41x41 grid with equal or finer precision
+    n_coarse = 14
+    dx_c, dy_c = (maxx - minx) / n_coarse, (maxy - miny) / n_coarse
+    for i in range(n_coarse + 1):
+        x = minx + dx_c * i
+        for j in range(n_coarse + 1):
+            y = miny + dy_c * j
             if inside(x, y) and not any(inside_ring(o, x, y) for o in obstacles):
                 d = edge_dist(x, y)
                 if d > best_d:
                     best, best_d = (x, y), d
+    if best_d >= 0.0:
+        bx, by = best
+        for i in range(-2, 3):
+            x = bx + dx_c * i * 0.25
+            for j in range(-2, 3):
+                y = by + dy_c * j * 0.25
+                if inside(x, y) and not any(inside_ring(o, x, y) for o in obstacles):
+                    d = edge_dist(x, y)
+                    if d > best_d:
+                        best, best_d = (x, y), d
     return best
 
 
@@ -306,7 +331,8 @@ def meshes_intersect(a, b) -> bool:
 def apply_boolean(target, cutter) -> None:
     mod = target.modifiers.new(f"cut_{cutter.name}", "BOOLEAN")
     mod.operation = "DIFFERENCE"
-    mod.solver = "EXACT"
+    solvers = {e.identifier for e in mod.bl_rna.properties["solver"].enum_items}
+    mod.solver = "MANIFOLD" if "MANIFOLD" in solvers else "EXACT"
     mod.object = cutter
     with bpy.context.temp_override(object=target, active_object=target, selected_objects=[target]):
         bpy.ops.object.modifier_apply(modifier=mod.name)
@@ -401,6 +427,8 @@ def _add_photo_backdrop(
     tex.extension = "REPEAT" if u_repeat > 1.01 else "EXTEND"
     nt.links.new(tex.outputs["Color"], emit.inputs["Color"])
     nt.links.new(emit.outputs["Emission"], out.inputs["Surface"])
+    if hasattr(mat, "cycles") and hasattr(mat.cycles, "emission_sampling"):
+        mat.cycles.emission_sampling = "NONE"  # visual backdrop only; keep out of Cycles light tree
 
     ob = bpy.data.objects.new(name, me)
     coll.objects.link(ob)
@@ -552,8 +580,9 @@ def build(geo: dict, style: dict | None = None) -> dict:
             ob["wall_type"] = w.get("type", "")
             ob["status"] = "removed"
 
-    # openings: cutter boxes (kept, as wireframes, in the Openings collection) + boolean difference
+    # openings: create all cutter boxes first so view_layer.update() runs once, then apply boolean differences
     glass = smats["glass"] if styled else material("glass", (0.65, 0.82, 0.95), roughness=0.05, alpha=0.35)
+    cutters = []
     for o in geo["openings"]:
         z0, z1 = o["z0"] * MM, o["z1"] * MM
         z0c = z0 - 0.05 if o["z0"] <= 0 else z0  # avoid coplanar faces with the wall bottom
@@ -568,8 +597,12 @@ def build(geo: dict, style: dict | None = None) -> dict:
         cut["kind"] = o["kind"]
         cut.display_type = "WIRE"
         cut.hide_render = True
-        bpy.context.view_layer.update()
-        hit = [w for w in walls if overlaps(bbox2d(w), bbox2d(cut)) and meshes_intersect(w, cut)]
+        cutters.append((o, cut, cx, cy, z0, z1))
+    bpy.context.view_layer.update()
+    wall_bboxes = {w: bbox2d(w) for w in walls}
+    for o, cut, cx, cy, z0, z1 in cutters:
+        cb = bbox2d(cut)
+        hit = [w for w in walls if overlaps(wall_bboxes[w], cb) and meshes_intersect(w, cut)]
         if not hit:
             report["warnings"].append(f"opening {o['id']} intersects no wall")
         for w in hit:
@@ -1082,6 +1115,10 @@ def _setup_styled_lighting(cols, geo: dict, style: dict, lighting_override: str 
     bg = world.node_tree.nodes["Background"]
     bg.inputs["Color"].default_value = (*sky_rgb, 1.0)
     bg.inputs["Strength"].default_value = sky_strength
+    if hasattr(world, "cycles") and hasattr(world.cycles, "sampling_method"):
+        # Diffuse lighting uses the flat sky colour + explicit Sun; 256 px MIS avoids rebuilding a 4096x2048 map per shot
+        world.cycles.sampling_method = "MANUAL"
+        world.cycles.sample_map_resolution = 256
     s.world = world
 
     # Convert compass bearing relative to +y (garden_az) into Blender Z rotation
@@ -1175,6 +1212,8 @@ def setup_scene(
     geo: dict | None = None,
     style: dict | None = None,
     lighting_override: str | None = None,
+    device: str = "cpu",
+    threads: int = 0,
 ) -> dict:
     s = bpy.context.scene
     minx, miny, maxx, maxy = bounds
@@ -1245,7 +1284,7 @@ def setup_scene(
     else:
         cams = base_cameras(cols, cx, cy, w, d, miny)
     cams.update(orbit_cameras(cols, bounds, angles))
-    configure_engine(s, engine, samples)
+    configure_engine(s, engine, samples, device=device, threads=threads)
     return {"cams": cams, "aspect_top": w / d}
 
 
@@ -1297,18 +1336,80 @@ def orbit_cameras(cols, bounds, n: int) -> dict:
     return cams
 
 
-def configure_engine(s, engine: str, samples: int) -> None:
+def _configure_cycles_device(s, device_pref: str = "cpu") -> str:
+    """Select GPU (Metal / OptiX / CUDA / HIP / oneAPI) when requested and available, else use CPU."""
+    if device_pref in ("auto", "gpu"):
+        addon = bpy.context.preferences.addons.get("cycles")
+        prefs = addon.preferences if addon is not None else None
+        if prefs is not None:
+            try:
+                avail_types = {t[0] for t in prefs.get_device_types(bpy.context)}
+            except Exception:  # noqa: BLE001
+                avail_types = {e.identifier for e in prefs.bl_rna.properties["compute_device_type"].enum_items}
+            # On macOS Blender 5.3.0 headless Cycles Metal can stall during kernel init, so only try METAL on explicit --device gpu
+            backends = (
+                ("METAL", "OPTIX", "CUDA", "HIP", "ONEAPI")
+                if device_pref == "gpu"
+                else ("OPTIX", "CUDA", "HIP", "ONEAPI")
+            )
+            for backend in backends:
+                if backend not in avail_types:
+                    continue
+                try:
+                    prefs.compute_device_type = backend
+                    prefs.refresh_devices()
+                    gpus = [d for d in prefs.devices if d.type != "CPU"]
+                except Exception:  # noqa: BLE001
+                    gpus = []
+                if gpus:
+                    for d in prefs.devices:
+                        d.use = d.type != "CPU"
+                    s.cycles.device = "GPU"
+                    if hasattr(s.cycles, "denoising_use_gpu"):
+                        s.cycles.denoising_use_gpu = True
+                    names = ", ".join(d.name for d in gpus)
+                    print(f"[cycles] device=GPU ({backend}: {names})")
+                    return f"GPU:{backend}"
+    s.cycles.device = "CPU"
+    if hasattr(s.cycles, "denoising_use_gpu"):
+        s.cycles.denoising_use_gpu = False
+    reason = "forced" if device_pref == "cpu" else "no GPU backend available"
+    print(f"[cycles] device=CPU ({reason})")
+    return "CPU"
+
+
+def configure_engine(s, engine: str, samples: int, device: str = "cpu", threads: int = 0) -> None:
+    if threads > 0:
+        s.render.threads_mode = "FIXED"
+        s.render.threads = threads
     if engine == "cycles":
         s.render.engine = "CYCLES"
-        s.cycles.device = "CPU"
+        _configure_cycles_device(s, device)
+        s.render.use_persistent_data = True
         s.cycles.samples = samples
+        if hasattr(s.cycles, "use_adaptive_sampling"):
+            s.cycles.use_adaptive_sampling = True
+            s.cycles.adaptive_threshold = 0.08
+            # Blender's automatic min samples defaults to 64, which disables adaptive sampling when samples <= 64
+            s.cycles.adaptive_min_samples = max(4, min(12, samples // 3))
         if hasattr(s.cycles, "use_denoising"):
             s.cycles.use_denoising = True
+            if hasattr(s.cycles, "denoising_prefilter"):
+                s.cycles.denoising_prefilter = "FAST"
+            if hasattr(s.cycles, "denoising_quality"):
+                s.cycles.denoising_quality = "BALANCED"
+        if hasattr(s.cycles, "caustics_reflective"):
+            s.cycles.caustics_reflective = False
+            s.cycles.caustics_refractive = False
+        if hasattr(s.cycles, "sample_clamp_indirect"):
+            s.cycles.sample_clamp_indirect = 8.0
         if hasattr(s.cycles, "max_bounces"):
-            s.cycles.max_bounces = 6
-            s.cycles.diffuse_bounces = 3
+            s.cycles.max_bounces = 4
+            s.cycles.diffuse_bounces = 2
             s.cycles.glossy_bounces = 2
-            s.cycles.transmission_bounces = 4
+            s.cycles.transmission_bounces = 2
+            s.cycles.transparent_max_bounces = 8  # allows looking through double-sided interior + exterior glazing
+            s.cycles.volume_bounces = 0
     elif engine == "eevee":
         ids = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
         s.render.engine = "BLENDER_EEVEE" if "BLENDER_EEVEE" in ids else "BLENDER_EEVEE_NEXT"
@@ -1342,8 +1443,15 @@ def render_conditioning_passes(rdir: Path, cams: dict, cols: dict, res: tuple[in
     # Save current engine / world / view settings so we restore them cleanly
     orig_engine = s.render.engine
     orig_vt = s.view_settings.view_transform
-    orig_bg_col = tuple(s.world.node_tree.nodes["Background"].inputs["Color"].default_value)
-    orig_bg_str = s.world.node_tree.nodes["Background"].inputs["Strength"].default_value
+    wnt = s.world.node_tree
+    bg_node = wnt.nodes["Background"]
+    wout_surf = wnt.nodes["World Output"].inputs["Surface"]
+    orig_world_from = wout_surf.links[0].from_socket if wout_surf.links else None
+    orig_bg_col = tuple(bg_node.inputs["Color"].default_value)
+    orig_bg_str = bg_node.inputs["Strength"].default_value
+    # Connect flat Background directly to World Output during passes so HDRI sky does not bleed into depth/edges
+    if orig_world_from is not None and orig_world_from != bg_node.outputs["Background"]:
+        wnt.links.new(bg_node.outputs["Background"], wout_surf)
 
     # Use EEVEE for fast passes unless Cycles was requested (e.g. headless CPU without GPU/Metal)
     use_cycles = orig_engine == "CYCLES"
@@ -1367,13 +1475,21 @@ def render_conditioning_passes(rdir: Path, cams: dict, cols: dict, res: tuple[in
     glass_obs = [ob for ob in cols["Openings"].objects if ob.get("kind") == "glass"]
     for ob in glass_obs:
         ob.hide_render = True
+    # High-poly organic foliage (e.g. 70k-poly potted plants) stalls single-threaded Freestyle edge extraction
+    foliage_obs = (
+        [ob for ob in cols.get("Items", ()).objects if ob.get("item_type") in ("plant", "plant_floor")]
+        if "Items" in cols
+        else []
+    )
 
     clay_mat = styled_materials.clay_override_material()
     depth_mat = styled_materials.depth_override_material(near_m=0.4, far_m=13.0)
     white_mat = styled_materials.white_emission_material()
 
-    # Configure Freestyle lineset once
+    # Configure Freestyle lineset once (enable frustum culling so off-screen meshes are skipped)
     s.render.line_thickness = 1.4
+    if hasattr(vl.freestyle_settings, "use_culling"):
+        vl.freestyle_settings.use_culling = True
     if vl.freestyle_settings.linesets:
         ls = vl.freestyle_settings.linesets[0]
     else:
@@ -1389,16 +1505,41 @@ def render_conditioning_passes(rdir: Path, cams: dict, cols: dict, res: tuple[in
     ls.linestyle.color = (0.0, 0.0, 0.0)
     ls.linestyle.thickness = 1.4
 
-    def _set_pass_samples(n_eevee: int, n_cycles: int, denoise: bool = False) -> None:
+    def _set_pass_samples(
+        n_eevee: int,
+        n_cycles: int,
+        denoise: bool = False,
+        max_bounces: int = 2,
+        diffuse_bounces: int = 2,
+        glossy_bounces: int = 0,
+    ) -> None:
         if use_cycles:
             s.cycles.samples = n_cycles
+            if hasattr(s.cycles, "use_adaptive_sampling"):
+                s.cycles.adaptive_min_samples = max(1, min(4, n_cycles))
+                s.cycles.adaptive_threshold = 0.06
             if hasattr(s.cycles, "use_denoising"):
                 s.cycles.use_denoising = denoise
+            if hasattr(s.cycles, "max_bounces"):
+                s.cycles.max_bounces = max_bounces
+                s.cycles.diffuse_bounces = diffuse_bounces
+                s.cycles.glossy_bounces = glossy_bounces
         else:
             s.eevee.taa_render_samples = n_eevee
 
-    orig_cycles_samples = s.cycles.samples if use_cycles else 32
-    orig_cycles_denoise = getattr(s.cycles, "use_denoising", True) if use_cycles else True
+    orig_cycles_state = (
+        {
+            "samples": s.cycles.samples,
+            "use_denoising": getattr(s.cycles, "use_denoising", True),
+            "adaptive_min_samples": getattr(s.cycles, "adaptive_min_samples", 0),
+            "adaptive_threshold": getattr(s.cycles, "adaptive_threshold", 0.05),
+            "max_bounces": getattr(s.cycles, "max_bounces", 4),
+            "diffuse_bounces": getattr(s.cycles, "diffuse_bounces", 2),
+            "glossy_bounces": getattr(s.cycles, "glossy_bounces", 2),
+        }
+        if use_cycles
+        else {}
+    )
 
     out_files: list[Path] = []
     for key in eye_keys:
@@ -1406,54 +1547,63 @@ def render_conditioning_passes(rdir: Path, cams: dict, cols: dict, res: tuple[in
         pdir = rdir / "passes" / cam_name
         pdir.mkdir(parents=True, exist_ok=True)
         s.camera = cams[key]
+        tp = time.monotonic()
 
         # 1. Clay pass
-        _set_pass_samples(16, 12, denoise=True)
+        lc["Lights"].exclude = False
+        _set_pass_samples(16, 12, denoise=True, max_bounces=2, diffuse_bounces=2, glossy_bounces=0)
         s.render.use_freestyle = False
         s.view_settings.view_transform = orig_vt
-        s.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.95, 0.96, 0.98, 1.0)
-        s.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.85
+        bg_node.inputs["Color"].default_value = (0.95, 0.96, 0.98, 1.0)
+        bg_node.inputs["Strength"].default_value = 0.85
         vl.material_override = clay_mat
         f_clay = pdir / "clay.png"
         s.render.filepath = str(f_clay)
         bpy.ops.render.render(write_still=True)
         out_files.append(f_clay)
 
-        # 2. Depth pass (linear grayscale: bright = near, dark = far)
-        _set_pass_samples(8, 4, denoise=False)
+        # 2. Depth pass (pure emission camera depth: 0 bounces, no lights needed)
+        lc["Lights"].exclude = True
+        _set_pass_samples(8, 2, denoise=False, max_bounces=0, diffuse_bounces=0, glossy_bounces=0)
         s.view_settings.view_transform = "Standard"
-        s.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.0, 0.0, 0.0, 1.0)
-        s.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.0
+        bg_node.inputs["Color"].default_value = (0.0, 0.0, 0.0, 1.0)
+        bg_node.inputs["Strength"].default_value = 1.0
         vl.material_override = depth_mat
         f_depth = pdir / "depth.png"
         s.render.filepath = str(f_depth)
         bpy.ops.render.render(write_still=True)
         out_files.append(f_depth)
 
-        # 3. Freestyle edges pass (crisp black lines on white)
-        _set_pass_samples(4, 1, denoise=False)
+        # 3. Freestyle edges pass (flat white emission + Freestyle: 0 bounces, 1 sample, no lights)
+        for ob in foliage_obs:
+            ob.hide_render = True
+        _set_pass_samples(4, 1, denoise=False, max_bounces=0, diffuse_bounces=0, glossy_bounces=0)
         s.view_settings.view_transform = "Standard"
-        s.world.node_tree.nodes["Background"].inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
-        s.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.0
+        bg_node.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+        bg_node.inputs["Strength"].default_value = 1.0
         vl.material_override = white_mat
         s.render.use_freestyle = True
         f_edges = pdir / "edges.png"
         s.render.filepath = str(f_edges)
         bpy.ops.render.render(write_still=True)
+        for ob in foliage_obs:
+            ob.hide_render = False
         out_files.append(f_edges)
-        print(f"[build_model] rendered passes -> {pdir}/{{clay,depth,edges}}.png")
+        print(f"[build_model] rendered passes -> {pdir}/{{clay,depth,edges}}.png ({time.monotonic() - tp:.1f}s)")
 
     # Restore everything cleanly
+    lc["Lights"].exclude = False
     vl.material_override = None
     s.render.use_freestyle = False
     s.render.engine = orig_engine
-    if use_cycles:
-        s.cycles.samples = orig_cycles_samples
-        if hasattr(s.cycles, "use_denoising"):
-            s.cycles.use_denoising = orig_cycles_denoise
+    for attr, val in orig_cycles_state.items():
+        if hasattr(s.cycles, attr):
+            setattr(s.cycles, attr, val)
     s.view_settings.view_transform = orig_vt
-    s.world.node_tree.nodes["Background"].inputs["Color"].default_value = orig_bg_col
-    s.world.node_tree.nodes["Background"].inputs["Strength"].default_value = orig_bg_str
+    bg_node.inputs["Color"].default_value = orig_bg_col
+    bg_node.inputs["Strength"].default_value = orig_bg_str
+    if orig_world_from is not None:
+        wnt.links.new(orig_world_from, wout_surf)
     for ob in glass_obs:
         ob.hide_render = False
     if "Exterior" in lc:
@@ -1536,9 +1686,10 @@ def render_all(
         f = rdir / f"{key}.png"
         f.parent.mkdir(parents=True, exist_ok=True)
         s.render.filepath = str(f)
+        t_shot = time.monotonic()
         bpy.ops.render.render(write_still=True)
         files.append(f)
-        print(f"[build_model] rendered {f}")
+        print(f"[build_model] rendered {f} ({time.monotonic() - t_shot:.1f}s)")
     if export_passes:
         files += render_conditioning_passes(rdir, cams, cols, res=eye_res)
     lc["Walls"].exclude = False
@@ -1569,6 +1720,7 @@ def export_glb(path: Path) -> None:
 
 
 def main() -> None:
+    t_start = time.monotonic()
     args = parse_args()
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -1576,7 +1728,9 @@ def main() -> None:
     style = load_style_json(args.style)
 
     reset_scene()
+    t_build = time.monotonic()
     report = build(geo, style=style)
+    build_s = time.monotonic() - t_build
     cols = {c.name: c for c in bpy.data.collections}
     lc = {c.name: c for c in bpy.context.view_layer.layer_collection.children}
     for name in ["WallsPlanCut", "WallsCutaway", "Ceilings"]:
@@ -1592,6 +1746,8 @@ def main() -> None:
         geo=geo,
         style=style,
         lighting_override=args.lighting,
+        device=args.device,
+        threads=args.threads,
     )
 
     for w in report["warnings"]:
@@ -1605,8 +1761,12 @@ def main() -> None:
               + (f", style={style.get('name')}" if style else ""))  # fmt: skip
     stem = f"{args.blend_name}_{style['name']}" if style else args.blend_name
     glb, blend = out / f"{stem}.glb", out / f"{stem}.blend"
-    export_glb(glb)
-    print(f"[build_model] exported {glb}")
+    # Diagnostic/base builds export .glb by default; styled runs skip the 12s GLB re-export unless --glb is passed
+    do_glb = args.export_glb if args.export_glb is not None else (style is None)
+    if do_glb:
+        t_glb = time.monotonic()
+        export_glb(glb)
+        print(f"[build_model] exported {glb} ({time.monotonic() - t_glb:.1f}s)")
     if not args.no_render:
         render_all(
             out,
@@ -1621,7 +1781,7 @@ def main() -> None:
         )
     bpy.context.preferences.filepaths.save_version = 0  # no .blend1 backups
     bpy.ops.wm.save_as_mainfile(filepath=str(blend), compress=True)
-    print(f"[build_model] saved {blend}")
+    print(f"[build_model] saved {blend} (build {build_s:.1f}s, total {time.monotonic() - t_start:.1f}s)")
 
 
 if __name__ == "__main__":

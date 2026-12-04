@@ -33,7 +33,7 @@ def _mix_rgba(nt, fac_sock, col_a, col_b):
 
 
 def _add_bump(nt, bsdf, height_sock, strength: float, distance: float = 0.015) -> None:
-    if strength <= 0.0:
+    if strength <= 0.05:  # imperceptible micro-bump triples Cycles procedural texture evals on every bounce
         return
     bump = nt.nodes.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = strength
@@ -57,7 +57,8 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
     metal = float(spec.get("metallic", 0.0))
     pattern = spec.get("pattern", "solid")
     scale = float(spec.get("scale", 1.0))
-    bump_s = float(spec.get("bump_strength", 0.06))
+    default_bump = 0.0 if pattern == "solid" else 0.06
+    bump_s = float(spec.get("bump_strength", default_bump))
 
     m.diffuse_color = (*c1, 1.0)
     bsdf.inputs["Base Color"].default_value = (*c1, 1.0)
@@ -69,7 +70,7 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
             coord = nt.nodes.new("ShaderNodeTexCoord")
             noise = nt.nodes.new("ShaderNodeTexNoise")
             noise.inputs["Scale"].default_value = 18.0 * scale
-            noise.inputs["Detail"].default_value = 5.0
+            noise.inputs["Detail"].default_value = 3.0
             nt.links.new(coord.outputs["Object"], noise.inputs["Vector"])
             _add_bump(nt, bsdf, noise.outputs["Fac"], bump_s * 0.4, 0.005)
         return m
@@ -82,7 +83,7 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
         # Multi-scale trowel / plaster clouding + subtle roughness variation
         n_big = nt.nodes.new("ShaderNodeTexNoise")
         n_big.inputs["Scale"].default_value = (1.4 if pattern == "microcement" else 2.2) * scale
-        n_big.inputs["Detail"].default_value = 8.0
+        n_big.inputs["Detail"].default_value = 4.0
         n_big.inputs["Roughness"].default_value = 0.65
         nt.links.new(mapping.outputs["Vector"], n_big.inputs["Vector"])
 
@@ -104,7 +105,7 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
         wave.bands_direction = "Y"
         wave.inputs["Scale"].default_value = 2.6
         wave.inputs["Distortion"].default_value = 4.5
-        wave.inputs["Detail"].default_value = 5.0
+        wave.inputs["Detail"].default_value = 3.0
         nt.links.new(mapping.outputs["Vector"], wave.inputs["Vector"])
 
         brick = nt.nodes.new("ShaderNodeTexBrick")
@@ -153,7 +154,7 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
         wave.bands_direction = "DIAGONAL"
         wave.inputs["Scale"].default_value = 1.6 * scale
         wave.inputs["Distortion"].default_value = 7.5
-        wave.inputs["Detail"].default_value = 6.0
+        wave.inputs["Detail"].default_value = 3.5
         nt.links.new(mapping.outputs["Vector"], wave.inputs["Vector"])
         ramp = nt.nodes.new("ShaderNodeValToRGB")
         ramp.color_ramp.elements[0].position = 0.72
@@ -182,7 +183,7 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
     elif pattern == "boucle":
         noise = nt.nodes.new("ShaderNodeTexNoise")
         noise.inputs["Scale"].default_value = 42.0 * scale
-        noise.inputs["Detail"].default_value = 10.0
+        noise.inputs["Detail"].default_value = 4.0
         noise.inputs["Roughness"].default_value = 0.75
         nt.links.new(mapping.outputs["Vector"], noise.inputs["Vector"])
         _, col_out = _mix_rgba(nt, noise.outputs["Fac"], c1, c2)
@@ -193,6 +194,7 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
         mapping.inputs["Scale"].default_value = (1.0, 25.0, 1.0)
         noise = nt.nodes.new("ShaderNodeTexNoise")
         noise.inputs["Scale"].default_value = 14.0 * scale
+        noise.inputs["Detail"].default_value = 3.0
         nt.links.new(mapping.outputs["Vector"], noise.inputs["Vector"])
         bsdf.inputs["Metallic"].default_value = max(metal, 0.85)
         _add_bump(nt, bsdf, noise.outputs["Fac"], 0.03, 0.003)
@@ -204,16 +206,30 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
 
 
 def architectural_glass(name: str = "styled_glass") -> bpy.types.Material:
+    """Thin architectural glass: transparent to shadow rays (clean daylight, no caustics), subtle LayerWeight reflection."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     m.diffuse_color = (0.75, 0.86, 0.92, 0.22)
-    bsdf = m.node_tree.nodes.get("Principled BSDF")
-    bsdf.inputs["Base Color"].default_value = (0.82, 0.90, 0.94, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.03
-    bsdf.inputs["IOR"].default_value = 1.48
-    bsdf.inputs["Alpha"].default_value = 0.18
-    if "Transmission Weight" in bsdf.inputs:
-        bsdf.inputs["Transmission Weight"].default_value = 0.82
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    trans = nt.nodes.new("ShaderNodeBsdfTransparent")
+    trans.inputs["Color"].default_value = (0.94, 0.97, 0.99, 1.0)
+    glossy = nt.nodes.new("ShaderNodeBsdfGlossy")
+    glossy.inputs["Color"].default_value = (0.88, 0.93, 0.97, 1.0)
+    glossy.inputs["Roughness"].default_value = 0.03
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.10
+    mix_g = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lw.outputs["Facing"], mix_g.inputs["Fac"])
+    nt.links.new(trans.outputs["BSDF"], mix_g.inputs[1])
+    nt.links.new(glossy.outputs["BSDF"], mix_g.inputs[2])
+    mix_sh = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lp.outputs["Is Shadow Ray"], mix_sh.inputs["Fac"])
+    nt.links.new(mix_g.outputs["Shader"], mix_sh.inputs[1])
+    nt.links.new(trans.outputs["BSDF"], mix_sh.inputs[2])
+    nt.links.new(mix_sh.outputs["Shader"], out.inputs["Surface"])
     if hasattr(m, "surface_render_method"):
         m.surface_render_method = "BLENDED"
     return m
@@ -228,6 +244,8 @@ def warm_emission(name: str = "styled_bulb", strength: float = 12.0) -> bpy.type
     if "Emission Color" in bsdf.inputs:
         bsdf.inputs["Emission Color"].default_value = (1.0, 0.84, 0.62, 1.0)
         bsdf.inputs["Emission Strength"].default_value = strength
+    if hasattr(m, "cycles") and hasattr(m.cycles, "emission_sampling"):
+        m.cycles.emission_sampling = "NONE"  # visible glow only; room illumination comes from Practical_* lights
     return m
 
 

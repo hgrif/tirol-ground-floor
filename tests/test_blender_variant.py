@@ -86,3 +86,20 @@ def test_contact_sheet(run, tmp_path):
 
 def test_contact_sheet_without_renders(run, tmp_path):
     assert run.contact_sheet(tmp_path / "missing") is None
+
+
+def test_workers_skip_export_and_auto_threads(run):
+    _, jobs, extra = run.parse(
+        ["--variant", "optie_1", "--workers", "2", "--skip-export", "--device", "auto", "--no-glb"]
+    )
+    assert run.extract_workers(extra) == 2
+    cmd = run.blender_cmd("blender", jobs[0], extra, auto_threads=6)
+    assert "--workers" not in cmd
+    assert "--skip-export" not in cmd
+    assert "--device" in cmd and "auto" in cmd
+    assert "--no-glb" in cmd
+    assert cmd[cmd.index("--threads") + 1] == "6"
+
+    # Explicit --threads takes precedence over auto_threads
+    cmd_explicit = run.blender_cmd("blender", jobs[0], [*extra, "--threads", "4"], auto_threads=6)
+    assert cmd_explicit[cmd_explicit.index("--threads") + 1] == "4"
