@@ -1355,12 +1355,14 @@ def build_stairwell(f: dict, floor_to_floor: float, ceilings: list, ceil_z: floa
         ob["kind"] = "stairwell"
         return ob
 
-    slab("well_L", x0 - t, x0, ya - t, yb + t, ceil_z, top)
-    slab("well_R", x1, x1 + t, ya - t, yb + t, ceil_z, top)
-    slab("well_front", x0, x1, ya - t, ya, ceil_z, top)
-    slab("well_back", x0, x1, yb, yb + t, ceil_z, top)
+    z_well = ceil_z + CEILING_T + 0.001  # start just above ceiling slab so stairwell walls never z-fight in Cycles
+    xr_off = 0.002  # keep well_R clear of W_party's inner face (x = x1)
+    slab("well_L", x0 - t, x0, ya - t, yb + t, z_well, top)
+    slab("well_R", x1 + xr_off, x1 + t + xr_off, ya - t, yb + t, z_well, top)
+    slab("well_front", x0, x1 + xr_off, ya - t, ya, z_well, top)
+    slab("well_back", x0, x1 + xr_off, yb, yb + t, z_well, top)
     slab("landing", x0, x1, y1 + 0.10, yb, ceil_z + CEILING_T, floor_to_floor)
-    slab("well_cap", x0 - t, x1 + t, ya - t, yb + t, top, top + CEILING_T)
+    slab("well_cap", x0 - t, x1 + t + xr_off, ya - t, yb + t, top, top + CEILING_T)
     light = bpy.data.lights.new(f"{f['id']}_well_light", "POINT")
     light.energy = 40
     light.shadow_soft_size = 0.5
