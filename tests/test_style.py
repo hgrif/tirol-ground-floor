@@ -18,6 +18,7 @@ from tirol.style.mood import (
     compose_comparison_strip,
     compose_reference_collage,
     compose_variant_grid,
+    styled_render_status,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -181,3 +182,37 @@ def test_recursive_palette_and_exterior_mood_prompts(tmp_path):
     assert style.exterior is not None
     assert (ROOT / style.exterior.front_view_backdrop).exists()
     assert (ROOT / style.exterior.rear_view_backdrop).exists()
+
+
+def test_styled_render_status_fresh_stale_and_missing(tmp_path):
+    import os
+
+    now = 1_800_000_000.0
+    missing = styled_render_status("optie_1", "tirol_main", derived_dir=tmp_path, now=now)
+    assert missing["status"] == "missing"
+    assert missing["layer1_count"] == 0 and missing["mood_count"] == 0
+
+    eye_dir = tmp_path / "optie_1" / "views" / "tirol_main" / "eye"
+    mood_dir = tmp_path / "optie_1" / "views" / "tirol_main" / "mood"
+    eye_dir.mkdir(parents=True)
+    mood_dir.mkdir(parents=True)
+    l1 = eye_dir / "living_to_kitchen.png"
+    m1 = mood_dir / "living_to_kitchen_mood.png"
+    l1.write_bytes(b"png")
+    m1.write_bytes(b"png")
+
+    # Fresh (2h old)
+    os.utime(l1, (now - 2 * 3600, now - 2 * 3600))
+    os.utime(m1, (now - 1 * 3600, now - 1 * 3600))
+    fresh = styled_render_status("optie_1", "tirol_main", derived_dir=tmp_path, now=now)
+    assert fresh["status"] == "fresh"
+    assert not fresh["layer1_stale"] and not fresh["mood_stale"]
+    assert fresh["layer1_oldest_age_h"] == 2.0
+
+    # Stale mood (> 24h old)
+    os.utime(m1, (now - 30 * 3600, now - 30 * 3600))
+    stale = styled_render_status("optie_1", "tirol_main", derived_dir=tmp_path, now=now)
+    assert stale["status"] == "stale"
+    assert not stale["layer1_stale"] and stale["mood_stale"]
+    assert stale["mood_oldest_age_h"] == 30.0
+    assert "confirm" in stale["action"]

@@ -50,21 +50,24 @@ already bind 8 Poly Haven models and an HDRI sky (`lighting.hdri`); list new one
 
 ## 4. Layer 1 — Styled Blender Renders & Conditioning Passes
 
-Render one variant or compare `optie_1`, `optie_2`, and `optie_3` side-by-side:
+Styled renders are **opt-in**: run them only when explicitly requested (or after checking `.venv/bin/tirol style-status <name>` and confirming with the owner when existing styled images are > 24 h old). Default eye-level resolution is **`960×640`** (override with `--resolution 1280x854` for high-res finals); `--only` filters both styled renders and `--passes`.
 
 ```bash
-# Single variant (EEVEE styled + clay/depth/edges conditioning passes + prompts)
-MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
-    --variant optie_1 --style warm_minimal_playful --passes
+# Check age of existing stylized/mood renders before regenerating
+.venv/bin/tirol style-status optie_1
 
-# Side-by-side comparison across optie_1, optie_2, optie_3
+# Single variant (EEVEE styled at 960x640; add --passes only when preparing Layer-2 mood)
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
-    --variant optie_1 --variant optie_2 --variant optie_3 \
-    --style warm_minimal_playful --passes --compare
+    --variant optie_1 --style tirol_main --skip-export
 
-# Photorealistic Cycles render (slower on CPU, physically accurate bounce light)
+# Photorealistic Cycles render at 960x640 (CPU, physically accurate bounce light)
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
-    --variant optie_1 --style warm_minimal_playful --engine cycles --samples 48 --lighting afternoon
+    --variant optie_1 --style tirol_main --engine cycles --samples 32 --skip-export
+
+# Targeted hero shots + conditioning passes only (fast prep for 2 Layer-2 mood shots)
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
+    --variant optie_1 --style tirol_main --engine cycles --samples 32 \
+    --only living_to_kitchen,living_front --passes --skip-export
 ```
 
 Outputs per variant (leaving the unstyled `views/neutral/` untouched):

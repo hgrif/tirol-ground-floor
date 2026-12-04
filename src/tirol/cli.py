@@ -12,6 +12,7 @@ Variants:      variants                      list model/variants/*.json
 Styles:        styles                        list model/styles/*.json
                style-palette <dir> [--name N] extract Lab pixel palette + moodboard PNG from inspiration images
                style-validate <name>         validate a style profile + check any referenced GLB assets
+               style-status [variant ...]    check age/staleness (> 24h) of styled & AI mood renders
                style-schema                  write model/styles/style.schema.json
 CAD & All:     cad [options]                 LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM (.FCStd/.step/.ifc/SVG) in parallel
                render-all [options]          Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
@@ -192,6 +193,36 @@ def main() -> None:
             print("WARNING missing GLB assets (will fall back to procedural meshes):")
             for m in missing_assets:
                 print(f"  - {m}")
+    elif cmd == "style-status":
+        from tirol.style.mood import styled_render_status
+
+        style_name = "tirol_main"
+        max_age_h = 24.0
+        targets: list[str] = []
+        i = 1
+        while i < len(args):
+            if args[i] == "--style" and i + 1 < len(args):
+                style_name = args[i + 1]
+                i += 2
+            elif args[i].startswith("--style="):
+                style_name = args[i].split("=", 1)[1]
+                i += 1
+            elif args[i] == "--max-age-hours" and i + 1 < len(args):
+                max_age_h = float(args[i + 1])
+                i += 2
+            elif args[i].startswith("--max-age-hours="):
+                max_age_h = float(args[i].split("=", 1)[1])
+                i += 1
+            else:
+                targets.append(args[i])
+                i += 1
+        if not targets:
+            targets = list_variants()
+        for v in targets:
+            st = styled_render_status(v, style=style_name, max_age_hours=max_age_h)
+            l1 = f"{st['layer1_count']} imgs (oldest {st['layer1_oldest_age_h']}h)" if st["layer1_count"] else "none"
+            mood = f"{st['mood_count']} imgs (oldest {st['mood_oldest_age_h']}h)" if st["mood_count"] else "none"
+            print(f"{v:<12} {style_name:<12} {st['status']:<8} layer1={l1}; mood={mood} -> {st['action']}")
     elif cmd == "style-palette":
         from pathlib import Path
 

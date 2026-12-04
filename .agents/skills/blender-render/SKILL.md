@@ -18,55 +18,76 @@ description: >-
 - Style profiles, conditioning passes, and Layer-2 AI mood workflow: [docs/style_workflow.md](../../../docs/style_workflow.md), [src/tirol/style/mood.py](../../../src/tirol/style/mood.py)
 - Runner and scene builder: [scripts/blender/run.py](../../../scripts/blender/run.py), [scripts/blender/build_model.py](../../../scripts/blender/build_model.py)
 
+## Render Limits & Confirmation Rules (ALWAYS FOLLOW)
+
+1. **Resolution & speed (`960×640` default):**
+   - Blender defaults to **`960×640`** eye-level (`960×720` bird's-eye/orbit, `1440`px tall `top_ortho`) — ~44% fewer pixels than `1280×854` (~2× faster on Cycles CPU). Only pass `--resolution 1280x854` (or higher) when the user explicitly asks for high-res finals.
+   - Use **EEVEE** for layout iteration and `--only <cam1>,<cam2>` when tweaking specific views. Omit `--passes` unless preparing for Layer-2 AI mood renders (when `--only` is passed, `--passes` only renders passes for those selected cameras).
+2. **CAD is opt-in (confirm on full reruns):**
+   - **Never run CAD** (`tirol cad`, LibreCAD, FreeCAD, or `tirol render-all` with `librecad`/`freecad`) unless the user explicitly asks for CAD.
+   - Even when the user asks for a **"full rerun"** or **"rerender everything"**, **ask the user to confirm first** before running CAD (`tirol cad`).
+3. **Stylized & Layer-2 AI mood renders are opt-in (confirm when > 1 day old):**
+   - **Never run stylized Layer-1 (`--style ...`) or Layer-2 AI mood renders** unless the user explicitly asks for stylized/mood renders. Normal rerenders run 2D (`tirol render-variant`) + **neutral Blender only**.
+   - **> 1 day staleness check:** During a rerender where the user did not mention styling, check freshness with `.venv/bin/tirol style-status <variant>`.
+     - If `fresh` (≤ 24 h old): skip stylized renders silently.
+     - If `stale` (> 24 h old) or `missing` on a full rerun: **still check/confirm with the user first** before running Layer-1 styled or Layer-2 mood renders (do not auto-regenerate).
+   - **Quota discipline when styling IS requested/confirmed:**
+     - Only render `tirol_main` unless the user names another style (`warm_minimal_playful`, `warm_oak_playful` are starter profiles).
+     - Limit Layer-2 AI mood generation to the **2 hero shots** (`living_to_kitchen`, `living_front`) of the target variant — never fan out across all variants at once without explicit confirmation (Pro image quota refreshes on a rolling 5-hour window, ~8–15 images/window).
+
 ## Style Profiles (`model/styles/`)
 
 - `tirol_main` — **default / primary owner profile** (Pinterest boards in `data/inspiratie/` + real exterior photos in `data/tuin/`).
 - `warm_minimal_playful`, `warm_oak_playful` — starter profiles (only render when explicitly requested).
 
-**Default rule:** Only render `tirol_main` unless the user explicitly specifies another style. When asked to "rerender `<variant>` including styling", follow this priority order so Blender + styled output lands first:
+**Priority order ONLY when the user explicitly requests (or confirms) stylized renders for `<variant>`:**
 
 1. Export geometry & 2D once (`MPLCONFIGDIR=/tmp/matplotlib .venv/bin/tirol render-variant <name>`).
-2. Run **styled Blender (`--style tirol_main --passes --skip-export`)** first (plus neutral Blender if needed) without CAD competing for CPU.
-3. Run **Layer-2 AI mood renders** for `tirol_main` (and run `tirol cad --variant <name>` either last or in parallel with mood generation, since mood is API-bound while CAD uses local CPU).
-4. Refresh `derived/_compare/tirol_main*.png` (and `.venv/bin/tirol build-web` if `site/` is used).
+2. Run **styled Blender (`--style tirol_main --skip-export`)** at default `960×640` (add `--passes` only if Layer-2 mood renders are also requested/confirmed; use `--only living_to_kitchen,living_front --passes` if only refreshing mood heroes).
+3. If Layer-2 AI mood renders were explicitly requested/confirmed, generate `living_to_kitchen` + `living_front` for `tirol_main` and compose their `*_compare.png` strips.
+4. Refresh `derived/_compare/tirol_main*.png` (and `.venv/bin/tirol build-web` if `site/` is used). **Do not run `tirol cad` unless the user explicitly requested or confirmed CAD.**
 
 ## Commands
 
 Run using `.venv/bin/python` (avoids macOS `uv` sandbox panic):
 
 ```bash
-# Base ground floor (add --refresh to run `tirol all` first)
+# Check whether stylized/mood renders are > 24h old before asking the user
+.venv/bin/tirol style-status optie_1
+
+# Base ground floor (default 960x640; add --refresh to run `tirol all` first)
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --refresh
 
-# Neutral single design variant (runs render-variant + Blender build + 4 angles + overview)
+# Neutral single design variant (default for normal 3D rerenders: render-variant + neutral Blender at 960x640)
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --variant optie_1
 
-# Layer-1 styled variant + clay/depth/edges passes + prompt.txt (EEVEE Metal ~35s; add --skip-export if geometry.json is already fresh)
+# Layer-1 styled variant (ONLY when requested/confirmed; EEVEE Metal ~20s at 960x640)
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
-  --variant optie_1 --style tirol_main --passes --skip-export
+  --variant optie_1 --style tirol_main --skip-export
 
-# Photorealistic Cycles styled render (CPU default — Metal headless can stall in Blender 5.3)
+# Photorealistic Cycles styled render at 960x640 (CPU default; add --passes only for Layer-2 mood)
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
-  --variant optie_1 --style tirol_main --engine cycles --samples 48 --passes --skip-export
+  --variant optie_1 --style tirol_main --engine cycles --samples 32 --skip-export
 
-# Iterate on specific shots only
+# Targeted hero shots + conditioning passes only (fast prep for 2 Layer-2 mood shots)
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
-  --variant optie_1 --style tirol_main --only eye/living_to_kitchen,birdseye --skip-export
+  --variant optie_1 --style tirol_main --engine cycles --samples 32 \
+  --only living_to_kitchen,living_front --passes --skip-export
 
-# All design variants + side-by-side comparison matrix (derived/_compare/<style>.png)
+# Override resolution only when explicitly requested for high-res finals
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
-  --all-variants --style tirol_main --passes --compare --workers 2
+  --variant optie_1 --style tirol_main --engine cycles --samples 48 --resolution 1280x854 --skip-export
 
 # Faster/fallback options
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --engine workbench
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --angles 0 --no-render
 ```
 
-## Layer-2 AI Mood Renders & Follow-ups
+## Layer-2 AI Mood Renders & Follow-ups (opt-in / confirm if > 1 day old)
 
-- **Standard mood shots**:
+- **Standard mood shots** (max 2 hero shots per round unless asked otherwise):
   - `tirol_main` (default): `living_to_kitchen` (rear garden) and `living_front` (front street)
-  - `warm_minimal_playful` (only if requested): `living_to_kitchen`
+  - `warm_minimal_playful` (only if explicitly requested): `living_to_kitchen`
 - **Inputs per shot**:
   - Base geometry lock: `derived/<name>/views/<style>/eye/<cam>.png`
   - Prompt: `derived/<name>/_work/passes/<style>/<cam>/prompt.txt`
@@ -75,7 +96,7 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --angles 0 
 - **Outputs**: save `derived/<name>/views/<style>/mood/<cam>_mood.png`, then build `<cam>_compare.png` with `tirol.style.mood.compose_comparison_strip(...)`.
 - **Cross-variant sheets & web viewer**:
   - Update `derived/_compare/<style>.png` and `derived/_compare/<style>_mood.png` with `tirol.style.mood.compose_variant_grid(...)`.
-  - If CAD or the local web showcase (`site/`) should reflect the update: `.venv/bin/tirol cad --variant <name>` and `.venv/bin/tirol build-web`.
+  - Refresh the local web showcase (`site/`) with `.venv/bin/tirol build-web` when renders change. Only run `.venv/bin/tirol cad --variant <name>` when CAD is explicitly requested or confirmed.
 
 ## Outputs to verify
 
