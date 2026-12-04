@@ -133,7 +133,7 @@ class Feature(_Strict):
     """A point of use inside a resizable item (sink/hob/fridge in a kitchen run or island), measured as the
     offset (mm) of its centre from the item's local left end (local -x edge)."""
 
-    role: Literal["sink", "hob", "fridge", "oven", "dishwasher", "tap"]
+    role: Literal["sink", "hob", "fridge", "freezer", "oven", "oven_compact", "dishwasher", "tap"]
     offset: float
 
 

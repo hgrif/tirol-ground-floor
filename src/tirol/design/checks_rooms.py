@@ -33,6 +33,11 @@ HOB_LANDING = 300.0
 SINK_HOB_GAP = 600.0
 ISLAND_WARN, ISLAND_ERROR = 1200.0, 900.0
 ISLAND_KEYS = ("kitchen_island", "kitchen_peninsula")
+# owner's appliance programme for every option (2026-12-04): large fridge + large freezer, each in a tall unit;
+# dishwasher; two ovens (one full-size, one compact combi-microwave); electric (induction) hob; sink with tap
+KITCHEN_PROGRAM = ("sink", "hob", "dishwasher", "fridge", "freezer", "oven", "oven_compact")
+TALL_ROLES = ("fridge", "freezer")
+TALL_MIN_H = 1800.0  # a 178 cm integrated niche + plinth needs a column of ~1.9-2.0 m
 
 # sanitary (Bouwbesluit 2012 / Bbl; NEN 1814 / Woonkeur practice)
 WC_MIN = (850.0, 1200.0)
@@ -96,6 +101,25 @@ def check_kitchen(ctx: Ctx, metrics: dict) -> list[Finding]:
     counters = [it for it in ctx.av.items if it.lib.counter]
     if not counters and not any(r in roles for r in ("sink", "hob", "fridge")):
         return out
+
+    # appliance programme (only once a kitchen is modelled: at least one appliance placed)
+    missing = [r for r in KITCHEN_PROGRAM if r not in roles]
+    if missing and len(missing) < len(KITCHEN_PROGRAM):
+        out.append(Finding("kitchen", "error", f"kitchen programme incomplete: no {', '.join(missing)} placed "
+                           f"(owner: fridge + freezer in tall units, dishwasher, 2 ovens, induction hob, sink)"))  # fmt: skip
+    for r in TALL_ROLES:
+        for it, p in roles.get(r, []):
+            if it.h < TALL_MIN_H:
+                out.append(Finding("kitchen", "warning", f"{r} in {it.id} ({it.h:.0f} high) is not in a tall unit "
+                                   f"(>= {TALL_MIN_H:.0f}; owner wants a large {r} in a tall cabinet)", [it.id], pt(p)))  # fmt: skip
+    for r in KITCHEN_PROGRAM:
+        if len(ids := list(dict.fromkeys(it.id for it, _ in roles.get(r, [])))) > 1:
+            out.append(Finding("kitchen", "info", f"{r} placed more than once: {', '.join(ids)}", ids))
+    if not missing:
+        where = {r: "+".join(dict.fromkeys(it.id for it, _ in roles[r])) for r in KITCHEN_PROGRAM}
+        out.append(
+            Finding("kitchen", "info", "kitchen programme complete: " + ", ".join(f"{r} {w}" for r, w in where.items()))
+        )
 
     # work triangle
     if all(r in roles for r in ("sink", "hob", "fridge")):

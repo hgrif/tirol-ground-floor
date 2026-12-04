@@ -77,8 +77,30 @@ Outputs per variant (leaving the unstyled `views/neutral/` untouched):
 - `derived/<name>/_work/passes/<style>/<cam>/{clay.png,depth.png,edges.png,prompt.txt}`
 - Cross-variant matrix: `derived/_compare/<style>.png`
 
-## 5. Layer 2 — AI Mood Renders & Verification Strips
+## 5. Layer 2 — AI Mood Renders
 
 Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edges.png`, and `prompt.txt`:
 - **Built-in:** Generate atmospheric mood renders from `eye/<cam>.png` (or `clay.png`) + `prompt.txt` + reference inspiration photos, and save them as `derived/<name>/views/<style>/mood/<cam>_mood.png`. Hero shots: `living_to_kitchen`, `living_front`, `dining_wide`. No side-by-side strip is written: the web viewer (`tirol build-web`) pairs each `*_mood.png` with its styled `eye/<cam>.png` (slider / side-by-side).
+- **Gemini API ("Nano Banana", `tirol mood`):** `src/tirol/style/gemini.py` sends `eye/<cam>.png` + `prompt.txt`
+  (falls back to `build_mood_prompt(geometry.json)`) + the style's reference board + the site photos for that camera
+  direction, and writes `mood/<cam>_mood.png`.
+  - Key: `GEMINI_API_KEY` in `.env` in the **main checkout** (gitignored; read from worktrees too). Image generation
+    needs pay-as-you-go billing on the key's Google Cloud project.
+  - **Dry run by default** — shows inputs and the cost estimate; `--yes` makes the paid call(s).
+    `--model flash` (default, `gemini-3.1-flash-image`, ≈ €0.09/shot) for iterating; `--model pro`
+    (`gemini-3-pro-image`, ≈ €0.18/shot at 2K) for keepers. `--size 1K|2K|4K` (default 1K). Max 3 shots per run
+    unless `--max-images` is raised.
+  - **Budget cap:** every call is logged in `.tirol/gemini_spend.jsonl` (main checkout, gitignored); a call is refused
+    when spent + worst-case estimate would exceed `GEMINI_BUDGET_EUR` (default €20, override in `.env`). Prices are
+    deliberately pessimistic (USD counted as EUR, rounded up) — check the real bill in AI Studio / Cloud Billing, and
+    set a Cloud Billing budget alert as a second line (alerts only, it does not stop spending).
+  - `uv run tirol mood --spend` shows the ledger and what is left.
+
+```bash
+uv run tirol mood optie_1                                   # dry run: inputs + estimate
+uv run tirol mood optie_1 --yes                             # Flash 1K, the 3 hero shots (~€0.27)
+uv run tirol mood optie_1 --cam dining_wide --yes           # just the dining-table view
+uv run tirol mood optie_1 --cam living_front --model pro --size 2K --yes
+uv run tirol mood --spend
+```
 - **External (ComfyUI / Flux Depth / ControlNet):** Load `depth.png` + `edges.png` directly as Depth/Lineart conditioning with `prompt.txt`.

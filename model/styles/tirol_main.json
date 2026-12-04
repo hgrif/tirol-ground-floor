@@ -119,7 +119,7 @@
    "role": "metal",
    "pixel_share": 0.056,
    "image_count": 124,
-   "note": "Slim bronze/dark-wood window mullions, Quooker tap, bar-stool frames, hardware"
+   "note": "Slim bronze/dark-wood window mullions, bar-stool frames, hardware"
   }
  ],
  "materials": {
@@ -259,7 +259,15 @@
    "roughness": 0.28,
    "metallic": 0.85,
    "pattern": "brushed_metal",
-   "note": "Brushed dark bronze & stainless steel (RVS) kitchen sink, Quooker tap, stool frames"
+   "note": "Brushed dark bronze & stainless steel (RVS) kitchen sink, stool frames"
+  },
+  "faucet": {
+   "color": "#CEC8BF",
+   "secondary_color": "#B3AEA7",
+   "roughness": 0.36,
+   "metallic": 0.9,
+   "pattern": "brushed_metal",
+   "note": "Owner choice 2026-12-04: all faucets (kitchen Quooker tap + toilet hand-basin tap) in brushed stainless steel (RVS), same warm steel as the RVS island."
   },
   "foliage": {
    "color": "#556E3B",
@@ -381,6 +389,6 @@
    ]
   }
  ],
- "ai_prompt_style": "Warm Dutch eclectic-modern architectural interior inspired by the owner's Tirol Pinterest boards: a sleek all-brushed-stainless-steel (RVS) kitchen island with integrated sink, warm khaki / sand-olive matte handleless kitchen cabinetry with honed warm travertine-veined worktop and Quooker tap, natural light oak Versailles parquet floor in 60 x 60 cm panels running continuously across living room and extension, warm chalk-putty limewash plaster walls, plush dusty-rose / old-pink crushed velvet modular family sofa, colourful high-pile woven rug, mix-and-match playful dining chairs (warm wood, coral, olive, slate blue), colourful framed gallery wall art, warm ochre/mustard ceramics and desk-nook accents, sculptural warm-glow pendant lamps, and lush indoor plants. Real editorial Dutch residential photography (vtwonen / Eigen Huis & Interieur), warm dappled natural daylight, crisp 24mm tilt-shift verticals, lived-in yet uncluttered warmth.",
+ "ai_prompt_style": "Warm Dutch eclectic-modern architectural interior inspired by the owner's Tirol Pinterest boards: a sleek all-brushed-stainless-steel (RVS) kitchen island with integrated sink, warm khaki / sand-olive matte handleless kitchen cabinetry with honed warm travertine-veined worktop and brushed stainless steel (RVS) Quooker tap, natural light oak Versailles parquet floor in 60 x 60 cm panels running continuously across living room and extension, warm chalk-putty limewash plaster walls, plush dusty-rose / old-pink crushed velvet modular family sofa, colourful high-pile woven rug, mix-and-match playful dining chairs (warm wood, coral, olive, slate blue), colourful framed gallery wall art, warm ochre/mustard ceramics and desk-nook accents, sculptural warm-glow pendant lamps, and lush indoor plants. Real editorial Dutch residential photography (vtwonen / Eigen Huis & Interieur), warm dappled natural daylight, crisp 24mm tilt-shift verticals, lived-in yet uncluttered warmth.",
  "ai_prompt_negative": "changed wall layout, missing structural pier when present in Blender render, altered window or door positions, extra rooms, generic suburban wooden backyard fence or brick rowhouses behind the back garden, sterile cold grey minimalism, all-beige hotel look, fisheye distortion, text overlays, watermarks"
 }

@@ -1,6 +1,6 @@
 # check-variant optie_3: OK
 
-**0 errors, 8 warnings, 22 info**
+**0 errors, 9 warnings, 23 info**
 
 ## Geometry validity
 
@@ -13,7 +13,8 @@
 
 ## Clearance zones
 
-- **warning**: K_counter_shed (kitchen_run): front clearance (900 mm) 39% blocked by K_tall `K_counter_shed, K_tall`
+- **warning**: K_counter_shed (kitchen_run): front clearance (900 mm) 58% blocked by K_tall `K_counter_shed, K_tall`
+- **warning**: P_sofa (sofa_2): front clearance (450 mm) 11% blocked by K_tall `P_sofa, K_tall`
 
 ## Walkway widths
 
@@ -26,6 +27,7 @@
 
 ## Kitchen
 
+- **info**: kitchen programme complete: sink K_counter, hob K_counter, dishwasher K_counter, fridge K_tall, freezer K_tall, oven K_counter, oven_compact K_counter
 - **info**: work triangle OK: sink-hob 1200, hob-fridge 2626, fridge-sink 1560, sum 5387 mm `K_counter, K_tall`
 
 ## Sanitary
