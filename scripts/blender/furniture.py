@@ -841,9 +841,11 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
             f.sphere(ox, oy, crown_z + oz, crown_r * 1.2 * sc, crown_r * 1.2 * sc, h * 0.30 * sc, mats["foliage"])
 
     elif t == "plant_hanging":
-        # Ceramic pot on a ceiling cord, foliage spilling over the rim and trailing down
+        # Wall bracket (local +y = wall), ceramic pot hanging from its tip, foliage spilling over and trailing down
         pot = min(w, d) * 0.6
-        f.cyl(0, 0, h, 0.012, 0.012, 0.25, mats["metal_hardware"], segments=8)
+        f.box(0, d / 4, h + 0.15, 0.025, d / 2, 0.025, mats["metal_hardware"], bevel=0.005)
+        f.box(0, d / 2 - 0.01, h + 0.05, 0.06, 0.02, 0.16, mats["metal_hardware"], bevel=0.004)
+        f.cyl(0, 0, h, 0.012, 0.012, 0.15, mats["metal_hardware"], segments=8)
         f.cyl(0, 0, h - 0.20, pot, pot, 0.20, mats["walls"], segments=24)
         crown_r = min(w, d) * 0.42
         f.sphere(0, 0, h - 0.24, crown_r * 2, crown_r * 2, 0.22, mats["foliage"])
