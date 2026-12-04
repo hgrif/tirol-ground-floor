@@ -12,7 +12,13 @@ from PIL import Image
 from tirol.design.apply import apply_variant, load_variant, variant_geometry
 from tirol.style import STYLES_DIR, StyleProfile, hex_to_rgb01, list_styles, load_style, style_json_schema
 from tirol.style.extract import extract_palette
-from tirol.style.mood import build_mood_prompt, compose_comparison_strip, compose_variant_grid
+from tirol.style.mood import (
+    build_mood_prompt,
+    camera_exterior_photos,
+    compose_comparison_strip,
+    compose_reference_collage,
+    compose_variant_grid,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,14 +27,20 @@ def test_starter_styles_load_and_validate():
     names = list_styles()
     assert "warm_minimal_playful" in names
     assert "warm_oak_playful" in names
+    assert "tirol_main" in names
     for name in names:
         s = load_style(name)
         assert isinstance(s, StyleProfile)
         assert s.name == name
         assert "floor" in s.materials and "walls" in s.materials
         assert len(s.palette) >= 5
+    main_style = load_style("tirol_main")
+    assert main_style.status == "owner_profile"
+    assert main_style.exterior is not None
+    assert main_style.exterior.front_view_photos and main_style.exterior.rear_view_photos
     schema = style_json_schema()
     assert "properties" in schema and "materials" in schema["properties"]
+    assert "exterior" in schema["properties"]
     assert (STYLES_DIR / "style.schema.json").exists()
 
 
@@ -117,3 +129,54 @@ def test_blender_run_styled_args():
     assert "--style" in cmd and "warm_minimal_playful" in cmd
     assert "--renders-subdir" in cmd and "renders/styled_warm_minimal_playful" in cmd
     assert "--compare" not in cmd
+
+
+def test_recursive_palette_and_exterior_mood_prompts(tmp_path):
+    """Multi-board subdirectories extract cleanly and camera-aware prompts inject front/rear site views."""
+    b1 = tmp_path / "insp" / "board-a"
+    b2 = tmp_path / "insp" / "board-b"
+    b1.mkdir(parents=True)
+    b2.mkdir(parents=True)
+    Image.new("RGB", (80, 80), (200, 160, 120)).save(b1 / "01.png")
+    Image.new("RGB", (80, 80), (115, 126, 75)).save(b2 / "01.png")
+
+    summary = extract_palette(
+        tmp_path / "insp",
+        name="multi",
+        k_global=2,
+        k_per_image=2,
+        out_converted=tmp_path / "conv",
+        out_figure=tmp_path / "fig.png",
+    )
+    assert summary["image_count"] == 2
+    assert summary["images"] == ["board-a/01.png", "board-b/01.png"]
+
+    collage = compose_reference_collage(
+        [b1 / "01.png", b2 / "01.png"], tmp_path / "ref.png", cols=2, tile_w=100, tile_h=100
+    )
+    assert collage.exists()
+
+    av = apply_variant(load_variant("optie_1"))
+    geo = variant_geometry(av)
+    style = load_style("tirol_main")
+
+    rear_prompt = build_mood_prompt(geo, style, "living_to_kitchen")
+    assert "ACTUAL SITE EXTERIOR THROUGH WINDOWS" in rear_prompt
+    assert "back garden" in rear_prompt.lower()
+    assert "front street" not in rear_prompt.lower()
+
+    front_prompt = build_mood_prompt(geo, style, "living_front")
+    assert "ACTUAL SITE EXTERIOR THROUGH WINDOWS" in front_prompt
+    assert "front street" in front_prompt.lower()
+    assert "pollarded" in front_prompt.lower()
+
+    # Verify camera_exterior_photos resolves matching front/rear photos cleanly
+    fake_tuin = tmp_path / "data" / "tuin"
+    fake_tuin.mkdir(parents=True)
+    (fake_tuin / "front.avif").write_bytes(b"")
+    (fake_tuin / "back_2.avif").write_bytes(b"")
+    assert [p.name for p in camera_exterior_photos(style, "living_front", root=tmp_path)] == ["front.avif"]
+    assert [p.name for p in camera_exterior_photos(style, "living_to_kitchen", root=tmp_path)] == ["back_2.avif"]
+    assert style.exterior is not None
+    assert (ROOT / style.exterior.front_view_backdrop).exists()
+    assert (ROOT / style.exterior.rear_view_backdrop).exists()

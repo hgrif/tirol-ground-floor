@@ -116,6 +116,64 @@
    "title": "ColorSwatch",
    "type": "object"
   },
+  "ExteriorContext": {
+   "additionalProperties": false,
+   "description": "Real site exterior views (front street and rear garden) for Blender backdrops and AI mood renders.",
+   "properties": {
+    "front_view_photos": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Front View Photos",
+     "type": "array"
+    },
+    "front_view_backdrop": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Front View Backdrop"
+    },
+    "front_view_description": {
+     "default": "",
+     "title": "Front View Description",
+     "type": "string"
+    },
+    "rear_view_photos": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Rear View Photos",
+     "type": "array"
+    },
+    "rear_view_backdrop": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Rear View Backdrop"
+    },
+    "rear_view_description": {
+     "default": "",
+     "title": "Rear View Description",
+     "type": "string"
+    }
+   },
+   "title": "ExteriorContext",
+   "type": "object"
+  },
   "LightingSpec": {
    "additionalProperties": false,
    "description": "Daylight & interior lighting settings for Utrecht (52.06 N, 5.13 E).\n\n`garden_azimuth_deg` is the compass bearing of +y (the rear garden): 0 = North, 90 = East, 180 = South, 270 = West.",
@@ -367,6 +425,27 @@
    },
    "title": "Source Images",
    "type": "array"
+  },
+  "reference_boards": {
+   "additionalProperties": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "title": "Reference Boards",
+   "type": "object"
+  },
+  "exterior": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/ExteriorContext"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
   },
   "palette": {
    "default": [],

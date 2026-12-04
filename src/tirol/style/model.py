@@ -124,6 +124,17 @@ class MotifSpec(_Strict):
     note: str = ""
 
 
+class ExteriorContext(_Strict):
+    """Real site exterior views (front street and rear garden) for Blender backdrops and AI mood renders."""
+
+    front_view_photos: list[str] = []
+    front_view_backdrop: str | None = None
+    front_view_description: str = ""
+    rear_view_photos: list[str] = []
+    rear_view_backdrop: str | None = None
+    rear_view_description: str = ""
+
+
 class StyleProfile(_Strict):
     schema_ref: str | None = Field(default=None, alias="$schema")
     name: str
@@ -132,6 +143,8 @@ class StyleProfile(_Strict):
     description: str = ""
     inspiration_dir: str | None = None
     source_images: list[str] = []
+    reference_boards: dict[str, list[str]] = Field(default_factory=dict)
+    exterior: ExteriorContext | None = None
     palette: list[ColorSwatch] = []
     materials: dict[str, MaterialSpec] = Field(default_factory=dict)
     lighting: LightingSpec = LightingSpec()

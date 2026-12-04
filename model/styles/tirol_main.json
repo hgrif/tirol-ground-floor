@@ -1,0 +1,361 @@
+{
+ "$schema": "style.schema.json",
+ "name": "tirol_main",
+ "title": "Tirol 104 — Warm Wood & Playful Colour (Owner Inspiration)",
+ "status": "owner_profile",
+ "description": "Owner-curated style profile synthesized from 196 Pinterest pins across six Tirol boards (tirol-keuken, tirol-woonkamer, tirol-hal, tirol-speelruimte, tirol-tuin, tirol-wc-beneden) paired with real front-street and back-garden site photos (data/tuin/). Warm golden/smoked European oak cabinetry and built-ins over a seamless warm sand-putty cast floor, grounded by warm chalk-greige plaster walls and lifted with joyful Dutch-eclectic colour pops: terracotta/dusty-rose velvet modular seating, warm olive-moss tall/built-in units, ochre/mustard study & play accents, colourful mix-and-match dining chairs, patterned rugs, and playful framed art.",
+ "inspiration_dir": "data/inspiratie",
+ "source_images": [
+  "data/inspiratie/tirol-keuken/01_504121752063002250.jpg",
+  "data/inspiratie/tirol-keuken/02_504121752063002249.jpg",
+  "data/inspiratie/tirol-keuken/10_504121752062875065.png",
+  "data/inspiratie/tirol-keuken/15_504121752062823018.jpg",
+  "data/inspiratie/tirol-keuken/20_504121752062201892.jpg",
+  "data/inspiratie/tirol-keuken/21_504121752062196103.jpg",
+  "data/inspiratie/tirol-keuken/26_504121752062074195.jpg",
+  "data/inspiratie/tirol-keuken/28_504121752062056092.jpg",
+  "data/inspiratie/tirol-keuken/29_504121752062049544.jpg",
+  "data/inspiratie/tirol-keuken/50_504121752061770104.jpg",
+  "data/inspiratie/tirol-woonkamer/06_504121752062848927.jpg",
+  "data/inspiratie/tirol-woonkamer/09_504121752062373355.jpg",
+  "data/inspiratie/tirol-woonkamer/19_504121752062049543.jpg",
+  "data/inspiratie/tirol-woonkamer/24_504121752061980084.jpg",
+  "data/inspiratie/tirol-woonkamer/27_504121752061968349.jpg",
+  "data/inspiratie/tirol-woonkamer/35_504121752061897492.jpg",
+  "data/inspiratie/tirol-woonkamer/39_504121752061752741.jpg",
+  "data/inspiratie/tirol-woonkamer/40_504121752061752633.jpg",
+  "data/inspiratie/tirol-speelruimte/07_504121752061897691.jpg",
+  "data/inspiratie/tirol-speelruimte/09_504121752061752657.jpg"
+ ],
+ "reference_boards": {
+  "kitchen_dining": [
+   "data/converted/inspiratie/tirol_main/ref_kitchen_dining.png"
+  ],
+  "living_play": [
+   "data/converted/inspiratie/tirol_main/ref_living_play.png"
+  ]
+ },
+ "exterior": {
+  "front_view_photos": [
+   "data/tuin/front.avif"
+  ],
+  "front_view_backdrop": "data/converted/tuin/front_street_backdrop.png",
+  "front_view_description": "Quiet 1980s Utrecht-Lunetten residential street seen through the front living-room window: mature leafy green pollarded street trees right outside the glass filtering dappled daylight, parked cars along the kerb, and light brick / white-trimmed Dutch pitched-roof houses across the road.",
+  "rear_view_photos": [
+   "data/tuin/back_2.avif",
+   "data/tuin/back.avif"
+  ],
+  "rear_view_backdrop": "data/converted/tuin/rear_garden_backdrop.png",
+  "rear_view_description": "Lush, deep, wooded Utrecht back garden seen through the rear glazing and garden doors: brick-paved terrace right outside with a small round bistro table and terracotta-red wire patio chairs, rich green shrubs and ivy-covered dark garden shed on the right, a small flowering tree in the middle of the lawn, green hedge, and dense tall mature deciduous trees (birches and green canopy) filling the horizon with dappled sunlight and blue sky peeking through (NOT bare wooden fences or close neighbouring red-brick townhouses)."
+ },
+ "palette": [
+  {
+   "hex": "#E3DFD8",
+   "name": "Warm putty plaster",
+   "role": "neutral",
+   "pixel_share": 0.101,
+   "image_count": 160,
+   "note": "Primary matte warm chalk-putty plaster walls (extracted from 160/196 pins)"
+  },
+  {
+   "hex": "#CBBEAE",
+   "name": "Warm sand microcement",
+   "role": "neutral",
+   "pixel_share": 0.154,
+   "image_count": 186,
+   "note": "Seamless warm sand-putty cast floor / gietvloer unifying living room and extension (186/196 pins)"
+  },
+  {
+   "hex": "#C6A175",
+   "name": "Golden European oak",
+   "role": "wood",
+   "pixel_share": 0.098,
+   "image_count": 173,
+   "note": "Kitchen island & cabinetry fronts, dining table, window benches, oak-framed glass partitions"
+  },
+  {
+   "hex": "#A08263",
+   "name": "Warm honey oak",
+   "role": "wood",
+   "pixel_share": 0.137,
+   "image_count": 192,
+   "note": "Signature mid-tone natural wood grain across kitchen, living, and hall boards (192/196 pins)"
+  },
+  {
+   "hex": "#674A34",
+   "name": "Smoked walnut oak",
+   "role": "wood",
+   "pixel_share": 0.100,
+   "image_count": 182,
+   "note": "Deep wood depth for TV sideboard, open shelving accents, and framed art"
+  },
+  {
+   "hex": "#737E4B",
+   "name": "Warm olive moss",
+   "role": "foliage",
+   "pixel_share": 0.072,
+   "image_count": 95,
+   "note": "Built-in pantry/tall cabinetry, study storage, and indoor greenery (tirol-keuken, -woonkamer, -speelruimte)"
+  },
+  {
+   "hex": "#C26450",
+   "name": "Terracotta coral-rose",
+   "role": "accent",
+   "pixel_share": 0.066,
+   "image_count": 147,
+   "note": "Plush modular sofa upholstery, dining chairs, art frames, and joyful textile pops"
+  },
+  {
+   "hex": "#C8953D",
+   "name": "Warm ochre mustard",
+   "role": "accent",
+   "pixel_share": 0.055,
+   "image_count": 92,
+   "note": "Playful study/play nook accents, cushions, ceramics, and sculptural pendant details"
+  },
+  {
+   "hex": "#281B16",
+   "name": "Warm espresso bronze",
+   "role": "metal",
+   "pixel_share": 0.056,
+   "image_count": 124,
+   "note": "Slim bronze/dark-wood window mullions, Quooker tap, bar-stool frames, hardware"
+  }
+ ],
+ "materials": {
+  "floor": {
+   "color": "#CBBEAE",
+   "secondary_color": "#BEB09F",
+   "roughness": 0.42,
+   "pattern": "microcement",
+   "scale": 1.6,
+   "bump_strength": 0.04,
+   "note": "Seamless warm sand-putty PU cast floor / microcement (UFH-compatible) linking house and extension"
+  },
+  "walls": {
+   "color": "#E8E3DA",
+   "secondary_color": "#DDD6CA",
+   "roughness": 0.88,
+   "pattern": "limewash",
+   "scale": 2.2,
+   "bump_strength": 0.05,
+   "note": "Matte warm putty-chalk limewash / mineral plaster"
+  },
+  "ceiling": {
+   "color": "#F5F2EC",
+   "roughness": 0.92,
+   "pattern": "solid",
+   "bump_strength": 0.01
+  },
+  "window_frames": {
+   "color": "#3A2C22",
+   "roughness": 0.48,
+   "metallic": 0.12,
+   "pattern": "solid",
+   "note": "Warm dark-bronze / timber-toned frames (warmer than stark industrial black)"
+  },
+  "baseboards": {
+   "color": "#E2DCD2",
+   "roughness": 0.55,
+   "pattern": "solid"
+  },
+  "kitchen_fronts": {
+   "color": "#737E4B",
+   "secondary_color": "#646F3F",
+   "roughness": 0.50,
+   "pattern": "solid",
+   "note": "Warm olive-moss matte cabinetry for tall oven/fridge units & pantry walls (paired with warm oak island)"
+  },
+  "kitchen_island_fronts": {
+   "color": "#B38659",
+   "secondary_color": "#946A41",
+   "roughness": 0.48,
+   "pattern": "fluted_wood",
+   "scale": 1.0,
+   "bump_strength": 0.14,
+   "note": "Rich honey-golden European oak vertical-grain / fluted island cladding (signature of tirol-keuken board)"
+  },
+  "kitchen_worktop": {
+   "color": "#ECE5DA",
+   "secondary_color": "#CBBFA9",
+   "roughness": 0.26,
+   "pattern": "veined_stone",
+   "scale": 2.0,
+   "bump_strength": 0.03,
+   "note": "Warm honed travertine / Taj Mahal veined quartz worktop with brushed stainless steel (RVS) sink & Quooker"
+  },
+  "sofa_fabric": {
+   "color": "#C26450",
+   "secondary_color": "#A9503E",
+   "roughness": 0.92,
+   "pattern": "boucle",
+   "scale": 3.5,
+   "bump_strength": 0.14,
+   "note": "Plush terracotta / dusty-coral textured velvet or corduroy modular family sofa (signature of tirol-woonkamer)"
+  },
+  "dining_wood": {
+   "color": "#B5895C",
+   "secondary_color": "#946A41",
+   "roughness": 0.46,
+   "pattern": "oak_plank",
+   "scale": 1.5,
+   "bump_strength": 0.08,
+   "note": "Warm oiled honey European oak dining table & desks"
+  },
+  "dining_chairs": {
+   "color": "#4A3A2E",
+   "secondary_color": "#C26450",
+   "roughness": 0.58,
+   "pattern": "solid",
+   "note": "Playful mix-and-match dining chairs in warm walnut, terracotta-red, olive, and slate blue"
+  },
+  "rug": {
+   "color": "#E2D4C0",
+   "secondary_color": "#C26450",
+   "roughness": 0.96,
+   "pattern": "boucle",
+   "scale": 2.5,
+   "bump_strength": 0.18,
+   "note": "Plush high-pile colourful patterned wool rug anchoring the living area"
+  },
+  "stair": {
+   "color": "#A08263",
+   "secondary_color": "#737E4B",
+   "roughness": 0.50,
+   "pattern": "oak_plank",
+   "scale": 1.4,
+   "bump_strength": 0.07,
+   "note": "Warm honey oak treads with optional olive/striped runner detail from tirol-hal board"
+  },
+  "storage_fronts": {
+   "color": "#D4C6B2",
+   "roughness": 0.54,
+   "pattern": "solid",
+   "note": "Warm sand-oak handleless wardrobe & cupboard fronts blending warmly with putty plaster"
+  },
+  "accent_primary": {
+   "color": "#C26450",
+   "secondary_color": "#A84E3C",
+   "roughness": 0.85,
+   "pattern": "boucle",
+   "scale": 3.0,
+   "bump_strength": 0.10,
+   "note": "Terracotta / dusty-rose accent cushions, armchair, framed gallery art, and ceramics"
+  },
+  "accent_secondary": {
+   "color": "#C8953D",
+   "secondary_color": "#AF7D2B",
+   "roughness": 0.78,
+   "pattern": "solid",
+   "note": "Warm ochre-mustard playful accents in study/play nook, ceramics, textiles, and lighting"
+  },
+  "metal_hardware": {
+   "color": "#382D26",
+   "roughness": 0.28,
+   "metallic": 0.85,
+   "pattern": "brushed_metal",
+   "note": "Brushed dark bronze & stainless steel (RVS) kitchen sink, Quooker tap, stool frames"
+  },
+  "foliage": {
+   "color": "#556E3B",
+   "secondary_color": "#3E522A",
+   "roughness": 0.65,
+   "pattern": "solid",
+   "note": "Lush architectural indoor plants in warm terracotta/ceramic planters echoing the wooded back garden"
+  }
+ },
+ "lighting": {
+  "garden_azimuth_deg": 90.0,
+  "latitude_deg": 52.06,
+  "preset": "afternoon",
+  "interior_kelvin": 2700,
+  "interior_boost": 1.0,
+  "sun_energy": 3.2,
+  "hdri": "assets/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+  "hdri_strength": 1.0,
+  "note": "Natural sunlit Dutch daylight streaming from the wooded rear garden (+y) and front tree-lined street (-y)."
+ },
+ "furniture_assets": {
+  "dining_chair": {
+   "glb": "assets/furniture/dining_chair_02.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven dining_chair_02 (CC0)"
+  },
+  "bar_stool": {
+   "glb": "assets/furniture/metal_stool_01.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven metal_stool_01 (CC0)"
+  },
+  "pendant_light": {
+   "glb": "assets/furniture/modern_ceiling_lamp_01.glb",
+   "fit_mode": "fit_footprint",
+   "repeat": "auto",
+   "clamp_top_mm": 2340,
+   "note": "Poly Haven modern_ceiling_lamp_01 (CC0); cord clamped at 2.35 m ceiling"
+  },
+  "plant": {
+   "glb": "assets/furniture/potted_plant_02.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven potted_plant_02 (CC0)"
+  },
+  "plant_floor": {
+   "glb": "assets/furniture/potted_plant_02.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven potted_plant_02 (CC0)"
+  },
+  "tv_unit": {
+   "glb": "assets/furniture/modern_wooden_cabinet.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven modern_wooden_cabinet (CC0); TV screen added procedurally"
+  },
+  "sideboard": {
+   "glb": "assets/furniture/modern_wooden_cabinet.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven modern_wooden_cabinet (CC0)"
+  },
+  "armchair": {
+   "glb": "assets/furniture/modern_arm_chair_01.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven modern_arm_chair_01 (CC0)"
+  },
+  "coffee_table": {
+   "glb": "assets/furniture/coffee_table_round_01.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven coffee_table_round_01 (CC0)"
+  },
+  "sofa_pillows": {
+   "glb": "assets/furniture/throw_pillows_01.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven throw_pillows_01 (CC0)"
+  }
+ },
+ "motifs": [
+  {
+   "name": "Warm honey-golden European oak kitchen island & cabinetry paired with honed veined stone and brushed RVS stainless sink",
+   "frequency": "recurring",
+   "applies_to": ["kitchen_island", "kitchen_peninsula", "kitchen_run"]
+  },
+  {
+   "name": "Warm olive-moss matte tall units / built-in storage cabinets complementing warm sand-putty cast floor and plaster walls",
+   "frequency": "recurring",
+   "applies_to": ["kitchen_tall", "wardrobe", "pantry", "floor"]
+  },
+  {
+   "name": "Plush terracotta / dusty-coral textured modular sofa with colourful patterned high-pile wool rug",
+   "frequency": "recurring",
+   "applies_to": ["sofa", "rug"]
+  },
+  {
+   "name": "Playful Dutch-eclectic colour accents: colourful framed gallery wall, mix-and-match dining chairs, warm ochre ceramics, sculptural pendants",
+   "frequency": "accent",
+   "applies_to": ["wall_art", "dining_table", "pendant_light", "armchair"]
+  },
+  {
+   "name": "Warm oak or dark-bronze framed interior glazing and lush indoor greenery connecting seamlessly to the mature wooded garden",
+   "frequency": "recurring",
+   "applies_to": ["plant", "window_frames"]
+  }
+ ],
+ "ai_prompt_style": "Warm Dutch eclectic-modern architectural interior inspired by the owner's Tirol Pinterest boards: rich honey-golden and smoked European oak kitchen cabinetry and fluted/curved oak island paired with honed warm travertine-veined quartz worktop, brushed stainless steel sink and Quooker tap, warm olive-moss matte tall cabinetry, seamless warm sand-putty microcement cast floor (gietvloer) running continuously across living room and extension, warm chalk-putty limewash plaster walls, plush terracotta / dusty-coral textured velvet or corduroy modular family sofa, colourful high-pile woven rug, mix-and-match playful dining chairs (warm wood, coral, olive, slate blue), colourful framed gallery wall art, warm ochre/mustard ceramics and desk-nook accents, sculptural warm-glow pendant lamps, and lush indoor plants. Real editorial Dutch residential photography (vtwonen / Eigen Huis & Interieur), warm dappled natural daylight, crisp 24mm tilt-shift verticals, lived-in yet uncluttered warmth.",
+ "ai_prompt_negative": "changed wall layout, missing structural pier when present in Blender render, altered window or door positions, extra rooms, generic suburban wooden backyard fence or brick rowhouses behind the back garden, sterile cold grey minimalism, all-beige hotel look, fisheye distortion, text overlays, watermarks"
+}

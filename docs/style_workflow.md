@@ -25,9 +25,14 @@ This writes:
 
 ## 2. Create or Edit a Style Profile (`model/styles/<name>.json`)
 
-Two starter profiles ship out of the box:
-- `warm_minimal_playful` — Warm Scandinavian / Modern Dutch seamless sand microcement floor + matte sage & fluted oak kitchen + playful terracotta/ochre accents
-- `warm_oak_playful` — Light oak herringbone floor + warm putty cabinetry + playful fluted slate-blue island & terracotta accents
+Available profiles:
+- `tirol_main` (`owner_profile`) — Synthesized from the owner's 196 Pinterest pins in `data/inspiratie/` (6 Tirol boards) paired with real site front-street and back-garden photos in `data/tuin/`: seamless warm sand-putty cast floor, chalk-putty limewash plaster, honey-golden fluted oak island, warm olive-moss tall/wall cabinetry, terracotta velvet/corduroy modular seating, and playful Dutch-eclectic accents.
+- `warm_minimal_playful` (`starter`) — Warm Scandinavian / Modern Dutch seamless sand microcement floor + matte sage & fluted oak kitchen + playful terracotta/ochre accents
+- `warm_oak_playful` (`starter`) — Light oak herringbone floor + warm putty cabinetry + playful fluted slate-blue island & terracotta accents
+
+Real site exterior views (`data/tuin/front.avif`, `back.avif`, `back_2.avif`) are wired via `exterior` in the style profile:
+- Cropped outdoor backdrops in `data/converted/tuin/` (`front_street_backdrop.png`, `rear_garden_backdrop.png`) are mounted behind the front and rear glazing in Layer-1 Blender styled renders (visible through glass/camera without blocking sunlight).
+- `build_mood_prompt()` injects camera-specific exterior descriptions (`living_to_kitchen`/`kitchen_to_dining` → actual back garden; `living_front` → actual front street), and Layer-2 AI mood generation passes the site photos alongside curated inspiration collages (`data/converted/inspiratie/tirol_main/ref_*.png`).
 
 Validate any style profile (and check any optional `.glb` asset bindings):
 

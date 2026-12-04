@@ -1,0 +1,2528 @@
+{
+  "name": "tirol_hal",
+  "source_dir": "data/inspiratie/tirol-hal",
+  "image_count": 38,
+  "images": [
+    "01_504121752062987970.jpg",
+    "02_504121752062897038.jpg",
+    "03_504121752062875068.jpg",
+    "04_504121752062857719.jpg",
+    "05_504121752062848967.jpg",
+    "06_504121752062848964.png",
+    "07_504121752062823036.png",
+    "08_504121752062803797.jpg",
+    "09_504121752062796615.jpg",
+    "10_504121752062796611.jpg",
+    "11_504121752062748319.jpg",
+    "12_504121752062686589.jpg",
+    "13_504121752062649181.webp",
+    "14_504121752062642321.jpg",
+    "15_504121752062642319.jpg",
+    "16_504121752062642318.jpg",
+    "17_504121752062642317.jpg",
+    "18_504121752062642316.jpg",
+    "19_504121752062642315.jpg",
+    "20_504121752062569207.png",
+    "21_504121752062564218.png",
+    "22_504121752062564203.jpg",
+    "23_504121752062523310.jpg",
+    "24_504121752062502612.jpg",
+    "25_504121752062466565.jpg",
+    "26_504121752062333887.jpg",
+    "27_504121752062253774.jpg",
+    "28_504121752062253773.jpg",
+    "29_504121752062240887.jpg",
+    "30_504121752062240885.jpg",
+    "31_504121752062201881.jpg",
+    "32_504121752062196113.jpg",
+    "33_504121752062163245.jpg",
+    "34_504121752062040322.jpg",
+    "35_504121752061991009.jpg",
+    "36_504121752061980024.jpg",
+    "37_504121752061897490.jpg",
+    "38_504121752061770129.jpg"
+  ],
+  "mean_warmth_b": 15.05,
+  "mean_chroma": 19.01,
+  "global_palette": [
+    {
+      "hex": "#CBBEAE",
+      "rgb": [
+        203,
+        190,
+        174
+      ],
+      "role": "wood",
+      "name": "light oak",
+      "pixel_share": 0.1306,
+      "image_count": 36
+    },
+    {
+      "hex": "#C9AA83",
+      "rgb": [
+        201,
+        170,
+        131
+      ],
+      "role": "wood",
+      "name": "light oak",
+      "pixel_share": 0.1145,
+      "image_count": 36
+    },
+    {
+      "hex": "#88705F",
+      "rgb": [
+        136,
+        112,
+        95
+      ],
+      "role": "wood",
+      "name": "warm oak/walnut",
+      "pixel_share": 0.1122,
+      "image_count": 37
+    },
+    {
+      "hex": "#6A5342",
+      "rgb": [
+        106,
+        83,
+        66
+      ],
+      "role": "wood",
+      "name": "warm oak/walnut",
+      "pixel_share": 0.1097,
+      "image_count": 35
+    },
+    {
+      "hex": "#A7998B",
+      "rgb": [
+        167,
+        153,
+        139
+      ],
+      "role": "wood",
+      "name": "light oak",
+      "pixel_share": 0.1096,
+      "image_count": 37
+    },
+    {
+      "hex": "#543725",
+      "rgb": [
+        84,
+        55,
+        37
+      ],
+      "role": "wood",
+      "name": "warm oak/walnut",
+      "pixel_share": 0.1056,
+      "image_count": 34
+    },
+    {
+      "hex": "#2E1C16",
+      "rgb": [
+        46,
+        28,
+        22
+      ],
+      "role": "neutral",
+      "name": "warm sand",
+      "pixel_share": 0.0892,
+      "image_count": 28
+    },
+    {
+      "hex": "#E6DDD1",
+      "rgb": [
+        230,
+        221,
+        209
+      ],
+      "role": "neutral",
+      "name": "warm white",
+      "pixel_share": 0.0885,
+      "image_count": 27
+    },
+    {
+      "hex": "#AB825E",
+      "rgb": [
+        171,
+        130,
+        94
+      ],
+      "role": "wood",
+      "name": "light oak",
+      "pixel_share": 0.0871,
+      "image_count": 36
+    },
+    {
+      "hex": "#86532B",
+      "rgb": [
+        134,
+        83,
+        43
+      ],
+      "role": "wood",
+      "name": "warm oak/walnut",
+      "pixel_share": 0.053,
+      "image_count": 27
+    }
+  ],
+  "per_image": [
+    {
+      "file": "01_504121752062987970.jpg",
+      "swatches": [
+        {
+          "hex": "#7B6243",
+          "rgb": [
+            123,
+            98,
+            67
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.3078
+        },
+        {
+          "hex": "#5F422E",
+          "rgb": [
+            95,
+            66,
+            46
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.307
+        },
+        {
+          "hex": "#A08368",
+          "rgb": [
+            160,
+            131,
+            104
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1613
+        },
+        {
+          "hex": "#D7BC9B",
+          "rgb": [
+            215,
+            188,
+            155
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1533
+        },
+        {
+          "hex": "#231B1E",
+          "rgb": [
+            35,
+            27,
+            30
+          ],
+          "role": "metal",
+          "name": "charcoal",
+          "pixel_share": 0.0705
+        }
+      ],
+      "mean_warmth_b": 17.99,
+      "mean_chroma": 20.04
+    },
+    {
+      "file": "02_504121752062897038.jpg",
+      "swatches": [
+        {
+          "hex": "#634C32",
+          "rgb": [
+            99,
+            76,
+            50
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.3255
+        },
+        {
+          "hex": "#AD9D77",
+          "rgb": [
+            173,
+            157,
+            119
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2303
+        },
+        {
+          "hex": "#887050",
+          "rgb": [
+            136,
+            112,
+            80
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1875
+        },
+        {
+          "hex": "#39241C",
+          "rgb": [
+            57,
+            36,
+            28
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1538
+        },
+        {
+          "hex": "#D8CCA5",
+          "rgb": [
+            216,
+            204,
+            165
+          ],
+          "role": "foliage",
+          "name": "sage/olive green",
+          "pixel_share": 0.1028
+        }
+      ],
+      "mean_warmth_b": 18.83,
+      "mean_chroma": 20.61
+    },
+    {
+      "file": "03_504121752062875068.jpg",
+      "swatches": [
+        {
+          "hex": "#C6886A",
+          "rgb": [
+            198,
+            136,
+            106
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.238
+        },
+        {
+          "hex": "#7B4837",
+          "rgb": [
+            123,
+            72,
+            55
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2355
+        },
+        {
+          "hex": "#A6654E",
+          "rgb": [
+            166,
+            101,
+            78
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2068
+        },
+        {
+          "hex": "#DBAC8C",
+          "rgb": [
+            219,
+            172,
+            140
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1803
+        },
+        {
+          "hex": "#552F23",
+          "rgb": [
+            85,
+            47,
+            35
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.1393
+        }
+      ],
+      "mean_warmth_b": 21.93,
+      "mean_chroma": 29.32
+    },
+    {
+      "file": "04_504121752062857719.jpg",
+      "swatches": [
+        {
+          "hex": "#A2A19C",
+          "rgb": [
+            162,
+            161,
+            156
+          ],
+          "role": "neutral",
+          "name": "light greige",
+          "pixel_share": 0.3957
+        },
+        {
+          "hex": "#D0BDB4",
+          "rgb": [
+            208,
+            189,
+            180
+          ],
+          "role": "neutral",
+          "name": "light greige",
+          "pixel_share": 0.189
+        },
+        {
+          "hex": "#8A817A",
+          "rgb": [
+            138,
+            129,
+            122
+          ],
+          "role": "metal",
+          "name": "warm taupe",
+          "pixel_share": 0.1852
+        },
+        {
+          "hex": "#6A5B55",
+          "rgb": [
+            106,
+            91,
+            85
+          ],
+          "role": "metal",
+          "name": "warm taupe",
+          "pixel_share": 0.1338
+        },
+        {
+          "hex": "#3C2A28",
+          "rgb": [
+            60,
+            42,
+            40
+          ],
+          "role": "metal",
+          "name": "charcoal",
+          "pixel_share": 0.0963
+        }
+      ],
+      "mean_warmth_b": 4.52,
+      "mean_chroma": 6.77
+    },
+    {
+      "file": "05_504121752062848967.jpg",
+      "swatches": [
+        {
+          "hex": "#8B725A",
+          "rgb": [
+            139,
+            114,
+            90
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2212
+        },
+        {
+          "hex": "#BC9A7B",
+          "rgb": [
+            188,
+            154,
+            123
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2143
+        },
+        {
+          "hex": "#E9D2BD",
+          "rgb": [
+            233,
+            210,
+            189
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1938
+        },
+        {
+          "hex": "#675037",
+          "rgb": [
+            103,
+            80,
+            55
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1893
+        },
+        {
+          "hex": "#3A2918",
+          "rgb": [
+            58,
+            41,
+            24
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1813
+        }
+      ],
+      "mean_warmth_b": 16.88,
+      "mean_chroma": 18.81
+    },
+    {
+      "file": "06_504121752062848964.png",
+      "swatches": [
+        {
+          "hex": "#252717",
+          "rgb": [
+            37,
+            39,
+            23
+          ],
+          "role": "foliage",
+          "name": "sage/olive green",
+          "pixel_share": 0.5593
+        },
+        {
+          "hex": "#41432F",
+          "rgb": [
+            65,
+            67,
+            47
+          ],
+          "role": "foliage",
+          "name": "sage/olive green",
+          "pixel_share": 0.2498
+        },
+        {
+          "hex": "#D5BAA2",
+          "rgb": [
+            213,
+            186,
+            162
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1035
+        },
+        {
+          "hex": "#76755C",
+          "rgb": [
+            118,
+            117,
+            92
+          ],
+          "role": "foliage",
+          "name": "sage/olive green",
+          "pixel_share": 0.0452
+        },
+        {
+          "hex": "#CC4B39",
+          "rgb": [
+            204,
+            75,
+            57
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.0422
+        }
+      ],
+      "mean_warmth_b": 12.5,
+      "mean_chroma": 15.14
+    },
+    {
+      "file": "07_504121752062823036.png",
+      "swatches": [
+        {
+          "hex": "#8F8373",
+          "rgb": [
+            143,
+            131,
+            115
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2452
+        },
+        {
+          "hex": "#DECEB8",
+          "rgb": [
+            222,
+            206,
+            184
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.225
+        },
+        {
+          "hex": "#B4A795",
+          "rgb": [
+            180,
+            167,
+            149
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2162
+        },
+        {
+          "hex": "#625242",
+          "rgb": [
+            98,
+            82,
+            66
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1683
+        },
+        {
+          "hex": "#2E2823",
+          "rgb": [
+            46,
+            40,
+            35
+          ],
+          "role": "metal",
+          "name": "charcoal",
+          "pixel_share": 0.1453
+        }
+      ],
+      "mean_warmth_b": 10.27,
+      "mean_chroma": 12.23
+    },
+    {
+      "file": "08_504121752062803797.jpg",
+      "swatches": [
+        {
+          "hex": "#DBBB94",
+          "rgb": [
+            219,
+            187,
+            148
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.3933
+        },
+        {
+          "hex": "#C6A581",
+          "rgb": [
+            198,
+            165,
+            129
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.3568
+        },
+        {
+          "hex": "#AD8A67",
+          "rgb": [
+            173,
+            138,
+            103
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1658
+        },
+        {
+          "hex": "#4D1F15",
+          "rgb": [
+            77,
+            31,
+            21
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.0553
+        },
+        {
+          "hex": "#A34433",
+          "rgb": [
+            163,
+            68,
+            51
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.0287
+        }
+      ],
+      "mean_warmth_b": 23.35,
+      "mean_chroma": 25.59
+    },
+    {
+      "file": "09_504121752062796615.jpg",
+      "swatches": [
+        {
+          "hex": "#B9C7C6",
+          "rgb": [
+            185,
+            199,
+            198
+          ],
+          "role": "neutral",
+          "name": "light grey",
+          "pixel_share": 0.3085
+        },
+        {
+          "hex": "#876040",
+          "rgb": [
+            135,
+            96,
+            64
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2428
+        },
+        {
+          "hex": "#9F9081",
+          "rgb": [
+            159,
+            144,
+            129
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1828
+        },
+        {
+          "hex": "#631912",
+          "rgb": [
+            99,
+            25,
+            18
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.1438
+        },
+        {
+          "hex": "#E2B774",
+          "rgb": [
+            226,
+            183,
+            116
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.122
+        }
+      ],
+      "mean_warmth_b": 15.59,
+      "mean_chroma": 23.6
+    },
+    {
+      "file": "10_504121752062796611.jpg",
+      "swatches": [
+        {
+          "hex": "#B9A99A",
+          "rgb": [
+            185,
+            169,
+            154
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.3027
+        },
+        {
+          "hex": "#33181B",
+          "rgb": [
+            51,
+            24,
+            27
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.23
+        },
+        {
+          "hex": "#59645F",
+          "rgb": [
+            89,
+            100,
+            95
+          ],
+          "role": "metal",
+          "name": "mid grey",
+          "pixel_share": 0.2092
+        },
+        {
+          "hex": "#848680",
+          "rgb": [
+            132,
+            134,
+            128
+          ],
+          "role": "neutral",
+          "name": "light greige",
+          "pixel_share": 0.1932
+        },
+        {
+          "hex": "#943720",
+          "rgb": [
+            148,
+            55,
+            32
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.065
+        }
+      ],
+      "mean_warmth_b": 6.86,
+      "mean_chroma": 14.63
+    },
+    {
+      "file": "11_504121752062748319.jpg",
+      "swatches": [
+        {
+          "hex": "#40220C",
+          "rgb": [
+            64,
+            34,
+            12
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.2308
+        },
+        {
+          "hex": "#DEDACD",
+          "rgb": [
+            222,
+            218,
+            205
+          ],
+          "role": "neutral",
+          "name": "warm white",
+          "pixel_share": 0.2208
+        },
+        {
+          "hex": "#B8AA92",
+          "rgb": [
+            184,
+            170,
+            146
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2177
+        },
+        {
+          "hex": "#978164",
+          "rgb": [
+            151,
+            129,
+            100
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1827
+        },
+        {
+          "hex": "#6E4C29",
+          "rgb": [
+            110,
+            76,
+            41
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.148
+        }
+      ],
+      "mean_warmth_b": 16.29,
+      "mean_chroma": 17.68
+    },
+    {
+      "file": "12_504121752062686589.jpg",
+      "swatches": [
+        {
+          "hex": "#614C31",
+          "rgb": [
+            97,
+            76,
+            49
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2928
+        },
+        {
+          "hex": "#806A51",
+          "rgb": [
+            128,
+            106,
+            81
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2498
+        },
+        {
+          "hex": "#BDA286",
+          "rgb": [
+            189,
+            162,
+            134
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2003
+        },
+        {
+          "hex": "#DDDBD4",
+          "rgb": [
+            221,
+            219,
+            212
+          ],
+          "role": "neutral",
+          "name": "warm white",
+          "pixel_share": 0.1458
+        },
+        {
+          "hex": "#34230F",
+          "rgb": [
+            52,
+            35,
+            15
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1112
+        }
+      ],
+      "mean_warmth_b": 15.81,
+      "mean_chroma": 16.83
+    },
+    {
+      "file": "13_504121752062649181.webp",
+      "swatches": [
+        {
+          "hex": "#D8D4CD",
+          "rgb": [
+            216,
+            212,
+            205
+          ],
+          "role": "neutral",
+          "name": "warm white",
+          "pixel_share": 0.357
+        },
+        {
+          "hex": "#BBA58F",
+          "rgb": [
+            187,
+            165,
+            143
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2387
+        },
+        {
+          "hex": "#965361",
+          "rgb": [
+            150,
+            83,
+            97
+          ],
+          "role": "accent",
+          "name": "terracotta/coral",
+          "pixel_share": 0.1937
+        },
+        {
+          "hex": "#7A764D",
+          "rgb": [
+            122,
+            118,
+            77
+          ],
+          "role": "foliage",
+          "name": "sage/olive green",
+          "pixel_share": 0.1107
+        },
+        {
+          "hex": "#343019",
+          "rgb": [
+            52,
+            48,
+            25
+          ],
+          "role": "foliage",
+          "name": "sage/olive green",
+          "pixel_share": 0.1
+        }
+      ],
+      "mean_warmth_b": 9.36,
+      "mean_chroma": 16.14
+    },
+    {
+      "file": "14_504121752062642321.jpg",
+      "swatches": [
+        {
+          "hex": "#5A4E39",
+          "rgb": [
+            90,
+            78,
+            57
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2558
+        },
+        {
+          "hex": "#AEA6A0",
+          "rgb": [
+            174,
+            166,
+            160
+          ],
+          "role": "neutral",
+          "name": "light greige",
+          "pixel_share": 0.2022
+        },
+        {
+          "hex": "#372E1D",
+          "rgb": [
+            55,
+            46,
+            29
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1947
+        },
+        {
+          "hex": "#C0C5CD",
+          "rgb": [
+            192,
+            197,
+            205
+          ],
+          "role": "neutral",
+          "name": "light grey",
+          "pixel_share": 0.1855
+        },
+        {
+          "hex": "#887566",
+          "rgb": [
+            136,
+            117,
+            102
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1618
+        }
+      ],
+      "mean_warmth_b": 7.84,
+      "mean_chroma": 13.74
+    },
+    {
+      "file": "15_504121752062642319.jpg",
+      "swatches": [
+        {
+          "hex": "#988B79",
+          "rgb": [
+            152,
+            139,
+            121
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.3613
+        },
+        {
+          "hex": "#955E76",
+          "rgb": [
+            149,
+            94,
+            118
+          ],
+          "role": "accent",
+          "name": "terracotta/coral",
+          "pixel_share": 0.2263
+        },
+        {
+          "hex": "#6E6551",
+          "rgb": [
+            110,
+            101,
+            81
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1455
+        },
+        {
+          "hex": "#5A3A3E",
+          "rgb": [
+            90,
+            58,
+            62
+          ],
+          "role": "accent",
+          "name": "terracotta/coral",
+          "pixel_share": 0.1378
+        },
+        {
+          "hex": "#BDB8B9",
+          "rgb": [
+            189,
+            184,
+            185
+          ],
+          "role": "neutral",
+          "name": "light grey",
+          "pixel_share": 0.129
+        }
+      ],
+      "mean_warmth_b": 5.23,
+      "mean_chroma": 17.09
+    },
+    {
+      "file": "16_504121752062642318.jpg",
+      "swatches": [
+        {
+          "hex": "#E7DBC8",
+          "rgb": [
+            231,
+            219,
+            200
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.393
+        },
+        {
+          "hex": "#CBB79C",
+          "rgb": [
+            203,
+            183,
+            156
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2105
+        },
+        {
+          "hex": "#83603C",
+          "rgb": [
+            131,
+            96,
+            60
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1475
+        },
+        {
+          "hex": "#A58A6C",
+          "rgb": [
+            165,
+            138,
+            108
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1388
+        },
+        {
+          "hex": "#5C3316",
+          "rgb": [
+            92,
+            51,
+            22
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1102
+        }
+      ],
+      "mean_warmth_b": 17.21,
+      "mean_chroma": 18.3
+    },
+    {
+      "file": "17_504121752062642317.jpg",
+      "swatches": [
+        {
+          "hex": "#E3DBD1",
+          "rgb": [
+            227,
+            219,
+            209
+          ],
+          "role": "neutral",
+          "name": "warm white",
+          "pixel_share": 0.316
+        },
+        {
+          "hex": "#422120",
+          "rgb": [
+            66,
+            33,
+            32
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1857
+        },
+        {
+          "hex": "#977863",
+          "rgb": [
+            151,
+            120,
+            99
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1815
+        },
+        {
+          "hex": "#6A483E",
+          "rgb": [
+            106,
+            72,
+            62
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1768
+        },
+        {
+          "hex": "#C2A99C",
+          "rgb": [
+            194,
+            169,
+            156
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.14
+        }
+      ],
+      "mean_warmth_b": 9.68,
+      "mean_chroma": 15.02
+    },
+    {
+      "file": "18_504121752062642316.jpg",
+      "swatches": [
+        {
+          "hex": "#C8A586",
+          "rgb": [
+            200,
+            165,
+            134
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.269
+        },
+        {
+          "hex": "#6B3F28",
+          "rgb": [
+            107,
+            63,
+            40
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.245
+        },
+        {
+          "hex": "#471F0F",
+          "rgb": [
+            71,
+            31,
+            15
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.2263
+        },
+        {
+          "hex": "#9A6E51",
+          "rgb": [
+            154,
+            110,
+            81
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1528
+        },
+        {
+          "hex": "#D9C7AC",
+          "rgb": [
+            217,
+            199,
+            172
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1068
+        }
+      ],
+      "mean_warmth_b": 20.61,
+      "mean_chroma": 24.98
+    },
+    {
+      "file": "19_504121752062642315.jpg",
+      "swatches": [
+        {
+          "hex": "#C1A190",
+          "rgb": [
+            193,
+            161,
+            144
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2762
+        },
+        {
+          "hex": "#997664",
+          "rgb": [
+            153,
+            118,
+            100
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2348
+        },
+        {
+          "hex": "#DAD4C4",
+          "rgb": [
+            218,
+            212,
+            196
+          ],
+          "role": "neutral",
+          "name": "warm white",
+          "pixel_share": 0.1903
+        },
+        {
+          "hex": "#684B3A",
+          "rgb": [
+            104,
+            75,
+            58
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1652
+        },
+        {
+          "hex": "#2F1D10",
+          "rgb": [
+            47,
+            29,
+            16
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1335
+        }
+      ],
+      "mean_warmth_b": 12.81,
+      "mean_chroma": 17.5
+    },
+    {
+      "file": "20_504121752062569207.png",
+      "swatches": [
+        {
+          "hex": "#A27D53",
+          "rgb": [
+            162,
+            125,
+            83
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.3075
+        },
+        {
+          "hex": "#7B5A36",
+          "rgb": [
+            123,
+            90,
+            54
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2312
+        },
+        {
+          "hex": "#C1A07A",
+          "rgb": [
+            193,
+            160,
+            122
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1857
+        },
+        {
+          "hex": "#5D4223",
+          "rgb": [
+            93,
+            66,
+            35
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.169
+        },
+        {
+          "hex": "#EADECD",
+          "rgb": [
+            234,
+            222,
+            205
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1067
+        }
+      ],
+      "mean_warmth_b": 23.94,
+      "mean_chroma": 25.31
+    },
+    {
+      "file": "21_504121752062564218.png",
+      "swatches": [
+        {
+          "hex": "#8C675C",
+          "rgb": [
+            140,
+            103,
+            92
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.3118
+        },
+        {
+          "hex": "#AB9374",
+          "rgb": [
+            171,
+            147,
+            116
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2223
+        },
+        {
+          "hex": "#CFB29A",
+          "rgb": [
+            207,
+            178,
+            154
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1852
+        },
+        {
+          "hex": "#AB858D",
+          "rgb": [
+            171,
+            133,
+            141
+          ],
+          "role": "accent",
+          "name": "terracotta/coral",
+          "pixel_share": 0.1723
+        },
+        {
+          "hex": "#624135",
+          "rgb": [
+            98,
+            65,
+            53
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1083
+        }
+      ],
+      "mean_warmth_b": 12.7,
+      "mean_chroma": 18.95
+    },
+    {
+      "file": "22_504121752062564203.jpg",
+      "swatches": [
+        {
+          "hex": "#B6A48C",
+          "rgb": [
+            182,
+            164,
+            140
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2972
+        },
+        {
+          "hex": "#CEBFAB",
+          "rgb": [
+            206,
+            191,
+            171
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.2732
+        },
+        {
+          "hex": "#30130A",
+          "rgb": [
+            48,
+            19,
+            10
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1898
+        },
+        {
+          "hex": "#5D2F1E",
+          "rgb": [
+            93,
+            47,
+            30
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1543
+        },
+        {
+          "hex": "#8D5F50",
+          "rgb": [
+            141,
+            95,
+            80
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.0855
+        }
+      ],
+      "mean_warmth_b": 14.31,
+      "mean_chroma": 17.68
+    },
+    {
+      "file": "23_504121752062523310.jpg",
+      "swatches": [
+        {
+          "hex": "#CDBFA7",
+          "rgb": [
+            205,
+            191,
+            167
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.5007
+        },
+        {
+          "hex": "#BFB095",
+          "rgb": [
+            191,
+            176,
+            149
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.3527
+        },
+        {
+          "hex": "#A99876",
+          "rgb": [
+            169,
+            152,
+            118
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1062
+        },
+        {
+          "hex": "#7C633D",
+          "rgb": [
+            124,
+            99,
+            61
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.025
+        },
+        {
+          "hex": "#402A11",
+          "rgb": [
+            64,
+            42,
+            17
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.0155
+        }
+      ],
+      "mean_warmth_b": 15.52,
+      "mean_chroma": 15.6
+    },
+    {
+      "file": "24_504121752062502612.jpg",
+      "swatches": [
+        {
+          "hex": "#CDC7BA",
+          "rgb": [
+            205,
+            199,
+            186
+          ],
+          "role": "neutral",
+          "name": "warm white",
+          "pixel_share": 0.2598
+        },
+        {
+          "hex": "#786D53",
+          "rgb": [
+            120,
+            109,
+            83
+          ],
+          "role": "foliage",
+          "name": "sage/olive green",
+          "pixel_share": 0.239
+        },
+        {
+          "hex": "#A59883",
+          "rgb": [
+            165,
+            152,
+            131
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2007
+        },
+        {
+          "hex": "#4E462C",
+          "rgb": [
+            78,
+            70,
+            44
+          ],
+          "role": "foliage",
+          "name": "sage/olive green",
+          "pixel_share": 0.1863
+        },
+        {
+          "hex": "#292012",
+          "rgb": [
+            41,
+            32,
+            18
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1142
+        }
+      ],
+      "mean_warmth_b": 12.47,
+      "mean_chroma": 13.27
+    },
+    {
+      "file": "25_504121752062466565.jpg",
+      "swatches": [
+        {
+          "hex": "#6B4A37",
+          "rgb": [
+            107,
+            74,
+            55
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.3007
+        },
+        {
+          "hex": "#876753",
+          "rgb": [
+            135,
+            103,
+            83
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2827
+        },
+        {
+          "hex": "#A3887B",
+          "rgb": [
+            163,
+            136,
+            123
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1777
+        },
+        {
+          "hex": "#CEC0AE",
+          "rgb": [
+            206,
+            192,
+            174
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.156
+        },
+        {
+          "hex": "#422218",
+          "rgb": [
+            66,
+            34,
+            24
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.083
+        }
+      ],
+      "mean_warmth_b": 14.24,
+      "mean_chroma": 18.68
+    },
+    {
+      "file": "26_504121752062333887.jpg",
+      "swatches": [
+        {
+          "hex": "#B1B3AB",
+          "rgb": [
+            177,
+            179,
+            171
+          ],
+          "role": "neutral",
+          "name": "light greige",
+          "pixel_share": 0.3825
+        },
+        {
+          "hex": "#7C5A3A",
+          "rgb": [
+            124,
+            90,
+            58
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2165
+        },
+        {
+          "hex": "#8D9095",
+          "rgb": [
+            141,
+            144,
+            149
+          ],
+          "role": "neutral",
+          "name": "light grey",
+          "pixel_share": 0.179
+        },
+        {
+          "hex": "#563219",
+          "rgb": [
+            86,
+            50,
+            25
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.1687
+        },
+        {
+          "hex": "#C1DBDD",
+          "rgb": [
+            193,
+            219,
+            221
+          ],
+          "role": "accent",
+          "name": "cobalt/slate blue",
+          "pixel_share": 0.0533
+        }
+      ],
+      "mean_warmth_b": 9.88,
+      "mean_chroma": 15.07
+    },
+    {
+      "file": "27_504121752062253774.jpg",
+      "swatches": [
+        {
+          "hex": "#D6CABD",
+          "rgb": [
+            214,
+            202,
+            189
+          ],
+          "role": "neutral",
+          "name": "warm white",
+          "pixel_share": 0.2587
+        },
+        {
+          "hex": "#340D19",
+          "rgb": [
+            52,
+            13,
+            25
+          ],
+          "role": "accent",
+          "name": "terracotta/coral",
+          "pixel_share": 0.217
+        },
+        {
+          "hex": "#B89B8A",
+          "rgb": [
+            184,
+            155,
+            138
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2152
+        },
+        {
+          "hex": "#967160",
+          "rgb": [
+            150,
+            113,
+            96
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1595
+        },
+        {
+          "hex": "#6B4735",
+          "rgb": [
+            107,
+            71,
+            53
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1497
+        }
+      ],
+      "mean_warmth_b": 10.3,
+      "mean_chroma": 16.81
+    },
+    {
+      "file": "28_504121752062253773.jpg",
+      "swatches": [
+        {
+          "hex": "#835650",
+          "rgb": [
+            131,
+            86,
+            80
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.304
+        },
+        {
+          "hex": "#663831",
+          "rgb": [
+            102,
+            56,
+            49
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2828
+        },
+        {
+          "hex": "#3E1E19",
+          "rgb": [
+            62,
+            30,
+            25
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.2252
+        },
+        {
+          "hex": "#AA7C78",
+          "rgb": [
+            170,
+            124,
+            120
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.153
+        },
+        {
+          "hex": "#DFC7BD",
+          "rgb": [
+            223,
+            199,
+            189
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.035
+        }
+      ],
+      "mean_warmth_b": 10.64,
+      "mean_chroma": 21.05
+    },
+    {
+      "file": "29_504121752062240887.jpg",
+      "swatches": [
+        {
+          "hex": "#CDB4A1",
+          "rgb": [
+            205,
+            180,
+            161
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2288
+        },
+        {
+          "hex": "#A8855D",
+          "rgb": [
+            168,
+            133,
+            93
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2258
+        },
+        {
+          "hex": "#E7E0DE",
+          "rgb": [
+            231,
+            224,
+            222
+          ],
+          "role": "neutral",
+          "name": "warm white",
+          "pixel_share": 0.1897
+        },
+        {
+          "hex": "#4C2209",
+          "rgb": [
+            76,
+            34,
+            9
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.1778
+        },
+        {
+          "hex": "#7C582E",
+          "rgb": [
+            124,
+            88,
+            46
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1778
+        }
+      ],
+      "mean_warmth_b": 19.04,
+      "mean_chroma": 23.51
+    },
+    {
+      "file": "30_504121752062240885.jpg",
+      "swatches": [
+        {
+          "hex": "#99644E",
+          "rgb": [
+            153,
+            100,
+            78
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2738
+        },
+        {
+          "hex": "#794A3A",
+          "rgb": [
+            121,
+            74,
+            58
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2378
+        },
+        {
+          "hex": "#B5886F",
+          "rgb": [
+            181,
+            136,
+            111
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1913
+        },
+        {
+          "hex": "#D7B695",
+          "rgb": [
+            215,
+            182,
+            149
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1778
+        },
+        {
+          "hex": "#4A2925",
+          "rgb": [
+            74,
+            41,
+            37
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1192
+        }
+      ],
+      "mean_warmth_b": 18.83,
+      "mean_chroma": 25.2
+    },
+    {
+      "file": "31_504121752062201881.jpg",
+      "swatches": [
+        {
+          "hex": "#C8AE80",
+          "rgb": [
+            200,
+            174,
+            128
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.4763
+        },
+        {
+          "hex": "#B49974",
+          "rgb": [
+            180,
+            153,
+            116
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.306
+        },
+        {
+          "hex": "#D8C39E",
+          "rgb": [
+            216,
+            195,
+            158
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1542
+        },
+        {
+          "hex": "#857462",
+          "rgb": [
+            133,
+            116,
+            98
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.039
+        },
+        {
+          "hex": "#413827",
+          "rgb": [
+            65,
+            56,
+            39
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.0245
+        }
+      ],
+      "mean_warmth_b": 23.65,
+      "mean_chroma": 24.02
+    },
+    {
+      "file": "32_504121752062196113.jpg",
+      "swatches": [
+        {
+          "hex": "#B78A60",
+          "rgb": [
+            183,
+            138,
+            96
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.3322
+        },
+        {
+          "hex": "#D8AF81",
+          "rgb": [
+            216,
+            175,
+            129
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2432
+        },
+        {
+          "hex": "#976E4B",
+          "rgb": [
+            151,
+            110,
+            75
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1968
+        },
+        {
+          "hex": "#F7E4C8",
+          "rgb": [
+            247,
+            228,
+            200
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.167
+        },
+        {
+          "hex": "#674227",
+          "rgb": [
+            103,
+            66,
+            39
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.0608
+        }
+      ],
+      "mean_warmth_b": 25.69,
+      "mean_chroma": 27.6
+    },
+    {
+      "file": "33_504121752062163245.jpg",
+      "swatches": [
+        {
+          "hex": "#B48D6B",
+          "rgb": [
+            180,
+            141,
+            107
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2908
+        },
+        {
+          "hex": "#665342",
+          "rgb": [
+            102,
+            83,
+            66
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2412
+        },
+        {
+          "hex": "#AAADC0",
+          "rgb": [
+            170,
+            173,
+            192
+          ],
+          "role": "accent",
+          "name": "plum/berry accent",
+          "pixel_share": 0.2387
+        },
+        {
+          "hex": "#E6D1BC",
+          "rgb": [
+            230,
+            209,
+            188
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1435
+        },
+        {
+          "hex": "#2C2043",
+          "rgb": [
+            44,
+            32,
+            67
+          ],
+          "role": "accent",
+          "name": "plum/berry accent",
+          "pixel_share": 0.0858
+        }
+      ],
+      "mean_warmth_b": 7.99,
+      "mean_chroma": 20.86
+    },
+    {
+      "file": "34_504121752062040322.jpg",
+      "swatches": [
+        {
+          "hex": "#A27C3A",
+          "rgb": [
+            162,
+            124,
+            58
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.234
+        },
+        {
+          "hex": "#714E12",
+          "rgb": [
+            113,
+            78,
+            18
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.2285
+        },
+        {
+          "hex": "#EEE9D2",
+          "rgb": [
+            238,
+            233,
+            210
+          ],
+          "role": "foliage",
+          "name": "sage/olive green",
+          "pixel_share": 0.2145
+        },
+        {
+          "hex": "#846124",
+          "rgb": [
+            132,
+            97,
+            36
+          ],
+          "role": "accent",
+          "name": "ochre/mustard",
+          "pixel_share": 0.181
+        },
+        {
+          "hex": "#C6AA61",
+          "rgb": [
+            198,
+            170,
+            97
+          ],
+          "role": "accent",
+          "name": "plum/berry accent",
+          "pixel_share": 0.142
+        }
+      ],
+      "mean_warmth_b": 33.99,
+      "mean_chroma": 34.58
+    },
+    {
+      "file": "35_504121752061991009.jpg",
+      "swatches": [
+        {
+          "hex": "#EFD9CE",
+          "rgb": [
+            239,
+            217,
+            206
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.2733
+        },
+        {
+          "hex": "#A27B5B",
+          "rgb": [
+            162,
+            123,
+            91
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2165
+        },
+        {
+          "hex": "#70563A",
+          "rgb": [
+            112,
+            86,
+            58
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2157
+        },
+        {
+          "hex": "#C6A487",
+          "rgb": [
+            198,
+            164,
+            135
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1708
+        },
+        {
+          "hex": "#332E22",
+          "rgb": [
+            51,
+            46,
+            34
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1237
+        }
+      ],
+      "mean_warmth_b": 16.29,
+      "mean_chroma": 19.15
+    },
+    {
+      "file": "36_504121752061980024.jpg",
+      "swatches": [
+        {
+          "hex": "#463B31",
+          "rgb": [
+            70,
+            59,
+            49
+          ],
+          "role": "metal",
+          "name": "charcoal",
+          "pixel_share": 0.2472
+        },
+        {
+          "hex": "#231D19",
+          "rgb": [
+            35,
+            29,
+            25
+          ],
+          "role": "metal",
+          "name": "charcoal",
+          "pixel_share": 0.2425
+        },
+        {
+          "hex": "#B4A999",
+          "rgb": [
+            180,
+            169,
+            153
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2063
+        },
+        {
+          "hex": "#928775",
+          "rgb": [
+            146,
+            135,
+            117
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.1802
+        },
+        {
+          "hex": "#6C5F51",
+          "rgb": [
+            108,
+            95,
+            81
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1238
+        }
+      ],
+      "mean_warmth_b": 8.19,
+      "mean_chroma": 8.78
+    },
+    {
+      "file": "37_504121752061897490.jpg",
+      "swatches": [
+        {
+          "hex": "#655336",
+          "rgb": [
+            101,
+            83,
+            54
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.2827
+        },
+        {
+          "hex": "#8D7758",
+          "rgb": [
+            141,
+            119,
+            88
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.259
+        },
+        {
+          "hex": "#B19B7E",
+          "rgb": [
+            177,
+            155,
+            126
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.2025
+        },
+        {
+          "hex": "#E9D4B9",
+          "rgb": [
+            233,
+            212,
+            185
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1505
+        },
+        {
+          "hex": "#2E2517",
+          "rgb": [
+            46,
+            37,
+            23
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1053
+        }
+      ],
+      "mean_warmth_b": 17.96,
+      "mean_chroma": 18.92
+    },
+    {
+      "file": "38_504121752061770129.jpg",
+      "swatches": [
+        {
+          "hex": "#D9D1C7",
+          "rgb": [
+            217,
+            209,
+            199
+          ],
+          "role": "neutral",
+          "name": "warm white",
+          "pixel_share": 0.3263
+        },
+        {
+          "hex": "#BAAB95",
+          "rgb": [
+            186,
+            171,
+            149
+          ],
+          "role": "wood",
+          "name": "light oak",
+          "pixel_share": 0.3127
+        },
+        {
+          "hex": "#734F2F",
+          "rgb": [
+            115,
+            79,
+            47
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1387
+        },
+        {
+          "hex": "#907F63",
+          "rgb": [
+            144,
+            127,
+            99
+          ],
+          "role": "wood",
+          "name": "warm oak/walnut",
+          "pixel_share": 0.1187
+        },
+        {
+          "hex": "#24180A",
+          "rgb": [
+            36,
+            24,
+            10
+          ],
+          "role": "neutral",
+          "name": "warm sand",
+          "pixel_share": 0.1037
+        }
+      ],
+      "mean_warmth_b": 12.56,
+      "mean_chroma": 13.46
+    }
+  ],
+  "figure": "/Users/henkgriffioen/code/tirol-ground-floor/.claude/worktrees/mood-inspiratie-tuin/docs/figures/style_palette_tirol_hal.png"
+}
