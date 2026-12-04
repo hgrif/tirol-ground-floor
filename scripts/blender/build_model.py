@@ -1019,6 +1019,16 @@ def _desk_chair(f: ItemFrame, seat_mat, metal) -> None:
         f.box(sgn * 0.26, 0.0, 0.67, 0.06, 0.26, 0.03, seat_mat)
 
 
+def _slats(f, it: dict, mat) -> None:
+    """Vertical fins across the item's width (local x), full depth and height, evenly spaced, end fins flush."""
+    sw = it.get("slat_w", 40) * MM
+    pitch = it.get("slat_pitch", 100) * MM
+    n = max(2, round((f.w - sw) / pitch) + 1)
+    step = (f.w - sw) / (n - 1)
+    for k in range(n):
+        f.box(-f.w / 2 + sw / 2 + k * step, 0, 0.0, sw, f.d, f.h, mat)
+
+
 def build_item(it: dict, coll) -> None:
     f = ItemFrame(it, coll)
     t, cat = it.get("type", ""), it.get("category", "")
@@ -1043,6 +1053,8 @@ def build_item(it: dict, coll) -> None:
         f.box(0, 0, h - top, w, d, top, worktop)
     elif t == "wall_cabinets":
         f.box(0, 0, 0.0, w, d, h, body)
+    elif t == "slat_screen":
+        _slats(f, it, item_mat("_slats", (0.86, 0.83, 0.78), roughness=0.6))
     elif t in ("bar_stool",):
         f.box(0, 0, 0.0, 0.06, 0.06, h - 0.05, dark)
         f.box(0, 0, h - 0.05, w, d, 0.05, wood, cyl=True)

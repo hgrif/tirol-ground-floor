@@ -248,3 +248,17 @@ LIBRARY.update({it.key: it for it in _ITEMS_PEOPLE})
 def is_person(key: str) -> bool:
     """Scale figure: drawn for a sense of scale, never an obstacle or a furniture finding."""
     return key.startswith("person_")
+
+
+# --- appended: owner reference photo (option III, 2026-12-04): slatted screen on the counter --------------------
+# fmt: off
+_ITEMS_SLATS = [
+    _i("slat_screen", "Slatted screen (vertical fins) standing on a counter", "living", 1600, 150, 1400, z0=900,
+       resizable=True, min_w=400, max_w=4000,
+       note="Owner reference photo 2026-12-04: vertical painted fins ~40 wide x 150 deep at ~100 c/c, from the "
+            "worktop (z0 = counter height 900) up to the opening head / ceiling. See-through divider, not a wall. "
+            "Optional `slat_pitch` / `slat_w` on the item (mm)."),
+]
+# fmt: on
+_ITEMS.extend(_ITEMS_SLATS)
+LIBRARY.update({it.key: it for it in _ITEMS_SLATS})
