@@ -138,9 +138,11 @@ milling for underfloor heating; permit check for any footprint change.
 - Next (Phase 2 polish, optional):
   - Incorporate any kept/specific furniture pieces, confirm exact garden compass orientation (`garden_azimuth_deg`), and
     render additional mood angles (`kitchen_to_dining`, `dining_to_living`) for the shortlisted option(s).
-  - Added the third mood hero camera `dining_wide` (2026-12-04): just inside the garden doors of the dining bay (between
-    the slanted left wall and the bay's corner pier), a wide view over the dining table towards the (old) storage door; Layer-1 base + passes rendered, AI mood image pending.
-    Dropped the `mood/<cam>_compare.png` strips (unused).
+  - Added `dining_wide` and `dining_to_living` to the default mood hero cameras (`HERO_CAMERAS`, max 4 shots/round;
+    both use the `kitchen_dining` reference board) (2026-12-04). `dining_wide`: just inside the garden doors of the
+    dining bay (between the slanted left wall and the bay's corner pier), a wide view over the dining table towards
+    the (old) storage door; `dining_to_living`: from the dining bay looking back past the kitchen island/peninsula
+    into the living room. Dropped the `mood/<cam>_compare.png` strips (unused).
   - Removed the static web viewer (`tirol build-web`, `src/tirol/web/`, `site/`) (2026-12-04).
   - Added the portrait eye camera `hall_to_toilet` for optie_1-3 (`orientation` field on `CameraSpec`; hall/toilet lights in the Blender build) (2026-12-04); Layer-1 renders in `views/tirol_main/eye/hall_to_toilet.png`.
 

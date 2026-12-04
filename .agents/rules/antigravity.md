@@ -24,7 +24,7 @@ The shared project rules live in `AGENTS.md` (symlinked to `CLAUDE.md`). Apply t
 
 - **Blender resolution:** default is `960×640` eye-level (`960×720` bird's-eye/orbit). Only pass `--resolution 1280x854` (or higher) when explicitly requested.
 - **CAD is opt-in:** do **not** run `tirol cad` (LibreCAD / FreeCAD) or CAD backends in `tirol render-all` unless explicitly asked. Even on a "full rerun", confirm with the user first before running CAD.
-- **Stylized & AI mood renders are opt-in:** do **not** run Layer-1 styled (`--style`) or Layer-2 AI mood renders unless explicitly asked. If existing stylized renders are > 24 h old (check with `.venv/bin/tirol style-status <variant>`), confirm with the user before regenerating. Limit Layer-2 AI mood runs to the 2 hero shots (`living_to_kitchen`, `living_front`) of the target variant.
+- **Stylized & AI mood renders are opt-in:** do **not** run Layer-1 styled (`--style`) or Layer-2 AI mood renders unless explicitly asked. If existing stylized renders are > 24 h old (check with `.venv/bin/tirol style-status <variant>`), confirm with the user before regenerating. Limit Layer-2 AI mood runs to the 4 hero shots (`living_to_kitchen`, `living_front`, `dining_wide`, `dining_to_living`) of the target variant.
 
 ## Visual verification
 
