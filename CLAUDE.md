@@ -44,6 +44,7 @@ uv run python -m tirol.funda   # re-extract polygons from the Funda plan
 uv run python scripts/blender/run.py   # build model/model.blend/.glb + views/neutral/ renders (needs Blender); also angles/
                                        # (4 cut-away views around the floor, --angles N, 0 = off) and overview.png (contact sheet)
 uv run python scripts/fetch_assets.py  # (re)download CC0 furniture .glb + HDRI listed in assets/furniture/manifest.json
+uv run python scripts/make_people.py   # (re)generate MakeHuman scale figures assets/people/*.glb (downloads MPFB into .tools/)
 uv run tirol check-variant <name>      # design variant: apply + checks -> report.md
 uv run tirol render-variant <name>     # + geometry.json, plan/{plan.png,compare.png,plan.dxf}
 uv run tirol variant-all               # all variants in model/variants/

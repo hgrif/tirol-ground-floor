@@ -32,22 +32,25 @@ h1 span{color:var(--mute);font-weight:400}
 .status{font-size:13px;color:var(--mute);white-space:nowrap}
 .status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--st,#9ca3af);margin-right:6px}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;height:calc(100dvh - 66px);min-height:520px}
-.board{position:relative;background:var(--paper);border-right:1px solid var(--line);overflow:hidden}
+.board{display:flex;flex-direction:column;background:var(--paper);border-right:1px solid var(--line);overflow:hidden}
+.canvas{position:relative;flex:1;min-height:0}
 #svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none}
 #svg.pan{cursor:grab}
-.tools{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px #0000001a;z-index:2}
-.tools button{width:44px;height:44px;border:0;border-radius:8px;background:transparent;cursor:pointer;display:grid;place-items:center;font-size:12px;font-weight:600}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tools button{min-width:44px;height:44px;padding:0 10px;border:1px solid transparent;border-radius:8px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600}
+.tools button[data-tool]::after{content:attr(aria-label)}
+.tools button[data-color]{padding:0;width:44px}
 .tools button[aria-pressed=true]{background:var(--chip);outline:2px solid var(--ink)}
 .tools button:focus-visible,.tabs button:focus-visible,.side button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .tools svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tools hr{border:0;border-top:1px solid var(--line);margin:3px 4px}
+.tools hr{border:0;border-left:1px solid var(--line);align-self:stretch;margin:4px 6px}
 .sw{width:20px;height:20px;border-radius:50%;background:var(--c)}
 .view{position:absolute;right:12px;top:12px;display:flex;gap:4px;z-index:2;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
 .view button{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer;font-size:13px}
 .view button[aria-pressed=true]{background:var(--chip);border-color:var(--ink)}
 .readout{position:absolute;right:12px;bottom:12px;font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;z-index:2}
 .readout strong{color:var(--ink)}
-.empty{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:20px;font-size:14px;pointer-events:none;z-index:2;max-width:90%;text-align:center}
+.empty{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:20px;font-size:14px;pointer-events:none;z-index:2;max-width:90%;text-align:center}
 #txt{position:absolute;z-index:3;font:20px Kalam,cursive;padding:4px 8px;border:2px solid var(--acc);border-radius:6px;background:var(--paper);min-width:160px;display:none}
 .side{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
 .side h2{font-size:13px;font-weight:600;color:var(--mute);margin:0}
@@ -69,9 +72,8 @@ textarea.field{min-height:96px;resize:vertical;font-family:Kalam,cursive;font-si
 .dim{font:700 230px Archivo,sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:40px;text-anchor:middle}
 @media(max-width:760px){
  .wrap{grid-template-columns:1fr;height:auto}
- .board{height:72dvh;min-height:420px;border-right:0;border-bottom:1px solid var(--line)}
- .tools{flex-direction:row;flex-wrap:wrap;right:12px;top:auto;bottom:52px;left:12px;justify-content:center}
- .tools hr{border-top:0;border-left:1px solid var(--line);margin:4px 2px}
+ .board{height:82dvh;min-height:480px;border-right:0;border-bottom:1px solid var(--line)}
+ .tools button[data-tool]{padding:0 8px}
  .view{max-width:calc(100% - 24px)}
  header{gap:8px}
 }
@@ -85,9 +87,6 @@ textarea.field{min-height:96px;resize:vertical;font-family:Kalam,cursive;font-si
 </header>
 <div class="wrap">
  <section class="board" id="board">
-  <svg id="svg" xmlns="http://www.w3.org/2000/svg" aria-label="Floor plan with your sketch">
-   <g id="gPlan"></g><g id="gInk"></g><g id="gLive"></g>
-  </svg>
   <div class="tools" id="tools" role="toolbar" aria-label="Drawing tools">
    <button data-tool="pen" title="Pen (P)" aria-label="Pen"><svg viewBox="0 0 24 24"><path d="M4 20c4-1 6-5 9-9l3-3 2 2-3 3c-4 3-7 6-11 7z"/></svg></button>
    <button data-tool="line" title="Straight line with length (L)" aria-label="Line"><svg viewBox="0 0 24 24"><path d="M4 20L20 4"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg></button>
@@ -105,6 +104,10 @@ textarea.field{min-height:96px;resize:vertical;font-family:Kalam,cursive;font-si
    <button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button>
    <button id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/></svg></button>
   </div>
+  <div class="canvas" id="canvas">
+  <svg id="svg" xmlns="http://www.w3.org/2000/svg" aria-label="Floor plan with your sketch">
+   <g id="gPlan"></g><g id="gInk"></g><g id="gLive"></g>
+  </svg>
   <div class="view">
    <button id="tItems" aria-pressed="true">Furniture</button>
    <button id="tNames" aria-pressed="true">Room names</button>
@@ -114,6 +117,7 @@ textarea.field{min-height:96px;resize:vertical;font-family:Kalam,cursive;font-si
   <div class="readout" id="readout">Garden ↑ · street ↓</div>
   <div class="empty" id="empty" hidden>Draw anywhere — a sketch is created automatically</div>
   <input id="txt" aria-label="Label text" placeholder="Label, Enter to place">
+  </div>
  </section>
  <aside class="side">
   <div>
@@ -265,7 +269,7 @@ async function flush() {
         if (k) { const body = JSON.stringify(k); if (body.length > 240000) { status("Sketch too large — start a new one", "#dc2626"); continue; } await S.db.collection("sketches").doc(id).set(JSON.parse(body)); }
         else await S.db.collection("sketches").doc(id).delete();
       }
-    } catch (e) { status(e.code === "quota_exceeded" ? "Storage full" : "Save failed — retrying", "#dc2626"); S.dirty.add(id); S.saving = false; setTimeout(flush, 3000); return; }
+    } catch (e) { status(e.code === "quota_exceeded" ? "Storage full" : `Not synced (${e.code || e.message || "error"}) — retrying`, "#dc2626"); S.dirty.add(id); S.saving = false; setTimeout(flush, 3000); return; }
   }
   store.set("tirol-sketches", JSON.stringify(S.sk));
   status(S.db ? "Saved" : "Saved on this device only", S.db ? "#16a34a" : "#d97706"); S.saving = false;
@@ -384,7 +388,7 @@ svg.addEventListener("wheel", (e) => { e.preventDefault(); const [x, y] = svgPt(
 
 let txtAt = null;
 function openText(e) {
-  const b = $("board").getBoundingClientRect(), i = $("txt"); txtAt = world(e).map(r5);
+  const b = $("canvas").getBoundingClientRect(), i = $("txt"); txtAt = world(e).map(r5);
   i.style.left = Math.min(e.clientX - b.left, b.width - 180) + "px"; i.style.top = e.clientY - b.top - 20 + "px"; i.style.display = "block"; i.value = ""; setTimeout(() => i.focus(), 0);
 }
 $("txt").addEventListener("keydown", (e) => {
@@ -401,7 +405,7 @@ document.addEventListener("keydown", (e) => {
   const map = { p: "pen", l: "line", r: "rect", t: "text", e: "erase", h: "pan" }; if (map[z]) setTool(map[z]); if (z === "f") fit();
 });
 document.addEventListener("keyup", (e) => { if (e.key === " ") { space = false; svg.classList.toggle("pan", S.tool === "pan"); } });
-new ResizeObserver(() => S.vb && fit()).observe($("board"));
+new ResizeObserver(() => S.vb && fit()).observe($("canvas"));
 
 /* ---------- boot ---------- */
 async function boot() {
@@ -414,7 +418,7 @@ async function boot() {
   status("Connecting…", "#9ca3af");
   const timer = setTimeout(() => !S.db && status("Saved on this device only", "#d97706"), 10000);
   const db = window.claude?.use ? await window.claude.use("db").catch(() => null) : null;
-  if (!db) { clearTimeout(timer); status("Saved on this device only", "#d97706"); return; }
+  if (!db) { clearTimeout(timer); status("Not synced: no database here — kept on this device", "#d97706"); return; }
   S.db = db; let first = true;
   db.collection("sketches").onSnapshot((snap) => {
     clearTimeout(timer);
@@ -429,7 +433,7 @@ async function boot() {
       else { const d = ch.doc.data(); if (d && Array.isArray(d.strokes)) S.sk[id] = { ...structuredClone(d), id }; }
     }
     drawInk(); renderSide(document.activeElement && document.activeElement.closest(".side")); if (!S.dirty.size && !S.saving) status("Saved", "#16a34a");
-  }, (err) => status(err.code === "revoked" ? "Read-only" : "Sync stopped — saved on this device", "#dc2626"));
+  }, (err) => status(err.code === "revoked" ? "Read-only" : `Sync stopped (${err.code}) — kept on this device`, "#dc2626"));
 }
 boot();
 }

@@ -13,7 +13,8 @@
      "enum": [
       "exact_bbox",
       "fit_aspect",
-      "fit_footprint"
+      "fit_footprint",
+      "fit_height"
      ],
      "title": "Fit Mode",
      "type": "string"
