@@ -37,7 +37,7 @@
   "Loveseat: no 1.5-seat item in the library (armchair 850, sofa_2 1900), so a new library item sofa_1_5 (1300 x 900 x 800, resizable 1100-1500) was added.",
   "Front low cabinet + play zone (owner 2026-12-04, options II and III): L_bench is a built-in low bench cabinet with drawers (library item bench_cabinet, 2540 x 500 x 450, x 20-2560) you can sit on, with a 2540 x 1300 play mat L_play in front of it (y 520-1820). The sketch's x ~2900 end runs past the WC wall (x 2573): not adopted.",
   "Shed cabinet height (owner 2026-12-04): both shed cabinets (K_shed_tall, S_shed_cab_rear) extend to full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery under the 2120 shed ceiling, accepting the < 50 mm ceiling-margin warning). The 230 mm vertical step between the 2350 extension ceiling and 2120 shed ceiling along x 5200 / y 10820 naturally houses/boxes in the overhead steel beam above the cabinet fronts (exact beam depth to confirm with the structural engineer).",
-  "Site measurements 2026-12-04 (M52, M69-M72): end-wall face x -371 -> -380 and the old shed X_kast shifted (east x 6280 -> 6240, back y 11657 -> 11647, rear-leg west x 4260 -> 4200); shed lining/room coordinates in this variant shifted with it (lining inner faces x 6090, y 11497, x 4350). Older coordinates quoted in the text above are pre-measurement."
+  "Site measurements 2026-12-04 (M52, M69-M72): end-wall face x -371 -> -380 and the old shed X_kast shifted (east x 6280 -> 6240, back y 11657 -> 11647, rear-leg west x 4260 -> 4200); shed lining/room coordinates in this variant shifted with it (lining inner faces x 6090, y 11497, x 4350). Older coordinates quoted in the text above are pre-measurement. M29 (2026-12-04): 1985 rear wall 265 thick, so the dining strip's rear wall and the whole shed (walls, lining, pillar, cabinets) moved +15 mm in y."
  ],
  "structural_notes": [
   "W_rear_orig (1985 rear wall) kept: openings, lintels and the pier x 2600-3230 unchanged. The counter is built around the pier and fills the openings' floor band: no fixing/chasing into the pier without the engineer.",
@@ -68,19 +68,19 @@
    "polygon": [
     [
      650,
-     8650
+     8665
     ],
     [
      5200,
-     8650
+     8665
     ],
     [
      5200,
-     10820
+     10835
     ],
     [
      650,
-     10820
+     10835
     ]
    ]
   },
@@ -100,15 +100,15 @@
     ],
     [
      -380,
-     8650
+     8665
     ],
     [
      650,
-     8650
+     8665
     ],
     [
      650,
-     10820
+     10835
     ],
     [
      610,
@@ -254,59 +254,59 @@
    "polygon": [
     [
      5200,
-     8650
+     8665
     ],
     [
      5405,
-     8650
+     8665
     ],
     [
      5405,
-     8777
+     8792
     ],
     [
      6090,
-     8777
+     8792
     ],
     [
      6090,
-     11497
+     11512
     ],
     [
      4350,
-     11497
+     11512
     ],
     [
      4350,
-     10820
+     10835
     ],
     [
      5200,
-     10820
+     10835
     ],
     [
      5200,
-     11020
+     11035
     ],
     [
      5400,
-     11020
+     11035
     ],
     [
      5400,
-     10820
+     10835
     ],
     [
      5205,
-     10820
+     10835
     ],
     [
      5205,
-     10815
+     10830
     ],
     [
      5200,
-     10815
+     10830
     ]
    ],
    "note": "Interior floor inside the 150 mm lining W_shed_insul (standard shed of all options, 2120 mm ceiling), notched around W_shed_pillar (x 5200-5400, y 10820-11020), starting cleanly at x 5200 and y 10820 so the 2350 -> 2120 ceiling step aligns flush with both recessed cabinet fronts K_shed_tall and S_shed_cab_rear."
@@ -430,7 +430,7 @@
    "id": "K_shed_tall",
    "type": "kitchen_run_tall",
    "x": 5500.0,
-   "y": 10035.0,
+   "y": 10050.0,
    "rotation": 270,
    "w": 1550.0,
    "d": 600.0,
@@ -457,7 +457,7 @@
    "id": "S_shed_cab_rear",
    "type": "kitchen_run_tall",
    "x": 4795.0,
-   "y": 11120.0,
+   "y": 11135.0,
    "rotation": 0,
    "w": 750.0,
    "d": 600.0,
@@ -793,11 +793,11 @@
    "path": [
     [
      -2305,
-     8650
+     8665
     ],
     [
      -1500,
-     8650
+     8665
     ]
    ],
    "thickness": 20,
@@ -834,11 +834,11 @@
    "path": [
     [
      5200,
-     10820
+     10835
     ],
     [
      5400,
-     10820
+     10835
     ]
    ],
    "thickness": 200,
@@ -855,23 +855,23 @@
    "path": [
     [
      4200,
-     10820
+     10835
     ],
     [
      4200,
-     11647
+     11662
     ],
     [
      6240,
-     11647
+     11662
     ],
     [
      6240,
-     8627
+     8642
     ],
     [
      5405,
-     8627
+     8642
     ]
    ],
    "thickness": 150,
