@@ -58,13 +58,14 @@ MODELS: dict[str, ModelPrice] = {
         "gemini-3.1-flash-image",
         input_per_mtok=0.50,
         output_per_mtok=60.0,
-        output_tokens={"1K": 1120, "2K": 1680, "4K": 2520},
+        # measured 2026-12-04: 1K call returned 1718 output tokens (image + thinking); keep headroom
+        output_tokens={"1K": 2000, "2K": 2500, "4K": 3400},
     ),
     "pro": ModelPrice(
         "gemini-3-pro-image",
         input_per_mtok=2.00,
         output_per_mtok=120.0,
-        output_tokens={"1K": 1120, "2K": 1120, "4K": 2000},
+        output_tokens={"1K": 1800, "2K": 1800, "4K": 2700},  # image tokens + thinking headroom
     ),
 }
 IMAGE_SIZES = ("1K", "2K", "4K")
@@ -137,7 +138,7 @@ def estimate_cost(model: str, image_size: str, n_input_images: int, prompt_chars
     """Worst-case EUR estimate for one generate call (used *before* the call)."""
     p = MODELS[model]
     in_tok = n_input_images * p.input_tokens_per_image + prompt_chars // 3 + 200
-    out_tok = p.output_tokens[image_size] + 300  # + some thinking/text tokens
+    out_tok = p.output_tokens[image_size] + 300  # + text tokens
     return round(in_tok * p.input_per_mtok / 1e6 + out_tok * p.output_per_mtok / 1e6, 4)
 
 
