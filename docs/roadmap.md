@@ -93,7 +93,7 @@ milling for underfloor heating; permit check for any footprint change.
 - Done (Phase 1, 2026-12-03):
   - Pixel-based CIE Lab palette extractor (`tirol style-palette`, `src/tirol/style/extract.py`), `StyleProfile` schema
     (`model/styles/style.schema.json`, `tirol style-validate`), starter profiles `warm_minimal_playful` (microcement)
-    and `warm_oak_playful` (oak herringbone), and workflow guide (`docs/style_workflow.md`).
+    , `warm_oak_playful` (oak herringbone) and `eighties_eclectic` (rose marble + Memphis pastels), and workflow guide (`docs/style_workflow.md`).
   - Multi-camera support (`cameras` in `Variant`) + decor/lighting library items (`dining_table_oval`, `rug_round`,
     `pendant_light`, `floor_lamp`, `plant`, `wall_art`); added 4 consistent eye-level views + pendants/plant to
     `optie_1`, `optie_2`, `optie_3` (all 0 errors).
