@@ -65,10 +65,10 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
     --variant optie_1 --style tirol_main --engine cycles --samples 32 --skip-export
 
-# Targeted hero shots + conditioning passes only (fast prep for the 3 Layer-2 mood hero shots)
+# Targeted hero shots + conditioning passes only (fast prep for the 4 Layer-2 mood hero shots)
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
     --variant optie_1 --style tirol_main --engine cycles --samples 32 \
-    --only living_to_kitchen,living_front,dining_wide --passes --skip-export
+    --only living_to_kitchen,living_front,dining_wide,dining_to_living --passes --skip-export
 ```
 
 Outputs per variant (leaving the unstyled `views/neutral/` untouched):
@@ -81,7 +81,7 @@ Outputs per variant (leaving the unstyled `views/neutral/` untouched):
 ## 5. Layer 2 — AI Mood Renders
 
 Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edges.png`, and `prompt.txt`:
-- **Built-in:** Generate atmospheric mood renders from `eye/<cam>.png` (or `clay.png`) + `prompt.txt` + reference inspiration photos, and save them as `derived/<name>/views/<style>/mood/<cam>_mood.png`. Hero shots: `living_to_kitchen`, `living_front`, `dining_wide`. No side-by-side strip is written.
+- **Built-in:** Generate atmospheric mood renders from `eye/<cam>.png` (or `clay.png`) + `prompt.txt` + reference inspiration photos, and save them as `derived/<name>/views/<style>/mood/<cam>_mood.png`. Hero shots: `living_to_kitchen`, `living_front`, `dining_wide`, `dining_to_living`. No side-by-side strip is written.
 - **Gemini API ("Nano Banana", `tirol mood`):** `src/tirol/style/gemini.py` sends `eye/<cam>.png` + `prompt.txt`
   (falls back to `build_mood_prompt(geometry.json)`) + the style's reference board + the site photos for that camera
   direction, and writes `mood/<cam>_mood.png`.
@@ -89,7 +89,7 @@ Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edg
     needs pay-as-you-go billing on the key's Google Cloud project.
   - **Dry run by default** — shows inputs and the cost estimate; `--yes` makes the paid call(s).
     `--model flash` (default, `gemini-3.1-flash-image`, ≈ €0.10/shot measured) for iterating; `--model pro`
-    (`gemini-3-pro-image`, ≈ €0.20–0.25/shot at 2K, estimate) for keepers. `--size 1K|2K|4K` (default 1K). Max 3 shots per run
+    (`gemini-3-pro-image`, ≈ €0.20–0.25/shot at 2K, estimate) for keepers. `--size 1K|2K|4K` (default 1K). Max 4 shots per run
     unless `--max-images` is raised.
   - **Budget cap:** every call is logged in `.tirol/gemini_spend.jsonl` (main checkout, gitignored); a call is refused
     when spent + worst-case estimate would exceed `GEMINI_BUDGET_EUR` (default €20, override in `.env`). Prices are
@@ -99,7 +99,7 @@ Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edg
 
 ```bash
 uv run tirol mood optie_1                                   # dry run: inputs + estimate
-uv run tirol mood optie_1 --yes                             # Flash 1K, the 3 hero shots (~€0.30)
+uv run tirol mood optie_1 --yes                             # Flash 1K, the 4 hero shots (~€0.40)
 uv run tirol mood optie_1 --cam dining_wide --yes           # just the dining-table view
 uv run tirol mood optie_1 --cam living_front --model pro --size 2K --yes
 uv run tirol mood --spend

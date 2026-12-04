@@ -113,10 +113,23 @@ def test_no_image_is_still_charged(tmp_path, ledger, monkeypatch):
 
 def test_cli_dry_run_by_default_and_shot_limit(ledger, monkeypatch, capsys):
     monkeypatch.setattr(gemini, "generate", lambda *a, **k: pytest.fail("paid call in dry run"))
-    assert gemini.main(["optie_1", "--cam", "living_to_kitchen"]) == 0
-    assert "dry run" in capsys.readouterr().out
+    assert gemini.main(["optie_1"]) == 0
+    out = capsys.readouterr().out
+    assert "dry run" in out
+    for cam in ("living_to_kitchen", "living_front", "dining_wide", "dining_to_living"):
+        assert f"optie_1/{cam}:" in out
     with pytest.raises(SystemExit, match="max-images"):
-        gemini.main(["optie_1", "--cam", "a,b,c,d"])
+        gemini.main(["optie_1", "--cam", "a,b,c,d,e"])
+
+
+def test_dining_to_living_uses_kitchen_dining_reference_board():
+    from tirol.style import load_style
+
+    style = load_style("tirol_main")
+    assert "dining_to_living" in gemini.HERO_CAMERAS
+    assert len(gemini.HERO_CAMERAS) <= gemini.DEFAULT_MAX_IMAGES
+    refs = gemini.reference_boards(style, "dining_to_living")
+    assert [p.name for p in refs] == ["ref_kitchen_dining.png"]
 
 
 def test_load_dotenv_does_not_override_environment(tmp_path, monkeypatch):

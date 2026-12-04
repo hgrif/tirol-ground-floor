@@ -3,7 +3,7 @@
 Inputs per shot (see docs/style_workflow.md §5):
   1. the Layer-1 styled Blender render `views/<style>/eye/<cam>.png`  (geometry lock)
   2. the prompt `_work/passes/<style>/<cam>/prompt.txt`, or one built with `build_mood_prompt()`
-  3. the style's reference board (rear-facing -> kitchen_dining, front-facing -> living_play)
+  3. the style's reference board (rear-facing/dining -> kitchen_dining, front-facing -> living_play)
   4. the real site exterior photos for that camera direction
 Output: `views/<style>/mood/<cam>_mood.png`.
 
@@ -36,9 +36,9 @@ from tirol.style.mood import (
 )
 
 DEFAULT_BUDGET_EUR = 20.0
-DEFAULT_MAX_IMAGES = 3  # project rule: max 3 hero shots per round
-HERO_CAMERAS = ("living_to_kitchen", "living_front", "dining_wide")
-DINING_CAMERAS = {"dining_wide"}  # look into the house, but get the kitchen/dining board
+DEFAULT_MAX_IMAGES = 4  # project rule: max 4 hero shots per round
+HERO_CAMERAS = ("living_to_kitchen", "living_front", "dining_wide", "dining_to_living")
+DINING_CAMERAS = {"dining_wide", "dining_to_living"}  # look into the house, but get the kitchen/dining board
 INPUT_MAX_SIDE = 1536  # downscale every input image (fewer input tokens, smaller requests)
 
 
@@ -170,10 +170,10 @@ class MoodJob:
 
 def reference_boards(style: StyleProfile, camera: str, root: Path = ROOT) -> list[Path]:
     boards = style.reference_boards or {}
-    if camera in FRONT_FACING_CAMERAS:
-        rels = boards.get("living_play", [])
-    elif camera in REAR_FACING_CAMERAS or camera in DINING_CAMERAS:
+    if camera in REAR_FACING_CAMERAS or camera in DINING_CAMERAS:
         rels = boards.get("kitchen_dining", [])
+    elif camera in FRONT_FACING_CAMERAS:
+        rels = boards.get("living_play", [])
     else:
         rels = []
     return [root / r for r in rels if (root / r).is_file()]
