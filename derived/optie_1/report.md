@@ -1,6 +1,6 @@
 # check-variant optie_1: OK
 
-**0 errors, 11 warnings, 18 info**
+**0 errors, 11 warnings, 17 info**
 
 ## Geometry validity
 
@@ -30,8 +30,7 @@
 ## Kitchen
 
 - **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1300, hob-fridge 3885, fridge-sink 2605, sum 7790 mm `K_island, K_tall_col`
-- **info**: freezer placed more than once: K_tall_col, K_shed_tall `K_tall_col, K_shed_tall`
-- **info**: kitchen programme complete: sink K_island, hob K_island, dishwasher K_island, fridge K_tall_col, freezer K_tall_col+K_shed_tall, oven K_tall_col, oven_compact K_tall_col
+- **info**: kitchen programme complete: sink K_island, hob K_island, dishwasher K_island, fridge K_tall_col, freezer K_tall_col, oven K_tall_col, oven_compact K_tall_col
 
 ## Sanitary
 
