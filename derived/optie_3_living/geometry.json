@@ -1137,19 +1137,6 @@
    "z1": 2300.0
   },
   {
-   "id": "O_hall_glass",
-   "kind": "window",
-   "center": [
-    3065.0,
-    3352.5
-   ],
-   "length": 1055.0,
-   "depth": 110.0,
-   "angle_rad": 1.5708,
-   "z0": 0.0,
-   "z1": 2400.0
-  },
-  {
    "id": "O_hall_door",
    "kind": "door",
    "center": [
@@ -2252,24 +2239,24 @@
    "polygon": [
     [
      2600.0,
-     1160.0
+     2100.0
     ],
     [
      3020.0,
-     1160.0
+     2100.0
     ],
     [
      3020.0,
-     2960.0
+     3900.0
     ],
     [
      2600.0,
-     2960.0
+     3900.0
     ]
    ],
    "center": [
     2810.0,
-    2060.0
+    3000.0
    ],
    "rotation_deg": 270.0,
    "w": 1800,
@@ -2851,6 +2838,42 @@
    "features": {},
    "feature_offsets": [],
    "color": "#B5654A"
+  },
+  {
+   "id": "L_cabinet",
+   "type": "tall_wall_cabinet",
+   "name": "Tall wall-hung cabinet (floating column)",
+   "category": "storage",
+   "polygon": [
+    [
+     350.0,
+     5520.0
+    ],
+    [
+     0.0,
+     5520.0
+    ],
+    [
+     0.0,
+     4920.0
+    ],
+    [
+     350.0,
+     4920.0
+    ]
+   ],
+   "center": [
+    175.0,
+    5220.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 600.0,
+   "d": 350.0,
+   "z0": 350,
+   "h": 1800,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#9C7A55"
   }
  ],
  "levels": {
@@ -2992,7 +3015,7 @@
  ],
  "variant": {
   "name": "optie_3_living",
-  "title": "Owner sketch option III \u2014 living room turned: low sofa with chaise longue set back ~1 m from the window, movable ottoman, window bench",
+  "title": "Owner sketch option III \u2014 living room turned: low sofa with chaise longue set back ~1 m, TV on a solid hall wall, ottoman, tall wall cabinet",
   "status": "draft",
   "camera": {
    "location": [

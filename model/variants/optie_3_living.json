@@ -1,10 +1,10 @@
 {
  "$schema": "variant.schema.json",
  "name": "optie_3_living",
- "title": "Owner sketch option III — living room turned: low sofa with chaise longue set back ~1 m from the window, movable ottoman, window bench",
+ "title": "Owner sketch option III — living room turned: low sofa with chaise longue set back ~1 m, TV on a solid hall wall, ottoman, tall wall cabinet",
  "status": "draft",
  "source_sketch": "data/schetsen/optie_3.heic",
- "description": "Living rework 2026-12-04 (owner: 'L couches fill the living room too much'; option III: 'shift the couch 1-2 m from the window + a moveable ottoman'): low sofa with a chaise longue on the end-wall side (sofa_chaise_l, 2600 x 1900, back ~700), shifted ~1.0 m towards the garden, wall-coloured fabric #DAD3C8, round D2000 rug, a movable 700 x 700 ottoman, two offset frames on the end wall. A 2 m shift would put the seats past the solid TV wall (TV wall ends at y 2825; glass beyond) - see report.\n\nDerived from optie_3 (walls, openings, hall, kitchen, dining, shed, TV position unchanged). Only the living sofa changes, after owner feedback 2026-12-04 ('living room always feels small; want a lot of couch for a family of 5'): the L-sofa leaves the 2.57 m front alcove under the window. Its 3000 main run goes against the end wall W_left facing the existing TV on the solid hall wall, and its return at the garden end closes off the living zone towards the open kitchen. A built-in window bench (2540 x 450) under the front window keeps the window fully clear and adds seats/toy storage; the alcove becomes play/reading floor. Seats 5-6 on the sofa + 2-3 on the bench.\n\nOriginal description: Intent read from the owner's sketch 'Optie III — Begane grond — schaal ca. 1:100' (brief: docs/knowledge/owner_sketches.md §2-3), updated with the owner's answers of 2026-12-03/04. (1) Functions: living stays at the street side of the house (L-sofa spanning the full front street wall and front-left end wall, TV on the hall wall where the old hall door was, a smaller round rug, a desk with chair on the party wall behind the stair); the living room runs open into a kitchen strip in front of the 1985 rear wall (no glass wall, owner 2026-12-03); the kitchen is a through-wall custom counter on both sides of the 1985 rear wall (x 1590-5190, leaving a 1370 mm walkway through O_rear_1), paired with an insulated former shed (R_kast) holding three tall columns (fridge, freezer, stacked eye-level ovens) along the insulated east wall and a coffee/appliance niche along the insulated rear wall (no sitting nook); dining stays in the rear-left corner of the extension; the storage becomes a second entrance / mudroom, kept empty (owner 2026-12-04), with a ceiling-height (2350 mm) cabinet strip on its dining/kitchen side whose closed flush storage door matches the cabinet fronts. (2) Walls: W_rear_orig kept with its openings; X_right and X_dining_kast removed with an overhead steel beam supported on a 200 x 200 structural corner pillar (W_shed_pillar) where X_rear_dining meets the shed; 120 mm internal wall insulation (W_shed_insul) lines X_kast; under-stair cupboard W_stair replaced; the hall is extended alongside the stair: W_entree is replaced by its solid front part (old door closed up) plus a glass wall G_hall up to halfway along the stair, with the hall -> living door at its garden-side end; the under-stair cupboard (trapkast) under the stair's upper half is a thin solid wall again with a closed door for storage (owner 2026-12-04). (3) Kitchen: custom counter x 1590-5190 (3.6 m), 600 deep on the garden side + the wall band + 400 deep on the house side (2 stools between x 1590 and pier), with sink, dishwasher and hob on the garden side; 3 tall columns (fridge, freezer, stacked oven + compact combi-microwave) along the shed's insulated east wall + coffee/appliance niche along the insulated rear wall. (4) No wet room. (5) Open questions: see assumptions.",
+ "description": "2026-12-04 follow-up: the glass part of the hall wall next to the TV is solid (O_hall_glass removed), TV moved to y 3000 (centred on the chaise seats); tall wall-hung cabinet 600 x 350 x 1800 (floating, z 350-2150) on the end wall just past the sofa's garden end.\n\nLiving rework 2026-12-04 (owner: 'L couches fill the living room too much'; option III: 'shift the couch 1-2 m from the window + a moveable ottoman'): low sofa with a chaise longue on the end-wall side (sofa_chaise_l, 2600 x 1900, back ~700), shifted ~1.0 m towards the garden, wall-coloured fabric #DAD3C8, round D2000 rug, a movable 700 x 700 ottoman, two offset frames on the end wall. A 2 m shift would put the seats past the solid TV wall (TV wall ends at y 2825; glass beyond) - see report.\n\nDerived from optie_3 (walls, openings, hall, kitchen, dining, shed, TV position unchanged). Only the living sofa changes, after owner feedback 2026-12-04 ('living room always feels small; want a lot of couch for a family of 5'): the L-sofa leaves the 2.57 m front alcove under the window. Its 3000 main run goes against the end wall W_left facing the existing TV on the solid hall wall, and its return at the garden end closes off the living zone towards the open kitchen. A built-in window bench (2540 x 450) under the front window keeps the window fully clear and adds seats/toy storage; the alcove becomes play/reading floor. Seats 5-6 on the sofa + 2-3 on the bench.\n\nOriginal description: Intent read from the owner's sketch 'Optie III — Begane grond — schaal ca. 1:100' (brief: docs/knowledge/owner_sketches.md §2-3), updated with the owner's answers of 2026-12-03/04. (1) Functions: living stays at the street side of the house (L-sofa spanning the full front street wall and front-left end wall, TV on the hall wall where the old hall door was, a smaller round rug, a desk with chair on the party wall behind the stair); the living room runs open into a kitchen strip in front of the 1985 rear wall (no glass wall, owner 2026-12-03); the kitchen is a through-wall custom counter on both sides of the 1985 rear wall (x 1590-5190, leaving a 1370 mm walkway through O_rear_1), paired with an insulated former shed (R_kast) holding three tall columns (fridge, freezer, stacked eye-level ovens) along the insulated east wall and a coffee/appliance niche along the insulated rear wall (no sitting nook); dining stays in the rear-left corner of the extension; the storage becomes a second entrance / mudroom, kept empty (owner 2026-12-04), with a ceiling-height (2350 mm) cabinet strip on its dining/kitchen side whose closed flush storage door matches the cabinet fronts. (2) Walls: W_rear_orig kept with its openings; X_right and X_dining_kast removed with an overhead steel beam supported on a 200 x 200 structural corner pillar (W_shed_pillar) where X_rear_dining meets the shed; 120 mm internal wall insulation (W_shed_insul) lines X_kast; under-stair cupboard W_stair replaced; the hall is extended alongside the stair: W_entree is replaced by its solid front part (old door closed up) plus a glass wall G_hall up to halfway along the stair, with the hall -> living door at its garden-side end; the under-stair cupboard (trapkast) under the stair's upper half is a thin solid wall again with a closed door for storage (owner 2026-12-04). (3) Kitchen: custom counter x 1590-5190 (3.6 m), 600 deep on the garden side + the wall band + 400 deep on the house side (2 stools between x 1590 and pier), with sink, dishwasher and hob on the garden side; 3 tall columns (fridge, freezer, stacked oven + compact combi-microwave) along the shed's insulated east wall + coffee/appliance niche along the insulated rear wall. (4) No wet room. (5) Open questions: see assumptions.",
  "assumptions": [
   "All positions computed from wall faces + library sizes; nothing scaled from photos.",
   "Sofa: library sofa_l, rotation 90 (main run back at world -x = end wall, return back at world +y = garden side), w = main run along y, d = return along x; 10 mm off W_left.",
@@ -485,9 +485,9 @@
    "id": "L_tv",
    "type": "tv_unit",
    "x": 2810.0,
-   "y": 2060,
+   "y": 3000,
    "rotation": 270,
-   "note": "TV on the hall wall where the old hall door was (owner 2026-12-03); the old opening y 1450-2120 is closed up. Pushed towards the garden only as far as the shaft corner (y 1150) requires: y 1160-2960."
+   "note": "Moved 2026-12-04 (was y 2060) onto the now-solid hall wall, centred on the chaise seats (y 2100-3900)."
   },
   {
    "id": "S_desk",
@@ -638,6 +638,17 @@
    "h": 650,
    "color": "#B5654A",
    "note": "Smaller, offset frame: asymmetric pair so the wall does not read as one block"
+  },
+  {
+   "id": "L_cabinet",
+   "type": "tall_wall_cabinet",
+   "x": 175,
+   "y": 5220,
+   "rotation": 90,
+   "w": 600,
+   "d": 350,
+   "color": "#9C7A55",
+   "note": "Owner 2026-12-04: tall hanging cabinet on the end wall between the couch and the rest of the room, to break the horizontal line of the low sofa / bench."
   }
  ],
  "walls_add": [
@@ -683,7 +694,7 @@
   },
   {
    "id": "G_hall",
-   "name": "Glass wall of the extended hall (ends halfway along the stair, across the hall's garden end)",
+   "name": "Hall wall alongside the stair (solid since 2026-12-04; was glass), across the hall's garden end with the hall door",
    "path": [
     [
      3030,
@@ -703,7 +714,7 @@
    "height": 2450,
    "type": "partition",
    "load_bearing": false,
-   "source": "variant: owner 2026-12-03 (hallway extended alongside the stair, door on the garden side); first segment in line with W_entree, second on the line of the old under-stair cupboard rear (W_stair); shortened to the stair's midpoint (owner 2026-12-03: 'the hallway is shorter in the sketch'); 2026-12-04: the part along the stair's upper half and across its garden end is the solid under-stair cupboard again (W_stair_kast_o3)"
+   "source": "variant: owner 2026-12-03 (hallway extended alongside the stair, door on the garden side); first segment in line with W_entree, second on the line of the old under-stair cupboard rear (W_stair); shortened to the stair's midpoint (owner 2026-12-03: 'the hallway is shorter in the sketch'); 2026-12-04: the part along the stair's upper half and across its garden end is the solid under-stair cupboard again (W_stair_kast_o3); 2026-12-04 owner: glass next to the TV becomes solid so the TV can move towards the sofa (O_hall_glass removed)"
   },
   {
    "id": "W_stair_kast_o3",
@@ -837,18 +848,6 @@
    ],
    "height": 2300,
    "note": "Frameless passage in the moved storage partition behind the cabinet-strip door (same x as the old storage doorway O_berging_kitchen); 600 deep reveal through the cabinet strip to the door O_strip_door."
-  },
-  {
-   "id": "O_hall_glass",
-   "wall": "G_hall",
-   "kind": "window",
-   "y_range": [
-    2825,
-    3880
-   ],
-   "height": 2400,
-   "sill": 0,
-   "note": "Fixed glass between the extended hall and the living room."
   },
   {
    "id": "O_hall_door",

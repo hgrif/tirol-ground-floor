@@ -82,6 +82,9 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
   fabric #DAD3C8, two offset frames on the end wall, rug no longer traces the L. II: chaise stops 1.24 m from the window
   bench (was 0.84). III: sofa shifted ~1.0 m towards the garden (1.84 m to the bench), round D2000 rug, 700x700 ottoman;
   a 2 m shift would put the seats beyond the solid TV wall (ends y 2825, glass beyond) - only with the TV moved.
+  Follow-up 2026-12-04 (owner): III's glass hall wall next to the TV is solid (O_hall_glass removed; less daylight in
+  the hall), TV moved to y 3000 opposite the chaise seats (~2.1 m viewing distance). Both: new library item
+  `tall_wall_cabinet` (600 x 350 x 1800, floating z 350-2150, oak #9C7A55) on the end wall just past the sofa's garden end.
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
   stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.
