@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tirol 104 sketch pad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Kalam:wght@400;700&display=swap">
+<style>
+/* VOICE: a calm drafting tool; the plan is the hero, the chrome stays quiet.
+   IDEA: a sheet of tracing paper laid over the exact-mm floor plan; you draw with markers.
+   PICTURE: the plan board itself, full height, walls in graphite, your ink on top.
+   COLOUR and TYPE: drafting-paper white / night slate, graphite walls, marker red accent; Archivo UI, Kalam for hand labels.
+   LAYOUT: plan tabs on top, board left (tools floating on it), sketch list + note on the right; stacked under 760px. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6f4ee,#121417);--paper:light-dark(#fffefa,#181b1f);--ink:light-dark(#1d1c1a,#e8e4db);--mute:light-dark(#6f6a60,#9a958b);
+ --line:light-dark(#dedad0,#2c3036);--room:light-dark(#f2efe7,#1e2226);--wall:light-dark(#34322e,#cfcabf);--added:light-dark(#8a5a1c,#e0a85a);
+ --gone:light-dark(#c2410c,#fb923c);--item:light-dark(#9c958a,#6d6a64);--glass:light-dark(#3b82c4,#7cb6ea);
+ --red:light-dark(#d4352a,#ff6b5e);--blue:light-dark(#2160c4,#6aa5ff);--green:light-dark(#21854a,#5fd08b);--pencil:light-dark(#3a3a3a,#e6e6e6);
+ --acc:var(--red);--chip:light-dark(#ece8de,#23272c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px max(2vw,16px);border-bottom:1px solid var(--line);background:var(--paper)}
+h1{font-size:19px;margin:0;font-weight:700;letter-spacing:-.01em}
+h1 span{color:var(--mute);font-weight:400}
+.tabs{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:transparent;padding:8px 12px;border-radius:8px;cursor:pointer;min-height:40px;color:var(--mute);font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tabs b{font-weight:500;font-size:12px;margin-left:6px;padding:0 6px;border-radius:9px;background:var(--acc);color:#fff}
+.status{font-size:13px;color:var(--mute);white-space:nowrap}
+.status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--st,#9ca3af);margin-right:6px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;height:calc(100dvh - 66px);min-height:520px}
+.board{position:relative;background:var(--paper);border-right:1px solid var(--line);overflow:hidden}
+#svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none}
+#svg.pan{cursor:grab}
+.tools{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px #0000001a;z-index:2}
+.tools button{width:44px;height:44px;border:0;border-radius:8px;background:transparent;cursor:pointer;display:grid;place-items:center;font-size:12px;font-weight:600}
+.tools button[aria-pressed=true]{background:var(--chip);outline:2px solid var(--ink)}
+.tools button:focus-visible,.tabs button:focus-visible,.side button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tools svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tools hr{border:0;border-top:1px solid var(--line);margin:3px 4px}
+.sw{width:20px;height:20px;border-radius:50%;background:var(--c)}
+.view{position:absolute;right:12px;top:12px;display:flex;gap:4px;z-index:2;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
+.view button{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer;font-size:13px}
+.view button[aria-pressed=true]{background:var(--chip);border-color:var(--ink)}
+.readout{position:absolute;right:12px;bottom:12px;font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;z-index:2}
+.readout strong{color:var(--ink)}
+.empty{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:20px;font-size:14px;pointer-events:none;z-index:2;max-width:90%;text-align:center}
+#txt{position:absolute;z-index:3;font:20px Kalam,cursive;padding:4px 8px;border:2px solid var(--acc);border-radius:6px;background:var(--paper);min-width:160px;display:none}
+.side{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.side h2{font-size:13px;font-weight:600;color:var(--mute);margin:0}
+.plantitle{font-size:14px;line-height:1.4}
+.list{display:flex;flex-direction:column;gap:6px}
+.sk{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;min-height:48px}
+.sk[aria-current=true]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--acc)}
+.sk div{flex:1}.sk small{display:block;color:var(--mute);font-size:12px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.btn{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer;font-size:14px}
+.btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.warn{color:var(--red)}
+.field{width:100%;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+textarea.field{min-height:96px;resize:vertical;font-family:Kalam,cursive;font-size:17px;line-height:1.35}
+.hint{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
+.hint code{font-size:12px;background:var(--chip);padding:1px 4px;border-radius:4px}
+.room-l{font:600 200px Archivo,sans-serif;fill:var(--mute);text-anchor:middle;pointer-events:none}
+.ink-t{font-family:Kalam,cursive;font-weight:700}
+.dim{font:700 230px Archivo,sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:40px;text-anchor:middle}
+@media(max-width:760px){
+ .wrap{grid-template-columns:1fr;height:auto}
+ .board{height:72dvh;min-height:420px;border-right:0;border-bottom:1px solid var(--line)}
+ .tools{flex-direction:row;flex-wrap:wrap;right:12px;top:auto;bottom:52px;left:12px;justify-content:center}
+ .tools hr{border-top:0;border-left:1px solid var(--line);margin:4px 2px}
+ .view{max-width:calc(100% - 24px)}
+ header{gap:8px}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>Tirol 104 <span>sketch pad</span></h1>
+ <nav class="tabs" id="tabs" aria-label="Plan"></nav>
+ <span class="status" id="status">Loading plans…</span>
+</header>
+<div class="wrap">
+ <section class="board" id="board">
+  <svg id="svg" xmlns="http://www.w3.org/2000/svg" aria-label="Floor plan with your sketch">
+   <g id="gPlan"></g><g id="gInk"></g><g id="gLive"></g>
+  </svg>
+  <div class="tools" id="tools" role="toolbar" aria-label="Drawing tools">
+   <button data-tool="pen" title="Pen (P)" aria-label="Pen"><svg viewBox="0 0 24 24"><path d="M4 20c4-1 6-5 9-9l3-3 2 2-3 3c-4 3-7 6-11 7z"/></svg></button>
+   <button data-tool="line" title="Straight line with length (L)" aria-label="Line"><svg viewBox="0 0 24 24"><path d="M4 20L20 4"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg></button>
+   <button data-tool="rect" title="Rectangle with size (R)" aria-label="Rectangle"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></svg></button>
+   <button data-tool="text" title="Text label (T)" aria-label="Text">Aa</button>
+   <button data-tool="erase" title="Eraser: tap a mark (E)" aria-label="Eraser"><svg viewBox="0 0 24 24"><path d="M8 20h12M5 15l8-8 5 5-6 6H8z"/></svg></button>
+   <button data-tool="pan" title="Move the view (H or hold space)" aria-label="Pan"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-2 2M12 3l2 2M12 21l-2-2M12 21l2-2M3 12l2-2M3 12l2 2M21 12l-2-2M21 12l-2 2"/></svg></button>
+   <hr>
+   <button data-color="red" title="Red marker" aria-label="Red"><span class="sw" style="--c:var(--red)"></span></button>
+   <button data-color="blue" title="Blue marker" aria-label="Blue"><span class="sw" style="--c:var(--blue)"></span></button>
+   <button data-color="green" title="Green marker" aria-label="Green"><span class="sw" style="--c:var(--green)"></span></button>
+   <button data-color="pencil" title="Pencil" aria-label="Pencil"><span class="sw" style="--c:var(--pencil)"></span></button>
+   <button id="thick" title="Thin / thick" aria-label="Line weight">thin</button>
+   <hr>
+   <button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button>
+   <button id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/></svg></button>
+  </div>
+  <div class="view">
+   <button id="tItems" aria-pressed="true">Furniture</button>
+   <button id="tNames" aria-pressed="true">Room names</button>
+   <button id="tSnap" aria-pressed="true" title="Snap lines to 15° and to wall corners">Snap</button>
+   <button id="fit" title="Fit plan (F)">Fit</button>
+  </div>
+  <div class="readout" id="readout">Garden ↑ · street ↓</div>
+  <div class="empty" id="empty" hidden>Draw anywhere — a sketch is created automatically</div>
+  <input id="txt" aria-label="Label text" placeholder="Label, Enter to place">
+ </section>
+ <aside class="side">
+  <div>
+   <h2>Plan</h2>
+   <div class="plantitle" id="ptitle"></div>
+  </div>
+  <div>
+   <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h2>Sketches on this plan</h2><button class="btn" id="new">New sketch</button></div>
+   <div class="list" id="list"></div>
+  </div>
+  <div id="edit" hidden>
+   <h2 style="margin-bottom:6px">Name</h2>
+   <input class="field" id="name" maxlength="60">
+   <h2 style="margin:12px 0 6px">Note for Claude</h2>
+   <textarea class="field" id="note" maxlength="2000" placeholder="What is the idea? e.g. move the island 40 cm towards the garden, keep 90 cm walkway"></textarea>
+   <div class="row" style="margin-top:10px">
+    <button class="btn" id="copy">Copy as JSON</button>
+    <button class="btn" id="clear">Clear ink</button>
+    <button class="btn warn" id="del">Delete sketch</button>
+   </div>
+  </div>
+  <p class="hint">Sketches are stored in plan millimetres (same origin as <code>plan.json</code>). Ask Claude e.g. “read my sketch <em>kitchen idea</em> on Option II and turn it into a variant”. Lengths shown are read off the drawing, not measured.</p>
+ </aside>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const svg = $("svg"), gPlan = $("gPlan"), gInk = $("gInk"), gLive = $("gLive");
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const pts = (p) => p.map(([x, y]) => x + "," + -y).join(" ");
+const r5 = (v) => Math.round(v / 5) * 5;
+const fmtM = (mm) => (Math.abs(mm) / 1000).toFixed(2) + " m";
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+const S = { plans: [], cur: 0, sk: {}, sel: {}, tool: "pen", color: "red", thick: false, items: true, names: true, snap: true,
+  undo: {}, redo: {}, db: null, dirty: new Set(), saving: false, vb: null, snapPts: [] };
+const pref = JSON.parse(store.get("tirol-sketch-prefs") || "{}");
+Object.assign(S, { tool: pref.tool || "pen", color: pref.color || "red", thick: !!pref.thick });
+const savePrefs = () => store.set("tirol-sketch-prefs", JSON.stringify({ tool: S.tool, color: S.color, thick: S.thick, plan: plan()?.id }));
+
+function status(text, color) { $("status").textContent = text; $("status").style.setProperty("--st", color); }
+const plan = () => S.plans[S.cur];
+const sketchesOf = (pid) => Object.values(S.sk).filter((s) => s.plan === pid).sort((a, b) => (a.created || 0) - (b.created || 0));
+const cur = () => S.sk[S.sel[plan().id]];
+
+/* ---------- plan drawing ---------- */
+function centroid(p) {
+  let a = 0, cx = 0, cy = 0;
+  for (let i = 0; i < p.length; i++) { const [x0, y0] = p[i], [x1, y1] = p[(i + 1) % p.length]; const f = x0 * y1 - x1 * y0; a += f; cx += (x0 + x1) * f; cy += (y0 + y1) * f; }
+  return a ? [cx / (3 * a), cy / (3 * a), Math.abs(a / 2)] : [p[0][0], p[0][1], 0];
+}
+function drawPlan() {
+  const p = plan(); let h = "";
+  for (const r of p.rooms) h += `<polygon points="${pts(r.p)}" fill="var(--room)"/>`;
+  for (const f of p.fixtures) h += `<polygon points="${pts(f.p)}" fill="none" stroke="var(--item)" stroke-width="14" stroke-dasharray="60 40"/>`;
+  if (S.items) for (const it of p.items) h += `<polygon points="${pts(it.p)}" fill="var(--item)" fill-opacity=".12" stroke="var(--item)" stroke-width="12"><title>${esc(it.n)}</title></polygon>`;
+  for (const w of p.removed) h += `<polygon points="${pts(w.p)}" fill="none" stroke="var(--gone)" stroke-width="16" stroke-dasharray="50 35"><title>removed: ${esc(w.id)}</title></polygon>`;
+  for (const w of p.walls) h += `<polygon points="${pts(w.p)}" fill="${w.s === "added" ? "var(--added)" : "var(--wall)"}"><title>${esc(w.id)}</title></polygon>`;
+  for (const o of p.openings) {
+    const t = `translate(${o.c[0]},${-o.c[1]}) rotate(${(-o.a * 180) / Math.PI})`;
+    h += `<rect x="${-o.l / 2}" y="${-o.d / 2 - 4}" width="${o.l}" height="${o.d + 8}" fill="var(--paper)" transform="${t}"/>`;
+    if (o.k === "window") h += `<line x1="${-o.l / 2}" x2="${o.l / 2}" y1="0" y2="0" stroke="var(--glass)" stroke-width="24" transform="${t}"/>`;
+    else if (o.k !== "opening") h += `<line x1="${-o.l / 2}" x2="${o.l / 2}" y1="${-o.d / 2}" y2="${-o.d / 2}" stroke="var(--wall)" stroke-width="10" transform="${t}"/>`;
+  }
+  if (S.names) for (const r of p.rooms) {
+    const [cx, cy, a] = centroid(r.p); if (a < 1.2e6) continue;
+    const n = r.n.split(/[:(]/)[0].trim().slice(0, 26);
+    h += `<text class="room-l" x="${cx}" y="${-cy}" style="font-size:${a < 4e6 ? 150 : 210}px">${esc(n)}</text>`;
+  }
+  const [x0, y0, x1, y1] = p.bounds, mx = (x0 + x1) / 2;
+  h += `<text class="room-l" x="${mx}" y="${-y1 - 260}">↑ garden</text><text class="room-l" x="${mx}" y="${-y0 + 420}">↓ street</text>`;
+  h += `<g transform="translate(${x0},${-y0 + 650})"><rect width="1000" height="50" fill="var(--wall)"/><rect x="1000" width="1000" height="50" fill="none" stroke="var(--wall)" stroke-width="10"/><text class="room-l" x="1000" y="190" style="font-size:110px">0 — 1 — 2 m</text></g>`;
+  gPlan.innerHTML = h;
+  S.snapPts = p.walls.flatMap((w) => w.p);
+}
+
+/* ---------- view ---------- */
+function setVB() { const v = S.vb; svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`); }
+function fit() {
+  const [x0, y0, x1, y1] = plan().bounds, pad = 900, b = svg.getBoundingClientRect();
+  let w = x1 - x0 + pad * 2, h = y1 - y0 + pad * 2; const ar = b.width / Math.max(b.height, 1);
+  if (w / h < ar) w = h * ar; else h = w / ar;
+  S.vb = { x: (x0 + x1) / 2 - w / 2, y: -(y0 + y1) / 2 - h / 2, w, h }; setVB();
+}
+function zoomAt(f, cx, cy) { const v = S.vb; const nw = Math.min(Math.max(v.w * f, 1500), 60000); const k = nw / v.w; S.vb = { x: cx - (cx - v.x) * k, y: cy - (cy - v.y) * k, w: nw, h: v.h * k }; setVB(); }
+function svgPt(e) { const m = svg.getScreenCTM().inverse(); const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); return [q.x, q.y]; }
+const world = (e) => { const [x, y] = svgPt(e); return [x, -y]; };
+const tol = () => S.vb.w / 70;
+
+/* ---------- ink ---------- */
+const W = () => (S.thick ? 90 : 40);
+function el(tag, a) { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); return n; }
+function smooth(p) {
+  if (p.length < 3) return "M" + p.map(([x, y]) => `${x},${-y}`).join("L");
+  let d = `M${p[0][0]},${-p[0][1]}`;
+  for (let i = 1; i < p.length - 1; i++) { const mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; d += `Q${p[i][0]},${-p[i][1]} ${mx},${-my}`; }
+  const l = p[p.length - 1]; return d + `L${l[0]},${-l[1]}`;
+}
+function strokeNode(s, live) {
+  const c = `var(--${s.c})`, g = el("g", {});
+  if (s.t === "pen") g.append(el("path", { d: smooth(s.p), fill: "none", stroke: c, "stroke-width": s.w, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: .9 }));
+  if (s.t === "line") {
+    const [[ax, ay], [bx, by]] = s.p;
+    g.append(el("line", { x1: ax, y1: -ay, x2: bx, y2: -by, stroke: c, "stroke-width": s.w, "stroke-linecap": "round" }));
+    const len = Math.hypot(bx - ax, by - ay);
+    if (len > 300) { const t = el("text", { x: (ax + bx) / 2, y: -(ay + by) / 2 - 90, class: "dim", fill: c }); t.textContent = "≈ " + fmtM(len); g.append(t); }
+  }
+  if (s.t === "rect") {
+    const [[ax, ay], [bx, by]] = s.p, w = Math.abs(bx - ax), h = Math.abs(by - ay);
+    g.append(el("rect", { x: Math.min(ax, bx), y: -Math.max(ay, by), width: w, height: h, fill: c, "fill-opacity": .08, stroke: c, "stroke-width": s.w, "stroke-linejoin": "round" }));
+    if (w > 300 && h > 300) { const t = el("text", { x: (ax + bx) / 2, y: -(ay + by) / 2 + 80, class: "dim", fill: c }); t.textContent = `${(w / 1000).toFixed(2)} × ${(h / 1000).toFixed(2)}`; g.append(t); }
+  }
+  if (s.t === "text") { const t = el("text", { x: s.p[0][0], y: -s.p[0][1], class: "ink-t", fill: c, "font-size": s.w > 60 ? 330 : 240 }); t.textContent = s.s; g.append(t); }
+  if (live) g.setAttribute("opacity", .7);
+  return g;
+}
+function drawInk() {
+  gInk.replaceChildren(); const k = cur();
+  if (k) for (const s of k.strokes) gInk.append(strokeNode(s));
+  $("empty").hidden = !!(k && k.strokes.length);
+}
+
+/* ---------- sketches + saving ---------- */
+function newSketch(name) {
+  const p = plan(), id = p.id + "-" + Date.now().toString(36);
+  const n = sketchesOf(p.id).length + 1;
+  S.sk[id] = { id, plan: p.id, name: name || "Sketch " + n, note: "", strokes: [], created: Date.now(), updated: Date.now() };
+  S.sel[p.id] = id; markDirty(id); renderSide(); drawInk(); return S.sk[id];
+}
+function change(fn) {
+  const k = cur() || newSketch();
+  (S.undo[k.id] ||= []).push(JSON.stringify(k.strokes)); S.redo[k.id] = [];
+  fn(k); k.updated = Date.now(); markDirty(k.id); drawInk(); renderSide(true);
+}
+function undoRedo(from, to) {
+  const k = cur(); if (!k) return; const st = (from[k.id] ||= []); if (!st.length) return;
+  (to[k.id] ||= []).push(JSON.stringify(k.strokes)); k.strokes = JSON.parse(st.pop()); k.updated = Date.now(); markDirty(k.id); drawInk(); renderSide(true);
+}
+let saveT;
+function markDirty(id) { S.dirty.add(id); status("Unsaved…", "#d97706"); clearTimeout(saveT); saveT = setTimeout(flush, 700); }
+async function flush() {
+  if (S.saving) return; S.saving = true;
+  while (S.dirty.size) {
+    const id = [...S.dirty][0]; S.dirty.delete(id); const k = S.sk[id];
+    try {
+      if (S.db) {
+        status("Saving…", "#d97706");
+        if (k) { const body = JSON.stringify(k); if (body.length > 240000) { status("Sketch too large — start a new one", "#dc2626"); continue; } await S.db.collection("sketches").doc(id).set(JSON.parse(body)); }
+        else await S.db.collection("sketches").doc(id).delete();
+      }
+    } catch (e) { status(e.code === "quota_exceeded" ? "Storage full" : "Save failed — retrying", "#dc2626"); S.dirty.add(id); S.saving = false; setTimeout(flush, 3000); return; }
+  }
+  store.set("tirol-sketches", JSON.stringify(S.sk));
+  status(S.db ? "Saved" : "Saved on this device only", S.db ? "#16a34a" : "#d97706"); S.saving = false;
+}
+
+/* ---------- side panel + tabs ---------- */
+function renderTabs() {
+  $("tabs").replaceChildren(...S.plans.map((p, i) => {
+    const b = document.createElement("button"); b.setAttribute("aria-pressed", i === S.cur); b.textContent = p.label; b.title = p.title;
+    const n = sketchesOf(p.id).length; if (n) { const c = document.createElement("b"); c.textContent = n; b.append(c); }
+    b.onclick = () => { S.cur = i; savePrefs(); drawPlan(); fit(); drawInk(); renderTabs(); renderSide(); }; return b;
+  }));
+}
+function renderSide(light) {
+  const p = plan(), list = sketchesOf(p.id);
+  if (!S.sk[S.sel[p.id]]) S.sel[p.id] = list.at(-1)?.id;
+  $("ptitle").textContent = p.title;
+  $("list").replaceChildren(...list.map((k) => {
+    const d = document.createElement("div"); d.className = "sk"; d.tabIndex = 0; d.setAttribute("aria-current", k.id === S.sel[p.id]);
+    const t = document.createElement("div"); t.textContent = k.name; const sm = document.createElement("small");
+    sm.textContent = `${k.strokes.length} mark${k.strokes.length === 1 ? "" : "s"} · ${new Date(k.updated).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`;
+    t.append(sm); d.append(t);
+    d.onclick = d.onkeydown = (e) => { if (e.type === "keydown" && e.key !== "Enter") return; S.sel[p.id] = k.id; drawInk(); renderSide(); };
+    return d;
+  }));
+  if (!list.length) { const e = document.createElement("p"); e.className = "hint"; e.textContent = "No sketches on this plan yet."; $("list").append(e); }
+  const k = cur(); $("edit").hidden = !k;
+  if (k && !light) { $("name").value = k.name; $("note").value = k.note || ""; delArm = false; $("del").textContent = "Delete sketch"; }
+  if (!light) renderTabs();
+}
+$("new").onclick = () => { newSketch(); $("name").focus(); $("name").select(); };
+$("name").oninput = (e) => { const k = cur(); if (!k) return; k.name = e.target.value.trim() || "Untitled"; k.updated = Date.now(); markDirty(k.id); renderSide(true); };
+$("note").oninput = (e) => { const k = cur(); if (!k) return; k.note = e.target.value; k.updated = Date.now(); markDirty(k.id); };
+let delArm = false;
+$("del").onclick = () => {
+  const k = cur(); if (!k) return;
+  if (!delArm) { delArm = true; $("del").textContent = "Tap again to delete"; setTimeout(() => { delArm = false; $("del").textContent = "Delete sketch"; }, 3000); return; }
+  delete S.sk[k.id]; S.sel[plan().id] = undefined; markDirty(k.id); drawInk(); renderSide();
+};
+$("clear").onclick = () => { const k = cur(); if (k && k.strokes.length) change((k) => { k.strokes = []; }); };
+$("copy").onclick = async () => {
+  const k = cur(); if (!k) return;
+  try { await navigator.clipboard.writeText(JSON.stringify({ ...k, frame: "plan mm: origin front-left inner corner of living room, +x party wall, +y garden" }, null, 1)); $("copy").textContent = "Copied"; }
+  catch { $("copy").textContent = "Copy blocked"; }
+  setTimeout(() => ($("copy").textContent = "Copy as JSON"), 1800);
+};
+
+/* ---------- tools ---------- */
+function setTool(t) { S.tool = t; svg.classList.toggle("pan", t === "pan"); for (const b of document.querySelectorAll("[data-tool]")) b.setAttribute("aria-pressed", b.dataset.tool === t); savePrefs(); }
+function setColor(c) { S.color = c; for (const b of document.querySelectorAll("[data-color]")) b.setAttribute("aria-pressed", b.dataset.color === c); savePrefs(); }
+for (const b of document.querySelectorAll("[data-tool]")) b.onclick = () => setTool(b.dataset.tool);
+for (const b of document.querySelectorAll("[data-color]")) b.onclick = () => setColor(b.dataset.color);
+$("thick").onclick = () => { S.thick = !S.thick; $("thick").textContent = S.thick ? "thick" : "thin"; savePrefs(); };
+$("undo").onclick = () => undoRedo(S.undo, S.redo); $("redo").onclick = () => undoRedo(S.redo, S.undo);
+const tog = (id, key, after) => { $(id).onclick = () => { S[key] = !S[key]; $(id).setAttribute("aria-pressed", S[key]); after && after(); }; };
+tog("tItems", "items", drawPlan); tog("tNames", "names", drawPlan); tog("tSnap", "snap"); $("fit").onclick = fit;
+
+function snapPt(p, from) {
+  if (!S.snap) return [r5(p[0]), r5(p[1])];
+  let best = null, bd = tol() * 0.6;
+  const k = cur(); const extra = k ? k.strokes.filter((s) => s.t === "line" || s.t === "rect").flatMap((s) => s.p) : [];
+  for (const q of S.snapPts.concat(extra)) { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; best = q; } }
+  if (best) return [best[0], best[1]];
+  if (from) { const dx = p[0] - from[0], dy = p[1] - from[1], L = Math.hypot(dx, dy), a = Math.round(Math.atan2(dy, dx) / (Math.PI / 12)) * (Math.PI / 12); return [r5(from[0] + L * Math.cos(a)), r5(from[1] + L * Math.sin(a))]; }
+  return [r5(p[0]), r5(p[1])];
+}
+function segDist(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy; let t = L ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
+function hit(s, p) {
+  if (s.t === "text") { const [x, y] = s.p[0], w = s.s.length * 130; return p[0] > x - 100 && p[0] < x + w && p[1] > y - 100 && p[1] < y + 330; }
+  let q = s.p; if (s.t === "rect") { const [[ax, ay], [bx, by]] = s.p; q = [[ax, ay], [bx, ay], [bx, by], [ax, by], [ax, ay]]; }
+  if (q.length === 1) return Math.hypot(q[0][0] - p[0], q[0][1] - p[1]) < tol();
+  for (let i = 0; i < q.length - 1; i++) if (segDist(p, q[i], q[i + 1]) < tol()) return true; return false;
+}
+function eraseAt(p) { const k = cur(); if (!k) return; const i = k.strokes.findLastIndex((s) => hit(s, p)); if (i >= 0) change((k) => k.strokes.splice(i, 1)); }
+
+const ptr = new Map(); let act = null, space = false, pinch = null;
+svg.addEventListener("pointerdown", (e) => {
+  svg.setPointerCapture(e.pointerId); ptr.set(e.pointerId, e);
+  if (ptr.size === 2) { gLive.replaceChildren(); act = null; const [a, b] = [...ptr.values()]; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), m: svgPt({ clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 }) }; return; }
+  const p = world(e);
+  if (S.tool === "pan" || space || e.button === 1) { act = { t: "pan", s: svgPt(e) }; return; }
+  if (e.button !== 0) return;
+  if (S.tool === "erase") { act = { t: "erase" }; eraseAt(p); return; }
+  if (S.tool === "text") return;
+  const a = S.tool === "pen" ? [r5(p[0]), r5(p[1])] : snapPt(p);
+  act = { t: S.tool, s: { t: S.tool, c: S.color, w: W(), p: S.tool === "pen" ? [a] : [a, a] } };
+});
+svg.addEventListener("pointermove", (e) => {
+  const p = world(e);
+  $("readout").innerHTML = `x <strong>${Math.round(p[0])}</strong> · y <strong>${Math.round(p[1])}</strong> mm`;
+  if (ptr.has(e.pointerId)) ptr.set(e.pointerId, e);
+  if (pinch && ptr.size === 2) {
+    const [a, b] = [...ptr.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    zoomAt(pinch.d / d, pinch.m[0], pinch.m[1]); pinch.d = d;
+    const m = svgPt({ clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 }); S.vb.x += pinch.m[0] - m[0]; S.vb.y += pinch.m[1] - m[1]; setVB(); return;
+  }
+  if (!act) return;
+  if (act.t === "pan") { const q = svgPt(e); S.vb.x += act.s[0] - q[0]; S.vb.y += act.s[1] - q[1]; setVB(); return; }
+  if (act.t === "erase") { eraseAt(p); return; }
+  const s = act.s;
+  if (s.t === "pen") { const l = s.p.at(-1); if (Math.hypot(p[0] - l[0], p[1] - l[1]) > S.vb.w / 500) s.p.push([r5(p[0]), r5(p[1])]); }
+  else { s.p[1] = snapPt(p, s.t === "line" ? s.p[0] : null); const [[ax, ay], [bx, by]] = s.p;
+    $("readout").innerHTML = s.t === "line" ? `length <strong>≈ ${fmtM(Math.hypot(bx - ax, by - ay))}</strong>` : `<strong>≈ ${fmtM(bx - ax)} × ${fmtM(by - ay)}</strong>`; }
+  gLive.replaceChildren(strokeNode(s, true));
+});
+function end(e) {
+  ptr.delete(e.pointerId); if (ptr.size < 2) pinch = null;
+  if (S.tool === "text" && e.type === "pointerup" && !act && e.button === 0 && !space) openText(e);
+  if (!act) return; const a = act; act = null; gLive.replaceChildren();
+  if (e.type === "pointercancel" || !a.s) return;
+  const s = a.s; if (s.t !== "pen" && Math.hypot(s.p[1][0] - s.p[0][0], s.p[1][1] - s.p[0][1]) < 50) return;
+  change((k) => k.strokes.push(s));
+}
+svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+svg.addEventListener("wheel", (e) => { e.preventDefault(); const [x, y] = svgPt(e); if (e.ctrlKey || !e.shiftKey && Math.abs(e.deltaX) < 1) zoomAt(Math.exp(e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), x, y); else { const k = S.vb.w / svg.clientWidth; S.vb.x += e.deltaX * k; S.vb.y += e.deltaY * k; setVB(); } }, { passive: false });
+
+let txtAt = null;
+function openText(e) {
+  const b = $("board").getBoundingClientRect(), i = $("txt"); txtAt = world(e).map(r5);
+  i.style.left = Math.min(e.clientX - b.left, b.width - 180) + "px"; i.style.top = e.clientY - b.top - 20 + "px"; i.style.display = "block"; i.value = ""; setTimeout(() => i.focus(), 0);
+}
+$("txt").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { const v = e.target.value.trim(); if (v && txtAt) { const s = { t: "text", c: S.color, w: W(), p: [txtAt], s: v.slice(0, 120) }; change((k) => k.strokes.push(s)); } e.target.style.display = "none"; }
+  if (e.key === "Escape") e.target.style.display = "none"; e.stopPropagation();
+});
+$("txt").addEventListener("blur", (e) => (e.target.style.display = "none"));
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("input,textarea")) return;
+  const z = e.key.toLowerCase();
+  if ((e.metaKey || e.ctrlKey) && z === "z") { e.preventDefault(); e.shiftKey ? undoRedo(S.redo, S.undo) : undoRedo(S.undo, S.redo); return; }
+  if (e.metaKey || e.ctrlKey) return;
+  if (e.key === " ") { space = true; svg.classList.add("pan"); e.preventDefault(); }
+  const map = { p: "pen", l: "line", r: "rect", t: "text", e: "erase", h: "pan" }; if (map[z]) setTool(map[z]); if (z === "f") fit();
+});
+document.addEventListener("keyup", (e) => { if (e.key === " ") { space = false; svg.classList.toggle("pan", S.tool === "pan"); } });
+new ResizeObserver(() => S.vb && fit()).observe($("board"));
+
+/* ---------- boot ---------- */
+async function boot() {
+  try { const r = await fetch("plans.json"); S.plans = (await r.json()).plans; }
+  catch { status("Could not load plans.json", "#dc2626"); return; }
+  const i = S.plans.findIndex((p) => p.id === pref.plan); S.cur = i >= 0 ? i : 0;
+  try { Object.assign(S.sk, JSON.parse(store.get("tirol-sketches") || "{}")); } catch {}
+  setTool(S.tool); setColor(S.color); $("thick").textContent = S.thick ? "thick" : "thin";
+  drawPlan(); fit(); drawInk(); renderSide();
+  status("Connecting…", "#9ca3af");
+  const timer = setTimeout(() => !S.db && status("Saved on this device only", "#d97706"), 10000);
+  const db = window.claude?.use ? await window.claude.use("db").catch(() => null) : null;
+  if (!db) { clearTimeout(timer); status("Saved on this device only", "#d97706"); return; }
+  S.db = db; let first = true;
+  db.collection("sketches").onSnapshot((snap) => {
+    clearTimeout(timer);
+    if (first && !snap.metadata.fromCache) {
+      first = false; const remote = new Set(snap.docs.map((d) => d.id));
+      for (const id of Object.keys(S.sk)) if (!remote.has(id)) S.dirty.add(id); // push sketches drawn before connecting
+      if (S.dirty.size) flush();
+    }
+    for (const ch of snap.docChanges()) {
+      const id = ch.doc.id; if (S.dirty.has(id)) continue;
+      if (ch.type === "removed") delete S.sk[id];
+      else { const d = ch.doc.data(); if (d && Array.isArray(d.strokes)) S.sk[id] = { ...structuredClone(d), id }; }
+    }
+    drawInk(); renderSide(document.activeElement && document.activeElement.closest(".side")); if (!S.dirty.size && !S.saving) status("Saved", "#16a34a");
+  }, (err) => status(err.code === "revoked" ? "Read-only" : "Sync stopped — saved on this device", "#dc2626"));
+}
+boot();
+}
+</script>
+</body>
+</html>
