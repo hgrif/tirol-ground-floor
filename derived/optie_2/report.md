@@ -1,6 +1,6 @@
 # check-variant optie_2: OK
 
-**0 errors, 8 warnings, 24 info**
+**0 errors, 12 warnings, 24 info**
 
 ## Geometry validity
 
@@ -8,6 +8,9 @@
 
 ## Items in rooms
 
+- **warning**: S_cab_1 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_1, R_dining_o2`
+- **warning**: S_cab_2 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_2, R_dining_o2`
+- **warning**: S_cab_3 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_3, R_dining_o2`
 - **info**: K_island (kitchen_island) is built around W_rear_orig on purpose (0.157 m2 of wall inside it) `K_island, W_rear_orig`
 - **info**: S_cab_1 (wardrobe) is built around X_slant on purpose (0.030 m2 of wall inside it) `S_cab_1, X_slant`
 
@@ -19,6 +22,10 @@
 - **info**: front door -> garden door O_kitchen_doors: narrowest free width 1090 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
 - **info**: front door -> door O_toilet (wc/bathroom): narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_toilet`
+
+## Door swings
+
+- **warning**: door swings of O_stair_kast and O_hall_glass_door collide `O_stair_kast, O_hall_glass_door`
 
 ## Kitchen
 
@@ -61,7 +68,7 @@
 ## Metrics
 
 - Room area: 90.8 m2 (dining 33.0, hall 7.0, kitchen 16.9, living 19.2, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
-- Counts: items 20, walls_removed 4, walls_added 5, openings_removed 3, openings_added 4, openings_modified 0, rooms_removed 3, rooms_added 4
+- Counts: items 20, walls_removed 4, walls_added 5, openings_removed 3, openings_added 4, openings_modified 1, rooms_removed 3, rooms_added 4
 - Counter length: 4620 mm
 - Work triangle: sink-hob 2035 mm, hob-fridge 2277 mm, fridge-sink 1300 mm, sum 5612 mm
 
