@@ -879,7 +879,7 @@ def build(geo: dict, style: dict | None = None) -> dict:
         if styled
         else material("fixture_hatched", (0.62, 0.64, 0.68), roughness=0.9, hatch=True)
     )
-    stair_mat = smats["stair"] if styled else material("stair", (0.70, 0.62, 0.52), roughness=0.7)
+    stair_mat = smats["stair"] if styled else material("stair", (0.31, 0.16, 0.26), roughness=0.5)  # aubergine
     for f in geo["fixtures"]:
         kind = f["kind"].lower()
         if "stair" in kind:

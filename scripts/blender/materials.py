@@ -329,7 +329,7 @@ def build_style_palette(style: dict) -> dict[str, bpy.types.Material]:
         "dining_wood": {"color": "#C29B6C", "pattern": "oak_plank", "roughness": 0.48},
         "dining_chairs": {"color": "#3C3A37", "pattern": "solid", "roughness": 0.60},
         "rug": {"color": "#EAE2D3", "pattern": "boucle", "roughness": 0.96},
-        "stair": {"color": "#BC9668", "pattern": "oak_plank", "roughness": 0.50},
+        "stair": {"color": "#4F2A43", "pattern": "solid", "roughness": 0.42},
         "storage_fronts": {"color": "#E8E2D7", "pattern": "solid", "roughness": 0.55},
         "accent_primary": {"color": "#C86D51", "pattern": "boucle", "roughness": 0.85},
         "accent_secondary": {"color": "#D9A441", "pattern": "solid", "roughness": 0.78},
