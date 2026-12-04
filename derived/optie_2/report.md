@@ -1,6 +1,6 @@
 # check-variant optie_2: OK
 
-**0 errors, 8 warnings, 23 info**
+**0 errors, 8 warnings, 24 info**
 
 ## Geometry validity
 
@@ -22,6 +22,7 @@
 
 ## Kitchen
 
+- **info**: kitchen programme complete: sink K_run_sink, hob K_island, dishwasher K_run_sink, fridge K_tall, freezer K_run_stair, oven K_tall, oven_compact K_tall
 - **info**: work triangle OK: sink-hob 2035, hob-fridge 2277, fridge-sink 1300, sum 5612 mm `K_run_sink, K_island, K_tall`
 - **info**: K_island <-> K_run_sink: 1210 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_run_sink`
 - **info**: K_island <-> K_tall: 1210 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_tall`

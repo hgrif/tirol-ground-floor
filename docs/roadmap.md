@@ -73,6 +73,7 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
 - Discussion sheets (2026-12-03): sketch next to the top-down render with matching numbered markers and a legend, per variant
   incl. option IV: `docs/figures/variant_discussion/<name>.png`, markers in `markers.json`, build with
   `uv run python scripts/variant_discussion.py`.
+- Kitchen appliance programme (owner 2026-12-04, all options): large fridge + large freezer each in a tall unit, dishwasher, 2 ovens (60 cm + 45 cm compact combi-microwave), induction hob, sink. New feature roles `freezer`, `oven_compact`; `check_kitchen` errors if one is missing and warns if fridge/freezer is not in a tall unit. I: freezer | oven+compact | fridge | larder on the slant, dishwasher in the island. II: freezer in the stair unit, compact oven stacked over the oven. III: tall block 1200 (fridge + freezer, touches the nook sofa's legroom by ~190), compact oven under the worktop beside the oven. IV: tall block 1800 (ovens, freezer, fridge), run shifted 600 and 3400 long (hob, sink, dishwasher past the island).
 - Then: one variant per sketch (intent from the sketch, dimensions from `plan.json`), 2–3 alternatives, compare.
 - Open design questions: kitchen position; keep/move the WC + shaft;
   what to do with the storage and the cupboard; lichtstraat.
