@@ -2677,6 +2677,10 @@
    "feature_offsets": []
   }
  ],
+ "levels": {
+  "ground_floor_finish": 0,
+  "first_floor_finish": 2700
+ },
  "removed_walls": [
   {
    "id": "W_entree",

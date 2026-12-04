@@ -495,6 +495,14 @@
    "note": "OPEN (§6.2): the rectangle with a small shape against the front facade, read neutrally as a desk + chair under the front window (front room = study / flex-TV room)."
   },
   {
+   "id": "S_desk_chair",
+   "type": "desk_chair",
+   "x": 1000,
+   "y": 1030.0,
+   "rotation": 0,
+   "note": "Desk chair as a separate item (library desk_chair, 2026-12-04: the desk no longer draws an implicit chair), facing the desk."
+  },
+  {
    "id": "P_cabinets",
    "type": "wardrobe",
    "x": 5970,

@@ -2121,7 +2121,7 @@
   {
    "id": "S_desk",
    "type": "desk",
-   "name": "Desk + chair zone",
+   "name": "Desk (chair zone in front)",
    "category": "study",
    "polygon": [
     [
@@ -2150,6 +2150,41 @@
    "d": 700,
    "z0": 0,
    "h": 750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "S_desk_chair",
+   "type": "desk_chair",
+   "name": "Desk chair (swivel, on castors)",
+   "category": "study",
+   "polygon": [
+    [
+     1300.0,
+     730.0
+    ],
+    [
+     1300.0,
+     1330.0
+    ],
+    [
+     700.0,
+     1330.0
+    ],
+    [
+     700.0,
+     730.0
+    ]
+   ],
+   "center": [
+    1000.0,
+    1030.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 600,
+   "d": 600,
+   "z0": 0,
+   "h": 1000,
    "features": {},
    "feature_offsets": []
   },
@@ -2470,6 +2505,10 @@
    "feature_offsets": []
   }
  ],
+ "levels": {
+  "ground_floor_finish": 0,
+  "first_floor_finish": 2700
+ },
  "removed_walls": [
   {
    "id": "X_berging_kitchen",

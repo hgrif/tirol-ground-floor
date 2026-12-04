@@ -285,6 +285,9 @@ def _draw_items(ax, items: list[PlacedItem], mmpt: float) -> None:
         fx, fy = it.front_direction()
         px, py = -fy, fx
         mx, my = it.spec.x + fx * it.d / 2, it.spec.y + fy * it.d / 2
+        if it.lib.l_leg:  # L: tick on the inner edge of the main run
+            leg = min(it.lib.l_leg, it.w, it.d)
+            mx, my = it.local_to_world(-leg / 2, it.d / 2 - leg)
         s = min(140.0, 0.2 * it.w, 0.4 * it.d)
         tri = [(mx + px * s, my + py * s), (mx - px * s, my - py * s), (mx + fx * s * 1.1, my + fy * s * 1.1)]
         ax.add_patch(MplPolygon(tri, closed=True, fc="#1f2937", ec="none", zorder=9))
@@ -298,6 +301,13 @@ def _draw_items(ax, items: list[PlacedItem], mmpt: float) -> None:
         dims = f"{it.w / 10:.0f}×{it.d / 10:.0f}"
         long_, short = max(it.w, it.d), min(it.w, it.d)
         rot = it.spec.rotation if it.w >= it.d else it.spec.rotation + 90
+        lx, ly = it.spec.x, it.spec.y
+        if it.lib.l_leg:  # L: label in the longer leg, not in the free inner corner
+            leg = min(it.lib.l_leg, it.w, it.d)
+            short = leg
+            lx, ly = (
+                it.local_to_world(0, it.d / 2 - leg / 2) if it.w >= it.d else it.local_to_world(it.w / 2 - leg / 2, 0)
+            )
         nchars = max(len(name), len(dims))
         fs = min(7.0, 0.85 * long_ / (nchars * 0.55 * mmpt), 0.8 * short / (2 * 1.25 * mmpt))
         if fs < 3.8:  # does not fit: one line, allow up to the long side
@@ -305,7 +315,7 @@ def _draw_items(ax, items: list[PlacedItem], mmpt: float) -> None:
             fs = max(3.8, min(6.0, 0.85 * long_ / (len(txt) * 0.55 * mmpt)))
         else:
             txt = f"{name}\n{dims}"
-        ax.text(it.spec.x, it.spec.y, txt, fontsize=fs, ha="center", va="center", rotation=_upright(rot), zorder=10,
+        ax.text(lx, ly, txt, fontsize=fs, ha="center", va="center", rotation=_upright(rot), zorder=10,
                 color="#111827", linespacing=1.1, rotation_mode="anchor")  # fmt: skip
 
 

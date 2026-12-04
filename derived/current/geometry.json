@@ -1663,5 +1663,9 @@
    "features": {},
    "feature_offsets": []
   }
- ]
+ ],
+ "levels": {
+  "ground_floor_finish": 0,
+  "first_floor_finish": 2700
+ }
 }

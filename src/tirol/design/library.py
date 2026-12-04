@@ -40,6 +40,7 @@ class LibraryItem:
     role: str | None = None  # sink | hob | fridge | oven | dishwasher  (work triangle) for single units
     counter: bool = False  # part of a counter run (worktop)
     soft: bool = False  # may stand inside another item's clearance zone (rug, coffee table, chairs, stool)
+    l_leg: float | None = None  # L-shaped footprint: depth of both legs (main run at the back, return at local +x)
     note: str = ""
 
 
@@ -96,6 +97,11 @@ _ITEMS = [
     _i("sofa_3", "Sofa, 3 seats", "living", 2300, 950, 800, clearance={"front": 450}),
     _i("sofa_corner", "Corner sofa (bounding box)", "living", 2800, 1700, 800, clearance={"front": 450},
        note="L-shape drawn as its bounding box; place the chaise towards local +x."),
+    _i("sofa_l", "L-shaped corner sofa (one piece)", "living", 2800, 2200, 800, clearance={"front": 450},
+       resizable=True, min_w=1600, max_w=3800, l_leg=950,
+       note="True L footprint: main run (w) with its back at local +y, return leg (d) with its back at local +x; "
+            "both legs 950 deep (as sofa_2/3). Front clearance runs along both inner edges. For the mirrored L, "
+            "turn it (rotation) and swap w/d."),
     _i("armchair", "Armchair", "living", 850, 850, 900, clearance={"front": 450}),
     _i("coffee_table", "Coffee table", "living", 1200, 600, 420, soft=True),
     _i("tv_unit", "TV / media unit", "living", 1800, 420, 500, clearance={"front": 600}),
@@ -111,7 +117,10 @@ _ITEMS = [
        min_w=400, max_w=2000, note="Wall-hung art frame; does not block floor."),
     _i("stove", "Wood/pellet stove (if any)", "living", 600, 500, 1100, clearance={"front": 800}),
     # --- study / bedroom (ground-floor flexibility, e.g. future bedroom) ---------------------------------------
-    _i("desk", "Desk + chair zone", "study", 1400, 700, 750, clearance={"front": 900}),
+    _i("desk", "Desk (chair zone in front)", "study", 1400, 700, 750, clearance={"front": 900},
+       note="The chair is a separate item (desk_chair) placed in the front clearance."),
+    _i("desk_chair", "Desk chair (swivel, on castors)", "study", 600, 600, 1000, soft=True,
+       note="Footprint = 5-star base (~D60). Front (local -y) = the side the sitter faces, i.e. towards the desk."),
     _i("bed_double", "Double bed 160x200", "bedroom", 1600, 2000, 500,
        clearance={"front": 600, "left": 600, "right": 600}, note="Front = foot end."),
     # --- storage ----------------------------------------------------------------------------------------------
