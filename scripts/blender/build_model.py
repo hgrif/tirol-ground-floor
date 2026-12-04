@@ -1527,6 +1527,8 @@ def _setup_styled_lighting(cols, geo: dict, style: dict, lighting_override: str 
         ("Area_kitchen_strip", (1.6, 9.7, 2.28), 3.4, 1.6, 40.0),
         ("Area_dining_bay", (-1.8, 12.2, 2.28), 2.4, 2.2, 30.0),
         ("Area_storage", (-1.2, 5.0, 2.25), 1.2, 2.0, 18.0),
+        ("Area_hall", (4.55, 1.45, 2.38), 0.9, 1.8, 9.0),
+        ("Area_toilet", (3.35, 0.47, 2.38), 0.6, 0.5, 4.5),
     ]
     for name, loc, sx, sy, energy in area_specs:
         la = bpy.data.lights.new(name, "AREA")
@@ -1590,7 +1592,7 @@ def setup_scene(
         sun_ob.rotation_euler = Euler((math.radians(40), math.radians(15), math.radians(-35)))
         cols["Lights"].objects.link(sun_ob)
         # soft interior fill so rooms are not black in the perspective views
-        for i, (lx, ly) in enumerate([(2.6, 2.5), (2.6, 6.5), (1.5, 11.0), (-1.2, 5.0)]):
+        for i, (lx, ly) in enumerate([(2.6, 2.5), (2.6, 6.5), (1.5, 11.0), (-1.2, 5.0), (4.55, 1.45), (3.35, 0.47)]):
             pl = bpy.data.lights.new(f"Fill{i}", "POINT")
             pl.energy = 60
             pl.shadow_soft_size = 1.0
@@ -1628,13 +1630,16 @@ def setup_scene(
             if isinstance(loc, (list, tuple)) and isinstance(tgt, (list, tuple)) and len(loc) >= 2 and len(tgt) >= 2:
                 loc3 = (*loc, 1550.0)[:3]
                 tgt3 = (*tgt, 1050.0)[:3]
-                cams[f"eye/{cname}"] = add_camera(
+                cam_ob = add_camera(
                     f"Cam_eye_{cname}",
                     cols["Cameras"],
                     tuple(c * MM for c in loc3),
                     target=tuple(c * MM for c in tgt3),
                     lens=float(cspec.get("lens", 20.0)),
                 )
+                if cspec.get("orientation") == "portrait":
+                    cam_ob["orientation"] = "portrait"
+                cams[f"eye/{cname}"] = cam_ob
     else:
         cams = base_cameras(cols, cx, cy, w, d, miny)
     cams.update(orbit_cameras(cols, bounds, angles))
@@ -1909,6 +1914,8 @@ def render_conditioning_passes(
         pdir = passes_dir / cam_name
         pdir.mkdir(parents=True, exist_ok=True)
         s.camera = cams[key]
+        prx, pry = (res[1], res[0]) if cams[key].get("orientation") == "portrait" else res
+        s.render.resolution_x, s.render.resolution_y = prx, pry
         tp = time.monotonic()
 
         # 1. Clay pass
@@ -2004,7 +2011,17 @@ def render_all(
         if styled and named_eyes:
             shots = [
                 ("birdseye", birdseye_res, "WallsCutaway", False, None, False),
-                *[(k, eye_res, "Walls", True, None, True) for k in named_eyes],
+                *[
+                    (
+                        k,
+                        (eye_res[1], eye_res[0]) if cams[k].get("orientation") == "portrait" else eye_res,
+                        "Walls",
+                        True,
+                        None,
+                        True,
+                    )
+                    for k in named_eyes
+                ],
             ]
         else:
             shots = [
