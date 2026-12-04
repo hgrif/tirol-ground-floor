@@ -33,7 +33,8 @@
   "Open question 4: storage — what happens at its front (side-path door kept?) and towards the kitchen (door kept, or partition partly opened as the dotted line may suggest)?",
   "Open question 5: hall — is the hall wall (x ≈ 3000) kept, replaced by a sliding door, or opened?",
   "Ground-floor bathroom dropped (owner, 2026-12-03).",
-  "Owner 2026-12-04 (sketch pad): the plant box in the dining bay (V_plant_bay) is removed; a desk chair (S_desk_chair, library desk_chair) is placed at the desk; the glass door gets a glass transom so the glass wall closes above the door up to the ceiling, and the front door is drawn as a real door (frame + closed leaf) in every variant (Blender builder)."
+  "Owner 2026-12-04 (sketch pad): the plant box in the dining bay (V_plant_bay) is removed; a desk chair (S_desk_chair, library desk_chair) is placed at the desk; the glass door gets a glass transom so the glass wall closes above the door up to the ceiling, and the front door is drawn as a real door (frame + closed leaf) in every variant (Blender builder).",
+  "Shed cabinets (owner 2026-12-04): fronts flush with the alcove opening line x 5405 (recessed in the alcove, not free-standing); tops at 1920 = 2120 ceiling - ~200 mm horizontal beam/bulkhead above the run along x 5180..5405 (the steel beam along the removed X_right line, see structural_notes). The variant format has no overhead-fixture element, so the beam is not modelled; engineer to size it."
  ],
  "structural_notes": [
   "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230, lintels): no structural work there.",
@@ -560,33 +561,33 @@
   {
    "id": "P_cab_tall",
    "type": "kitchen_run_tall",
-   "x": 5840.0,
+   "x": 5715.0,
    "y": 9120.0,
    "rotation": 270,
    "w": 600,
-   "h": 2000,
+   "h": 1920,
    "features": [],
-   "note": "600 mm tall pantry unit along the insulated east shed wall (x 5530..6150, y 8820..9420; 10 mm off W_shed_insul at x 6160), h 2000 under the 2120 ceiling."
+   "note": "Owner 2026-12-04: 600 wide x 620 deep tall pantry unit set into the insulated alcove, front flush with the alcove opening line x 5405, x 5405..6025, y 8820..9420; ~135 mm dead space behind it to the insulation face (x 6160). h 1920 = 2120 shed ceiling - 200 mm beam/bulkhead above the run."
   },
   {
    "id": "P_cab_niche",
    "type": "kitchen_run",
-   "x": 5840.0,
+   "x": 5715.0,
    "y": 10020.0,
    "rotation": 270,
    "w": 1200,
    "features": [],
-   "note": "1200 mm coffee/appliance niche base run along the insulated east shed wall (x 5530..6150, y 9420..10620; 10 mm off W_shed_insul at x 6160), clear of W_shed_pillar at y 10820. Eliminates the former blind-corner L clash."
+   "note": "Owner 2026-12-04: 1200 mm coffee/appliance niche base run (620 deep), front flush with x 5405 (x 5405..6025, y 9420..10620), ~135 mm dead space behind to the insulation (x 6160); clear of W_shed_pillar at y 10820."
   },
   {
    "id": "P_cab_wall",
    "type": "wall_cabinets",
-   "x": 5965.0,
+   "x": 5590.0,
    "y": 10020.0,
    "rotation": 270,
    "w": 1200,
-   "h": 550,
-   "note": "1200 mm wall cabinets above the coffee/appliance niche (x 5780..6150, y 9420..10620, z 1450..2000, flush with P_cab_tall at 2000 under the 2120 ceiling)."
+   "h": 470,
+   "note": "1200 mm wall cabinets (370 deep) above the niche, front flush with x 5405 (x 5405..5775, y 9420..10620), z 1450..1920 (h 470), same top line as P_cab_tall: ceiling 2120 - 200 mm beam."
   },
   {
    "id": "D_table",
