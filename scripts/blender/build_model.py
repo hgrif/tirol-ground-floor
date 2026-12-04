@@ -39,6 +39,7 @@ import furniture as styled_furniture
 import materials as styled_materials
 
 MM = 0.001  # mm -> m
+SLAT_W, SLAT_PITCH = 30, 130  # slat_screen fins (mm): owner 2026-12-04 "open it up"
 
 WALL_COLOURS = {  # by wall "type" in geometry.json; original house = cool greys, extension = warm
     "exterior_cavity": (0.62, 0.64, 0.68),
@@ -1021,8 +1022,8 @@ def _desk_chair(f: ItemFrame, seat_mat, metal) -> None:
 
 def _slats(f, it: dict, mat) -> None:
     """Vertical fins across the item's width (local x), full depth and height, evenly spaced, end fins flush."""
-    sw = it.get("slat_w", 40) * MM
-    pitch = it.get("slat_pitch", 100) * MM
+    sw = SLAT_W * MM
+    pitch = SLAT_PITCH * MM
     n = max(2, round((f.w - sw) / pitch) + 1)
     step = (f.w - sw) / (n - 1)
     for k in range(n):
