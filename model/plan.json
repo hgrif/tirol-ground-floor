@@ -858,7 +858,13 @@
    ],
    "height": 2100,
    "sill": 0,
-   "confidence": "estimate"
+   "confidence": "estimate",
+   "swing": {
+    "into": "right",
+    "hinge": "end"
+   },
+   "leaf": "closed",
+   "note": "Meterkast door to the hall, drawn closed (solid leaf) in the 3D model. Width/hinge side not measured (estimate): opens into the hall, hinges on the hall-wall side."
   }
  ],
  "rooms": [
@@ -1191,6 +1197,26 @@
    },
    "source": "site: M08 2026-12-03",
    "confidence_before_site": "funda_indicative"
+  }
+ ],
+ "items": [
+  {
+   "id": "I_wc_toilet",
+   "type": "toilet_floor",
+   "x": 2983,
+   "y": 470,
+   "rotation": 90,
+   "room": "R_toilet",
+   "note": "Existing floor-standing toilet with cistern, placed sideways against the WC side wall towards the living room, facing the hall door (1985 p16; owner 2026-12-02: 'toilet sideways'). Exact position not measured (estimate)."
+  },
+  {
+   "id": "I_wc_fontein",
+   "type": "hand_basin",
+   "x": 3550,
+   "y": 125,
+   "rotation": 180,
+   "room": "R_toilet",
+   "note": "Fontein (hand basin with tap), TO 6.02/6.04 p26-27; Keuring: 'toilet with sink'. Placed against the front-facade wall between the toilet and the door (estimate, not measured)."
   }
  ],
  "roof_features": [

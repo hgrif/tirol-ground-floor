@@ -58,6 +58,27 @@
    "type": "partition",
    "load_bearing": false,
    "source": "variant: owner 2026-12-03 (artifact comment): the sketch's line A is not the 1985 rear wall but an indicative line from the shrunk storage to the end of the stair"
+  },
+  {
+   "id": "W_wc_koof",
+   "name": "WC koof (voorzetwand) around a Geberit Duofix UP320 frame",
+   "path": [
+    [
+     2643,
+     0
+    ],
+    [
+     2643,
+     940
+    ]
+   ],
+   "thickness": 150,
+   "grow": "right",
+   "height": 1200,
+   "type": "partition",
+   "load_bearing": false,
+   "confidence": "design",
+   "source": "Owner 2026-12-04: wall-hung toilet on a koof. Duofix UP320 frame 112 mm + 2x12.5 mm board + tiles ≈ 150 mm deep, ≈1.2 m high (frame 1120 mm). Against the WC side wall towards the living room, full WC width."
   }
  ],
  "openings_remove": [
@@ -309,9 +330,43 @@
      10970
     ]
    ]
+  },
+  {
+   "id": "R_toilet",
+   "polygon": [
+    [
+     2793,
+     0
+    ],
+    [
+     3913,
+     0
+    ],
+    [
+     3913,
+     940
+    ],
+    [
+     2793,
+     940
+    ]
+   ],
+   "note": "Floor area in front of the koof (W_wc_koof, 150 mm): 1.12 × 0.94 m; full 1.27 m above 1.2 m."
   }
  ],
+ "items_remove": [
+  "I_wc_toilet"
+ ],
  "items": [
+  {
+   "id": "I_wc_toilet_new",
+   "type": "toilet_bowl_wall_hung",
+   "x": 3038,
+   "y": 470,
+   "rotation": 90,
+   "room": "R_toilet",
+   "note": "Wall-hung compact bowl on the koof (W_wc_koof), sideways as now, facing the hall door; replaces the floor-standing I_wc_toilet. Free space in front ≈ 630 mm."
+  },
   {
    "id": "K_tall",
    "type": "kitchen_run_tall",

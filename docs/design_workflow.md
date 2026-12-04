@@ -88,6 +88,12 @@ variant.
 }
 ```
 
+Existing loose fittings live in the base `plan.json` under `"items"` (same format as variant items; currently the
+WC toilet `I_wc_toilet` and fontein `I_wc_fontein`). Every variant inherits them; drop one with
+`"items_remove": ["I_wc_fontein"]` and place its replacement in `"items"`. An opening may carry `"leaf": "closed"`
+to draw a shut door leaf in 3D (used for the meterkast door `O_meterkast`). All variants replace the floor-standing
+toilet by a wall-hung bowl (`toilet_bowl_wall_hung`) on a koof modelled as a 1.2 m high wall (`W_wc_koof`).
+
 `"$schema"` is accepted (editor completion against `model/variants/variant.schema.json`, regenerate with
 `uv run tirol variant-schema`). Do not leave a non-variant JSON file in `model/variants/`: the tests load every
 `*.json` there except `*.schema.json`.

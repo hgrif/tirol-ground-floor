@@ -778,6 +778,10 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         for sx in (-w / 2 + 0.08, w / 2 - 0.08):
             f.box(sx, 0, 0.0, 0.045, d - 0.06, h - 0.045, wood)
 
+    elif t == "toilet_bowl_wall_hung":  # bowl only; the koof behind it is a wall (flush plate on its face)
+        f.cyl(0, 0, 0.22, w, d, 0.20, mats["ceramic_white"], segments=24)
+        f.box(0, d / 2 + 0.004, 0.95, 0.25, 0.008, 0.17, mats["metal_hardware"])
+
     elif t in ("toilet_wall_hung", "toilet_floor"):
         f.box(0, d / 2 - 0.08, 0.0, w, 0.16, 1.10, mats["walls"])
         f.cyl(0, -0.06, 0.22, w * 0.85, d * 0.72, 0.20, mats["ceramic_white"], segments=24)

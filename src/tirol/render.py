@@ -58,6 +58,16 @@ def render(plan: Plan, out=None, title="Tirol 104 — ground floor (current situ
         pts = [(cx + ca * u - sa * v, cy + sa * u + ca * v) for u, v in [(-hl, -hd), (hl, -hd), (hl, hd), (-hl, hd)]]
         colour = {"window": "#93c5fd", "door": "#fde68a", "door_pair": "#fde68a"}.get(b["kind"], "#ffffff")
         ax.add_patch(MplPolygon(pts, closed=True, fc=colour, ec="#1e3a8a" if b["kind"] == "window" else "none", lw=0.4))
+        if b.get("swing"):
+            from tirol.design.render_plan import _draw_swing
+
+            _draw_swing(ax, b, plan.wall(next(o["wall"] for o in plan.openings if o["id"] == b["id"])), b["swing"],
+                        "#92400e")  # fmt: skip
+    if plan.items:  # existing fittings (toilet, hand basin)
+        from tirol.design.apply import base_items
+
+        for it in base_items(plan):
+            ax.add_patch(MplPolygon(list(it.footprint.exterior.coords), closed=True, fc="white", ec="#374151", lw=0.6))
 
     for f in plan.roof_features:
         if "polygon" in f:

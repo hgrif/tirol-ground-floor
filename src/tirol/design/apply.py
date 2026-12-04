@@ -153,6 +153,44 @@ def _room_of(pt: ShpPoint, plan: Plan) -> str | None:
     return None
 
 
+def place_items(specs: list[ItemSpec], plan: Plan) -> list[PlacedItem]:
+    out = []
+    for spec in specs:
+        lib = get(spec.type)
+        w, d, h, body, clear = item_geometry(spec, lib)
+        room = spec.room or _room_of(ShpPoint(spec.x, spec.y), plan)
+        out.append(PlacedItem(spec, lib, w, d, h, body, clear, room))
+    return out
+
+
+def base_items(plan: Plan) -> list[PlacedItem]:
+    """The plan's own existing fittings (plan.json "items"), placed like variant items."""
+    return place_items([ItemSpec.model_validate(i) for i in plan.items], plan)
+
+
+def items_geometry(items: list[PlacedItem]) -> list[dict]:
+    """geometry.json "items" entries."""
+    return [
+        {
+            "id": it.id,
+            "type": it.lib.key,
+            "name": it.spec.label or it.lib.name,
+            "category": it.lib.category,
+            "polygon": [[round(x, 1), round(y, 1)] for x, y in list(it.footprint.exterior.coords)[:-1]],
+            "center": [it.spec.x, it.spec.y],
+            "rotation_deg": it.spec.rotation,
+            "w": it.w,
+            "d": it.d,
+            "z0": it.z0,
+            "h": it.h,
+            "features": {k: [round(x, 1), round(y, 1)] for k, (x, y) in it.feature_points().items()},
+            "feature_offsets": [{"role": f.role, "offset": f.offset} for f in it.spec.features],
+            **({"style_tag": it.spec.style_tag} if it.spec.style_tag else {}),
+        }
+        for it in items
+    ]
+
+
 def apply_variant(variant: Variant, base: Plan | None = None) -> AppliedVariant:
     base = base or Plan.load(ROOT / variant.base)
     raw = copy.deepcopy(base.raw)
@@ -223,12 +261,14 @@ def apply_variant(variant: Variant, base: Plan | None = None) -> AppliedVariant:
             r[k] = [list(p) for p in val] if k == "polygon" else val
         r["modified_by_variant"] = True
 
-    # items
-    for spec in variant.items:
-        lib = get(spec.type)
-        w, d, h, body, clear = item_geometry(spec, lib)
-        room = spec.room or _room_of(ShpPoint(spec.x, spec.y), av.plan)
-        av.items.append(PlacedItem(spec, lib, w, d, h, body, clear, room))
+    # items: the base plan's existing fittings (minus items_remove), then the variant's own
+    base_items = raw.get("items", [])
+    unknown = sorted(set(variant.items_remove) - {i["id"] for i in base_items})
+    if unknown:
+        raise KeyError(f"{variant.name}: cannot remove unknown base item {unknown}")
+    raw["items"] = [i for i in base_items if i["id"] not in variant.items_remove]
+    specs = [ItemSpec.model_validate(i) for i in raw["items"]] + list(variant.items)
+    av.items = place_items(specs, av.plan)
 
     ids = [i.id for i in av.items]
     dupes = {i for i in ids if ids.count(i) > 1}
@@ -262,25 +302,7 @@ def variant_geometry(av: AppliedVariant) -> dict:
     zones = {r["id"]: r.get("zone") for r in av.plan.rooms}
     for r in geo["rooms"]:
         r["zone"] = zones.get(r["id"])
-    geo["items"] = [
-        {
-            "id": it.id,
-            "type": it.lib.key,
-            "name": it.spec.label or it.lib.name,
-            "category": it.lib.category,
-            "polygon": [[round(x, 1), round(y, 1)] for x, y in list(it.footprint.exterior.coords)[:-1]],
-            "center": [it.spec.x, it.spec.y],
-            "rotation_deg": it.spec.rotation,
-            "w": it.w,
-            "d": it.d,
-            "z0": it.z0,
-            "h": it.h,
-            "features": {k: [round(x, 1), round(y, 1)] for k, (x, y) in it.feature_points().items()},
-            "feature_offsets": [{"role": f.role, "offset": f.offset} for f in it.spec.features],
-            **({"style_tag": it.spec.style_tag} if it.spec.style_tag else {}),
-        }
-        for it in av.items
-    ]
+    geo["items"] = items_geometry(av.items)
     geo["variant"] = {"name": av.name, "title": av.variant.title, "status": av.variant.status}
     if av.variant.camera:
         geo["variant"]["camera"] = av.variant.camera.model_dump()

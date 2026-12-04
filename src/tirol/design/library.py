@@ -124,6 +124,10 @@ _ITEMS = [
     _i("toilet_wall_hung", "Toilet, wall-hung (incl. frame)", "sanitary", 400, 540, 400,
        clearance={"front": 600}, wet=True, drain=True,
        note="Bouwbesluit toilet room >= 0.85 x 1.2 m; free zone >= 600 deep, ~800 wide in front."),
+    _i("toilet_bowl_wall_hung", "Toilet bowl, wall-hung (on a koof / Duofix frame)", "sanitary", 360, 490, 400,
+       clearance={"front": 600}, wet=True, drain=True,
+       note="Compact wall-hung bowl (~490 deep) only: the in-wall frame (e.g. Geberit Duofix UP320, 112 mm) and its "
+            "tiled koof (voorzetwand, ~150 mm, ~1.2 m high) are modelled as a wall behind it."),
     _i("toilet_floor", "Toilet, floor-standing", "sanitary", 380, 680, 780, clearance={"front": 600}, wet=True,
        drain=True),
     _i("washbasin", "Washbasin (wall-hung 60)", "sanitary", 600, 460, 850, clearance={"front": 700}, wet=True,

@@ -8,9 +8,11 @@ from tirol.design.library import LIBRARY, get
 from tirol.design.model import Variant
 from tirol.plan import Plan
 
+BASE_ITEMS = ["I_wc_toilet", "I_wc_fontein"]  # existing WC fittings in plan.json; dropped so tests start empty
+
 
 def _v(**kw) -> Variant:
-    return Variant.model_validate({"name": "t", "title": "test", "status": "draft", **kw})
+    return Variant.model_validate({"name": "t", "title": "test", "status": "draft", "items_remove": BASE_ITEMS, **kw})
 
 
 def test_example_status_requires_label():
@@ -36,8 +38,8 @@ def test_library_sane():
 
 def test_empty_variant_equals_base():
     base = Plan.load()
-    av = apply_variant(_v(), base)
-    assert av.plan.raw == base.raw and av.items == []
+    av = apply_variant(_v(items_remove=[]), base)
+    assert av.plan.raw == base.raw and [it.id for it in av.items] == [i["id"] for i in base.items]
 
 
 def test_apply_changes_and_orphan_openings():

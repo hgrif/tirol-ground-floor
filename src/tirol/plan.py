@@ -38,6 +38,11 @@ class Plan:
         return self.raw.get("fixtures", [])
 
     @property
+    def items(self) -> list[dict]:
+        """Existing loose fittings (toilet, hand basin, ...) in the variant item format (tirol.design.model.ItemSpec)."""
+        return self.raw.get("items", [])
+
+    @property
     def roof_features(self) -> list[dict]:
         return self.raw.get("roof_features", [])
 
