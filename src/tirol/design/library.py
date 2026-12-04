@@ -294,3 +294,15 @@ _ITEMS_SLATS = [
 # fmt: on
 _ITEMS.extend(_ITEMS_SLATS)
 LIBRARY.update({it.key: it for it in _ITEMS_SLATS})
+
+# --- appended: owner feedback (options II & III, 2026-12-04): low bench cabinet with drawers -------------------
+# fmt: off
+_ITEMS_BENCH_CABINET = [
+    _i("bench_cabinet", "Low bench cabinet with drawers (window seat)", "storage", 2540, 500, 450,
+       clearance={"front": 600}, resizable=True, min_w=800, max_w=4000,
+       note="Low built-in storage cabinet with deep drawers (front = local -y, drawer side) and a sit-on top/cushion "
+            "at ~450 mm under the front window sill (900 mm)."),
+]
+# fmt: on
+_ITEMS.extend(_ITEMS_BENCH_CABINET)
+LIBRARY.update({it.key: it for it in _ITEMS_BENCH_CABINET})

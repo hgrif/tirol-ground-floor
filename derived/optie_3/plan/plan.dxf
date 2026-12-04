@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461379.8167708335
+2461379.8335532406
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461379.8167708335
+2461379.8335532406
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{7EB12D8C-76B9-4D20-B946-21A67A593CCC}
+{E0232E8C-8069-4765-BE9C-995402D54458}
   9
 $VERSIONGUID
   2
-{D0116EC3-81D1-462F-B91A-9459D5E9873F}
+{05A93346-1AD6-4A35-B5D5-F873E13F0758}
   9
 $EXTNAMES
 290
@@ -8405,10 +8405,18 @@ A-AREA
 100
 AcDbPolyline
  90
-10
+14
  70
 1
  10
+5200.0
+ 20
+8650.0
+ 10
+5405.0
+ 20
+8650.0
+ 10
 5405.0
  20
 8777.0
@@ -8445,9 +8453,17 @@ AcDbPolyline
  20
 10820.0
  10
-5405.0
+5205.0
  20
 10820.0
+ 10
+5205.0
+ 20
+10815.0
+ 10
+5200.0
+ 20
+10815.0
   0
 MTEXT
   5
@@ -8461,17 +8477,17 @@ A-AREA-TEXT
 100
 AcDbMText
  10
-5764.8
+5765.7
  20
-11091.2
+11090.1
  30
 0.0
  40
-100.0
+140.0
  71
 5
   1
-Old shed\P(insulated,\Pcabinet alcove)\P2.6 m2\Ph=2.12 m
+Old shed (insulated,\Pcabinet alcove)\P3.1 m2\Ph=2.12 m
   0
 LWPOLYLINE
   5
@@ -8493,11 +8509,11 @@ AcDbPolyline
  20
 8650.0
  10
-5405.0
+5200.0
  20
 8650.0
  10
-5405.0
+5200.0
  20
 10820.0
  10
@@ -8517,9 +8533,9 @@ A-AREA-TEXT
 100
 AcDbMText
  10
-1722.3
+2925.0
  20
-9961.2
+9960.0
  30
 0.0
  40
@@ -8527,7 +8543,7 @@ AcDbMText
  71
 5
   1
-Kitchen (extension\Pstrip, counter on the\P1985 rear-wall line)\P10.3 m2\Ph=2.35 m
+Kitchen (extension\Pstrip, counter on the\P1985 rear-wall line)\P9.9 m2\Ph=2.35 m
   0
 LWPOLYLINE
   5
@@ -17149,7 +17165,7 @@ AcDbText
  40
 85.0
   1
-Low sit-on cabi.
+Low drawer cabi.
  72
 1
  11
@@ -17181,7 +17197,7 @@ AcDbPolyline
  10
 20.0
  20
-910.0
+1110.0
  10
 20.0
  20
@@ -17193,7 +17209,7 @@ AcDbPolyline
  10
 2560.0
  20
-910.0
+1110.0
   0
 LWPOLYLINE
   5
@@ -20779,7 +20795,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-04T18:36:09.645952+00:00
+1.4.5 @ 2026-12-04T19:00:19.210909+00:00
   0
 VISUALSTYLE
   5
@@ -21491,7 +21507,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-04T18:36:09.662900+00:00
+1.4.5 @ 2026-12-04T19:00:19.227334+00:00
   0
 ENDSEC
   0

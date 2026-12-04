@@ -1001,6 +1001,42 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         for sx in (-w / 2 + 0.08, w / 2 - 0.08):
             f.box(sx, 0, 0.0, 0.045, d - 0.06, h - 0.045, wood)
 
+    elif t == "bench_cabinet":
+        # Low built-in window-seat cabinet with drawers you can sit on:
+        # recessed plinth + carcass + proud drawer fronts with shadow gaps & pulls + warm oak seat top + slim cushion.
+        front_mat = accent_mat or mats["storage_fronts"]
+        plinth = 0.06
+        top_t = 0.035
+        cush_t = 0.035
+        body_h = max(0.18, h - plinth - top_t - cush_t)
+        f.box(0, 0.02, 0.0, w - 0.02, d - 0.06, plinth, mats["baseboards"])
+        f.box(0, 0.012, plinth, w, d - 0.024, body_h, front_mat, bevel=0.004)
+        # Drawer bays across w (~60-65 cm each) with recessed dark gap + proud drawer faces + horizontal handles
+        n_bays = max(2, round(w / 0.65))
+        bay_w = w / n_bays
+        for k in range(n_bays):
+            cx = -w / 2 + (k + 0.5) * bay_w
+            f.box(cx, -d / 2 + 0.011, plinth + 0.005, bay_w - 0.008, 0.020, body_h - 0.010, front_mat, bevel=0.004)
+            # Sleek horizontal drawer pull near the top edge of each drawer front
+            handle_w = min(0.18, bay_w * 0.34)
+            f.box(
+                cx,
+                -d / 2 - 0.008,
+                plinth + body_h - 0.048,
+                handle_w,
+                0.018,
+                0.012,
+                mats["metal_hardware"],
+                bevel=0.002,
+            )
+            if k > 0:
+                sx = -w / 2 + k * bay_w
+                f.box(sx, -d / 2 + 0.008, plinth + 0.002, 0.005, 0.016, body_h - 0.004, mats["metal_hardware"])
+        # Warm oak seat top + slim upholstered cushion so it clearly reads as a sit-on window seat
+        seat_z = plinth + body_h
+        f.box(0, -0.006, seat_z, w + 0.008, d + 0.012, top_t, mats["dining_wood"], bevel=0.008)
+        f.box(0, 0.0, seat_z + top_t, w - 0.04, d - 0.04, cush_t, mats["sofa_fabric"], bevel=0.012)
+
     elif t == "toilet_bowl_wall_hung":  # bowl only; the koof behind it is a wall (flush plate on its face)
         f.cyl(0, 0, 0.22, w, d, 0.20, mats["ceramic_white"], segments=24)
         # Owner choice 2026-12-04: white flush plate (achterplaat / bedieningsplaat), proud of the koof face

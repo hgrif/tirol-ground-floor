@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461379.814791667
+2461379.8335532406
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461379.814803241
+2461379.8335532406
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{1CA717F1-BE35-4000-ACF3-570582494329}
+{09983EC0-E662-40A3-A1A8-B8650C4D657E}
   9
 $VERSIONGUID
   2
-{7E531B7D-71C8-4AD7-806A-6C3BD1940C36}
+{DE0D620F-4103-4148-B658-234A5207B6A2}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -8397,10 +8397,18 @@ A-AREA
 100
 AcDbPolyline
  90
-10
+14
  70
 1
  10
+5200.0
+ 20
+8650.0
+ 10
+5405.0
+ 20
+8650.0
+ 10
 5405.0
  20
 8777.0
@@ -8437,9 +8445,17 @@ AcDbPolyline
  20
 10820.0
  10
-5405.0
+5205.0
  20
 10820.0
+ 10
+5205.0
+ 20
+10815.0
+ 10
+5200.0
+ 20
+10815.0
   0
 MTEXT
   5
@@ -8459,11 +8475,11 @@ AcDbMText
  30
 0.0
  40
-100.0
+140.0
  71
 5
   1
-Pantry alcove\P(insulated\Pformer shed,\Popen to the\Pkitchen)\P2.6 m2\Ph=2.12 m
+Pantry alcove (insulated\Pformer shed, open to the\Pkitchen)\P3.1 m2\Ph=2.12 m
   0
 LWPOLYLINE
   5
@@ -8493,11 +8509,11 @@ AcDbPolyline
  20
 8650.0
  10
-5405.0
+5200.0
  20
 8650.0
  10
-5405.0
+5200.0
  20
 10820.0
  10
@@ -8521,9 +8537,9 @@ A-AREA-TEXT
 100
 AcDbMText
  10
-3731.6
+3664.2
  20
-9734.4
+9738.2
  30
 0.0
  40
@@ -8531,7 +8547,7 @@ AcDbMText
  71
 5
   1
-Kitchen (extension: bay\Pin front of the reduced\Pstorage + strip behind\Pthe 1985 rear wall)\P22.4 m2\Ph=2.35 m
+Kitchen (extension: bay\Pin front of the reduced\Pstorage + strip behind\Pthe 1985 rear wall)\P21.9 m2\Ph=2.35 m
   0
 LWPOLYLINE
   5
@@ -20511,7 +20527,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-04T18:33:18.988229+00:00
+1.4.5 @ 2026-12-04T19:00:19.201265+00:00
   0
 VISUALSTYLE
   5
@@ -21223,7 +21239,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-04T18:33:19.004251+00:00
+1.4.5 @ 2026-12-04T19:00:19.217316+00:00
   0
 ENDSEC
   0

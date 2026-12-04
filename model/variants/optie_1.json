@@ -34,7 +34,7 @@
   "Owner 2026-12-04 (sketch pad): the plant box in the dining bay (V_plant_bay) is removed; a desk chair (S_desk_chair, library desk_chair) is placed at the desk; the glass door gets a glass transom so the glass wall closes above the door up to the ceiling, and the front door is drawn as a real door (frame + closed leaf) in every variant (Blender builder).",
   "Shed (owner 2026-12-04, sketch pad, applies to all options): X_right AND X_dining_kast are removed (O_kast_door goes with X_right); the 200x200 corner pillar W_shed_pillar (x 5200-5400, y 10820-11020) carries the beam along the old X_right line. The shed is lined with 150 mm internal insulation W_shed_insul (100 PIR + 32 battens/service void + 18 MDF; was 120): back wall y 11657->11507, east x 6280->6130, rear-leg west x 4260->4410 (also closes the reveal where X_dining_kast stood) and south y 8627->8777. Two recessed cabinets (not protruding into the room); the green run's fronts are flush with the ORIGINAL HOUSE wall, i.e. the room-side face of the 1985 party wall W_party (x 5200) continued into the extension (owner correction 2026-12-04), so it reads as a continuation of the house wall; the pillar is shifted to x 5200-5400 to align with it (owner); blue S_shed_cab_rear in the rear leg (x 4420-5170, front y 10820 = dining face of X_rear_dining, 600 deep, 87 mm dead space behind) and green K_shed_tall in the main leg (front x 5200, y 8780-10810, 600 deep, 330 mm service void behind). The corner behind the pillar (x 5380-6130, y 10820-11507) is dead space.",
   "Cabinet depth (2026-12-04): 600 for both shed cabinets = standard PAX/METOD carcass, keeps the two cabinets interchangeable. Rear leg: 837 between the extension rear wall face and the back wall minus 150 lining = 687 clear -> 600 + 87 dead. Main leg: 930 clear from the house-wall line x 5200 to the lining (x 6130) -> 600 + 330 dead/service void; a deeper (750-800) cabinet was rejected because items at the back become hard to reach; a second shallow row behind is not reachable. The open 1200 coffee niche and its wall cabinets are dropped; a pocket-door bay in the green larder run can take the coffee machine (dry, no water). The freezer stays in K_tall_col.",
-  "Shed cabinet height (owner 2026-12-04): the cabinets do NOT run to the ceiling: a ~200 mm horizontal beam/bulkhead sits above the fronts (boxing in the steel beam along the old X_right line and the lintel over the former X_dining_kast opening), so both cabinets are 1920 high = 2120 shed ceiling - 200. The bulkhead is not modelled as geometry (no raised walls/lintels in the variant format)."
+  "Shed cabinet height (owner 2026-12-04): both shed cabinets (K_shed_tall, S_shed_cab_rear) run to full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery under the 2120 shed ceiling, accepting the < 50 mm ceiling-margin warning). The 230 mm vertical step between the 2350 extension ceiling and 2120 shed ceiling along x 5200 / y 10820 naturally houses/boxes in the overhead steel beam above the cabinet fronts (exact beam depth to confirm with the structural engineer)."
  ],
  "structural_notes": [
   "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230, lintels): no structural work there.",
@@ -298,11 +298,11 @@
      8650
     ],
     [
-     5405,
+     5200,
      8650
     ],
     [
-     5405,
+     5200,
      10820
     ],
     [
@@ -384,6 +384,14 @@
    "zone": "kitchen",
    "polygon": [
     [
+     5200,
+     8650
+    ],
+    [
+     5405,
+     8650
+    ],
+    [
      5405,
      8777
     ],
@@ -420,11 +428,19 @@
      10820
     ],
     [
-     5405,
+     5205,
      10820
+    ],
+    [
+     5205,
+     10815
+    ],
+    [
+     5200,
+     10815
     ]
    ],
-   "note": "Lined interior of the old shed (150 mm W_shed_insul): main leg x 5405..6130 from y 8777, rear leg x 4410..6130 to y 11507 (X_dining_kast removed). Green cabinet run K_shed_tall fronts on x 5200; blue S_shed_cab_rear in the rear leg."
+   "note": "Lined interior of the old shed (150 mm W_shed_insul), notched around W_shed_pillar (x 5200-5400, y 10820-11020): starts at the house-wall line x 5200 (y 8650..10815) and rear-wall line y 10820 (x 4410..5200) so the 2350 -> 2120 ceiling step aligns cleanly with the recessed cabinet fronts K_shed_tall and S_shed_cab_rear."
   },
   {
    "id": "R_living",
@@ -698,10 +714,10 @@
    "y": 9795.0,
    "rotation": 270,
    "w": 2030,
-   "h": 1920,
+   "h": 2120,
    "features": [],
    "label": "Recessed tall cabinets (green): larder / pantry",
-   "note": "Owner 2026-12-04 (green on the sketch pad): recessed tall cabinet run in the main leg of the old shed, fronts flush with the ORIGINAL HOUSE wall (owner correction 2026-12-04): on the room-side face line of the 1985 party wall W_party (x 5200), continued into the extension, so from the kitchen/dining the cabinet wall reads as a continuation of the house wall; fills the alcove from x 5200 towards the insulated east wall; y 8780-10810 (between the south insulation and the pillar). 600 deep standard carcasses (x 5200-5800). All larder / pantry bays (the freezer stays in K_tall_col; the first 600 bay at the kitchen end is a larder); one bay can be a pocket-door coffee/appliance garage (replaces the earlier open 1200 coffee niche). 330 mm service void behind (x 5800-6130) = accepted dead space. Not to the ceiling (owner 2026-12-04): a ~200 mm horizontal beam/bulkhead runs above the cabinet fronts on the old wall line (underside ~1920, the steel beam along the removed X_right line boxed in), so cabinet height = 2120 shed ceiling - 200 = 1920. The bulkhead is not modelled as geometry (the variant format has no raised walls/lintels); it is recorded here and in structural_notes."
+   "note": "Owner 2026-12-04 (green on the sketch pad): recessed tall cabinet run in the main leg of the old shed, fronts flush with the ORIGINAL HOUSE wall (owner correction 2026-12-04): on the room-side face line of the 1985 party wall W_party (x 5200), continued into the extension, so from the kitchen/dining the cabinet wall reads as a continuation of the house wall; fills the alcove from x 5200 towards the insulated east wall; y 8780-10810 (between the south insulation and the pillar). 600 deep standard carcasses (x 5200-5800). All larder / pantry bays (the freezer stays in K_tall_col; the first 600 bay at the kitchen end is a larder); one bay can be a pocket-door coffee/appliance garage (replaces the earlier open 1200 coffee niche). 330 mm service void behind (x 5800-6130) = accepted dead space. Full 2120 mm shed ceiling height (owner 2026-12-04: cabinets extend to the ceiling; overhead steel beam sits in the 230 mm step between the 2350 extension ceiling and 2120 shed ceiling, beam depth to confirm with structural engineer)."
   },
   {
    "id": "S_shed_cab_rear",
@@ -711,9 +727,9 @@
    "rotation": 0,
    "w": 750,
    "d": 600,
-   "h": 1920,
+   "h": 2120,
    "label": "Recessed cabinet (blue)",
-   "note": "Owner 2026-12-04 (blue on the sketch pad): cabinet recessed into the rear leg of the old shed where X_dining_kast stood, front flush with the dining-side face of the extension rear wall X_rear_dining (y 10820), facing the dining strip; x 4440-5190 (10 mm off the pillar x 5200), y 10820-11420, 600 deep (standard). 87 mm dead space to the back insulation (y 11507). Not to the ceiling (owner 2026-12-04): a ~200 mm horizontal beam/bulkhead runs above the cabinet fronts on the old wall line (underside ~1920, the steel beam along the removed X_right line boxed in), so cabinet height = 2120 shed ceiling - 200 = 1920. The bulkhead is not modelled as geometry (the variant format has no raised walls/lintels); it is recorded here and in structural_notes."
+   "note": "Owner 2026-12-04 (blue on the sketch pad): cabinet recessed into the rear leg of the old shed where X_dining_kast stood, front flush with the dining-side face of the extension rear wall X_rear_dining (y 10820), facing the dining strip; x 4440-5190 (10 mm off the pillar x 5200), y 10820-11420, 600 deep (standard). 87 mm dead space to the back insulation (y 11507). Full 2120 mm shed ceiling height (owner 2026-12-04: cabinets extend to the ceiling; overhead beam sits in the 230 mm step between the 2350 extension ceiling and 2120 shed ceiling, beam depth to confirm with structural engineer)."
   }
  ],
  "camera": {
@@ -820,19 +836,6 @@
     1350
    ],
    "lens": 18
-  },
-  "stairs_side": {
-   "location": [
-    800,
-    3950,
-    1550
-   ],
-   "target": [
-    4740,
-    3950,
-    1250
-   ],
-   "lens": 20
   },
   "dining_wide": {
    "location": [
