@@ -334,6 +334,14 @@ def build_style_palette(style: dict) -> dict[str, bpy.types.Material]:
         "accent_primary": {"color": "#C86D51", "pattern": "boucle", "roughness": 0.85},
         "accent_secondary": {"color": "#D9A441", "pattern": "solid", "roughness": 0.78},
         "metal_hardware": {"color": "#383430", "pattern": "brushed_metal", "roughness": 0.30, "metallic": 0.85},
+        # Owner choice 2026-12-04: all faucets (kitchen Quooker + toilet hand basin) in brushed stainless steel (RVS)
+        "faucet": {
+            "color": "#CEC8BF",
+            "secondary_color": "#B3AEA7",
+            "pattern": "brushed_metal",
+            "roughness": 0.36,
+            "metallic": 0.9,
+        },
         "foliage": {"color": "#55714A", "pattern": "solid", "roughness": 0.65},
     }
     out: dict[str, bpy.types.Material] = {}
