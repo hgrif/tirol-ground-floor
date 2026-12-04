@@ -105,3 +105,22 @@ def test_run_without_sink_has_no_drain():
         {"id": "c", "type": "toilet_wall_hung", "x": 1000, "y": 6000},
     ]))  # fmt: skip
     assert [it.has_drain for it in av.items] == [False, True, True]
+
+
+def test_camera_orientation_exported():
+    av = apply_variant(
+        _v(
+            cameras={
+                "wide": {"location": [1000, 1000, 1550], "target": [2000, 5000, 1050], "lens": 20},
+                "tall": {
+                    "location": [4950, 520, 1450],
+                    "target": [2793, 470, 1120],
+                    "lens": 18,
+                    "orientation": "portrait",
+                },
+            }
+        )
+    )
+    cams = variant_geometry(av)["variant"]["cameras"]
+    assert "orientation" not in cams["wide"]
+    assert cams["tall"]["orientation"] == "portrait"
