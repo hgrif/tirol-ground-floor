@@ -172,6 +172,7 @@ class CameraSpec(_Strict):
     location: tuple[float, float, float]
     target: tuple[float, float, float]
     lens: float = 18
+    orientation: Literal["landscape", "portrait"] | None = None
 
 
 class Variant(_Strict):

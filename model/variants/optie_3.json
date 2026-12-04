@@ -892,6 +892,20 @@
     1050
    ],
    "lens": 19.0
+  },
+  "hall_to_toilet": {
+   "location": [
+    4950,
+    520,
+    1450
+   ],
+   "target": [
+    2793,
+    470,
+    1120
+   ],
+   "lens": 18,
+   "orientation": "portrait"
   }
  }
 }
