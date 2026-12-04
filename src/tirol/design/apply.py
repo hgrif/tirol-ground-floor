@@ -194,6 +194,7 @@ def items_geometry(items: list[PlacedItem]) -> list[dict]:
             "features": {k: [round(x, 1), round(y, 1)] for k, (x, y) in it.feature_points().items()},
             "feature_offsets": [{"role": f.role, "offset": f.offset} for f in it.spec.features],
             **({"style_tag": it.spec.style_tag} if it.spec.style_tag else {}),
+            **({"color": it.spec.color} if it.spec.color else {}),
             **({"l_leg": min(it.lib.l_leg, it.w, it.d)} if it.lib.l_leg else {}),
         }
         for it in items

@@ -2596,50 +2596,6 @@
    "feature_offsets": []
   },
   {
-   "id": "L_sofa",
-   "type": "sofa_l",
-   "name": "L-shaped corner sofa (one piece)",
-   "category": "living",
-   "polygon": [
-    [
-     10.0,
-     900.0
-    ],
-    [
-     10.0,
-     3900.0
-    ],
-    [
-     1910.0,
-     3900.0
-    ],
-    [
-     1910.0,
-     2950.0
-    ],
-    [
-     960.0,
-     2950.0
-    ],
-    [
-     960.0,
-     900.0
-    ]
-   ],
-   "center": [
-    960.0,
-    2400.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 3000.0,
-   "d": 1900.0,
-   "z0": 0,
-   "h": 800,
-   "features": {},
-   "feature_offsets": [],
-   "l_leg": 950
-  },
-  {
    "id": "L_bench",
    "type": "bench",
    "name": "Bench",
@@ -2671,41 +2627,6 @@
    "d": 450.0,
    "z0": 0,
    "h": 450,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "L_rug",
-   "type": "rug_round",
-   "name": "Round rug",
-   "category": "living",
-   "polygon": [
-    [
-     2550.0,
-     1150.0
-    ],
-    [
-     2550.0,
-     2750.0
-    ],
-    [
-     950.0,
-     2750.0
-    ],
-    [
-     950.0,
-     1150.0
-    ]
-   ],
-   "center": [
-    1750.0,
-    1950.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 1600.0,
-   "d": 1600.0,
-   "z0": 0,
-   "h": 5,
    "features": {},
    "feature_offsets": []
   },
@@ -2743,6 +2664,193 @@
    "h": 1750,
    "features": {},
    "feature_offsets": []
+  },
+  {
+   "id": "L_sofa",
+   "type": "sofa_chaise_l",
+   "name": "Low sofa with chaise longue (one piece, L)",
+   "category": "living",
+   "polygon": [
+    [
+     10.0,
+     2300.0
+    ],
+    [
+     10.0,
+     4900.0
+    ],
+    [
+     1910.0,
+     4900.0
+    ],
+    [
+     1910.0,
+     3950.0
+    ],
+    [
+     960.0,
+     3950.0
+    ],
+    [
+     960.0,
+     2300.0
+    ]
+   ],
+   "center": [
+    960.0,
+    3600.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 2600.0,
+   "d": 1900.0,
+   "z0": 0,
+   "h": 700,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#DAD3C8",
+   "l_leg": 950
+  },
+  {
+   "id": "L_rug",
+   "type": "rug_round",
+   "name": "Round rug",
+   "category": "living",
+   "polygon": [
+    [
+     2500.0,
+     1900.0
+    ],
+    [
+     2500.0,
+     3900.0
+    ],
+    [
+     500.0,
+     3900.0
+    ],
+    [
+     500.0,
+     1900.0
+    ]
+   ],
+   "center": [
+    1500.0,
+    2900.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 2000.0,
+   "d": 2000.0,
+   "z0": 0,
+   "h": 5,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "L_ottoman",
+   "type": "ottoman",
+   "name": "Ottoman / pouf (movable, on glides)",
+   "category": "living",
+   "polygon": [
+    [
+     2050.0,
+     2800.0
+    ],
+    [
+     2050.0,
+     3500.0
+    ],
+    [
+     1350.0,
+     3500.0
+    ],
+    [
+     1350.0,
+     2800.0
+    ]
+   ],
+   "center": [
+    1700.0,
+    3150.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 700.0,
+   "d": 700.0,
+   "z0": 0,
+   "h": 420,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#8C6A4F"
+  },
+  {
+   "id": "L_art_1",
+   "type": "wall_art",
+   "name": "Framed wall art",
+   "category": "living",
+   "polygon": [
+    [
+     40.0,
+     4700.0
+    ],
+    [
+     0.0,
+     4700.0
+    ],
+    [
+     0.0,
+     3500.0
+    ],
+    [
+     40.0,
+     3500.0
+    ]
+   ],
+   "center": [
+    20.0,
+    4100.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 1200.0,
+   "d": 40,
+   "z0": 1000,
+   "h": 800.0,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "L_art_2",
+   "type": "wall_art",
+   "name": "Framed wall art",
+   "category": "living",
+   "polygon": [
+    [
+     40.0,
+     3150.0
+    ],
+    [
+     0.0,
+     3150.0
+    ],
+    [
+     0.0,
+     2650.0
+    ],
+    [
+     40.0,
+     2650.0
+    ]
+   ],
+   "center": [
+    20.0,
+    2900.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 500.0,
+   "d": 40,
+   "z0": 1000,
+   "h": 650.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#B5654A"
   }
  ],
  "levels": {
@@ -2884,7 +2992,7 @@
  ],
  "variant": {
   "name": "optie_3_living",
-  "title": "Owner sketch option III \u2014 living room turned: L-sofa on the end wall facing the TV, window bench",
+  "title": "Owner sketch option III \u2014 living room turned: low sofa with chaise longue set back ~1 m from the window, movable ottoman, window bench",
   "status": "draft",
   "camera": {
    "location": [

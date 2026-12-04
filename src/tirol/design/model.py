@@ -157,6 +157,9 @@ class ItemSpec(_Strict):
     encloses: list[str] = []
     label: str | None = None
     style_tag: str | None = None  # optional style/accent tag for Blender styled mode (e.g. "accent_primary", "fluted")
+    color: str | None = Field(
+        default=None, pattern=r"^#[0-9A-Fa-f]{6}$"
+    )  # finish colour (sRGB hex), overrides category/style colour in Blender
     note: str = ""
 
 

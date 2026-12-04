@@ -381,13 +381,15 @@ def _desk_chair_styled(f: StyledItemFrame, upholstery, metal) -> None:
         f.box(sgn * 0.255, 0.0, 0.64, 0.06, 0.25, 0.03, upholstery, bevel=0.012)
 
 
-def _sofa_l_styled(f: StyledItemFrame, leg: float, fab, mats: dict) -> None:
+def _sofa_l_styled(f: StyledItemFrame, leg: float, fab, mats: dict, chaise: bool = False) -> None:
     """One-piece L sofa: main run along local x (back at +y), return leg at local +x (back on the +x side), both
     `leg` deep; arms at the two free ends; the inner corner (front-left of the bbox) stays free floor."""
     w, d, h = f.w, f.d, f.h
     leg = min(leg, w, d)
     leg_h, seat_h = 0.11, 0.43
     back, arm = min(0.24, leg * 0.26), min(0.18, leg * 0.2)
+    if chaise:  # low, relaxed; the main run is an open-ended chaise longue (no arm, one long lounge cushion)
+        leg_h, seat_h, back = 0.12, 0.40, min(0.20, leg * 0.22)
     # legs under the L only
     for lx, ly in ((-w / 2 + 0.1, d / 2 - 0.1), (-w / 2 + 0.1, d / 2 - leg + 0.1), (w / 2 - 0.1, d / 2 - 0.1),
                    (w / 2 - 0.1, -d / 2 + 0.1), (w / 2 - leg + 0.1, -d / 2 + 0.1),
@@ -399,10 +401,10 @@ def _sofa_l_styled(f: StyledItemFrame, leg: float, fab, mats: dict) -> None:
     # seat cushions (seat zone = leg minus the back rest)
     z_c, h_c = leg_h + 0.14, seat_h - leg_h - 0.14
     sd = leg - back
-    main_len = w - arm - back  # from the arm to the return's back rest
-    n_main = max(1, round(main_len / 0.75))
+    main_len = w - (0.0 if chaise else arm) - back  # from the arm (or open chaise end) to the return's back rest
+    n_main = 1 if chaise else max(1, round(main_len / 0.75))
     for k in range(n_main):
-        cx = -w / 2 + arm + main_len * (k + 0.5) / n_main
+        cx = -w / 2 + (0.0 if chaise else arm) + main_len * (k + 0.5) / n_main
         f.box(cx, d / 2 - back - sd / 2, z_c, main_len / n_main - 0.02, sd - 0.02, h_c, fab, bevel=0.05)
     ret_len = d - leg - arm  # from the inner corner line to the arm
     n_ret = max(1, round(ret_len / 0.75))
@@ -412,7 +414,8 @@ def _sofa_l_styled(f: StyledItemFrame, leg: float, fab, mats: dict) -> None:
     # back rests along +y (main) and +x (return), arms at the free ends
     f.box(-back / 2, d / 2 - back / 2, leg_h, w - back, back, h - leg_h, fab, bevel=0.06)
     f.box(w / 2 - back / 2, 0.0, leg_h, back, d, h - leg_h, fab, bevel=0.06)
-    f.box(-w / 2 + arm / 2, d / 2 - leg / 2, leg_h, arm, leg, 0.62 - leg_h, fab, bevel=0.05)
+    if not chaise:
+        f.box(-w / 2 + arm / 2, d / 2 - leg / 2, leg_h, arm, leg, 0.62 - leg_h, fab, bevel=0.05)
     f.box(w / 2 - leg / 2, -d / 2 + arm / 2, leg_h, leg, arm, 0.62 - leg_h, fab, bevel=0.05)
     # throw pillows in the corner and at the main run's end
     if not _glb_pillow(f, w / 2 - back - 0.30, d / 2 - back - 0.20, seat_h, yaw_deg=-45.0):
@@ -526,6 +529,13 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
     w, d, h = f.w, f.d, f.h
     tag = it.get("style_tag")
     accent_mat = mats.get(tag) if tag and tag in mats else None
+    if it.get("color"):  # variant finish colour wins over the style's accent/category material
+        from materials import build_pbr_material
+
+        soft = t.startswith(("sofa", "rug")) or t == "ottoman"
+        spec = {"color": it["color"], "roughness": 0.94 if soft else 0.6, "pattern": "boucle" if soft else "solid"}
+        key = f"item_color_{it['color'].lstrip('#').lower()}_{spec['pattern']}"
+        accent_mat = bpy.data.materials.get(key) or build_pbr_material(key, spec)
 
     if t == "kitchen_counter_through_wall":
         plinth, top = 0.10, 0.04
@@ -598,8 +608,14 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
     elif t == "desk_chair":
         _desk_chair_styled(f, accent_mat or mats["dining_chairs"], mats["metal_hardware"])
 
-    elif t == "sofa_l" or it.get("l_leg"):
-        _sofa_l_styled(f, it.get("l_leg", 950) * MM, accent_mat or mats["sofa_fabric"], mats)
+    elif t in ("sofa_l", "sofa_chaise_l") or it.get("l_leg"):
+        _sofa_l_styled(
+            f, it.get("l_leg", 950) * MM, accent_mat or mats["sofa_fabric"], mats, chaise=t == "sofa_chaise_l"
+        )
+
+    elif t == "ottoman":
+        f.box(0, 0, 0.0, w * 0.9, d * 0.9, 0.05, mats["metal_hardware"], bevel=0.01)
+        f.box(0, 0, 0.05, w, d, h - 0.05, accent_mat or mats["sofa_fabric"], bevel=0.06)
 
     elif t.startswith("sofa") or t == "armchair":
         fab = accent_mat or mats["sofa_fabric"]
@@ -829,7 +845,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
 
     elif t == "wall_art":
         f.box(0, 0, 0.0, w, d, h, mats["dining_wood"], bevel=0.005)
-        f.box(0, -d * 0.35, 0.04, w - 0.08, d * 0.4, h - 0.08, mats["art"])
+        f.box(0, -d * 0.35, 0.04, w - 0.08, d * 0.4, h - 0.08, accent_mat or mats["art"])
 
     elif t in ("shelving", "bookcase"):
         wood = accent_mat or mats["dining_wood"]

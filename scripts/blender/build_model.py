@@ -1037,19 +1037,22 @@ def _chairs(f: ItemFrame, n_side: int, ends: bool, mat) -> None:
             f.box(lx + sgn * (cd / 2 - 0.03), 0.0, 0.45, 0.05, cw, 0.42, mat)
 
 
-def _sofa_l(f: ItemFrame, leg: float, fabric) -> None:
+def _sofa_l(f: ItemFrame, leg: float, fabric, chaise: bool = False) -> None:
     """One-piece L sofa in its bbox: main run along local x with its back at +y, return leg at local +x with its back
     on the +x side; both legs `leg` deep; arms at the two free ends; the inner (front-left) corner stays free."""
     w, d, h = f.w, f.d, f.h
     leg = min(leg, w, d)
     back, arm, seat_h = min(0.22, leg * 0.25), min(0.18, leg * 0.2), 0.42
+    if chaise:  # low, relaxed: thinner back, lower seat; the main run's free end is an open chaise (no arm)
+        back, seat_h = min(0.18, leg * 0.2), 0.40
     # Disjoint seat, back, and arm boxes (no coplanar overlapping faces in Cycles)
     f.box(-leg / 2, d / 2 - leg / 2, 0.0, w - leg, leg, seat_h, fabric)  # main-run seat (up to the corner block)
     f.box(w / 2 - leg / 2, 0.0, 0.0, leg, d, seat_h, fabric)  # return-leg seat incl. the corner block
     f.box(-back / 2, d / 2 - back / 2, seat_h, w - back, back, h - seat_h, fabric)  # back rest along +y
     f.box(w / 2 - back / 2, 0.0, seat_h, back, d, h - seat_h, fabric)  # back rest along +x
     arm_h = max(0.62 - seat_h, 0.05)
-    f.box(-w / 2 + arm / 2, d / 2 - (leg + back) / 2, seat_h, arm, leg - back, arm_h, fabric)  # arm at main free end
+    if not chaise:
+        f.box(-w / 2 + arm / 2, d / 2 - (leg + back) / 2, seat_h, arm, leg - back, arm_h, fabric)  # arm, main end
     f.box(w / 2 - (leg + back) / 2, -d / 2 + arm / 2, seat_h, leg - back, arm, arm_h, fabric)  # arm at return free end
 
 
@@ -1089,6 +1092,11 @@ def build_item(it: dict, coll) -> None:
     worktop = item_mat("_worktop", (0.22, 0.22, 0.23), roughness=0.4)
     wood = item_mat("_wood", (0.62, 0.46, 0.30), roughness=0.6)
     fabric = item_mat("_fabric", (0.42, 0.54, 0.40), roughness=1.0)
+    if it.get("color"):  # variant finish colour (sRGB hex) overrides the schematic fabric/body colour
+        hx = it["color"].lstrip("#")
+        srgb = [int(hx[i : i + 2], 16) / 255 for i in (0, 2, 4)]
+        lin = tuple(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in srgb)
+        fabric = body = item_mat(f"_hex_{hx.lower()}", lin, roughness=1.0)
     glass = item_mat("_glass", (0.70, 0.86, 0.95), roughness=0.05, alpha=0.35)
 
     if t in ("kitchen_run", "kitchen_peninsula", "sink_unit", "hob_unit", "dishwasher") or (
@@ -1108,8 +1116,11 @@ def build_item(it: dict, coll) -> None:
     elif t in ("bar_stool",):
         f.box(0, 0, 0.0, 0.06, 0.06, h - 0.05, dark)
         f.box(0, 0, h - 0.05, w, d, 0.05, wood, cyl=True)
-    elif t == "sofa_l" or it.get("l_leg"):
-        _sofa_l(f, it.get("l_leg", 950) * MM, fabric)
+    elif t in ("sofa_l", "sofa_chaise_l") or it.get("l_leg"):
+        _sofa_l(f, it.get("l_leg", 950) * MM, fabric, chaise=t == "sofa_chaise_l")
+    elif t == "ottoman":
+        f.box(0, 0, 0.0, w * 0.9, d * 0.9, 0.06, dark)  # recessed plinth on glides
+        f.box(0, 0, 0.06, w, d, h - 0.06, fabric)
     elif t.startswith("sofa") or t == "armchair":
         arm = min(0.18, w * 0.15)
         back = min(0.22, d * 0.25)
@@ -1148,8 +1159,12 @@ def build_item(it: dict, coll) -> None:
         f.box(0, 0, 0.0, w, d, h, wood)
         tv_w = min(1.45, w * 0.8)
         f.box(0, d / 2 - 0.12, h, tv_w, 0.05, 0.82, dark)  # screen near the back, facing the front
-    elif t == "rug":
-        f.box(0, 0, 0.0, w, d, max(h, 0.008), item_mat("_rug", (0.78, 0.72, 0.62), roughness=1.0))
+    elif t in ("rug", "rug_round"):
+        rug = body if it.get("color") else item_mat("_rug", (0.78, 0.72, 0.62), roughness=1.0)
+        f.box(0, 0, 0.0, w, d, max(h, 0.008), rug, cyl=t == "rug_round")
+    elif t == "wall_art":
+        f.box(0, 0, 0.0, w, d, h, wood)  # frame
+        f.box(0, -d * 0.3, 0.04, w - 0.08, d * 0.5, h - 0.08, body if it.get("color") else dark)  # picture
     elif t == "toilet_bowl_wall_hung":  # bowl only; the koof behind it is a wall (flush plate on its face)
         f.box(0, 0, 0.22, w, d, 0.18, white)
         f.box(0, d / 2 - 0.005, 0.95, 0.25, 0.010, 0.17, white)
