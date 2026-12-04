@@ -129,8 +129,16 @@ def item_geometry(spec: ItemSpec, lib: LibraryItem) -> tuple[float, float, float
     if (lib.min_w and w < lib.min_w) or (lib.max_w and w > lib.max_w):
         raise ValueError(f"item {spec.id}: width {w} outside {lib.key} range {lib.min_w}..{lib.max_w}")
     local = {"body": box(-w / 2, -d / 2, w / 2, d / 2)}
+    leg = min(lib.l_leg, w, d) if lib.l_leg else None
+    if leg:  # L footprint: the inner (front-left) corner of the bounding box is free floor
+        local["body"] = local["body"].difference(box(-w / 2, -d / 2, w / 2 - leg, d / 2 - leg))
     for side, c in lib.clearance.items():
         if c <= 0:
+            continue
+        if leg and side == "front":  # along both inner edges of the L
+            local[side] = box(-w / 2, d / 2 - leg - c, w / 2 - leg, d / 2 - leg).union(
+                box(w / 2 - leg - c, -d / 2, w / 2 - leg, d / 2 - leg)
+            )
             continue
         local[side] = {
             "front": box(-w / 2, -d / 2 - c, w / 2, -d / 2),
@@ -186,6 +194,7 @@ def items_geometry(items: list[PlacedItem]) -> list[dict]:
             "features": {k: [round(x, 1), round(y, 1)] for k, (x, y) in it.feature_points().items()},
             "feature_offsets": [{"role": f.role, "offset": f.offset} for f in it.spec.features],
             **({"style_tag": it.spec.style_tag} if it.spec.style_tag else {}),
+            **({"l_leg": min(it.lib.l_leg, it.w, it.d)} if it.lib.l_leg else {}),
         }
         for it in items
     ]

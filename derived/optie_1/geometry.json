@@ -488,6 +488,30 @@
    "height": 1200.0,
    "type": "partition",
    "status": "added"
+  },
+  {
+   "id": "X_hall_stair_stub",
+   "polygon": [
+    [
+     4200.0,
+     2825.0
+    ],
+    [
+     4280.0,
+     2825.0
+    ],
+    [
+     4280.0,
+     2755.0
+    ],
+    [
+     4200.0,
+     2755.0
+    ]
+   ],
+   "height": 2450.0,
+   "type": "partition",
+   "status": "added"
   }
  ],
  "rooms": [
@@ -516,16 +540,16 @@
      2825.0
     ],
     [
-     4200.0,
+     4280.0,
      2825.0
     ],
     [
-     4200.0,
-     5160.0
+     4280.0,
+     5080.0
     ],
     [
      5200.0,
-     5160.0
+     5080.0
     ],
     [
      5200.0,
@@ -1754,25 +1778,25 @@
    "category": "kitchen",
    "polygon": [
     [
-     -2556.7,
-     9653.0
+     -2538.2,
+     9541.6
     ],
     [
-     -3168.3,
-     9551.4
+     -3149.8,
+     9440.0
     ],
     [
-     -2775.1,
-     7183.8
+     -2756.6,
+     7072.4
     ],
     [
-     -2163.5,
-     7285.4
+     -2145.0,
+     7174.0
     ]
    ],
    "center": [
-    -2665.9,
-    8418.4
+    -2647.4,
+    8307.0
    ],
    "rotation_deg": 99.43,
    "w": 2400.0,
@@ -1781,12 +1805,12 @@
    "h": 2200,
    "features": {
     "fridge": [
-     -2715.1,
-     8714.3
+     -2696.6,
+     8602.9
     ],
     "oven": [
-     -2616.7,
-     8122.5
+     -2598.2,
+     8011.1
     ]
    },
    "feature_offsets": [
@@ -1959,22 +1983,30 @@
    "feature_offsets": []
   },
   {
-   "id": "L_sofa_front",
-   "type": "sofa_2",
-   "name": "Sofa, 2.5 seats",
+   "id": "L_sofa",
+   "type": "sofa_l",
+   "name": "L-shaped corner sofa (one piece)",
    "category": "living",
    "polygon": [
     [
-     10.0,
-     960.0
-    ],
-    [
-     10.0,
-     10.0
-    ],
-    [
      1910.0,
      10.0
+    ],
+    [
+     10.0,
+     10.0
+    ],
+    [
+     10.0,
+     3260.0
+    ],
+    [
+     960.0,
+     3260.0
+    ],
+    [
+     960.0,
+     960.0
     ],
     [
      1910.0,
@@ -1983,50 +2015,16 @@
    ],
    "center": [
     960.0,
-    485.0
+    1635.0
    ],
    "rotation_deg": 180.0,
-   "w": 1900,
-   "d": 950,
+   "w": 1900.0,
+   "d": 3250.0,
    "z0": 0,
    "h": 800,
    "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "L_sofa",
-   "type": "sofa_3",
-   "name": "Sofa, 3 seats",
-   "category": "living",
-   "polygon": [
-    [
-     960.0,
-     3260.0
-    ],
-    [
-     10.0,
-     3260.0
-    ],
-    [
-     10.0,
-     960.0
-    ],
-    [
-     960.0,
-     960.0
-    ]
-   ],
-   "center": [
-    485.0,
-    2110.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 2300,
-   "d": 950,
-   "z0": 0,
-   "h": 800,
-   "features": {},
-   "feature_offsets": []
+   "feature_offsets": [],
+   "l_leg": 950
   },
   {
    "id": "L_armchair",
@@ -2067,7 +2065,7 @@
   {
    "id": "S_desk",
    "type": "desk",
-   "name": "Desk + chair zone",
+   "name": "Desk (chair zone in front)",
    "category": "study",
    "polygon": [
     [
@@ -2096,6 +2094,41 @@
    "d": 700,
    "z0": 0,
    "h": 750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "S_desk_chair",
+   "type": "desk_chair",
+   "name": "Desk chair (swivel, on castors)",
+   "category": "study",
+   "polygon": [
+    [
+     4470.0,
+     6600.0
+    ],
+    [
+     3870.0,
+     6600.0
+    ],
+    [
+     3870.0,
+     6000.0
+    ],
+    [
+     4470.0,
+     6000.0
+    ]
+   ],
+   "center": [
+    4170.0,
+    6300.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 600,
+   "d": 600,
+   "z0": 0,
+   "h": 1000,
    "features": {},
    "feature_offsets": []
   },
@@ -2167,41 +2200,6 @@
    "d": 450,
    "z0": 1820,
    "h": 240,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "V_plant_bay",
-   "type": "plant",
-   "name": "Indoor potted plant",
-   "category": "living",
-   "polygon": [
-    [
-     -150.0,
-     12875.0
-    ],
-    [
-     -150.0,
-     13325.0
-    ],
-    [
-     -650.0,
-     13325.0
-    ],
-    [
-     -650.0,
-     12875.0
-    ]
-   ],
-   "center": [
-    -400.0,
-    13100.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 500.0,
-   "d": 450,
-   "z0": 0,
-   "h": 1450,
    "features": {},
    "feature_offsets": []
   },
@@ -2346,6 +2344,10 @@
    "feature_offsets": []
   }
  ],
+ "levels": {
+  "ground_floor_finish": 0,
+  "first_floor_finish": 2700
+ },
  "removed_walls": [
   {
    "id": "W_stair",

@@ -91,6 +91,7 @@ REMOVED_WALL_COLOUR = (0.90, 0.15, 0.12)  # ghost of walls removed by a variant
 REMOVED_WALL_H = 0.30  # m, low ghost prism so it never hides the interior
 CUTAWAY_Z = 2.0  # m, wall height in the bird's-eye cut-away render
 PLAN_CUT_Z = 1.2  # m, horizontal section height for the top view (architectural plan convention)
+CEILING_T = 0.08  # m, ceiling slab thickness drawn on top of each room (full-height walls run up through it)
 LABEL_Z_TOP = 2.9  # m, labels are lifted above all geometry for the top view
 
 
@@ -425,6 +426,106 @@ def _add_door_leaf(o: dict, coll, leaf_mat, handle_mat) -> None:
         h["kind"] = "door_handle"
 
 
+def _opening_bar(o: dict, coll, name: str, u: float, v: float, zc: float, size, mat, kind: str):
+    """Box in an opening's frame: u along the wall, v across it (towards the +v side), centred at height zc."""
+    ang = o["angle_rad"]
+    ca, sa = math.cos(ang), math.sin(ang)
+    cx, cy = o["center"][0] * MM, o["center"][1] * MM
+    ob = box(f"{o['id']}_{name}", (cx + u * ca - v * sa, cy + u * sa + v * ca, zc), size, ang, coll, mat)
+    ob["kind"] = kind
+    return ob
+
+
+def _door_materials(smats: dict | None) -> dict:
+    """Frame / leaf / handle materials for doors (styled palette if given, else plain diagnostic colours)."""
+    s = smats or {}
+    return {
+        "frame": s.get("window_frames") or material("door_frame", (0.91, 0.89, 0.83), roughness=0.55),
+        "leaf": s.get("front_door") or material("door_leaf", (0.20, 0.22, 0.23), roughness=0.45),
+        "panel": material("door_leaf_panel", (0.15, 0.16, 0.17), roughness=0.5),
+        "handle": s.get("metal_hardware") or material("door_handle", (0.70, 0.70, 0.72), roughness=0.25),
+    }
+
+
+def _add_exterior_door(o: dict, coll, mats: dict) -> None:
+    """A normal (front/side) door in an exterior wall: frame (jambs + head) and a closed solid leaf with two raised
+    panels, lever handles on both faces and a letter plate. Built for every exterior single door (all variants)."""
+    z0, z1 = o["z0"] * MM, o["z1"] * MM
+    length, depth = o["length"] * MM, o["depth"] * MM
+    ft, fd = 0.068, min(0.114, depth * 0.45)  # frame profile (Dutch 'kozijn' ~67 x 114)
+    lt = 0.054  # leaf thickness
+    for name, u, zc, sx, sz in (
+        ("jamb_l", -length / 2 + ft / 2, (z0 + z1) / 2, ft, z1 - z0),
+        ("jamb_r", length / 2 - ft / 2, (z0 + z1) / 2, ft, z1 - z0),
+        ("head", 0.0, z1 - ft / 2, length, ft),
+        ("threshold", 0.0, z0 + 0.012, length, 0.024),
+    ):
+        _opening_bar(o, coll, name, u, 0.0, zc, (sx, fd + (0.04 if name == "threshold" else 0.0), sz),
+                     mats["frame"], "frame")  # fmt: skip
+    lw, lz0, lz1 = length - 2 * ft - 0.006, z0 + 0.027, z1 - ft - 0.003
+    _opening_bar(o, coll, "leaf", 0.0, 0.0, (lz0 + lz1) / 2, (lw, lt, lz1 - lz0), mats["leaf"], "door_leaf")
+    ph = (lz1 - lz0 - 0.45) / 2  # two raised panels per face
+    for side in (-1, 1):
+        for k, zc in enumerate((lz0 + 0.15 + ph / 2, lz1 - 0.15 - ph / 2)):
+            _opening_bar(o, coll, f"panel_{'ab'[side > 0]}{k}", 0.0, side * (lt / 2 + 0.004), zc,
+                         (lw - 0.24, 0.008, ph), mats["panel"], "door_leaf")  # fmt: skip
+        hu = lw / 2 - 0.075  # lever on the lock side
+        _opening_bar(o, coll, f"rose_{'ab'[side > 0]}", hu, side * (lt / 2 + 0.006), 1.05, (0.05, 0.012, 0.05),
+                     mats["handle"], "door_handle")  # fmt: skip
+        _opening_bar(o, coll, f"lever_{'ab'[side > 0]}", hu - 0.06, side * (lt / 2 + 0.05), 1.05,
+                     (0.14, 0.022, 0.022), mats["handle"], "door_handle")  # fmt: skip
+        _opening_bar(o, coll, f"lever_neck_{'ab'[side > 0]}", hu, side * (lt / 2 + 0.03), 1.05,
+                     (0.022, 0.05, 0.022), mats["handle"], "door_handle")  # fmt: skip
+        _opening_bar(o, coll, f"letterplate_{'ab'[side > 0]}", 0.0, side * (lt / 2 + 0.005), 0.98,
+                     (0.32, 0.01, 0.06), mats["handle"], "door_handle")  # fmt: skip
+
+
+def _add_glass_transom(o: dict, top: float, coll, frame_mat, glass_mat) -> None:
+    """Glass above a door in a glass wall, from the door head up to the wall top (ceiling), so the glass wall closes
+    above the door. Slim jambs + top rail when a frame material is given (styled)."""
+    z1 = o["z1"] * MM
+    if top - z1 < 0.01:
+        return
+    length = o["length"] * MM
+    ft = 0.036
+    fd = min(0.08, max(0.055, o.get("depth", 100.0) * MM - 0.03))
+    if frame_mat is not None:
+        for name, u, zc, sx, sz in (
+            ("transom_jamb_l", -length / 2 + ft / 2, (z1 + top) / 2, ft, top - z1),
+            ("transom_jamb_r", length / 2 - ft / 2, (z1 + top) / 2, ft, top - z1),
+            ("transom_head", 0.0, top - ft / 2, length, ft),
+        ):
+            _opening_bar(o, coll, name, u, 0.0, zc, (sx, fd, sz), frame_mat, "frame")
+    inset = ft if frame_mat is not None else 0.0
+    zg0, zg1 = z1, top - inset
+    if zg1 - zg0 > 0.005:
+        _opening_bar(o, coll, "transom_glass", 0.0, 0.0, (zg0 + zg1) / 2, (length - 2 * inset, 0.018, zg1 - zg0),
+                     glass_mat, "glass")  # fmt: skip
+
+
+def _add_glass_leaf(o: dict, coll, frame_mat, glass_mat, handle_mat) -> None:
+    """Closed glass door leaf in a glass wall: glass pane in a slim frame (styled) with a vertical pull handle."""
+    z0, z1 = o["z0"] * MM, o["z1"] * MM
+    length = o["length"] * MM
+    ft = 0.036 if frame_mat is not None else 0.0  # door-frame jambs/head (see _add_door_frame)
+    lw, lz0, lz1 = length - 2 * ft - 0.006, z0 + 0.01, z1 - ft - 0.004
+    if frame_mat is not None:
+        st = 0.03  # leaf stiles / rails
+        for name, u, zc, sx, sz in (
+            ("leaf_stile_l", -lw / 2 + st / 2, (lz0 + lz1) / 2, st, lz1 - lz0),
+            ("leaf_stile_r", lw / 2 - st / 2, (lz0 + lz1) / 2, st, lz1 - lz0),
+            ("leaf_rail_t", 0.0, lz1 - st / 2, lw, st),
+            ("leaf_rail_b", 0.0, lz0 + st / 2, lw, st),
+        ):
+            _opening_bar(o, coll, name, u, 0.0, zc, (sx, 0.04, sz), frame_mat, "frame")
+        lw, lz0, lz1 = lw - 2 * st, lz0 + st, lz1 - st
+    _opening_bar(o, coll, "leaf_glass", 0.0, 0.0, (lz0 + lz1) / 2, (lw, 0.010, lz1 - lz0), glass_mat, "glass")
+    if handle_mat is not None:
+        for side in (-1, 1):
+            _opening_bar(o, coll, f"pull_{'ab'[side > 0]}", lw / 2 - 0.06, side * 0.04, 1.05, (0.02, 0.02, 0.6),
+                         handle_mat, "door_handle")  # fmt: skip
+
+
 def _add_photo_backdrop(
     name: str,
     corners: list[tuple[float, float, float]],
@@ -596,8 +697,11 @@ def build(geo: dict, style: dict | None = None) -> dict:
                 mat = wall_mats.get("_added") or wall_mats.setdefault(
                     "_added", material("wall_added", ADDED_WALL_COLOUR)
                 )
-        ob = prism(w["id"], w["polygon"], 0.0, w["height"] * MM, cols["Walls"], mat)
+        # full-height walls run up through the ceiling slab, so no light slot opens between two rooms' ceilings
+        top = w["height"] * MM + (CEILING_T if w["height"] >= 2000 else 0.0)
+        ob = prism(w["id"], w["polygon"], 0.0, top, cols["Walls"], mat)
         ob["wall_type"] = w["type"]
+        ob["height_m"] = w["height"] * MM
         if "status" in w:
             ob["status"] = w["status"]
         walls.append(ob)
@@ -630,18 +734,52 @@ def build(geo: dict, style: dict | None = None) -> dict:
         cutters.append((o, cut, cx, cy, z0, z1))
     bpy.context.view_layer.update()
     wall_bboxes = {w: bbox2d(w) for w in walls}
-    for o, cut, cx, cy, z0, z1 in cutters:
+    hits = {}
+    for o, cut, *_ in cutters:
         cb = bbox2d(cut)
-        hit = [w for w in walls if overlaps(wall_bboxes[w], cb) and meshes_intersect(w, cut)]
+        hits[o["id"]] = [w for w in walls if overlaps(wall_bboxes[w], cb) and meshes_intersect(w, cut)]
+    # glass walls: interior partitions with floor-to-ceiling glazing (a window opening with z0 = 0). Every opening in
+    # such a wall runs up to the wall top, so the glass (or a glass transom over a door) closes up to the ceiling.
+    glass_walls = {
+        w.name
+        for o, *_ in cutters
+        if o["kind"] == "window" and o["z0"] <= 0 and o.get("depth", 250.0) < 160
+        for w in hits[o["id"]]
+        if w.get("wall_type") == "partition"
+    }
+    door_mats = _door_materials(smats if styled else None)
+    for o, cut, cx, cy, z0, z1 in cutters:
+        hit = hits[o["id"]]
         if not hit:
             report["warnings"].append(f"opening {o['id']} intersects no wall")
+        in_glass_wall = bool(hit) and all(w.name in glass_walls for w in hit)
+        top = z1
+        if in_glass_wall:  # stretch the cutter through the wall top (incl. the ceiling-slab extension)
+            top = max(z1, min(w["height_m"] for w in hit))
+            z0c = z0 - 0.05 if o["z0"] <= 0 else z0
+            z_hi = top + CEILING_T + 0.01
+            cut.location.z, cut.scale.z = (z0c + z_hi) / 2, z_hi - z0c
+            bpy.context.view_layer.update()
         for w in hit:
             apply_boolean(w, cut)
         cut.hide_set(True)  # keep the cutter in the .blend (Alt+H to show) but out of the .glb / renders
-        if styled and o["kind"] in ("window", "door_pair", "sliding_door"):
+        if in_glass_wall and o["kind"] != "window":  # door/opening in a glass wall: glass transom up to the top
+            _add_glass_transom(o, top, cols["Openings"], smats["window_frames"] if styled else None, glass)
+        if in_glass_wall and o["kind"] == "window":
+            o = {**o, "z1": top / MM}
+            z1 = top
+        if o["kind"] == "door" and o.get("depth", 250.0) >= 200:  # exterior door: frame + closed solid leaf
+            _add_exterior_door(o, cols["Openings"], door_mats)
+        elif styled and o["kind"] in ("window", "door_pair", "sliding_door"):
             _add_opening_frame(o, cols["Openings"], smats["window_frames"], glass)
-        elif styled and o["kind"] == "door" and ("glass" in o["id"].lower() or o["id"] == "O_hall_door"):
+        elif (
+            styled and o["kind"] == "door" and (in_glass_wall or "glass" in o["id"].lower() or o["id"] == "O_hall_door")
+        ):
             _add_door_frame(o, cols["Openings"], smats["window_frames"])
+            if in_glass_wall:  # closed glass leaf in a slim frame
+                _add_glass_leaf(o, cols["Openings"], smats["window_frames"], glass, door_mats["handle"])
+        elif o["kind"] == "door" and in_glass_wall:  # diagnostic: glass leaf pane
+            _add_glass_leaf(o, cols["Openings"], None, glass, None)
         if o["kind"] == "door" and o.get("leaf") == "closed":
             leaf_mat = smats["window_frames"] if styled else material("door_leaf", (0.91, 0.89, 0.83), roughness=0.6)
             handle_mat = material("door_handle", (0.72, 0.72, 0.74), roughness=0.25)
@@ -695,7 +833,7 @@ def build(geo: dict, style: dict | None = None) -> dict:
         lab.location = (x, y, 0.005)
         cols["Labels"].objects.link(lab)
         ceil_z = r["ceiling_height"] * MM
-        c_ob = prism(f"{r['id']}_ceiling", r["polygon"], ceil_z, ceil_z + 0.08, cols["Ceilings"], ceiling_mat)
+        c_ob = prism(f"{r['id']}_ceiling", r["polygon"], ceil_z, ceil_z + CEILING_T, cols["Ceilings"], ceiling_mat)
         ceilings_objs.append(c_ob)
 
     # roof features (lichtstraat): cut actual opening in ceilings so daylight pours in!
@@ -726,7 +864,14 @@ def build(geo: dict, style: dict | None = None) -> dict:
     for f in geo["fixtures"]:
         kind = f["kind"].lower()
         if "stair" in kind:
-            build_stair(f, cols["Fixtures"], stair_mat)
+            levels = geo.get("levels") or {}
+            f2f = (levels.get("first_floor_finish", 2700) - levels.get("ground_floor_finish", 0)) * MM
+            panel_mat = smats["walls"] if styled else wall_mats.get("partition") or material("stair_panel", (0.88,) * 3)
+            panels = build_stair(f, cols["Fixtures"], stair_mat, f2f, cols["Walls"], panel_mat)
+            for p in panels:  # the closed side runs up to the first floor: section it like a wall
+                sectioned_copy(p, PLAN_CUT_Z, cols["WallsPlanCut"], "_plan")
+                sectioned_copy(p, CUTAWAY_Z, cols["WallsCutaway"], "_cut")
+            build_stairwell(f, f2f, ceilings_objs, adjacent_ceiling(f["polygon"], geo["rooms"]), cols, panel_mat)
             continue
         if "fireplace" in kind or "chimney" in kind:  # chimney breast runs to the ceiling
             h = adjacent_ceiling(f["polygon"], geo["rooms"])
@@ -826,6 +971,36 @@ def _chairs(f: ItemFrame, n_side: int, ends: bool, mat) -> None:
             f.box(lx + sgn * (cd / 2 - 0.03), 0.0, 0.45, 0.05, cw, 0.42, mat)
 
 
+def _sofa_l(f: ItemFrame, leg: float, fabric) -> None:
+    """One-piece L sofa in its bbox: main run along local x with its back at +y, return leg at local +x with its back
+    on the +x side; both legs `leg` deep; arms at the two free ends; the inner (front-left) corner stays free."""
+    w, d, h = f.w, f.d, f.h
+    leg = min(leg, w, d)
+    back, arm, seat_h = min(0.22, leg * 0.25), min(0.18, leg * 0.2), 0.42
+    f.box(-leg / 2, d / 2 - leg / 2, 0.0, w - leg, leg, seat_h, fabric)  # main-run seat (up to the corner block)
+    f.box(w / 2 - leg / 2, 0.0, 0.0, leg, d, seat_h, fabric)  # return-leg seat incl. the corner block
+    f.box(-back / 2, d / 2 - back / 2, 0.0, w - back, back, h, fabric)  # back rest along +y
+    f.box(w / 2 - back / 2, 0.0, 0.0, back, d, h, fabric)  # back rest along +x
+    f.box(-w / 2 + arm / 2, d / 2 - leg / 2, 0.0, arm, leg, 0.62, fabric)  # arm at the main run's free end
+    f.box(w / 2 - leg / 2, -d / 2 + arm / 2, 0.0, leg, arm, 0.62, fabric)  # arm at the return leg's free end
+
+
+def _desk_chair(f: ItemFrame, seat_mat, metal) -> None:
+    """Swivel desk chair: star base on castors, gas column, seat, backrest (local +y) and armrests."""
+    r = min(f.w, f.d) / 2
+    for lx, ly, sx, sy in ((0, 0, 2 * r, 0.05), (0, 0, 0.05, 2 * r)):  # base spokes (cross)
+        f.box(lx, ly, 0.05, sx, sy, 0.035, metal)
+    for lx, ly in ((r - 0.03, 0), (-r + 0.03, 0), (0, r - 0.03), (0, -r + 0.03)):  # castors
+        f.box(lx, ly, 0.0, 0.05, 0.05, 0.05, seat_mat, cyl=True)
+    f.box(0, 0, 0.085, 0.06, 0.06, 0.33, metal, cyl=True)  # gas column
+    f.box(0, -0.02, 0.415, 0.50, 0.48, 0.075, seat_mat)  # seat
+    f.box(0, 0.22, 0.52, 0.46, 0.05, 0.50, seat_mat)  # backrest
+    f.box(0, 0.24, 0.42, 0.08, 0.03, 0.12, metal)  # backrest post
+    for sgn in (-1, 1):  # armrests
+        f.box(sgn * 0.26, 0.0, 0.49, 0.03, 0.03, 0.18, metal)
+        f.box(sgn * 0.26, 0.0, 0.67, 0.06, 0.26, 0.03, seat_mat)
+
+
 def build_item(it: dict, coll) -> None:
     f = ItemFrame(it, coll)
     t, cat = it.get("type", ""), it.get("category", "")
@@ -853,6 +1028,8 @@ def build_item(it: dict, coll) -> None:
     elif t in ("bar_stool",):
         f.box(0, 0, 0.0, 0.06, 0.06, h - 0.05, dark)
         f.box(0, 0, h - 0.05, w, d, 0.05, wood, cyl=True)
+    elif t == "sofa_l" or it.get("l_leg"):
+        _sofa_l(f, it.get("l_leg", 950) * MM, fabric)
     elif t.startswith("sofa") or t == "armchair":
         arm = min(0.18, w * 0.15)
         back = min(0.22, d * 0.25)
@@ -874,11 +1051,11 @@ def build_item(it: dict, coll) -> None:
         for sx in (-1, 1):
             for sy in (-1, 1):
                 f.box(sx * (w / 2 - legs), sy * (d / 2 - legs), 0.0, legs, legs, h - 0.04, wood)
-        if t == "desk":
-            f.box(0, -d / 2 - 0.12, 0.0, 0.45, 0.45, 0.45, dark)
-        else:
+        if t != "desk":  # a desk's chair is its own item (desk_chair)
             n = 3 if t == "dining_table_6" else 2
             _chairs(f, n, t == "dining_table_6" and w >= 2.0, item_mat("_chair", (0.30, 0.30, 0.32), roughness=0.7))
+    elif t == "desk_chair":
+        _desk_chair(f, dark, item_mat("_chrome", (0.75, 0.75, 0.78), roughness=0.15))
     elif t == "dining_chair":
         f.box(0, 0, 0.0, w, d, 0.45, wood)
         f.box(0, d / 2 - 0.03, 0.45, w, 0.05, h - 0.45, wood)
@@ -1018,17 +1195,30 @@ def _mesh_object(name: str, bm, coll, mat) -> bpy.types.Object:
     return ob
 
 
-def build_stair(f: dict, coll, mat) -> None:
-    """Open wooden straight flight over the fixture's bbox, rising towards +y (rear).
+STAIR_RISER_TARGET = 0.19  # m, target riser height: the riser count follows from the floor-to-floor height
+STAIR_SOFFIT_T = 0.015  # closed underside (plastered board) under the flight
+STAIR_PANEL_T = 0.040  # closed side above the stringer (stair wall up to the first floor), in the stringer's plane
+STAIR_WELL_T = 0.05  # lining of the stairwell above the ground-floor ceiling (eye-level views only)
+FIRST_FLOOR_CEILING = 2.45  # m above the first floor: closes the stairwell at the top (1985 drawing: 2700 - slab)
 
-    Per step a 40 mm tread slab (own going + small nosing) and a thin riser board ({id}_stepNN), carried by two
-    sloping stringers along the long sides of the bbox ({id}_stringer_L/R). The volume under the flight is open.
+
+def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=None, panel_mat=None) -> list:
+    """Closed straight flight over the fixture's bbox, rising towards +y (rear) up to the first floor.
+
+    The riser count follows from `floor_to_floor` (m; 2700 per the 1985 drawing p.15, ~0.19 per riser = 14 risers);
+    the last riser lands on the first-floor floor at the garden end of the bbox, so the flight has n - 1 treads over
+    the bbox length. Per tread a 40 mm slab with nosing + a riser board ({id}_stepNN); two sloping stringers along
+    the long sides ({id}_stringer_L/R); a closed soffit under the flight ({id}_soffit), so you cannot look into the
+    stair from below; and on both long sides a closed panel from the stringer up to the first floor
+    ({id}_side_L/R, in `panel_coll`), i.e. the stair side is closed 'upward' while the triangle under the flight
+    stays open (owner, 2026-12-04). Returns the side panels (to be sectioned like walls).
     """
     ring = clean_ring(f["polygon"])
     xs, ys = [p[0] for p in ring], [p[1] for p in ring]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-    going, riser = 0.22, 0.19
-    n = max(1, round((y1 - y0) / going))
+    n_risers = max(2, round(floor_to_floor / STAIR_RISER_TARGET))
+    riser = floor_to_floor / n_risers
+    n = n_risers - 1  # treads; the top riser arrives at the first-floor floor (y1)
     g = (y1 - y0) / n
     sw = min(STAIR_STRINGER_W, (x1 - x0) / 4)
     xi0, xi1 = x0 + sw, x1 - sw  # treads and risers span between the stringers
@@ -1046,37 +1236,124 @@ def build_stair(f: dict, coll, mat) -> None:
         )  # riser board
         ob = _mesh_object(f"{f['id']}_step{k + 1:02d}", bm, coll, mat)
         ob["kind"] = f["kind"]
+    # top riser + nosing strip at the first-floor edge (the floor itself is part of the stairwell)
+    bm = bmesh.new()
+    _extruded_x(bm, rect(y1, y1 + STAIR_RISER_T, n * riser - STAIR_TREAD_T, floor_to_floor - STAIR_TREAD_T), xi0, xi1)
+    _extruded_x(bm, rect(y1 - STAIR_NOSING, y1 + 0.10, floor_to_floor - STAIR_TREAD_T, floor_to_floor), xi0, xi1)
+    ob = _mesh_object(f"{f['id']}_step{n + 1:02d}", bm, coll, mat)
+    ob["kind"] = f["kind"]
 
     # stringers: a band of depth STAIR_STRINGER_D below a top edge STAIR_STRINGER_UP above the nosing line,
-    # clipped to the floor (z = 0), the bbox ends (y0, y1) and just above the top tread
+    # clipped to the floor (z = 0), the bbox ends (y0, y1) and the first-floor level
     slope = riser / g
     dz = STAIR_STRINGER_D * math.hypot(1.0, slope)  # vertical depth of the band
-    top_cap = n * riser + STAIR_STRINGER_UP
+    top_cap = floor_to_floor
 
     def z_top(y):
         return (y - y0) * slope + riser + STAIR_STRINGER_UP
 
+    def z_bot(y):
+        return z_top(y) - dz
+
     y_floor = min(y1, y0 + max(0.0, dz - z_top(y0)) / slope)  # bottom edge meets z = 0
-    y_cap = min(y1, y0 + (top_cap - z_top(y0)) / slope)  # top edge meets the cap
+    y_cap = min(y1, y0 + (top_cap - z_top(y0)) / slope)  # top edge meets the first-floor level
     prof = [
         (y0, 0.0),
         (y_floor, 0.0),
-        (y1, max(0.0, min(top_cap, z_top(y1) - dz))),
+        (y1, max(0.0, min(top_cap, z_bot(y1)))),
         (y1, top_cap),
         (y_cap, top_cap),
         (y0, z_top(y0)),
     ]
+    clean = _dedupe(prof)
+    for side, (xa, xb) in (("L", (x0, x0 + sw)), ("R", (x1 - sw, x1))):
+        bm = bmesh.new()
+        _extruded_x(bm, clean, xa, xb)
+        ob = _mesh_object(f"{f['id']}_stringer_{side}", bm, coll, mat)
+        ob["kind"] = f["kind"]
+
+    # closed soffit along the stringers' bottom edge: the flight is a closed body, the space below stays open
+    soffit_mat = panel_mat or mat
+    bm = bmesh.new()
+    _extruded_x(
+        bm,
+        [(y_floor, 0.0), (y1, z_bot(y1)), (y1, z_bot(y1) + STAIR_SOFFIT_T), (y_floor, STAIR_SOFFIT_T)],
+        xi0,
+        xi1,
+    )
+    ob = _mesh_object(f"{f['id']}_soffit", bm, coll, soffit_mat)
+    ob["kind"] = f["kind"]
+
+    # closed sides 'upward': from the stringer's top edge to the first floor (triangle, vertical edge at the foot)
+    panels = []
+    if panel_coll is not None:
+        side_prof = _dedupe([(y0, z_top(y0)), (y_cap, top_cap), (y0, top_cap)])
+        if len(side_prof) == 3:
+            for side, (xa, xb) in (("L", (x0, x0 + STAIR_PANEL_T)), ("R", (x1 - STAIR_PANEL_T, x1))):
+                bm = bmesh.new()
+                _extruded_x(bm, side_prof, xa, xb)
+                ob = _mesh_object(f"{f['id']}_side_{side}", bm, panel_coll, panel_mat or mat)
+                ob["kind"] = f"{f['kind']} (closed side)"
+                ob["wall_type"] = "partition"
+                panels.append(ob)
+    return panels
+
+
+def _dedupe(prof: list[tuple[float, float]]) -> list[tuple[float, float]]:
     clean: list[tuple[float, float]] = []
     for p in prof:
         if not clean or math.dist(p, clean[-1]) > 1e-6:
             clean.append(p)
     if len(clean) > 2 and math.dist(clean[0], clean[-1]) < 1e-6:
         clean.pop()
-    for side, (xa, xb) in (("L", (x0, x0 + sw)), ("R", (x1 - sw, x1))):
-        bm = bmesh.new()
-        _extruded_x(bm, clean, xa, xb)
-        ob = _mesh_object(f"{f['id']}_stringer_{side}", bm, coll, mat)
-        ob["kind"] = f["kind"]
+    return clean
+
+
+def build_stairwell(f: dict, floor_to_floor: float, ceilings: list, ceil_z: float, cols: dict, mat) -> None:
+    """Open the ground-floor ceiling over the stair and line the well up to the first-floor ceiling.
+
+    The flight reaches the first floor, so the ceilings over the stair bbox are cut away (stairwell; the 1985
+    first-floor plan shows a ~2330 long well over the stair). The lining, a first-floor landing past the top step and
+    a cap at first-floor ceiling height go into the Ceilings collection, so they show only in the eye-level views
+    (cut-away / top views stay open from above). A dim light on the landing keeps the well from rendering black.
+    """
+    ring = clean_ring(f["polygon"])
+    xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    cutter = prism(f"{f['id']}_well_cut", [[x0 / MM, y0 / MM], [x1 / MM, y0 / MM], [x1 / MM, y1 / MM],
+                                           [x0 / MM, y1 / MM]], ceil_z - 0.3, floor_to_floor + 0.3, cols["Openings"])  # fmt: skip
+    cutter.hide_render = True
+    bpy.context.view_layer.update()
+    cb = bbox2d(cutter)
+    for c_ob in ceilings:
+        if overlaps(bbox2d(c_ob), cb) and meshes_intersect(c_ob, cutter):
+            apply_boolean(c_ob, cutter)
+    cutter.hide_set(True)
+
+    t = STAIR_WELL_T
+    land = 1.0  # m of first-floor landing past the top step
+    top = floor_to_floor + FIRST_FLOOR_CEILING
+    ya, yb = y0, y1 + land
+    coll = cols["Ceilings"]
+
+    def slab(name, xa, xb, y_a, y_b, za, zb):
+        ob = prism(f"{f['id']}_{name}", [[xa / MM, y_a / MM], [xb / MM, y_a / MM], [xb / MM, y_b / MM],
+                                         [xa / MM, y_b / MM]], za, zb, coll, mat)  # fmt: skip
+        ob["kind"] = "stairwell"
+        return ob
+
+    slab("well_L", x0 - t, x0, ya - t, yb + t, ceil_z, top)
+    slab("well_R", x1, x1 + t, ya - t, yb + t, ceil_z, top)
+    slab("well_front", x0, x1, ya - t, ya, ceil_z, top)
+    slab("well_back", x0, x1, yb, yb + t, ceil_z, top)
+    slab("landing", x0, x1, y1 + 0.10, yb, ceil_z + CEILING_T, floor_to_floor)
+    slab("well_cap", x0 - t, x1 + t, ya - t, yb + t, top, top + CEILING_T)
+    light = bpy.data.lights.new(f"{f['id']}_well_light", "POINT")
+    light.energy = 40
+    light.shadow_soft_size = 0.5
+    lo = bpy.data.objects.new(f"{f['id']}_well_light", light)
+    lo.location = ((x0 + x1) / 2, (y1 + yb) / 2, top - 0.4)
+    cols["Lights"].objects.link(lo)
 
 
 def footprint_bounds(geo: dict) -> tuple[float, float, float, float]:
@@ -1715,7 +1992,7 @@ def render_all(
         if s.render.engine == "BLENDER_WORKBENCH":  # workbench shadows would print the lifted labels on the floor
             s.display.shading.show_shadows = label_z != LABEL_Z_TOP
         for ob in cols["Openings"].objects:  # glass/frames stick out above a cut-away wall
-            if ob.get("kind") in ("glass", "frame"):
+            if ob.get("kind") in ("glass", "frame", "door_leaf", "door_handle"):
                 ob.hide_render = wall_set in ("WallsCutaway", "WallsPlanCut")
         for ob in cols["Lights"].objects:  # hide interior ceiling fill lights during open-top cut-away views
             if ob.get("interior_fill"):

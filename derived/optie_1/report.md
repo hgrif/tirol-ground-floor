@@ -1,16 +1,19 @@
 # check-variant optie_1: OK
 
-**0 errors, 12 warnings, 15 info**
+**0 errors, 11 warnings, 16 info**
 
 ## Geometry validity
 
 - **info**: openings removed with their wall: ['O_stair_kast', 'O_kast_door']
 
+## Items in rooms
+
+- **info**: K_tall_col (kitchen_run_tall) is built around X_berging_kitchen_new on purpose (0.031 m2 of wall inside it) `K_tall_col, X_berging_kitchen_new`
+
 ## Clearance zones
 
 - **warning**: K_island (kitchen_island): back clearance (1000 mm) 33% blocked by W_left, W_rear_orig `K_island, W_left, W_rear_orig`
 - **warning**: P_cab_rear (kitchen_run_tall): front clearance (900 mm) 30% blocked by P_cab_outer `P_cab_rear, P_cab_outer`
-- **warning**: L_sofa_front (sofa_2): front clearance (450 mm) 50% blocked by L_sofa `L_sofa_front, L_sofa`
 
 ## Walkway widths
 
@@ -23,7 +26,7 @@
 
 ## Kitchen
 
-- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1450, hob-fridge 3393, fridge-sink 4835, sum 9678 mm `K_island, K_tall_col`
+- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1450, hob-fridge 3391, fridge-sink 4828, sum 9669 mm `K_island, K_tall_col`
 
 ## Sanitary
 
@@ -44,7 +47,7 @@
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_berging_kitchen_new (added) in possibly load-bearing (unknown) wall X_berging_kitchen_new: lintel / structural engineer `O_berging_kitchen_new, X_berging_kitchen_new`
 - **warning**: O_endwall_corner (added) in load-bearing wall W_left: lintel / structural engineer `O_endwall_corner, W_left`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_tall_col (X_slant); P_cab_rear (X_rear_dining); L_sofa_front (W_front, W_left); L_sofa (W_left); S_desk (W_party) `I_wc_fontein, W_front, K_tall_col, X_slant, P_cab_rear, X_rear_dining, L_sofa_front, W_left, L_sofa, S_desk, W_party`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_tall_col (X_slant); P_cab_rear (X_rear_dining); L_sofa (W_front, W_left); S_desk (W_party) `I_wc_fontein, W_front, K_tall_col, X_slant, P_cab_rear, X_rear_dining, L_sofa, W_left, S_desk, W_party`
 
 ## Floor build-up / headroom
 
@@ -55,10 +58,10 @@
 
 ## Metrics
 
-- Room area: 90.5 m2 (dining 13.2, hall 4.5, kitchen 32.4, living 27.8, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
-- Counts: items 14, walls_removed 4, walls_added 3, openings_removed 4, openings_added 6, openings_modified 0, rooms_removed 1, rooms_added 3
+- Room area: 90.7 m2 (dining 13.2, hall 4.5, kitchen 32.4, living 28.1, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
+- Counts: items 13, walls_removed 4, walls_added 4, openings_removed 4, openings_added 6, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3600 mm
-- Work triangle: sink-hob 1450 mm, hob-fridge 3393 mm, fridge-sink 4835 mm, sum 9678 mm
+- Work triangle: sink-hob 1450 mm, hob-fridge 3391 mm, fridge-sink 4828 mm, sum 9669 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|

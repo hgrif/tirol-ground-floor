@@ -13,11 +13,11 @@
   "Island (owner 2026-12-03): extends to the outsides of both piers - from the outer face of the corner column (x -371, end wall) to the east side of the middle pier (x 3230): library kitchen_island w 3600 (its maximum; west end at x -370, 1 mm inside the column face), d 900, y 8700-9600; 1220 working aisle to the garden facade (10820). It stands 50 mm behind the 1985 rear wall, so it closes off O_rear_1 and runs past the corner column; the way in from the house is through O_rear_2 (x 3230-4830) past its east end, which lines up with the pier. Sink (x 2100) and hob (x 650) unchanged. No stools (owner 2026-12-03). Earlier: x 0..3000, before that x -1550..1450 with stools in the bay.",
   "Storage size: the owner suggested a ~0.5 m smaller storage. Checked in code (partition moved 0-900 mm in 100 mm steps, island searched over position and length): it changes nothing, because the end wall (to y 8650) stops the island from moving further towards the street, and the bay already gives the stools 1000 mm. Storage kept at its current size.",
   "Island orientation: the cook works on the garden side facing the living room. Sink/hob offsets follow the sketch order (hob towards the end-wall side, sink right of centre) with ~750 prep space and >= 300 hob landing between them.",
-  "Tall units along the slanted wall X_slant, starting at the reduced storage partition as on the sketch (owner, 2026-12-03): 4 x 600 ('X X X X'), street end 10 mm off the partition face (y 7184), running towards the garden to y ~9550. The storage door stays at the east end of the partition (x -1460..-665), clear of the column.",
+  "Tall units along the slanted wall X_slant, starting at the reduced storage partition as on the sketch (owner, 2026-12-03): 4 x 600 ('X X X X'), running towards the garden. Owner 2026-12-04: the column must touch the partition (no triangular gap), so its front corner now sits on the partition face y 7174 and the end panel is scribed to the slant angle (back corner ~100 mm into the partition line, listed in 'encloses'). The storage door stays at the east end of the partition (x -1460..-665), clear of the column.",
   "Storage R_storage kept as a closed room with both existing doors (street door + door to the kitchen); the dash-dot at its front on the sketch is read as the existing street door.",
   "Dining table: library dining_table_6 (1800x900 + chair zones) as the oval 6-seat table; long axis parallel to the slanted wall (rotation 99.43, owner 2026-12-03), in the rear-left bay.",
-  "L-sofa as on the sketch (owner, 2026-12-03): long leg along the end wall, short leg at the street end under the front window. No L-sofa in the library: modelled as a sofa_3 (2300) along W_left + a sofa_2 (1900) along W_front; accepted warning: the short leg's front zone overlaps the long leg (the inner corner of the L).",
-  "Under-stair cupboard removed (owner, 2026-12-03): the enclosure W_stair (and its door O_stair_kast) is removed, so the stair is open on its living-room side. Needs a balustrade/handrail along the open side and guarding where headroom under the stair is low (not modelled).",
+  "L-sofa as on the sketch (owner, 2026-12-03): long leg along the end wall, short leg at the street end under the front window. Owner 2026-12-04: ONE L-shaped couch, not two sofas -> new library item sofa_l (true L footprint, legs 950 deep, front clearance along both inner edges), same outline as before (x 10-1910 along W_front, y 10-3260 along W_left).",
+  "Under-stair cupboard removed (owner, 2026-12-03): the enclosure W_stair (and its door O_stair_kast) is removed, so the space under the stair is open to the living room. Owner 2026-12-04: the stair side stays closed 'upward' (from the stringer to the ceiling) and the flight itself is closed (riser boards + soffit), so you cannot look into the stair; only the triangle underneath is open. Modelled generically in the Blender stair builder (all variants); a closing piece X_hall_stair_stub fills the 80 mm slot between the hall wall and the stair. The stair reaches the first floor at +2700 (1985 drawing p.15).",
   "Living: armchair rotated 315° towards the sofa. The sketch's dashed circle is a plant (owner, 2026-12-03): not modelled (no plant in the library); the rug that stood in for it was removed.",
   "Hall wall W_entree kept; its door moved from the living-room side (y 1450-2120) to the hall's garden-side wall, x 3315-3985 (owner, 2026-12-03).",
   "No ground-floor bathroom: not on the sketch.",
@@ -32,7 +32,8 @@
   "Open question 4: storage — what happens at its front (side-path door kept?) and towards the kitchen (door kept, or partition partly opened as the dotted line may suggest)?",
   "Open question 5: hall — is the hall wall (x ≈ 3000) kept, replaced by a sliding door, or opened?",
   "Ground-floor bathroom dropped (owner, 2026-12-03).",
-  "Old shed (owner 2026-12-03, artifact comment: 'make the shed full cabinets, now they seem separate'): the two shelf strips and the larder column are replaced by one continuous L of tall cabinets (kitchen_run_tall, 620 deep, h 2000 under the ~2120 ceiling): rear wall x 4260-6280 and outer wall y 8627-11037, wall to wall. Free floor in front: x ~4260-5660 / the old X_right zone, open to the kitchen. Accepted warning: the rear run's front zone overlaps the outer run at the inner corner of the L (blind corner unit)."
+  "Old shed (owner 2026-12-03, artifact comment: 'make the shed full cabinets, now they seem separate'): the two shelf strips and the larder column are replaced by one continuous L of tall cabinets (kitchen_run_tall, 620 deep, h 2000 under the ~2120 ceiling): rear wall x 4260-6280 and outer wall y 8627-11037, wall to wall. Free floor in front: x ~4260-5660 / the old X_right zone, open to the kitchen. Accepted warning: the rear run's front zone overlaps the outer run at the inner corner of the L (blind corner unit).",
+  "Owner 2026-12-04 (sketch pad): the plant box in the dining bay (V_plant_bay) is removed; a desk chair (S_desk_chair, library desk_chair) is placed at the desk; the glass door gets a glass transom so the glass wall closes above the door up to the ceiling, and the front door is drawn as a real door (frame + closed leaf) in every variant (Blender builder)."
  ],
  "structural_notes": [
   "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230, lintels): no structural work there.",
@@ -107,6 +108,26 @@
    "load_bearing": false,
    "confidence": "design",
    "source": "Owner 2026-12-04: wall-hung toilet on a koof. Duofix UP320 frame 112 mm + 2x12.5 mm board + tiles ≈ 150 mm deep, ≈1.2 m high (frame 1120 mm). Against the WC side wall towards the living room, full WC width."
+  },
+  {
+   "id": "X_hall_stair_stub",
+   "name": "Hall wall closing piece between W_entree's end and the stair stringer",
+   "path": [
+    [
+     4200,
+     2825
+    ],
+    [
+     4280,
+     2825
+    ]
+   ],
+   "thickness": 70,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "source": "variant: owner 2026-12-04 (sketch pad 'gap between the stairs and the hallway'). In the base plan W_stair (x 4200-4270) closes this corner; with W_stair removed, W_entree (ends x 4200) and the stair (F_stair from x 4280) left an 80 mm slot from the hall into the living room. Gypsum block, 70 as W_entree."
   }
  ],
  "openings_remove": [
@@ -336,16 +357,16 @@
      2825
     ],
     [
-     4200,
+     4280,
      2825
     ],
     [
-     4200,
-     5160
+     4280,
+     5080
     ],
     [
      5200,
-     5160
+     5080
     ],
     [
      5200,
@@ -356,7 +377,7 @@
      7074
     ]
    ],
-   "note": "Ends at the new glass wall G_living (y 7074-7174)."
+   "note": "Ends at the new glass wall G_living (y 7074-7174). With W_stair removed the living room runs up to the stair's open side (x 4280) and its garden end (y 5080), so the former W_stair strip is living floor (and ceiling) too."
   },
   {
    "id": "R_storage",
@@ -423,8 +444,8 @@
   {
    "id": "K_tall_col",
    "type": "kitchen_run_tall",
-   "x": -2665.9,
-   "y": 8418.4,
+   "x": -2647.4,
+   "y": 8307.0,
    "rotation": 99.43,
    "w": 2400,
    "features": [
@@ -437,7 +458,10 @@
      "offset": 900
     }
    ],
-   "note": "Sketch 'X X X X' = 4 x 600 tall units against X_slant, starting at the (reduced) storage partition and running towards the garden (owner 2026-12-03); oven/microwave in unit 2, fridge-freezer in unit 3."
+   "note": "Sketch 'X X X X' = 4 x 600 tall units against X_slant, starting at the (reduced) storage partition and running towards the garden (owner 2026-12-03); oven/microwave in unit 2, fridge-freezer in unit 3. Owner 2026-12-04 (sketch pad 'Fill this gap: cabinets should touch the wall'): the column is slid along the slant until its front corner touches the partition face (y 7174), so there is no triangular gap; the street-end side panel is scribed to the 9.4 deg angle on site (the back corner runs ~100 mm into the partition line, hence 'encloses').",
+   "encloses": [
+    "X_berging_kitchen_new"
+   ]
   },
   {
    "id": "K_island",
@@ -490,20 +514,14 @@
    "note": "Oval 6-seat table on the sketch, long side parallel to the slanted wall X_slant (rotation 99.43 = wall direction; owner 2026-12-03), in the rear-left bay; library rectangle 1800x900 with chair zones."
   },
   {
-   "id": "L_sofa_front",
-   "type": "sofa_2",
-   "x": 960.0,
-   "y": 485.0,
-   "rotation": 180,
-   "note": "Short leg of the L at the street end (sketch): back to the front facade under the window, x 10-1910."
-  },
-  {
    "id": "L_sofa",
-   "type": "sofa_3",
-   "x": 485.0,
-   "y": 2110.0,
-   "rotation": 90,
-   "note": "Long leg of the L: back to the end wall W_left (x = 0), from the short leg (y 960) towards the garden to y 3260."
+   "type": "sofa_l",
+   "x": 960.0,
+   "y": 1635.0,
+   "rotation": 180,
+   "w": 1900.0,
+   "d": 3250.0,
+   "note": "Owner 2026-12-04 (sketch pad 'Make 1 L-shape couch out of this'): ONE L-shaped sofa (library sofa_l, legs 950 deep) replacing the separate sofa_2 + sofa_3. Rotation 180: main run (w) with its back to the front facade under the window (x 10-1910), return leg (d) with its back to the end wall W_left (y 10-3260); same outline as the two pieces before. 10 mm off both wall faces."
   },
   {
    "id": "L_armchair",
@@ -520,7 +538,15 @@
    "x": 4840.0,
    "y": 6300,
    "rotation": 270,
-   "note": "Desk with chair against the party wall between the stair and the new glass wall (y 5600-7000, living side)."
+   "note": "Desk against the party wall between the stair and the new glass wall (y 5600-7000, living side); chair = S_desk_chair."
+  },
+  {
+   "id": "S_desk_chair",
+   "type": "desk_chair",
+   "x": 4170.0,
+   "y": 6300,
+   "rotation": 90,
+   "note": "Owner 2026-12-04 (sketch pad 'This needs an actual chair'): a real swivel desk chair in the desk's front zone, facing the desk (party wall)."
   },
   {
    "id": "V_pendant_dining",
@@ -540,15 +566,6 @@
    "rotation": 180,
    "w": 1100,
    "note": "Linear/paired pendant suspended above the kitchen island."
-  },
-  {
-   "id": "V_plant_bay",
-   "type": "plant",
-   "x": -400.0,
-   "y": 13100.0,
-   "rotation": 0,
-   "w": 500,
-   "note": "Indoor potted plant near the faceted garden glazing."
   },
   {
    "id": "H_cook",

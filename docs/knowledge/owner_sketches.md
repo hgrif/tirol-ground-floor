@@ -61,6 +61,31 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 - **Under-stair cupboard removed** **[owner]**; desk with chair on the party-wall side between the stair and the 1985 rear
   wall **[owner]**.
 - Living: L-sofa + armchair + round rug.
+- **Sketch-pad review of `optie_1`, 2026-12-04** **[owner]** (8 circled notes; the loops only mark *where*, all sizes
+  computed from `plan.json` + library):
+  1. *"Fill this gap: cabinets should touch the wall"*: the tall-unit column `K_tall_col` on the slanted wall now touches
+     the storage partition (front corner on its face y 7174; the end panel is scribed to the 9.4° angle on site, so the
+     item lists `X_berging_kitchen_new` in `encloses`).
+  2. *"Remove this box"*: the plant `V_plant_bay` in the dining bay is removed.
+  3. *"Gap at the top of the door"* (glass wall `G_living`): the glass wall now closes up to the ceiling: a glass
+     transom over the door, the fixed glass runs to the wall top, and a closed glass leaf is drawn. The light slot that
+     showed above every wall between two rooms' ceilings is closed too (walls run up through the ceiling slab). Builder
+     change → all variants.
+  4. *"This needs an actual chair"*: the desk gets a real desk chair `S_desk_chair` (new library item `desk_chair`,
+     swivel chair on castors in 3D); the `desk` no longer implies a chair (`optie_4` got its own `S_desk_chair`).
+  5. *Stairs "stop before the next floor"; "the side is closed upward, space underneath, can't look inside"*: the stair
+     now reaches the first floor at +2700 (14 risers ≈ 193, 1985 drawing p.15) with a stairwell in the ceiling; the
+     flight is closed (risers + soffit) and its sides are closed from the stringer up to the first floor, while the
+     triangle under the flight stays open (under-stair cupboard removed). Builder change → all variants. *(Reading of
+     the note to confirm: closed side above the stringer + open space below.)*
+  6. *"Make 1 L-shape couch out of this"*: one L sofa `L_sofa` (new library item `sofa_l`, true L footprint, legs 950)
+     replaces `sofa_2` + `sofa_3`, same outline (along the front facade x 10–1910 and the end wall y 10–3260).
+  7. *"Gap between the stairs and the hallway"*: with `W_stair` removed, an 80 mm slot was left between the end of the
+     hall wall `W_entree` (x 4200) and the stair (x 4280). Closed with `X_hall_stair_stub` (variant wall, gypsum 70);
+     `R_living` now runs up to the stair's open side. Not a base-plan gap (`W_stair` closes it there).
+  8. *"Add a normal front door to all variants"*: every exterior single door (front door `O_front_door`, storage street
+     door) is drawn in 3D as a frame + closed panelled leaf with lever handles and a letter plate (builder → base and
+     all variants); the openings were already in `plan.json`.
 
 ### Option II
 - Kitchen island **perpendicular** to the 1985 rear wall (along y), 2 stools; **the pier is inside the island** **[owner]**:

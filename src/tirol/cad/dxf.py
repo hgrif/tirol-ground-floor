@@ -327,6 +327,12 @@ def _draw_item(msp, it: PlacedItem) -> None:
             ang = math.radians(k * 90 + 45)
             cx, cy = math.cos(ang) * (hw + 180), math.sin(ang) * (hw + 180)
             msp.add_circle(wp(cx, cy), radius=160, dxfattribs={"layer": "A-FURN"})
+    elif it.lib.l_leg:  # L-shaped item (sofa_l): true outline + back-rest lines along both outer edges
+        pts = [(round(x, 1), round(y, 1)) for x, y in list(it.footprint.exterior.coords)[:-1]]
+        msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "A-FURN"})
+        back = 220.0
+        msp.add_line(wp(-hw, hd - back), wp(hw - back, hd - back), dxfattribs={"layer": "A-FURN"})
+        msp.add_line(wp(hw - back, hd - back), wp(hw - back, -hd), dxfattribs={"layer": "A-FURN"})
     else:
         rect(-hw, -hd, hw, hd)
 

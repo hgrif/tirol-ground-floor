@@ -97,6 +97,9 @@ def export_geometry(plan: Plan, out=_DEFAULT) -> dict:
         from tirol.design.apply import base_items, items_geometry
 
         geo["items"] = items_geometry(base_items(plan))
+    levels = plan.raw.get("levels") or {}
+    if "first_floor_finish" in levels:  # floor-to-floor height: the stair must reach the first floor
+        geo["levels"] = {k: levels[k] for k in ("ground_floor_finish", "first_floor_finish") if k in levels}
     if out is _DEFAULT:
         out = outputs().geometry
     if out is not None:

@@ -360,6 +360,67 @@ def _dining_chair_styled(f: StyledItemFrame, lx: float, ly: float, yaw_deg: floa
     f.box(bx, by, 0.47, cw, 0.045, 0.36, mat_seat, bevel=0.08, extra_rot=(0.0, 0.0, rad))
 
 
+def _desk_chair_styled(f: StyledItemFrame, upholstery, metal) -> None:
+    """Swivel desk chair facing local -y (the desk): 5-star base on castors, gas column, upholstered seat and
+    backrest (local +y), slim armrests. Fits the item's footprint (base diameter = min(w, d))."""
+    r = min(f.w, f.d) / 2 - 0.03
+    for k in range(5):  # star base
+        phi = math.radians(90 + 72 * k)
+        f.box(0.5 * r * math.cos(phi), 0.5 * r * math.sin(phi), 0.055, r, 0.045, 0.03, metal, bevel=0.01,
+              extra_rot=(0.0, 0.0, phi))  # fmt: skip
+        f.sphere((r - 0.01) * math.cos(phi), (r - 0.01) * math.sin(phi), 0.0, 0.055, 0.055, 0.055, upholstery)
+    f.cyl(0, 0, 0.08, 0.075, 0.075, 0.06, metal, segments=16)  # hub
+    f.cyl(0, 0, 0.14, 0.05, 0.05, 0.27, metal, segments=16)  # gas column
+    f.box(0, -0.01, 0.41, 0.36, 0.30, 0.02, metal)  # seat plate
+    f.box(0, -0.02, 0.43, 0.50, 0.48, 0.075, upholstery, bevel=0.035)  # seat cushion
+    f.box(0, 0.235, 0.40, 0.07, 0.025, 0.22, metal, bevel=0.005)  # backrest spine
+    f.box(0, 0.25, 0.56, 0.46, 0.06, 0.48, upholstery, bevel=0.035, extra_rot=(-0.12, 0.0, 0.0))  # backrest
+    for sgn in (-1, 1):  # armrests
+        f.box(sgn * 0.255, 0.02, 0.43, 0.025, 0.025, 0.21, metal)
+        f.box(sgn * 0.255, 0.0, 0.64, 0.06, 0.25, 0.03, upholstery, bevel=0.012)
+
+
+def _sofa_l_styled(f: StyledItemFrame, leg: float, fab, mats: dict) -> None:
+    """One-piece L sofa: main run along local x (back at +y), return leg at local +x (back on the +x side), both
+    `leg` deep; arms at the two free ends; the inner corner (front-left of the bbox) stays free floor."""
+    w, d, h = f.w, f.d, f.h
+    leg = min(leg, w, d)
+    leg_h, seat_h = 0.11, 0.43
+    back, arm = min(0.24, leg * 0.26), min(0.18, leg * 0.2)
+    # legs under the L only
+    for lx, ly in ((-w / 2 + 0.1, d / 2 - 0.1), (-w / 2 + 0.1, d / 2 - leg + 0.1), (w / 2 - 0.1, d / 2 - 0.1),
+                   (w / 2 - 0.1, -d / 2 + 0.1), (w / 2 - leg + 0.1, -d / 2 + 0.1),
+                   (w / 2 - leg + 0.1, d / 2 - leg + 0.1)):  # fmt: skip
+        f.cyl(lx, ly, 0.0, 0.04, 0.04, leg_h, mats["dining_wood"], segments=12)
+    # base frames: main run up to the corner block, return leg incl. the corner block
+    f.box(-leg / 2, d / 2 - leg / 2, leg_h, w - leg, leg, 0.14, fab, bevel=0.03)
+    f.box(w / 2 - leg / 2, 0.0, leg_h, leg, d, 0.14, fab, bevel=0.03)
+    # seat cushions (seat zone = leg minus the back rest)
+    z_c, h_c = leg_h + 0.14, seat_h - leg_h - 0.14
+    sd = leg - back
+    main_len = w - arm - back  # from the arm to the return's back rest
+    n_main = max(1, round(main_len / 0.75))
+    for k in range(n_main):
+        cx = -w / 2 + arm + main_len * (k + 0.5) / n_main
+        f.box(cx, d / 2 - back - sd / 2, z_c, main_len / n_main - 0.02, sd - 0.02, h_c, fab, bevel=0.05)
+    ret_len = d - leg - arm  # from the inner corner line to the arm
+    n_ret = max(1, round(ret_len / 0.75))
+    for k in range(n_ret):
+        cy = -d / 2 + arm + ret_len * (k + 0.5) / n_ret
+        f.box(w / 2 - back - sd / 2, cy, z_c, sd - 0.02, ret_len / n_ret - 0.02, h_c, fab, bevel=0.05)
+    # back rests along +y (main) and +x (return), arms at the free ends
+    f.box(-back / 2, d / 2 - back / 2, leg_h, w - back, back, h - leg_h, fab, bevel=0.06)
+    f.box(w / 2 - back / 2, 0.0, leg_h, back, d, h - leg_h, fab, bevel=0.06)
+    f.box(-w / 2 + arm / 2, d / 2 - leg / 2, leg_h, arm, leg, 0.62 - leg_h, fab, bevel=0.05)
+    f.box(w / 2 - leg / 2, -d / 2 + arm / 2, leg_h, leg, arm, 0.62 - leg_h, fab, bevel=0.05)
+    # throw pillows in the corner and at the main run's end
+    if not _glb_pillow(f, w / 2 - back - 0.30, d / 2 - back - 0.20, seat_h, yaw_deg=-45.0):
+        f.box(w / 2 - back - 0.25, d / 2 - back - 0.25, seat_h, 0.42, 0.14, 0.36, mats["accent_primary"],
+              bevel=0.06, extra_rot=(0.15, 0.0, -0.785))  # fmt: skip
+    f.box(-w / 2 + arm + 0.25, d / 2 - back - 0.08, seat_h, 0.38, 0.14, 0.34, mats["accent_secondary"], bevel=0.06,
+          extra_rot=(0.15, 0.0, 0.1))  # fmt: skip
+
+
 # --------------------------------------------------------------------------- scale figures (people)
 _PERSON_MATS: dict[str, bpy.types.Material] = {}
 
@@ -532,6 +593,12 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         f.box(0, 0, 0.24, leg_r * 2.0, leg_r * 2.0, 0.018, mats["metal_hardware"])
         f.cyl(0, 0, h - 0.05, w * 0.92, d * 0.92, 0.05, accent_mat or mats["dining_wood"], segments=28)
 
+    elif t == "desk_chair":
+        _desk_chair_styled(f, accent_mat or mats["dining_chairs"], mats["metal_hardware"])
+
+    elif t == "sofa_l" or it.get("l_leg"):
+        _sofa_l_styled(f, it.get("l_leg", 950) * MM, accent_mat or mats["sofa_fabric"], mats)
+
     elif t.startswith("sofa") or t == "armchair":
         fab = accent_mat or mats["sofa_fabric"]
         leg_h = 0.11
@@ -682,8 +749,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         for sx in (-w / 2 + 0.06, w / 2 - 0.06):
             for sy in (-d / 2 + 0.06, d / 2 - 0.06):
                 f.cyl(sx, sy, 0.0, 0.035, 0.035, h - 0.035, mats["metal_hardware"], segments=12)
-        if t == "desk":
-            _dining_chair_styled(f, 0.0, -d / 2 - 0.18, 0.0, mats["dining_chairs"], mats["metal_hardware"])
+        # (the desk's chair is its own item: desk_chair)
         # Minimal monitor / lamp touch
         f.box(0.0, d * 0.22, h, 0.52, 0.025, 0.34, mats["screen_dark"])
         f.cyl(w * 0.34, d * 0.22, h, 0.14, 0.14, 0.02, mats["accent_secondary"], segments=18)
