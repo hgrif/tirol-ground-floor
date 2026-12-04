@@ -44,8 +44,8 @@ description: >-
 
 1. Export geometry & 2D once (`MPLCONFIGDIR=/tmp/matplotlib .venv/bin/tirol render-variant <name>`).
 2. Run **styled Blender (`--style tirol_main --skip-export`)** at default `960×640` (add `--passes` only if Layer-2 mood renders are also requested/confirmed; use `--only living_to_kitchen,living_front,dining_wide --passes` if only refreshing mood heroes).
-3. If Layer-2 AI mood renders were explicitly requested/confirmed, generate `living_to_kitchen` + `living_front` + `dining_wide` for `tirol_main` (no `*_compare.png` strips; the web viewer pairs styled vs mood).
-4. Refresh `derived/_compare/tirol_main*.png` (and `.venv/bin/tirol build-web` if `site/` is used). **Do not run `tirol cad` unless the user explicitly requested or confirmed CAD.**
+3. If Layer-2 AI mood renders were explicitly requested/confirmed, generate `living_to_kitchen` + `living_front` + `dining_wide` for `tirol_main` (no `*_compare.png` strips).
+4. Refresh `derived/_compare/tirol_main*.png`. **Do not run `tirol cad` unless the user explicitly requested or confirmed CAD.**
 
 ## Commands
 
@@ -97,9 +97,9 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --angles 0 
   Gemini call, refused above the `GEMINI_BUDGET_EUR` cap, default €20; `tirol mood --spend` = ledger). Default to
   `flash`; use `pro` only for keepers or when the user asks. Never pass `--yes` without the user's go-ahead.
 - **Outputs**: save `derived/<name>/views/<style>/mood/<cam>_mood.png` (only that; no compare strip).
-- **Cross-variant sheets & web viewer**:
+- **Cross-variant sheets**:
   - Update `derived/_compare/<style>.png` and `derived/_compare/<style>_mood.png` with `tirol.style.mood.compose_variant_grid(...)`.
-  - Refresh the local web showcase (`site/`) with `.venv/bin/tirol build-web` when renders change. Only run `.venv/bin/tirol cad --variant <name>` when CAD is explicitly requested or confirmed.
+  - Only run `.venv/bin/tirol cad --variant <name>` when CAD is explicitly requested or confirmed.
 
 ## Outputs to verify
 

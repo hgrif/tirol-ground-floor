@@ -138,7 +138,8 @@ milling for underfloor heating; permit check for any footprint change.
     render additional mood angles (`kitchen_to_dining`, `dining_to_living`) for the shortlisted option(s).
   - Added the third mood hero camera `dining_wide` (2026-12-04): just inside the garden doors of the dining bay (between
     the slanted left wall and the bay's corner pier), a wide view over the dining table towards the (old) storage door; Layer-1 base + passes rendered, AI mood image pending.
-    Dropped the `mood/<cam>_compare.png` strips (unused; the web viewer pairs styled vs mood itself).
+    Dropped the `mood/<cam>_compare.png` strips (unused).
+  - Removed the static web viewer (`tirol build-web`, `src/tirol/web/`, `site/`) (2026-12-04).
 
 ## 6. Hand-off — not started
 - Per chosen variant: dimensioned plan (PNG/PDF), DXF, optionally IFC (Bonsai/ifcopenshell), wall demolition/new-build plan,

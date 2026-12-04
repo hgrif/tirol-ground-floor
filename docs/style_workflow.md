@@ -80,7 +80,7 @@ Outputs per variant (leaving the unstyled `views/neutral/` untouched):
 ## 5. Layer 2 — AI Mood Renders
 
 Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edges.png`, and `prompt.txt`:
-- **Built-in:** Generate atmospheric mood renders from `eye/<cam>.png` (or `clay.png`) + `prompt.txt` + reference inspiration photos, and save them as `derived/<name>/views/<style>/mood/<cam>_mood.png`. Hero shots: `living_to_kitchen`, `living_front`, `dining_wide`. No side-by-side strip is written: the web viewer (`tirol build-web`) pairs each `*_mood.png` with its styled `eye/<cam>.png` (slider / side-by-side).
+- **Built-in:** Generate atmospheric mood renders from `eye/<cam>.png` (or `clay.png`) + `prompt.txt` + reference inspiration photos, and save them as `derived/<name>/views/<style>/mood/<cam>_mood.png`. Hero shots: `living_to_kitchen`, `living_front`, `dining_wide`. No side-by-side strip is written.
 - **Gemini API ("Nano Banana", `tirol mood`):** `src/tirol/style/gemini.py` sends `eye/<cam>.png` + `prompt.txt`
   (falls back to `build_mood_prompt(geometry.json)`) + the style's reference board + the site photos for that camera
   direction, and writes `mood/<cam>_mood.png`.
