@@ -16,6 +16,7 @@ import numpy as np
 from mathutils import Euler, Matrix, Vector
 
 MM = 0.001
+SLAT_W, SLAT_PITCH = 30, 130  # slat_screen fins (mm): owner 2026-12-04 "open it up"
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -820,7 +821,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
             f.sphere(ox, oy, crown_z + oz, crown_r * 1.2 * sc, crown_r * 1.2 * sc, h * 0.30 * sc, mats["foliage"])
 
     elif t == "slat_screen":
-        sw, pitch = it.get("slat_w", 40) * MM, it.get("slat_pitch", 100) * MM
+        sw, pitch = SLAT_W * MM, SLAT_PITCH * MM
         n = max(2, round((w - sw) / pitch) + 1)
         step = (w - sw) / (n - 1)
         for k in range(n):
