@@ -835,9 +835,9 @@ def build(geo: dict, style: dict | None = None) -> dict:
             styled and o["kind"] == "door" and (in_glass_wall or "glass" in o["id"].lower() or o["id"] == "O_hall_door")
         ):
             _add_door_frame(o, cols["Openings"], smats["window_frames"])
-            if in_glass_wall:  # closed glass leaf in a slim frame
+            if in_glass_wall or "glass" in o["id"].lower():  # closed glass leaf in a slim frame
                 _add_glass_leaf(o, cols["Openings"], smats["window_frames"], glass, door_mats["handle"])
-        elif o["kind"] == "door" and in_glass_wall:  # diagnostic: glass leaf pane
+        elif o["kind"] == "door" and (in_glass_wall or "glass" in o["id"].lower()):  # diagnostic: glass leaf pane
             _add_glass_leaf(o, cols["Openings"], None, glass, None)
         elif o["kind"] == "window":  # diagnostic thin glass pane in the middle of the wall
             pane = box(
@@ -1155,15 +1155,15 @@ def build_item(it: dict, coll) -> None:
     elif t == "coffee_table":
         f.box(0, 0, h - 0.04, w, d, 0.04, wood)
         f.box(0, 0, 0.0, w - 0.1, d - 0.1, h - 0.04, item_mat("_wood_dark", (0.42, 0.30, 0.20)))
-    elif t == "plant_hanging":  # pot at the top, cord to the ceiling, trailing strands down to the item's z0
+    elif t == "plant_hanging":  # wall bracket at local +y (the wall), pot hanging from its tip, trailing strands
         green = item_mat("_foliage", (0.30, 0.48, 0.26), roughness=0.9)
         pot = min(w, d) * 0.6
+        f.box(0, d / 4, h + 0.15, 0.03, d / 2, 0.03, dark)  # bracket arm from the wall to above the pot
+        f.box(0, d / 2 - 0.01, h + 0.05, 0.06, 0.02, 0.16, dark)  # wall plate
+        f.box(0, 0, h, 0.01, 0.01, 0.15, dark, cyl=True)  # hanger cord
         f.box(0, 0, h - 0.20, pot, pot, 0.20, white, cyl=True)
-        f.box(0, 0, h, 0.01, 0.01, 0.25, dark, cyl=True)  # cord up to the ceiling
         f.box(0, 0, h - 0.30, w * 0.8, d * 0.8, 0.18, green, cyl=True)  # crown spilling over the rim
-        for k, (sx, sy, ln) in enumerate(
-            ((1, 0, 1.0), (-1, 0.3, 0.75), (0.2, 1, 0.9), (-0.3, -1, 0.6), (0.7, -0.7, 0.8))
-        ):
+        for sx, sy, ln in ((1, 0, 1.0), (-1, 0.3, 0.75), (0.2, 1, 0.9), (-0.3, -1, 0.6), (0.7, -0.7, 0.8)):
             r = w * 0.36
             f.box(sx * r, sy * r, (h - 0.25) * (1 - ln), 0.05, 0.05, (h - 0.25) * ln, green)
     elif t == "tv_wall":  # flat panel on the wall: thin dark bezel + screen face
