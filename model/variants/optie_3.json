@@ -36,7 +36,8 @@
   "Compass: owner 2026-12-04 means 'south' as downwards on the plan (-y, towards the street) for moving the dining table; plan-down convention, not a true compass bearing.",
   "Loveseat: no 1.5-seat item in the library (armchair 850, sofa_2 1900), so a new library item sofa_1_5 (1300 x 900 x 800, resizable 1100-1500) was added.",
   "Front low cabinet + play zone (owner 2026-12-04, options II and III): L_bench is a built-in low bench cabinet with drawers (library item bench_cabinet, 2540 x 500 x 450, x 20-2560) you can sit on, with a 2540 x 1300 play mat L_play in front of it (y 520-1820). The sketch's x ~2900 end runs past the WC wall (x 2573): not adopted.",
-  "Shed cabinet height (owner 2026-12-04): both shed cabinets (K_shed_tall, S_shed_cab_rear) extend to full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery under the 2120 shed ceiling, accepting the < 50 mm ceiling-margin warning). The 230 mm vertical step between the 2350 extension ceiling and 2120 shed ceiling along x 5200 / y 10820 naturally houses/boxes in the overhead steel beam above the cabinet fronts (exact beam depth to confirm with the structural engineer)."
+  "Shed cabinet height (owner 2026-12-04): both shed cabinets (K_shed_tall, S_shed_cab_rear) extend to full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery under the 2120 shed ceiling, accepting the < 50 mm ceiling-margin warning). The 230 mm vertical step between the 2350 extension ceiling and 2120 shed ceiling along x 5200 / y 10820 naturally houses/boxes in the overhead steel beam above the cabinet fronts (exact beam depth to confirm with the structural engineer).",
+  "Site measurements 2026-12-04 (M52, M69-M72): end-wall face x -371 -> -380 and the old shed X_kast shifted (east x 6280 -> 6240, back y 11657 -> 11647, rear-leg west x 4260 -> 4200); shed lining/room coordinates in this variant shifted with it (lining inner faces x 6090, y 11497, x 4350). Older coordinates quoted in the text above are pre-measurement."
  ],
  "structural_notes": [
   "W_rear_orig (1985 rear wall) kept: openings, lintels and the pier x 2600-3230 unchanged. The counter is built around the pier and fills the openings' floor band: no fixing/chasing into the pier without the engineer.",
@@ -94,11 +95,11 @@
      8040
     ],
     [
-     -371,
+     -380,
      8040
     ],
     [
-     -371,
+     -380,
      8650
     ],
     [
@@ -264,19 +265,19 @@
      8777
     ],
     [
-     6130,
+     6090,
      8777
     ],
     [
-     6130,
-     11507
+     6090,
+     11497
     ],
     [
-     4410,
-     11507
+     4350,
+     11497
     ],
     [
-     4410,
+     4350,
      10820
     ],
     [
@@ -320,11 +321,11 @@
      2466
     ],
     [
-     -371,
+     -380,
      2466
     ],
     [
-     -371,
+     -380,
      7923
     ],
     [
@@ -707,7 +708,7 @@
      7923
     ],
     [
-     -371,
+     -380,
      7923
     ]
    ],
@@ -853,19 +854,19 @@
    "name": "Internal insulation lining of the old shed (150 mm: 100 PIR + 32 battens + 18 MDF)",
    "path": [
     [
-     4260,
+     4200,
      10820
     ],
     [
-     4260,
-     11657
+     4200,
+     11647
     ],
     [
-     6280,
-     11657
+     6240,
+     11647
     ],
     [
-     6280,
+     6240,
      8627
     ],
     [

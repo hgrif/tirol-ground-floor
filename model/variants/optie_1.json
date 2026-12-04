@@ -34,7 +34,8 @@
   "Owner 2026-12-04 (sketch pad): the plant box in the dining bay (V_plant_bay) is removed; a desk chair (S_desk_chair, library desk_chair) is placed at the desk; the glass door gets a glass transom so the glass wall closes above the door up to the ceiling, and the front door is drawn as a real door (frame + closed leaf) in every variant (Blender builder).",
   "Shed (owner 2026-12-04, sketch pad, applies to all options): X_right AND X_dining_kast are removed (O_kast_door goes with X_right); the 200x200 corner pillar W_shed_pillar (x 5200-5400, y 10820-11020) carries the beam along the old X_right line. The shed is lined with 150 mm internal insulation W_shed_insul (100 PIR + 32 battens/service void + 18 MDF; was 120): back wall y 11657->11507, east x 6280->6130, rear-leg west x 4260->4410 (also closes the reveal where X_dining_kast stood) and south y 8627->8777. Two recessed cabinets (not protruding into the room); the green run's fronts are flush with the ORIGINAL HOUSE wall, i.e. the room-side face of the 1985 party wall W_party (x 5200) continued into the extension (owner correction 2026-12-04), so it reads as a continuation of the house wall; the pillar is shifted to x 5200-5400 to align with it (owner); blue S_shed_cab_rear in the rear leg (x 4420-5170, front y 10820 = dining face of X_rear_dining, 600 deep, 87 mm dead space behind) and green K_shed_tall in the main leg (front x 5200, y 8780-10810, 600 deep, 330 mm service void behind). The corner behind the pillar (x 5380-6130, y 10820-11507) is dead space.",
   "Cabinet depth (2026-12-04): 600 for both shed cabinets = standard PAX/METOD carcass, keeps the two cabinets interchangeable. Rear leg: 837 between the extension rear wall face and the back wall minus 150 lining = 687 clear -> 600 + 87 dead. Main leg: 930 clear from the house-wall line x 5200 to the lining (x 6130) -> 600 + 330 dead/service void; a deeper (750-800) cabinet was rejected because items at the back become hard to reach; a second shallow row behind is not reachable. The open 1200 coffee niche and its wall cabinets are dropped; a pocket-door bay in the green larder run can take the coffee machine (dry, no water). The freezer stays in K_tall_col.",
-  "Shed cabinet height (owner 2026-12-04): both shed cabinets (K_shed_tall, S_shed_cab_rear) run to full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery under the 2120 shed ceiling, accepting the < 50 mm ceiling-margin warning). The 230 mm vertical step between the 2350 extension ceiling and 2120 shed ceiling along x 5200 / y 10820 naturally houses/boxes in the overhead steel beam above the cabinet fronts (exact beam depth to confirm with the structural engineer)."
+  "Shed cabinet height (owner 2026-12-04): both shed cabinets (K_shed_tall, S_shed_cab_rear) run to full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery under the 2120 shed ceiling, accepting the < 50 mm ceiling-margin warning). The 230 mm vertical step between the 2350 extension ceiling and 2120 shed ceiling along x 5200 / y 10820 naturally houses/boxes in the overhead steel beam above the cabinet fronts (exact beam depth to confirm with the structural engineer).",
+  "Site measurements 2026-12-04 (M52, M69-M72): end-wall face x -371 -> -380 and the old shed X_kast shifted (east x 6280 -> 6240, back y 11657 -> 11647, rear-leg west x 4260 -> 4200); shed lining/room coordinates in this variant shifted with it (lining inner faces x 6090, y 11497, x 4350). Older coordinates quoted in the text above are pre-measurement."
  ],
  "structural_notes": [
   "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230, lintels): no structural work there.",
@@ -60,7 +61,7 @@
      7057
     ],
     [
-     -371,
+     -380,
      7057
     ]
    ],
@@ -137,19 +138,19 @@
    "name": "Internal insulation lining of the old shed (150 mm: 100 PIR + 32 battens + 18 MDF)",
    "path": [
     [
-     4260,
+     4200,
      10820
     ],
     [
-     4260,
-     11657
+     4200,
+     11647
     ],
     [
-     6280,
-     11657
+     6240,
+     11647
     ],
     [
-     6280,
+     6240,
      8627
     ],
     [
@@ -290,11 +291,11 @@
      7174
     ],
     [
-     -371,
+     -380,
      7174
     ],
     [
-     -371,
+     -380,
      8650
     ],
     [
@@ -396,19 +397,19 @@
      8777
     ],
     [
-     6130,
+     6090,
      8777
     ],
     [
-     6130,
-     11507
+     6090,
+     11497
     ],
     [
-     4410,
-     11507
+     4350,
+     11497
     ],
     [
-     4410,
+     4350,
      10820
     ],
     [
@@ -498,11 +499,11 @@
      2466
     ],
     [
-     -371,
+     -380,
      2466
     ],
     [
-     -371,
+     -380,
      7057
     ],
     [

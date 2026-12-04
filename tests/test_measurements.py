@@ -244,7 +244,7 @@ def test_cupboard_high_prio_measurements(raw):
     assert lv["shed_roof_edge_outside"] == 2540
     assert lv["shed_roof_edge_outside_source"] == "site: M114 2027-03-14"
     ((rid, v, m),) = res.checks
-    assert rid == "M112" and v == 1150 and m == pytest.approx(5405 - 4260)
+    assert rid == "M112" and v == 1150 and m == pytest.approx(5405 - 4200)  # X_kast rear-leg west x (M72, 2026-12-04)
     assert validate(Plan(res.raw)) == []
 
 
