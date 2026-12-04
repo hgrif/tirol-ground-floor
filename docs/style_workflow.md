@@ -87,8 +87,8 @@ Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edg
   - Key: `GEMINI_API_KEY` in `.env` in the **main checkout** (gitignored; read from worktrees too). Image generation
     needs pay-as-you-go billing on the key's Google Cloud project.
   - **Dry run by default** — shows inputs and the cost estimate; `--yes` makes the paid call(s).
-    `--model flash` (default, `gemini-3.1-flash-image`, ≈ €0.09/shot) for iterating; `--model pro`
-    (`gemini-3-pro-image`, ≈ €0.18/shot at 2K) for keepers. `--size 1K|2K|4K` (default 1K). Max 2 shots per run
+    `--model flash` (default, `gemini-3.1-flash-image`, ≈ €0.10/shot measured) for iterating; `--model pro`
+    (`gemini-3-pro-image`, ≈ €0.20–0.25/shot at 2K, estimate) for keepers. `--size 1K|2K|4K` (default 1K). Max 2 shots per run
     unless `--max-images` is raised.
   - **Budget cap:** every call is logged in `.tirol/gemini_spend.jsonl` (main checkout, gitignored); a call is refused
     when spent + worst-case estimate would exceed `GEMINI_BUDGET_EUR` (default €20, override in `.env`). Prices are
@@ -98,7 +98,7 @@ Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edg
 
 ```bash
 uv run tirol mood optie_1                                   # dry run: inputs + estimate
-uv run tirol mood optie_1 --yes                             # Flash 1K, both hero shots (~€0.18)
+uv run tirol mood optie_1 --yes                             # Flash 1K, both hero shots (~€0.21)
 uv run tirol mood optie_1 --cam living_front --model pro --size 2K --yes
 uv run tirol mood --spend
 ```
