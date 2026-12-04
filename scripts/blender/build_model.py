@@ -1562,6 +1562,28 @@ def _setup_styled_lighting(cols, geo: dict, style: dict, lighting_override: str 
             cols["Lights"].objects.link(ob)
 
 
+# Eye-level cameras added to the current plan and to every variant that does not define one of the same name
+# (a variant's own "cameras" entry wins). mm. (-200, 10150) lies inside the kitchen/dining room of the base plan
+# and of every variant (checked against derived/*/geometry.json).
+DEFAULT_NAMED_CAMERAS = {
+    # owner sketch-pad note: "extra viewpoint for all sketches that shows the old shed"
+    "dining_to_shed": {"location": [-200.0, 10150.0, 1550.0], "target": [6160.0, 9700.0, 1050.0], "lens": 34.0},
+}
+
+
+def add_default_named_cameras(cols, cams: dict, existing: set[str]) -> None:
+    for cname, cspec in DEFAULT_NAMED_CAMERAS.items():
+        if cname in existing:
+            continue
+        cams[f"eye/{cname}"] = add_camera(
+            f"Cam_eye_{cname}",
+            cols["Cameras"],
+            tuple(c * MM for c in cspec["location"]),
+            target=tuple(c * MM for c in cspec["target"]),
+            lens=cspec["lens"],
+        )
+
+
 def setup_scene(
     bounds,
     cols,
@@ -1644,8 +1666,10 @@ def setup_scene(
                 if cspec.get("orientation") == "portrait":
                     cam_ob["orientation"] = "portrait"
                 cams[f"eye/{cname}"] = cam_ob
+        add_default_named_cameras(cols, cams, set(named_cams))
     else:
         cams = base_cameras(cols, cx, cy, w, d, miny)
+        add_default_named_cameras(cols, cams, set())
     cams.update(orbit_cameras(cols, bounds, angles))
     configure_engine(s, engine, samples, device=device, threads=threads)
     return {"cams": cams, "aspect_top": w / d}
@@ -2045,6 +2069,8 @@ def render_all(
                     )
                     for k in named_eyes
                 ]
+    elif only:  # base plan: named eye cameras are rendered on request (--only), like in variants
+        shots += [(k, eye_res, "Walls", True, None, False) for k in sorted(cams) if k.startswith("eye/")]
     orbit_label_z = None if variant else 0.005
     if not styled:
         shots += [(k, orbit_res, "WallsCutaway", False, orbit_label_z, False) for k in cams if k.startswith("angles/")]
