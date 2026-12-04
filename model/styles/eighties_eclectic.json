@@ -1,0 +1,314 @@
+{
+ "$schema": "style.schema.json",
+ "name": "eighties_eclectic",
+ "title": "Starter Style — '80s Eclectic (Memphis pastels, rose marble, lacquer & chrome)",
+ "status": "starter",
+ "description": "Playful 1980s-eclectic profile that leans into the house's 1985 origins: pale rose-grey marble floor, warm cream walls, high-gloss pastel mint tall cabinetry with a glossy cobalt island and a Memphis-style black-and-white speckled terrazzo worktop, black lacquer dining table with mustard chairs, deep teal velvet sofa, lilac storage fronts and flamingo-pink / sunflower-yellow accents with polished chrome. Keeps the owner choices: aubergine stair and brushed RVS fittings.",
+ "inspiration_dir": "data/inspiratie",
+ "source_images": [],
+ "exterior": {
+  "front_view_photos": [
+   "data/tuin/front.avif"
+  ],
+  "front_view_backdrop": "data/converted/tuin/front_street_backdrop.png",
+  "front_view_description": "Quiet 1980s Utrecht-Lunetten residential street seen through the front living-room window: mature leafy green pollarded street trees right outside the glass filtering dappled daylight, parked cars along the kerb, and light brick / white-trimmed Dutch pitched-roof houses across the road.",
+  "rear_view_photos": [
+   "data/tuin/back_2.avif",
+   "data/tuin/back.avif"
+  ],
+  "rear_view_backdrop": "data/converted/tuin/rear_garden_backdrop.png",
+  "rear_view_description": "Lush, deep, wooded Utrecht back garden seen through the rear glazing and garden doors: brick-paved terrace right outside with a small round bistro table and terracotta-red wire patio chairs, rich green shrubs and ivy-covered dark garden shed on the right, a small flowering tree in the middle of the lawn, green hedge, and dense tall mature deciduous trees (birches and green canopy) filling the horizon with dappled sunlight and blue sky peeking through (NOT bare wooden fences or close neighbouring red-brick townhouses)."
+ },
+ "palette": [
+  {
+   "hex": "#F3EADB",
+   "name": "Warm cream plaster",
+   "role": "neutral",
+   "pixel_share": 0.28
+  },
+  {
+   "hex": "#E4CFC8",
+   "name": "Rose-grey marble",
+   "role": "neutral",
+   "pixel_share": 0.22
+  },
+  {
+   "hex": "#A8D8C8",
+   "name": "Pastel mint lacquer",
+   "role": "accent",
+   "pixel_share": 0.14
+  },
+  {
+   "hex": "#2F4DB3",
+   "name": "Memphis cobalt",
+   "role": "accent",
+   "pixel_share": 0.1
+  },
+  {
+   "hex": "#1F6F78",
+   "name": "Deep teal velvet",
+   "role": "accent",
+   "pixel_share": 0.08
+  },
+  {
+   "hex": "#E8607A",
+   "name": "Flamingo pink",
+   "role": "accent",
+   "pixel_share": 0.07
+  },
+  {
+   "hex": "#F2C230",
+   "name": "Sunflower yellow",
+   "role": "accent",
+   "pixel_share": 0.05
+  },
+  {
+   "hex": "#1C1B1B",
+   "name": "Black lacquer",
+   "role": "neutral",
+   "pixel_share": 0.04
+  },
+  {
+   "hex": "#D9DCDF",
+   "name": "Polished chrome",
+   "role": "metal",
+   "pixel_share": 0.02
+  }
+ ],
+ "materials": {
+  "floor": {
+   "color": "#E4CFC8",
+   "secondary_color": "#B9A39E",
+   "roughness": 0.22,
+   "pattern": "veined_stone",
+   "scale": 1.6,
+   "bump_strength": 0.02,
+   "note": "Pale rose-grey polished marble look (Rosa Portogallo style; UFH-compatible large-format stone or porcelain)"
+  },
+  "walls": {
+   "color": "#F3EADB",
+   "secondary_color": "#ECDFCC",
+   "roughness": 0.85,
+   "pattern": "limewash",
+   "scale": 2.0,
+   "bump_strength": 0.03
+  },
+  "ceiling": {
+   "color": "#FAF7F2",
+   "roughness": 0.92,
+   "pattern": "solid",
+   "bump_strength": 0.01
+  },
+  "window_frames": {
+   "color": "#E9E2D4",
+   "roughness": 0.55,
+   "pattern": "solid",
+   "note": "Off-white / light warm-beige (gebroken wit) window & door frames, as in the other profiles"
+  },
+  "baseboards": {
+   "color": "#F2EEE6",
+   "roughness": 0.45,
+   "pattern": "solid"
+  },
+  "kitchen_fronts": {
+   "color": "#A8D8C8",
+   "secondary_color": "#93C7B6",
+   "roughness": 0.16,
+   "pattern": "solid",
+   "note": "High-gloss pastel mint lacquer tall cabinetry"
+  },
+  "kitchen_island_fronts": {
+   "color": "#2F4DB3",
+   "secondary_color": "#243C8E",
+   "roughness": 0.18,
+   "pattern": "solid",
+   "note": "Glossy Memphis-cobalt lacquered island"
+  },
+  "kitchen_worktop": {
+   "color": "#F1ECE4",
+   "secondary_color": "#1E1E1E",
+   "roughness": 0.28,
+   "pattern": "terrazzo",
+   "scale": 3.0,
+   "bump_strength": 0.02,
+   "note": "Memphis-style white terrazzo with black speckle (Bacterio-like)"
+  },
+  "sofa_fabric": {
+   "color": "#1F6F78",
+   "secondary_color": "#185A62",
+   "roughness": 0.82,
+   "pattern": "boucle",
+   "scale": 5.0,
+   "bump_strength": 0.05,
+   "note": "Deep teal velvet modular sofa"
+  },
+  "dining_wood": {
+   "color": "#1C1B1B",
+   "secondary_color": "#2C2A29",
+   "roughness": 0.22,
+   "pattern": "solid",
+   "note": "Black lacquer dining table"
+  },
+  "dining_chairs": {
+   "color": "#E3B23C",
+   "secondary_color": "#1C1B1B",
+   "roughness": 0.45,
+   "pattern": "solid",
+   "note": "Mustard-yellow chairs on black / chrome frames"
+  },
+  "rug": {
+   "color": "#F3E4E1",
+   "secondary_color": "#E8607A",
+   "roughness": 0.95,
+   "pattern": "boucle",
+   "scale": 2.0,
+   "bump_strength": 0.12,
+   "note": "Graphic pastel rug with flamingo-pink squiggles"
+  },
+  "stair": {
+   "color": "#4F2A43",
+   "roughness": 0.42,
+   "pattern": "solid",
+   "note": "Aubergine-painted stair (owner, 2026-12-04), same for all variants"
+  },
+  "storage_fronts": {
+   "color": "#C7B6DC",
+   "roughness": 0.2,
+   "pattern": "solid",
+   "note": "Glossy lilac storage fronts"
+  },
+  "accent_primary": {
+   "color": "#E8607A",
+   "secondary_color": "#D04C67",
+   "roughness": 0.8,
+   "pattern": "boucle",
+   "scale": 3.0,
+   "bump_strength": 0.08,
+   "note": "Flamingo-pink armchair / cushions"
+  },
+  "accent_secondary": {
+   "color": "#F2C230",
+   "secondary_color": "#D9A91F",
+   "roughness": 0.6,
+   "pattern": "solid",
+   "note": "Sunflower-yellow accents (lamps, art)"
+  },
+  "metal_hardware": {
+   "color": "#D9DCDF",
+   "roughness": 0.1,
+   "metallic": 1.0,
+   "pattern": "brushed_metal",
+   "note": "Polished chrome stool frames, chair frames, lamp stems"
+  },
+  "rvs_fittings": {
+   "color": "#CEC8BF",
+   "secondary_color": "#B3AEA7",
+   "roughness": 0.36,
+   "metallic": 0.9,
+   "pattern": "brushed_metal",
+   "note": "Owner choice 2026-12-04: all sanitary/kitchen fittings in brushed stainless steel (RVS): kitchen Quooker tap + sink, toilet hand-basin tap + flush plate; same warm steel as the RVS island."
+  },
+  "foliage": {
+   "color": "#4D7A45",
+   "secondary_color": "#3A5E34",
+   "roughness": 0.65,
+   "pattern": "solid",
+   "note": "Big glossy-leaf palms and monstera"
+  }
+ },
+ "lighting": {
+  "garden_azimuth_deg": 90.0,
+  "latitude_deg": 52.06,
+  "preset": "afternoon",
+  "interior_kelvin": 2700,
+  "interior_boost": 1.0,
+  "sun_energy": 3.2,
+  "hdri": "assets/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+  "hdri_strength": 1.0,
+  "note": "Same Utrecht daylight as the other profiles; slightly warm interior light."
+ },
+ "furniture_assets": {
+  "dining_chair": {
+   "glb": "assets/furniture/dining_chair_02.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven dining_chair_02 (CC0); also used for the chairs around dining tables"
+  },
+  "bar_stool": {
+   "glb": "assets/furniture/metal_stool_01.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven metal_stool_01 (CC0)"
+  },
+  "pendant_light": {
+   "glb": "assets/furniture/modern_ceiling_lamp_01.glb",
+   "fit_mode": "fit_footprint",
+   "repeat": "auto",
+   "clamp_top_mm": 2340,
+   "note": "Poly Haven modern_ceiling_lamp_01 (CC0); long pendants become a row; cord clamped at the 2.35 m extension ceiling"
+  },
+  "plant": {
+   "glb": "assets/furniture/potted_plant_02.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven potted_plant_02 (CC0)"
+  },
+  "plant_floor": {
+   "glb": "assets/furniture/potted_plant_02.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven potted_plant_02 (CC0)"
+  },
+  "tv_unit": {
+   "glb": "assets/furniture/modern_wooden_cabinet.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven modern_wooden_cabinet (CC0); TV screen added procedurally"
+  },
+  "sideboard": {
+   "glb": "assets/furniture/modern_wooden_cabinet.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven modern_wooden_cabinet (CC0)"
+  },
+  "armchair": {
+   "glb": "assets/furniture/modern_arm_chair_01.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven modern_arm_chair_01 (CC0)"
+  },
+  "coffee_table": {
+   "glb": "assets/furniture/coffee_table_round_01.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven coffee_table_round_01 (CC0)"
+  },
+  "sofa_pillows": {
+   "glb": "assets/furniture/throw_pillows_01.glb",
+   "fit_mode": "fit_aspect",
+   "note": "Poly Haven throw_pillows_01 (CC0), placed on procedural sofas"
+  }
+ },
+ "motifs": [
+  {
+   "name": "Pale rose-grey marble floor throughout living room and extension",
+   "frequency": "recurring",
+   "applies_to": [
+    "floor"
+   ]
+  },
+  {
+   "name": "High-gloss pastel lacquer cabinetry vs. glossy cobalt island + Memphis speckle terrazzo worktop",
+   "frequency": "accent",
+   "applies_to": [
+    "kitchen_island",
+    "kitchen_peninsula",
+    "kitchen_tall"
+   ]
+  },
+  {
+   "name": "Memphis-eclectic colour pops: flamingo pink, sunflower yellow, teal, chrome",
+   "frequency": "accent",
+   "applies_to": [
+    "armchair",
+    "wall_art",
+    "pendant_light",
+    "rug"
+   ]
+  }
+ ],
+ "ai_prompt_style": "Eclectic 1980s-inspired Dutch family home with a contemporary twist, Memphis Group influence: pale rose-grey polished marble floor, warm cream plaster walls, high-gloss pastel mint lacquered tall kitchen cabinets, glossy cobalt-blue lacquered kitchen island with a white-and-black speckled terrazzo worktop, black lacquer dining table with mustard-yellow chairs on chrome frames, deep teal velvet modular sofa, flamingo-pink armchair, graphic pastel squiggle rug, lilac storage, sunflower-yellow and chrome lamps, glass-block and squiggle details, bold geometric art prints, big glossy palms. Aubergine-painted stair. Bright architectural editorial photography, 24mm tilt-shift lens, crisp vertical lines.",
+ "ai_prompt_negative": "changed wall layout, missing structural pier in rear wall, altered window or door positions, extra rooms, cluttered mess, kitsch costume-party look, neon signs, fisheye distortion, text overlays, watermarks"
+}

@@ -29,6 +29,7 @@ Available profiles:
 - `tirol_main` (`owner_profile`) — Synthesized from the owner's 196 Pinterest pins in `data/inspiratie/` (6 Tirol boards) paired with real site front-street and back-garden photos in `data/tuin/`: seamless warm sand-putty cast floor, chalk-putty limewash plaster, honey-golden fluted oak island, warm olive-moss tall/wall cabinetry, terracotta velvet/corduroy modular seating, and playful Dutch-eclectic accents.
 - `warm_minimal_playful` (`starter`) — Warm Scandinavian / Modern Dutch seamless sand microcement floor + matte sage & fluted oak kitchen + playful terracotta/ochre accents
 - `warm_oak_playful` (`starter`) — Light oak herringbone floor + warm putty cabinetry + playful fluted slate-blue island & terracotta accents
+- `eighties_eclectic` (`starter`) — '80s eclectic / Memphis: pale rose-grey marble floor, high-gloss pastel mint cabinetry + glossy cobalt island, speckled terrazzo worktop, black lacquer, teal velvet, flamingo-pink & sunflower accents, polished chrome
 
 Real site exterior views (`data/tuin/front.avif`, `back.avif`, `back_2.avif`) are wired via `exterior` in the style profile:
 - Cropped outdoor backdrops in `data/converted/tuin/` (`front_street_backdrop.png`, `rear_garden_backdrop.png`) are mounted behind the front and rear glazing in Layer-1 Blender styled renders (visible through glass/camera without blocking sunlight).
