@@ -15,7 +15,6 @@ from tirol.style.extract import extract_palette
 from tirol.style.mood import (
     build_mood_prompt,
     camera_exterior_photos,
-    compose_comparison_strip,
     compose_reference_collage,
     compose_variant_grid,
     styled_render_status,
@@ -97,16 +96,11 @@ def test_variant_multi_cameras_and_mood_prompt():
     assert "#D8CEC0" in prompt
 
 
-def test_comparison_compositors(tmp_path):
+def test_variant_grid_compositor(tmp_path):
     a = tmp_path / "blender.png"
     b = tmp_path / "mood.png"
     Image.new("RGB", (600, 400), (220, 210, 195)).save(a)
     Image.new("RGB", (600, 400), (195, 150, 120)).save(b)
-    strip = compose_comparison_strip(a, b, tmp_path / "strip.png", title="Test Strip", cell_w=300)
-    assert strip.exists()
-    with Image.open(strip) as im:
-        assert im.width == 16 * 3 + 300 * 2
-
     grid = compose_variant_grid(
         [("optie_1", {"living_to_kitchen": a}), ("optie_2", {"living_to_kitchen": b})],
         ["living_to_kitchen"],

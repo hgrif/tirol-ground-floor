@@ -64,15 +64,15 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
     --variant optie_1 --style tirol_main --engine cycles --samples 32 --skip-export
 
-# Targeted hero shots + conditioning passes only (fast prep for 2 Layer-2 mood shots)
+# Targeted hero shots + conditioning passes only (fast prep for the 3 Layer-2 mood hero shots)
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
     --variant optie_1 --style tirol_main --engine cycles --samples 32 \
-    --only living_to_kitchen,living_front --passes --skip-export
+    --only living_to_kitchen,living_front,dining_wide --passes --skip-export
 ```
 
 Outputs per variant (leaving the unstyled `views/neutral/` untouched):
 - `derived/<name>/views/<style>/birdseye.png`
-- `derived/<name>/views/<style>/eye/<cam>.png` (`living_to_kitchen`, `kitchen_to_dining`, `dining_to_living`, `living_front`, `backroom_to_street`, `front_to_garden`, `entrance_to_stairs`, `stairs_side`; cameras per variant in `cameras` of `model/variants/<name>.json`; iterate on a few with `--only stairs_side,front_to_garden`)
+- `derived/<name>/views/<style>/eye/<cam>.png` (`living_to_kitchen`, `kitchen_to_dining`, `dining_wide`, `dining_to_living`, `living_front`, `backroom_to_street`, `front_to_garden`, `entrance_to_stairs`, `stairs_side`; cameras per variant in `cameras` of `model/variants/<name>.json`; iterate on a few with `--only stairs_side,front_to_garden`)
 - `derived/<name>/views/<style>/overview.png`
 - `derived/<name>/_work/passes/<style>/<cam>/{clay.png,depth.png,edges.png,prompt.txt}`
 - Cross-variant matrix: `derived/_compare/<style>.png`
@@ -80,5 +80,5 @@ Outputs per variant (leaving the unstyled `views/neutral/` untouched):
 ## 5. Layer 2 — AI Mood Renders & Verification Strips
 
 Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edges.png`, and `prompt.txt`:
-- **Built-in:** Generate atmospheric mood renders from `eye/<cam>.png` (or `clay.png`) + `prompt.txt` + reference inspiration photos, then composite a side-by-side verification strip using `tirol.style.mood.compose_comparison_strip(...)` (`[Blender Styled | AI Mood Render]`).
+- **Built-in:** Generate atmospheric mood renders from `eye/<cam>.png` (or `clay.png`) + `prompt.txt` + reference inspiration photos, and save them as `derived/<name>/views/<style>/mood/<cam>_mood.png`. Hero shots: `living_to_kitchen`, `living_front`, `dining_wide`. No side-by-side strip is written: the web viewer (`tirol build-web`) pairs each `*_mood.png` with its styled `eye/<cam>.png` (slider / side-by-side).
 - **External (ComfyUI / Flux Depth / ControlNet):** Load `depth.png` + `edges.png` directly as Depth/Lineart conditioning with `prompt.txt`.

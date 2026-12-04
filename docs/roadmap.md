@@ -131,6 +131,9 @@ milling for underfloor heating; permit check for any footprint change.
 - Next (Phase 2 polish, optional):
   - Incorporate any kept/specific furniture pieces, confirm exact garden compass orientation (`garden_azimuth_deg`), and
     render additional mood angles (`kitchen_to_dining`, `dining_to_living`) for the shortlisted option(s).
+  - Added the third mood hero camera `dining_wide` (2026-12-04): just inside the garden doors of the dining bay (between
+    the slanted left wall and the bay's corner pier), a wide view over the dining table towards the (old) storage door; Layer-1 base + passes rendered, AI mood image pending.
+    Dropped the `mood/<cam>_compare.png` strips (unused; the web viewer pairs styled vs mood itself).
 
 ## 6. Hand-off — not started
 - Per chosen variant: dimensioned plan (PNG/PDF), DXF, optionally IFC (Bonsai/ifcopenshell), wall demolition/new-build plan,
