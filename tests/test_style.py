@@ -231,6 +231,10 @@ def test_image_tile_material_needs_existing_texture_and_size():
 def test_tirol_main_owner_material_choices():
     m = load_style("tirol_main").materials
     assert m["floor"].pattern == "image_tile" and m["floor"].tile_size_mm == 600
+    # Blender maps one image repeat to tile_size_mm on both world axes (scripts/blender/materials.py::_image_tile),
+    # so the tile image must be square or the 600 x 600 panels would render stretched.
+    w, h = Image.open(ROOT / m["floor"].texture).size
+    assert w == h
     assert m["kitchen_island_fronts"].metallic >= 0.8 and m["kitchen_island_worktop"].metallic >= 0.8
     assert (
         m["rvs_fittings"].pattern == "brushed_metal" and m["rvs_fittings"].metallic >= 0.8
