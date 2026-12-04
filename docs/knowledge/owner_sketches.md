@@ -180,6 +180,34 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 - Front part of the house (old living room): cabinet wall with ||| fronts beside the stair; against the front facade a
   **desk**, or a low cabinet or a couch; the space could also be a **kids' play room** **[owner]**.
 - WC + meterkast: draw them in at their current position **[owner]**.
+- **Sketch-pad review of `optie_4`, 2026-12-04** **[owner]** (4 notes; the loops only mark *where*, all sizes computed
+  from `plan.json` + library; two red test marks in Sketch 1 — a line at y 7085 and a rectangle — were not the owner's
+  and are ignored):
+  1. *"Wall should be here (red), kitchen island in blue"*: the red loop runs along the end-wall line from y ≈ 6550 to the
+     corner pier. Rather than a new partition, the existing load-bearing end wall `W_left` simply **stays** there: the
+     end-wall opening `O_endwall_wide` is shortened from y 5160–8400 to **y 5160–6550** (1390 clear) → less structural
+     work (engineer still needed for that lintel). The island `K_island` moves to the blue loop: against the kitchen face
+     of that wall, running along y (1520 × 800, y 7100–8620). The aisle to the slanted run tapers from 928 to ~1170 mm
+     (≥ 900 minimum, below the 1200 guidance at the street end — a 650–700 deep counter would widen it). No stools any
+     more (`K_stool_1/2` removed); the pendant follows. The TV `L_tv` moves onto the wall's living face (x 0).
+  2. *"Couch more like this (but a bit from the walls)"*: `L_sofa` (`sofa_l`) moves into the **corner of the extension
+     strip**: main run 120 mm off the garden wall (x 2300–3930), long leg x 2980–3930 from y 8770. Two deviations from
+     the drawing, to confirm: the owner drew the long leg from y ≈ 7000, i.e. across the 1985 rear wall line (a sofa can't
+     straddle that wall/threshold; floor levels may differ), and with its back on the party-wall/shed line, which would
+     close off the shed cabinets of note 3. With the back at x 3930 a 900 route runs from the merged opening behind the
+     sofa to the cabinets. The sofa partly stands in front of the garden door pair `O_dining_doors` (open). The rug moves
+     in front of it.
+  3. *"Cabinets like this (similar to other options)"*: the shed gets the **continuous L of tall cabinets as in
+     `optie_1`**: `P_cab_outer` (outer wall, y 8627–11037) + `P_cab_rear` (rear wall, x 4260–6280), replacing the wardrobe
+     run `P_cabinets`. For the rear leg the partition `X_dining_kast` is removed as well (with `X_right`) → engineer.
+     Conflict with note 2 resolved as above: the cabinets stay in the old shed, the sofa in the living strip, with a 900
+     route between them.
+  4. *"Do something creative with the front room"* — **proposal for the owner to react to: "library snug + guest
+     room"**: a 3-seat sofa-bed `S_sofabed` with its back to the end wall, framed by two bookcases `S_books_1/2` (one
+     built-in joinery niche, possibly with a shelf over the sofa); the desk `S_desk` + chair stay under the front window,
+     with a reading chair `S_armchair` + floor lamp `S_lamp` in the window corner; a round rug `S_rug` keeps the middle
+     free as a play floor. One room that works as study, reading room, guest room (the bed unfolds ~2 m into the room) and
+     kids' den; the cabinet wall on the stair and the open line A to the rear are kept.
 
 ## 4. Comparison
 | | I | II | III | IV |
