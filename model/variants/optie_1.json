@@ -699,14 +699,9 @@
    "rotation": 270,
    "w": 2030,
    "h": 1920,
-   "features": [
-    {
-     "role": "freezer",
-     "offset": 300
-    }
-   ],
-   "label": "Recessed tall cabinets (green)",
-   "note": "Owner 2026-12-04 (green on the sketch pad): recessed tall cabinet run in the main leg of the old shed, fronts flush with the ORIGINAL HOUSE wall (owner correction 2026-12-04): on the room-side face line of the 1985 party wall W_party (x 5200), continued into the extension, so from the kitchen/dining the cabinet wall reads as a continuation of the house wall; fills the alcove from x 5200 towards the insulated east wall; y 8780-10810 (between the south insulation and the pillar). 600 deep standard carcasses (x 5200-5800). Integrated 600 freezer column at the south (kitchen) end, then larder / pantry bays; one bay can be a pocket-door coffee/appliance garage (replaces the earlier open 1200 coffee niche). 330 mm service void behind (x 5800-6130) = accepted dead space. Not to the ceiling (owner 2026-12-04): a ~200 mm horizontal beam/bulkhead runs above the cabinet fronts on the old wall line (underside ~1920, the steel beam along the removed X_right line boxed in), so cabinet height = 2120 shed ceiling - 200 = 1920. The bulkhead is not modelled as geometry (the variant format has no raised walls/lintels); it is recorded here and in structural_notes."
+   "features": [],
+   "label": "Recessed tall cabinets (green): larder / pantry",
+   "note": "Owner 2026-12-04 (green on the sketch pad): recessed tall cabinet run in the main leg of the old shed, fronts flush with the ORIGINAL HOUSE wall (owner correction 2026-12-04): on the room-side face line of the 1985 party wall W_party (x 5200), continued into the extension, so from the kitchen/dining the cabinet wall reads as a continuation of the house wall; fills the alcove from x 5200 towards the insulated east wall; y 8780-10810 (between the south insulation and the pillar). 600 deep standard carcasses (x 5200-5800). All larder / pantry bays (the freezer stays in K_tall_col; the first 600 bay at the kitchen end is a larder); one bay can be a pocket-door coffee/appliance garage (replaces the earlier open 1200 coffee niche). 330 mm service void behind (x 5800-6130) = accepted dead space. Not to the ceiling (owner 2026-12-04): a ~200 mm horizontal beam/bulkhead runs above the cabinet fronts on the old wall line (underside ~1920, the steel beam along the removed X_right line boxed in), so cabinet height = 2120 shed ceiling - 200 = 1920. The bulkhead is not modelled as geometry (the variant format has no raised walls/lintels); it is recorded here and in structural_notes."
   },
   {
    "id": "S_shed_cab_rear",

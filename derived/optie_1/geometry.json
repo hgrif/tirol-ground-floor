@@ -2441,7 +2441,7 @@
   {
    "id": "K_shed_tall",
    "type": "kitchen_run_tall",
-   "name": "Recessed tall cabinets (green)",
+   "name": "Recessed tall cabinets (green): larder / pantry",
    "category": "kitchen",
    "polygon": [
     [
@@ -2470,18 +2470,8 @@
    "d": 620,
    "z0": 0,
    "h": 1920.0,
-   "features": {
-    "freezer": [
-     5500.0,
-     10510.0
-    ]
-   },
-   "feature_offsets": [
-    {
-     "role": "freezer",
-     "offset": 300.0
-    }
-   ]
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "S_shed_cab_rear",
