@@ -172,6 +172,14 @@
    "metallic": 0.85,
    "pattern": "brushed_metal"
   },
+  "faucet": {
+   "color": "#CEC8BF",
+   "secondary_color": "#B3AEA7",
+   "roughness": 0.36,
+   "metallic": 0.9,
+   "pattern": "brushed_metal",
+   "note": "Owner choice 2026-12-04: all faucets (kitchen Quooker tap + toilet hand-basin tap) in brushed stainless steel (RVS), same warm steel as the RVS island."
+  },
   "foliage": {
    "color": "#547049",
    "secondary_color": "#3E5635",
