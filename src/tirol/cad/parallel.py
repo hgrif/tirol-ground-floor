@@ -144,7 +144,16 @@ def parse_args(argv: list[str], default_backends: tuple[str, ...] = ALL_BACKENDS
             allow_fallback = False
         elif a == "--strict":
             strict = True
-        elif a in ("--engine", "--angles", "--samples", "--style", "--lighting", "--device", "--threads"):
+        elif a in (
+            "--engine",
+            "--angles",
+            "--samples",
+            "--style",
+            "--lighting",
+            "--device",
+            "--threads",
+            "--resolution",
+        ):
             if i + 1 >= len(argv):
                 raise SystemExit(f"{a} requires a value")
             blender_extra.extend([a, argv[i + 1]])

@@ -36,11 +36,13 @@ Turn an owner sketch or redesign idea into a data-driven variant (`model/variant
    ```
 4. Read `derived/<name>/report.md` and resolve every **error**; address or document every **warning** in `assumptions`. Structural findings stay documented for the structural engineer.
 5. Visually inspect `derived/<name>/plan/plan.png` and `compare.png` with `read_file`.
-6. Build 3D renders if visual review is needed:
+6. Build **neutral** 3D renders (`960×640` default) if visual review is needed:
    ```bash
    MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --variant <name>
    ```
    Inspect `derived/<name>/views/neutral/overview.png` (and `eye_level.png` / `top_ortho.png`) with `read_file`.
+   - **Do NOT run CAD** (`tirol cad` / LibreCAD / FreeCAD) unless explicitly asked (and confirm first even on a "full rerun").
+   - **Do NOT run stylized Layer-1 (`--style`) or Layer-2 AI mood renders** unless explicitly asked; if existing stylized renders are > 24 h old (check with `.venv/bin/tirol style-status <name>`), confirm with the user first before regenerating.
 7. Verify the variant test suite passes:
    ```bash
    MPLCONFIGDIR=/tmp/matplotlib .venv/bin/pytest -q tests/test_variants.py

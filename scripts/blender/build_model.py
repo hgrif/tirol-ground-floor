@@ -93,6 +93,19 @@ CUTAWAY_Z = 2.25  # m, wall height in the cut-away renders: above 2.2 m tall uni
 PLAN_CUT_Z = 1.2  # m, horizontal section height for the top view (architectural plan convention)
 CEILING_T = 0.08  # m, ceiling slab thickness drawn on top of each room (full-height walls run up through it)
 LABEL_Z_TOP = 2.9  # m, labels are lifted above all geometry for the top view
+DEFAULT_EYE_RES = (960, 640)  # 3:2 default for fast Blender renders (override via --resolution WxH)
+
+
+def parse_resolution(spec: str) -> tuple[int, int]:
+    """Parse a 'WxH' resolution string (e.g. '960x640' or '1280x854') into (width, height)."""
+    cleaned = spec.strip().lower().replace("×", "x")
+    parts = cleaned.split("x")
+    if len(parts) != 2:
+        raise ValueError(f"invalid resolution {spec!r}: expected WxH (e.g. 960x640)")
+    w, h = int(parts[0]), int(parts[1])
+    if w <= 0 or h <= 0:
+        raise ValueError(f"invalid resolution {spec!r}: width and height must be positive")
+    return w, h
 
 
 # --------------------------------------------------------------------------- helpers
@@ -127,6 +140,11 @@ def parse_args() -> argparse.Namespace:
                    help="folder for --passes output (default: --out/_work/passes/<style or neutral>)")  # fmt: skip
     p.add_argument("--only", default=None,
                    help="comma-separated shot names to render (e.g. eye/stairs_side,birdseye); default: all")  # fmt: skip
+    p.add_argument(
+        "--resolution",
+        default=f"{DEFAULT_EYE_RES[0]}x{DEFAULT_EYE_RES[1]}",
+        help="eye-level render resolution WxH (default: 960x640; bird's-eye/orbit/top scale proportionally)",
+    )
     glb_group = p.add_mutually_exclusive_group()
     glb_group.add_argument("--glb", dest="export_glb", action="store_true", default=None, help="force .glb export")
     glb_group.add_argument("--no-glb", dest="export_glb", action="store_false", help="skip .glb export")
@@ -1744,7 +1762,11 @@ def configure_engine(s, engine: str, samples: int, device: str = "cpu", threads:
 
 
 def render_conditioning_passes(
-    passes_dir: Path, cams: dict, cols: dict, res: tuple[int, int] = (1536, 1024)
+    passes_dir: Path,
+    cams: dict,
+    cols: dict,
+    res: tuple[int, int] = DEFAULT_EYE_RES,
+    only: set[str] | None = None,
 ) -> list[Path]:
     """Render pixel-aligned clay.png, depth.png, and Freestyle edges.png for each eye-level camera."""
     s = bpy.context.scene
@@ -1754,6 +1776,8 @@ def render_conditioning_passes(
     eye_keys = sorted(k for k in cams if k.startswith("eye/"))
     if not eye_keys and "eye_level" in cams:
         eye_keys = ["eye_level"]
+    if only:
+        eye_keys = [k for k in eye_keys if k in only or k.split("/")[-1] in only]
     if not eye_keys:
         return []
 
@@ -1938,36 +1962,38 @@ def render_all(
     renders_subdir: str = "views/neutral",
     passes_dir: Path | None = None,
     only: set[str] | None = None,
+    eye_res: tuple[int, int] = DEFAULT_EYE_RES,
 ) -> list[Path]:
     s = bpy.context.scene
     rdir = out / renders_subdir
     rdir.mkdir(parents=True, exist_ok=True)
     lc = {c.name: c for c in bpy.context.view_layer.layer_collection.children}
-    eye_res = (1280, 854) if styled else (1920, 1280)
+    rw, _rh = eye_res
+    birdseye_res = (rw, round(rw * 3 / 4))  # 4:3 -> 960x720 at default 960x640
+    orbit_res = (rw, round(rw * 3 / 4))
+    top_h = round(rw * 1.5)  # 1440 at default 960x640 (keeps room labels crisp)
     # shot: (resolution, visible wall collection, ceilings?, label z, exterior?)
     shots = [
-        ("top_ortho", (round(2000 * aspect_top), 2000), "WallsPlanCut", False, LABEL_Z_TOP, False),
+        ("top_ortho", (round(top_h * aspect_top), top_h), "WallsPlanCut", False, LABEL_Z_TOP, False),
         ("living_to_garden", eye_res, "Walls", True, 0.005, styled),
-        ("birdseye_cutaway", (1920, 1440), "WallsCutaway", False, 0.005, False),
+        ("birdseye_cutaway", birdseye_res, "WallsCutaway", False, 0.005, False),
     ]
     if variant:  # labels would float inside furniture in the perspective views: show them only on top
         named_eyes = sorted(k for k in cams if k.startswith("eye/"))
         if styled and named_eyes:
             shots = [
-                ("birdseye", (1280, 960), "WallsCutaway", False, None, False),
+                ("birdseye", birdseye_res, "WallsCutaway", False, None, False),
                 *[(k, eye_res, "Walls", True, None, True) for k in named_eyes],
             ]
         else:
             shots = [
-                ("top_ortho", (round(2000 * aspect_top), 2000), "WallsPlanCut", False, LABEL_Z_TOP, False),
-                ("birdseye", (1920, 1440), "WallsCutaway", False, None, False),
+                ("top_ortho", (round(top_h * aspect_top), top_h), "WallsPlanCut", False, LABEL_Z_TOP, False),
+                ("birdseye", birdseye_res, "WallsCutaway", False, None, False),
                 ("eye_level", eye_res, "Walls", True, None, styled),
             ]
     orbit_label_z = None if variant else 0.005
     if not styled:
-        shots += [
-            (k, (1440, 1080), "WallsCutaway", False, orbit_label_z, False) for k in cams if k.startswith("angles/")
-        ]
+        shots += [(k, orbit_res, "WallsCutaway", False, orbit_label_z, False) for k in cams if k.startswith("angles/")]
         angles_dir = rdir / "angles"
         if angles_dir.is_dir() and not only:  # drop views of an earlier run with a different --angles
             for old in angles_dir.glob("*.png"):
@@ -2008,7 +2034,7 @@ def render_all(
         files.append(f)
         print(f"[build_model] rendered {f} ({time.monotonic() - t_shot:.1f}s)")
     if passes_dir is not None:
-        files += render_conditioning_passes(passes_dir, cams, cols, res=eye_res)
+        files += render_conditioning_passes(passes_dir, cams, cols, res=eye_res, only=only)
     lc["Walls"].exclude = False
     for name in ["WallsPlanCut", "WallsCutaway", "Ceilings"]:
         lc[name].exclude = True
@@ -2102,6 +2128,7 @@ def main() -> None:
             renders_subdir=args.renders_subdir,
             passes_dir=passes_dir,
             only={x.strip() for x in args.only.split(",") if x.strip()} if args.only else None,
+            eye_res=parse_resolution(args.resolution),
         )
     bpy.context.preferences.filepaths.save_version = 0  # no .blend1 backups
     bpy.ops.wm.save_as_mainfile(filepath=str(blend), compress=True)

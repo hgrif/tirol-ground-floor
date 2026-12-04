@@ -104,5 +104,8 @@ def test_workers_skip_export_and_auto_threads(run):
     assert cmd[cmd.index("--threads") + 1] == "6"
 
     # Explicit --threads takes precedence over auto_threads
-    cmd_explicit = run.blender_cmd("blender", jobs[0], [*extra, "--threads", "4"], auto_threads=6)
+    cmd_explicit = run.blender_cmd(
+        "blender", jobs[0], [*extra, "--threads", "4", "--resolution", "1280x854"], auto_threads=6
+    )
     assert cmd_explicit[cmd_explicit.index("--threads") + 1] == "4"
+    assert cmd_explicit[cmd_explicit.index("--resolution") + 1] == "1280x854"

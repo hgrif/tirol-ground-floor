@@ -6,10 +6,13 @@ Dimensions, clearances, wall positions, and furniture sizes always come from mod
 
 from __future__ import annotations
 
+import time
 from pathlib import Path
+from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+from tirol.paths import DERIVED, outputs
 from tirol.plan import ROOT
 from tirol.style.model import StyleProfile
 
@@ -178,7 +181,7 @@ def compose_comparison_strip(
     mood_img: Path,
     out_path: Path,
     title: str = "",
-    cell_w: int = 1280,
+    cell_w: int = 960,
 ) -> Path:
     """Create a side-by-side [Blender Styled (Exact Geometry) | AI Mood Render (Atmosphere Only)] PNG."""
     with Image.open(blender_img) as a, Image.open(mood_img) as b:
@@ -298,3 +301,69 @@ def compose_variant_grid(
     out_path.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out_path, optimize=True)
     return out_path
+
+
+def styled_render_status(
+    variant: str,
+    style: str = "tirol_main",
+    *,
+    max_age_hours: float = 24.0,
+    derived_dir: Path = DERIVED,
+    now: float | None = None,
+) -> dict[str, Any]:
+    """Check existence and age (hours) of Layer-1 styled and Layer-2 mood renders for a variant.
+
+    Used to enforce the opt-in / >1-day stale-confirmation rule before spending Blender or AI mood quota.
+    """
+    ref_now = time.time() if now is None else now
+    sdir = outputs(variant, derived=derived_dir).view_dir(style)
+
+    layer1_files: list[Path] = []
+    if sdir.is_dir():
+        eye_dir = sdir / "eye"
+        if eye_dir.is_dir():
+            layer1_files.extend(sorted(eye_dir.glob("*.png")))
+        for fname in ("birdseye.png", "eye_level.png"):
+            p = sdir / fname
+            if p.is_file():
+                layer1_files.append(p)
+
+    mood_dir = sdir / "mood"
+    mood_files = sorted(mood_dir.glob("*_mood.png")) if mood_dir.is_dir() else []
+
+    def _age_stats(files: list[Path]) -> tuple[int, float | None, float | None, bool]:
+        if not files:
+            return 0, None, None, False
+        ages = [max(0.0, (ref_now - p.stat().st_mtime) / 3600.0) for p in files]
+        oldest = round(max(ages), 1)
+        newest = round(min(ages), 1)
+        return len(files), oldest, newest, oldest > max_age_hours
+
+    l1_n, l1_old, l1_new, l1_stale = _age_stats(layer1_files)
+    m_n, m_old, m_new, m_stale = _age_stats(mood_files)
+
+    if l1_n == 0 and m_n == 0:
+        status = "missing"
+        action = "skip unless explicitly asked (or confirm on full rerun)"
+    elif l1_stale or m_stale:
+        status = "stale"
+        action = f"older than {max_age_hours:g}h — confirm with user before regenerating"
+    else:
+        status = "fresh"
+        action = f"within {max_age_hours:g}h — skip unless explicitly asked"
+
+    return {
+        "variant": variant,
+        "style": style,
+        "max_age_hours": max_age_hours,
+        "status": status,
+        "action": action,
+        "layer1_count": l1_n,
+        "layer1_oldest_age_h": l1_old,
+        "layer1_newest_age_h": l1_new,
+        "layer1_stale": l1_stale,
+        "mood_count": m_n,
+        "mood_oldest_age_h": m_old,
+        "mood_newest_age_h": m_new,
+        "mood_stale": m_stale,
+    }

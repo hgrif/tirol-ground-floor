@@ -59,11 +59,22 @@ def test_parse_args_defaults_and_filters(monkeypatch):
             "warm_minimal_playful",
             "--device",
             "gpu",
+            "--resolution",
+            "960x640",
             "--passes",
             "--no-glb",
         ]
     )
-    assert cfg_styled.blender_extra == ["--style", "warm_minimal_playful", "--device", "gpu", "--passes", "--no-glb"]
+    assert cfg_styled.blender_extra == [
+        "--style",
+        "warm_minimal_playful",
+        "--device",
+        "gpu",
+        "--resolution",
+        "960x640",
+        "--passes",
+        "--no-glb",
+    ]
 
 
 def test_parse_args_rejects_unknown_backend():

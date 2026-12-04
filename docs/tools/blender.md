@@ -27,11 +27,12 @@ Blender was installed with Homebrew: `brew install --cask blender` (Blender 5.3.
 ## Commands
 
 ```sh
-uv run python scripts/blender/run.py                 # build + glb + 3 renders (~10 s)
+uv run python scripts/blender/run.py                 # build + glb + neutral renders at 960x640 (~8 s)
 uv run python scripts/blender/run.py --refresh       # first `tirol all`, then build
 uv run python scripts/blender/run.py --no-render     # .blend + .glb only
 uv run python scripts/blender/run.py --engine workbench   # fallback if EEVEE fails headless
 uv run python scripts/blender/run.py --samples 64    # smoother EEVEE/Cycles renders
+uv run python scripts/blender/run.py --resolution 1280x854  # override default 960x640 for high-res finals
 uv run python scripts/blender/run.py --engine cycles --device auto  # uses Metal/GPU when available, CPU fallback
 uv run python scripts/blender/run.py --all-variants --workers 2     # build/render multiple variants in parallel
 uv run python scripts/blender/run.py --variant <name>   # a design variant, see "Variants" below
@@ -42,8 +43,10 @@ runs Blender with `--factory-startup` and `--python-exit-code 1`, so a Python er
 Cycles uses persistent BVH/shader data across camera shots, adaptive sampling with tuned interior bounces, thin
 shadow-transparent architectural glass, and fast 0-bounce depth/edge passes (`--device cpu|auto|gpu`, defaulting to
 `cpu` because headless Blender 5.3.0 Cycles Metal can stall on macOS; EEVEE uses Metal directly and renders a full
-styled variant in ~35 s). Styled runs (`--style`) skip the heavy `.glb` re-export by default (pass `--glb` to force
-it, or `--no-glb` to skip `.glb` in any mode).
+styled variant in ~20–30 s). Eye-level renders default to `960×640` (`960×720` bird's-eye/orbit, `1440` px tall
+`top_ortho`; pass `--resolution WxH` to override). When `--only` is passed alongside `--passes`, conditioning passes
+are rendered only for the selected cameras. Styled runs (`--style`) skip the heavy `.glb` re-export by default (pass
+`--glb` to force it, or `--no-glb` to skip `.glb` in any mode).
 
 ## What the script builds
 

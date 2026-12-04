@@ -50,7 +50,8 @@ uv run tirol render-variant <name>     # + geometry.json, plan/{plan.png,compare
 uv run tirol variant-all               # all variants in model/variants/
 uv run python scripts/blender/run.py --variant <name>   # Blender top/bird's-eye/eye-level renders of a variant
 uv run python scripts/variant_discussion.py [name]      # sketch | render discussion sheets (docs/figures/variant_discussion/)
-uv run tirol cad [--variant <name> | --all-variants | --all]        # LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM in parallel
+uv run tirol style-status [<name>]                     # check age (>24h) of styled & AI mood renders before rerunning
+uv run tirol cad [--variant <name> | --all-variants | --all]        # LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM in parallel (opt-in)
 uv run tirol render-all [--variant <name> | --all-variants | --all] # Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
 uv run tirol build-web [--out site] [--serve]                       # static shareable HTML/CSS/JS viewer (docs/tools/web_viewer.md)
 uv run python scripts/build_sketch_pad.py                           # sketch-pad artifact bundle: draw over any plan (docs/tools/sketch_pad.md)
@@ -75,4 +76,5 @@ Sketch → variant workflow: `docs/design_workflow.md` (read intent from sketche
   `measured_on_site`, `measured_by`, log). Hand edits: set `confidence: measured_on_site` and note the date.
 - Structural changes (end wall, party wall, pier in the 1985 rear wall, lintels) need a structural engineer.
 - Original photos have EXIF orientation: use `magick … -auto-orient` when cropping.
+- Render limits: Blender defaults to `960×640`; do not run CAD (`tirol cad`/LibreCAD/FreeCAD) unless asked (confirm first even on a full rerun); do not run stylized Layer-1 (`--style`) or Layer-2 AI mood renders unless asked (if `tirol style-status` shows > 24 h old, still confirm with the user first).
 - Do implementation work in git worktrees (not directly on `main` in the main checkout) and merge back when done; fan out parallelisable work (document transcription, Blender renders, context summaries, variant checks) to subagents where possible.

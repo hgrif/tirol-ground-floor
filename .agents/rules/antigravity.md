@@ -18,6 +18,12 @@ The shared project rules live in `AGENTS.md` (symlinked to `CLAUDE.md`). Apply t
   - Use `invoke_subagent(..., Workspace="share")` (isolated working copy sharing `.git`, equivalent to a git worktree) or explicit `git worktree` branches instead of editing directly on `main` for feature/variant/measurement work, then merge back to `main` once validated.
   - Fan out independent work (document transcription, Blender renders, context summaries, variant checks) to parallel subagents (`research` for read-only analysis, `self` for edits/builds).
 
+## Render defaults & limits
+
+- **Blender resolution:** default is `960×640` eye-level (`960×720` bird's-eye/orbit). Only pass `--resolution 1280x854` (or higher) when explicitly requested.
+- **CAD is opt-in:** do **not** run `tirol cad` (LibreCAD / FreeCAD) or CAD backends in `tirol render-all` unless explicitly asked. Even on a "full rerun", confirm with the user first before running CAD.
+- **Stylized & AI mood renders are opt-in:** do **not** run Layer-1 styled (`--style`) or Layer-2 AI mood renders unless explicitly asked. If existing stylized renders are > 24 h old (check with `.venv/bin/tirol style-status <variant>`), confirm with the user before regenerating. Limit Layer-2 AI mood runs to the 2 hero shots (`living_to_kitchen`, `living_front`) of the target variant.
+
 ## Visual verification
 
 - After changing `model/plan.json` or any `model/variants/*.json`, always inspect the generated 2D PNGs (`derived/current/plan/plan.png`, `derived/<name>/plan/plan.png`) and Blender renders with `read_file` rather than assuming geometry is right from numbers alone.
