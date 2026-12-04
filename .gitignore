@@ -7,6 +7,7 @@ __pycache__/
 .DS_Store
 scratch/
 site/
+site_sketch/
 *.blend1
 *.FCBak
 

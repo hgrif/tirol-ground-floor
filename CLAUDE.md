@@ -48,6 +48,7 @@ uv run python scripts/variant_discussion.py [name]      # sketch | render discus
 uv run tirol cad [--variant <name> | --all-variants | --all]        # LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM in parallel
 uv run tirol render-all [--variant <name> | --all-variants | --all] # Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
 uv run tirol build-web [--out site] [--serve]                       # static shareable HTML/CSS/JS viewer (docs/tools/web_viewer.md)
+uv run python scripts/build_sketch_pad.py                           # sketch-pad artifact bundle: draw over any plan (docs/tools/sketch_pad.md)
 ```
 
 ## Design variants
