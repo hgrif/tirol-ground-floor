@@ -33,7 +33,7 @@
   "Under-stair cupboard (owner 2026-12-04: 'trapkast is now from glass.. make it a thin wall again; it's for storage' + closed door): the stair's upper half (y 3950-5160) and its garden end are a solid 70 mm gypsum-block wall again (W_stair_kast_o3) instead of fixed glass, with a closed cupboard door from the living room at the current Funda position (O_stair_kast_o3, y 4240-5030, leaf: 'closed' drawn closed in 3D). The cupboard's low end under the stair at y 3950 (towards the hall) is closed by a panel under the stringer (not modelled). Glass remains only between the hall and the living room (O_hall_glass) and in the hall door.",
   "Shed = the standard shed of all options (owner 2026-12-04; optie_2 commit cd614af): X_right and X_dining_kast removed; 150 mm lining W_shed_insul (100 PIR + 32 battens/service void + 18 MDF: south y 8627->8777, east x 6280->6130, back y 11657->11507, rear-leg west x 4260->4410); green run K_shed_tall 600 deep with fronts on the house-wall line x 5200 (330 service void behind); blue cabinet S_shed_cab_rear 750 x 600 in the rear leg, front flush with y 10820 (87 dead space behind); both 1920 high under a ~200 mm beam/bulkhead; pillar W_shed_pillar at x 5200-5400 (flush with the house-wall line). Depth 600 = standard PAX/METOD carcass, fits integrated appliances; deeper units rejected (back unreachable). optie_3 adaptations only: (1) the counter K_counter ends against the green front plane, so the green run is y 9260-10810 (1550) instead of 8780-10810; (2) optie_3 has no tall units in the house, so the green run holds fridge + stacked ovens + 350 larder and the blue cabinet holds the freezer (kitchen_run_tall instead of wardrobe); the green run's coffee bay does not fit - coffee machine on the counter (open question).",
   "Corner pillar (owner red mark on the optie_1 sketch, x ~5180-5500, y 10800-11020): W_shed_pillar moved from the west end (x 4260-4460) to the junction of the removed X_right and X_dining_kast lines (x 5200-5400, y 10820-11020), as in optie_1; its two room-side faces are flush with the two cabinet front planes, so it disappears into the dead corner. The west end of the X_dining_kast beam bears on X_rear_dining / the X_kast stub (x 4260). To confirm by the structural engineer.",
-  "Compass ('move the dining table a bit south'): from the energy label (data/converted/context/Energielabel Tirol 104.md): facades Noord 43.1 m2 without windows (= the end wall W_left side, -x), Oost with most windows, Zuidoost glazing (the bay's faceted garden glazing facing +x+y), West (front windows), pitched-roof slopes Noord/Zuid and PV 'Zuid'. So +y (garden) = east, -y (street) = west, -x (end wall) = north, +x (party wall) = south. 'South' = +x: the table moved 400 mm in +x (and 200 mm towards the house so its chair zones clear the loveseat). Not independently verified against a map.",
+  "Compass: owner 2026-12-04 means 'south' as downwards on the plan (-y, towards the street) for moving the dining table; plan-down convention, not a true compass bearing.",
   "Loveseat: no 1.5-seat item in the library (armchair 850, sofa_2 1900), so a new library item sofa_1_5 (1300 x 900 x 800, resizable 1100-1500) was added.",
   "Front low cabinet + play zone (owner note on optie_2 for options II and III): the existing window bench is now a 500-deep low sit-on cabinet (x 20-2560, h 450) and a 2540 x 1300 play mat L_play sits in front of it (y 520-1820). The sketch's x ~2900 end runs past the WC wall (x 2573): not adopted.",
   "Beam/bulkhead (owner 2026-12-04): ~200 mm above both shed cabinet fronts (along x 5200 from W_party/W_rear_orig to the pillar and along y 10820 from X_kast to the pillar), underside ~1920; cabinet height = 2120 - 200 = 1920. Not modelled as geometry (no raised walls/lintels in the variant format)."
@@ -529,17 +529,17 @@
   {
    "id": "D_table",
    "type": "dining_table_6",
-   "x": -1710.0,
-   "y": 12145.8,
+   "x": -2110.0,
+   "y": 11946.0,
    "rotation": 99.43,
    "w": 2000,
-   "note": "Oval 6-8 seat table on the sketch; library 6-seat, long axis along the slanted wall. Owner 2026-12-04: 'move the dining table a bit south' -> south = +x (towards the party wall; compass from the energy label, see assumptions): moved 400 mm south and 200 mm towards the house (was -2110, 12346) so the table with its chair zones stays clear of the new loveseat L_lounge and its 450 front zone."
+   "note": "Oval 6-8 seat table on the sketch; library 6-seat, long axis along the slanted wall. Owner 2026-12-04: 'move the dining table a bit south'; owner clarified 'south' = downwards on the plan (-y, towards the street): moved 400 mm in -y (was -2110, 12346), which also opens up the garden-side corner for the loveseat L_lounge."
   },
   {
    "id": "V_pendant_dining",
    "type": "pendant_light",
-   "x": -1710.0,
-   "y": 12145.8,
+   "x": -2110.0,
+   "y": 11946.0,
    "rotation": 99.43,
    "w": 550,
    "style_tag": "accent_primary",
