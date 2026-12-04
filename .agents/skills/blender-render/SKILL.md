@@ -33,7 +33,7 @@ description: >-
      - If `stale` (> 24 h old) or `missing` on a full rerun: **still check/confirm with the user first** before running Layer-1 styled or Layer-2 mood renders (do not auto-regenerate).
    - **Quota discipline when styling IS requested/confirmed:**
      - Only render `tirol_main` unless the user names another style (`warm_minimal_playful`, `warm_oak_playful` are starter profiles).
-     - Limit Layer-2 AI mood generation to the **2 hero shots** (`living_to_kitchen`, `living_front`) of the target variant — never fan out across all variants at once without explicit confirmation (Pro image quota refreshes on a rolling 5-hour window, ~8–15 images/window).
+     - Limit Layer-2 AI mood generation to the **3 hero shots** (`living_to_kitchen`, `living_front`, `dining_wide`) of the target variant — never fan out across all variants at once without explicit confirmation (Pro image quota refreshes on a rolling 5-hour window, ~8–15 images/window).
 
 ## Style Profiles (`model/styles/`)
 
@@ -43,8 +43,8 @@ description: >-
 **Priority order ONLY when the user explicitly requests (or confirms) stylized renders for `<variant>`:**
 
 1. Export geometry & 2D once (`MPLCONFIGDIR=/tmp/matplotlib .venv/bin/tirol render-variant <name>`).
-2. Run **styled Blender (`--style tirol_main --skip-export`)** at default `960×640` (add `--passes` only if Layer-2 mood renders are also requested/confirmed; use `--only living_to_kitchen,living_front --passes` if only refreshing mood heroes).
-3. If Layer-2 AI mood renders were explicitly requested/confirmed, generate `living_to_kitchen` + `living_front` for `tirol_main` and compose their `*_compare.png` strips.
+2. Run **styled Blender (`--style tirol_main --skip-export`)** at default `960×640` (add `--passes` only if Layer-2 mood renders are also requested/confirmed; use `--only living_to_kitchen,living_front,dining_wide --passes` if only refreshing mood heroes).
+3. If Layer-2 AI mood renders were explicitly requested/confirmed, generate `living_to_kitchen` + `living_front` + `dining_wide` for `tirol_main` (no `*_compare.png` strips; the web viewer pairs styled vs mood).
 4. Refresh `derived/_compare/tirol_main*.png` (and `.venv/bin/tirol build-web` if `site/` is used). **Do not run `tirol cad` unless the user explicitly requested or confirmed CAD.**
 
 ## Commands
@@ -69,10 +69,10 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
   --variant optie_1 --style tirol_main --engine cycles --samples 32 --skip-export
 
-# Targeted hero shots + conditioning passes only (fast prep for 2 Layer-2 mood shots)
+# Targeted hero shots + conditioning passes only (fast prep for the 3 Layer-2 mood hero shots)
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
   --variant optie_1 --style tirol_main --engine cycles --samples 32 \
-  --only living_to_kitchen,living_front --passes --skip-export
+  --only living_to_kitchen,living_front,dining_wide --passes --skip-export
 
 # Override resolution only when explicitly requested for high-res finals
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
@@ -85,8 +85,8 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --angles 0 
 
 ## Layer-2 AI Mood Renders & Follow-ups (opt-in / confirm if > 1 day old)
 
-- **Standard mood shots** (max 2 hero shots per round unless asked otherwise):
-  - `tirol_main` (default): `living_to_kitchen` (rear garden) and `living_front` (front street)
+- **Standard mood shots** (max 3 hero shots per round unless asked otherwise):
+  - `tirol_main` (default): `living_to_kitchen` (rear garden), `living_front` (front street) and `dining_wide` (dining table + slanted wall + storage door, from the garden doors)
   - `warm_minimal_playful` (only if explicitly requested): `living_to_kitchen`
 - **Inputs per shot**:
   - Base geometry lock: `derived/<name>/views/<style>/eye/<cam>.png`
@@ -96,7 +96,7 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --angles 0 
 - **Generator**: `uv run tirol mood <name> [--cam a,b] [--model flash|pro] [--size 1K|2K]` (dry run; `--yes` = paid
   Gemini call, refused above the `GEMINI_BUDGET_EUR` cap, default €20; `tirol mood --spend` = ledger). Default to
   `flash`; use `pro` only for keepers or when the user asks. Never pass `--yes` without the user's go-ahead.
-- **Outputs**: save `derived/<name>/views/<style>/mood/<cam>_mood.png`, then build `<cam>_compare.png` with `tirol.style.mood.compose_comparison_strip(...)`.
+- **Outputs**: save `derived/<name>/views/<style>/mood/<cam>_mood.png` (only that; no compare strip).
 - **Cross-variant sheets & web viewer**:
   - Update `derived/_compare/<style>.png` and `derived/_compare/<style>_mood.png` with `tirol.style.mood.compose_variant_grid(...)`.
   - Refresh the local web showcase (`site/`) with `.venv/bin/tirol build-web` when renders change. Only run `.venv/bin/tirol cad --variant <name>` when CAD is explicitly requested or confirmed.
@@ -107,6 +107,6 @@ Always inspect the rendered images with `read_file` after a build:
 
 - Base floor: `derived/current/views/neutral/overview.png`, `top_ortho.png`, `birdseye_cutaway.png`, `living_to_garden.png`, and `angles/*.png`
 - Variant (neutral): `derived/<name>/views/neutral/overview.png`, `top_ortho.png`, `birdseye.png`, `eye_level.png`, and `angles/*.png`
-- Variant (styled): `derived/<name>/views/<style>/overview.png`, `birdseye.png`, `eye/*.png`, and `mood/*_compare.png`
+- Variant (styled): `derived/<name>/views/<style>/overview.png`, `birdseye.png`, `eye/*.png`, and `mood/*_mood.png`
 
 Note: `.blend`/`.glb`/`.FCStd`/`.step` files in `derived/*/model/` and everything in `derived/*/_work/` are gitignored and regenerable at any time.

@@ -64,31 +64,31 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
     --variant optie_1 --style tirol_main --engine cycles --samples 32 --skip-export
 
-# Targeted hero shots + conditioning passes only (fast prep for 2 Layer-2 mood shots)
+# Targeted hero shots + conditioning passes only (fast prep for the 3 Layer-2 mood hero shots)
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
     --variant optie_1 --style tirol_main --engine cycles --samples 32 \
-    --only living_to_kitchen,living_front --passes --skip-export
+    --only living_to_kitchen,living_front,dining_wide --passes --skip-export
 ```
 
 Outputs per variant (leaving the unstyled `views/neutral/` untouched):
 - `derived/<name>/views/<style>/birdseye.png`
-- `derived/<name>/views/<style>/eye/<cam>.png` (`living_to_kitchen`, `kitchen_to_dining`, `dining_to_living`, `living_front`, `backroom_to_street`, `front_to_garden`, `entrance_to_stairs`, `stairs_side`; cameras per variant in `cameras` of `model/variants/<name>.json`; iterate on a few with `--only stairs_side,front_to_garden`)
+- `derived/<name>/views/<style>/eye/<cam>.png` (`living_to_kitchen`, `kitchen_to_dining`, `dining_wide`, `dining_to_living`, `living_front`, `backroom_to_street`, `front_to_garden`, `entrance_to_stairs`, `stairs_side`; cameras per variant in `cameras` of `model/variants/<name>.json`; iterate on a few with `--only stairs_side,front_to_garden`)
 - `derived/<name>/views/<style>/overview.png`
 - `derived/<name>/_work/passes/<style>/<cam>/{clay.png,depth.png,edges.png,prompt.txt}`
 - Cross-variant matrix: `derived/_compare/<style>.png`
 
-## 5. Layer 2 — AI Mood Renders & Verification Strips
+## 5. Layer 2 — AI Mood Renders
 
 Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edges.png`, and `prompt.txt`:
-- **Built-in:** Generate atmospheric mood renders from `eye/<cam>.png` (or `clay.png`) + `prompt.txt` + reference inspiration photos, then composite a side-by-side verification strip using `tirol.style.mood.compose_comparison_strip(...)` (`[Blender Styled | AI Mood Render]`).
+- **Built-in:** Generate atmospheric mood renders from `eye/<cam>.png` (or `clay.png`) + `prompt.txt` + reference inspiration photos, and save them as `derived/<name>/views/<style>/mood/<cam>_mood.png`. Hero shots: `living_to_kitchen`, `living_front`, `dining_wide`. No side-by-side strip is written: the web viewer (`tirol build-web`) pairs each `*_mood.png` with its styled `eye/<cam>.png` (slider / side-by-side).
 - **Gemini API ("Nano Banana", `tirol mood`):** `src/tirol/style/gemini.py` sends `eye/<cam>.png` + `prompt.txt`
   (falls back to `build_mood_prompt(geometry.json)`) + the style's reference board + the site photos for that camera
-  direction, and writes `mood/<cam>_mood.png` + `<cam>_compare.png`.
+  direction, and writes `mood/<cam>_mood.png`.
   - Key: `GEMINI_API_KEY` in `.env` in the **main checkout** (gitignored; read from worktrees too). Image generation
     needs pay-as-you-go billing on the key's Google Cloud project.
   - **Dry run by default** — shows inputs and the cost estimate; `--yes` makes the paid call(s).
     `--model flash` (default, `gemini-3.1-flash-image`, ≈ €0.10/shot measured) for iterating; `--model pro`
-    (`gemini-3-pro-image`, ≈ €0.20–0.25/shot at 2K, estimate) for keepers. `--size 1K|2K|4K` (default 1K). Max 2 shots per run
+    (`gemini-3-pro-image`, ≈ €0.20–0.25/shot at 2K, estimate) for keepers. `--size 1K|2K|4K` (default 1K). Max 3 shots per run
     unless `--max-images` is raised.
   - **Budget cap:** every call is logged in `.tirol/gemini_spend.jsonl` (main checkout, gitignored); a call is refused
     when spent + worst-case estimate would exceed `GEMINI_BUDGET_EUR` (default €20, override in `.env`). Prices are
@@ -98,7 +98,8 @@ Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edg
 
 ```bash
 uv run tirol mood optie_1                                   # dry run: inputs + estimate
-uv run tirol mood optie_1 --yes                             # Flash 1K, both hero shots (~€0.21)
+uv run tirol mood optie_1 --yes                             # Flash 1K, the 3 hero shots (~€0.30)
+uv run tirol mood optie_1 --cam dining_wide --yes           # just the dining-table view
 uv run tirol mood optie_1 --cam living_front --model pro --size 2K --yes
 uv run tirol mood --spend
 ```

@@ -1,4 +1,4 @@
-"""Layer-2 AI mood-render prompt builder and side-by-side comparison sheet compositors.
+"""Layer-2 AI mood-render prompt builder, reference collages and cross-variant comparison grids.
 
 Remember the project rule: AI mood renders explore atmosphere, materials, and lighting ONLY.
 Dimensions, clearances, wall positions, and furniture sizes always come from model/plan.json + Blender.
@@ -21,7 +21,13 @@ DISCLAIMER = (
     "All dimensions, clearances & structure come from model/plan.json and Blender."
 )
 
-REAR_FACING_CAMERAS = {"living_to_kitchen", "kitchen_to_dining", "front_to_garden", "eye_level", "living_to_garden"}
+REAR_FACING_CAMERAS = {
+    "living_to_kitchen",
+    "kitchen_to_dining",
+    "front_to_garden",
+    "eye_level",
+    "living_to_garden",
+}
 FRONT_FACING_CAMERAS = {"living_front", "dining_to_living", "backroom_to_street"}
 
 
@@ -69,6 +75,7 @@ def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str =
     camera_hint = {
         "living_to_kitchen": "Eye-level interior view from the living room looking through the 1985 rear-wall openings and pier toward the kitchen and garden extension.",
         "kitchen_to_dining": "Eye-level interior view from the kitchen looking toward the dining area in the faceted rear-left glazed bay and garden.",
+        "dining_wide": "Wide eye-level interior view from just inside the garden doors of the faceted rear-left dining bay (between the slanted left extension wall and the bay's corner pier), looking back over the dining table along the slanted left wall towards the (old) storage door.",
         "dining_to_living": "Eye-level interior view from the rear dining bay looking back past the kitchen island/peninsula into the living room.",
         "living_front": "Eye-level interior view across the living room toward the sofa, rug, TV wall, and front facade window.",
         "backroom_to_street": "Eye-level interior view from the rear half of the original 1985 house looking forward through the living room to the street-facing front window.",
@@ -172,54 +179,6 @@ def compose_reference_collage(
             im = ImageOps.exif_transpose(im).convert("RGB")
             fitted = ImageOps.fit(im, (tile_w, tile_h), method=Image.Resampling.LANCZOS)
             canvas.paste(fitted, (x, y))
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    canvas.save(out_path, optimize=True)
-    return out_path
-
-
-def compose_comparison_strip(
-    blender_img: Path,
-    mood_img: Path,
-    out_path: Path,
-    title: str = "",
-    cell_w: int = 960,
-) -> Path:
-    """Create a side-by-side [Blender Styled (Exact Geometry) | AI Mood Render (Atmosphere Only)] PNG."""
-    with Image.open(blender_img) as a, Image.open(mood_img) as b:
-        im_a = a.convert("RGB")
-        im_b = b.convert("RGB")
-        # Match heights cleanly
-        target_h = round(cell_w * im_a.height / max(1, im_a.width))
-        im_a = im_a.resize((cell_w, target_h), Image.Resampling.LANCZOS)
-        im_b = im_b.resize((cell_w, target_h), Image.Resampling.LANCZOS)
-
-    pad = 16
-    title_h = 46 if title else 0
-    cap_h = 34
-    foot_h = 38
-    w = pad * 3 + cell_w * 2
-    h = title_h + pad + cap_h + target_h + foot_h + pad
-
-    canvas = Image.new("RGB", (w, h), "#FAF9F6")
-    draw = ImageDraw.Draw(canvas)
-    f_title = _load_font(24)
-    f_cap = _load_font(18)
-    f_foot = _load_font(15)
-
-    y = pad
-    if title:
-        draw.text((pad, y), title, fill="#1E1E1E", font=f_title)
-        y += title_h
-
-    draw.text((pad, y + 4), "Layer 1 - Blender Styled (Exact Dimensions)", fill="#1E1E1E", font=f_cap)
-    draw.text((pad * 2 + cell_w, y + 4), "Layer 2 - AI Mood Render (Atmosphere Only)", fill="#1E1E1E", font=f_cap)
-    y += cap_h
-
-    canvas.paste(im_a, (pad, y))
-    canvas.paste(im_b, (pad * 2 + cell_w, y))
-    y += target_h + 10
-
-    draw.text((pad, y), DISCLAIMER, fill="#666666", font=f_foot)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out_path, optimize=True)
     return out_path
