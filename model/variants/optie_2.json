@@ -12,7 +12,7 @@
   "TV unit kept where the owner put it (against solid hall wall W_entree_o2, y 1450-3250, centre 2350).",
   "All positions computed in code from plan.json wall faces and library sizes, backs 10 mm off faces; the sketch was read for intent only.",
   "1985 rear wall W_rear_orig kept with both openings (x 220-2600, 3230-4830) and the pier x 2600-3230 (owner, 2026-12-03).",
-  "Shed (owner 2026-12-04, sketch pad, applies to all options): X_right AND X_dining_kast are removed (O_kast_door goes with X_right); the 200x200 corner pillar W_shed_pillar (x 5180-5380, y 10820-11020) carries the beam along the old X_right line. The shed is lined with 150 mm internal insulation W_shed_insul (100 PIR + 32 battens/service void + 18 MDF; was 120): back wall y 11657->11507, east x 6280->6130, rear-leg west x 4260->4410 (also closes the reveal where X_dining_kast stood) and south y 8627->8777. Two recessed cabinets (not protruding into the room); the green run's fronts are flush with the ORIGINAL HOUSE wall, i.e. the room-side face of the 1985 party wall W_party (x 5200) continued into the extension (owner correction 2026-12-04), so it reads as a continuation of the house wall; the pillar W_shed_pillar (x 5180-5380) therefore stands 20 mm proud of that line at the green run's garden end (open question: shift the pillar to x 5200-5400 to align it); blue S_shed_cab_rear in the rear leg (x 4420-5170, front y 10820 = dining face of X_rear_dining, 600 deep, 87 mm dead space behind) and green K_shed_tall in the main leg (front x 5200, y 8780-10810, 600 deep, 330 mm service void behind). The corner behind the pillar (x 5380-6130, y 10820-11507) is dead space.",
+  "Shed (owner 2026-12-04, sketch pad, applies to all options): X_right AND X_dining_kast are removed (O_kast_door goes with X_right); the 200x200 corner pillar W_shed_pillar (x 5200-5400, y 10820-11020) carries the beam along the old X_right line. The shed is lined with 150 mm internal insulation W_shed_insul (100 PIR + 32 battens/service void + 18 MDF; was 120): back wall y 11657->11507, east x 6280->6130, rear-leg west x 4260->4410 (also closes the reveal where X_dining_kast stood) and south y 8627->8777. Two recessed cabinets (not protruding into the room); the green run's fronts are flush with the ORIGINAL HOUSE wall, i.e. the room-side face of the 1985 party wall W_party (x 5200) continued into the extension (owner correction 2026-12-04), so it reads as a continuation of the house wall; the pillar W_shed_pillar is shifted to x 5200-5400 so its face is flush with the same house-wall line (owner 2026-12-04); blue S_shed_cab_rear in the rear leg (x 4420-5190, front y 10820 = dining face of X_rear_dining, 600 deep, 87 mm dead space behind) and green K_shed_tall in the main leg (front x 5200, y 8780-10810, 600 deep, 330 mm service void behind). The corner behind the pillar (x 5380-6130, y 10820-11507) is dead space.",
   "Glass wall living | kitchen REMOVED (owner 2026-12-03, artifact comment: 'remove the glass wall B'): living (street side) and kitchen (rear half of the house) are one open space; the zone boundary stays on the stair-wall line (y 5160). Earlier: G_living with fixed glass + a 930 door (x 0-3030, y 5060-5160).",
   "Extended hall (owner, 2026-12-03 & 2026-12-04): the hall continues past its old rear wall alongside the stair to y 5060. W_entree is replaced by solid wall W_entree_o2 (x 3030-3100, y 1150-3600, solid run 2450 mm after replacing the street-most ~775 mm glass panel by solid wall on 2026-12-04) and fixed glass wall G_hall (x 3030-3100, y 3600-5160, 1560 mm = 2 panes of 780 mm) towards the living room; G_hall_end (y 5060-5160, x 3100-4200) holds a 930 glass door (x 3185-4115) into the kitchen, opening into the hall. The existing hall door O_living_hall (y 1450-2120) is closed into wall (owner 2026-12-04), so the hall reaches the living room only through the glass door and the kitchen. The under-stair cupboard door O_stair_kast (y 4240-5030) is a closed interior door opening into the extended hall, hinged on the garden side (owner 2026-12-04). Living room loses ~2.6 m2 (14.8 m2).",
   "Party-wall run from the stair to the 1985 rear wall (3220 mm, y 5170-8390; updated 2026-12-04): moving the 600 mm tall freezer column into the insulated shed alcove frees up the party wall for tall fridge + stacked oven/oven_compact columns K_tall (1200, y 5170-6370 at the stair end) plus an expanded 2020 mm sink/prep run K_run_sink (y 6370-8390: 400 prep + 600 dishwasher + 600 sink + 420 landing) with matching 2020 mm wall cabinets K_wall_cab. Island stays 3200 (y 6620-9820).",
@@ -37,7 +37,7 @@
  "structural_notes": [
   "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230 and lintels unchanged): no structural work there.",
   "NEW door opening (900 x 2300) in the end wall W_left (load-bearing prefab concrete, x 0) at y 6500-7400 into the storage: lintel / opening in a load-bearing concrete wall -> structural engineer (and check reinforcement).",
-  "X_right (former extension side wall, marked load-bearing in plan.json, in line with the party wall) removed to open the shed alcove: replaced by a 200x200 structural corner pillar W_shed_pillar (x 5180-5380, y 10820-11020, height 2350) supporting an overhead steel beam along the removed X_right line from W_party/W_rear_orig to the pillar -> structural engineer to size steel beam, pillar and footing/bearing.",
+  "X_right (former extension side wall, marked load-bearing in plan.json, in line with the party wall) removed to open the shed alcove: replaced by a 200x200 structural corner pillar W_shed_pillar (x 5200-5400, y 10820-11020, height 2350) supporting an overhead steel beam along the removed X_right line from W_party/W_rear_orig to the pillar -> structural engineer to size steel beam, pillar and footing/bearing.",
   "W_shed_insul (150 mm internal wall insulation (100 PIR + battens + 18 MDF) lining the shed's south, east, back and rear-leg west faces, height 2120) is non-load-bearing; check vapour barrier / condensation detailing against the uninsulated single-leaf former shed brickwork.",
   "Glass walls G_hall, G_hall_end and the solid hall wall W_entree_o2 are non-load-bearing partitions.",
   "Kitchen run and tall units fixed to the party wall W_party: fixing is fine, no pipe chases (use a pre-wall).",
@@ -190,11 +190,11 @@
    "name": "Structural corner pillar supporting overhead steel beam along removed X_right",
    "path": [
     [
-     5180,
+     5200,
      10820
     ],
     [
-     5180,
+     5200,
      11020
     ]
    ],
@@ -204,7 +204,7 @@
    "type": "partition",
    "load_bearing": true,
    "confidence": "design",
-   "source": "Owner 2026-12-04: 200x200 structural corner pillar (x 5180-5380, y 10820-11020) carrying an overhead steel beam along the removed X_right line (engineer to confirm sizing and footing)."
+   "source": "Owner 2026-12-04: 200x200 structural corner pillar (x 5200-5400, y 10820-11020) carrying an overhead steel beam along the removed X_right line (engineer to confirm sizing and footing). Owner 2026-12-04: shifted 20 mm to x 5200-5400 so its face is flush with the 1985 party-wall face line (x 5200) and the green cabinet fronts."
   }
  ],
  "openings_remove": [
@@ -422,11 +422,11 @@
      11020
     ],
     [
-     5380,
+     5400,
      11020
     ],
     [
-     5380,
+     5400,
      10820
     ],
     [
@@ -434,7 +434,7 @@
      10820
     ]
    ],
-   "note": "Insulated old shed (X_right + X_dining_kast removed, 150 mm lining W_shed_insul on the south, east, back and rear-leg west faces, 200x200 pillar W_shed_pillar at x 5180-5380 / y 10820-11020). Filled by the recessed tall cabinet run K_shed_tall (fronts flush on the 1985 party-wall face line x 5200); 330 mm service void behind it and the corner behind the pillar are dead space. ~200 mm bulkhead/beam over the cabinet fronts (underside ~1920)."
+   "note": "Insulated old shed (X_right + X_dining_kast removed, 150 mm lining W_shed_insul on the south, east, back and rear-leg west faces, 200x200 pillar W_shed_pillar at x 5200-5400 / y 10820-11020). Filled by the recessed tall cabinet run K_shed_tall (fronts flush on the 1985 party-wall face line x 5200); 330 mm service void behind it and the corner behind the pillar are dead space. ~200 mm bulkhead/beam over the cabinet fronts (underside ~1920)."
   }
  ],
  "rooms_modify": [
@@ -813,14 +813,14 @@
   {
    "id": "S_shed_cab_rear",
    "type": "wardrobe",
-   "x": 4795.0,
+   "x": 4805.0,
    "y": 11120.0,
    "rotation": 0,
-   "w": 750,
+   "w": 770,
    "d": 600,
    "h": 1920,
    "label": "Recessed cabinet (blue)",
-   "note": "Owner 2026-12-04 (blue on the sketch pad): cabinet recessed into the rear leg of the old shed where X_dining_kast stood, front flush with the dining-side face of the extension rear wall X_rear_dining (y 10820), facing the dining strip; x 4420-5170 (10 mm off the 150 lining and the pillar), y 10820-11420, 600 deep (standard). 87 mm dead space to the back insulation (y 11507). Not to the ceiling (owner 2026-12-04): a ~200 mm horizontal beam/bulkhead runs above the cabinet fronts on the old wall line (underside ~1920, the steel beam along the removed X_right line boxed in), so cabinet height = 2120 shed ceiling - 200 = 1920. The bulkhead is not modelled as geometry (the variant format has no raised walls/lintels); it is recorded here and in structural_notes."
+   "note": "Owner 2026-12-04 (blue on the sketch pad): cabinet recessed into the rear leg of the old shed where X_dining_kast stood, front flush with the dining-side face of the extension rear wall X_rear_dining (y 10820), facing the dining strip; x 4420-5190 (10 mm off the 150 lining and 10 mm off the shifted pillar at x 5200), 770 wide, y 10820-11420, 600 deep (standard). 87 mm dead space to the back insulation (y 11507). Not to the ceiling (owner 2026-12-04): a ~200 mm horizontal beam/bulkhead runs above the cabinet fronts on the old wall line (underside ~1920, the steel beam along the removed X_right line boxed in), so cabinet height = 2120 shed ceiling - 200 = 1920. The bulkhead is not modelled as geometry (the variant format has no raised walls/lintels); it is recorded here and in structural_notes."
   }
  ],
  "camera": {
