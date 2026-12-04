@@ -39,7 +39,8 @@ WC_MIN = (850.0, 1200.0)
 BATH_MIN_AREA, BATH_MIN_W = 1.6e6, 800.0
 TURNING_D = 1500.0
 BATHING_KEYS = ("shower", "bathtub")
-TOILET_KEYS = ("toilet_wall_hung", "toilet_floor")
+KOOF_MAX_H = 1500  # walls up to this height count as a koof / voorzetwand (half-height, room continues above)
+TOILET_KEYS = ("toilet_wall_hung", "toilet_bowl_wall_hung", "toilet_floor")
 
 # drains
 TOILET_FAR = 4000.0
@@ -199,8 +200,21 @@ def check_sanitary(ctx: Ctx, metrics: dict) -> list[Finding]:
         if zone == "wc" or (has_toilet and not has_bathing and zone not in ("bathroom",)):
             sizes[rid] = {"kind": "wc", "w": round(short), "l": round(long_), "area_m2": round(poly.area / 1e6, 2)}
             if short < WC_MIN[0] - 5 or long_ < WC_MIN[1] - 5:
-                out.append(Finding("sanitary", "error", f"{rid}: toilet room {short:.0f} x {long_:.0f} mm is smaller "
-                                   f"than {WC_MIN[0]:.0f} x {WC_MIN[1]:.0f} ({src_law})", [rid], where))  # fmt: skip
+                # a koof (low wall, e.g. around a Duofix frame) that alone takes the room below the minimum is
+                # accepted for the renovation (owner 2026-12-04) and reported as a warning to verify
+                koofs = [w for w in ctx.av.plan.walls if w.get("height", 2450) <= KOOF_MAX_H
+                         and wall_solid(w).buffer(1).intersects(poly)]  # fmt: skip
+                above = unary_union([poly, *(wall_solid(w) for w in koofs)]).minimum_rotated_rectangle
+                s2, l2 = _sorted_dims(above) if koofs else (short, long_)
+                if koofs and s2 >= WC_MIN[0] - 5 and l2 >= WC_MIN[1] - 5:
+                    ids = [w["id"] for w in koofs]
+                    out.append(Finding("sanitary", "warning", f"{rid}: toilet room floor {short:.0f} x {long_:.0f} mm "
+                                       f"in front of koof {', '.join(ids)} ({s2:.0f} x {l2:.0f} above it) is below "
+                                       f"{WC_MIN[0]:.0f} x {WC_MIN[1]:.0f} ({src_law}); accepted for the renovation "
+                                       "- verify with the municipality / contractor", [rid, *ids], where))  # fmt: skip
+                else:
+                    out.append(Finding("sanitary", "error", f"{rid}: toilet room {short:.0f} x {long_:.0f} mm is "
+                                       f"smaller than {WC_MIN[0]:.0f} x {WC_MIN[1]:.0f} ({src_law})", [rid], where))  # fmt: skip
         if zone == "bathroom" or has_bathing:
             sizes[rid] = {"kind": "bathroom", "w": round(short), "l": round(long_),
                           "area_m2": round(poly.area / 1e6, 2)}  # fmt: skip

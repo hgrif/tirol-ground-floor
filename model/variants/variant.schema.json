@@ -350,6 +350,19 @@
      ],
      "default": null
     },
+    "leaf": {
+     "anyOf": [
+      {
+       "const": "closed",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Leaf"
+    },
     "note": {
      "anyOf": [
       {
@@ -467,6 +480,19 @@
       }
      ],
      "default": null
+    },
+    "leaf": {
+     "anyOf": [
+      {
+       "const": "closed",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Leaf"
     },
     "confidence": {
      "default": "design",
@@ -914,6 +940,14 @@
     "$ref": "#/$defs/RoomModify"
    },
    "title": "Rooms Modify",
+   "type": "array"
+  },
+  "items_remove": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Items Remove",
    "type": "array"
   },
   "items": {

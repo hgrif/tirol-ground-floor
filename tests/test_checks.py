@@ -6,9 +6,11 @@ from tirol.design.apply import apply_variant
 from tirol.design.checks import Report, check_variant
 from tirol.design.model import Variant
 
+BASE_ITEMS = ["I_wc_toilet", "I_wc_fontein"]  # existing WC fittings in plan.json; dropped so tests start empty
+
 
 def run(**changes) -> Report:
-    v = Variant.model_validate({"name": "t", "title": "test", "status": "draft", **changes})
+    v = Variant.model_validate({"name": "t", "title": "test", "status": "draft", "items_remove": BASE_ITEMS, **changes})
     return check_variant(apply_variant(v))
 
 
@@ -148,7 +150,11 @@ def test_door_swing_blocked_by_item():
     )
     assert has(r, "door_swings", "error", "O_living_hall", "chair")
     r2 = run(openings_modify=[{"id": "O_living_hall", "swing": {"into": "right", "hinge": "start"}}])
-    assert not any(f.check == "door_swings" and f.severity != "info" for f in r2.findings), r2.to_text()
+    # only the (real) clash with the meterkast door, which also swings into the hall, may remain
+    others = [
+        f for f in r2.findings if f.check == "door_swings" and f.severity != "info" and "O_meterkast" not in f.ids
+    ]
+    assert not others, r2.to_text()
 
 
 def test_narrow_hall_route_warning():
@@ -216,3 +222,13 @@ def test_island_enclosing_pier_is_info():
     assert any("0.157 m2" in f.message for f in r.findings if "built around" in f.message)
     # the openings next to the pier are floor for its clearances
     assert not has(r, "clearances", "warning", "island")
+
+
+def test_koof_shrinking_wc_is_a_warning_not_an_error():
+    koof = {"id": "K", "path": [[2643, 0], [2643, 940]], "thickness": 150, "grow": "right", "height": 1200}
+    small = [[2793, 0], [3913, 0], [3913, 940], [2793, 940]]
+    r = run(walls_add=[koof], rooms_modify=[{"id": "R_toilet", "polygon": small}])
+    assert has(r, "sanitary", "warning", "R_toilet", "K", text="koof")
+    assert not has(r, "sanitary", "error", "R_toilet")
+    full = run(walls_add=[{**koof, "height": 2450}], rooms_modify=[{"id": "R_toilet", "polygon": small}])
+    assert has(full, "sanitary", "error", "R_toilet")

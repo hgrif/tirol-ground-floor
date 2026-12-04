@@ -1,6 +1,6 @@
 # check-variant optie_1: OK
 
-**0 errors, 10 warnings, 11 info**
+**0 errors, 12 warnings, 15 info**
 
 ## Geometry validity
 
@@ -25,6 +25,18 @@
 
 - **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1450, hob-fridge 3393, fridge-sink 4835, sum 9678 mm `K_island, K_tall_col`
 
+## Sanitary
+
+- **warning**: R_toilet: toilet room floor 940 x 1120 mm in front of koof W_wc_koof (940 x 1270 above it) is below 850 x 1200 (Bouwbesluit 2012 / Bbl); accepted for the renovation - verify with the municipality / contractor `R_toilet, W_wc_koof`
+- **warning**: I_wc_toilet_new (toilet_bowl_wall_hung): free zone 800 x 600 mm in front is 15% blocked (NEN 1814 / Woonkeur practice) `I_wc_toilet_new`
+- **info**: R_toilet: largest free circle D630 mm - wheelchair turning circle D1500 does not fit (Woonkeur, not required) `R_toilet`
+
+## Drains and soil stack
+
+- **info**: I_wc_fontein (hand_basin): 1192 mm to the soil stack (orthogonal run ~1668 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein, W_shaft`
+- **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 642 mm to the soil stack (orthogonal run ~812 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
+- **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
+
 ## Structure
 
 - **warning**: X_berging_kitchen (partition) removed: load-bearing status unknown - needs structural engineer `X_berging_kitchen`
@@ -32,7 +44,7 @@
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_berging_kitchen_new (added) in possibly load-bearing (unknown) wall X_berging_kitchen_new: lintel / structural engineer `O_berging_kitchen_new, X_berging_kitchen_new`
 - **warning**: O_endwall_corner (added) in load-bearing wall W_left: lintel / structural engineer `O_endwall_corner, W_left`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): K_tall_col (X_slant); P_cab_rear (X_rear_dining); L_sofa_front (W_front, W_left); L_sofa (W_left); S_desk (W_party) `K_tall_col, X_slant, P_cab_rear, X_rear_dining, L_sofa_front, W_front, W_left, L_sofa, S_desk, W_party`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_tall_col (X_slant); P_cab_rear (X_rear_dining); L_sofa_front (W_front, W_left); L_sofa (W_left); S_desk (W_party) `I_wc_fontein, W_front, K_tall_col, X_slant, P_cab_rear, X_rear_dining, L_sofa_front, W_left, L_sofa, S_desk, W_party`
 
 ## Floor build-up / headroom
 
@@ -43,8 +55,8 @@
 
 ## Metrics
 
-- Room area: 90.6 m2 (dining 13.2, hall 4.5, kitchen 32.4, living 27.8, stair 2.1, storage 9.2, technical 0.3, wc 1.2)
-- Counts: items 12, walls_removed 4, walls_added 2, openings_removed 4, openings_added 6, openings_modified 0, rooms_removed 1, rooms_added 3
+- Room area: 90.5 m2 (dining 13.2, hall 4.5, kitchen 32.4, living 27.8, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
+- Counts: items 14, walls_removed 4, walls_added 3, openings_removed 4, openings_added 6, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3600 mm
 - Work triangle: sink-hob 1450 mm, hob-fridge 3393 mm, fridge-sink 4835 mm, sum 9678 mm
 
@@ -57,8 +69,15 @@
 | stair foot F_stair | 1210 |
 | door O_toilet (wc/bathroom) | 1210 |
 
+Soil stack (W_shaft centre) at (2836.5, 1080.0)
+
+| Item | Type | Role | Straight (mm) | Orthogonal (mm) | Pipe | Drop 1:100-1:50 (mm) |
+|---|---|---|---:|---:|---:|---:|
+| I_wc_fontein | hand_basin |  | 1192 | 1668 | 40 | 17-33 |
+| I_wc_toilet_new | toilet_bowl_wall_hung |  | 642 | 812 | 110 | 8-16 |
+
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|
-| R_toilet | wc | 940 x 1270 | 1.19 |  |
+| R_toilet | wc | 940 x 1120 | 1.05 | 630 |
 
 - Clear height after floor build-up: R_living 2450, R_hall 2450, R_toilet 2450, R_meterkast 2450, R_stair 2450, R_storage 2350, R_kast 2120, R_kitchen 2350, R_kitchen_strip 2450, R_dining 2350

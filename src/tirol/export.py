@@ -58,6 +58,8 @@ def opening_boxes(plan: Plan) -> list[dict]:
                 "angle_rad": round(ang, 5),
                 "z0": o.get("sill", 0),
                 "z1": o.get("sill", 0) + o.get("height", 2100),
+                **({"swing": o["swing"]} if o.get("swing") else {}),
+                **({"leaf": o["leaf"]} if o.get("leaf") else {}),
             }
         )
     return boxes
@@ -91,6 +93,10 @@ def export_geometry(plan: Plan, out=_DEFAULT) -> dict:
         "drainage": [{"id": d["id"], "point": d["point"]} for d in plan.drainage],
         "footprint": _coords(footprint(plan)),
     }
+    if plan.items:  # existing fittings (WC toilet, hand basin): same shape as variant items
+        from tirol.design.apply import base_items, items_geometry
+
+        geo["items"] = items_geometry(base_items(plan))
     if out is _DEFAULT:
         out = outputs().geometry
     if out is not None:

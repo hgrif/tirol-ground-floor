@@ -81,6 +81,7 @@ class OpeningSpec(_Strict):
     height: float = 2300
     sill: float = 0
     swing: Swing | None = None
+    leaf: Literal["closed"] | None = None  # "closed": draw a solid door leaf in the opening (3D)
     confidence: str = "design"
     note: str = ""
 
@@ -102,6 +103,7 @@ class OpeningModify(_Strict):
     height: float | None = None
     sill: float | None = None
     swing: Swing | None = None
+    leaf: Literal["closed"] | None = None
     note: str | None = None
 
 
@@ -189,6 +191,7 @@ class Variant(_Strict):
     rooms_remove: list[str] = []
     rooms_add: list[RoomSpec] = []
     rooms_modify: list[RoomModify] = []
+    items_remove: list[str] = []  # ids of base-plan items (plan.json "items", e.g. the existing WC) to drop
     items: list[ItemSpec] = []
     floor_buildup: FloorBuildup = FloorBuildup()
     camera: CameraSpec | None = None

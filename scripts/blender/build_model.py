@@ -398,6 +398,33 @@ def _add_door_frame(o: dict, coll, frame_mat) -> None:
     _bar("head", 0.0, z1 - ft / 2, length, fd, ft)
 
 
+def _add_door_leaf(o: dict, coll, leaf_mat, handle_mat) -> None:
+    """Closed solid door leaf (+ lever handle on both sides) in an interior door opening (opening.leaf == "closed")."""
+    z0, z1 = o["z0"] * MM, o["z1"] * MM
+    cx, cy = o["center"][0] * MM, o["center"][1] * MM
+    length = o["length"] * MM
+    ang = o["angle_rad"]
+    ca, sa = math.cos(ang), math.sin(ang)
+    lt = 0.04  # leaf thickness
+    gap = 0.004
+    hinge_end = (o.get("swing") or {}).get("hinge", "start")
+    # local u runs along the wall path direction; "start" = lower x/y value of the opening range
+    along_pos = abs(ca) >= abs(sa) and ca > 0 or abs(ca) < abs(sa) and sa > 0
+    u_hinge = -length / 2 if (hinge_end == "start") == along_pos else length / 2
+    u_handle = -u_hinge * 0.78
+    ft = 0.036  # jamb/head width of _add_door_frame
+    leaf = box(f"{o['id']}_leaf", (cx, cy, (z0 + z1 - ft) / 2 + gap / 2),
+               (length - 2 * (ft + gap), lt, z1 - z0 - ft - 2 * gap), ang, coll, leaf_mat)  # fmt: skip
+    leaf["kind"] = "door_leaf"
+    nx, ny = -sa, ca
+    for side in (1, -1):
+        off = side * (lt / 2 + 0.03)
+        h = box(f"{o['id']}_handle_{'a' if side > 0 else 'b'}",
+                (cx + u_handle * ca + nx * off, cy + u_handle * sa + ny * off, z0 + 1.05),
+                (0.13, 0.02, 0.02), ang, coll, handle_mat)  # fmt: skip
+        h["kind"] = "door_handle"
+
+
 def _add_photo_backdrop(
     name: str,
     corners: list[tuple[float, float, float]],
@@ -615,6 +642,11 @@ def build(geo: dict, style: dict | None = None) -> dict:
             _add_opening_frame(o, cols["Openings"], smats["window_frames"], glass)
         elif styled and o["kind"] == "door" and ("glass" in o["id"].lower() or o["id"] == "O_hall_door"):
             _add_door_frame(o, cols["Openings"], smats["window_frames"])
+        if o["kind"] == "door" and o.get("leaf") == "closed":
+            leaf_mat = smats["window_frames"] if styled else material("door_leaf", (0.91, 0.89, 0.83), roughness=0.6)
+            handle_mat = material("door_handle", (0.72, 0.72, 0.74), roughness=0.25)
+            _add_door_frame(o, cols["Openings"], leaf_mat)
+            _add_door_leaf(o, cols["Openings"], leaf_mat, handle_mat)
         elif o["kind"] == "window":  # diagnostic thin glass pane in the middle of the wall
             pane = box(
                 f"{o['id']}_glass",
@@ -861,6 +893,9 @@ def build_item(it: dict, coll) -> None:
         f.box(0, d / 2 - 0.12, h, tv_w, 0.05, 0.82, dark)  # screen near the back, facing the front
     elif t == "rug":
         f.box(0, 0, 0.0, w, d, max(h, 0.008), item_mat("_rug", (0.78, 0.72, 0.62), roughness=1.0))
+    elif t == "toilet_bowl_wall_hung":  # bowl only; the koof behind it is a wall (flush plate on its face)
+        f.box(0, 0, 0.22, w, d, 0.18, white)
+        f.box(0, d / 2 + 0.004, 0.95, 0.25, 0.008, 0.17, item_mat("_chrome", (0.75, 0.75, 0.78), roughness=0.15))
     elif t in ("toilet_wall_hung", "toilet_floor"):
         if t == "toilet_wall_hung":
             frame = 0.15

@@ -464,6 +464,30 @@
    "height": 2450.0,
    "type": "partition",
    "status": "added"
+  },
+  {
+   "id": "W_wc_koof",
+   "polygon": [
+    [
+     2643.0,
+     0.0
+    ],
+    [
+     2643.0,
+     940.0
+    ],
+    [
+     2793.0,
+     940.0
+    ],
+    [
+     2793.0,
+     0.0
+    ]
+   ],
+   "height": 1200.0,
+   "type": "partition",
+   "status": "added"
   }
  ],
  "rooms": [
@@ -552,20 +576,20 @@
    "name": "WC",
    "polygon": [
     [
-     2643,
-     0
+     2793.0,
+     0.0
     ],
     [
-     3913,
-     0
+     3913.0,
+     0.0
     ],
     [
-     3913,
-     940
+     3913.0,
+     940.0
     ],
     [
-     2643,
-     940
+     2793.0,
+     940.0
     ]
    ],
    "ceiling_height": 2450,
@@ -948,7 +972,12 @@
    "depth": 110,
    "angle_rad": 3.14159,
    "z0": 0,
-   "z1": 2100
+   "z1": 2100,
+   "swing": {
+    "into": "right",
+    "hinge": "end"
+   },
+   "leaf": "closed"
   },
   {
    "id": "O_berging_kitchen_new",
@@ -961,7 +990,11 @@
    "depth": 157.0,
    "angle_rad": 0.0,
    "z0": 0,
-   "z1": 2300.0
+   "z1": 2300.0,
+   "swing": {
+    "into": "right",
+    "hinge": "end"
+   }
   },
   {
    "id": "O_glass_l",
@@ -987,7 +1020,11 @@
    "depth": 140.0,
    "angle_rad": 0.0,
    "z0": 0,
-   "z1": 2300.0
+   "z1": 2300.0,
+   "swing": {
+    "into": "right",
+    "hinge": "start"
+   }
   },
   {
    "id": "O_glass_r",
@@ -1026,7 +1063,11 @@
    "depth": 110,
    "angle_rad": 0.0,
    "z0": 0,
-   "z1": 2300.0
+   "z1": 2300.0,
+   "swing": {
+    "into": "right",
+    "hinge": "end"
+   }
   }
  ],
  "fixtures": [
@@ -1635,109 +1676,77 @@
    14550.2
   ]
  ],
- "removed_walls": [
-  {
-   "id": "W_stair",
-   "polygon": [
-    [
-     4200.0,
-     2825.0
-    ],
-    [
-     4200.0,
-     5160.0
-    ],
-    [
-     5200.0,
-     5160.0
-    ],
-    [
-     5200.0,
-     5090.0
-    ],
-    [
-     4270.0,
-     5090.0
-    ],
-    [
-     4270.0,
-     2825.0
-    ]
-   ],
-   "height": 2450,
-   "type": "partition"
-  },
-  {
-   "id": "X_berging_kitchen",
-   "polygon": [
-    [
-     -371.0,
-     7557.0
-    ],
-    [
-     -2835.0,
-     7557.0
-    ],
-    [
-     -2835.0,
-     7674.0
-    ],
-    [
-     -371.0,
-     7674.0
-    ]
-   ],
-   "height": 2600,
-   "type": "partition"
-  },
-  {
-   "id": "X_dining_kast",
-   "polygon": [
-    [
-     5180.0,
-     10820.0
-    ],
-    [
-     4260.0,
-     10820.0
-    ],
-    [
-     4260.0,
-     10970.0
-    ],
-    [
-     5180.0,
-     10970.0
-    ]
-   ],
-   "height": 2600,
-   "type": "partition"
-  },
-  {
-   "id": "X_right",
-   "polygon": [
-    [
-     5180.0,
-     8650.0
-    ],
-    [
-     5180.0,
-     10970.0
-    ],
-    [
-     5405.0,
-     10970.0
-    ],
-    [
-     5405.0,
-     8650.0
-    ]
-   ],
-   "height": 2600,
-   "type": "exterior_extension"
-  }
- ],
  "items": [
+  {
+   "id": "I_wc_fontein",
+   "type": "hand_basin",
+   "name": "Hand basin (fonteintje)",
+   "category": "sanitary",
+   "polygon": [
+    [
+     3350.0,
+     250.0
+    ],
+    [
+     3350.0,
+     0.0
+    ],
+    [
+     3750.0,
+     0.0
+    ],
+    [
+     3750.0,
+     250.0
+    ]
+   ],
+   "center": [
+    3550.0,
+    125.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 400,
+   "d": 250,
+   "z0": 0,
+   "h": 850,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "I_wc_toilet_new",
+   "type": "toilet_bowl_wall_hung",
+   "name": "Toilet bowl, wall-hung (on a koof / Duofix frame)",
+   "category": "sanitary",
+   "polygon": [
+    [
+     3283.0,
+     650.0
+    ],
+    [
+     2793.0,
+     650.0
+    ],
+    [
+     2793.0,
+     290.0
+    ],
+    [
+     3283.0,
+     290.0
+    ]
+   ],
+   "center": [
+    3038.0,
+    470.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 360,
+   "d": 490,
+   "z0": 0,
+   "h": 400,
+   "features": {},
+   "feature_offsets": []
+  },
   {
    "id": "K_tall_col",
    "type": "kitchen_run_tall",
@@ -2335,6 +2344,108 @@
    "h": 1750,
    "features": {},
    "feature_offsets": []
+  }
+ ],
+ "removed_walls": [
+  {
+   "id": "W_stair",
+   "polygon": [
+    [
+     4200.0,
+     2825.0
+    ],
+    [
+     4200.0,
+     5160.0
+    ],
+    [
+     5200.0,
+     5160.0
+    ],
+    [
+     5200.0,
+     5090.0
+    ],
+    [
+     4270.0,
+     5090.0
+    ],
+    [
+     4270.0,
+     2825.0
+    ]
+   ],
+   "height": 2450,
+   "type": "partition"
+  },
+  {
+   "id": "X_berging_kitchen",
+   "polygon": [
+    [
+     -371.0,
+     7557.0
+    ],
+    [
+     -2835.0,
+     7557.0
+    ],
+    [
+     -2835.0,
+     7674.0
+    ],
+    [
+     -371.0,
+     7674.0
+    ]
+   ],
+   "height": 2600,
+   "type": "partition"
+  },
+  {
+   "id": "X_dining_kast",
+   "polygon": [
+    [
+     5180.0,
+     10820.0
+    ],
+    [
+     4260.0,
+     10820.0
+    ],
+    [
+     4260.0,
+     10970.0
+    ],
+    [
+     5180.0,
+     10970.0
+    ]
+   ],
+   "height": 2600,
+   "type": "partition"
+  },
+  {
+   "id": "X_right",
+   "polygon": [
+    [
+     5180.0,
+     8650.0
+    ],
+    [
+     5180.0,
+     10970.0
+    ],
+    [
+     5405.0,
+     10970.0
+    ],
+    [
+     5405.0,
+     8650.0
+    ]
+   ],
+   "height": 2600,
+   "type": "exterior_extension"
   }
  ],
  "variant": {

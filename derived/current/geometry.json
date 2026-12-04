@@ -978,7 +978,12 @@
    "depth": 110,
    "angle_rad": 3.14159,
    "z0": 0,
-   "z1": 2100
+   "z1": 2100,
+   "swing": {
+    "into": "right",
+    "hinge": "end"
+   },
+   "leaf": "closed"
   }
  ],
  "fixtures": [
@@ -1586,5 +1591,77 @@
    -4300.8,
    14550.2
   ]
+ ],
+ "items": [
+  {
+   "id": "I_wc_toilet",
+   "type": "toilet_floor",
+   "name": "Toilet, floor-standing",
+   "category": "sanitary",
+   "polygon": [
+    [
+     3323.0,
+     660.0
+    ],
+    [
+     2643.0,
+     660.0
+    ],
+    [
+     2643.0,
+     280.0
+    ],
+    [
+     3323.0,
+     280.0
+    ]
+   ],
+   "center": [
+    2983.0,
+    470.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 380,
+   "d": 680,
+   "z0": 0,
+   "h": 780,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "I_wc_fontein",
+   "type": "hand_basin",
+   "name": "Hand basin (fonteintje)",
+   "category": "sanitary",
+   "polygon": [
+    [
+     3350.0,
+     250.0
+    ],
+    [
+     3350.0,
+     0.0
+    ],
+    [
+     3750.0,
+     0.0
+    ],
+    [
+     3750.0,
+     250.0
+    ]
+   ],
+   "center": [
+    3550.0,
+    125.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 400,
+   "d": 250,
+   "z0": 0,
+   "h": 850,
+   "features": {},
+   "feature_offsets": []
+  }
  ]
 }

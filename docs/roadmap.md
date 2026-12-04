@@ -32,6 +32,13 @@ Goal: turn every `funda_indicative` / `estimate` value into `measured_on_site`.
   still open; see the notes in `model/measurements.csv`. M04 + M05 = 1240 vs. 1217 hall width at the front in the model (WC wall).
   M08 hall depth 2755 is 125 mm more than the model (2630): re-check.
 - Done: WC corner (WC 1.27 × 0.94 m, block 1.435 m, living-room protrusion 41.7 cm × 1.15 m).
+- 2026-12-04: WC fitted out in the model (floor-standing toilet sideways + fontein, base `plan.json` "items",
+  inherited by all variants) and the meterkast door drawn as a closed leaf opening into the hall. Positions and the
+  meterkast door width/hinge side are estimates: measure them.
+  Renovation (owner 2026-12-04): wall-hung toilet on a koof (Geberit Duofix UP320, koof ~150 mm × 1.2 m) — in all
+  four variants as `W_wc_koof` + `I_wc_toilet_new` (compact 490 bowl, ~630 mm free in front). The WC floor in front
+  of the koof (1.12 × 0.94 m) is below the Bouwbesluit/Bbl 0.85 × 1.2 m minimum: accepted by the owner (2026-12-04),
+  reported as a warning (koof ≤ 1.5 m high). To verify with the municipality / contractor.
 - Tools: steel tape (5–8 m) with two people, diagonals for non-square spaces (slanted wall, kitchen glazing); optional iPhone
   LiDAR scan (Polycam/RoomPlan) as a cross-check; photo + reference object for details.
 - Tooling (merged): `docs/measurement_plan.md` (M01–M108, A/B priority), A4 sheets in `docs/measurement_sheets/`,
