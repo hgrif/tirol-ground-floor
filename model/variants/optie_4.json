@@ -24,7 +24,7 @@
   "Open question (§6.1): hall wall with the living-room door kept as it is?",
   "Line A (owner 2026-12-03): indicative line from the shrunk storage to the garden end of the stair, y 5160 (W_stair). Storage partition X_berging_kitchen_new at y 5043-5160; storage ~4.7 m2. Storage door O_berging_kitchen_new at its east end (x -1460..-665).",
   "Kitchen run: K_tall (1200) starts 40 mm past the new partition, then K_run 3000 (dishwasher, sink at 1000, hob at 2250) to y ~9350. Hob kept in the run (ASSUMPTION; it was moved there when the island could not follow, and could go back onto the island now that the island stands opposite the run).",
-  "L-sofa (2800 x 1700) in the rear half of the original house on the party-wall side (x 2350-5150, y 6550-8250), back towards the merged rear-wall opening; TV unit L_tv on line A (y 5170-5590) facing it. Route along the end-wall side ~2.1 m. The extension strip garden doors O_dining_doors stay a door pair.",
+  "L-sofa (library sofa_l, 2800 x 1700, legs 950 deep; owner 2026-12-04: one-piece sofa_l across all variants) in the rear half of the original house on the party-wall side (x 2350-5150, y 6550-8250), back towards the merged rear-wall opening; TV unit L_tv on line A (y 5170-5590) facing it. Route along the end-wall side ~2.1 m. The extension strip garden doors O_dining_doors stay a door pair.",
   "Hall partition W_entree with its door kept (§6.1 open). Storage kept as storage (no items modelled in it)."
  ],
  "structural_notes": [
@@ -462,11 +462,13 @@
   },
   {
    "id": "L_sofa",
-   "type": "sofa_corner",
+   "type": "sofa_l",
    "x": 3750.0,
    "y": 7400.0,
    "rotation": 0,
-   "note": "L-sofa in the rear half of the original house, party-wall side (owner 2026-12-03 (artifact comment): everything moves towards the street with line A); back towards the merged rear-wall opening, facing the TV unit on line A; chaise on the party-wall side (bounding box). Leaves a ~2.1 m route along the end-wall side to the kitchen."
+   "w": 2800.0,
+   "d": 1700.0,
+   "note": "L-sofa in the rear half of the original house, party-wall side (owner 2026-12-03 (artifact comment): everything moves towards the street with line A; owner 2026-12-04: one-piece library sofa_l instead of bounding-box sofa_corner): main run (w 2800) with back towards the merged rear-wall opening (y 8250), return leg (d 1700) along the party wall (x 5150), facing the TV unit on line A. Leaves a ~2.1 m route along the end-wall side to the kitchen."
   },
   {
    "id": "L_rug",

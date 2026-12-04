@@ -24,7 +24,7 @@ def opening_boxes(plan: Plan) -> list[dict]:
     for o in plan.openings:
         w = plan.wall(o["wall"])
         pts = w["path"]
-        if "segment" in o:
+        if "segment" in o and "x_range" not in o and "y_range" not in o:
             (x1, y1), (x2, y2) = pts[o["segment"]], pts[o["segment"] + 1]
             seg_len = math.dist((x1, y1), (x2, y2))
             margin = min(150, seg_len * 0.1)
@@ -35,12 +35,19 @@ def opening_boxes(plan: Plan) -> list[dict]:
             key, axis = ("x_range", 0) if "x_range" in o else ("y_range", 1)
             a, b = o[key]
             mid = (a + b) / 2
-            # pick the axis-aligned path segment that spans the opening range
-            for p, q in itertools.pairwise(pts):
-                if p[1 - axis] == q[1 - axis] and min(p[axis], q[axis]) <= mid <= max(p[axis], q[axis]):
-                    break
+            # pick the specified segment, or the first axis-aligned segment that spans the opening range
+            if "segment" in o:
+                p, q = pts[o["segment"]], pts[o["segment"] + 1]
+                if p[1 - axis] != q[1 - axis] or not (min(p[axis], q[axis]) <= mid <= max(p[axis], q[axis])):
+                    raise ValueError(
+                        f"opening {o['id']}: segment {o['segment']} of {w['id']} does not span {key}={o[key]}"
+                    )
             else:
-                raise ValueError(f"opening {o['id']}: no axis-aligned segment of {w['id']} spans {key}={o[key]}")
+                for p, q in itertools.pairwise(pts):
+                    if p[1 - axis] == q[1 - axis] and min(p[axis], q[axis]) <= mid <= max(p[axis], q[axis]):
+                        break
+                else:
+                    raise ValueError(f"opening {o['id']}: no axis-aligned segment of {w['id']} spans {key}={o[key]}")
             ang = math.atan2(q[1] - p[1], q[0] - p[0])
             length = b - a
             cx, cy = (mid, p[1]) if axis == 0 else (p[0], mid)
