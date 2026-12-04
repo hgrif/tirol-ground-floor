@@ -109,7 +109,7 @@ class AssetBinding(_Strict):
     """Maps a library item type to a local CC0 .glb asset, always scaled to the variant's exact mm dimensions."""
 
     glb: str
-    fit_mode: Literal["exact_bbox", "fit_aspect", "fit_footprint"] = "exact_bbox"  # footprint: ignore h
+    fit_mode: Literal["exact_bbox", "fit_aspect", "fit_footprint", "fit_height"] = "exact_bbox"
     front_axis: Literal["-y", "+y", "-x", "+x"] = "-y"
     repeat: Literal["none", "auto"] = "none"  # auto: a long item (w > 1.4 d) gets round(w/d) copies along local x
     clamp_top_mm: float | None = None  # squash geometry above this height onto it (pendant cord vs ceiling)

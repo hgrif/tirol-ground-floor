@@ -6,6 +6,7 @@ A private claude.ai page for drawing ideas over the exact-mm plan of the current
 - Tabs: Current + one per `model/variants/*.json` (Option I…). Tools: pen, line (length readout, snaps to 15° and wall
   corners), rectangle (w × d readout), text label, eraser, pan/zoom (wheel, pinch, space-drag), undo/redo.
 - Several named sketches per plan, each with a free-text "note for Claude".
+- The local preview (`python3 -m http.server -d site_sketch`) has no database: sketches drawn there stay in that browser's local storage only. Draw on the claude.ai link.
 - Storage: the artifact database, collection `sketches`, one document per sketch:
   `{id, plan, name, note, strokes:[{t: pen|line|rect|text, c: red|blue|green|pencil, w: mm, p: [[x,y],…], s?}], created, updated}`.
   Coordinates are **plan mm** (same frame as `plan.json`; rect `p` = two opposite corners). Claude reads them with the

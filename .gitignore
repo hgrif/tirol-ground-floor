@@ -18,3 +18,6 @@ derived/*/model/*.FCStd
 derived/*/model/*.step
 derived/*/model/*.ifc
 derived/*/_work/
+
+# local Blender user resources (MPFB add-on + MakeHuman asset pack), see scripts/make_people.py
+.tools/
