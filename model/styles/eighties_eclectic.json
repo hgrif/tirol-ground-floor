@@ -78,12 +78,12 @@
  "materials": {
   "floor": {
    "color": "#E4CFC8",
-   "secondary_color": "#B9A39E",
+   "secondary_color": "#D3BEB8",
    "roughness": 0.22,
    "pattern": "veined_stone",
-   "scale": 1.6,
-   "bump_strength": 0.02,
-   "note": "Pale rose-grey polished marble look (Rosa Portogallo style; UFH-compatible large-format stone or porcelain)"
+   "scale": 0.6,
+   "bump_strength": 0.01,
+   "note": "Pale rose-grey polished marble look (Rosa Portogallo style; UFH-compatible large-format stone or porcelain); soft, large-scale veining"
   },
   "walls": {
    "color": "#F3EADB",
@@ -228,11 +228,6 @@
   "note": "Same Utrecht daylight as the other profiles; slightly warm interior light."
  },
  "furniture_assets": {
-  "dining_chair": {
-   "glb": "assets/furniture/dining_chair_02.glb",
-   "fit_mode": "fit_aspect",
-   "note": "Poly Haven dining_chair_02 (CC0); also used for the chairs around dining tables"
-  },
   "bar_stool": {
    "glb": "assets/furniture/metal_stool_01.glb",
    "fit_mode": "fit_aspect",
@@ -264,11 +259,6 @@
    "glb": "assets/furniture/modern_wooden_cabinet.glb",
    "fit_mode": "fit_aspect",
    "note": "Poly Haven modern_wooden_cabinet (CC0)"
-  },
-  "armchair": {
-   "glb": "assets/furniture/modern_arm_chair_01.glb",
-   "fit_mode": "fit_aspect",
-   "note": "Poly Haven modern_arm_chair_01 (CC0)"
   },
   "coffee_table": {
    "glb": "assets/furniture/coffee_table_round_01.glb",
