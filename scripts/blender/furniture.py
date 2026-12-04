@@ -194,6 +194,8 @@ def place_glb(
         scale = (min(sx, sy, sz),) * 3
     elif mode == "fit_footprint":
         scale = (min(sx, sy),) * 3
+    elif mode == "fit_height":
+        scale = (sz,) * 3
     else:
         ratio = max(sx, sy, sz) / max(min(sx, sy, sz), 1e-4)
         if ratio > 1.15:
@@ -365,7 +367,44 @@ def _person_mat(key: str, rgb) -> bpy.types.Material:
     return _PERSON_MATS[key]
 
 
+# MakeHuman (CC0) figures from scripts/blender/make_people.py; adults alternate man/woman by a stable hash of the id
+PEOPLE_GLB = {
+    "person_standing": ["assets/people/man.glb", "assets/people/woman.glb"],
+    "person_child": ["assets/people/child.glb"],
+}
+
+
+def _person_glb(it: dict, coll: bpy.types.Collection) -> bool:
+    import zlib
+
+    choices = [ROOT / c for c in PEOPLE_GLB.get(it.get("type", ""), [])]
+    choices = [c for c in choices if c.exists()]
+    if not choices:
+        return False
+    path = choices[zlib.crc32(it["id"].encode()) % len(choices)]
+    f = StyledItemFrame(it, coll)
+    place_glb(
+        {"_path": str(path), "fit_mode": "fit_height", "front_axis": "-y"},
+        coll,
+        f"{it['id']}_person",
+        (f.cx, f.cy),
+        f.z0,
+        f.a,
+        (f.w, f.d, f.h),
+        {"item_id": it["id"], "item_type": it.get("type", ""), "category": it.get("category", "")},
+    )
+    return True
+
+
 def build_person(it: dict, coll: bpy.types.Collection) -> None:
+    """Realistic MakeHuman figure (assets/people/*.glb) scaled to the item's exact height, facing the item's front
+    (local -y); falls back to the stylised procedural figure when the assets are missing."""
+    if _person_glb(it, coll):
+        return
+    _build_person_procedural(it, coll)
+
+
+def _build_person_procedural(it: dict, coll: bpy.types.Collection) -> None:
     """Stylised standing figure inside the item's exact w x d x h box, facing the item's front (local -y).
 
     Proportions as fractions of the height H (adult ~7.5 heads; a child gets a relatively bigger head).
