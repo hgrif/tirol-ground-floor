@@ -85,7 +85,7 @@
    "hex": "#674A34",
    "name": "Smoked walnut oak",
    "role": "wood",
-   "pixel_share": 0.100,
+   "pixel_share": 0.1,
    "image_count": 182,
    "note": "Deep wood depth for TV sideboard, open shelving accents, and framed art"
   },
@@ -124,13 +124,14 @@
  ],
  "materials": {
   "floor": {
-   "color": "#CBBEAE",
-   "secondary_color": "#BEB09F",
-   "roughness": 0.42,
-   "pattern": "microcement",
-   "scale": 1.6,
-   "bump_strength": 0.04,
-   "note": "Seamless warm sand-putty PU cast floor / microcement (UFH-compatible) linking house and extension"
+   "color": "#CCA77B",
+   "secondary_color": "#C49F73",
+   "roughness": 0.45,
+   "pattern": "image_tile",
+   "texture": "assets/textures/floor_versailles_oak_600.jpg",
+   "tile_size_mm": 600,
+   "bump_strength": 0.08,
+   "note": "Owner choice 2026-12-04: natural oak Versailles parquet panels, 600 x 600 mm (data/inspiratie/floor_wood_60cm_60cm.jpg, square crop in assets/textures/), laid square to the house grid through living room and extension. Colour = pixel median of the panel image (#CCA77B; p20/p80 #C49F73/#D2AF82)."
   },
   "walls": {
    "color": "#E8E3DA",
@@ -160,20 +161,27 @@
    "pattern": "solid"
   },
   "kitchen_fronts": {
-   "color": "#737E4B",
-   "secondary_color": "#646F3F",
-   "roughness": 0.50,
+   "color": "#B9A47B",
+   "secondary_color": "#A88F63",
+   "roughness": 0.55,
    "pattern": "solid",
-   "note": "Warm olive-moss matte cabinetry for tall oven/fridge units & pantry walls (paired with warm oak island)"
+   "note": "Owner choice 2026-12-04: warm khaki / sand-olive matte lacquer like data/inspiratie/tirol-woonkamer/22_504121752061991027.png (pixel median of the lit tall-door area x350-480 y260-480 = #BAA57C; shaded doors #A5824C)."
   },
   "kitchen_island_fronts": {
-   "color": "#B38659",
-   "secondary_color": "#946A41",
-   "roughness": 0.48,
-   "pattern": "fluted_wood",
-   "scale": 1.0,
-   "bump_strength": 0.14,
-   "note": "Rich honey-golden European oak vertical-grain / fluted island cladding (signature of tirol-keuken board)"
+   "color": "#B6B9BA",
+   "secondary_color": "#9EA2A4",
+   "roughness": 0.32,
+   "metallic": 0.95,
+   "pattern": "brushed_metal",
+   "note": "Owner choice 2026-12-04: brushed stainless steel (RVS) island / through-wall counter / peninsula body."
+  },
+  "kitchen_island_worktop": {
+   "color": "#BDC0C1",
+   "secondary_color": "#A4A8AA",
+   "roughness": 0.26,
+   "metallic": 0.95,
+   "pattern": "brushed_metal",
+   "note": "Owner choice 2026-12-04: brushed stainless steel (RVS) island top with integrated sink - all-RVS island."
   },
   "kitchen_worktop": {
    "color": "#ECE5DA",
@@ -185,13 +193,13 @@
    "note": "Warm honed travertine / Taj Mahal veined quartz worktop with brushed stainless steel (RVS) sink & Quooker"
   },
   "sofa_fabric": {
-   "color": "#C26450",
-   "secondary_color": "#A9503E",
-   "roughness": 0.92,
+   "color": "#B4726C",
+   "secondary_color": "#9A5A57",
+   "roughness": 0.78,
    "pattern": "boucle",
-   "scale": 3.5,
-   "bump_strength": 0.14,
-   "note": "Plush terracotta / dusty-coral textured velvet or corduroy modular family sofa (signature of tirol-woonkamer)"
+   "scale": 1.2,
+   "bump_strength": 0.08,
+   "note": "Owner choice 2026-12-04: dusty-rose / old-pink crushed velvet like data/inspiratie/tirol-woonkamer/27_504121752061968349.jpg (pixel medians: lit seat #AB6B69, highlights #CE9385, shade #8B5A54)."
   },
   "dining_wood": {
    "color": "#B5895C",
@@ -221,7 +229,7 @@
   "stair": {
    "color": "#A08263",
    "secondary_color": "#737E4B",
-   "roughness": 0.50,
+   "roughness": 0.5,
    "pattern": "oak_plank",
    "scale": 1.4,
    "bump_strength": 0.07,
@@ -239,7 +247,7 @@
    "roughness": 0.85,
    "pattern": "boucle",
    "scale": 3.0,
-   "bump_strength": 0.10,
+   "bump_strength": 0.1,
    "note": "Terracotta / dusty-rose accent cushions, armchair, framed gallery art, and ceramics"
   },
   "accent_secondary": {
@@ -331,31 +339,51 @@
  },
  "motifs": [
   {
-   "name": "Warm honey-golden European oak kitchen island & cabinetry paired with honed veined stone and brushed RVS stainless sink",
+   "name": "Brushed stainless steel (RVS) kitchen island (body and top) set against warm khaki-sand matte cabinetry",
    "frequency": "recurring",
-   "applies_to": ["kitchen_island", "kitchen_peninsula", "kitchen_run"]
+   "applies_to": [
+    "kitchen_island",
+    "kitchen_peninsula",
+    "kitchen_run"
+   ]
   },
   {
-   "name": "Warm olive-moss matte tall units / built-in storage cabinets complementing warm sand-putty cast floor and plaster walls",
+   "name": "Warm khaki-sand matte tall units / built-in storage on a natural oak Versailles parquet floor (600 x 600 panels) with warm plaster walls",
    "frequency": "recurring",
-   "applies_to": ["kitchen_tall", "wardrobe", "pantry", "floor"]
+   "applies_to": [
+    "kitchen_tall",
+    "wardrobe",
+    "pantry",
+    "floor"
+   ]
   },
   {
-   "name": "Plush terracotta / dusty-coral textured modular sofa with colourful patterned high-pile wool rug",
+   "name": "Plush dusty-rose velvet modular sofa with colourful patterned high-pile wool rug",
    "frequency": "recurring",
-   "applies_to": ["sofa", "rug"]
+   "applies_to": [
+    "sofa",
+    "rug"
+   ]
   },
   {
    "name": "Playful Dutch-eclectic colour accents: colourful framed gallery wall, mix-and-match dining chairs, warm ochre ceramics, sculptural pendants",
    "frequency": "accent",
-   "applies_to": ["wall_art", "dining_table", "pendant_light", "armchair"]
+   "applies_to": [
+    "wall_art",
+    "dining_table",
+    "pendant_light",
+    "armchair"
+   ]
   },
   {
    "name": "Off-white / light-beige framed glazing and lush indoor greenery connecting seamlessly to the mature wooded garden",
    "frequency": "recurring",
-   "applies_to": ["plant", "window_frames"]
+   "applies_to": [
+    "plant",
+    "window_frames"
+   ]
   }
  ],
- "ai_prompt_style": "Warm Dutch eclectic-modern architectural interior inspired by the owner's Tirol Pinterest boards: rich honey-golden and smoked European oak kitchen cabinetry and fluted/curved oak island paired with honed warm travertine-veined quartz worktop, brushed stainless steel sink and Quooker tap, warm olive-moss matte tall cabinetry, seamless warm sand-putty microcement cast floor (gietvloer) running continuously across living room and extension, warm chalk-putty limewash plaster walls, plush terracotta / dusty-coral textured velvet or corduroy modular family sofa, colourful high-pile woven rug, mix-and-match playful dining chairs (warm wood, coral, olive, slate blue), colourful framed gallery wall art, warm ochre/mustard ceramics and desk-nook accents, sculptural warm-glow pendant lamps, and lush indoor plants. Real editorial Dutch residential photography (vtwonen / Eigen Huis & Interieur), warm dappled natural daylight, crisp 24mm tilt-shift verticals, lived-in yet uncluttered warmth.",
+ "ai_prompt_style": "Warm Dutch eclectic-modern architectural interior inspired by the owner's Tirol Pinterest boards: a sleek all-brushed-stainless-steel (RVS) kitchen island with integrated sink, warm khaki / sand-olive matte handleless kitchen cabinetry with honed warm travertine-veined worktop and Quooker tap, natural light oak Versailles parquet floor in 60 x 60 cm panels running continuously across living room and extension, warm chalk-putty limewash plaster walls, plush dusty-rose / old-pink crushed velvet modular family sofa, colourful high-pile woven rug, mix-and-match playful dining chairs (warm wood, coral, olive, slate blue), colourful framed gallery wall art, warm ochre/mustard ceramics and desk-nook accents, sculptural warm-glow pendant lamps, and lush indoor plants. Real editorial Dutch residential photography (vtwonen / Eigen Huis & Interieur), warm dappled natural daylight, crisp 24mm tilt-shift verticals, lived-in yet uncluttered warmth.",
  "ai_prompt_negative": "changed wall layout, missing structural pier when present in Blender render, altered window or door positions, extra rooms, generic suburban wooden backyard fence or brick rowhouses behind the back garden, sterile cold grey minimalism, all-beige hotel look, fisheye distortion, text overlays, watermarks"
 }

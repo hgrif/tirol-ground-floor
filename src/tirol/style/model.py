@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from tirol.plan import ROOT
 
@@ -30,6 +30,7 @@ MaterialPattern = Literal[
     "fluted_wood",
     "brushed_metal",
     "glass",
+    "image_tile",
 ]
 SwatchRole = Literal["neutral", "wood", "accent", "metal", "foliage"]
 LightingPreset = Literal["morning", "afternoon", "overcast", "evening"]
@@ -74,12 +75,22 @@ class MaterialSpec(_Strict):
     pattern: MaterialPattern = "solid"
     scale: float = Field(default=1.0, gt=0.0)
     bump_strength: float = Field(default=0.08, ge=0.0, le=1.0)
+    texture: str | None = None  # image_tile: repo-relative image of one tile (square)
+    tile_size_mm: float | None = Field(default=None, gt=0.0)  # image_tile: real-world edge length of that tile
     note: str = ""
 
     @field_validator("color")
     @classmethod
     def _check_color(cls, v: str) -> str:
         return _validate_hex(v)
+
+    @model_validator(mode="after")
+    def _check_texture(self) -> MaterialSpec:
+        if self.pattern == "image_tile" and not (self.texture and self.tile_size_mm):
+            raise ValueError("pattern 'image_tile' needs texture and tile_size_mm")
+        if self.texture and not (ROOT / self.texture).is_file():
+            raise ValueError(f"texture not found: {self.texture}")
+        return self
 
     @field_validator("secondary_color")
     @classmethod

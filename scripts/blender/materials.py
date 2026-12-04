@@ -5,7 +5,11 @@ All colours are converted from sRGB #RRGGBB hex to linear RGB so they render acc
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import bpy
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def srgb_to_linear(c: float) -> float:
@@ -73,6 +77,10 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
             noise.inputs["Detail"].default_value = 3.0
             nt.links.new(coord.outputs["Object"], noise.inputs["Vector"])
             _add_bump(nt, bsdf, noise.outputs["Fac"], bump_s * 0.4, 0.005)
+        return m
+
+    if pattern == "image_tile":
+        _image_tile(nt, bsdf, spec, rough, bump_s)
         return m
 
     coord = nt.nodes.new("ShaderNodeTexCoord")
@@ -205,6 +213,32 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
     return m
 
 
+def _image_tile(nt, bsdf, spec: dict, rough: float, bump_s: float) -> None:
+    """Repeat a square tile image at its real size (`tile_size_mm`) in world XY, so tiles run on through all rooms."""
+    path = Path(spec["texture"])
+    path = path if path.is_absolute() else ROOT / path
+    if not path.is_file():
+        print(f"[materials] WARNING texture missing, falling back to solid colour: {path}")
+        return
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    mapping = nt.nodes.new("ShaderNodeMapping")
+    s = 1000.0 / float(spec["tile_size_mm"])  # world metres -> tile repeats
+    mapping.inputs["Scale"].default_value = (s, s, s)
+    nt.links.new(geo.outputs["Position"], mapping.inputs["Vector"])
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(str(path), check_existing=True)
+    tex.extension = "REPEAT"
+    tex.interpolation = "Cubic"
+    nt.links.new(mapping.outputs["Vector"], tex.inputs["Vector"])
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    mr = nt.nodes.new("ShaderNodeMapRange")  # darker grain / joints slightly rougher
+    mr.inputs["To Min"].default_value = min(0.98, rough + 0.06)
+    mr.inputs["To Max"].default_value = max(0.05, rough - 0.06)
+    nt.links.new(tex.outputs["Color"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
+    _add_bump(nt, bsdf, tex.outputs["Color"], bump_s, 0.002)
+
+
 def architectural_glass(name: str = "styled_glass") -> bpy.types.Material:
     """Thin architectural glass: transparent to shadow rays (clean daylight, no caustics), subtle LayerWeight reflection."""
     m = bpy.data.materials.new(name)
@@ -290,6 +324,7 @@ def build_style_palette(style: dict) -> dict[str, bpy.types.Material]:
         "kitchen_fronts": {"color": "#7D8B74", "pattern": "solid", "roughness": 0.48},
         "kitchen_island_fronts": {"color": "#C29B6C", "pattern": "fluted_wood", "roughness": 0.52},
         "kitchen_worktop": {"color": "#F0ECE4", "pattern": "veined_stone", "roughness": 0.28},
+        "kitchen_island_worktop": {},  # empty = same as kitchen_worktop (filled in below)
         "sofa_fabric": {"color": "#E2DBD0", "pattern": "boucle", "roughness": 0.94},
         "dining_wood": {"color": "#C29B6C", "pattern": "oak_plank", "roughness": 0.48},
         "dining_chairs": {"color": "#3C3A37", "pattern": "solid", "roughness": 0.60},
@@ -302,6 +337,7 @@ def build_style_palette(style: dict) -> dict[str, bpy.types.Material]:
         "foliage": {"color": "#55714A", "pattern": "solid", "roughness": 0.65},
     }
     out: dict[str, bpy.types.Material] = {}
+    defaults["kitchen_island_worktop"] = {**defaults["kitchen_worktop"], **mats_spec.get("kitchen_worktop", {})}
     for key, dspec in defaults.items():
         merged = {**dspec, **mats_spec.get(key, {})}
         out[key] = build_pbr_material(f"style_{key}", merged)

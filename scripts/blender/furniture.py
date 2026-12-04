@@ -535,7 +535,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         f.box(0, body_ly, 0.0, w - 0.08, body_d - 0.08, plinth, mats["metal_hardware"])
         f.box(0, body_ly, plinth, w - 0.02, body_d, h - plinth - top, front_mat, bevel=0.008)
         _add_cabinet_seams(f, -d / 2 + 0.004, plinth, h - plinth - top, mats, w_span=w - 0.02)
-        f.box(0, 0, h - top, w, d, top, mats["kitchen_worktop"], bevel=0.008)
+        f.box(0, 0, h - top, w, d, top, mats["kitchen_island_worktop"], bevel=0.008)
         _add_kitchen_features(f, mats, h, ly_center=-d / 2 + 0.30)
 
     elif t in ("kitchen_run", "kitchen_peninsula", "sink_unit", "hob_unit", "dishwasher") or (
@@ -551,7 +551,8 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         f.box(0, 0.03, 0.0, w - 0.02, d - 0.08, plinth, mats["metal_hardware"])  # recessed plinth
         f.box(0, 0.01, plinth, w, d - 0.02, h - plinth - top, front_mat, bevel=0.008)  # carcass/fronts
         _add_cabinet_seams(f, -d / 2 + 0.004, plinth, h - plinth - top, mats)
-        f.box(0, 0, h - top, w + 0.01, d + 0.01, top, mats["kitchen_worktop"], bevel=0.008)
+        top_mat = mats["kitchen_island_worktop"] if t == "kitchen_peninsula" else mats["kitchen_worktop"]
+        f.box(0, 0, h - top, w + 0.01, d + 0.01, top, top_mat, bevel=0.008)
         _add_kitchen_features(f, mats, h)
 
     elif t == "kitchen_island":
@@ -563,7 +564,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         f.box(0, body_ly, 0.0, w - 0.08, body_d - 0.08, plinth, mats["metal_hardware"])
         f.box(0, body_ly, plinth, w - 0.02, body_d, h - plinth - top, front_mat, bevel=0.008)
         _add_cabinet_seams(f, -d / 2 + 0.004, plinth, h - plinth - top, mats, w_span=w - 0.02)
-        f.box(0, 0, h - top, w, d, top, mats["kitchen_worktop"], bevel=0.008)
+        f.box(0, 0, h - top, w, d, top, mats["kitchen_island_worktop"], bevel=0.008)
         _add_kitchen_features(f, mats, h, ly_center=body_ly * 0.5)
 
     elif t in ("kitchen_run_tall", "oven_column", "fridge_tall", "fridge_american"):
@@ -764,7 +765,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         f.cyl(w * 0.15, 0.0, h, 0.22, 0.22, 0.08, mats["accent_primary"], segments=22)
 
     elif t == "tv_unit":
-        f.box(0, 0, 0.12, w, d, h - 0.12, mats["kitchen_island_fronts"], bevel=0.008)
+        f.box(0, 0, 0.12, w, d, h - 0.12, mats["dining_wood"], bevel=0.008)
         for sx in (-w / 2 + 0.10, w / 2 - 0.10):
             for sy in (-d / 2 + 0.08, d / 2 - 0.08):
                 f.cyl(sx, sy, 0.0, 0.03, 0.03, 0.12, mats["metal_hardware"], segments=12)

@@ -216,3 +216,25 @@ def test_styled_render_status_fresh_stale_and_missing(tmp_path):
     assert not stale["layer1_stale"] and stale["mood_stale"]
     assert stale["mood_oldest_age_h"] == 30.0
     assert "confirm" in stale["action"]
+
+
+def test_image_tile_material_needs_existing_texture_and_size():
+    import pytest
+    from pydantic import ValidationError
+
+    from tirol.style.model import MaterialSpec
+
+    ok = MaterialSpec(
+        color="#CCA77B", pattern="image_tile", texture="assets/textures/floor_versailles_oak_600.jpg", tile_size_mm=600
+    )
+    assert ok.tile_size_mm == 600
+    with pytest.raises(ValidationError):
+        MaterialSpec(color="#CCA77B", pattern="image_tile", texture="assets/textures/floor_versailles_oak_600.jpg")
+    with pytest.raises(ValidationError):
+        MaterialSpec(color="#CCA77B", pattern="image_tile", texture="assets/textures/missing.jpg", tile_size_mm=600)
+
+
+def test_tirol_main_owner_material_choices():
+    m = load_style("tirol_main").materials
+    assert m["floor"].pattern == "image_tile" and m["floor"].tile_size_mm == 600
+    assert m["kitchen_island_fronts"].metallic >= 0.9 and m["kitchen_island_worktop"].metallic >= 0.9
