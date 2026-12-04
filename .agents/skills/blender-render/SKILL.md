@@ -23,7 +23,12 @@ description: >-
 - `tirol_main` — **default / primary owner profile** (Pinterest boards in `data/inspiratie/` + real exterior photos in `data/tuin/`).
 - `warm_minimal_playful`, `warm_oak_playful` — starter profiles (only render when explicitly requested).
 
-**Default rule:** Only render `tirol_main` unless the user explicitly specifies another style. When asked to "rerender `<variant>` including styling", refresh neutral + `tirol_main` (plus `tirol_main` Layer-2 mood views and `derived/_compare/tirol_main*.png`).
+**Default rule:** Only render `tirol_main` unless the user explicitly specifies another style. When asked to "rerender `<variant>` including styling", follow this priority order so Blender + styled output lands first:
+
+1. Export geometry & 2D once (`MPLCONFIGDIR=/tmp/matplotlib .venv/bin/tirol render-variant <name>`).
+2. Run **styled Blender (`--style tirol_main --passes --skip-export`)** first (plus neutral Blender if needed) without CAD competing for CPU.
+3. Run **Layer-2 AI mood renders** for `tirol_main` (and run `tirol cad --variant <name>` either last or in parallel with mood generation, since mood is API-bound while CAD uses local CPU).
+4. Refresh `derived/_compare/tirol_main*.png` (and `.venv/bin/tirol build-web` if `site/` is used).
 
 ## Commands
 
