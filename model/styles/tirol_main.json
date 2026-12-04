@@ -259,15 +259,15 @@
    "roughness": 0.28,
    "metallic": 0.85,
    "pattern": "brushed_metal",
-   "note": "Brushed dark bronze & stainless steel (RVS) kitchen sink, stool frames"
+   "note": "Brushed dark bronze stool frames and hardware (sink, taps and flush plate are rvs_fittings)"
   },
-  "faucet": {
+  "rvs_fittings": {
    "color": "#CEC8BF",
    "secondary_color": "#B3AEA7",
    "roughness": 0.36,
    "metallic": 0.9,
    "pattern": "brushed_metal",
-   "note": "Owner choice 2026-12-04: all faucets (kitchen Quooker tap + toilet hand-basin tap) in brushed stainless steel (RVS), same warm steel as the RVS island."
+   "note": "Owner choice 2026-12-04: all sanitary/kitchen fittings in brushed stainless steel (RVS): kitchen Quooker tap + sink, toilet hand-basin tap + flush plate; same warm steel as the RVS island."
   },
   "foliage": {
    "color": "#556E3B",

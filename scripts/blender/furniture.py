@@ -308,14 +308,14 @@ def _add_kitchen_features(f: StyledItemFrame, mats: dict, y_top: float, ly_cente
         role = feat.get("role")
         lx = -f.w / 2 + float(feat.get("offset", 0.0)) * MM
         if role == "sink":
-            # Recessed dark basin + brushed stainless steel (RVS) Quooker gooseneck tap
-            f.box(lx, ly_center, y_top - 0.008, 0.54, 0.40, 0.016, mats["metal_hardware"])
+            # Brushed RVS sink rim + recessed dark basin + brushed RVS Quooker gooseneck tap
+            f.box(lx, ly_center, y_top - 0.008, 0.54, 0.40, 0.016, mats["rvs_fittings"])
             f.box(lx, ly_center, y_top - 0.002, 0.48, 0.34, 0.012, mats["hob_glass"])
             # Tap stem + curved spout on back edge of sink
             ty = ly_center + 0.22
-            f.cyl(lx, ty, y_top, 0.032, 0.032, 0.28, mats["faucet"], segments=16)
-            f.box(lx, ty - 0.075, y_top + 0.265, 0.026, 0.16, 0.026, mats["faucet"])
-            f.cyl(lx, ty - 0.14, y_top + 0.21, 0.024, 0.024, 0.07, mats["faucet"], segments=16)
+            f.cyl(lx, ty, y_top, 0.032, 0.032, 0.28, mats["rvs_fittings"], segments=16)
+            f.box(lx, ty - 0.075, y_top + 0.265, 0.026, 0.16, 0.026, mats["rvs_fittings"])
+            f.cyl(lx, ty - 0.14, y_top + 0.21, 0.024, 0.024, 0.07, mats["rvs_fittings"], segments=16)
         elif role == "hob":
             # Flush black glass induction hob (760 x 520 mm)
             hw = min(0.76, f.w * 0.45)
@@ -855,7 +855,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
 
     elif t == "toilet_bowl_wall_hung":  # bowl only; the koof behind it is a wall (flush plate on its face)
         f.cyl(0, 0, 0.22, w, d, 0.20, mats["ceramic_white"], segments=24)
-        f.box(0, d / 2 + 0.004, 0.95, 0.25, 0.008, 0.17, mats["metal_hardware"])
+        f.box(0, d / 2 + 0.004, 0.95, 0.25, 0.008, 0.17, mats["rvs_fittings"])  # brushed RVS flush plate
 
     elif t in ("toilet_wall_hung", "toilet_floor"):
         f.box(0, d / 2 - 0.08, 0.0, w, 0.16, 1.10, mats["walls"])
@@ -867,8 +867,8 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         # Brushed stainless steel (RVS) tap(s) on the back edge (wall side = local +y), spout towards the front
         for tx in (-w / 4, w / 4) if t == "washbasin_double" else (0.0,):
             ty = d / 2 - 0.045
-            f.cyl(tx, ty, 0.88, 0.028, 0.028, 0.16, mats["faucet"], segments=16)
-            f.box(tx, ty - 0.055, 1.02, 0.022, 0.11, 0.022, mats["faucet"])
+            f.cyl(tx, ty, 0.88, 0.028, 0.028, 0.16, mats["rvs_fittings"], segments=16)
+            f.box(tx, ty - 0.055, 1.02, 0.022, 0.11, 0.022, mats["rvs_fittings"])
 
     elif t == "bike_parking":
         # Minimalist bicycle silhouette (two wheels + slim frame + handlebar + saddle)
