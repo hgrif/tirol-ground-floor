@@ -78,6 +78,16 @@ Sketch → variant workflow: `docs/design_workflow.md` (read intent from sketche
 - Structural changes (end wall, party wall, pier in the 1985 rear wall, lintels) need a structural engineer.
 - Original photos have EXIF orientation: use `magick … -auto-orient` when cropping.
 - Render limits: Blender defaults to `960×640`; do not run CAD (`tirol cad`/LibreCAD/FreeCAD) unless asked (confirm first even on a full rerun); do not run stylized Layer-1 (`--style`) or Layer-2 AI mood renders unless asked (if `tirol style-status` shows > 24 h old, still confirm with the user first).
+- **Renders are shared and queued** (Claude, Antigravity and every worktree): `scripts/blender/run.py` waits for a
+  machine-wide render slot (`TIROL_RENDER_SLOTS`, default 1) and skips a job whose inputs match the
+  `render_inputs.json` stamp in its views folder (`--force` renders anyway). So:
+  - While iterating in a worktree, check with 2D first (`tirol all` / `tirol render-variant <name>` → plan PNG). Only
+    render in Blender what the change needs: one variant, `--only <cam,…>`, `--angles 0`; `--engine workbench` for
+    pure layout checks.
+  - Don't re-render all variants/cameras from a worktree "to be safe"; the full neutral refresh runs once, on `main`
+    after the merge (unchanged inputs are skipped anyway), and only when the user asked for renders.
+  - Run Blender in the background (it may sit in the queue; `[queue] … held by …` names the other job) and do other
+    work meanwhile; never start a second render to "speed it up". Never delete the slot files in `.git/tirol-render/`.
 - Do implementation work in git worktrees (not directly on `main` in the main checkout) and merge back when done.
 - **Subagents: standing explicit request, weighed against token cost.** The user explicitly authorises, in every session,
   using the Agent tool (subagents) without a per-message request, *when it pays off*. Each subagent starts cold and

@@ -10,7 +10,7 @@ description: >-
 
 # Blender 3D Build & Render Workflow
 
-`model/plan.json` (plus `model/variants/<name>.json`) is the source of truth; `.blend`, `.glb`, and PNG renders are purely derived artifacts rebuilt from scratch on every run.
+`model/plan.json` (plus `model/variants/<name>.json`) is the source of truth; `.blend`, `.glb`, and PNG renders are purely derived artifacts rebuilt from scratch on every run that is not skipped as unchanged (see rule 0).
 
 ## Reference
 
@@ -19,6 +19,8 @@ description: >-
 - Runner and scene builder: [scripts/blender/run.py](../../../scripts/blender/run.py), [scripts/blender/build_model.py](../../../scripts/blender/build_model.py)
 
 ## Render Limits & Confirmation Rules (ALWAYS FOLLOW)
+
+0. **Queue & skip:** `run.py` waits for a machine-wide render slot shared with Claude Code and all worktrees (`[queue] waiting … held by …` is normal; keep working, don't launch a parallel render) and skips jobs whose inputs match `views/<style>/render_inputs.json`. Pass `--force` only when you need a fresh `.blend`/render despite unchanged inputs (e.g. a worktree without `derived/*/model/model.blend`).
 
 1. **Resolution & speed (`960×640` default):**
    - Blender defaults to **`960×640`** eye-level (`960×720` bird's-eye/orbit, `1440`px tall `top_ortho`) — ~44% fewer pixels than `1280×854` (~2× faster on Cycles CPU). Only pass `--resolution 1280x854` (or higher) when the user explicitly asks for high-res finals.
