@@ -20,6 +20,8 @@ The shared project rules live in `AGENTS.md` (symlinked to `CLAUDE.md`). Apply t
 
 ## Render defaults & limits
 
+- **Shared render queue:** all Blender runs (yours, Claude's, every worktree) go through `scripts/blender/run.py`, which waits for a machine-wide slot (lock files in `<git common dir>/tirol-render/`, `TIROL_RENDER_SLOTS`, default 1) and skips renders whose inputs are unchanged (`render_inputs.json` stamp; `--force` overrides). Always launch Blender via `run.py`, never the `blender` binary directly. If the sandbox cannot write the lock dir, set `TIROL_RENDER_LOCK_DIR` to a writable shared path rather than disabling the queue. Follow the "Renders are shared and queued" rule in `AGENTS.md` (2D first, narrow `--only` renders in worktrees, full refresh once on `main`).
+
 - **Blender resolution:** default is `960×640` eye-level (`960×720` bird's-eye/orbit). Only pass `--resolution 1280x854` (or higher) when explicitly requested.
 - **CAD is opt-in:** do **not** run `tirol cad` (LibreCAD / FreeCAD) or CAD backends in `tirol render-all` unless explicitly asked. Even on a "full rerun", confirm with the user first before running CAD.
 - **Stylized & AI mood renders are opt-in:** do **not** run Layer-1 styled (`--style`) or Layer-2 AI mood renders unless explicitly asked. If existing stylized renders are > 24 h old (check with `.venv/bin/tirol style-status <variant>`), confirm with the user before regenerating. Limit Layer-2 AI mood runs to the 2 hero shots (`living_to_kitchen`, `living_front`) of the target variant.
