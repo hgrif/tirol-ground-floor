@@ -175,6 +175,7 @@ def apply(raw: dict, rows: dict[str, Row], notes: list[Row] | None = None) -> Re
     # 3. traceability per element
     spec_of = {s.key: s for s in SPECS}
     per_el: dict[str, dict[str, str]] = {}
+    per_ref: dict[str, dict[str, str]] = {}
     fields_el: dict[str, set[str]] = {}
     for key, refs in touched.items():
         used = [i for i in spec_of[key].ids if i in rows]
@@ -183,10 +184,14 @@ def apply(raw: dict, rows: dict[str, Row], notes: list[Row] | None = None) -> Re
             fields_el.setdefault(eid, set()).add(ref)
             for i in used:
                 per_el.setdefault(eid, {})[i] = rows[i].measured_on
+                per_ref.setdefault(ref, {})[i] = rows[i].measured_on
     for eid, ids in per_el.items():
         el = element(raw, eid)
         if eid in ("levels", "meta"):
-            el["extension_floor_offset_source"] = "site: " + ", ".join(f"{i} {d}" for i, d in sorted(ids.items()))
+            for ref in sorted(fields_el.get(eid, set())):
+                field_name = ref.split(":", 1)[1]
+                r_ids = per_ref.get(ref, ids)
+                el[f"{field_name}_source"] = "site: " + ", ".join(f"{i} {d}" for i, d in sorted(r_ids.items()))
             continue
         mb = dict(el.get("measured_by", {}))
         mb.update(ids)

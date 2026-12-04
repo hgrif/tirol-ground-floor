@@ -130,7 +130,7 @@ below `funda_indicative` for positions and is used where Funda has nothing.
 
 ## 6. Site measurements and open questions
 
-- **How to measure:** [`docs/measurement_plan.md`](measurement_plan.md) — 110 tape readings (M01…) in walking order over 6 zones,
+- **How to measure:** [`docs/measurement_plan.md`](measurement_plan.md) — 114 tape readings (M01…) in walking order over 6 zones,
   priorities A (geometry) / B (details), each with the model's current value, why it matters and tips (diagonals/triangulation
   for the slanted wall and kitchen facets, floor-level step, L-shaped cupboard leg, optional LiDAR cross-check).
   Printable A4 sheets: [`docs/measurement_sheets/measurement_sheets.pdf`](measurement_sheets/measurement_sheets.pdf).

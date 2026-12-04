@@ -82,6 +82,10 @@ Specs are applied repeatedly until nothing changes, which resolves chains (e.g. 
 | M73 | coord | `R_kast:ceiling_height` = reading | `R_kast:ceiling_height` |
 | M74, M76 | coord | `R_kitchen_dining:ceiling_height` = reading (mean over 2 readings, each with its own base) | `R_kitchen_dining:ceiling_height`<br>`R_storage:ceiling_height` |
 | M75 | coord | `X_kast:thickness` = `X_rear_dining:path.0.1` + `X_rear_dining:thickness` − `X_kast:path.2.1` + reading | `X_kast:thickness` |
+| M111 | coord | `levels:cupboard_floor_offset` = reading | `levels:cupboard_floor_offset` |
+| M112 | check | residual = reading − model (not applied) | — |
+| M113 | coord | `levels:extension_roof_edge_outside` = reading | `levels:extension_roof_edge_outside` |
+| M114 | coord | `levels:shed_roof_edge_outside` = reading | `levels:shed_roof_edge_outside` |
 | M77 | check | residual = reading − model (not applied) | — |
 | M78, M79, M80, M81, M82, M83, M84, M85, M86, M87 | solver | P5 known (dining); for P4…P0: Pi = intersection of circle(P(i+1), segment) and circle(A, diagonal), the solution nearest the model. A = (−`W_left:thickness`, `W_rear_orig:path.0.1` + `W_rear_orig:thickness`) | `R_kitchen_dining:polygon.10.0`<br>`R_kitchen_dining:polygon.10.1`<br>`R_kitchen_dining:polygon.6.0`<br>`R_kitchen_dining:polygon.6.1`<br>`R_kitchen_dining:polygon.7.0`<br>`R_kitchen_dining:polygon.7.1`<br>`R_kitchen_dining:polygon.8.0`<br>`R_kitchen_dining:polygon.8.1`<br>`R_kitchen_dining:polygon.9.0`<br>`R_kitchen_dining:polygon.9.1`<br>`X_rear_kitchen:path.0.0`<br>`X_rear_kitchen:path.0.1`<br>`X_rear_kitchen:path.1.0`<br>`X_rear_kitchen:path.1.1`<br>`X_rear_kitchen:path.2.0`<br>`X_rear_kitchen:path.2.1`<br>`X_rear_kitchen:path.3.0`<br>`X_rear_kitchen:path.3.1`<br>`X_rear_kitchen:path.4.0`<br>`X_rear_kitchen:path.4.1` |
 | M88 | coord | `X_rear_kitchen:thickness` = reading | `X_rear_kitchen:thickness` |
