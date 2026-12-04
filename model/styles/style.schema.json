@@ -302,7 +302,8 @@
       "boucle",
       "fluted_wood",
       "brushed_metal",
-      "glass"
+      "glass",
+      "image_tile"
      ],
      "title": "Pattern",
      "type": "string"
@@ -319,6 +320,31 @@
      "minimum": 0.0,
      "title": "Bump Strength",
      "type": "number"
+    },
+    "texture": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Texture"
+    },
+    "tile_size_mm": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0.0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Tile Size Mm"
     },
     "note": {
      "default": "",

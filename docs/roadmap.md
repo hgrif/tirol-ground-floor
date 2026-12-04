@@ -111,6 +111,11 @@ milling for underfloor heating; permit check for any footprint change.
   - Realistic people (2026-12-04): MakeHuman (MPFB 2, CC0 assets) man 1.80 / woman 1.70 / child 1.20 m in
     `assets/people/` replace the procedural mannequins in plain and styled renders (`scripts/make_people.py`
     regenerates them; MPFB + asset pack live in git-ignored `.tools/`). optie_4 now also has styled renders.
+  - Owner material choices (2026-12-04, `tirol_main`, all options): brushed stainless (RVS) island body + top (new
+    `kitchen_island_worktop` material; also the optie_3 through-wall counter and peninsulas), 600 x 600 oak Versailles
+    parquet floor (new `image_tile` pattern: real-size tile texture `assets/textures/floor_versailles_oak_600.jpg`),
+    khaki-sand cabinet fronts and dusty-rose velvet sofa (colours pixel-measured from the two `tirol-woonkamer` pins).
+    Styled renders not yet refreshed.
 - Done (Phase 2, 2026-12-04):
   - Extracted pixel-verified CIE Lab palettes across all 6 Pinterest inspiration boards in `data/inspiratie/` (196 pins:
     `tirol-keuken`, `tirol-woonkamer`, `tirol-hal`, `tirol-speelruimte`, `tirol-tuin`, `tirol-wc-beneden` + combined

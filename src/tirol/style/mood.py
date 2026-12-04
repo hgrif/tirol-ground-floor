@@ -51,6 +51,7 @@ def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str =
         "walls",
         "kitchen_fronts",
         "kitchen_island_fronts",
+        "kitchen_island_worktop",
         "kitchen_worktop",
         "sofa_fabric",
         "dining_wood",
