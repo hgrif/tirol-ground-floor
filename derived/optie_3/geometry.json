@@ -1101,7 +1101,8 @@
    "swing": {
     "into": "left",
     "hinge": "end"
-   }
+   },
+   "leaf": "closed"
   },
   {
    "id": "O_strip_door",
@@ -1114,11 +1115,12 @@
    "depth": 60.0,
    "angle_rad": 0.0,
    "z0": 0,
-   "z1": 2010.0,
+   "z1": 2350.0,
    "swing": {
     "into": "left",
     "hinge": "start"
-   }
+   },
+   "leaf": "cabinet"
   }
  ],
  "fixtures": [
@@ -2193,7 +2195,7 @@
    "w": 604.0,
    "d": 600,
    "z0": 0,
-   "h": 2010,
+   "h": 2350.0,
    "features": {},
    "feature_offsets": []
   },
@@ -2228,7 +2230,7 @@
    "w": 1119.0,
    "d": 600,
    "z0": 0,
-   "h": 2010,
+   "h": 2350.0,
    "features": {},
    "feature_offsets": []
   },
