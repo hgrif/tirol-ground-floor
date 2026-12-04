@@ -33,7 +33,7 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 DEFAULT_OUT = ROOT / "site"
 
 EYE_ORDER = [
-    "living_to_kitchen", "kitchen_to_dining", "dining_to_living", "living_front",
+    "living_to_kitchen", "kitchen_to_dining", "dining_wide", "dining_to_living", "living_front",
     "backroom_to_street", "front_to_garden", "entrance_to_stairs", "stairs_side", "eye_level",
 ]  # fmt: skip
 ORBIT_ORDER = ["front_left", "front_right", "rear_right", "rear_left"]
@@ -41,6 +41,7 @@ ORBIT_ORDER = ["front_left", "front_right", "rear_right", "rear_left"]
 CAMERA_LABELS: dict[str, str] = {
     "living_to_kitchen": "Living → Kitchen",
     "kitchen_to_dining": "Kitchen → Dining",
+    "dining_wide": "Dining (wide)",
     "dining_to_living": "Dining → Living",
     "living_front": "Living Front",
     "backroom_to_street": "Back Room → Street",
