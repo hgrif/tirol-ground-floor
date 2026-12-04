@@ -4,7 +4,7 @@
 
 ## Geometry validity
 
-- **info**: openings removed with their wall: ['O_living_hall', 'O_stair_kast', 'O_kast_door']
+- **info**: openings removed with their wall: ['O_living_hall', 'O_stair_kast', 'O_berging_kitchen', 'O_kast_door']
 
 ## Items in rooms
 
@@ -12,8 +12,7 @@
 
 ## Clearance zones
 
-- **warning**: K_counter_shed (kitchen_run): front clearance (900 mm) 58% blocked by K_tall `K_counter_shed, K_tall`
-- **warning**: L_sofa_front (sofa_2): front clearance (450 mm) 50% blocked by L_sofa `L_sofa_front, L_sofa`
+- **warning**: K_counter_shed (kitchen_run): front clearance (900 mm) 39% blocked by K_tall `K_counter_shed, K_tall`
 
 ## Walkway widths
 
@@ -26,7 +25,7 @@
 
 ## Kitchen
 
-- **info**: work triangle OK: sink-hob 1200, hob-fridge 2628, fridge-sink 1563, sum 5391 mm `K_counter, K_tall`
+- **info**: work triangle OK: sink-hob 1200, hob-fridge 2626, fridge-sink 1560, sum 5387 mm `K_counter, K_tall`
 
 ## Sanitary
 
@@ -44,12 +43,13 @@
 
 ## Structure
 
+- **warning**: X_berging_kitchen (partition) removed: load-bearing status unknown - needs structural engineer `X_berging_kitchen`
 - **warning**: X_dining_kast (partition) removed: load-bearing status unknown - needs structural engineer `X_dining_kast`
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
-- **warning**: O_berging_kitchen (modified) in possibly load-bearing (unknown) wall X_berging_kitchen: lintel / structural engineer `O_berging_kitchen, X_berging_kitchen`
+- **warning**: O_strip_passage (added) in possibly load-bearing (unknown) wall X_berging_kitchen_o3: lintel / structural engineer `O_strip_passage, X_berging_kitchen_o3`
 - **info**: K_counter (kitchen_counter_through_wall) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter, W_party`
 - **info**: K_counter_shed (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter_shed, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_counter (W_party, W_rear_orig); K_counter_shed (W_party, W_rear_orig); C_shed_cabinet (X_rear_dining); C_strip_w (X_slant); C_strip_e (W_left); M_bike_1 (W_left); M_bike_2 (W_left); L_sofa_front (W_front, W_left); L_sofa (W_left); S_desk (W_party) `I_wc_fontein, W_front, K_counter, W_party, W_rear_orig, K_counter_shed, C_shed_cabinet, X_rear_dining, C_strip_w, X_slant, C_strip_e, W_left, M_bike_1, M_bike_2, L_sofa_front, L_sofa, S_desk`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_counter (W_party, W_rear_orig); K_counter_shed (W_party, W_rear_orig); P_sofa (X_rear_dining); C_strip_w (X_slant); C_strip_e (W_left); M_bike_1 (W_left); M_bike_2 (W_left); L_sofa (W_front, W_left); S_desk (W_party) `I_wc_fontein, W_front, K_counter, W_party, W_rear_orig, K_counter_shed, P_sofa, X_rear_dining, C_strip_w, X_slant, C_strip_e, W_left, M_bike_1, M_bike_2, L_sofa, S_desk`
 
 ## Floor build-up / headroom
 
@@ -60,10 +60,10 @@
 
 ## Metrics
 
-- Room area: 91.1 m2 (dining 24.1, hall 16.3, kitchen 21.2, living 26.1, stair 2.1, technical 0.3, wc 1.1)
-- Counts: items 22, walls_removed 4, walls_added 4, openings_removed 3, openings_added 5, openings_modified 1, rooms_removed 1, rooms_added 3
+- Room area: 91.1 m2 (dining 23.1, hall 17.2, kitchen 21.2, living 26.1, stair 2.1, technical 0.3, wc 1.1)
+- Counts: items 22, walls_removed 5, walls_added 5, openings_removed 4, openings_added 6, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 5095 mm
-- Work triangle: sink-hob 1200 mm, hob-fridge 2628 mm, fridge-sink 1563 mm, sum 5391 mm
+- Work triangle: sink-hob 1200 mm, hob-fridge 2626 mm, fridge-sink 1560 mm, sum 5387 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|

@@ -258,30 +258,6 @@
    "status": "existing"
   },
   {
-   "id": "X_berging_kitchen",
-   "polygon": [
-    [
-     -371.0,
-     7557.0
-    ],
-    [
-     -2835.0,
-     7557.0
-    ],
-    [
-     -2835.0,
-     7674.0
-    ],
-    [
-     -371.0,
-     7674.0
-    ]
-   ],
-   "height": 2600,
-   "type": "partition",
-   "status": "existing"
-  },
-  {
    "id": "X_rear_kitchen",
    "polygon": [
     [
@@ -410,6 +386,30 @@
    "status": "existing"
   },
   {
+   "id": "X_berging_kitchen_o3",
+   "polygon": [
+    [
+     -371.0,
+     7923.0
+    ],
+    [
+     -2898.0,
+     7923.0
+    ],
+    [
+     -2898.0,
+     8040.0
+    ],
+    [
+     -371.0,
+     8040.0
+    ]
+   ],
+   "height": 2350.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
    "id": "W_entree_solid",
    "polygon": [
     [
@@ -486,19 +486,19 @@
    "polygon": [
     [
      -2305.0,
-     8284.0
+     8650.0
     ],
     [
      -1500.0,
-     8284.0
+     8650.0
     ],
     [
      -1500.0,
-     8264.0
+     8630.0
     ],
     [
      -2305.0,
-     8264.0
+     8630.0
     ]
    ],
    "height": 2350.0,
@@ -696,20 +696,20 @@
    "name": "Side entrance / mudroom + bikes (storage)",
    "polygon": [
     [
-     -1993,
-     2466
+     -1993.0,
+     2466.0
     ],
     [
-     -371,
-     2466
+     -371.0,
+     2466.0
     ],
     [
-     -371,
-     7557
+     -371.0,
+     7923.0
     ],
     [
-     -2835,
-     7557
+     -2898.0,
+     7923.0
     ]
    ],
    "ceiling_height": 2350,
@@ -717,7 +717,7 @@
   },
   {
    "id": "R_kast",
-   "name": "Old shed: tall units + cupboard (open to the kitchen)",
+   "name": "Old shed: sitting nook (sofa + plant) + fridge column (open to the kitchen)",
    "polygon": [
     [
      5405,
@@ -784,12 +784,12 @@
    "name": "Dining (kitchen bay of the extension)",
    "polygon": [
     [
-     -2854.0,
-     7674.0
+     -2917.0,
+     8040.0
     ],
     [
      -371.0,
-     7674.0
+     8040.0
     ],
     [
      -371.0,
@@ -932,19 +932,6 @@
    "z1": 2300
   },
   {
-   "id": "O_berging_kitchen",
-   "kind": "opening",
-   "center": [
-    -1902.5,
-    7615.5
-   ],
-   "length": 795,
-   "depth": 157,
-   "angle_rad": 0.0,
-   "z0": 0,
-   "z1": 2300
-  },
-  {
    "id": "O_dining_window_l",
    "kind": "window",
    "center": [
@@ -1041,6 +1028,19 @@
    "leaf": "closed"
   },
   {
+   "id": "O_strip_passage",
+   "kind": "opening",
+   "center": [
+    -1902.5,
+    7981.5
+   ],
+   "length": 795.0,
+   "depth": 157.0,
+   "angle_rad": 0.0,
+   "z0": 0,
+   "z1": 2300.0
+  },
+  {
    "id": "O_hall_glass",
    "kind": "window",
    "center": [
@@ -1101,7 +1101,7 @@
    "kind": "door",
    "center": [
     -1902.5,
-    8274.0
+    8640.0
    ],
    "length": 805.0,
    "depth": 60.0,
@@ -1835,6 +1835,10 @@
     "hob": [
      3500.0,
      8625.0
+    ],
+    "oven": [
+     3500.0,
+     8625.0
     ]
    },
    "feature_offsets": [
@@ -1848,6 +1852,10 @@
     },
     {
      "role": "hob",
+     "offset": 1690.0
+    },
+    {
+     "role": "oven",
      "offset": 1690.0
     }
    ]
@@ -1895,83 +1903,110 @@
    "polygon": [
     [
      5650.0,
-     9250.0
+     9245.0
     ],
     [
      6270.0,
-     9250.0
+     9245.0
     ],
     [
      6270.0,
-     11050.0
+     9845.0
     ],
     [
      5650.0,
-     11050.0
+     9845.0
     ]
    ],
    "center": [
     5960.0,
-    10150.0
+    9545.0
    ],
    "rotation_deg": 270.0,
-   "w": 1800.0,
+   "w": 600.0,
    "d": 620,
    "z0": 0,
    "h": 2000.0,
    "features": {
     "fridge": [
      5960.0,
-     9550.0
-    ],
-    "oven": [
-     5960.0,
-     10150.0
+     9545.0
     ]
    },
    "feature_offsets": [
     {
      "role": "fridge",
-     "offset": 1500.0
-    },
-    {
-     "role": "oven",
-     "offset": 900.0
+     "offset": 300.0
     }
    ]
   },
   {
-   "id": "C_shed_cabinet",
-   "type": "wardrobe",
-   "name": "Wardrobe (PAX 100x58x201)",
-   "category": "storage",
+   "id": "P_sofa",
+   "type": "sofa_2",
+   "name": "Sofa, 2.5 seats",
+   "category": "living",
    "polygon": [
     [
-     5395.0,
-     11067.0
+     6170.0,
+     10707.0
     ],
     [
-     5395.0,
-     11647.0
-    ],
-    [
-     4270.0,
-     11647.0
+     6170.0,
+     11657.0
     ],
     [
      4270.0,
-     11067.0
+     11657.0
+    ],
+    [
+     4270.0,
+     10707.0
     ]
    ],
    "center": [
-    4832.5,
-    11357.0
+    5220.0,
+    11182.0
    ],
    "rotation_deg": 0.0,
-   "w": 1125.0,
-   "d": 580.0,
+   "w": 1900,
+   "d": 950,
    "z0": 0,
-   "h": 2000.0,
+   "h": 800,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "P_plant",
+   "type": "plant",
+   "name": "Indoor potted plant",
+   "category": "living",
+   "polygon": [
+    [
+     6160.0,
+     9825.0
+    ],
+    [
+     6160.0,
+     10275.0
+    ],
+    [
+     5760.0,
+     10275.0
+    ],
+    [
+     5760.0,
+     9825.0
+    ]
+   ],
+   "center": [
+    5960.0,
+    10050.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 400.0,
+   "d": 450,
+   "z0": 0,
+   "h": 1450,
    "features": {},
    "feature_offsets": []
   },
@@ -2052,28 +2087,28 @@
    "category": "storage",
    "polygon": [
     [
-     -2848.0,
-     8284.0
+     -2909.0,
+     8650.0
     ],
     [
-     -2848.0,
-     7684.0
-    ],
-    [
-     -2305.0,
-     7684.0
+     -2909.0,
+     8050.0
     ],
     [
      -2305.0,
-     8284.0
+     8050.0
+    ],
+    [
+     -2305.0,
+     8650.0
     ]
    ],
    "center": [
-    -2576.5,
-    7984.0
+    -2607.0,
+    8350.0
    ],
    "rotation_deg": 180.0,
-   "w": 543.0,
+   "w": 604.0,
    "d": 600,
    "z0": 0,
    "h": 2010,
@@ -2088,24 +2123,24 @@
    "polygon": [
     [
      -1500.0,
-     8284.0
+     8650.0
     ],
     [
      -1500.0,
-     7684.0
+     8050.0
     ],
     [
      -381.0,
-     7684.0
+     8050.0
     ],
     [
      -381.0,
-     8284.0
+     8650.0
     ]
    ],
    "center": [
     -940.5,
-    7984.0
+    8350.0
    ],
    "rotation_deg": 180.0,
    "w": 1119.0,
@@ -2186,22 +2221,30 @@
    "feature_offsets": []
   },
   {
-   "id": "L_sofa_front",
-   "type": "sofa_2",
-   "name": "Sofa, 2.5 seats",
+   "id": "L_sofa",
+   "type": "sofa_l",
+   "name": "L-shaped corner sofa (one piece)",
    "category": "living",
    "polygon": [
     [
-     10.0,
-     960.0
-    ],
-    [
-     10.0,
-     10.0
-    ],
-    [
      1910.0,
      10.0
+    ],
+    [
+     10.0,
+     10.0
+    ],
+    [
+     10.0,
+     3260.0
+    ],
+    [
+     960.0,
+     3260.0
+    ],
+    [
+     960.0,
+     960.0
     ],
     [
      1910.0,
@@ -2210,50 +2253,16 @@
    ],
    "center": [
     960.0,
-    485.0
+    1635.0
    ],
    "rotation_deg": 180.0,
-   "w": 1900,
-   "d": 950,
+   "w": 1900.0,
+   "d": 3250.0,
    "z0": 0,
    "h": 800,
    "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "L_sofa",
-   "type": "sofa_3",
-   "name": "Sofa, 3 seats",
-   "category": "living",
-   "polygon": [
-    [
-     960.0,
-     3260.0
-    ],
-    [
-     10.0,
-     3260.0
-    ],
-    [
-     10.0,
-     960.0
-    ],
-    [
-     960.0,
-     960.0
-    ]
-   ],
-   "center": [
-    485.0,
-    2110.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 2300,
-   "d": 950,
-   "z0": 0,
-   "h": 800,
-   "features": {},
-   "feature_offsets": []
+   "feature_offsets": [],
+   "l_leg": 950
   },
   {
    "id": "L_tv",
@@ -2742,6 +2751,29 @@
     ]
    ],
    "height": 2450,
+   "type": "partition"
+  },
+  {
+   "id": "X_berging_kitchen",
+   "polygon": [
+    [
+     -371.0,
+     7557.0
+    ],
+    [
+     -2835.0,
+     7557.0
+    ],
+    [
+     -2835.0,
+     7674.0
+    ],
+    [
+     -371.0,
+     7674.0
+    ]
+   ],
+   "height": 2600,
    "type": "partition"
   },
   {

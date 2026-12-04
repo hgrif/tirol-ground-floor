@@ -117,6 +117,27 @@ from `model/plan.json` and the furniture library (CLAUDE.md core principle). Own
 - **Under-stair cupboard removed** **[owner]**; desk with chair on the party-wall side between the stair and the 1985 rear
   wall **[owner]**.
 - Living: **U-sofa** in the front-left.
+- **Sketch-pad review of `optie_3`, 2026-12-04** **[owner]** (5 circled notes; the loops only mark *where*, all sizes
+  computed from `plan.json` + library):
+  1. *"Add a couch + space to sit here (similar to option 2)"* (old shed): the shed becomes a **sitting nook** as in
+     `optie_2`: 2.5-seat sofa `P_sofa` against the shed's rear wall, facing the kitchen, + plant `P_plant`; the
+     cupboard `C_shed_cabinet` is removed.
+  2. *"Remove these cabinets from the mudroom"* (two loops): **not applied, to confirm**. The loops hold no cabinets:
+     the mudroom loop holds only the two bike places `M_bike_1/2` (the sketch pad draws every item as a plain box),
+     the other loop only the desk `S_desk` + chair `S_chair` in the living room. Both were earlier owner requests,
+     so they are kept until the owner says which should go.
+  3. *"Fix the L-coach"*: one L-shaped sofa `L_sofa` (library `sofa_l`, as option I) replaces `sofa_2` + `sofa_3`,
+     inside the room along the front facade and the end wall.
+  4. *"Cabinets should connect"* (shed): overlaps note 1. With the rear of the shed now the nook, the tall-unit column
+     is reduced to one fridge-freezer column `K_tall` placed directly against the shed counter (one continuous L, no
+     gap); the oven moves under the hob, the larder is dropped. *(To confirm: a second tall unit for the oven would
+     end ~260 mm in front of the sofa's east seat.)*
+  5. *"These cabinets should align with the wall. Door is part of the cabinet and opens like this"*: the cabinet
+     strip's fronts are flush with the 1985 rear wall's garden face (y 8650), from the slanted wall to the end wall;
+     the storage partition moves ~370 mm towards the garden (`X_berging_kitchen_o3`, as in option II). The storage
+     door `O_strip_door` is in the strip's front plane, hinged on the slanted-wall side, opening into the kitchen
+     towards the garden; a frameless passage `O_strip_passage` behind it. *(Open, as in II: move the partition vs
+     deeper cabinets.)*
 
 ### Option IV (rough — more to fill in)
 - The horizontal line across the sketch (line A) is **not** the 1985 rear wall but an **indicative line from the shrunk
