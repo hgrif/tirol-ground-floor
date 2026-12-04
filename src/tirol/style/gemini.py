@@ -5,7 +5,7 @@ Inputs per shot (see docs/style_workflow.md §5):
   2. the prompt `_work/passes/<style>/<cam>/prompt.txt`, or one built with `build_mood_prompt()`
   3. the style's reference board (rear-facing -> kitchen_dining, front-facing -> living_play)
   4. the real site exterior photos for that camera direction
-Output: `views/<style>/mood/<cam>_mood.png` (the web viewer pairs it with `eye/<cam>.png`).
+Output: `views/<style>/mood/<cam>_mood.png`.
 
 Budget guard: every paid call is appended to a JSONL ledger (`.tirol/gemini_spend.jsonl` in the *main*
 checkout, shared by all worktrees). A call is refused when (spent + worst-case estimate) would exceed the cap

@@ -55,7 +55,6 @@ uv run tirol mood <name> [--cam a,b] [--model flash|pro] [--yes]   # Layer-2 AI 
 uv run tirol style-status [<name>]                     # check age (>24h) of styled & AI mood renders before rerunning
 uv run tirol cad [--variant <name> | --all-variants | --all]        # LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM in parallel (opt-in)
 uv run tirol render-all [--variant <name> | --all-variants | --all] # Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
-uv run tirol build-web [--out site] [--serve]                       # static shareable HTML/CSS/JS viewer (docs/tools/web_viewer.md)
 uv run python scripts/build_sketch_pad.py                           # sketch-pad artifact bundle: draw over any plan (docs/tools/sketch_pad.md)
 ```
 
