@@ -140,6 +140,7 @@ milling for underfloor heating; permit check for any footprint change.
     the slanted left wall and the bay's corner pier), a wide view over the dining table towards the (old) storage door; Layer-1 base + passes rendered, AI mood image pending.
     Dropped the `mood/<cam>_compare.png` strips (unused).
   - Removed the static web viewer (`tirol build-web`, `src/tirol/web/`, `site/`) (2026-12-04).
+  - Added the portrait eye camera `hall_to_toilet` for optie_1-3 (`orientation` field on `CameraSpec`; hall/toilet lights in the Blender build) (2026-12-04); Layer-1 renders in `views/tirol_main/eye/hall_to_toilet.png`.
 
 ## 6. Hand-off — not started
 - Per chosen variant: dimensioned plan (PNG/PDF), DXF, optionally IFC (Bonsai/ifcopenshell), wall demolition/new-build plan,
