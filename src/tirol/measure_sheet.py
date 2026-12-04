@@ -49,7 +49,10 @@ def draw_plan(ax, raw: dict, label_rooms: bool = True) -> None:
                 c.x, c.y, r["name_en"], ha="center", va="center", fontsize=6, color="#9ca3af", zorder=1, clip_on=True
             )
     for f in plan.fixtures:
-        ax.add_patch(MplPolygon(f["polygon"], closed=True, fc="none", ec="#9ca3af", lw=0.4, hatch="///", zorder=1))
+        if f.get("z0", 0) >= 1500:
+            ax.add_patch(MplPolygon(f["polygon"], closed=True, fc="none", ec="#9ca3af", lw=0.6, ls="--", zorder=1))
+        else:
+            ax.add_patch(MplPolygon(f["polygon"], closed=True, fc="none", ec="#9ca3af", lw=0.4, hatch="///", zorder=1))
     for w in plan.walls:
         s = wall_solid(w)
         ax.add_patch(MplPolygon(list(s.exterior.coords), closed=True, fc="#6b7280", ec="none", zorder=2))

@@ -28,8 +28,10 @@ Specs are applied repeatedly until nothing changes, which resolves chains (e.g. 
 | M16 | coord | `O_meterkast:x_range.1` = `O_meterkast:x_range.0` + reading | `O_meterkast:x_range.1` |
 | M107 | coord | `O_toilet:height` = reading | `O_toilet:height` |
 | M108 | coord | `O_meterkast:height` = reading | `O_meterkast:height` |
+| M109 | coord | `F_wc_ceiling_koof:polygon.1.0` = `F_wc_ceiling_koof:polygon.0.0` + reading | `F_wc_ceiling_koof:polygon.1.0`<br>`F_wc_ceiling_koof:polygon.2.0` |
+| M110 | coord | `F_wc_ceiling_koof:z0` = `R_toilet:ceiling_height` − reading | `F_wc_ceiling_koof:z0` |
 | M17, M18, M19, M20 | fixture | `F_hatch` rectangle: x1 = party face − dx, y0 = dy, size sx × sy | `F_hatch:polygon` |
-| M21 | coord | `R_hall:ceiling_height` = reading | `R_hall:ceiling_height`<br>`R_meterkast:ceiling_height`<br>`R_toilet:ceiling_height` |
+| M21 | coord | `R_hall:ceiling_height` = reading | `F_wc_ceiling_koof:z0`<br>`F_wc_ceiling_koof:z1`<br>`R_hall:ceiling_height`<br>`R_meterkast:ceiling_height`<br>`R_toilet:ceiling_height` |
 | M22 | coord | `F_stair:risers` = reading | `F_stair:risers` |
 | M23 | coord | `F_stair:going` = reading | `F_stair:going` |
 | M24, M25 | coord | `W_party:path.0.0` = reading (mean over 2 readings, each with its own base) | `F_stair:polygon.1.0`<br>`F_stair:polygon.2.0`<br>`R_hall:polygon.1.0`<br>`R_hall:polygon.2.0`<br>`R_living:polygon.7.0`<br>`R_living:polygon.8.0`<br>`R_stair:polygon.1.0`<br>`R_stair:polygon.2.0`<br>`W_front:path.1.0`<br>`W_party:path.0.0`<br>`W_party:path.1.0`<br>`W_rear_orig:path.0.0`<br>`W_stair:path.2.0` |
