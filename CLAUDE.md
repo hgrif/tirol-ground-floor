@@ -79,4 +79,15 @@ Sketch → variant workflow: `docs/design_workflow.md` (read intent from sketche
 - Structural changes (end wall, party wall, pier in the 1985 rear wall, lintels) need a structural engineer.
 - Original photos have EXIF orientation: use `magick … -auto-orient` when cropping.
 - Render limits: Blender defaults to `960×640`; do not run CAD (`tirol cad`/LibreCAD/FreeCAD) unless asked (confirm first even on a full rerun); do not run stylized Layer-1 (`--style`) or Layer-2 AI mood renders unless asked (if `tirol style-status` shows > 24 h old, still confirm with the user first).
-- Do implementation work in git worktrees (not directly on `main` in the main checkout) and merge back when done; fan out parallelisable work (document transcription, Blender renders, context summaries, variant checks) to subagents where possible.
+- Do implementation work in git worktrees (not directly on `main` in the main checkout) and merge back when done.
+- **Subagents: standing explicit request, weighed against token cost.** The user explicitly authorises, in every session,
+  using the Agent tool (subagents) without a per-message request, *when it pays off*. Each subagent starts cold and
+  re-reads context, so weigh complexity vs. tokens:
+  - **Spawn** when there are ≥2 independent, sizeable pieces (e.g. transcribing several documents, Blender renders or
+    `check-variant` across several variants, summarising multiple context docs, a codebase-wide search whose file dumps
+    you don't need), or when a long-running job should run in the background while you continue.
+  - **Stay inline** for small or sequential work: a single variant edit → `tirol all` → look at the PNG, one-file fixes,
+    anything a handful of tool calls settles, or steps that depend on each other's results.
+  - Prefer cheaper models (`model: "sonnet"`/`"haiku"`) for mechanical subagent work (transcription, search, summaries);
+    keep the main model for design judgement. Give subagents a tight brief so they don't re-derive known context.
+  - Multi-agent Workflow runs still need an explicit ask in the message ("use a workflow" / "ultracode").
