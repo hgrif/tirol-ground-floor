@@ -10,7 +10,7 @@ description: >-
 
 # Blender 3D Build & Render Workflow
 
-`model/plan.json` (plus `model/variants/<name>.json`) is the source of truth; `.blend`, `.glb`, and PNG renders are purely derived artifacts rebuilt from scratch on every run.
+`model/plan.json` (plus `model/variants/<name>.json`) is the source of truth; `.blend`, `.glb`, and PNG renders are purely derived artifacts rebuilt from scratch on every run that is not skipped as unchanged (see rule 0).
 
 ## Reference
 
@@ -19,6 +19,8 @@ description: >-
 - Runner and scene builder: [scripts/blender/run.py](../../../scripts/blender/run.py), [scripts/blender/build_model.py](../../../scripts/blender/build_model.py)
 
 ## Render Limits & Confirmation Rules (ALWAYS FOLLOW)
+
+0. **Queue & skip:** `run.py` waits for a machine-wide render slot shared with Claude Code and all worktrees (`[queue] waiting … held by …` is normal; keep working, don't launch a parallel render) and skips jobs whose inputs match `views/<style>/render_inputs.json`. Pass `--force` only when you need a fresh `.blend`/render despite unchanged inputs (e.g. a worktree without `derived/*/model/model.blend`).
 
 1. **Resolution & speed (`960×640` default):**
    - Blender defaults to **`960×640`** eye-level (`960×720` bird's-eye/orbit, `1440`px tall `top_ortho`) — ~44% fewer pixels than `1280×854` (~2× faster on Cycles CPU). Only pass `--resolution 1280x854` (or higher) when the user explicitly asks for high-res finals.
@@ -33,7 +35,7 @@ description: >-
      - If `stale` (> 24 h old) or `missing` on a full rerun: **still check/confirm with the user first** before running Layer-1 styled or Layer-2 mood renders (do not auto-regenerate).
    - **Quota discipline when styling IS requested/confirmed:**
      - Only render `tirol_main` unless the user names another style (`warm_minimal_playful`, `warm_oak_playful` are starter profiles).
-     - Limit Layer-2 AI mood generation to the **3 hero shots** (`living_to_kitchen`, `living_front`, `dining_wide`) of the target variant — never fan out across all variants at once without explicit confirmation (Pro image quota refreshes on a rolling 5-hour window, ~8–15 images/window).
+     - Limit Layer-2 AI mood generation to the **4 hero shots** (`living_to_kitchen`, `living_front`, `dining_wide`, `dining_to_living`) of the target variant — never fan out across all variants at once without explicit confirmation (Pro image quota refreshes on a rolling 5-hour window, ~8–15 images/window).
 
 ## Style Profiles (`model/styles/`)
 
@@ -43,8 +45,8 @@ description: >-
 **Priority order ONLY when the user explicitly requests (or confirms) stylized renders for `<variant>`:**
 
 1. Export geometry & 2D once (`MPLCONFIGDIR=/tmp/matplotlib .venv/bin/tirol render-variant <name>`).
-2. Run **styled Blender (`--style tirol_main --skip-export`)** at default `960×640` (add `--passes` only if Layer-2 mood renders are also requested/confirmed; use `--only living_to_kitchen,living_front,dining_wide --passes` if only refreshing mood heroes).
-3. If Layer-2 AI mood renders were explicitly requested/confirmed, generate `living_to_kitchen` + `living_front` + `dining_wide` for `tirol_main` (no `*_compare.png` strips).
+2. Run **styled Blender (`--style tirol_main --skip-export`)** at default `960×640` (add `--passes` only if Layer-2 mood renders are also requested/confirmed; use `--only living_to_kitchen,living_front,dining_wide,dining_to_living --passes` if only refreshing mood heroes).
+3. If Layer-2 AI mood renders were explicitly requested/confirmed, generate `living_to_kitchen` + `living_front` + `dining_wide` + `dining_to_living` for `tirol_main` (no `*_compare.png` strips).
 4. Refresh `derived/_compare/tirol_main*.png`. **Do not run `tirol cad` unless the user explicitly requested or confirmed CAD.**
 
 ## Commands
@@ -69,10 +71,10 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
   --variant optie_1 --style tirol_main --engine cycles --samples 32 --skip-export
 
-# Targeted hero shots + conditioning passes only (fast prep for the 3 Layer-2 mood hero shots)
+# Targeted hero shots + conditioning passes only (fast prep for the 4 Layer-2 mood hero shots)
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
   --variant optie_1 --style tirol_main --engine cycles --samples 32 \
-  --only living_to_kitchen,living_front,dining_wide --passes --skip-export
+  --only living_to_kitchen,living_front,dining_wide,dining_to_living --passes --skip-export
 
 # Override resolution only when explicitly requested for high-res finals
 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py \
@@ -85,8 +87,8 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --angles 0 
 
 ## Layer-2 AI Mood Renders & Follow-ups (opt-in / confirm if > 1 day old)
 
-- **Standard mood shots** (max 3 hero shots per round unless asked otherwise):
-  - `tirol_main` (default): `living_to_kitchen` (rear garden), `living_front` (front street) and `dining_wide` (dining table + slanted wall + storage door, from the garden doors)
+- **Standard mood shots** (max 4 hero shots per round unless asked otherwise):
+  - `tirol_main` (default): `living_to_kitchen` (rear garden), `living_front` (front street), `dining_wide` (dining table + slanted wall + storage door, from the garden doors) and `dining_to_living` (dining bay looking back past the kitchen island/peninsula into the living room)
   - `warm_minimal_playful` (only if explicitly requested): `living_to_kitchen`
 - **Inputs per shot**:
   - Base geometry lock: `derived/<name>/views/<style>/eye/<cam>.png`

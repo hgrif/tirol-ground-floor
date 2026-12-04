@@ -34,7 +34,8 @@ uv run python scripts/blender/run.py --engine workbench   # fallback if EEVEE fa
 uv run python scripts/blender/run.py --samples 64    # smoother EEVEE/Cycles renders
 uv run python scripts/blender/run.py --resolution 1280x854  # override default 960x640 for high-res finals
 uv run python scripts/blender/run.py --engine cycles --device auto  # uses Metal/GPU when available, CPU fallback
-uv run python scripts/blender/run.py --all-variants --workers 2     # build/render multiple variants in parallel
+uv run python scripts/blender/run.py --all-variants --workers 2     # parallel only with TIROL_RENDER_SLOTS >= 2
+uv run python scripts/blender/run.py --force          # render even when inputs are unchanged (see "Queue and skip")
 uv run python scripts/blender/run.py --variant <name>   # a design variant, see "Variants" below
 ```
 
@@ -47,6 +48,22 @@ styled variant in ~20–30 s). Eye-level renders default to `960×640` (`960×72
 `top_ortho`; pass `--resolution WxH` to override). When `--only` is passed alongside `--passes`, conditioning passes
 are rendered only for the selected cameras. Styled runs (`--style`) skip the heavy `.glb` re-export by default (pass
 `--glb` to force it, or `--no-glb` to skip `.glb` in any mode).
+
+### Queue and skip
+
+Several agents (Claude Code, Antigravity) and worktrees render on one machine, so `run.py` coordinates through
+`src/tirol/render_queue.py`:
+
+- **Queue:** each Blender job takes one of `TIROL_RENDER_SLOTS` (default 1) slots: an `flock` on
+  `<git common dir>/tirol-render/slot-<i>.lock`, shared by the main checkout and all its worktrees. Others wait and log
+  `[queue] … waiting for a render slot …, held by: <job> in <worktree> (pid …)`. The lock goes when the process exits
+  (also on a crash or kill). With 2+ slots each job gets `cpu_count / slots` threads. `TIROL_RENDER_LOCK_DIR` moves the
+  lock files; `TIROL_RENDER_QUEUE=off` disables the queue.
+- **Skip:** a SHA-256 over `geometry.json`, `scripts/blender/*.py` (not `run.py`), `assets/`, `model/styles/`, the
+  build arguments (without paths/threads) and the Blender binary is stored per argument set in
+  `views/<style>/render_inputs.json` (committed with the PNGs). A matching stamp plus existing PNGs skips Blender.
+  `--no-render` and `--passes` runs are never skipped; `--force` renders anyway (also needed for a fresh `.blend` in a
+  worktree whose renders are current).
 
 ## What the script builds
 

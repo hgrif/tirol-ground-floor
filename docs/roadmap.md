@@ -17,6 +17,8 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 
 ## 0. Foundation — done
 - uv project, `tirol` CLI (validate / rooms / export / render), tests, Blender 5.3 pipeline (`scripts/blender/run.py`).
+  Since 2026-12-04 Blender jobs share one machine-wide render queue and skip unchanged inputs (`src/tirol/render_queue.py`,
+  `docs/tools/blender.md` "Queue and skip").
   The stair is modelled as an open wooden flight (treads + thin risers on two sloping stringers, open underneath).
 - 1985 documents converted + OCR + catalogued (`docs/sources/`, `docs/knowledge/technical_description_1985.md`,
   `original_drawing_dimensions.md`); house context (`docs/knowledge/house_context.md`).
@@ -136,9 +138,11 @@ milling for underfloor heating; permit check for any footprint change.
 - Next (Phase 2 polish, optional):
   - Incorporate any kept/specific furniture pieces, confirm exact garden compass orientation (`garden_azimuth_deg`), and
     render additional mood angles (`kitchen_to_dining`, `dining_to_living`) for the shortlisted option(s).
-  - Added the third mood hero camera `dining_wide` (2026-12-04): just inside the garden doors of the dining bay (between
-    the slanted left wall and the bay's corner pier), a wide view over the dining table towards the (old) storage door; Layer-1 base + passes rendered, AI mood image pending.
-    Dropped the `mood/<cam>_compare.png` strips (unused).
+  - Added `dining_wide` and `dining_to_living` to the default mood hero cameras (`HERO_CAMERAS`, max 4 shots/round;
+    both use the `kitchen_dining` reference board) (2026-12-04). `dining_wide`: just inside the garden doors of the
+    dining bay (between the slanted left wall and the bay's corner pier), a wide view over the dining table towards
+    the (old) storage door; `dining_to_living`: from the dining bay looking back past the kitchen island/peninsula
+    into the living room. Dropped the `mood/<cam>_compare.png` strips (unused).
   - Removed the static web viewer (`tirol build-web`, `src/tirol/web/`, `site/`) (2026-12-04).
   - Added the portrait eye camera `hall_to_toilet` for optie_1-3 (`orientation` field on `CameraSpec`; hall/toilet lights in the Blender build) (2026-12-04); Layer-1 renders in `views/tirol_main/eye/hall_to_toilet.png`.
 

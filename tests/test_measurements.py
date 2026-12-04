@@ -220,3 +220,13 @@ def test_csv_template_and_read(tmp_path, raw):
 def test_suspicious_reading_warns(raw):
     res = apply(raw, rows(M26=8900))
     assert any("M26" in w for w in res.warnings)
+
+
+def test_wc_ceiling_koof_measurements(raw):
+    res = apply(raw, rows(M21=2470, M109=425, M110=285))
+    koof = next(f for f in res.raw["fixtures"] if f["id"] == "F_wc_ceiling_koof")
+    assert koof["polygon"] == [[2643, 0], [3068, 0], [3068, 940], [2643, 940]]
+    assert koof["z1"] == 2470
+    assert koof["z0"] == 2185
+    assert koof["confidence"] == "measured_on_site"
+    assert validate(Plan(res.raw)) == []
