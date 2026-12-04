@@ -87,9 +87,11 @@ class OpeningSpec(_Strict):
 
     @model_validator(mode="after")
     def _one_position(self) -> OpeningSpec:
-        n = sum(v is not None for v in (self.x_range, self.y_range, self.segment))
-        if n != 1:
-            raise ValueError(f"opening {self.id}: give exactly one of x_range / y_range / segment")
+        has_range = (self.x_range is not None) + (self.y_range is not None)
+        if has_range > 1 or (has_range == 0 and self.segment is None):
+            raise ValueError(
+                f"opening {self.id}: give x_range, y_range, or segment (segment may be combined with a range)"
+            )
         return self
 
 

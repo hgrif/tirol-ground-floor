@@ -1,6 +1,6 @@
 # check-variant optie_3: OK
 
-**0 errors, 8 warnings, 21 info**
+**0 errors, 7 warnings, 21 info**
 
 ## Geometry validity
 
@@ -13,7 +13,6 @@
 ## Clearance zones
 
 - **warning**: K_counter_shed (kitchen_run): front clearance (900 mm) 58% blocked by K_tall `K_counter_shed, K_tall`
-- **warning**: L_sofa_front (sofa_2): front clearance (450 mm) 50% blocked by L_sofa `L_sofa_front, L_sofa`
 
 ## Walkway widths
 
@@ -49,7 +48,7 @@
 - **warning**: O_berging_kitchen (modified) in possibly load-bearing (unknown) wall X_berging_kitchen: lintel / structural engineer `O_berging_kitchen, X_berging_kitchen`
 - **info**: K_counter (kitchen_counter_through_wall) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter, W_party`
 - **info**: K_counter_shed (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter_shed, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_counter (W_party, W_rear_orig); K_counter_shed (W_party, W_rear_orig); C_shed_cabinet (X_rear_dining); C_strip_w (X_slant); C_strip_e (W_left); M_bike_1 (W_left); M_bike_2 (W_left); L_sofa_front (W_front, W_left); L_sofa (W_left); S_desk (W_party) `I_wc_fontein, W_front, K_counter, W_party, W_rear_orig, K_counter_shed, C_shed_cabinet, X_rear_dining, C_strip_w, X_slant, C_strip_e, W_left, M_bike_1, M_bike_2, L_sofa_front, L_sofa, S_desk`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_counter (W_party, W_rear_orig); K_counter_shed (W_party, W_rear_orig); C_shed_cabinet (X_rear_dining); C_strip_w (X_slant); C_strip_e (W_left); M_bike_1 (W_left); M_bike_2 (W_left); L_sofa (W_front, W_left); S_desk (W_party) `I_wc_fontein, W_front, K_counter, W_party, W_rear_orig, K_counter_shed, C_shed_cabinet, X_rear_dining, C_strip_w, X_slant, C_strip_e, W_left, M_bike_1, M_bike_2, L_sofa, S_desk`
 
 ## Floor build-up / headroom
 
@@ -61,7 +60,7 @@
 ## Metrics
 
 - Room area: 91.1 m2 (dining 24.1, hall 16.3, kitchen 21.2, living 26.1, stair 2.1, technical 0.3, wc 1.1)
-- Counts: items 22, walls_removed 4, walls_added 4, openings_removed 3, openings_added 5, openings_modified 1, rooms_removed 1, rooms_added 3
+- Counts: items 21, walls_removed 4, walls_added 4, openings_removed 3, openings_added 5, openings_modified 1, rooms_removed 1, rooms_added 3
 - Counter length: 5095 mm
 - Work triangle: sink-hob 1200 mm, hob-fridge 2628 mm, fridge-sink 1563 mm, sum 5391 mm
 
