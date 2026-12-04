@@ -67,11 +67,11 @@ def _fake_client(calls, *, with_image=True):
 def test_estimates_are_conservative_and_ordered():
     flash = gemini.estimate_cost("flash", "1K", 4, 6000)
     pro = gemini.estimate_cost("pro", "2K", 4, 6000)
-    assert 0.05 < flash < 0.15
-    assert 0.13 < pro < 0.30
+    assert 0.11 < flash < 0.20  # measured: €0.105 for a Flash 1K shot (2026-12-04)
+    assert 0.20 < pro < 0.35
     assert gemini.estimate_cost("pro", "4K", 4, 6000) > pro
-    # €20 buys at least ~80 Pro 2K shots and ~150 Flash 1K shots at these worst-case prices
-    assert 20 / pro > 80 and 20 / flash > 150
+    # €20 buys at least ~60 Pro 2K shots and ~100 Flash 1K shots at these worst-case prices
+    assert 20 / pro > 60 and 20 / flash > 100
 
 
 def test_generate_writes_mood_and_ledger(tmp_path, ledger, monkeypatch):
