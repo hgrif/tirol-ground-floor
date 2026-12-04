@@ -24,10 +24,13 @@ def test_no_args_builds_the_base(run):
     refresh, jobs, extra = run.parse([])
     assert not refresh and extra == []
     assert len(jobs) == 1 and jobs[0].variant is None
-    assert jobs[0].geometry == ROOT / "model/derived/geometry.json"
-    assert jobs[0].out == ROOT / "model/derived"
+    assert jobs[0].name == "current"
+    assert jobs[0].geometry == ROOT / "derived/current/geometry.json"
+    assert jobs[0].out == ROOT / "derived/current"
     cmd = run.blender_cmd("blender", jobs[0], extra)
-    assert "--blend-name" not in cmd  # base keeps ground_floor.blend/.glb
+    assert "--blend-name" not in cmd  # model/model.blend/.glb for every plan
+    assert cmd[cmd.index("--renders-subdir") + 1] == "views/neutral"
+    assert cmd[cmd.index("--passes-dir") + 1] == str(ROOT / "derived/current/_work/passes/neutral")
 
 
 def test_passthrough_args_and_refresh(run):
@@ -41,11 +44,11 @@ def test_variant(run, argv):
     _, jobs, extra = run.parse([*argv, "--engine", "workbench"])
     (job,) = jobs
     assert job.name == "my_variant"
-    assert job.geometry == ROOT / "model/derived/variants/my_variant/geometry.json"
-    assert job.out == ROOT / "model/derived/variants/my_variant"
+    assert job.geometry == ROOT / "derived/my_variant/geometry.json"
+    assert job.out == ROOT / "derived/my_variant"
     cmd = run.blender_cmd("blender", job, extra)
     assert cmd[cmd.index("--out") + 1] == str(job.out)
-    assert cmd[cmd.index("--blend-name") + 1] == "my_variant"
+    assert "--blend-name" not in cmd
     assert "workbench" in cmd
 
 

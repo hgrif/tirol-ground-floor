@@ -10,7 +10,7 @@ from zoomed, gridded crops (scratch tool: crop x4-x6 with a 10 px grid); the rea
 inner depth 8400, both from the 1985 drawing p.16) and checked on independent points (residuals reported).
 
 Run: ``uv run python -m tirol.extension_drawing`` -> prints the points and writes
-``data/derived/extension_drawing_extract.json``.
+``data/extracted/extension_drawing_extract.json``.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 PHOTO = ROOT / "data/converted/uitbouw_documenten/top_view.jpg"
-OUT = ROOT / "data/derived/extension_drawing_extract.json"
+OUT = ROOT / "data/extracted/extension_drawing_extract.json"
 
 # --- control points: inner corners of the 1985 house (pixel -> mm) -------------------------------------
 CONTROL = {

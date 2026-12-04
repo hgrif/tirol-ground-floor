@@ -6,7 +6,7 @@ Measurements:  apply-measurements [--csv PATH] [--dry-run] [--force]
                measurement-template [--force]
 Variants:      variants                      list model/variants/*.json
                check-variant <name>          apply + validate + design checks -> report (exit 1 on errors)
-               render-variant <name>         check + geometry.json + <name>.dxf + plan.png (model/derived/variants/<name>/)
+               render-variant <name>         check + geometry.json + plan/{plan.png,plan.dxf} (derived/<name>/)
                variant-all                   render-variant for every variant
                variant-schema                write model/variants/variant.schema.json
 Styles:        styles                        list model/styles/*.json
@@ -16,7 +16,7 @@ Styles:        styles                        list model/styles/*.json
 CAD & All:     cad [options]                 LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM (.FCStd/.step/.ifc/SVG) in parallel
                render-all [options]          Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
 Web showcase:  build-web [options]           build static client-side HTML/CSS/JS viewer (site/) from styled renders
-CI:            check-derived                 verify model/derived/ geometry, reports, and variant schema are in sync
+CI:            check-derived                 verify derived/ geometry, reports, and variant schema are in sync
                ci                            run full local CI (hygiene, ruff, derived sync, pytest)
 """
 
@@ -26,6 +26,7 @@ import json
 import sys
 
 from tirol.export import export_dxf, export_geometry
+from tirol.paths import outputs
 from tirol.plan import ROOT, Plan, footprint, room_table
 from tirol.render import render
 from tirol.validate import validate
@@ -50,24 +51,24 @@ def _base(cmd: str) -> None:
     if cmd in ("export", "all"):
         export_geometry(plan)
         export_dxf(plan)
-        print("export: model/derived/geometry.json, model/derived/ground_floor.dxf")
+        print("export: derived/current/geometry.json, derived/current/plan/plan.dxf")
     if cmd in ("render", "all"):
         render(plan)
-        print("render: model/derived/ground_floor_plan.png")
+        print("render: derived/current/plan/plan.png")
 
 
 def run_variant(name: str, render_outputs: bool) -> bool:
     """Apply, validate and check a variant; optionally export geometry + render the plan. Returns report.ok."""
-    from tirol.design.apply import VARIANTS_DERIVED, apply_variant, export_variant_geometry, load_variant
+    from tirol.design.apply import apply_variant, export_variant_geometry, load_variant
     from tirol.design.checks import check_variant
 
     av = apply_variant(load_variant(name))
     report = check_variant(av)
     text = report.to_text()
     print(text)
-    out = VARIANTS_DERIVED / av.name
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "report.md").write_text(text + "\n")
+    report_path = outputs(av.name).report
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(text + "\n")
     if render_outputs:
         from tirol.cad.dxf import export_variant_dxf
         from tirol.design.render_plan import render_variant_plan
@@ -77,7 +78,7 @@ def run_variant(name: str, render_outputs: bool) -> bool:
         png = render_variant_plan(av, report)
         print(
             f"render: {geo.relative_to(ROOT)}, {dxf.relative_to(ROOT)}, {png.relative_to(ROOT)}, "
-            f"{(out / 'report.md').relative_to(ROOT)}"
+            f"{report_path.relative_to(ROOT)}"
         )
     return report.ok
 

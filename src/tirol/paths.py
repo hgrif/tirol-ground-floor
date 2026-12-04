@@ -1,0 +1,106 @@
+"""Where every generated file lives: the one place that knows the layout of ``derived/``.
+
+    derived/
+      current/                  the base model/plan.json, laid out like any option
+      <variant>/                mirrors model/variants/<variant>.json
+        geometry.json           exact-mm geometry for Blender / web / sketch pad (checked by CI)
+        report.md               design checks (variants only)
+        plan/                   2D, printable: plan.png, compare.png, plan.dxf, cad_plan.{pdf,png}, freecad_plan.svg
+        model/                  3D files to open elsewhere: model.blend/.glb, model.FCStd/.step/.ifc, freecad_iso.svg
+        views/<style>/          rendered pictures; <style> = "neutral" (unstyled) or a model/styles/ profile
+          top_ortho.png, birdseye.png, overview.png, eye/<camera>.png, angles/<view>.png, mood/<camera>*.png
+        _work/                  intermediates (gitignored): passes/<style>/<camera>/{clay,depth,edges}.png, prompt.txt
+      _compare/                 sheets comparing all options: <style>.png, <style>_mood.png
+
+Names starting with ``_`` and the name ``current`` are reserved; variants may not use them.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DERIVED = ROOT / "derived"
+BASE_NAME = "current"
+NEUTRAL_STYLE = "neutral"
+COMPARE_DIR = DERIVED / "_compare"
+
+
+def is_reserved(name: str) -> bool:
+    """True for names a variant may not take (they would clash with the base plan or a non-plan folder)."""
+    return name == BASE_NAME or name.startswith("_")
+
+
+@dataclass(frozen=True)
+class PlanOutputs:
+    """Output paths of one plan: the base plan (``current``) or a design variant."""
+
+    name: str
+    derived: Path = DERIVED
+
+    @property
+    def is_base(self) -> bool:
+        return self.name == BASE_NAME
+
+    @property
+    def root(self) -> Path:
+        return self.derived / self.name
+
+    @property
+    def geometry(self) -> Path:
+        return self.root / "geometry.json"
+
+    @property
+    def report(self) -> Path:
+        return self.root / "report.md"
+
+    # 2D
+    @property
+    def plan_dir(self) -> Path:
+        return self.root / "plan"
+
+    @property
+    def plan_png(self) -> Path:
+        return self.plan_dir / "plan.png"
+
+    @property
+    def compare_png(self) -> Path:
+        return self.plan_dir / "compare.png"
+
+    @property
+    def dxf(self) -> Path:
+        return self.plan_dir / "plan.dxf"
+
+    # 3D
+    @property
+    def model_dir(self) -> Path:
+        return self.root / "model"
+
+    MODEL_STEM = "model"
+
+    # pictures
+    @property
+    def views_dir(self) -> Path:
+        return self.root / "views"
+
+    def view_dir(self, style: str | None = None) -> Path:
+        return self.views_dir / (style or NEUTRAL_STYLE)
+
+    # intermediates
+    @property
+    def work_dir(self) -> Path:
+        return self.root / "_work"
+
+    def passes_dir(self, style: str | None = None) -> Path:
+        return self.work_dir / "passes" / (style or NEUTRAL_STYLE)
+
+
+def outputs(name: str | None = None, derived: Path = DERIVED) -> PlanOutputs:
+    """Output paths for variant `name`, or for the base plan when `name` is None / ``current``."""
+    return PlanOutputs(name or BASE_NAME, derived)
+
+
+def compare_sheet(style: str, mood: bool = False, derived: Path = DERIVED) -> Path:
+    """Cross-variant contact sheet for one style."""
+    return derived / "_compare" / f"{style}{'_mood' if mood else ''}.png"

@@ -1,6 +1,6 @@
 """Bundle the base plan + every design variant into a sketch-pad artifact folder.
 
-Reads the exact-mm geometry from model/derived/ (geometry.json per plan) and writes
+Reads the exact-mm geometry from derived/ (geometry.json per plan) and writes
 <out>/plans.json next to a copy of src/tirol/sketch_pad/index.html. Publish <out>/ as an
 artifact; sketches drawn on it are stored in plan mm (origin = front-left inner corner of
 the living room, +x to the party wall, +y to the garden), the same frame as plan.json.
@@ -15,8 +15,9 @@ import json
 import shutil
 from pathlib import Path
 
+from tirol.paths import DERIVED, is_reserved, outputs
+
 ROOT = Path(__file__).resolve().parents[1]
-DERIVED = ROOT / "model" / "derived"
 PAGE = ROOT / "src" / "tirol" / "sketch_pad" / "index.html"
 
 ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII"}
@@ -58,10 +59,13 @@ def _plan(geo: dict, pid: str, label: str, title: str) -> dict:
 
 
 def build(out: Path) -> Path:
-    plans = [_plan(json.loads((DERIVED / "geometry.json").read_text()), "base", "Current", "Current situation")]
-    for gpath in sorted((DERIVED / "variants").glob("*/geometry.json")):
-        geo = json.loads(gpath.read_text())
+    # plan id "base" is kept for the base plan: sketches already saved in the artifact's db refer to it
+    plans = [_plan(json.loads(outputs().geometry.read_text()), "base", "Current", "Current situation")]
+    for gpath in sorted(DERIVED.glob("*/geometry.json")):
         name = gpath.parent.name
+        if is_reserved(name):
+            continue
+        geo = json.loads(gpath.read_text())
         meta = geo.get("variant", {})
         num = name.rsplit("_", 1)[-1]
         label = f"Option {ROMAN.get(int(num), num)}" if num.isdigit() else name

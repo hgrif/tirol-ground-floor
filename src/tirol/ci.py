@@ -14,6 +14,7 @@ from tirol.design.apply import apply_variant, load_variant, variant_geometry
 from tirol.design.checks import check_variant
 from tirol.design.model import json_schema
 from tirol.export import export_geometry
+from tirol.paths import outputs
 from tirol.plan import ROOT, Plan
 from tirol.validate import validate
 
@@ -53,7 +54,7 @@ BINARY_EXTS = {
     ".ico",
 }
 LARGE_FILE_LIMIT_BYTES = 10 * 1024 * 1024  # 10 MB
-LARGE_FILE_ALLOWED_ROOTS = ("data", "model/derived")
+LARGE_FILE_ALLOWED_ROOTS = ("data", "derived")
 
 
 def _rel(path: Path, root: Path) -> str:
@@ -132,13 +133,13 @@ def _check_large_file(path: Path, rel: str) -> list[str]:
     if size > LARGE_FILE_LIMIT_BYTES:
         mb = size / (1024 * 1024)
         return [
-            f"{rel}: file is {mb:.1f} MB (limit {LARGE_FILE_LIMIT_BYTES // (1024 * 1024)} MB outside data/ and model/derived/)"
+            f"{rel}: file is {mb:.1f} MB (limit {LARGE_FILE_LIMIT_BYTES // (1024 * 1024)} MB outside data/ and derived/)"
         ]
     return []
 
 
 def check_staged_raw_data(root: Path = ROOT) -> list[str]:
-    """Ensure existing raw inputs under data/ (excluding data/converted and data/derived) are not modified or deleted."""
+    """Ensure existing raw inputs under data/ (excluding data/converted and data/extracted) are not modified or deleted."""
     try:
         out = subprocess.check_output(
             ["git", "diff", "--cached", "--name-only", "--diff-filter=MD", "--", "data/"],
@@ -151,7 +152,7 @@ def check_staged_raw_data(root: Path = ROOT) -> list[str]:
     issues: list[str] = []
     for rel in out.splitlines():
         rel = rel.strip()
-        if not rel or rel.startswith(("data/converted/", "data/derived/")):
+        if not rel or rel.startswith(("data/converted/", "data/extracted/")):
             continue
         issues.append(f"{rel}: raw input in data/ must not be modified or deleted")
     return issues
@@ -182,14 +183,16 @@ def check_derived(root: Path = ROOT) -> list[str]:
     for err in validate(plan):
         issues.append(f"model/plan.json: {err}")
 
-    base_geo_path = root / "model/derived/geometry.json"
+    base_out = outputs(derived=root / "derived")
+    base_geo_path = base_out.geometry
+    base_geo_rel = base_geo_path.relative_to(root).as_posix()
     expected_base_geo = json.loads(json.dumps(export_geometry(plan, out=None)))
     if not base_geo_path.exists():
-        issues.append("model/derived/geometry.json is missing — run 'uv run tirol all'")
+        issues.append(f"{base_geo_rel} is missing — run 'uv run tirol all'")
     else:
         actual_base_geo = json.loads(base_geo_path.read_text(encoding="utf-8"))
         if actual_base_geo != expected_base_geo:
-            issues.append("model/derived/geometry.json is out of sync with model/plan.json — run 'uv run tirol all'")
+            issues.append(f"{base_geo_rel} is out of sync with model/plan.json — run 'uv run tirol all'")
 
     variants_dir = root / "model/variants"
     schema_path = variants_dir / "variant.schema.json"
@@ -201,7 +204,6 @@ def check_derived(root: Path = ROOT) -> list[str]:
         if actual_schema != expected_schema:
             issues.append("model/variants/variant.schema.json is out of sync — run 'uv run tirol variant-schema'")
 
-    derived_variants_dir = root / "model/derived/variants"
     variant_files = sorted(p for p in variants_dir.glob("*.json") if not p.name.endswith(".schema.json"))
     for vpath in variant_files:
         name = vpath.stem
@@ -218,31 +220,23 @@ def check_derived(root: Path = ROOT) -> list[str]:
                 if finding.severity == "error":
                     issues.append(f"variant {name}: check error [{finding.check}] {finding.message}")
 
-        v_out = derived_variants_dir / name
-        v_geo_path = v_out / "geometry.json"
+        v_out = outputs(name, derived=root / "derived")
+        v_geo_path = v_out.geometry
         expected_v_geo = json.loads(json.dumps(variant_geometry(av)))
         if v_geo_path.exists():
             actual_v_geo = json.loads(v_geo_path.read_text(encoding="utf-8"))
             if actual_v_geo != expected_v_geo:
-                issues.append(
-                    f"model/derived/variants/{name}/geometry.json is out of sync — run 'uv run tirol render-variant {name}'"
-                )
+                issues.append(f"derived/{name}/geometry.json is out of sync — run 'uv run tirol render-variant {name}'")
         elif variant.status in ("example", "owner_sketch"):
-            issues.append(
-                f"model/derived/variants/{name}/geometry.json is missing — run 'uv run tirol render-variant {name}'"
-            )
+            issues.append(f"derived/{name}/geometry.json is missing — run 'uv run tirol render-variant {name}'")
 
-        v_report_path = v_out / "report.md"
+        v_report_path = v_out.report
         expected_report = report.to_text() + "\n"
         if v_report_path.exists():
             if v_report_path.read_text(encoding="utf-8") != expected_report:
-                issues.append(
-                    f"model/derived/variants/{name}/report.md is out of sync — run 'uv run tirol render-variant {name}'"
-                )
+                issues.append(f"derived/{name}/report.md is out of sync — run 'uv run tirol render-variant {name}'")
         elif variant.status in ("example", "owner_sketch"):
-            issues.append(
-                f"model/derived/variants/{name}/report.md is missing — run 'uv run tirol render-variant {name}'"
-            )
+            issues.append(f"derived/{name}/report.md is missing — run 'uv run tirol render-variant {name}'")
 
     return issues
 

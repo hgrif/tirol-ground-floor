@@ -24,7 +24,8 @@ from typing import Any
 from PIL import Image
 from shapely.geometry import Polygon
 
-from tirol.design.apply import VARIANTS_DERIVED, VARIANTS_DIR, list_variants
+from tirol.design.apply import VARIANTS_DIR, list_variants
+from tirol.paths import DERIVED, NEUTRAL_STYLE, outputs
 from tirol.plan import ROOT
 from tirol.style import STYLES_DIR, list_styles
 
@@ -335,7 +336,7 @@ def _collect_styled_views(
     quality: int,
     max_width: int,
 ) -> list[dict[str, Any]]:
-    """Collect and convert all styled renders inside `styled_<name>/`, pairing any AI mood renders."""
+    """Collect and convert all styled renders inside `views/<style>/`, pairing any AI mood renders."""
     views: list[dict[str, Any]] = []
     mood_dir = styled_dir / "mood"
     mood_by_cam: dict[str, Path] = {}
@@ -462,7 +463,7 @@ def build_web(
     max_width: int = 1920,
     clean: bool = True,
     variants_dir: Path = VARIANTS_DIR,
-    derived_dir: Path = VARIANTS_DERIVED,
+    derived_dir: Path = DERIVED,
 ) -> dict[str, Any]:
     """Generate the complete static web viewer in `out_dir` and return its manifest dict."""
     out_dir = Path(out_dir).resolve()
@@ -485,8 +486,8 @@ def build_web(
 
     for name in variant_names:
         v_json = variants_dir / f"{name}.json"
-        v_der = derived_dir / name
-        geo_path = v_der / "geometry.json"
+        v_out = outputs(name, derived=derived_dir)
+        geo_path = v_out.geometry
         if not v_json.is_file() or not geo_path.is_file():
             continue
 
@@ -494,7 +495,7 @@ def build_web(
         raw_geo = json.loads(geo_path.read_text(encoding="utf-8"))
         compact_geo = _compact_geometry(raw_geo)
 
-        report_path = v_der / "report.md"
+        report_path = v_out.report
         report_data = (
             parse_report_md(report_path.read_text(encoding="utf-8"))
             if report_path.is_file()
@@ -516,8 +517,7 @@ def build_web(
         # 2D plan PNGs
         v_img_dir = out_dir / "images" / name
         plan_images: dict[str, dict[str, Any]] = {}
-        for key, filename in (("plan", "plan.png"), ("compare", "plan_compare.png")):
-            src = v_der / filename
+        for key, src in (("plan", v_out.plan_png), ("compare", v_out.compare_png)):
             if src.is_file():
                 fname = f"{key}.webp"
                 meta = _convert_image(src, v_img_dir / fname, quality=quality, max_width=max_width)
@@ -525,15 +525,15 @@ def build_web(
                 image_count += 1
 
         # Styled renders per style
-        renders_dir = v_der / "renders"
+        views_dir = v_out.views_dir
         styled_map: dict[str, dict[str, Any]] = {}
-        if renders_dir.is_dir():
-            for sdir in sorted(d for d in renders_dir.iterdir() if d.is_dir() and d.name.startswith("styled_")):
-                style_name = sdir.name[len("styled_") :]
+        if views_dir.is_dir():
+            for sdir in sorted(d for d in views_dir.iterdir() if d.is_dir() and d.name != NEUTRAL_STYLE):
+                style_name = sdir.name
                 s_views = _collect_styled_views(
                     sdir,
-                    rel_prefix=f"images/{name}/{sdir.name}",
-                    img_out_dir=v_img_dir / sdir.name,
+                    rel_prefix=f"images/{name}/{style_name}",
+                    img_out_dir=v_img_dir / style_name,
                     cameras=compact_geo["cameras"],
                     quality=quality,
                     max_width=max_width,
@@ -543,16 +543,17 @@ def build_web(
                     styled_map[style_name] = {"views": s_views}
                     image_count += sum(1 + (1 if "mood" in v else 0) for v in s_views)
 
-        # Diagnostic renders (fallback + cut-away angles)
+        # Diagnostic (unstyled, "neutral") renders (fallback + cut-away angles)
+        neutral_dir = v_out.view_dir()
         diag_views = (
             _collect_diagnostic_views(
-                renders_dir,
+                neutral_dir,
                 rel_prefix=f"images/{name}/diagnostic",
                 img_out_dir=v_img_dir / "diagnostic",
                 quality=quality,
                 max_width=max_width,
             )
-            if renders_dir.is_dir()
+            if neutral_dir.is_dir()
             else []
         )
         image_count += len(diag_views)

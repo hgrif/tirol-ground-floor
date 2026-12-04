@@ -85,7 +85,7 @@ def extract(epsilon_px: float = 3.0) -> dict:
 
 
 def main() -> None:
-    out = ROOT / "data/derived/funda_extract.json"
+    out = ROOT / "data/extracted/funda_extract.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     data = extract()
     out.write_text(json.dumps(data, indent=1))

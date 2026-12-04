@@ -10,9 +10,9 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 0 | Project setup, conversions, knowledge base, current-situation model | ✅ done | `main` |
 | 1 | Site measurements (tape measure, optional iPhone LiDAR) | 🟡 in progress (M01, M04–M08 applied 2026-12-03) | `docs/measurement_plan.md` (M01–M108), A4 sheets in `docs/measurement_sheets/`, `model/measurements.csv` → `uv run tirol apply-measurements`; tracker `docs/validation_todo.md` |
 | 2 | Extension (1995) drawings → `plan.json` | ✅ done (v0.2) | `docs/knowledge/extension_documents.md`, `src/tirol/extension_drawing.py`; open items in `docs/validation_todo.md` |
-| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I–III done, IV waiting | `model/variants/` (optie_1–3), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `model/derived/variants/` |
+| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I–III done, IV waiting | `model/variants/` (optie_1–3), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `derived/` |
 | 4 | Structural engineer questions | ⬜ not started | — |
-| 5 | Style profile + furnishing + visualisation | ✅ Phase 1 & 2 done (`tirol_main` owner profile + real front/rear exteriors rendered across optie_1–4) | `src/tirol/style/`, `model/styles/tirol_main.json`, `data/inspiratie/`, `data/tuin/`, `docs/style_workflow.md`, `model/derived/variants/compare_tirol_main*.png` |
+| 5 | Style profile + furnishing + visualisation | ✅ Phase 1 & 2 done (`tirol_main` owner profile + real front/rear exteriors rendered across optie_1–4) | `src/tirol/style/`, `model/styles/tirol_main.json`, `data/inspiratie/`, `data/tuin/`, `docs/style_workflow.md`, `derived/_compare/tirol_main*.png` |
 | 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | 🟡 CAD pipeline ready (`tirol cad` / `tirol render-all`) | `docs/tools/cad.md`, `src/tirol/cad/`, `scripts/cad/build_freecad.py` |
 
 ## 0. Foundation — done
@@ -43,7 +43,7 @@ Goal: turn every `funda_indicative` / `estimate` value into `measured_on_site`.
 ## 2. Extension drawings → plan.json — done (v0.2 merged)
 Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraat, hwa, room 06 = cupboard/shed).
 - Branch has: draft `docs/knowledge/extension_documents.md`, `src/tirol/extension_drawing.py` (homography scaling),
-  `data/derived/extension_drawing_extract.json`, comparison table. Uncommitted `plan.json`/render edits in its worktree are unreviewed.
+  `data/extracted/extension_drawing_extract.json`, comparison table. Uncommitted `plan.json`/render edits in its worktree are unreviewed.
 - To do: finish the transcription (all dimensions, specs, roof build-up), decide per element (current vs drawing),
   update `plan.json` with `confidence: extension_drawing`, add roof features (lichtstraat, downpipes, overkapping),
   update `docs/measurements.md` + `docs/sources/`, rebuild + check renders, merge into `main`.
@@ -92,7 +92,7 @@ milling for underfloor heating; permit check for any footprint change.
     optional CC0 `.glb` asset loader (`assets/furniture/`), mullions/skylight cutout/garden backdrop, Cycles & EEVEE
     support, Utrecht sun lighting, and pixel-aligned `clay`/`depth`/`edges`/`prompt.txt` conditioning passes.
   - Generated styled Cycles renders, conditioning passes, Layer-2 AI mood renders, and side-by-side comparison matrices
-    across `optie_1`–`optie_4` (`model/derived/variants/compare_warm_minimal_playful*.png`); updated for owner feedback,
+    across `optie_1`–`optie_4` (`derived/_compare/warm_minimal_playful*.png`); updated for owner feedback,
     steel glass partitions, Poly Haven furniture, round D140 table, through-wall counter, and `optie_4` multi-camera set.
   - Realistic furniture (2026-12-03): 8 Poly Haven CC0 models in `assets/furniture/` (dining chair, bar stool,
     pendant, plant, TV cabinet/sideboard, armchair, coffee table, throw pillows) bound in both styles; the GLB loader
@@ -112,7 +112,7 @@ milling for underfloor heating; permit check for any footprint change.
     into `prompt.txt` (`src/tirol/style/mood.py`).
   - Created owner profile `model/styles/tirol_main.json` and rendered updated Layer-1 Cycles + conditioning passes +
     Layer-2 AI mood renders for both rear (`living_to_kitchen`, real back garden) and front (`living_front`, real front
-    street) across `optie_1`–`optie_4` (`model/derived/variants/compare_tirol_main*.png`).
+    street) across `optie_1`–`optie_4` (`derived/_compare/tirol_main*.png`).
 - Next (Phase 2 polish, optional):
   - Incorporate any kept/specific furniture pieces, confirm exact garden compass orientation (`garden_azimuth_deg`), and
     render additional mood angles (`kitchen_to_dining`, `dining_to_living`) for the shortlisted option(s).

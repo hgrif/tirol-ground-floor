@@ -66,7 +66,7 @@ def test_render_writes_png(tmp_path, with_report):
     av = apply_variant(sample_variant())
     out = render_variant_plan(av, sample_report() if with_report else None, out=tmp_path / "plan.png")
     assert out.exists() and out.stat().st_size > 10_000
-    assert (tmp_path / "plan_compare.png").stat().st_size > 10_000
+    assert (tmp_path / "compare.png").stat().st_size > 10_000
 
 
 def test_render_without_items_or_changes(tmp_path):

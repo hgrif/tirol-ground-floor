@@ -1,7 +1,7 @@
 """2D plan PNG of a variant: zones, furniture + clearances, work triangle, soil-stack runs, changes vs the current
 situation and check findings.
 
-    render_variant_plan(av, report)   # -> model/derived/variants/<name>/plan.png (+ plan_compare.png)
+    render_variant_plan(av, report)   # -> derived/<name>/plan/plan.png (+ compare.png)
 
 Same axes convention as `tirol.render`: x -> party wall, y -> garden, mm, equal aspect.
 """
@@ -22,10 +22,11 @@ from matplotlib.ticker import FuncFormatter, MultipleLocator
 from shapely.geometry import Point, Polygon
 from shapely.ops import polylabel, unary_union
 
-from tirol.design.apply import VARIANTS_DERIVED, AppliedVariant, PlacedItem, soil_stack_point
+from tirol.design.apply import AppliedVariant, PlacedItem, soil_stack_point
 from tirol.design.checks import Finding, Report
 from tirol.design.library import is_person
 from tirol.export import opening_boxes
+from tirol.paths import outputs
 from tirol.plan import Plan, footprint, room_polygon, wall_solid
 
 DPI = 160
@@ -551,8 +552,8 @@ def _subtitle(av: AppliedVariant) -> tuple[str, str]:
 
 
 def render_variant_plan(av: AppliedVariant, report: Report | None = None, out: Path | None = None) -> Path:
-    """Write the variant plan PNG (and `plan_compare.png` next to it). Returns the plan PNG path."""
-    out = Path(out) if out else VARIANTS_DERIVED / av.name / "plan.png"
+    """Write the variant plan PNG (and `compare.png` next to it). Returns the plan PNG path."""
+    out = Path(out) if out else outputs(av.name).plan_png
     out.parent.mkdir(parents=True, exist_ok=True)
     bounds = plan_bounds(av)
     findings = report.findings if report is not None else None
@@ -568,7 +569,7 @@ def render_variant_plan(av: AppliedVariant, report: Report | None = None, out: P
     fig.savefig(out, dpi=DPI)
     plt.close(fig)
 
-    _render_compare(av, bounds, out.parent / "plan_compare.png", sub, sub_c)
+    _render_compare(av, bounds, out.parent / "compare.png", sub, sub_c)
     return out
 
 

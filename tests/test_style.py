@@ -124,10 +124,11 @@ def test_blender_run_styled_args():
 
     _, jobs, extra = mod.parse(["--variant", "optie_1", "--style", "warm_minimal_playful", "--passes", "--compare"])
     assert mod.extract_style_name(extra) == "warm_minimal_playful"
-    assert mod.renders_subdir_for(extra) == "renders/styled_warm_minimal_playful"
+    assert mod.renders_subdir_for(extra) == "views/warm_minimal_playful"
     cmd = mod.blender_cmd("blender", jobs[0], extra)
     assert "--style" in cmd and "warm_minimal_playful" in cmd
-    assert "--renders-subdir" in cmd and "renders/styled_warm_minimal_playful" in cmd
+    assert "--renders-subdir" in cmd and "views/warm_minimal_playful" in cmd
+    assert cmd[cmd.index("--passes-dir") + 1].endswith("derived/optie_1/_work/passes/warm_minimal_playful")
     assert "--compare" not in cmd
 
 

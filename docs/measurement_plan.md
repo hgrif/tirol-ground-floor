@@ -122,7 +122,7 @@ living front wall, 600 from left wall, length 1400, height 500, pipes from the f
    - its `confidence` becomes `measured_on_site` once every field the registry can measure on it is measured.
      Until then it keeps its old confidence, and `confidence_before_site` keeps the original;
    - `meta.measurement_log` stores per reading the value, date, note and the field changes.
-4. `uv run tirol all` and look at `model/derived/ground_floor_plan.png`.
+4. `uv run tirol all` and look at `derived/current/plan/plan.png`.
 5. Re-applying the same CSV changes nothing. To correct a reading, edit the CSV and apply again.
 
 Not covered by the tape plan (they stay as they are):

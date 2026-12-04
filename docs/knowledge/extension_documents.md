@@ -38,7 +38,7 @@ The client names on the title block are private persons and are left out here. (
 - Foundation: "funderingsbalk op palen" (foundation beam on piles).
 - Plan symbols: 'hwa' = rainwater downpipe; 'overkapping platen lichtdoorlatend' = translucent roof over the terrace on the 106 side.
 
-## Scaling (code: `src/tirol/extension_drawing.py` → `data/derived/extension_drawing_extract.json`)
+## Scaling (code: `src/tirol/extension_drawing.py` → `data/extracted/extension_drawing_extract.json`)
 
 Wall faces were read from gridded zoom crops of top_view.jpg (±2 px, about ±25 mm). A homography is fitted on the four inner
 corners of the 1985 house (5200 × 8400). Check points: **RMS 47 mm, max 78 mm**. In detail:

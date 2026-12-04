@@ -55,9 +55,9 @@ variant.
 6. Optional: `camera` (`location`/`target` in mm, eye height ~1600, `lens` 16–18) for the Blender eye-level view,
    and `floor_buildup` if the UFH is not milled into the existing screed.
 7. `uv run tirol check-variant <name>` — fix every **error**; read every warning.
-8. `uv run tirol render-variant <name>` → `model/derived/variants/<name>/plan.png`, `report.md`,
+8. `uv run tirol render-variant <name>` → `derived/<name>/plan/plan.png`, `report.md`,
    `geometry.json`. Look at the PNG.
-9. 3D: `uv run python scripts/blender/run.py --variant <name>` (renders into `model/derived/variants/<name>/`).
+9. 3D: `uv run python scripts/blender/run.py --variant <name>` (renders into `derived/<name>/`).
 10. Iterate; record open questions and owner decisions in `assumptions`, structural items in `structural_notes`.
 11. `uv run pytest -q tests/test_variants.py` (every file in `model/variants/` must load and apply).
 

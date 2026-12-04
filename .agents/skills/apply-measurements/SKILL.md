@@ -35,7 +35,7 @@ Promote `funda_indicative` / `estimate` dimensions in `model/plan.json` to `meas
    ```bash
    MPLCONFIGDIR=/tmp/matplotlib .venv/bin/tirol variant-all
    ```
-5. Visually inspect `model/derived/ground_floor_plan.png` with `read_file` to verify geometry and labels.
+5. Visually inspect `derived/current/plan/plan.png` with `read_file` to verify geometry and labels.
 6. Run the full test suite:
    ```bash
    MPLCONFIGDIR=/tmp/matplotlib .venv/bin/pytest -q

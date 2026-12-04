@@ -17,31 +17,35 @@ AI does **not** measure by eye. Every dimension lives in `model/plan.json` with 
 ## Layout
 - `model/plan.json` — **source of truth** (mm; origin = front-left inner corner of the living room; +x towards the
   party wall, +y towards the garden). Walls are *face* paths + thickness + `grow` side (left/right of path direction).
-- `model/derived/` — generated: `geometry.json` (for Blender), `ground_floor.dxf`, `ground_floor_plan.png`, Blender outputs. Don't hand-edit.
+- `derived/` — everything generated; don't hand-edit. One folder per plan: `current/` (base `plan.json`) and
+  `<variant>/` (mirrors `model/variants/<variant>.json`), each with `geometry.json`, `report.md`, `plan/` (2D: plan.png,
+  compare.png, plan.dxf, CAD PDF/SVG), `model/` (3D: .blend/.glb/.FCStd/.step, gitignored), `views/<style>/`
+  (renders; `neutral` = unstyled) and `_work/` (render passes, gitignored); `_compare/` = cross-variant sheets.
+  Paths come only from `src/tirol/paths.py`; variant names `current` and `_*` are reserved.
 - `src/tirol/` — `plan.py` (load + geometry), `validate.py`, `export.py`, `render.py`, `funda.py` (pixel extraction from the Funda plan), `cli.py`,
   `measurements.py` (site-measurement registry M01…), `apply_measurements.py`, `measure_sheet.py`, `measure_doc.py`, `fields.py`.
 - `scripts/` — `ocr_documents.py` (tesseract nld), `blender/` (bpy build + render).
 - `data/` — raw inputs (never modify): `originele_bouw_documenten/*.heic` (49 photos of the 1985 brochure/drawings),
   `funda_ground_floor.webp`, `uitbouw_documenten/` (1995 extension drawings, 5 sheets), `context/` (inspection, energy report, tracker, earlier sketches).
-  `data/converted/` = JPG/PNG conversions, OCR text, extracted text of the context docs.
+  `data/converted/` = JPG/PNG conversions, OCR text, extracted text of the context docs; `data/extracted/` = pixel/scale extractions (Funda, extension drawing).
 - `docs/` — `roadmap.md`, `measurements.md`, `knowledge/` (structured facts with page citations), `sources/` (document catalogue), `research/`, `tools/`.
 
 ## Commands
 ```bash
 uv run tirol all          # validate + room table + export (geometry.json, DXF) + render PNG
 uv run tirol validate
-uv run tirol check-derived     # verify model/derived/ geometry, variant reports & schema are in sync
+uv run tirol check-derived     # verify derived/ geometry, variant reports & schema are in sync
 uv run tirol ci                # full local CI: hygiene, ruff lint/format, derived sync, pytest
 pre-commit run --all-files     # run all pre-commit hooks (install once with `pre-commit install`)
 uv run tirol apply-measurements [--dry-run]   # model/measurements.csv → plan.json (docs/measurement_plan.md)
 uv run tirol measure-docs      # regenerate measurement tables, mapping, A4 sheets (docs/measurement_sheets/)
 uv run pytest -q
 uv run python -m tirol.funda   # re-extract polygons from the Funda plan
-uv run python scripts/blender/run.py   # build .blend/.glb + renders (needs Blender); also renders/angles/ (4 cut-away
-                                       # views around the floor, --angles N, 0 = off) and renders/overview.png (contact sheet)
+uv run python scripts/blender/run.py   # build model/model.blend/.glb + views/neutral/ renders (needs Blender); also angles/
+                                       # (4 cut-away views around the floor, --angles N, 0 = off) and overview.png (contact sheet)
 uv run python scripts/fetch_assets.py  # (re)download CC0 furniture .glb + HDRI listed in assets/furniture/manifest.json
 uv run tirol check-variant <name>      # design variant: apply + checks -> report.md
-uv run tirol render-variant <name>     # + geometry.json, <name>.dxf, plan.png, plan_compare.png
+uv run tirol render-variant <name>     # + geometry.json, plan/{plan.png,compare.png,plan.dxf}
 uv run tirol variant-all               # all variants in model/variants/
 uv run python scripts/blender/run.py --variant <name>   # Blender top/bird's-eye/eye-level renders of a variant
 uv run python scripts/variant_discussion.py [name]      # sketch | render discussion sheets (docs/figures/variant_discussion/)

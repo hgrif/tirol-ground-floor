@@ -1,9 +1,9 @@
 # Ground-floor measurements — Tirol 104 (v0.2, 2026-12-03)
 
 Source of truth: [`model/plan.json`](../model/plan.json). This page explains where each number comes from.
-Regenerate tables/plots with `uv run tirol all` → `model/derived/ground_floor_plan.png`.
+Regenerate tables/plots with `uv run tirol all` → `derived/current/plan/plan.png`.
 
-![plan](../model/derived/ground_floor_plan.png)
+![plan](../derived/current/plan/plan.png)
 
 ## Coordinate system
 

@@ -1,14 +1,14 @@
-"""Build the Tirol 104 ground-floor 3D model in Blender from model/derived/geometry.json.
+"""Build the Tirol 104 ground-floor 3D model in Blender from derived/current/geometry.json.
 
 Run headless (idempotent: the scene is reset on every run):
 
     blender -b -P scripts/blender/build_model.py -- \
-        --geometry model/derived/geometry.json --out model/derived [--no-render] [--samples 32] [--angles 4]
+        --geometry derived/current/geometry.json --out derived/current [--no-render] [--samples 32] [--angles 4]
 
 Outputs (in --out):
-    ground_floor.blend, ground_floor.glb, renders/{top_ortho,living_to_garden,birdseye_cutaway}.png,
-    renders/angles/{front_left,front_right,rear_right,rear_left}.png (cut-away views all around; --angles N, 0 = off)
-    variant geometry (has a "variant" key): <blend-name>.blend/.glb, renders/{top_ortho,birdseye,eye_level}.png,
+    model/model.blend, model/model.glb, views/neutral/{top_ortho,living_to_garden,birdseye_cutaway}.png,
+    views/neutral/angles/{front_left,front_right,rear_right,rear_left}.png (cut-away views; --angles N, 0 = off)
+    variant geometry (has a "variant" key): model/model.blend/.glb, views/<style>/{top_ortho,birdseye,eye_level}.png,
     plus collections Items (furniture) and RemovedWalls (red ghosts); added walls green, floors by room zone.
 
 Coordinate convention (same as plan.json): +x = right / towards the party wall, +y = towards the
@@ -99,8 +99,8 @@ def parse_args() -> argparse.Namespace:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     root = Path(__file__).resolve().parents[2]
     p = argparse.ArgumentParser(prog="build_model.py")
-    p.add_argument("--geometry", default=str(root / "model/derived/geometry.json"))
-    p.add_argument("--out", default=str(root / "model/derived"))
+    p.add_argument("--geometry", default=str(root / "derived/current/geometry.json"))
+    p.add_argument("--out", default=str(root / "derived/current"), help="plan output folder (src/tirol/paths.py)")
     p.add_argument("--no-render", action="store_true", help="build + save .blend/.glb only")
     p.add_argument("--samples", type=int, default=32, help="EEVEE/Cycles render samples")
     p.add_argument("--engine", choices=["eevee", "cycles", "workbench"], default="eevee")
@@ -111,16 +111,19 @@ def parse_args() -> argparse.Namespace:
         help="Cycles compute device (default: cpu; auto/gpu enables GPU backends where supported)",
     )
     p.add_argument("--threads", type=int, default=0, help="CPU render threads (0 = Blender auto)")
-    p.add_argument("--blend-name", default="ground_floor", help="stem of the .blend/.glb files in --out")
+    p.add_argument("--blend-name", default="model", help="stem of the .blend/.glb files in --out/--model-subdir")
+    p.add_argument("--model-subdir", default="model", help="subdirectory inside --out for .blend/.glb")
     p.add_argument("--angles", type=int, default=4,
-                   help="extra cut-away bird's-eye views around the floor -> renders/angles/ (0 = none)")  # fmt: skip
+                   help="extra cut-away bird's-eye views around the floor -> <views>/angles/ (0 = none)")  # fmt: skip
     p.add_argument("--style", default=None, help="style profile name or path (enables styled architectural mode)")
     p.add_argument("--lighting", choices=["morning", "afternoon", "overcast", "evening"], default=None,
                    help="override style profile lighting preset")  # fmt: skip
     p.add_argument("--passes", action="store_true",
                    help="export pixel-aligned clay, depth and Freestyle edge passes per eye-level camera")  # fmt: skip
-    p.add_argument("--renders-subdir", default="renders",
-                   help="subdirectory inside --out for rendered PNGs (default: renders)")  # fmt: skip
+    p.add_argument("--renders-subdir", default="views/neutral",
+                   help="subdirectory inside --out for rendered PNGs (default: views/neutral)")  # fmt: skip
+    p.add_argument("--passes-dir", default=None,
+                   help="folder for --passes output (default: --out/_work/passes/<style or neutral>)")  # fmt: skip
     p.add_argument("--only", default=None,
                    help="comma-separated shot names to render (e.g. eye/stairs_side,birdseye); default: all")  # fmt: skip
     glb_group = p.add_mutually_exclusive_group()
@@ -1428,7 +1431,9 @@ def configure_engine(s, engine: str, samples: int, device: str = "cpu", threads:
     s.render.film_transparent = False
 
 
-def render_conditioning_passes(rdir: Path, cams: dict, cols: dict, res: tuple[int, int] = (1536, 1024)) -> list[Path]:
+def render_conditioning_passes(
+    passes_dir: Path, cams: dict, cols: dict, res: tuple[int, int] = (1536, 1024)
+) -> list[Path]:
     """Render pixel-aligned clay.png, depth.png, and Freestyle edges.png for each eye-level camera."""
     s = bpy.context.scene
     vl = bpy.context.view_layer
@@ -1544,7 +1549,7 @@ def render_conditioning_passes(rdir: Path, cams: dict, cols: dict, res: tuple[in
     out_files: list[Path] = []
     for key in eye_keys:
         cam_name = key.split("/", 1)[1] if "/" in key else key
-        pdir = rdir / "passes" / cam_name
+        pdir = passes_dir / cam_name
         pdir.mkdir(parents=True, exist_ok=True)
         s.camera = cams[key]
         tp = time.monotonic()
@@ -1618,8 +1623,8 @@ def render_all(
     aspect_top: float,
     variant: bool = False,
     styled: bool = False,
-    renders_subdir: str = "renders",
-    export_passes: bool = False,
+    renders_subdir: str = "views/neutral",
+    passes_dir: Path | None = None,
     only: set[str] | None = None,
 ) -> list[Path]:
     s = bpy.context.scene
@@ -1690,8 +1695,8 @@ def render_all(
         bpy.ops.render.render(write_still=True)
         files.append(f)
         print(f"[build_model] rendered {f} ({time.monotonic() - t_shot:.1f}s)")
-    if export_passes:
-        files += render_conditioning_passes(rdir, cams, cols, res=eye_res)
+    if passes_dir is not None:
+        files += render_conditioning_passes(passes_dir, cams, cols, res=eye_res)
     lc["Walls"].exclude = False
     for name in ["WallsPlanCut", "WallsCutaway", "Ceilings"]:
         lc[name].exclude = True
@@ -1760,13 +1765,20 @@ def main() -> None:
               f"{len(geo.get('removed_walls', []))} removed walls"
               + (f", style={style.get('name')}" if style else ""))  # fmt: skip
     stem = f"{args.blend_name}_{style['name']}" if style else args.blend_name
-    glb, blend = out / f"{stem}.glb", out / f"{stem}.blend"
+    model_dir = out / args.model_subdir
+    model_dir.mkdir(parents=True, exist_ok=True)
+    glb, blend = model_dir / f"{stem}.glb", model_dir / f"{stem}.blend"
     # Diagnostic/base builds export .glb by default; styled runs skip the 12s GLB re-export unless --glb is passed
     do_glb = args.export_glb if args.export_glb is not None else (style is None)
     if do_glb:
         t_glb = time.monotonic()
         export_glb(glb)
         print(f"[build_model] exported {glb} ({time.monotonic() - t_glb:.1f}s)")
+    passes_dir = None
+    if args.passes:
+        passes_dir = (
+            Path(args.passes_dir) if args.passes_dir else out / "_work/passes" / (style["name"] if style else "neutral")
+        )
     if not args.no_render:
         render_all(
             out,
@@ -1776,7 +1788,7 @@ def main() -> None:
             variant=variant is not None,
             styled=style is not None,
             renders_subdir=args.renders_subdir,
-            export_passes=args.passes,
+            passes_dir=passes_dir,
             only={x.strip() for x in args.only.split(",") if x.strip()} if args.only else None,
         )
     bpy.context.preferences.filepaths.save_version = 0  # no .blend1 backups

@@ -22,10 +22,10 @@ from shapely.geometry import Polygon, box
 
 from tirol.design.library import LibraryItem, get
 from tirol.design.model import ItemSpec, Variant
+from tirol.paths import is_reserved, outputs
 from tirol.plan import ROOT, Plan, room_polygon, wall_solid
 
 VARIANTS_DIR = ROOT / "model/variants"
-VARIANTS_DERIVED = ROOT / "model/derived/variants"
 SIDES = ("front", "back", "left", "right")
 
 
@@ -111,6 +111,8 @@ def load_variant(name_or_path: str | Path) -> Variant:
     v = Variant.model_validate_json(path.read_text())
     if v.name != path.stem:
         raise ValueError(f"variant name {v.name!r} must equal its file name {path.stem!r}")
+    if is_reserved(v.name):
+        raise ValueError(f"variant name {v.name!r} is reserved (derived/{v.name}/ is not a variant folder)")
     return v
 
 
@@ -288,8 +290,7 @@ def variant_geometry(av: AppliedVariant) -> dict:
 
 
 def export_variant_geometry(av: AppliedVariant) -> Path:
-    out = VARIANTS_DERIVED / av.name
-    out.mkdir(parents=True, exist_ok=True)
-    path = out / "geometry.json"
+    path = outputs(av.name).geometry
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(variant_geometry(av), indent=1))
     return path

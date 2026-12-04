@@ -56,13 +56,13 @@ def test_hygiene_flags_large_files_outside_allowed_dirs(tmp_path: Path, monkeypa
 
 
 def test_check_derived_detects_stale_geometry_and_schema(tmp_path: Path):
-    (tmp_path / "model/derived").mkdir(parents=True)
+    (tmp_path / "derived/current").mkdir(parents=True)
     (tmp_path / "model/variants").mkdir(parents=True)
     shutil.copy2(ROOT / "model/plan.json", tmp_path / "model/plan.json")
-    (tmp_path / "model/derived/geometry.json").write_text(json.dumps({"stale": True}))
+    (tmp_path / "derived/current/geometry.json").write_text(json.dumps({"stale": True}))
     (tmp_path / "model/variants/variant.schema.json").write_text(json.dumps({"stale": True}))
 
     issues = check_derived(root=tmp_path)
     joined = "\n".join(issues)
-    assert "model/derived/geometry.json is out of sync" in joined
+    assert "derived/current/geometry.json is out of sync" in joined
     assert "model/variants/variant.schema.json is out of sync" in joined

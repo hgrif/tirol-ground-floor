@@ -5,13 +5,13 @@
 ```
 model/plan.json (+ variants/*.json)
   ├── Architectural R2010 DXF (src/tirol/cad/dxf.py, A3 Portrait 1:50, mm)
-  │     └── LibreCAD headless dxf2pdf + pdftoppm ──▶ cad/cad_plan.pdf, cad/cad_plan.png
+  │     └── LibreCAD headless dxf2pdf + pdftoppm ──▶ plan/cad_plan.pdf, plan/cad_plan.png
   ├── geometry.json
   │     ├── FreeCAD headless (scripts/cad/build_freecad.py)
-  │     │     └── cad/*.FCStd, *.step, *.ifc, freecad_plan.svg, freecad_iso.svg
+  │     │     └── model/model.{FCStd,step,ifc}, model/freecad_iso.svg, plan/freecad_plan.svg
   │     └── Blender 5.3 headless (scripts/blender/run.py)
-  │           └── *.blend, *.glb, renders/*.png, renders/overview.png
-  └── Matplotlib 2D plans (ground_floor_plan.png / plan.png + plan_compare.png)
+  │           └── model/model.{blend,glb}, views/<style>/*.png, views/<style>/overview.png
+  └── Matplotlib 2D plans (plan/plan.png, variants also plan/compare.png)
 ```
 
 ## Installation (macOS)
@@ -63,13 +63,6 @@ Sheet layout: **A3 Portrait (`297 × 420 mm`) at `1:50`** (`14,850 × 21,000 mm`
 
 ## Outputs
 
-- **Base plan**:
-  - `model/derived/ground_floor.dxf`
-  - `model/derived/cad/cad_plan.pdf`, `cad_plan.png`
-  - `model/derived/cad/ground_floor.FCStd`, `ground_floor.step`, `ground_floor.ifc`
-  - `model/derived/cad/freecad_plan.svg`, `freecad_iso.svg`
-- **Variants (`<name>`)**:
-  - `model/derived/variants/<name>/<name>.dxf`
-  - `model/derived/variants/<name>/cad/cad_plan.pdf`, `cad_plan.png`
-  - `model/derived/variants/<name>/cad/<name>.FCStd`, `<name>.step`, `<name>.ifc`
-  - `model/derived/variants/<name>/cad/freecad_plan.svg`, `freecad_iso.svg`
+Per plan, in `derived/<name>/` (`<name>` = `current` for the base plan; layout in `src/tirol/paths.py`):
+- `plan/plan.dxf`, `plan/cad_plan.pdf`, `plan/cad_plan.png`, `plan/freecad_plan.svg` (2D)
+- `model/model.FCStd`, `model/model.step`, `model/model.ifc` (gitignored), `model/freecad_iso.svg` (3D)

@@ -39,7 +39,7 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --angles 0 
 
 Always inspect the rendered images with `read_file` after a build:
 
-- Base floor: `model/derived/renders/overview.png`, `top_ortho.png`, `birdseye_cutaway.png`, `living_to_garden.png`, and `renders/angles/*.png`
-- Variant: `model/derived/variants/<name>/renders/overview.png`, `top_ortho.png`, `birdseye.png`, `eye_level.png`, and `renders/angles/*.png`
+- Base floor: `derived/current/views/neutral/overview.png`, `top_ortho.png`, `birdseye_cutaway.png`, `living_to_garden.png`, and `angles/*.png`
+- Variant: `derived/<name>/views/neutral/overview.png`, `top_ortho.png`, `birdseye.png`, `eye_level.png`, and `angles/*.png`
 
-Note: `.blend` and `.glb` files under `model/derived/variants/` are gitignored and regenerable at any time.
+Note: `.blend`/`.glb`/`.FCStd`/`.step` files in `derived/*/model/` and everything in `derived/*/_work/` are gitignored and regenerable at any time.

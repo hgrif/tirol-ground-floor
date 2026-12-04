@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from tirol.cad import freecad, librecad, parallel
+from tirol.paths import outputs
 
 
 def test_librecad_and_pdftoppm_cmd(tmp_path):
@@ -36,11 +37,11 @@ def test_parse_args_defaults_and_filters(monkeypatch):
     monkeypatch.setattr(parallel, "list_variants", lambda: ["optie_1", "optie_2"])
 
     cfg = parallel.parse_args([])
-    assert [t.name for t in cfg.targets] == ["base"]
+    assert [t.name for t in cfg.targets] == ["current"]
     assert cfg.backends == list(parallel.ALL_BACKENDS)
 
     cfg_cad = parallel.parse_args(["--all", "--skip", "freecad"], default_backends=parallel.CAD_BACKENDS)
-    assert [t.name for t in cfg_cad.targets] == ["base", "optie_1", "optie_2"]
+    assert [t.name for t in cfg_cad.targets] == ["current", "optie_1", "optie_2"]
     assert cfg_cad.backends == ["librecad"]
 
     cfg_only = parallel.parse_args(["--variant", "optie_1", "--only=librecad,freecad", "--workers", "2"])
@@ -71,15 +72,9 @@ def test_parse_args_rejects_unknown_backend():
 
 
 def test_parallel_execute_runs_backends_concurrently_and_handles_skip(tmp_path, monkeypatch):
-    target = parallel.RenderTarget(
-        name="base",
-        variant=None,
-        out_dir=tmp_path,
-        geometry=tmp_path / "geometry.json",
-        dxf=tmp_path / "ground_floor.dxf",
-        cad_dir=tmp_path / "cad",
-        model_stem="ground_floor",
-    )
+    target = parallel.RenderTarget(name="current", variant=None, out=outputs(derived=tmp_path))
+    target.geometry.parent.mkdir(parents=True)
+    target.dxf.parent.mkdir(parents=True)
     target.geometry.write_text("{}")
     target.dxf.write_text("0\nEOF\n")
 

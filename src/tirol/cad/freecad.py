@@ -53,10 +53,14 @@ def freecad_cmd(freecad_bin: str, script: Path = SCRIPT) -> list[str]:
 def render_freecad(
     geometry_path: Path,
     out_dir: Path,
-    name: str = "ground_floor",
+    name: str = "model",
     script: Path = SCRIPT,
+    plan_dir: Path | None = None,
 ) -> FreeCADResult:
-    """Run headless FreeCAD to build .FCStd, .step, .ifc, and SVG CAD projections into `out_dir`."""
+    """Run headless FreeCAD to build .FCStd, .step, .ifc, and SVG CAD projections into `out_dir`.
+
+    With `plan_dir`, the 2D plan projection (freecad_plan.svg) is moved there, next to the other 2D drawings.
+    """
     t0 = time.monotonic()
     if not geometry_path.exists():
         return FreeCADResult(ok=False, message=f"missing geometry.json: {geometry_path}")
@@ -89,6 +93,9 @@ def render_freecad(
     ifc = out_dir / f"{name}.ifc"
     plan_svg = out_dir / "freecad_plan.svg"
     iso_svg = out_dir / "freecad_iso.svg"
+    if plan_dir is not None and plan_svg.exists():
+        plan_dir.mkdir(parents=True, exist_ok=True)
+        plan_svg = plan_svg.replace(plan_dir / plan_svg.name)
 
     if proc.returncode != 0 or not fcstd.exists():
         tail = (proc.stderr or proc.stdout or "").strip().splitlines()[-5:]
