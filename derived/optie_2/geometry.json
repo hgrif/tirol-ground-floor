@@ -370,6 +370,30 @@
    "status": "existing"
   },
   {
+   "id": "X_dining_kast",
+   "polygon": [
+    [
+     5180.0,
+     10820.0
+    ],
+    [
+     4260.0,
+     10820.0
+    ],
+    [
+     4260.0,
+     10970.0
+    ],
+    [
+     5180.0,
+     10970.0
+    ]
+   ],
+   "height": 2600,
+   "type": "partition",
+   "status": "existing"
+  },
+  {
    "id": "X_kast",
    "polygon": [
     [
@@ -534,6 +558,70 @@
     ]
    ],
    "height": 1200.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "W_shed_insul",
+   "polygon": [
+    [
+     5380.0,
+     10940.0
+    ],
+    [
+     6280.0,
+     10940.0
+    ],
+    [
+     6280.0,
+     8627.0
+    ],
+    [
+     5400.0,
+     8627.0
+    ],
+    [
+     5400.0,
+     8747.0
+    ],
+    [
+     6160.0,
+     8747.0
+    ],
+    [
+     6160.0,
+     10820.0
+    ],
+    [
+     5380.0,
+     10820.0
+    ]
+   ],
+   "height": 2120.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "W_shed_pillar",
+   "polygon": [
+    [
+     5180.0,
+     10820.0
+    ],
+    [
+     5180.0,
+     11020.0
+    ],
+    [
+     5380.0,
+     11020.0
+    ],
+    [
+     5380.0,
+     10820.0
+    ]
+   ],
+   "height": 2350.0,
    "type": "partition",
    "status": "added"
   }
@@ -785,34 +873,26 @@
   },
   {
    "id": "R_pantry_o2",
-   "name": "Sitting nook (old shed, open to the dining strip)",
+   "name": "Kitchen alcove (insulated old shed)",
    "polygon": [
     [
      5180.0,
      8650.0
     ],
     [
-     5405.0,
+     5400.0,
      8650.0
     ],
     [
-     5405.0,
-     8627.0
+     5400.0,
+     8747.0
     ],
     [
-     6280.0,
-     8627.0
+     6160.0,
+     8747.0
     ],
     [
-     6280.0,
-     11657.0
-    ],
-    [
-     4260.0,
-     11657.0
-    ],
-    [
-     4260.0,
+     6160.0,
      10820.0
     ],
     [
@@ -820,8 +900,8 @@
      10820.0
     ]
    ],
-   "ceiling_height": 2120,
-   "zone": "living"
+   "ceiling_height": 2120.0,
+   "zone": "kitchen"
   }
  ],
  "openings": [
@@ -1064,19 +1144,6 @@
     "into": "right",
     "hinge": "end"
    }
-  },
-  {
-   "id": "O_nook_window",
-   "kind": "window",
-   "center": [
-    4185.0,
-    11345.0
-   ],
-   "length": 510.0,
-   "depth": 190,
-   "angle_rad": -1.5708,
-   "z0": 800.0,
-   "z1": 2000.0
   }
  ],
  "fixtures": [
@@ -1781,51 +1848,6 @@
    "feature_offsets": []
   },
   {
-   "id": "K_run_stair",
-   "type": "kitchen_run_tall",
-   "name": "Tall kitchen units (oven/fridge columns)",
-   "category": "kitchen",
-   "polygon": [
-    [
-     4570.0,
-     5170.0
-    ],
-    [
-     5190.0,
-     5170.0
-    ],
-    [
-     5190.0,
-     5770.0
-    ],
-    [
-     4570.0,
-     5770.0
-    ]
-   ],
-   "center": [
-    4880.0,
-    5470.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 600.0,
-   "d": 620,
-   "z0": 0,
-   "h": 2200,
-   "features": {
-    "freezer": [
-     4880.0,
-     5470.0
-    ]
-   },
-   "feature_offsets": [
-    {
-     "role": "freezer",
-     "offset": 300.0
-    }
-   ]
-  },
-  {
    "id": "K_tall",
    "type": "kitchen_run_tall",
    "name": "Tall kitchen units (oven/fridge columns)",
@@ -1833,24 +1855,24 @@
    "polygon": [
     [
      4570.0,
-     5770.0
+     5170.0
     ],
     [
      5190.0,
-     5770.0
+     5170.0
     ],
     [
      5190.0,
-     6970.0
+     6370.0
     ],
     [
      4570.0,
-     6970.0
+     6370.0
     ]
    ],
    "center": [
     4880.0,
-    6370.0
+    5770.0
    ],
    "rotation_deg": 270.0,
    "w": 1200.0,
@@ -1860,15 +1882,15 @@
    "features": {
     "fridge": [
      4880.0,
-     6670.0
+     6070.0
     ],
     "oven": [
      4880.0,
-     6070.0
+     5470.0
     ],
     "oven_compact": [
      4880.0,
-     6070.0
+     5470.0
     ]
    },
    "feature_offsets": [
@@ -1894,11 +1916,11 @@
    "polygon": [
     [
      4570.0,
-     6970.0
+     6370.0
     ],
     [
      5190.0,
-     6970.0
+     6370.0
     ],
     [
      5190.0,
@@ -1911,31 +1933,31 @@
    ],
    "center": [
     4880.0,
-    7680.0
+    7380.0
    ],
    "rotation_deg": 270.0,
-   "w": 1420.0,
+   "w": 2020.0,
    "d": 620,
    "z0": 0,
    "h": 900,
    "features": {
     "sink": [
      4880.0,
-     7970.0
+     7670.0
     ],
     "dishwasher": [
      4880.0,
-     7270.0
+     7070.0
     ]
    },
    "feature_offsets": [
     {
      "role": "sink",
-     "offset": 420.0
+     "offset": 720.0
     },
     {
      "role": "dishwasher",
-     "offset": 1120.0
+     "offset": 1320.0
     }
    ]
   },
@@ -1947,11 +1969,11 @@
    "polygon": [
     [
      4820.0,
-     6970.0
+     6370.0
     ],
     [
      5190.0,
-     6970.0
+     6370.0
     ],
     [
      5190.0,
@@ -1964,13 +1986,128 @@
    ],
    "center": [
     5005.0,
-    7680.0
+    7380.0
    ],
    "rotation_deg": 270.0,
-   "w": 1420.0,
+   "w": 2020.0,
    "d": 370,
    "z0": 1450,
    "h": 800,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "K_shed_freezer",
+   "type": "kitchen_run_tall",
+   "name": "Tall kitchen units (oven/fridge columns)",
+   "category": "kitchen",
+   "polygon": [
+    [
+     5530.0,
+     8820.0
+    ],
+    [
+     6150.0,
+     8820.0
+    ],
+    [
+     6150.0,
+     9420.0
+    ],
+    [
+     5530.0,
+     9420.0
+    ]
+   ],
+   "center": [
+    5840.0,
+    9120.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 600.0,
+   "d": 620,
+   "z0": 0,
+   "h": 2000.0,
+   "features": {
+    "freezer": [
+     5840.0,
+     9120.0
+    ]
+   },
+   "feature_offsets": [
+    {
+     "role": "freezer",
+     "offset": 300.0
+    }
+   ]
+  },
+  {
+   "id": "K_shed_coffee",
+   "type": "kitchen_run",
+   "name": "Kitchen base run (worktop)",
+   "category": "kitchen",
+   "polygon": [
+    [
+     5530.0,
+     9420.0
+    ],
+    [
+     6150.0,
+     9420.0
+    ],
+    [
+     6150.0,
+     10620.0
+    ],
+    [
+     5530.0,
+     10620.0
+    ]
+   ],
+   "center": [
+    5840.0,
+    10020.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 1200.0,
+   "d": 620,
+   "z0": 0,
+   "h": 900,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "K_shed_wall_cab",
+   "type": "wall_cabinets",
+   "name": "Kitchen wall cabinets",
+   "category": "kitchen",
+   "polygon": [
+    [
+     5780.0,
+     9420.0
+    ],
+    [
+     6150.0,
+     9420.0
+    ],
+    [
+     6150.0,
+     10620.0
+    ],
+    [
+     5780.0,
+     10620.0
+    ]
+   ],
+   "center": [
+    5965.0,
+    10020.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 1200.0,
+   "d": 370,
+   "z0": 1450,
+   "h": 550.0,
    "features": {},
    "feature_offsets": []
   },
@@ -2086,76 +2223,6 @@
    "d": 400,
    "z0": 0,
    "h": 750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "P_sofa",
-   "type": "sofa_2",
-   "name": "Sofa, 2.5 seats",
-   "category": "living",
-   "polygon": [
-    [
-     6160.0,
-     10707.0
-    ],
-    [
-     6160.0,
-     11657.0
-    ],
-    [
-     4260.0,
-     11657.0
-    ],
-    [
-     4260.0,
-     10707.0
-    ]
-   ],
-   "center": [
-    5210.0,
-    11182.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 1900,
-   "d": 950,
-   "z0": 0,
-   "h": 800,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "P_sideboard",
-   "type": "sideboard",
-   "name": "Sideboard",
-   "category": "storage",
-   "polygon": [
-    [
-     5820.0,
-     8650.0
-    ],
-    [
-     6270.0,
-     8650.0
-    ],
-    [
-     6270.0,
-     10250.0
-    ],
-    [
-     5820.0,
-     10250.0
-    ]
-   ],
-   "center": [
-    6045.0,
-    9450.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 1600,
-   "d": 450,
-   "z0": 0,
-   "h": 800,
    "features": {},
    "feature_offsets": []
   },
@@ -2300,116 +2367,37 @@
    "feature_offsets": []
   },
   {
-   "id": "L_sofa",
-   "type": "sofa_l",
-   "name": "L-shaped corner sofa (one piece)",
-   "category": "living",
-   "polygon": [
-    [
-     2560.0,
-     10.0
-    ],
-    [
-     10.0,
-     10.0
-    ],
-    [
-     10.0,
-     3260.0
-    ],
-    [
-     960.0,
-     3260.0
-    ],
-    [
-     960.0,
-     960.0
-    ],
-    [
-     2560.0,
-     960.0
-    ]
-   ],
-   "center": [
-    1285.0,
-    1635.0
-   ],
-   "rotation_deg": 180.0,
-   "w": 2550.0,
-   "d": 3250.0,
-   "z0": 0,
-   "h": 800,
-   "features": {},
-   "feature_offsets": [],
-   "l_leg": 950
-  },
-  {
-   "id": "L_rug",
-   "type": "rug",
-   "name": "Rug",
-   "category": "living",
-   "polygon": [
-    [
-     2700.0,
-     1160.0
-    ],
-    [
-     2700.0,
-     4160.0
-    ],
-    [
-     700.0,
-     4160.0
-    ],
-    [
-     700.0,
-     1160.0
-    ]
-   ],
-   "center": [
-    1700.0,
-    2660.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 2000.0,
-   "d": 3000.0,
-   "z0": 0,
-   "h": 5,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
    "id": "L_tv",
-   "type": "tv_unit",
-   "name": "TV / media unit",
+   "type": "tv_wall",
+   "name": "TV, wall-mounted (65\", flat bracket)",
    "category": "living",
    "polygon": [
     [
-     2600.0,
-     1450.0
+     2970.0,
+     1625.0
     ],
     [
-     3020.0,
-     1450.0
+     3030.0,
+     1625.0
     ],
     [
-     3020.0,
-     3250.0
+     3030.0,
+     3075.0
     ],
     [
-     2600.0,
-     3250.0
+     2970.0,
+     3075.0
     ]
    ],
    "center": [
-    2810.0,
+    3000.0,
     2350.0
    ],
    "rotation_deg": 270.0,
-   "w": 1800,
-   "d": 420,
-   "z0": 0,
-   "h": 500,
+   "w": 1450,
+   "d": 60,
+   "z0": 750,
+   "h": 830,
    "features": {},
    "feature_offsets": []
   },
@@ -2555,41 +2543,6 @@
    "feature_offsets": []
   },
   {
-   "id": "H_child",
-   "type": "person_child",
-   "name": "Child, standing (scale figure, 1.20 m)",
-   "category": "people",
-   "polygon": [
-    [
-     1410.0,
-     3470.0
-    ],
-    [
-     1190.0,
-     3470.0
-    ],
-    [
-     1190.0,
-     3130.0
-    ],
-    [
-     1410.0,
-     3130.0
-    ]
-   ],
-   "center": [
-    1300.0,
-    3300.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 340,
-   "d": 220,
-   "z0": 0,
-   "h": 1200,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
    "id": "H_dining",
    "type": "person_standing",
    "name": "Person, standing (scale figure, 1.75 m)",
@@ -2621,6 +2574,262 @@
    "d": 300,
    "z0": 0,
    "h": 1750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "L_bench",
+   "type": "bench",
+   "name": "Bench",
+   "category": "dining",
+   "polygon": [
+    [
+     20.0,
+     460.0
+    ],
+    [
+     20.0,
+     10.0
+    ],
+    [
+     2560.0,
+     10.0
+    ],
+    [
+     2560.0,
+     460.0
+    ]
+   ],
+   "center": [
+    1290.0,
+    235.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 2540.0,
+   "d": 450.0,
+   "z0": 0,
+   "h": 450,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "H_child",
+   "type": "person_child",
+   "name": "Child, standing (scale figure, 1.20 m)",
+   "category": "people",
+   "polygon": [
+    [
+     1670.0,
+     690.0
+    ],
+    [
+     1670.0,
+     910.0
+    ],
+    [
+     1330.0,
+     910.0
+    ],
+    [
+     1330.0,
+     690.0
+    ]
+   ],
+   "center": [
+    1500.0,
+    800.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 340,
+   "d": 220,
+   "z0": 0,
+   "h": 1200,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "L_sofa",
+   "type": "sofa_chaise_l",
+   "name": "Low sofa with chaise longue (one piece, L)",
+   "category": "living",
+   "polygon": [
+    [
+     10.0,
+     1700.0
+    ],
+    [
+     10.0,
+     4300.0
+    ],
+    [
+     1710.0,
+     4300.0
+    ],
+    [
+     1710.0,
+     3350.0
+    ],
+    [
+     960.0,
+     3350.0
+    ],
+    [
+     960.0,
+     1700.0
+    ]
+   ],
+   "center": [
+    860.0,
+    3000.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 2600.0,
+   "d": 1700.0,
+   "z0": 0,
+   "h": 700,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#DAD3C8",
+   "l_leg": 950
+  },
+  {
+   "id": "L_rug",
+   "type": "rug",
+   "name": "Rug",
+   "category": "living",
+   "polygon": [
+    [
+     2450.0,
+     1350.0
+    ],
+    [
+     2450.0,
+     2950.0
+    ],
+    [
+     450.0,
+     2950.0
+    ],
+    [
+     450.0,
+     1350.0
+    ]
+   ],
+   "center": [
+    1450.0,
+    2150.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 2000.0,
+   "d": 1600.0,
+   "z0": 0,
+   "h": 5,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "L_art_1",
+   "type": "wall_art",
+   "name": "Framed wall art",
+   "category": "living",
+   "polygon": [
+    [
+     40.0,
+     4050.0
+    ],
+    [
+     0.0,
+     4050.0
+    ],
+    [
+     0.0,
+     2850.0
+    ],
+    [
+     40.0,
+     2850.0
+    ]
+   ],
+   "center": [
+    20.0,
+    3450.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 1200.0,
+   "d": 40,
+   "z0": 1000,
+   "h": 800.0,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "L_art_2",
+   "type": "wall_art",
+   "name": "Framed wall art",
+   "category": "living",
+   "polygon": [
+    [
+     40.0,
+     2550.0
+    ],
+    [
+     0.0,
+     2550.0
+    ],
+    [
+     0.0,
+     2050.0
+    ],
+    [
+     40.0,
+     2050.0
+    ]
+   ],
+   "center": [
+    20.0,
+    2300.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 500.0,
+   "d": 40,
+   "z0": 1000,
+   "h": 650.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#B5654A"
+  },
+  {
+   "id": "L_plant",
+   "type": "plant_hanging",
+   "name": "Hanging plant on a wall bracket (trailing)",
+   "category": "living",
+   "polygon": [
+    [
+     500.0,
+     1680.0
+    ],
+    [
+     0.0,
+     1680.0
+    ],
+    [
+     0.0,
+     1180.0
+    ],
+    [
+     500.0,
+     1180.0
+    ]
+   ],
+   "center": [
+    250.0,
+    1430.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 500,
+   "d": 500,
+   "z0": 1100,
+   "h": 1000,
    "features": {},
    "feature_offsets": []
   }
@@ -2685,29 +2894,6 @@
    "type": "partition"
   },
   {
-   "id": "X_dining_kast",
-   "polygon": [
-    [
-     5180.0,
-     10820.0
-    ],
-    [
-     4260.0,
-     10820.0
-    ],
-    [
-     4260.0,
-     10970.0
-    ],
-    [
-     5180.0,
-     10970.0
-    ]
-   ],
-   "height": 2600,
-   "type": "partition"
-  },
-  {
    "id": "X_right",
    "polygon": [
     [
@@ -2733,7 +2919,7 @@
  ],
  "variant": {
   "name": "optie_2",
-  "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run, sitting nook in the old shed, extended hall",
+  "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run, insulated shed kitchen alcove, extended hall, low chaise sofa facing a wall-mounted TV",
   "status": "owner_sketch",
   "camera": {
    "location": [

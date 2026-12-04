@@ -91,6 +91,8 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
   'glass' in their id now get a glass leaf in Blender even in a solid wall.
   Return leg of the sofa shortened to 1700 in both (owner: 'can't really walk past it'): ~1.3 m past its end.
   TV cabinet removed in both: TV wall-mounted (new library item `tv_wall`, 65", screen centre ~1.17 m); viewing distance ~2.5 m.
+  **Promoted 2026-12-04 (owner prefers them):** `optie_2_living` / `optie_3_living` replaced `optie_2` / `optie_3`; the
+  `_living` variants no longer exist. Old-sofa versions: in git before this commit.
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
   stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.

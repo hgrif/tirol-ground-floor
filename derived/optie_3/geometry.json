@@ -544,6 +544,78 @@
    "height": 1200.0,
    "type": "partition",
    "status": "added"
+  },
+  {
+   "id": "W_shed_pillar",
+   "polygon": [
+    [
+     4260.0,
+     10820.0
+    ],
+    [
+     4260.0,
+     11020.0
+    ],
+    [
+     4460.0,
+     11020.0
+    ],
+    [
+     4460.0,
+     10820.0
+    ]
+   ],
+   "height": 2350.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "W_shed_insul",
+   "polygon": [
+    [
+     4260.0,
+     11020.0
+    ],
+    [
+     4260.0,
+     11657.0
+    ],
+    [
+     6280.0,
+     11657.0
+    ],
+    [
+     6280.0,
+     8627.0
+    ],
+    [
+     5405.0,
+     8627.0
+    ],
+    [
+     5405.0,
+     8747.0
+    ],
+    [
+     6160.0,
+     8747.0
+    ],
+    [
+     6160.0,
+     11537.0
+    ],
+    [
+     4380.0,
+     11537.0
+    ],
+    [
+     4380.0,
+     11020.0
+    ]
+   ],
+   "height": 2120.0,
+   "type": "partition",
+   "status": "added"
   }
  ],
  "rooms": [
@@ -733,31 +805,39 @@
   },
   {
    "id": "R_kast",
-   "name": "Old shed: sitting nook (sofa + plant) + fridge column (open to the kitchen)",
+   "name": "Old shed (insulated)",
    "polygon": [
     [
-     5405,
-     8627
+     5405.0,
+     8747.0
     ],
     [
-     6280,
-     8627
+     6160.0,
+     8747.0
     ],
     [
-     6280,
-     11657
+     6160.0,
+     11537.0
     ],
     [
-     4260,
-     11657
+     4380.0,
+     11537.0
     ],
     [
-     4260,
-     10970
+     4380.0,
+     11020.0
     ],
     [
-     5405,
-     10970
+     4460.0,
+     11020.0
+    ],
+    [
+     4460.0,
+     10970.0
+    ],
+    [
+     5405.0,
+     10970.0
     ]
    ],
    "ceiling_height": 2120,
@@ -780,11 +860,11 @@
      10970.0
     ],
     [
-     4260.0,
+     4460.0,
      10970.0
     ],
     [
-     4260.0,
+     4460.0,
      10820.0
     ],
     [
@@ -1057,20 +1137,7 @@
    "z1": 2300.0
   },
   {
-   "id": "O_hall_glass",
-   "kind": "window",
-   "center": [
-    3065.0,
-    3352.5
-   ],
-   "length": 1055.0,
-   "depth": 110.0,
-   "angle_rad": 1.5708,
-   "z0": 0.0,
-   "z1": 2400.0
-  },
-  {
-   "id": "O_hall_door",
+   "id": "O_hall_glass_door",
    "kind": "door",
    "center": [
     3635.0,
@@ -1831,11 +1898,11 @@
    "category": "kitchen",
    "polygon": [
     [
-     1170.0,
+     1590.0,
      9250.0
     ],
     [
-     1170.0,
+     1590.0,
      8000.0
     ],
     [
@@ -1848,11 +1915,11 @@
     ]
    ],
    "center": [
-    3180.0,
+    3390.0,
     8625.0
    ],
    "rotation_deg": 180.0,
-   "w": 4020.0,
+   "w": 3600.0,
    "d": 1250.0,
    "z0": 0,
    "h": 900,
@@ -1868,14 +1935,6 @@
     "hob": [
      3500.0,
      8625.0
-    ],
-    "oven": [
-     3500.0,
-     8625.0
-    ],
-    "oven_compact": [
-     2900.0,
-     8625.0
     ]
    },
    "feature_offsets": [
@@ -1890,14 +1949,6 @@
     {
      "role": "hob",
      "offset": 1690.0
-    },
-    {
-     "role": "oven",
-     "offset": 1690.0
-    },
-    {
-     "role": "oven_compact",
-     "offset": 2290.0
     }
    ]
   },
@@ -1937,160 +1988,106 @@
    "feature_offsets": []
   },
   {
-   "id": "K_counter_shed",
-   "type": "kitchen_run",
-   "name": "Kitchen base run (worktop)",
-   "category": "kitchen",
-   "polygon": [
-    [
-     5195.0,
-     9245.0
-    ],
-    [
-     5195.0,
-     8660.0
-    ],
-    [
-     6270.0,
-     8660.0
-    ],
-    [
-     6270.0,
-     9245.0
-    ]
-   ],
-   "center": [
-    5732.5,
-    8952.5
-   ],
-   "rotation_deg": 180.0,
-   "w": 1075.0,
-   "d": 585.0,
-   "z0": 0,
-   "h": 900,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
    "id": "K_tall",
    "type": "kitchen_run_tall",
    "name": "Tall kitchen units (oven/fridge columns)",
    "category": "kitchen",
    "polygon": [
     [
-     5650.0,
-     9245.0
+     5540.0,
+     9260.0
     ],
     [
-     6270.0,
-     9245.0
+     6160.0,
+     9260.0
     ],
     [
-     6270.0,
-     10445.0
+     6160.0,
+     11060.0
     ],
     [
-     5650.0,
-     10445.0
+     5540.0,
+     11060.0
     ]
    ],
    "center": [
-    5960.0,
-    9845.0
+    5850.0,
+    10160.0
    ],
    "rotation_deg": 270.0,
-   "w": 1200.0,
-   "d": 620,
+   "w": 1800.0,
+   "d": 620.0,
    "z0": 0,
    "h": 2000.0,
    "features": {
+    "oven": [
+     5850.0,
+     10760.0
+    ],
+    "oven_compact": [
+     5850.0,
+     10760.0
+    ],
     "freezer": [
-     5960.0,
-     10145.0
+     5850.0,
+     10160.0
     ],
     "fridge": [
-     5960.0,
-     9545.0
+     5850.0,
+     9560.0
     ]
    },
    "feature_offsets": [
     {
-     "role": "freezer",
+     "role": "oven",
      "offset": 300.0
     },
     {
-     "role": "fridge",
+     "role": "oven_compact",
+     "offset": 300.0
+    },
+    {
+     "role": "freezer",
      "offset": 900.0
+    },
+    {
+     "role": "fridge",
+     "offset": 1500.0
     }
    ]
   },
   {
-   "id": "P_sofa",
-   "type": "sofa_2",
-   "name": "Sofa, 2.5 seats",
-   "category": "living",
+   "id": "K_coffee",
+   "type": "kitchen_run",
+   "name": "Coffee / appliance niche",
+   "category": "kitchen",
    "polygon": [
     [
-     6170.0,
-     10707.0
+     5510.0,
+     11077.0
     ],
     [
-     6170.0,
-     11657.0
+     5510.0,
+     11527.0
     ],
     [
-     4270.0,
-     11657.0
+     4470.0,
+     11527.0
     ],
     [
-     4270.0,
-     10707.0
+     4470.0,
+     11077.0
     ]
    ],
    "center": [
-    5220.0,
-    11182.0
+    4990.0,
+    11302.0
    ],
    "rotation_deg": 0.0,
-   "w": 1900,
-   "d": 950,
+   "w": 1040.0,
+   "d": 450.0,
    "z0": 0,
-   "h": 800,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "P_plant",
-   "type": "plant",
-   "name": "Indoor potted plant",
-   "category": "living",
-   "polygon": [
-    [
-     4700.0,
-     10225.0
-    ],
-    [
-     4700.0,
-     10675.0
-    ],
-    [
-     4300.0,
-     10675.0
-    ],
-    [
-     4300.0,
-     10225.0
-    ]
-   ],
-   "center": [
-    4500.0,
-    10450.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 400.0,
-   "d": 450,
-   "z0": 0,
-   "h": 1450,
+   "h": 900.0,
    "features": {},
    "feature_offsets": []
   },
@@ -2101,24 +2098,24 @@
    "category": "dining",
    "polygon": [
     [
-     1990.0,
+     2040.0,
      7590.0
     ],
     [
-     1990.0,
+     2040.0,
      7990.0
     ],
     [
-     1590.0,
+     1640.0,
      7990.0
     ],
     [
-     1590.0,
+     1640.0,
      7590.0
     ]
    ],
    "center": [
-    1790.0,
+    1840.0,
     7790.0
    ],
    "rotation_deg": 0.0,
@@ -2136,24 +2133,24 @@
    "category": "dining",
    "polygon": [
     [
-     2590.0,
+     2540.0,
      7590.0
     ],
     [
-     2590.0,
+     2540.0,
      7990.0
     ],
     [
-     2190.0,
+     2140.0,
      7990.0
     ],
     [
-     2190.0,
+     2140.0,
      7590.0
     ]
    ],
    "center": [
-    2390.0,
+    2340.0,
     7790.0
    ],
    "rotation_deg": 0.0,
@@ -2235,116 +2232,37 @@
    "feature_offsets": []
   },
   {
-   "id": "L_sofa",
-   "type": "sofa_l",
-   "name": "L-shaped corner sofa (one piece)",
-   "category": "living",
-   "polygon": [
-    [
-     1910.0,
-     10.0
-    ],
-    [
-     10.0,
-     10.0
-    ],
-    [
-     10.0,
-     3260.0
-    ],
-    [
-     960.0,
-     3260.0
-    ],
-    [
-     960.0,
-     960.0
-    ],
-    [
-     1910.0,
-     960.0
-    ]
-   ],
-   "center": [
-    960.0,
-    1635.0
-   ],
-   "rotation_deg": 180.0,
-   "w": 1900.0,
-   "d": 3250.0,
-   "z0": 0,
-   "h": 800,
-   "features": {},
-   "feature_offsets": [],
-   "l_leg": 950
-  },
-  {
    "id": "L_tv",
-   "type": "tv_unit",
-   "name": "TV / media unit",
+   "type": "tv_wall",
+   "name": "TV, wall-mounted (65\", flat bracket)",
    "category": "living",
    "polygon": [
     [
-     2600.0,
-     1160.0
+     2970.0,
+     2275.0
     ],
     [
-     3020.0,
-     1160.0
+     3030.0,
+     2275.0
     ],
     [
-     3020.0,
-     2960.0
+     3030.0,
+     3725.0
     ],
     [
-     2600.0,
-     2960.0
+     2970.0,
+     3725.0
     ]
    ],
    "center": [
-    2810.0,
-    2060.0
+    3000.0,
+    3000.0
    ],
    "rotation_deg": 270.0,
-   "w": 1800,
-   "d": 420,
-   "z0": 0,
-   "h": 500,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "L_rug",
-   "type": "rug",
-   "name": "Rug",
-   "category": "living",
-   "polygon": [
-    [
-     2100.0,
-     5150.0
-    ],
-    [
-     2100.0,
-     6750.0
-    ],
-    [
-     500.0,
-     6750.0
-    ],
-    [
-     500.0,
-     5150.0
-    ]
-   ],
-   "center": [
-    1300.0,
-    5950.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 1600.0,
-   "d": 1600.0,
-   "z0": 0,
-   "h": 5,
+   "w": 1450,
+   "d": 60,
+   "z0": 750,
+   "h": 830,
    "features": {},
    "feature_offsets": []
   },
@@ -2496,24 +2414,24 @@
    "category": "living",
    "polygon": [
     [
-     1500.0,
+     1650.0,
      9120.0
     ],
     [
-     1500.0,
+     1650.0,
      8800.0
     ],
     [
-     2400.0,
+     2550.0,
      8800.0
     ],
     [
-     2400.0,
+     2550.0,
      9120.0
     ]
    ],
    "center": [
-    1950.0,
+    2100.0,
     8960.0
    ],
    "rotation_deg": 180.0,
@@ -2595,41 +2513,6 @@
    "feature_offsets": []
   },
   {
-   "id": "H_living",
-   "type": "person_standing",
-   "name": "Person, standing (scale figure, 1.75 m)",
-   "category": "people",
-   "polygon": [
-    [
-     1850.0,
-     3350.0
-    ],
-    [
-     1850.0,
-     3650.0
-    ],
-    [
-     1350.0,
-     3650.0
-    ],
-    [
-     1350.0,
-     3350.0
-    ]
-   ],
-   "center": [
-    1600.0,
-    3500.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 500,
-   "d": 300,
-   "z0": 0,
-   "h": 1750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
    "id": "H_child",
    "type": "person_child",
    "name": "Child, standing (scale figure, 1.20 m)",
@@ -2696,6 +2579,298 @@
    "d": 300,
    "z0": 0,
    "h": 1750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "L_bench",
+   "type": "bench",
+   "name": "Bench",
+   "category": "dining",
+   "polygon": [
+    [
+     20.0,
+     460.0
+    ],
+    [
+     20.0,
+     10.0
+    ],
+    [
+     2560.0,
+     10.0
+    ],
+    [
+     2560.0,
+     460.0
+    ]
+   ],
+   "center": [
+    1290.0,
+    235.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 2540.0,
+   "d": 450.0,
+   "z0": 0,
+   "h": 450,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "H_living",
+   "type": "person_standing",
+   "name": "Person, standing (scale figure, 1.75 m)",
+   "category": "people",
+   "polygon": [
+    [
+     2650.0,
+     4450.0
+    ],
+    [
+     2650.0,
+     4750.0
+    ],
+    [
+     2150.0,
+     4750.0
+    ],
+    [
+     2150.0,
+     4450.0
+    ]
+   ],
+   "center": [
+    2400.0,
+    4600.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 500,
+   "d": 300,
+   "z0": 0,
+   "h": 1750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "L_sofa",
+   "type": "sofa_chaise_l",
+   "name": "Low sofa with chaise longue (one piece, L)",
+   "category": "living",
+   "polygon": [
+    [
+     10.0,
+     2300.0
+    ],
+    [
+     10.0,
+     4900.0
+    ],
+    [
+     1710.0,
+     4900.0
+    ],
+    [
+     1710.0,
+     3950.0
+    ],
+    [
+     960.0,
+     3950.0
+    ],
+    [
+     960.0,
+     2300.0
+    ]
+   ],
+   "center": [
+    860.0,
+    3600.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 2600.0,
+   "d": 1700.0,
+   "z0": 0,
+   "h": 700,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#DAD3C8",
+   "l_leg": 950
+  },
+  {
+   "id": "L_rug",
+   "type": "rug_round",
+   "name": "Round rug",
+   "category": "living",
+   "polygon": [
+    [
+     2500.0,
+     1900.0
+    ],
+    [
+     2500.0,
+     3900.0
+    ],
+    [
+     500.0,
+     3900.0
+    ],
+    [
+     500.0,
+     1900.0
+    ]
+   ],
+   "center": [
+    1500.0,
+    2900.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 2000.0,
+   "d": 2000.0,
+   "z0": 0,
+   "h": 5,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "L_ottoman",
+   "type": "ottoman",
+   "name": "Ottoman / pouf (movable, on glides)",
+   "category": "living",
+   "polygon": [
+    [
+     2050.0,
+     2800.0
+    ],
+    [
+     2050.0,
+     3500.0
+    ],
+    [
+     1350.0,
+     3500.0
+    ],
+    [
+     1350.0,
+     2800.0
+    ]
+   ],
+   "center": [
+    1700.0,
+    3150.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 700.0,
+   "d": 700.0,
+   "z0": 0,
+   "h": 420,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#8C6A4F"
+  },
+  {
+   "id": "L_art_1",
+   "type": "wall_art",
+   "name": "Framed wall art",
+   "category": "living",
+   "polygon": [
+    [
+     40.0,
+     4700.0
+    ],
+    [
+     0.0,
+     4700.0
+    ],
+    [
+     0.0,
+     3500.0
+    ],
+    [
+     40.0,
+     3500.0
+    ]
+   ],
+   "center": [
+    20.0,
+    4100.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 1200.0,
+   "d": 40,
+   "z0": 1000,
+   "h": 800.0,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "L_art_2",
+   "type": "wall_art",
+   "name": "Framed wall art",
+   "category": "living",
+   "polygon": [
+    [
+     40.0,
+     3150.0
+    ],
+    [
+     0.0,
+     3150.0
+    ],
+    [
+     0.0,
+     2650.0
+    ],
+    [
+     40.0,
+     2650.0
+    ]
+   ],
+   "center": [
+    20.0,
+    2900.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 500.0,
+   "d": 40,
+   "z0": 1000,
+   "h": 650.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#B5654A"
+  },
+  {
+   "id": "L_plant",
+   "type": "plant_hanging",
+   "name": "Hanging plant on a wall bracket (trailing)",
+   "category": "living",
+   "polygon": [
+    [
+     500.0,
+     2280.0
+    ],
+    [
+     0.0,
+     2280.0
+    ],
+    [
+     0.0,
+     1780.0
+    ],
+    [
+     500.0,
+     1780.0
+    ]
+   ],
+   "center": [
+    250.0,
+    2030.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 500,
+   "d": 500,
+   "z0": 1100,
+   "h": 1000,
    "features": {},
    "feature_offsets": []
   }
@@ -2839,7 +3014,7 @@
  ],
  "variant": {
   "name": "optie_3",
-  "title": "Owner sketch option III \u2014 long peninsula from the old shed, storage as second entrance",
+  "title": "Owner sketch option III \u2014 through-wall counter, insulated shed with tall columns, storage as second entrance, low chaise sofa set back ~1 m with ottoman",
   "status": "owner_sketch",
   "camera": {
    "location": [
