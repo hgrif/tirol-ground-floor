@@ -2797,13 +2797,13 @@
    "features": {
     "freezer": [
      5500.0,
-     10510.0
+     9080.0
     ]
    },
    "feature_offsets": [
     {
      "role": "freezer",
-     "offset": 300.0
+     "offset": 1730.0
     }
    ]
   },
