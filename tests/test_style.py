@@ -234,4 +234,4 @@ def test_tirol_main_owner_material_choices():
     assert m["kitchen_island_fronts"].metallic >= 0.8 and m["kitchen_island_worktop"].metallic >= 0.8
     assert (
         m["rvs_fittings"].pattern == "brushed_metal" and m["rvs_fittings"].metallic >= 0.8
-    )  # brushed RVS faucets, sink, flush plate
+    )  # brushed RVS faucets and kitchen sink (WC flush plate is white)

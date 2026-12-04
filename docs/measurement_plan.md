@@ -172,7 +172,7 @@ determines. The sheets show the same values.
 
 ### Z2 — Hall, front door, WC & meter-cupboard doors
 
-22 readings, 2 priority A. Sheet: `docs/measurement_sheets/` page Z2.
+24 readings, 2 priority A. Sheet: `docs/measurement_sheets/` page Z2.
 
 | ID | P | What to measure | Model now (confidence) | Why it matters | Tips |
 |---|---|---|---|---|---|
@@ -198,6 +198,8 @@ determines. The sheets show the same values.
 | **M23** | B | Stair going: nosing to nosing of two steps | — (not in model yet) (funda_indicative) | Stair going (tread depth) → stair footprint. |  |
 | **M107** | B | WC door opening height | 2300 (funda_indicative) | WC door height. | Floor finish to the underside of the opening (head/lintel or top of frame rebate). |
 | **M108** | B | Meter-cupboard door opening height | 2100 (estimate) | Meter-cupboard door height. | Floor finish to the underside of the opening (head/lintel or top of frame rebate). |
+| **M109** | B | WC ceiling koof depth: back wall inner face to front face of the ceiling koof | 400 (estimate) | WC ceiling koof depth (headroom & lighting above the toilet). | Measure overhead along the ceiling from the WC back wall (behind the toilet) to the vertical drop face of the koof. |
+| **M110** | B | WC ceiling koof drop: WC ceiling down to the underside of the koof | 300 (estimate) | WC ceiling koof drop below the ceiling (underside clearance above the toilet). | Measure the vertical drop of the koof down from the WC ceiling (or ceiling height minus floor-to-underside). |
 
 ### Z3 — Living room & stair
 

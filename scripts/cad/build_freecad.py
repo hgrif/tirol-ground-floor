@@ -417,11 +417,9 @@ def build(geometry_path: Path, out_dir: Path, name: str) -> None:
     # 4. Base fixtures
     for f in geo.get("fixtures", []):
         kind = f.get("kind", "")
-        solid = (
-            _stair_shape(f["polygon"])
-            if "stair" in kind.lower()
-            else _poly_solid(f["polygon"], 0.0, _fixture_height(kind))
-        )
+        z0 = float(f.get("z0", 0.0))
+        fh = float(f["z1"]) - z0 if "z1" in f else _fixture_height(kind)
+        solid = _stair_shape(f["polygon"]) if "stair" in kind.lower() else _poly_solid(f["polygon"], z0, fh)
         if solid is None:
             continue
         obj = _add_part(doc, g_fixtures, f["id"], solid, ifc_type="BuildingElementProxy", props={"FixtureKind": kind})

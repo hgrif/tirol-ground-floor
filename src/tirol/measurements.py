@@ -866,6 +866,50 @@ def build_specs() -> list[Spec]:
         ],
         "O_meterkast:height",
     )
+    coord(
+        "B",
+        "WC ceiling koof depth (headroom & lighting above the toilet).",
+        [
+            Reading(
+                "M109",
+                "Z2",
+                "WC ceiling koof depth: back wall inner face to front face of the ceiling koof",
+                lambda r: [
+                    dim(
+                        (g(r, "F_wc_ceiling_koof:polygon.0.0"), 470),
+                        (g(r, "F_wc_ceiling_koof:polygon.1.0"), 470),
+                    )
+                ],
+                base=[(1, "F_wc_ceiling_koof:polygon.0.0")],
+                tip="Measure overhead along the ceiling from the WC back wall (behind the toilet) to the vertical drop face of the koof.",
+            )
+        ],
+        "F_wc_ceiling_koof:polygon.1.0",
+        [Fields(["F_wc_ceiling_koof:polygon.2.0"])],
+    )
+    coord(
+        "B",
+        "WC ceiling koof drop below the ceiling (underside clearance above the toilet).",
+        [
+            Reading(
+                "M110",
+                "Z2",
+                "WC ceiling koof drop: WC ceiling down to the underside of the koof",
+                lambda r: [
+                    pt(
+                        (
+                            (g(r, "F_wc_ceiling_koof:polygon.0.0") + g(r, "F_wc_ceiling_koof:polygon.1.0")) / 2,
+                            470,
+                        )
+                    )
+                ],
+                base=[(1, "R_toilet:ceiling_height")],
+                sign=-1,
+                tip="Measure the vertical drop of the koof down from the WC ceiling (or ceiling height minus floor-to-underside).",
+            )
+        ],
+        "F_wc_ceiling_koof:z0",
+    )
     S.append(
         RectFixture(
             "B",
@@ -896,7 +940,16 @@ def build_specs() -> list[Spec]:
         "Ceiling height of the hall/WC (screed + underfloor heating build-up).",
         [Reading("M21", "Z2", "Hall ceiling height", lambda r: [pt((4600, 1900))], tip=TIP_CEIL)],
         "R_hall:ceiling_height",
-        [Fields(["R_toilet:ceiling_height", "R_meterkast:ceiling_height"])],
+        [
+            Fields(
+                [
+                    "R_toilet:ceiling_height",
+                    "R_meterkast:ceiling_height",
+                    "F_wc_ceiling_koof:z1",
+                    "F_wc_ceiling_koof:z0",
+                ]
+            )
+        ],
     )
     coord(
         "B",

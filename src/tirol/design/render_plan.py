@@ -246,7 +246,12 @@ def _draw_removed_openings(ax, av: AppliedVariant) -> None:
 
 def _draw_fixtures(ax, plan: Plan) -> None:
     for f in plan.fixtures:
-        ax.add_patch(MplPolygon(f["polygon"], closed=True, fc="#e5e7eb", ec="#6b7280", lw=0.5, hatch="///", zorder=2))
+        if f.get("z0", 0) >= 1500:  # overhead ceiling koof / bulkhead: dashed outline only (above plan cut)
+            ax.add_patch(MplPolygon(f["polygon"], closed=True, fc="none", ec="#6b7280", lw=0.7, ls="--", zorder=8))
+        else:
+            ax.add_patch(
+                MplPolygon(f["polygon"], closed=True, fc="#e5e7eb", ec="#6b7280", lw=0.5, hatch="///", zorder=2)
+            )
 
 
 def _draw_person(ax, it: PlacedItem) -> None:
@@ -416,7 +421,7 @@ def _draw_variant(ax, av: AppliedVariant, bounds, findings: list[Finding] | None
     _setup_axes(ax, bounds)
     mmpt = _mm_per_pt(ax)
     avoid = [it.footprint.buffer(80) for it in av.items if it.z0 < 1000]
-    avoid += [Polygon(f["polygon"]) for f in av.plan.fixtures]
+    avoid += [Polygon(f["polygon"]) for f in av.plan.fixtures if f.get("z0", 0) < 1500]
     try:
         avoid.append(Point(soil_stack_point(av.base)).buffer(350))
     except KeyError:
