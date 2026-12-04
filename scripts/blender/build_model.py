@@ -1242,7 +1242,9 @@ def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=Non
     the long sides ({id}_stringer_L/R); a closed soffit under the flight ({id}_soffit), so you cannot look into the
     stair from below; and on both long sides a closed panel from the stringer up to the first floor
     ({id}_side_L/R, in `panel_coll`), i.e. the stair side is closed 'upward' while the triangle under the flight
-    stays open (owner, 2026-12-04). Returns the side panels (to be sectioned like walls).
+    stays open (owner, 2026-12-04). Only the treads (and the nosing strip at the top) get `mat` (aubergine); risers,
+    stringers and soffit take `panel_mat` so the flight's front, sides and underside blend in with the wall
+    (owner, 2026-12-04). Returns the side panels (to be sectioned like walls).
     """
     ring = clean_ring(f["polygon"])
     xs, ys = [p[0] for p in ring], [p[1] for p in ring]
@@ -1257,19 +1259,26 @@ def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=Non
     def rect(ya, yb, za, zb):  # (y, z) rectangle
         return [(ya, za), (yb, za), (yb, zb), (ya, zb)]
 
+    body_mat = panel_mat or mat  # everything but the treads blends in with the wall
     for k in range(n):
         yf = y0 + k * g  # riser line of step k
         zt = (k + 1) * riser  # top of tread k
         bm = bmesh.new()
         _extruded_x(bm, rect(max(y0, yf - STAIR_NOSING), yf + g, zt - STAIR_TREAD_T, zt), xi0, xi1)  # tread
+        ob = _mesh_object(f"{f['id']}_step{k + 1:02d}", bm, coll, mat)
+        ob["kind"] = f["kind"]
+        bm = bmesh.new()
         _extruded_x(
             bm, rect(yf, yf + STAIR_RISER_T, max(0.0, k * riser - STAIR_TREAD_T), zt - STAIR_TREAD_T), xi0, xi1
         )  # riser board
-        ob = _mesh_object(f"{f['id']}_step{k + 1:02d}", bm, coll, mat)
+        ob = _mesh_object(f"{f['id']}_riser{k + 1:02d}", bm, coll, body_mat)
         ob["kind"] = f["kind"]
     # top riser + nosing strip at the first-floor edge (the floor itself is part of the stairwell)
     bm = bmesh.new()
     _extruded_x(bm, rect(y1, y1 + STAIR_RISER_T, n * riser - STAIR_TREAD_T, floor_to_floor - STAIR_TREAD_T), xi0, xi1)
+    ob = _mesh_object(f"{f['id']}_riser{n + 1:02d}", bm, coll, body_mat)
+    ob["kind"] = f["kind"]
+    bm = bmesh.new()
     _extruded_x(bm, rect(y1 - STAIR_NOSING, y1 + 0.10, floor_to_floor - STAIR_TREAD_T, floor_to_floor), xi0, xi1)
     ob = _mesh_object(f"{f['id']}_step{n + 1:02d}", bm, coll, mat)
     ob["kind"] = f["kind"]
@@ -1300,11 +1309,10 @@ def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=Non
     for side, (xa, xb) in (("L", (x0, x0 + sw)), ("R", (x1 - sw, x1))):
         bm = bmesh.new()
         _extruded_x(bm, clean, xa, xb)
-        ob = _mesh_object(f"{f['id']}_stringer_{side}", bm, coll, mat)
+        ob = _mesh_object(f"{f['id']}_stringer_{side}", bm, coll, body_mat)
         ob["kind"] = f["kind"]
 
     # closed soffit along the stringers' bottom edge: the flight is a closed body, the space below stays open
-    soffit_mat = panel_mat or mat
     bm = bmesh.new()
     _extruded_x(
         bm,
@@ -1312,7 +1320,7 @@ def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=Non
         xi0,
         xi1,
     )
-    ob = _mesh_object(f"{f['id']}_soffit", bm, coll, soffit_mat)
+    ob = _mesh_object(f"{f['id']}_soffit", bm, coll, body_mat)
     ob["kind"] = f["kind"]
 
     # closed sides 'upward': from the stringer's top edge to the first floor (triangle, vertical edge at the foot)
