@@ -450,15 +450,23 @@
    "w": 2400,
    "features": [
     {
-     "role": "fridge",
-     "offset": 1500
+     "role": "freezer",
+     "offset": 300
     },
     {
      "role": "oven",
      "offset": 900
+    },
+    {
+     "role": "oven_compact",
+     "offset": 900
+    },
+    {
+     "role": "fridge",
+     "offset": 1500
     }
    ],
-   "note": "Sketch 'X X X X' = 4 x 600 tall units against X_slant, starting at the (reduced) storage partition and running towards the garden (owner 2026-12-03); oven/microwave in unit 2, fridge-freezer in unit 3. Owner 2026-12-04 (sketch pad 'Fill this gap: cabinets should touch the wall'): the column is slid along the slant until its front corner touches the partition face (y 7174), so there is no triangular gap; the street-end side panel is scribed to the 9.4 deg angle on site (the back corner runs ~100 mm into the partition line, hence 'encloses').",
+   "note": "Sketch 'X X X X' = 4 x 600 tall units against X_slant, starting at the (reduced) storage partition and running towards the garden (owner 2026-12-03); oven/microwave in unit 2, fridge-freezer in unit 3. Owner 2026-12-04 (sketch pad 'Fill this gap: cabinets should touch the wall'): the column is slid along the slant until its front corner touches the partition face (y 7174), so there is no triangular gap; the street-end side panel is scribed to the 9.4 deg angle on site (the back corner runs ~100 mm into the partition line, hence 'encloses'). Owner 2026-12-04 (all options): large fridge + large freezer each in a tall unit (178 niche), dishwasher, two ovens (60 cm oven + 45 cm compact combi-microwave), induction hob, sink. Units (street to garden): freezer column, oven + compact oven stacked at eye level, fridge column, larder.",
    "encloses": [
     "X_berging_kitchen_new"
    ]
@@ -473,6 +481,10 @@
    "d": 900,
    "features": [
     {
+     "role": "dishwasher",
+     "offset": 430
+    },
+    {
      "role": "sink",
      "offset": 1130
     },
@@ -481,7 +493,7 @@
      "offset": 2580
     }
    ],
-   "note": "Parallel to the 1985 rear wall, x -370..3230 (library max 3600) / y 8700-9600: from the outer face of the corner column (end wall) to the garden-side end of the middle pier, i.e. to the outsides of both piers (owner 2026-12-03). Sink and hob kept at the same place. No stools (owner)."
+   "note": "Parallel to the 1985 rear wall, x -370..3230 (library max 3600) / y 8700-9600: from the outer face of the corner column (end wall) to the garden-side end of the middle pier, i.e. to the outsides of both piers (owner 2026-12-03). Sink and hob kept at the same place. No stools (owner). Dishwasher (owner 2026-12-04) on the pier side of the sink (x ~2600-3200), so the prep space between sink and hob stays free."
   },
   {
    "id": "P_cab_rear",

@@ -1782,8 +1782,18 @@
    "d": 620,
    "z0": 0,
    "h": 2200,
-   "features": {},
-   "feature_offsets": []
+   "features": {
+    "freezer": [
+     4880.0,
+     5470.0
+    ]
+   },
+   "feature_offsets": [
+    {
+     "role": "freezer",
+     "offset": 300.0
+    }
+   ]
   },
   {
    "id": "K_tall",
@@ -1825,6 +1835,10 @@
     "oven": [
      4880.0,
      6070.0
+    ],
+    "oven_compact": [
+     4880.0,
+     6070.0
     ]
    },
    "feature_offsets": [
@@ -1834,6 +1848,10 @@
     },
     {
      "role": "oven",
+     "offset": 900.0
+    },
+    {
+     "role": "oven_compact",
      "offset": 900.0
     }
    ]

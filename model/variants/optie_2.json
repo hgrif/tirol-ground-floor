@@ -465,7 +465,13 @@
    "y": 5470.0,
    "rotation": 270,
    "w": 600,
-   "note": "Stair end of the party-wall run (y 5170-5770). Owner 2026-12-04 (sketch pad 'This cabinet should be taller'): a tall unit (2200, like K_tall) instead of a base unit, so the tall block runs from the stair to the dishwasher."
+   "note": "Stair end of the party-wall run (y 5170-5770). Owner 2026-12-04 (sketch pad 'This cabinet should be taller'): a tall unit (2200, like K_tall) instead of a base unit, so the tall block runs from the stair to the dishwasher. Owner 2026-12-04 (all options): large fridge + large freezer each in a tall unit (178 niche), dishwasher, two ovens (60 cm oven + 45 cm compact combi-microwave), induction hob, sink. This unit holds the freezer column.",
+   "features": [
+    {
+     "role": "freezer",
+     "offset": 300
+    }
+   ]
   },
   {
    "id": "K_tall",
@@ -482,9 +488,13 @@
     {
      "role": "oven",
      "offset": 900
+    },
+    {
+     "role": "oven_compact",
+     "offset": 900
     }
    ],
-   "note": "The two 'X' boxes on the sketch: fridge-freezer column (garden side) + oven/microwave column, in the middle of the run (y 5770-6970)."
+   "note": "The two 'X' boxes on the sketch: fridge-freezer column (garden side) + oven/microwave column, in the middle of the run (y 5770-6970). Oven + compact oven stacked at eye level in the street-side column (owner 2026-12-04)."
   },
   {
    "id": "K_run_sink",

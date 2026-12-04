@@ -60,7 +60,9 @@
       "sink",
       "hob",
       "fridge",
+      "freezer",
       "oven",
+      "oven_compact",
       "dishwasher",
       "tap"
      ],

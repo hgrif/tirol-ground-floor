@@ -21,3 +21,9 @@ derived/*/_work/
 
 # local Blender user resources (MPFB add-on + MakeHuman asset pack), see scripts/make_people.py
 .tools/
+
+# secrets & local API spend ledger (Gemini Layer-2 mood renders)
+.env
+.env.*
+!.env.example
+.tirol/

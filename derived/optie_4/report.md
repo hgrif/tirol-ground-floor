@@ -1,6 +1,6 @@
 # check-variant optie_4: OK
 
-**0 errors, 12 warnings, 18 info**
+**0 errors, 12 warnings, 19 info**
 
 ## Geometry validity
 
@@ -23,8 +23,9 @@
 
 ## Kitchen
 
-- **warning**: K_island <-> K_run: 928 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_run`
-- **info**: work triangle OK: sink-hob 1250, hob-fridge 2550, fridge-sink 1300, sum 5100 mm `K_run, K_tall`
+- **warning**: K_island <-> K_run: 937 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_run`
+- **info**: kitchen programme complete: sink K_run, hob K_run, dishwasher K_run, fridge K_tall, freezer K_tall, oven K_tall, oven_compact K_tall
+- **info**: work triangle OK: sink-hob 1400, hob-fridge 1250, fridge-sink 2650, sum 5300 mm `K_run, K_tall`
 
 ## Sanitary
 
@@ -36,8 +37,8 @@
 
 - **info**: I_wc_fontein (hand_basin): 1192 mm to the soil stack (orthogonal run ~1668 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein, W_shaft`
 - **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 642 mm to the soil stack (orthogonal run ~812 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
-- **info**: K_run (kitchen_run, dishwasher): 7687 mm to the soil stack (orthogonal run ~10863 mm); 50 mm pipe at 1:100-1:50 fall needs 109-217 mm drop `K_run, W_shaft`
-- **info**: K_run (kitchen_run, sink): 8282 mm to the soil stack (orthogonal run ~11668 mm); 40 mm pipe at 1:100-1:50 fall needs 117-233 mm drop `K_run, W_shaft`
+- **info**: K_run (kitchen_run, sink): 10010 mm to the soil stack (orthogonal run ~13911 mm); 40 mm pipe at 1:100-1:50 fall needs 139-278 mm drop `K_run, W_shaft`
+- **info**: K_run (kitchen_run, dishwasher): 10649 mm to the soil stack (orthogonal run ~14716 mm); 50 mm pipe at 1:100-1:50 fall needs 147-294 mm drop `K_run, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
@@ -60,8 +61,8 @@
 
 - Room area: 91.0 m2 (hall 4.5, kitchen_dining 29.8, living 26.7, stair 2.1, storage 8.8, study 17.8, technical 0.3, wc 1.1)
 - Counts: items 24, walls_removed 3, walls_added 2, openings_removed 4, openings_added 3, openings_modified 0, rooms_removed 1, rooms_added 3
-- Counter length: 4520 mm
-- Work triangle: sink-hob 1250 mm, hob-fridge 2550 mm, fridge-sink 1300 mm, sum 5100 mm
+- Counter length: 4920 mm
+- Work triangle: sink-hob 1400 mm, hob-fridge 1250 mm, fridge-sink 2650 mm, sum 5300 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
@@ -78,8 +79,8 @@ Soil stack (W_shaft centre) at (2836.5, 1080.0)
 |---|---|---|---:|---:|---:|---:|
 | I_wc_fontein | hand_basin |  | 1192 | 1668 | 40 | 17-33 |
 | I_wc_toilet_new | toilet_bowl_wall_hung |  | 642 | 812 | 110 | 8-16 |
-| K_run | kitchen_run | dishwasher | 7687 | 10863 | 50 | 109-217 |
-| K_run | kitchen_run | sink | 8282 | 11668 | 40 | 117-233 |
+| K_run | kitchen_run | sink | 10010 | 13911 | 40 | 139-278 |
+| K_run | kitchen_run | dishwasher | 10649 | 14716 | 50 | 147-294 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|

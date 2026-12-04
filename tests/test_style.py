@@ -232,3 +232,4 @@ def test_tirol_main_owner_material_choices():
     m = load_style("tirol_main").materials
     assert m["floor"].pattern == "image_tile" and m["floor"].tile_size_mm == 600
     assert m["kitchen_island_fronts"].metallic >= 0.8 and m["kitchen_island_worktop"].metallic >= 0.8
+    assert m["faucet"].pattern == "brushed_metal" and m["faucet"].metallic >= 0.8  # brushed RVS faucets

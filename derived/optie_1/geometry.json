@@ -1804,23 +1804,39 @@
    "z0": 0,
    "h": 2200,
    "features": {
-    "fridge": [
-     -2696.6,
-     8602.9
+    "freezer": [
+     -2499.9,
+     7419.2
     ],
     "oven": [
      -2598.2,
      8011.1
+    ],
+    "oven_compact": [
+     -2598.2,
+     8011.1
+    ],
+    "fridge": [
+     -2696.6,
+     8602.9
     ]
    },
    "feature_offsets": [
     {
-     "role": "fridge",
-     "offset": 1500.0
+     "role": "freezer",
+     "offset": 300.0
     },
     {
      "role": "oven",
      "offset": 900.0
+    },
+    {
+     "role": "oven_compact",
+     "offset": 900.0
+    },
+    {
+     "role": "fridge",
+     "offset": 1500.0
     }
    ]
   },
@@ -1857,6 +1873,10 @@
    "z0": 0,
    "h": 900,
    "features": {
+    "dishwasher": [
+     2800.0,
+     9150.0
+    ],
     "sink": [
      2100.0,
      9150.0
@@ -1867,6 +1887,10 @@
     ]
    },
    "feature_offsets": [
+    {
+     "role": "dishwasher",
+     "offset": 430.0
+    },
     {
      "role": "sink",
      "offset": 1130.0

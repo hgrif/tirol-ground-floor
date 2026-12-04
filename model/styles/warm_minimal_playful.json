@@ -61,7 +61,7 @@
    "name": "Soft charcoal / bronze",
    "role": "metal",
    "pixel_share": 0.05,
-   "note": "Window frames, bar stool legs, Quooker tap, slim handles"
+   "note": "Window frames, bar stool legs, slim handles"
   }
  ],
  "materials": {
@@ -193,7 +193,15 @@
    "roughness": 0.30,
    "metallic": 0.85,
    "pattern": "brushed_metal",
-   "note": "Brushed dark bronze / matte black Quooker tap, stool frames, lamp stems"
+   "note": "Brushed dark bronze / matte black stool frames, lamp stems"
+  },
+  "faucet": {
+   "color": "#CEC8BF",
+   "secondary_color": "#B3AEA7",
+   "roughness": 0.36,
+   "metallic": 0.9,
+   "pattern": "brushed_metal",
+   "note": "Owner choice 2026-12-04: all faucets (kitchen Quooker tap + toilet hand-basin tap) in brushed stainless steel (RVS), same warm steel as the RVS island."
   },
   "foliage": {
    "color": "#55714A",

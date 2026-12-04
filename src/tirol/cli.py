@@ -13,6 +13,8 @@ Styles:        styles                        list model/styles/*.json
                style-palette <dir> [--name N] extract Lab pixel palette + moodboard PNG from inspiration images
                style-validate <name>         validate a style profile + check any referenced GLB assets
                style-status [variant ...]    check age/staleness (> 24h) of styled & AI mood renders
+               mood <variant> [options]      Layer-2 AI mood renders via Gemini (dry run unless --yes; budget cap)
+               mood --spend                  show the Gemini spend ledger vs. GEMINI_BUDGET_EUR
                style-schema                  write model/styles/style.schema.json
 CAD & All:     cad [options]                 LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM (.FCStd/.step/.ifc/SVG) in parallel
                render-all [options]          Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
@@ -127,6 +129,10 @@ def main() -> None:
         from tirol.web.build import main as web_main
 
         raise SystemExit(web_main(args[1:]))
+    if cmd == "mood":
+        from tirol.style.gemini import main as mood_main
+
+        raise SystemExit(mood_main(args[1:]))
     if cmd == "check-derived":
         from tirol.ci import main as ci_main
 

@@ -232,3 +232,20 @@ def test_koof_shrinking_wc_is_a_warning_not_an_error():
     assert not has(r, "sanitary", "error", "R_toilet")
     full = run(walls_add=[{**koof, "height": 2450}], rooms_modify=[{"id": "R_toilet", "polygon": small}])
     assert has(full, "sanitary", "error", "R_toilet")
+
+
+def test_kitchen_programme():
+    # KITCHEN has sink, dishwasher, hob and a fridge only: freezer and both ovens are missing
+    r = run(items=KITCHEN)
+    assert has(r, "kitchen", "error", text="no freezer, oven, oven_compact")
+    full = [*KITCHEN[:2], {"id": "tall", "type": "kitchen_run_tall", "x": 4870, "y": 11200, "rotation": 270,
+                           "w": 1800, "h": 2000, "features": [{"role": "fridge", "offset": 300},
+                           {"role": "freezer", "offset": 900}, {"role": "oven", "offset": 1500},
+                           {"role": "oven_compact", "offset": 1500}]}]  # fmt: skip
+    r = run(items=full)
+    assert not has(r, "kitchen", "error", text="programme")
+    assert has(r, "kitchen", "info", text="kitchen programme complete")
+    # a freezer in an under-counter run is not a tall unit
+    low = [*full[:2], dict(full[2], features=[f for f in full[2]["features"] if f["role"] != "freezer"])]
+    low[0] = dict(low[0], features=[*low[0]["features"], {"role": "freezer", "offset": 1700}])
+    assert has(run(items=low), "kitchen", "warning", "run", text="not in a tall unit")
