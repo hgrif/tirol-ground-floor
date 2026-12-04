@@ -250,7 +250,7 @@ class Ctx:
             hl = b["length"] / 2
             e1 = (cx - u[0] * hl, cy - u[1] * hl)
             e2 = (cx + u[0] * hl, cy + u[1] * hl)
-            if "segment" not in o and (e2[0], e2[1]) < (e1[0], e1[1]):
+            if ("segment" not in o or "x_range" in o or "y_range" in o) and (e2[0], e2[1]) < (e1[0], e1[1]):
                 e1, e2 = e2, e1
             hd = b["depth"] / 2
             box = Polygon(

@@ -17,7 +17,7 @@
   "Shed: both X_right and X_dining_kast removed (dotted line on the sketch runs on to the tall units). The existing cupboard door O_kast_door disappears with X_right. X_kast (outer shed wall) kept.",
   "Cabinet strip (owner: faces the kitchen, the door is part of the cabinet strip, more in line with the sketch): 600 deep wardrobe bodies along the whole kitchen side of the storage partition, from the slanted wall to the end wall, interrupted only by the existing storage door (x -2300..-1505), whose leaf is to be flush with the cabinet fronts (a door in the cabinet wall; the 600 reveal is not modelled).",
   "Storage = side entrance / mudroom with bike storage (owner, 2026-12-03): coat cabinet and bench removed; two bike places (new library item bike_parking, 1800 x 600) in line along the end wall, free route of >= 1 m from the side-path door O_berging_front to the kitchen door.",
-  "L-sofa (owner: an L like option I): sofa_3 (2300) along the end wall + sofa_2 (1900) under the front window; no coffee table (owner 2026-12-03). Accepted warning: the short leg's front zone overlaps the long leg (inner corner of the L).",
+  "L-sofa (owner 2026-12-04: one-piece sofa_l across all variants): ONE L-shaped sofa (library sofa_l, w 1900 along the front facade x 10-1910, d 3250 along the end wall y 10-3260, legs 950 deep), replacing the earlier separate sofa_2 + sofa_3; no coffee table (owner 2026-12-03).",
   "Round rug a bit smaller (owner): 1600 x 1600 (was 2000; library rug is rectangular), near the end wall in the middle zone, as on the sketch.",
   "Desk (owner: size more in line with the sketch if that is a common size, a chair instead of a box): the sketch draws it about twice as long as deep, so the common 160 x 80 desk (new library item desk_160x80, was 140 x 70) against the party wall between the stair end and the glass wall, with a separate chair item.",
   "Hall (owner, 2026-12-03: 'hallway has been extended, door on garden side, tv where the door was'): read as the hall continuing past its old rear end alongside the stair (x 3100-4280, y 2735-5090) up to the stair's garden end; the partition to the living room becomes glass (G_hall, 70 thick, in line with W_entree; also across the garden end, fixed glass behind the top of the stair); the hall -> living door (930) moves to that garden-side end (x 3170-4100) and opens into the hall so its leaf stays clear of the desk; the old door in W_entree is closed up and the TV stands there (y 1160-2960: it cannot be centred on the old door because of the shaft corner at y 1150). To confirm: glass or solid for the hall walls, and door width/swing.",
@@ -420,20 +420,14 @@
    "note": "Bike parked along the end wall (owner: the mudroom is also bike storage); walking side towards the slanted wall, free route from the side-path door to the kitchen door."
   },
   {
-   "id": "L_sofa_front",
-   "type": "sofa_2",
-   "x": 960.0,
-   "y": 485.0,
-   "rotation": 180,
-   "note": "Short leg of the L at the street end: back to the front facade under the window (x 10-1910)."
-  },
-  {
    "id": "L_sofa",
-   "type": "sofa_3",
-   "x": 485.0,
-   "y": 2110,
-   "rotation": 90,
-   "note": "Long leg of the L along the end wall W_left, from the short leg (y 960) to y 3260 (as option I)."
+   "type": "sofa_l",
+   "x": 960.0,
+   "y": 1635.0,
+   "rotation": 180,
+   "w": 1900.0,
+   "d": 3250.0,
+   "note": "Owner 2026-12-04 (sketch pad 'Should be 1 L couch (fix this for other variants as well)'): ONE L-shaped sofa (library sofa_l, legs 950 deep) replacing the separate sofa_2 + sofa_3, as in Options I and II. Rotation 180: main run (w) with its back to the front facade under the window (x 10-1910), return leg (d) with its back to the end wall W_left (y 10-3260); same outline as before, 10 mm off both wall faces."
   },
   {
    "id": "L_tv",

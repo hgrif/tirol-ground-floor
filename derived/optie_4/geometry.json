@@ -2015,25 +2015,33 @@
   },
   {
    "id": "L_sofa",
-   "type": "sofa_corner",
-   "name": "Corner sofa (bounding box)",
+   "type": "sofa_l",
+   "name": "L-shaped corner sofa (one piece)",
    "category": "living",
    "polygon": [
     [
-     5150.0,
-     6550.0
+     2350.0,
+     8250.0
     ],
     [
      5150.0,
      8250.0
     ],
     [
-     2350.0,
-     8250.0
+     5150.0,
+     6550.0
+    ],
+    [
+     4200.0,
+     6550.0
+    ],
+    [
+     4200.0,
+     7300.0
     ],
     [
      2350.0,
-     6550.0
+     7300.0
     ]
    ],
    "center": [
@@ -2041,12 +2049,13 @@
     7400.0
    ],
    "rotation_deg": 0.0,
-   "w": 2800,
-   "d": 1700,
+   "w": 2800.0,
+   "d": 1700.0,
    "z0": 0,
    "h": 800,
    "features": {},
-   "feature_offsets": []
+   "feature_offsets": [],
+   "l_leg": 950
   },
   {
    "id": "L_rug",

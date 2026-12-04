@@ -56,7 +56,7 @@ it, or `--no-glb` to skip `.glb` in any mode).
 | `Fixtures`     | Grey blocks with a diagonal hatch shader: counter 0.9 m, tall cabinet/fridge 1.9 m, chimney breast up to the adjacent ceiling, anything else 1.1 m. A fixture whose `kind` contains "stair" becomes a closed wooden flight rising towards +y up to the first floor (`levels.first_floor_finish` in geometry.json, 2700: 14 risers of ~193, n−1 treads over the bbox): treads + riser boards on two stringers, a closed soffit, and closed sides from the stringer up to the first floor (in `Walls`, sectioned like walls), so the triangle under the flight stays open. The ceilings over the stair are cut away; a stairwell lining, landing and cap (in `Ceilings`, eye-level views only) close it above. |
 | `Labels`       | A text object per room ("name + area m²"), placed at an interior point of the polygon. |
 | `WallsPlanCut` | Copies of the walls cut at 1.2 m with the section capped, for the top view (the architectural plan convention, so openings show as gaps). |
-| `WallsCutaway` | Copies of the walls cut at 2.0 m, for the bird's-eye cut-away. |
+| `WallsCutaway` | Copies of the walls cut at 2.25 m, for the bird's-eye cut-away. |
 | `Cameras`      | `Cam_top_ortho`, `Cam_living_to_garden`, `Cam_birdseye_cutaway` |
 | `Lights`       | A sun and four soft point lights for the interiors. |
 
@@ -70,7 +70,7 @@ Renders use EEVEE with the AgX view transform. `--engine workbench` is a fallbac
 - `top_ortho.png`: orthographic plan view, with walls cut at 1.2 m and labels lifted above all geometry.
 - `living_to_garden.png`: eye height (1.6 m) in the front-left corner of the living room (0.3, 0.3), looking towards the
   rear openings and the garden. Shown with ceilings.
-- `birdseye_cutaway.png`: perspective from the front-left and above, with walls cut at 2.0 m, no ceilings and glass
+- `birdseye_cutaway.png`: perspective from the front-left and above, with walls cut at 2.25 m, no ceilings and glass
   hidden.
 
 ## Variants
@@ -92,7 +92,7 @@ as `geometry.json` was written. Outputs in `derived/<name>/`:
 
 - `model/model.blend`, `model/model.glb` (gitignored)
 - `views/neutral/top_ortho.png`: plan cut at 1.2 m with room labels (placed in free floor, away from furniture).
-- `views/neutral/birdseye.png`: bird's-eye cut-away (walls at 2.0 m) with the furniture, no labels.
+- `views/neutral/birdseye.png`: bird's-eye cut-away (walls at 2.25 m) with the furniture, no labels.
 - `views/neutral/eye_level.png`: 1.6 m eye height from the living room towards the kitchen/dining extension. Override
   per variant with an optional `variant.camera = {"location": [x, y, z], "target": [x, y, z], "lens": mm}`
   (mm, z may be omitted: 1600 / 1000), read defensively.
