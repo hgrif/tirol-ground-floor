@@ -193,6 +193,11 @@ _ITEMS += [
     _i("ottoman", "Ottoman / pouf (movable, on glides)", "living", 700, 700, 420, soft=True, resizable=True,
        min_w=450, max_w=1200,
        note="Loose footrest / extra seat; soft = may stand in a sofa's front zone (it is moved, not walked around)."),
+    _i("tv_wall", "TV, wall-mounted (65\", flat bracket)", "living", 1450, 60, 830, z0=750, soft=True,
+       resizable=True, min_w=900, max_w=1900,
+       note="Screen only, no cabinet: floor stays free. z0 750 puts the screen centre at ~1.17 m (seated eye ~1.1 m). "
+            "Soft: a 60 mm flat panel does not block walking. Front = screen side. Needs a fixing-grade wall "
+            "(stud/blocking in a partition) and a cable duct to the socket."),
     _i("tall_wall_cabinet", "Tall wall-hung cabinet (floating column)", "storage", 600, 350, 1800, z0=350,
        clearance={"front": 600}, resizable=True, min_w=300, max_w=1200,
        note="Wall-hung on rails, floor stays free underneath (robot vacuum, UFH). 350 + 1800 = 2150 under a 2450 "

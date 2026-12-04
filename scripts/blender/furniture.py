@@ -781,6 +781,10 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         # Playful ceramic bowl accent
         f.cyl(w * 0.15, 0.0, h, 0.22, 0.22, 0.08, mats["accent_primary"], segments=22)
 
+    elif t == "tv_wall":  # flat panel on the wall, slim bracket behind it
+        f.box(0, d / 2 - 0.015, h * 0.3, 0.30, 0.03, h * 0.4, mats["metal_hardware"])
+        f.box(0, -0.01, 0.0, w, d - 0.03, h, mats["screen_dark"], bevel=0.004)
+
     elif t == "tv_unit":
         f.box(0, 0, 0.12, w, d, h - 0.12, mats["dining_wood"], bevel=0.008)
         for sx in (-w / 2 + 0.10, w / 2 - 0.10):
