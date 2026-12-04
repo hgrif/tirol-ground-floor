@@ -1155,6 +1155,17 @@ def build_item(it: dict, coll) -> None:
     elif t == "coffee_table":
         f.box(0, 0, h - 0.04, w, d, 0.04, wood)
         f.box(0, 0, 0.0, w - 0.1, d - 0.1, h - 0.04, item_mat("_wood_dark", (0.42, 0.30, 0.20)))
+    elif t == "plant_hanging":  # pot at the top, cord to the ceiling, trailing strands down to the item's z0
+        green = item_mat("_foliage", (0.30, 0.48, 0.26), roughness=0.9)
+        pot = min(w, d) * 0.6
+        f.box(0, 0, h - 0.20, pot, pot, 0.20, white, cyl=True)
+        f.box(0, 0, h, 0.01, 0.01, 0.25, dark, cyl=True)  # cord up to the ceiling
+        f.box(0, 0, h - 0.30, w * 0.8, d * 0.8, 0.18, green, cyl=True)  # crown spilling over the rim
+        for k, (sx, sy, ln) in enumerate(
+            ((1, 0, 1.0), (-1, 0.3, 0.75), (0.2, 1, 0.9), (-0.3, -1, 0.6), (0.7, -0.7, 0.8))
+        ):
+            r = w * 0.36
+            f.box(sx * r, sy * r, (h - 0.25) * (1 - ln), 0.05, 0.05, (h - 0.25) * ln, green)
     elif t == "tv_wall":  # flat panel on the wall: thin dark bezel + screen face
         f.box(0, 0.005, 0.0, w, d - 0.01, h, dark)
     elif t == "tv_unit":

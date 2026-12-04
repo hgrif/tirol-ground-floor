@@ -48,7 +48,7 @@
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_strip_passage (added) in possibly load-bearing (unknown) wall X_berging_kitchen_o3: lintel / structural engineer `O_strip_passage, X_berging_kitchen_o3`
 - **info**: K_counter (kitchen_counter_through_wall) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_counter (W_party, W_rear_orig); K_slats (W_rear_orig); C_strip_w (X_slant); C_strip_e (W_left); S_desk (W_party); L_bench (W_front, W_left); L_sofa (W_left); L_cabinet (W_left) `I_wc_fontein, W_front, K_counter, W_party, W_rear_orig, K_slats, C_strip_w, X_slant, C_strip_e, W_left, S_desk, L_bench, L_sofa, L_cabinet`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_counter (W_party, W_rear_orig); K_slats (W_rear_orig); C_strip_w (X_slant); C_strip_e (W_left); S_desk (W_party); L_bench (W_front, W_left); L_sofa (W_left) `I_wc_fontein, W_front, K_counter, W_party, W_rear_orig, K_slats, C_strip_w, X_slant, C_strip_e, W_left, S_desk, L_bench, L_sofa`
 
 ## Floor build-up / headroom
 
