@@ -350,6 +350,18 @@
      "default": "",
      "title": "Note",
      "type": "string"
+    },
+    "ai_prompt": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Ai Prompt"
     }
    },
    "required": [
