@@ -198,6 +198,10 @@ _ITEMS += [
        note="Screen only, no cabinet: floor stays free. z0 750 puts the screen centre at ~1.17 m (seated eye ~1.1 m). "
             "Soft: a 60 mm flat panel does not block walking. Front = screen side. Needs a fixing-grade wall "
             "(stud/blocking in a partition) and a cable duct to the socket."),
+    _i("plant_hanging", "Hanging plant (ceiling hook, trailing)", "living", 500, 500, 1100, z0=1150, soft=True,
+       resizable=True, min_w=300, max_w=800,
+       note="Pot on a ceiling hook (pot top ~2.25 m, cord to the ceiling), foliage trailing down to ~1.15 m: above "
+            "head height when seated, below it when standing - hang it where nobody walks (e.g. past a sofa end)."),
     _i("tall_wall_cabinet", "Tall wall-hung cabinet (floating column)", "storage", 600, 350, 1800, z0=350,
        clearance={"front": 600}, resizable=True, min_w=300, max_w=1200,
        note="Wall-hung on rails, floor stays free underneath (robot vacuum, UFH). 350 + 1800 = 2150 under a 2450 "

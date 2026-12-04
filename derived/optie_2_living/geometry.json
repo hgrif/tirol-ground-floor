@@ -2799,40 +2799,39 @@
    "color": "#B5654A"
   },
   {
-   "id": "L_cabinet",
-   "type": "tall_wall_cabinet",
-   "name": "Tall wall-hung cabinet (floating column)",
-   "category": "storage",
+   "id": "L_plant",
+   "type": "plant_hanging",
+   "name": "Hanging plant (ceiling hook, trailing)",
+   "category": "living",
    "polygon": [
     [
-     350.0,
+     600.0,
+     1180.0
+    ],
+    [
+     600.0,
      1680.0
     ],
     [
-     0.0,
+     100.0,
      1680.0
     ],
     [
-     0.0,
-     1380.0
-    ],
-    [
-     350.0,
-     1380.0
+     100.0,
+     1180.0
     ]
    ],
    "center": [
-    175.0,
-    1530.0
+    350.0,
+    1430.0
    ],
-   "rotation_deg": 90.0,
-   "w": 300.0,
-   "d": 350.0,
-   "z0": 350,
-   "h": 1800,
+   "rotation_deg": 0.0,
+   "w": 500,
+   "d": 500,
+   "z0": 1150,
+   "h": 1100,
    "features": {},
-   "feature_offsets": [],
-   "color": "#9C7A55"
+   "feature_offsets": []
   }
  ],
  "levels": {

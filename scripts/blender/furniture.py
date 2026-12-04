@@ -840,6 +840,19 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         for ox, oy, oz, sc in offsets:
             f.sphere(ox, oy, crown_z + oz, crown_r * 1.2 * sc, crown_r * 1.2 * sc, h * 0.30 * sc, mats["foliage"])
 
+    elif t == "plant_hanging":
+        # Ceramic pot on a ceiling cord, foliage spilling over the rim and trailing down
+        pot = min(w, d) * 0.6
+        f.cyl(0, 0, h, 0.012, 0.012, 0.25, mats["metal_hardware"], segments=8)
+        f.cyl(0, 0, h - 0.20, pot, pot, 0.20, mats["walls"], segments=24)
+        crown_r = min(w, d) * 0.42
+        f.sphere(0, 0, h - 0.24, crown_r * 2, crown_r * 2, 0.22, mats["foliage"])
+        for sx, sy, ln in ((1, 0, 1.0), (-1, 0.3, 0.75), (0.2, 1, 0.9), (-0.3, -1, 0.6), (0.7, -0.7, 0.8)):
+            r = crown_r * 0.8
+            for k in range(4):  # strand = a chain of small leaf clusters
+                z = (h - 0.3) * (1 - ln * (k + 1) / 4)
+                f.sphere(sx * r, sy * r, z, 0.10, 0.10, 0.12, mats["foliage"])
+
     elif t == "slat_screen":
         sw, pitch = SLAT_W * MM, SLAT_PITCH * MM
         n = max(2, round((w - sw) / pitch) + 1)
