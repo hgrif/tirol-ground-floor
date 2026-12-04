@@ -131,6 +131,8 @@ milling for underfloor heating; permit check for any footprint change.
   - Created owner profile `model/styles/tirol_main.json` and rendered updated Layer-1 Cycles + conditioning passes +
     Layer-2 AI mood renders for both rear (`living_to_kitchen`, real back garden) and front (`living_front`, real front
     street) across `optie_1`–`optie_4` (`derived/_compare/tirol_main*.png`).
+  - 2026-12-04: Layer-2 generator via the Gemini API (`uv run tirol mood`, `src/tirol/style/gemini.py`): dry run by
+    default, Flash/Pro models, spend ledger with a hard €20 cap (`GEMINI_BUDGET_EUR`). See `docs/style_workflow.md` §5.
 - Next (Phase 2 polish, optional):
   - Incorporate any kept/specific furniture pieces, confirm exact garden compass orientation (`garden_azimuth_deg`), and
     render additional mood angles (`kitchen_to_dining`, `dining_to_living`) for the shortlisted option(s).
