@@ -98,38 +98,6 @@
    "status": "existing"
   },
   {
-   "id": "W_entree",
-   "polygon": [
-    [
-     3030.0,
-     1150.0
-    ],
-    [
-     3030.0,
-     2825.0
-    ],
-    [
-     4200.0,
-     2825.0
-    ],
-    [
-     4200.0,
-     2755.0
-    ],
-    [
-     3100.0,
-     2755.0
-    ],
-    [
-     3100.0,
-     1150.0
-    ]
-   ],
-   "height": 2450,
-   "type": "partition",
-   "status": "existing"
-  },
-  {
    "id": "W_toilet",
    "polygon": [
     [
@@ -370,30 +338,6 @@
    "status": "existing"
   },
   {
-   "id": "X_dining_kast",
-   "polygon": [
-    [
-     5180.0,
-     10820.0
-    ],
-    [
-     4260.0,
-     10820.0
-    ],
-    [
-     4260.0,
-     10970.0
-    ],
-    [
-     5180.0,
-     10970.0
-    ]
-   ],
-   "height": 2600,
-   "type": "partition",
-   "status": "existing"
-  },
-  {
    "id": "X_kast",
    "polygon": [
     [
@@ -442,23 +386,23 @@
    "status": "existing"
   },
   {
-   "id": "X_berging_kitchen_new",
+   "id": "X_berging_kitchen_o3",
    "polygon": [
     [
      -371.0,
-     7057.0
+     7923.0
     ],
     [
-     -2754.4,
-     7057.0
+     -2898.0,
+     7923.0
     ],
     [
-     -2754.4,
-     7174.0
+     -2898.0,
+     8040.0
     ],
     [
      -371.0,
-     7174.0
+     8040.0
     ]
    ],
    "height": 2350.0,
@@ -466,26 +410,114 @@
    "status": "added"
   },
   {
-   "id": "G_living",
+   "id": "W_entree_solid",
    "polygon": [
     [
-     0.0,
-     7174.0
+     3030.0,
+     1150.0
     ],
     [
-     5200.0,
-     7174.0
+     3030.0,
+     2825.0
     ],
     [
-     5200.0,
-     7074.0
+     3100.0,
+     2825.0
     ],
     [
-     0.0,
-     7074.0
+     3100.0,
+     1150.0
     ]
    ],
    "height": 2450.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "G_hall",
+   "polygon": [
+    [
+     3030.0,
+     2825.0
+    ],
+    [
+     3030.0,
+     3950.0
+    ],
+    [
+     4210.0,
+     3950.0
+    ],
+    [
+     4210.0,
+     3880.0
+    ],
+    [
+     3100.0,
+     3880.0
+    ],
+    [
+     3100.0,
+     2825.0
+    ]
+   ],
+   "height": 2450.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "W_stair_kast_o3",
+   "polygon": [
+    [
+     4210.0,
+     3950.0
+    ],
+    [
+     4210.0,
+     5160.0
+    ],
+    [
+     5200.0,
+     5160.0
+    ],
+    [
+     5200.0,
+     5090.0
+    ],
+    [
+     4280.0,
+     5090.0
+    ],
+    [
+     4280.0,
+     3950.0
+    ]
+   ],
+   "height": 2450.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "C_strip_door_wall",
+   "polygon": [
+    [
+     -2305.0,
+     8650.0
+    ],
+    [
+     -1500.0,
+     8650.0
+    ],
+    [
+     -1500.0,
+     8630.0
+    ],
+    [
+     -2305.0,
+     8630.0
+    ]
+   ],
+   "height": 2350.0,
    "type": "partition",
    "status": "added"
   },
@@ -514,26 +546,26 @@
    "status": "added"
   },
   {
-   "id": "X_hall_stair_stub",
+   "id": "W_shed_pillar",
    "polygon": [
     [
-     4200.0,
-     2825.0
+     4260.0,
+     10820.0
     ],
     [
-     4280.0,
-     2825.0
+     4260.0,
+     11020.0
     ],
     [
-     4280.0,
-     2755.0
+     4460.0,
+     11020.0
     ],
     [
-     4200.0,
-     2755.0
+     4460.0,
+     10820.0
     ]
    ],
-   "height": 2450.0,
+   "height": 2350.0,
    "type": "partition",
    "status": "added"
   },
@@ -541,6 +573,26 @@
    "id": "W_shed_insul",
    "polygon": [
     [
+     4260.0,
+     11020.0
+    ],
+    [
+     4260.0,
+     11657.0
+    ],
+    [
+     6280.0,
+     11657.0
+    ],
+    [
+     6280.0,
+     8627.0
+    ],
+    [
+     5405.0,
+     8627.0
+    ],
+    [
      5405.0,
      8747.0
     ],
@@ -550,55 +602,19 @@
     ],
     [
      6160.0,
-     10820.0
+     11537.0
     ],
     [
-     5380.0,
-     10820.0
+     4380.0,
+     11537.0
     ],
     [
-     5380.0,
-     10940.0
-    ],
-    [
-     6280.0,
-     10940.0
-    ],
-    [
-     6280.0,
-     8627.0
-    ],
-    [
-     5405.0,
-     8627.0
+     4380.0,
+     11020.0
     ]
    ],
    "height": 2120.0,
    "type": "partition",
-   "status": "added"
-  },
-  {
-   "id": "W_shed_pillar",
-   "polygon": [
-    [
-     5380.0,
-     10820.0
-    ],
-    [
-     5180.0,
-     10820.0
-    ],
-    [
-     5180.0,
-     11020.0
-    ],
-    [
-     5380.0,
-     11020.0
-    ]
-   ],
-   "height": 2350.0,
-   "type": "exterior_extension",
    "status": "added"
   }
  ],
@@ -625,27 +641,27 @@
     ],
     [
      3030.0,
-     2825.0
+     3950.0
     ],
     [
-     4280.0,
-     2825.0
+     4210.0,
+     3950.0
     ],
     [
-     4280.0,
-     5080.0
-    ],
-    [
-     5200.0,
-     5080.0
+     4210.0,
+     5160.0
     ],
     [
      5200.0,
-     7074.0
+     5160.0
+    ],
+    [
+     5200.0,
+     7000.0
     ],
     [
      0.0,
-     7074.0
+     7000.0
     ]
    ],
    "ceiling_height": 2450,
@@ -653,31 +669,39 @@
   },
   {
    "id": "R_hall",
-   "name": "Hall",
+   "name": "Hall (extended alongside the stair)",
    "polygon": [
     [
-     3983,
-     0
+     3983.0,
+     0.0
     ],
     [
-     5200,
-     0
+     5200.0,
+     0.0
     ],
     [
-     5200,
-     2735
+     5200.0,
+     2825.0
     ],
     [
-     3100,
-     2735
+     4280.0,
+     2825.0
     ],
     [
-     3100,
-     1435
+     4280.0,
+     3880.0
     ],
     [
-     3983,
-     1435
+     3100.0,
+     3880.0
+    ],
+    [
+     3100.0,
+     1435.0
+    ],
+    [
+     3983.0,
+     1435.0
     ]
    ],
    "ceiling_height": 2450,
@@ -733,7 +757,7 @@
   },
   {
    "id": "R_stair",
-   "name": "Stair (open side, under-stair cupboard removed)",
+   "name": "Stair (lower half open to the hall, trapkast under the upper half)",
    "polygon": [
     [
      4280,
@@ -757,7 +781,7 @@
   },
   {
    "id": "R_storage",
-   "name": "Storage (reduced by 500 towards the street)",
+   "name": "Side entrance / mudroom (storage, empty)",
    "polygon": [
     [
      -1993.0,
@@ -769,19 +793,19 @@
     ],
     [
      -371.0,
-     7057.0
+     7923.0
     ],
     [
-     -2754.4,
-     7057.0
+     -2898.0,
+     7923.0
     ]
    ],
    "ceiling_height": 2350,
-   "zone": null
+   "zone": "hall"
   },
   {
    "id": "R_kast",
-   "name": "Pantry alcove (insulated former shed, open to the kitchen)",
+   "name": "Old shed (insulated)",
    "polygon": [
     [
      5405.0,
@@ -793,11 +817,27 @@
     ],
     [
      6160.0,
-     10820.0
+     11537.0
+    ],
+    [
+     4380.0,
+     11537.0
+    ],
+    [
+     4380.0,
+     11020.0
+    ],
+    [
+     4460.0,
+     11020.0
+    ],
+    [
+     4460.0,
+     10970.0
     ],
     [
      5405.0,
-     10820.0
+     10970.0
     ]
    ],
    "ceiling_height": 2120,
@@ -805,18 +845,10 @@
   },
   {
    "id": "R_kitchen",
-   "name": "Kitchen (extension: bay in front of the reduced storage + strip behind the 1985 rear wall)",
+   "name": "Kitchen (extension strip, counter on the 1985 rear-wall line)",
    "polygon": [
     [
-     -2773.8,
-     7174.0
-    ],
-    [
-     -371.0,
-     7174.0
-    ],
-    [
-     -371.0,
+     650.0,
      8650.0
     ],
     [
@@ -825,14 +857,18 @@
     ],
     [
      5405.0,
+     10970.0
+    ],
+    [
+     4460.0,
+     10970.0
+    ],
+    [
+     4460.0,
      10820.0
     ],
     [
      650.0,
-     10820.0
-    ],
-    [
-     -3377.0,
      10820.0
     ]
    ],
@@ -840,36 +876,24 @@
    "zone": "kitchen"
   },
   {
-   "id": "R_kitchen_strip",
-   "name": "Kitchen side of the glass wall (strip in the house up to the 1985 rear wall)",
-   "polygon": [
-    [
-     0.0,
-     7174.0
-    ],
-    [
-     5200.0,
-     7174.0
-    ],
-    [
-     5200.0,
-     8400.0
-    ],
-    [
-     0.0,
-     8400.0
-    ]
-   ],
-   "ceiling_height": 2450.0,
-   "zone": "kitchen"
-  },
-  {
    "id": "R_dining",
-   "name": "Dining (rear-left bay)",
+   "name": "Dining (kitchen bay of the extension)",
    "polygon": [
     [
-     -3377.0,
-     10820.0
+     -2917.0,
+     8040.0
+    ],
+    [
+     -371.0,
+     8040.0
+    ],
+    [
+     -371.0,
+     8650.0
+    ],
+    [
+     650.0,
+     8650.0
     ],
     [
      650.0,
@@ -898,6 +922,30 @@
    ],
    "ceiling_height": 2350.0,
    "zone": "dining"
+  },
+  {
+   "id": "R_kitchen_strip",
+   "name": "Kitchen strip (open to the living room)",
+   "polygon": [
+    [
+     0.0,
+     7000.0
+    ],
+    [
+     5200.0,
+     7000.0
+    ],
+    [
+     5200.0,
+     8400.0
+    ],
+    [
+     0.0,
+     8400.0
+    ]
+   ],
+   "ceiling_height": 2450.0,
+   "zone": "kitchen"
   }
  ],
  "openings": [
@@ -1076,45 +1124,40 @@
    "leaf": "closed"
   },
   {
-   "id": "O_berging_kitchen_new",
-   "kind": "door",
+   "id": "O_strip_passage",
+   "kind": "opening",
    "center": [
-    -1062.5,
-    7115.5
+    -1902.5,
+    7981.5
    ],
    "length": 795.0,
    "depth": 157.0,
    "angle_rad": 0.0,
    "z0": 0,
-   "z1": 2300.0,
-   "swing": {
-    "into": "right",
-    "hinge": "end"
-   },
-   "leaf": "closed"
+   "z1": 2300.0
   },
   {
-   "id": "O_glass_l",
+   "id": "O_hall_glass",
    "kind": "window",
    "center": [
-    1067.5,
-    7124.0
+    3065.0,
+    3352.5
    ],
-   "length": 2135.0,
-   "depth": 140.0,
-   "angle_rad": 0.0,
+   "length": 1055.0,
+   "depth": 110.0,
+   "angle_rad": 1.5708,
    "z0": 0.0,
    "z1": 2400.0
   },
   {
-   "id": "O_glass_door",
+   "id": "O_hall_door",
    "kind": "door",
    "center": [
-    2600.0,
-    7124.0
+    3635.0,
+    3915.0
    ],
    "length": 930.0,
-   "depth": 140.0,
+   "depth": 110.0,
    "angle_rad": 0.0,
    "z0": 0,
    "z1": 2300.0,
@@ -1124,48 +1167,40 @@
    }
   },
   {
-   "id": "O_glass_r",
-   "kind": "window",
-   "center": [
-    4132.5,
-    7124.0
-   ],
-   "length": 2135.0,
-   "depth": 140.0,
-   "angle_rad": 0.0,
-   "z0": 0.0,
-   "z1": 2400.0
-  },
-  {
-   "id": "O_endwall_corner",
-   "kind": "opening",
-   "center": [
-    -185.5,
-    7787.0
-   ],
-   "length": 1226.0,
-   "depth": 411,
-   "angle_rad": 1.5708,
-   "z0": 0,
-   "z1": 2300.0
-  },
-  {
-   "id": "O_living_hall_new",
+   "id": "O_stair_kast_o3",
    "kind": "door",
    "center": [
-    3650.0,
-    2790.0
+    4245.0,
+    4635.0
    ],
-   "length": 880.0,
-   "depth": 110,
-   "angle_rad": 0.0,
-   "z0": 0,
-   "z1": 2300.0,
+   "length": 790.0,
+   "depth": 110.0,
+   "angle_rad": 1.5708,
+   "z0": 0.0,
+   "z1": 2100.0,
    "swing": {
-    "into": "right",
+    "into": "left",
     "hinge": "end"
    },
-   "leaf": "glass"
+   "leaf": "closed"
+  },
+  {
+   "id": "O_strip_door",
+   "kind": "door",
+   "center": [
+    -1902.5,
+    8640.0
+   ],
+   "length": 805.0,
+   "depth": 60.0,
+   "angle_rad": 0.0,
+   "z0": 0,
+   "z1": 2350.0,
+   "swing": {
+    "into": "left",
+    "hinge": "start"
+   },
+   "leaf": "cabinet"
   }
  ],
  "fixtures": [
@@ -1870,66 +1905,162 @@
    "feature_offsets": []
   },
   {
-   "id": "K_tall_col",
+   "id": "K_counter",
+   "type": "kitchen_counter_through_wall",
+   "name": "Custom counter built through the 1985 rear wall (600 + wall + 400)",
+   "category": "kitchen",
+   "polygon": [
+    [
+     1590.0,
+     9250.0
+    ],
+    [
+     1590.0,
+     8000.0
+    ],
+    [
+     5190.0,
+     8000.0
+    ],
+    [
+     5190.0,
+     9250.0
+    ]
+   ],
+   "center": [
+    3390.0,
+    8625.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 3600.0,
+   "d": 1250.0,
+   "z0": 0,
+   "h": 900,
+   "features": {
+    "sink": [
+     4700.0,
+     8625.0
+    ],
+    "dishwasher": [
+     4100.0,
+     8625.0
+    ],
+    "hob": [
+     3500.0,
+     8625.0
+    ]
+   },
+   "feature_offsets": [
+    {
+     "role": "sink",
+     "offset": 490.0
+    },
+    {
+     "role": "dishwasher",
+     "offset": 1090.0
+    },
+    {
+     "role": "hob",
+     "offset": 1690.0
+    }
+   ]
+  },
+  {
+   "id": "K_slats",
+   "type": "slat_screen",
+   "name": "Slatted screen (vertical fins) standing on a counter",
+   "category": "living",
+   "polygon": [
+    [
+     3235.0,
+     8600.0
+    ],
+    [
+     3235.0,
+     8450.0
+    ],
+    [
+     4825.0,
+     8450.0
+    ],
+    [
+     4825.0,
+     8600.0
+    ]
+   ],
+   "center": [
+    4030.0,
+    8525.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 1590.0,
+   "d": 150.0,
+   "z0": 900,
+   "h": 1400.0,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "K_tall",
    "type": "kitchen_run_tall",
    "name": "Tall kitchen units (oven/fridge columns)",
    "category": "kitchen",
    "polygon": [
     [
-     -2538.2,
-     9541.6
+     5540.0,
+     9260.0
     ],
     [
-     -3149.8,
-     9440.0
+     6160.0,
+     9260.0
     ],
     [
-     -2756.6,
-     7072.4
+     6160.0,
+     11060.0
     ],
     [
-     -2145.0,
-     7174.0
+     5540.0,
+     11060.0
     ]
    ],
    "center": [
-    -2647.4,
-    8307.0
+    5850.0,
+    10160.0
    ],
-   "rotation_deg": 99.43,
-   "w": 2400.0,
-   "d": 620,
+   "rotation_deg": 270.0,
+   "w": 1800.0,
+   "d": 620.0,
    "z0": 0,
-   "h": 2200,
+   "h": 2000.0,
    "features": {
-    "freezer": [
-     -2499.9,
-     7419.2
-    ],
     "oven": [
-     -2598.2,
-     8011.1
+     5850.0,
+     10760.0
     ],
     "oven_compact": [
-     -2598.2,
-     8011.1
+     5850.0,
+     10760.0
+    ],
+    "freezer": [
+     5850.0,
+     10160.0
     ],
     "fridge": [
-     -2696.6,
-     8602.9
+     5850.0,
+     9560.0
     ]
    },
    "feature_offsets": [
     {
-     "role": "freezer",
+     "role": "oven",
      "offset": 300.0
     },
     {
-     "role": "oven",
-     "offset": 900.0
+     "role": "oven_compact",
+     "offset": 300.0
     },
     {
-     "role": "oven_compact",
+     "role": "freezer",
      "offset": 900.0
     },
     {
@@ -1939,168 +2070,282 @@
    ]
   },
   {
-   "id": "K_island",
-   "type": "kitchen_island",
-   "name": "Kitchen island",
+   "id": "K_coffee",
+   "type": "kitchen_run",
+   "name": "Coffee / appliance niche",
    "category": "kitchen",
    "polygon": [
     [
-     -1150.0,
-     9600.0
+     5510.0,
+     11077.0
     ],
     [
-     -1150.0,
-     8700.0
+     5510.0,
+     11527.0
     ],
     [
-     2450.0,
-     8700.0
+     4470.0,
+     11527.0
     ],
     [
-     2450.0,
-     9600.0
+     4470.0,
+     11077.0
     ]
    ],
    "center": [
-    650.0,
-    9150.0
+    4990.0,
+    11302.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 1040.0,
+   "d": 450.0,
+   "z0": 0,
+   "h": 900.0,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "K_stool_1",
+   "type": "bar_stool",
+   "name": "Bar stool",
+   "category": "dining",
+   "polygon": [
+    [
+     2040.0,
+     7590.0
+    ],
+    [
+     2040.0,
+     7990.0
+    ],
+    [
+     1640.0,
+     7990.0
+    ],
+    [
+     1640.0,
+     7590.0
+    ]
+   ],
+   "center": [
+    1840.0,
+    7790.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 400,
+   "d": 400,
+   "z0": 0,
+   "h": 750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "K_stool_2",
+   "type": "bar_stool",
+   "name": "Bar stool",
+   "category": "dining",
+   "polygon": [
+    [
+     2540.0,
+     7590.0
+    ],
+    [
+     2540.0,
+     7990.0
+    ],
+    [
+     2140.0,
+     7990.0
+    ],
+    [
+     2140.0,
+     7590.0
+    ]
+   ],
+   "center": [
+    2340.0,
+    7790.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 400,
+   "d": 400,
+   "z0": 0,
+   "h": 750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "C_strip_w",
+   "type": "wardrobe",
+   "name": "Wardrobe (PAX 100x58x201)",
+   "category": "storage",
+   "polygon": [
+    [
+     -2909.0,
+     8650.0
+    ],
+    [
+     -2909.0,
+     8050.0
+    ],
+    [
+     -2305.0,
+     8050.0
+    ],
+    [
+     -2305.0,
+     8650.0
+    ]
+   ],
+   "center": [
+    -2607.0,
+    8350.0
    ],
    "rotation_deg": 180.0,
-   "w": 3600.0,
-   "d": 900.0,
+   "w": 604.0,
+   "d": 600,
    "z0": 0,
-   "h": 900,
-   "features": {
-    "hob": [
-     1150.0,
-     9150.0
-    ],
-    "sink": [
-     -150.0,
-     9150.0
-    ],
-    "dishwasher": [
-     -800.0,
-     9150.0
-    ]
-   },
-   "feature_offsets": [
-    {
-     "role": "hob",
-     "offset": 1300.0
-    },
-    {
-     "role": "sink",
-     "offset": 2600.0
-    },
-    {
-     "role": "dishwasher",
-     "offset": 3250.0
-    }
-   ]
-  },
-  {
-   "id": "P_cab_tall",
-   "type": "kitchen_run_tall",
-   "name": "Tall kitchen units (oven/fridge columns)",
-   "category": "kitchen",
-   "polygon": [
-    [
-     5530.0,
-     8820.0
-    ],
-    [
-     6150.0,
-     8820.0
-    ],
-    [
-     6150.0,
-     9420.0
-    ],
-    [
-     5530.0,
-     9420.0
-    ]
-   ],
-   "center": [
-    5840.0,
-    9120.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 600.0,
-   "d": 620,
-   "z0": 0,
-   "h": 2000.0,
+   "h": 2350.0,
    "features": {},
    "feature_offsets": []
   },
   {
-   "id": "P_cab_niche",
-   "type": "kitchen_run",
-   "name": "Kitchen base run (worktop)",
-   "category": "kitchen",
+   "id": "C_strip_e",
+   "type": "wardrobe",
+   "name": "Wardrobe (PAX 100x58x201)",
+   "category": "storage",
    "polygon": [
     [
-     5530.0,
-     9420.0
+     -1500.0,
+     8650.0
     ],
     [
-     6150.0,
-     9420.0
+     -1500.0,
+     8050.0
     ],
     [
-     6150.0,
-     10620.0
+     -381.0,
+     8050.0
     ],
     [
-     5530.0,
-     10620.0
+     -381.0,
+     8650.0
     ]
    ],
    "center": [
-    5840.0,
-    10020.0
+    -940.5,
+    8350.0
    ],
-   "rotation_deg": 270.0,
-   "w": 1200.0,
-   "d": 620,
+   "rotation_deg": 180.0,
+   "w": 1119.0,
+   "d": 600,
    "z0": 0,
-   "h": 900,
+   "h": 2350.0,
    "features": {},
    "feature_offsets": []
   },
   {
-   "id": "P_cab_wall",
-   "type": "wall_cabinets",
-   "name": "Kitchen wall cabinets",
-   "category": "kitchen",
+   "id": "L_tv",
+   "type": "tv_unit",
+   "name": "TV / media unit",
+   "category": "living",
    "polygon": [
     [
-     5780.0,
-     9420.0
+     2600.0,
+     1160.0
     ],
     [
-     6150.0,
-     9420.0
+     3020.0,
+     1160.0
     ],
     [
-     6150.0,
-     10620.0
+     3020.0,
+     2960.0
     ],
     [
-     5780.0,
-     10620.0
+     2600.0,
+     2960.0
     ]
    ],
    "center": [
-    5965.0,
-    10020.0
+    2810.0,
+    2060.0
    ],
    "rotation_deg": 270.0,
-   "w": 1200.0,
-   "d": 370,
-   "z0": 1450,
-   "h": 550.0,
+   "w": 1800,
+   "d": 420,
+   "z0": 0,
+   "h": 500,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "S_desk",
+   "type": "desk_160x80",
+   "name": "Desk 160x80 (top only; place a chair as a separate item)",
+   "category": "study",
+   "polygon": [
+    [
+     4390.0,
+     5290.0
+    ],
+    [
+     5190.0,
+     5290.0
+    ],
+    [
+     5190.0,
+     6890.0
+    ],
+    [
+     4390.0,
+     6890.0
+    ]
+   ],
+   "center": [
+    4790.0,
+    6090.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 1600.0,
+   "d": 800,
+   "z0": 0,
+   "h": 750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "S_chair",
+   "type": "dining_chair",
+   "name": "Dining chair",
+   "category": "dining",
+   "polygon": [
+    [
+     4380.0,
+     6315.0
+    ],
+    [
+     3880.0,
+     6315.0
+    ],
+    [
+     3880.0,
+     5865.0
+    ],
+    [
+     4380.0,
+     5865.0
+    ]
+   ],
+   "center": [
+    4130.0,
+    6090.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 450,
+   "d": 500,
+   "z0": 0,
+   "h": 900,
    "features": {},
    "feature_offsets": []
   },
@@ -2111,101 +2356,31 @@
    "category": "dining",
    "polygon": [
     [
-     -1933.5,
-     13361.6
+     -1829.9,
+     13406.0
     ],
     [
-     -2821.4,
-     13214.1
+     -2717.8,
+     13258.6
     ],
     [
-     -2526.5,
-     11438.4
+     -2390.1,
+     11285.6
     ],
     [
-     -1638.6,
-     11585.9
+     -1502.2,
+     11433.0
     ]
    ],
    "center": [
-    -2230.0,
-    12400.0
+    -2110.0,
+    12345.8
    ],
    "rotation_deg": 99.43,
-   "w": 1800,
+   "w": 2000.0,
    "d": 900,
    "z0": 0,
    "h": 750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "S_desk",
-   "type": "desk",
-   "name": "Desk (chair zone in front)",
-   "category": "study",
-   "polygon": [
-    [
-     4490.0,
-     5600.0
-    ],
-    [
-     5190.0,
-     5600.0
-    ],
-    [
-     5190.0,
-     7000.0
-    ],
-    [
-     4490.0,
-     7000.0
-    ]
-   ],
-   "center": [
-    4840.0,
-    6300.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 1400,
-   "d": 700,
-   "z0": 0,
-   "h": 750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "S_desk_chair",
-   "type": "desk_chair",
-   "name": "Desk chair (swivel, on castors)",
-   "category": "study",
-   "polygon": [
-    [
-     4470.0,
-     6600.0
-    ],
-    [
-     3870.0,
-     6600.0
-    ],
-    [
-     3870.0,
-     6000.0
-    ],
-    [
-     4470.0,
-     6000.0
-    ]
-   ],
-   "center": [
-    4170.0,
-    6300.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 600,
-   "d": 600,
-   "z0": 0,
-   "h": 1000,
    "features": {},
    "feature_offsets": []
   },
@@ -2216,27 +2391,27 @@
    "category": "living",
    "polygon": [
     [
-     -2005.0,
-     12675.0
+     -1933.1,
+     12653.9
     ],
     [
-     -2455.0,
-     12675.0
+     -2377.0,
+     12580.2
     ],
     [
-     -2455.0,
-     12125.0
+     -2286.9,
+     12037.7
     ],
     [
-     -2005.0,
-     12125.0
+     -1843.0,
+     12111.4
     ]
    ],
    "center": [
-    -2230.0,
-    12400.0
+    -2110.0,
+    12345.8
    ],
-   "rotation_deg": 90.0,
+   "rotation_deg": 99.43,
    "w": 550.0,
    "d": 450,
    "z0": 1820,
@@ -2246,37 +2421,72 @@
    "style_tag": "accent_primary"
   },
   {
-   "id": "V_pendant_island",
+   "id": "V_pendant_peninsula",
    "type": "pendant_light",
    "name": "Pendant light (ceiling-hung)",
    "category": "living",
    "polygon": [
     [
-     100.0,
-     9375.0
+     1650.0,
+     9120.0
     ],
     [
-     100.0,
-     8925.0
+     1650.0,
+     8800.0
     ],
     [
-     1200.0,
-     8925.0
+     2550.0,
+     8800.0
     ],
     [
-     1200.0,
-     9375.0
+     2550.0,
+     9120.0
     ]
    ],
    "center": [
-    650.0,
-    9150.0
+    2100.0,
+    8960.0
    ],
    "rotation_deg": 180.0,
-   "w": 1100.0,
-   "d": 450,
+   "w": 900.0,
+   "d": 320.0,
    "z0": 1820,
    "h": 240,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "V_plant_bay",
+   "type": "plant",
+   "name": "Indoor potted plant",
+   "category": "living",
+   "polygon": [
+    [
+     -150.0,
+     12875.0
+    ],
+    [
+     -150.0,
+     13325.0
+    ],
+    [
+     -650.0,
+     13325.0
+    ],
+    [
+     -650.0,
+     12875.0
+    ]
+   ],
+   "center": [
+    -400.0,
+    13100.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 500.0,
+   "d": 450,
+   "z0": 0,
+   "h": 1450,
    "features": {},
    "feature_offsets": []
   },
@@ -2287,31 +2497,66 @@
    "category": "people",
    "polygon": [
     [
-     1400.0,
-     9900.0
+     3250.0,
+     9400.0
     ],
     [
-     1400.0,
-     10200.0
+     3250.0,
+     9700.0
     ],
     [
-     900.0,
-     10200.0
+     2750.0,
+     9700.0
     ],
     [
-     900.0,
-     9900.0
+     2750.0,
+     9400.0
     ]
    ],
    "center": [
-    1150.0,
-    10050.0
+    3000.0,
+    9550.0
    ],
    "rotation_deg": 0.0,
    "w": 500,
    "d": 300,
    "z0": 0,
    "h": 1750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "H_child",
+   "type": "person_child",
+   "name": "Child, standing (scale figure, 1.20 m)",
+   "category": "people",
+   "polygon": [
+    [
+     3410.0,
+     4770.0
+    ],
+    [
+     3190.0,
+     4770.0
+    ],
+    [
+     3190.0,
+     4430.0
+    ],
+    [
+     3410.0,
+     4430.0
+    ]
+   ],
+   "center": [
+    3300.0,
+    4600.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 340,
+   "d": 220,
+   "z0": 0,
+   "h": 1200,
    "features": {},
    "feature_offsets": []
   },
@@ -2323,24 +2568,24 @@
    "polygon": [
     [
      -1100.0,
-     11750.0
+     11850.0
     ],
     [
      -800.0,
-     11750.0
+     11850.0
     ],
     [
      -800.0,
-     12250.0
+     12350.0
     ],
     [
      -1100.0,
-     12250.0
+     12350.0
     ]
    ],
    "center": [
     -950.0,
-    12000.0
+    12100.0
    ],
    "rotation_deg": 270.0,
    "w": 500,
@@ -2358,146 +2603,41 @@
    "polygon": [
     [
      10.0,
-     3100.0
+     900.0
     ],
     [
      10.0,
-     6100.0
+     3900.0
     ],
     [
-     2010.0,
-     6100.0
+     1910.0,
+     3900.0
     ],
     [
-     2010.0,
-     5150.0
-    ],
-    [
-     960.0,
-     5150.0
+     1910.0,
+     2950.0
     ],
     [
      960.0,
-     3100.0
+     2950.0
+    ],
+    [
+     960.0,
+     900.0
     ]
    ],
    "center": [
-    1010.0,
-    4600.0
+    960.0,
+    2400.0
    ],
    "rotation_deg": 90.0,
    "w": 3000.0,
-   "d": 2000.0,
+   "d": 1900.0,
    "z0": 0,
    "h": 800,
    "features": {},
    "feature_offsets": [],
    "l_leg": 950
-  },
-  {
-   "id": "L_tv",
-   "type": "tv_unit",
-   "name": "TV / media unit",
-   "category": "living",
-   "polygon": [
-    [
-     4770.0,
-     3700.0
-    ],
-    [
-     5190.0,
-     3700.0
-    ],
-    [
-     5190.0,
-     5500.0
-    ],
-    [
-     4770.0,
-     5500.0
-    ]
-   ],
-   "center": [
-    4980.0,
-    4600.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 1800,
-   "d": 420,
-   "z0": 0,
-   "h": 500,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "L_coffee",
-   "type": "coffee_table",
-   "name": "Coffee table",
-   "category": "living",
-   "polygon": [
-    [
-     2000.0,
-     4900.0
-    ],
-    [
-     1400.0,
-     4900.0
-    ],
-    [
-     1400.0,
-     3700.0
-    ],
-    [
-     2000.0,
-     3700.0
-    ]
-   ],
-   "center": [
-    1700.0,
-    4300.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 1200,
-   "d": 600,
-   "z0": 0,
-   "h": 420,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "L_rug",
-   "type": "rug",
-   "name": "Rug",
-   "category": "living",
-   "polygon": [
-    [
-     2950.0,
-     2850.0
-    ],
-    [
-     2950.0,
-     6350.0
-    ],
-    [
-     450.0,
-     6350.0
-    ],
-    [
-     450.0,
-     2850.0
-    ]
-   ],
-   "center": [
-    1700.0,
-    4600.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 2500.0,
-   "d": 3500.0,
-   "z0": 0,
-   "h": 5,
-   "features": {},
-   "feature_offsets": []
   },
   {
    "id": "L_bench",
@@ -2535,37 +2675,37 @@
    "feature_offsets": []
   },
   {
-   "id": "L_lamp",
-   "type": "floor_lamp",
-   "name": "Floor lamp",
+   "id": "L_rug",
+   "type": "rug_round",
+   "name": "Round rug",
    "category": "living",
    "polygon": [
     [
-     500.0,
-     2600.0
+     2550.0,
+     1150.0
     ],
     [
-     500.0,
-     3000.0
+     2550.0,
+     2750.0
     ],
     [
-     100.0,
-     3000.0
+     950.0,
+     2750.0
     ],
     [
-     100.0,
-     2600.0
+     950.0,
+     1150.0
     ]
    ],
    "center": [
-    300.0,
-    2800.0
+    1750.0,
+    1950.0
    ],
    "rotation_deg": 0.0,
-   "w": 400,
-   "d": 400,
+   "w": 1600.0,
+   "d": 1600.0,
    "z0": 0,
-   "h": 1650,
+   "h": 5,
    "features": {},
    "feature_offsets": []
   },
@@ -2576,66 +2716,31 @@
    "category": "people",
    "polygon": [
     [
-     2713.8,
-     3655.4
+     2650.0,
+     4450.0
     ],
     [
-     2816.4,
-     3373.5
+     2650.0,
+     4750.0
     ],
     [
-     3286.2,
-     3544.6
+     2150.0,
+     4750.0
     ],
     [
-     3183.6,
-     3826.5
+     2150.0,
+     4450.0
     ]
    ],
    "center": [
-    3000.0,
-    3600.0
+    2400.0,
+    4600.0
    ],
-   "rotation_deg": 200.0,
+   "rotation_deg": 0.0,
    "w": 500,
    "d": 300,
    "z0": 0,
    "h": 1750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "H_child",
-   "type": "person_child",
-   "name": "Child, standing (scale figure, 1.20 m)",
-   "category": "people",
-   "polygon": [
-    [
-     1370.0,
-     790.0
-    ],
-    [
-     1370.0,
-     1010.0
-    ],
-    [
-     1030.0,
-     1010.0
-    ],
-    [
-     1030.0,
-     790.0
-    ]
-   ],
-   "center": [
-    1200.0,
-    900.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 340,
-   "d": 220,
-   "z0": 0,
-   "h": 1200,
    "features": {},
    "feature_offsets": []
   }
@@ -2645,6 +2750,37 @@
   "first_floor_finish": 2700
  },
  "removed_walls": [
+  {
+   "id": "W_entree",
+   "polygon": [
+    [
+     3030.0,
+     1150.0
+    ],
+    [
+     3030.0,
+     2825.0
+    ],
+    [
+     4200.0,
+     2825.0
+    ],
+    [
+     4200.0,
+     2755.0
+    ],
+    [
+     3100.0,
+     2755.0
+    ],
+    [
+     3100.0,
+     1150.0
+    ]
+   ],
+   "height": 2450,
+   "type": "partition"
+  },
   {
    "id": "W_stair",
    "polygon": [
@@ -2700,6 +2836,29 @@
    "type": "partition"
   },
   {
+   "id": "X_dining_kast",
+   "polygon": [
+    [
+     5180.0,
+     10820.0
+    ],
+    [
+     4260.0,
+     10820.0
+    ],
+    [
+     4260.0,
+     10970.0
+    ],
+    [
+     5180.0,
+     10970.0
+    ]
+   ],
+   "height": 2600,
+   "type": "partition"
+  },
+  {
    "id": "X_right",
    "polygon": [
     [
@@ -2724,18 +2883,18 @@
   }
  ],
  "variant": {
-  "name": "optie_1_living",
-  "title": "Option I with the living room turned 90\u00b0: L-sofa on the end wall, TV under the open stair, window bench",
+  "name": "optie_3_living",
+  "title": "Owner sketch option III \u2014 living room turned: L-sofa on the end wall facing the TV, window bench",
   "status": "draft",
   "camera": {
    "location": [
-    3700.0,
-    5500.0,
+    900.0,
+    4600.0,
     1600.0
    ],
    "target": [
-    -1200.0,
-    12300.0,
+    4600.0,
+    9800.0,
     1100.0
    ],
    "lens": 18.0
@@ -2743,26 +2902,26 @@
   "cameras": {
    "living_to_kitchen": {
     "location": [
-     2600.0,
+     1000.0,
      4600.0,
      1550.0
     ],
     "target": [
-     2300.0,
-     11000.0,
+     3600.0,
+     9600.0,
      1050.0
     ],
-    "lens": 22.0
+    "lens": 20.0
    },
    "kitchen_to_dining": {
     "location": [
-     1700.0,
+     1500.0,
      9950.0,
      1550.0
     ],
     "target": [
      -2100.0,
-     12100.0,
+     12200.0,
      1000.0
     ],
     "lens": 21.0
@@ -2774,29 +2933,29 @@
      1550.0
     ],
     "target": [
-     1600.0,
-     6800.0,
+     2000.0,
+     7800.0,
      1050.0
     ],
     "lens": 20.0
    },
    "living_front": {
     "location": [
-     3700.0,
-     6200.0,
+     3500.0,
+     5400.0,
      1550.0
     ],
     "target": [
      1100.0,
-     1500.0,
+     1200.0,
      950.0
     ],
     "lens": 20.0
    },
    "backroom_to_street": {
     "location": [
-     2600.0,
-     7500.0,
+     700.0,
+     8100.0,
      1550.0
     ],
     "target": [
@@ -2808,12 +2967,12 @@
    },
    "front_to_garden": {
     "location": [
-     2300.0,
-     1700.0,
+     1100.0,
+     1200.0,
      1550.0
     ],
     "target": [
-     2500.0,
+     1500.0,
      11800.0,
      1150.0
     ],
@@ -2834,16 +2993,16 @@
    },
    "stairs_side": {
     "location": [
-     2600.0,
-     3950.0,
+     700.0,
+     4600.0,
      1550.0
     ],
     "target": [
      4740.0,
-     3950.0,
-     1250.0
+     4300.0,
+     1300.0
     ],
-    "lens": 20.0
+    "lens": 22.0
    },
    "dining_wide": {
     "location": [
@@ -2852,11 +3011,11 @@
      1550.0
     ],
     "target": [
-     -4144.0,
-     9977.0,
+     -4437.0,
+     10318.0,
      1050.0
     ],
-    "lens": 17.0
+    "lens": 19.0
    },
    "hall_to_toilet": {
     "location": [
