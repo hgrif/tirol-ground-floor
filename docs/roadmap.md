@@ -12,7 +12,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 2 | Extension (1995) drawings → `plan.json` | ✅ done (v0.2) | `docs/knowledge/extension_documents.md`, `src/tirol/extension_drawing.py`; open items in `docs/validation_todo.md` |
 | 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I–III done, IV waiting | `model/variants/` (optie_1–3), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `model/derived/variants/` |
 | 4 | Structural engineer questions | ⬜ not started | — |
-| 5 | Style profile + furnishing + visualisation | 🟡 in progress (Phase 1 pipeline + Cycles/AI mood renders for optie_1–4 done; Phase 2 awaiting photos in `data/inspiratie/`) | `src/tirol/style/`, `model/styles/`, `scripts/blender/{materials,furniture}.py`, `docs/style_workflow.md`, `model/derived/variants/compare_warm_minimal_playful*.png` |
+| 5 | Style profile + furnishing + visualisation | ✅ Phase 1 & 2 done (`tirol_main` owner profile + real front/rear exteriors rendered across optie_1–4) | `src/tirol/style/`, `model/styles/tirol_main.json`, `data/inspiratie/`, `data/tuin/`, `docs/style_workflow.md`, `model/derived/variants/compare_tirol_main*.png` |
 | 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | 🟡 CAD pipeline ready (`tirol cad` / `tirol render-all`) | `docs/tools/cad.md`, `src/tirol/cad/`, `scripts/cad/build_freecad.py` |
 
 ## 0. Foundation — done
@@ -101,10 +101,21 @@ milling for underfloor heating; permit check for any footprint change.
     keeps the warm fill light; true-size rounded edges for procedural cushions. `scripts/fetch_assets.py` rebuilds the
     assets from `assets/furniture/manifest.json`. Before/after: `docs/figures/realistic_furniture/optie_3_before_after.jpg`.
     Gaps: Poly Haven has no modern sofa (sofas stay procedural), kitchen/wardrobes stay procedural (exact sizes).
-- Next (Phase 2):
-  - Drop 10–30 inspiration photos into `data/inspiratie/`, run `tirol style-palette data/inspiratie --name tirol_main`,
-    synthesize `model/styles/tirol_main.json`, incorporate any kept/new furniture pieces, confirm garden compass
-    orientation (`garden_azimuth_deg`), and regenerate the final comparative visualisations.
+- Done (Phase 2, 2026-12-04):
+  - Extracted pixel-verified CIE Lab palettes across all 6 Pinterest inspiration boards in `data/inspiratie/` (196 pins:
+    `tirol-keuken`, `tirol-woonkamer`, `tirol-hal`, `tirol-speelruimte`, `tirol-tuin`, `tirol-wc-beneden` + combined
+    `tirol_main`), added recursive multi-board & AVIF support in `src/tirol/style/extract.py`, and built curated
+    high-res reference collages (`data/converted/inspiratie/tirol_main/ref_{kitchen_dining,living_play}.png`).
+  - Added `exterior` context (`ExteriorContext` in `StyleProfile` + `style.schema.json`) wired to the actual site photos
+    in `data/tuin/` (`front.avif` street view, `back.avif` / `back_2.avif` wooded back garden): mounted as non-shadow-casting
+    photo backdrops in Layer-1 Blender styled renders (`scripts/blender/build_model.py`) and injected camera-specifically
+    into `prompt.txt` (`src/tirol/style/mood.py`).
+  - Created owner profile `model/styles/tirol_main.json` and rendered updated Layer-1 Cycles + conditioning passes +
+    Layer-2 AI mood renders for both rear (`living_to_kitchen`, real back garden) and front (`living_front`, real front
+    street) across `optie_1`–`optie_4` (`model/derived/variants/compare_tirol_main*.png`).
+- Next (Phase 2 polish, optional):
+  - Incorporate any kept/specific furniture pieces, confirm exact garden compass orientation (`garden_azimuth_deg`), and
+    render additional mood angles (`kitchen_to_dining`, `dining_to_living`) for the shortlisted option(s).
 
 ## 6. Hand-off — not started
 - Per chosen variant: dimensioned plan (PNG/PDF), DXF, optionally IFC (Bonsai/ifcopenshell), wall demolition/new-build plan,

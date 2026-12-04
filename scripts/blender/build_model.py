@@ -367,8 +367,62 @@ def _add_door_frame(o: dict, coll, frame_mat) -> None:
     _bar("head", 0.0, z1 - ft / 2, length, fd, ft)
 
 
-def _build_exterior_context(bounds, coll, mats: dict) -> None:
-    """Simple terrace, green garden lawn, and warm timber fence backdrop outside glazed facades."""
+def _add_photo_backdrop(
+    name: str,
+    corners: list[tuple[float, float, float]],
+    image_path: Path,
+    coll,
+    strength: float = 1.25,
+    u_repeat: float = 1.0,
+) -> bpy.types.Object:
+    """Create a UV-mapped photo backdrop quad visible through glazing without blocking sun or diffuse bounce."""
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    verts = [bm.verts.new(c) for c in corners]
+    face = bm.faces.new(verts)
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    uvs = [(0.0, 0.0), (u_repeat, 0.0), (u_repeat, 1.0), (0.0, 1.0)]
+    for loop, uv in zip(face.loops, uvs):
+        loop[uv_layer].uv = uv
+    bm.to_mesh(me)
+    bm.free()
+
+    mat = bpy.data.materials.new(f"mat_{name}")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    emit = nt.nodes.new("ShaderNodeEmission")
+    emit.inputs["Strength"].default_value = strength
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(str(image_path), check_existing=True)
+    tex.extension = "REPEAT" if u_repeat > 1.01 else "EXTEND"
+    nt.links.new(tex.outputs["Color"], emit.inputs["Color"])
+    nt.links.new(emit.outputs["Emission"], out.inputs["Surface"])
+
+    ob = bpy.data.objects.new(name, me)
+    coll.objects.link(ob)
+    me.materials.append(mat)
+    # Visible directly and through window glass / reflections, but never casts shadows or blocks sky diffuse light
+    ob.visible_shadow = False
+    ob.visible_diffuse = False
+    ob.visible_camera = True
+    ob.visible_glossy = True
+    ob.visible_transmission = True
+    return ob
+
+
+def _resolve_repo_path(rel: str | None) -> Path | None:
+    if not rel:
+        return None
+    p = Path(rel)
+    if not p.is_absolute():
+        p = ROOT / p
+    return p if p.exists() else None
+
+
+def _build_exterior_context(bounds, coll, mats: dict, style: dict | None = None) -> None:
+    """Terrace, lawn, and either real site photo backdrops (if configured in style.exterior) or simple hedges."""
     minx, miny, maxx, maxy = bounds
     # Garden terrace right behind extension (+y) + lush lawn beyond
     terrace_poly = [
@@ -387,23 +441,76 @@ def _build_exterior_context(bounds, coll, mats: dict) -> None:
     ]
     prism("Ext_lawn", lawn_poly, -0.14, -0.09, coll, mats["garden_green"])
 
-    # Soft garden hedge/fence backdrop at rear & left so eye-level glazing sees natural greenery
-    box(
-        "Ext_rear_hedge",
-        ((minx + maxx) / 2, maxy + 6.5, 1.15),
-        (maxx - minx + 12.0, 0.6, 2.3),
-        0.0,
-        coll,
-        mats["foliage"],
-    )
-    box(
-        "Ext_left_hedge",
-        (minx - 3.2, (miny + maxy) / 2 + 2.0, 1.1),
-        (0.6, maxy - miny + 10.0, 2.2),
-        0.0,
-        coll,
-        mats["foliage"],
-    )
+    ext_cfg = (style or {}).get("exterior") or {}
+    rear_img = _resolve_repo_path(ext_cfg.get("rear_view_backdrop"))
+    front_img = _resolve_repo_path(ext_cfg.get("front_view_backdrop"))
+
+    if rear_img is not None:
+        # Place real rear garden photo outside the rear glazing (+y) and angled left wing (-x)
+        y_rear = maxy + 5.0
+        _add_photo_backdrop(
+            "Ext_rear_garden_photo",
+            [
+                (minx - 1.8, y_rear, -0.25),
+                (maxx + 2.0, y_rear, -0.25),
+                (maxx + 2.0, y_rear, 5.15),
+                (minx - 1.8, y_rear, 5.15),
+            ],
+            rear_img,
+            coll,
+            strength=1.25,
+            u_repeat=1.0,
+        )
+        # Left exterior garden wing so slanted left glazing also looks out onto lush trees
+        x_left = minx - 3.6
+        _add_photo_backdrop(
+            "Ext_left_garden_photo",
+            [
+                (x_left, maxy - 6.5, -0.25),
+                (x_left, y_rear, -0.25),
+                (x_left, y_rear, 5.15),
+                (x_left, maxy - 6.5, 5.15),
+            ],
+            rear_img,
+            coll,
+            strength=1.20,
+            u_repeat=1.0,
+        )
+    else:
+        # Soft garden hedge/fence backdrop at rear & left so eye-level glazing sees natural greenery
+        box(
+            "Ext_rear_hedge",
+            ((minx + maxx) / 2, maxy + 6.5, 1.15),
+            (maxx - minx + 12.0, 0.6, 2.3),
+            0.0,
+            coll,
+            mats["foliage"],
+        )
+        box(
+            "Ext_left_hedge",
+            (minx - 3.2, (miny + maxy) / 2 + 2.0, 1.1),
+            (0.6, maxy - miny + 10.0, 2.2),
+            0.0,
+            coll,
+            mats["foliage"],
+        )
+
+    if front_img is not None:
+        # Front street view (-y, viewed from inside living room looking toward -y so +x is on the left)
+        y_front = miny - 4.0
+        _add_photo_backdrop(
+            "Ext_front_street_photo",
+            [
+                (maxx + 0.5, y_front, -0.35),
+                (minx + 1.5, y_front, -0.35),
+                (minx + 1.5, y_front, 4.45),
+                (maxx + 0.5, y_front, 4.45),
+            ],
+            front_img,
+            coll,
+            strength=1.35,
+            u_repeat=1.0,
+        )
 
 
 def build(geo: dict, style: dict | None = None) -> dict:
@@ -580,7 +687,7 @@ def build(geo: dict, style: dict | None = None) -> dict:
     bounds = footprint_bounds(geo)
     if styled:
         cols["Exterior"] = collection("Exterior")
-        _build_exterior_context(bounds, cols["Exterior"], smats)
+        _build_exterior_context(bounds, cols["Exterior"], smats, style=style)
 
     report["bounds"] = bounds
     return report

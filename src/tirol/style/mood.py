@@ -8,14 +8,18 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+from tirol.plan import ROOT
 from tirol.style.model import StyleProfile
 
 DISCLAIMER = (
     "AI mood render = atmosphere & material inspiration only. "
     "All dimensions, clearances & structure come from model/plan.json and Blender."
 )
+
+REAR_FACING_CAMERAS = {"living_to_kitchen", "kitchen_to_dining", "eye_level", "living_to_garden"}
+FRONT_FACING_CAMERAS = {"living_front", "dining_to_living"}
 
 
 def _load_font(size: int):
@@ -89,12 +93,80 @@ def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str =
         lines.append("- Materials: " + "; ".join(mat_lines) + ".")
     if motifs_str:
         lines.append(f"- Recurring & playful motifs: {motifs_str}.")
+    ext = style.exterior
+    if ext is not None:
+        ext_lines: list[str] = []
+        if camera_name in REAR_FACING_CAMERAS and ext.rear_view_description:
+            ext_lines.append(
+                f"- Rear garden glazing view (+y, actual Tirol 104 back garden): {ext.rear_view_description}"
+            )
+        if camera_name in FRONT_FACING_CAMERAS and ext.front_view_description:
+            ext_lines.append(
+                f"- Front facade window view (-y, actual Tirol 104 front street): {ext.front_view_description}"
+            )
+        if camera_name == "dining_to_living" and ext.rear_view_description:
+            ext_lines.append(f"- Side/rear glazing glimpse (actual Tirol 104 back garden): {ext.rear_view_description}")
+        if ext_lines:
+            lines.append("")
+            lines.append("ACTUAL SITE EXTERIOR THROUGH WINDOWS (match the attached Tirol 104 site photos):")
+            lines.extend(ext_lines)
     lines.append(
         f"- Lighting: natural Utrecht daylight ({style.lighting.preset}) streaming through the rear garden glazing and overhead lichtstraat, balanced with warm {style.lighting.interior_kelvin}K architectural pendant and accent lighting."
     )
     if style.ai_prompt_negative:
         lines.append(f"- Avoid: {style.ai_prompt_negative}.")
     return "\n".join(lines).strip() + "\n"
+
+
+def camera_exterior_photos(style: StyleProfile, camera_name: str, root: Path = ROOT) -> list[Path]:
+    """Return existing site exterior photo paths relevant to `camera_name`."""
+    ext = style.exterior
+    if ext is None:
+        return []
+    rels: list[str] = []
+    if camera_name in REAR_FACING_CAMERAS:
+        rels.extend(ext.rear_view_photos)
+    if camera_name in FRONT_FACING_CAMERAS:
+        rels.extend(ext.front_view_photos)
+    if camera_name == "dining_to_living":
+        rels.extend(ext.rear_view_photos[:1])
+    out: list[Path] = []
+    for rel in rels:
+        p = Path(rel) if Path(rel).is_absolute() else (root / rel)
+        if p.exists() and p not in out:
+            out.append(p)
+    return out
+
+
+def compose_reference_collage(
+    image_paths: list[Path],
+    out_path: Path,
+    cols: int = 3,
+    tile_w: int = 480,
+    tile_h: int = 480,
+    title: str = "",
+) -> Path:
+    """Build a crisp high-res grid of curated inspiration pins for Layer-2 AI mood conditioning."""
+    if not image_paths:
+        raise ValueError("image_paths must be non-empty")
+    pad = 12
+    title_h = 40 if title else 0
+    rows = (len(image_paths) + cols - 1) // cols
+    canvas = Image.new("RGB", (pad + cols * (tile_w + pad), title_h + pad + rows * (tile_h + pad)), "#FAF9F6")
+    draw = ImageDraw.Draw(canvas)
+    if title:
+        draw.text((pad, 10), title, fill="#222222", font=_load_font(20))
+    for idx, p in enumerate(image_paths):
+        r, c = divmod(idx, cols)
+        x = pad + c * (tile_w + pad)
+        y = title_h + pad + r * (tile_h + pad)
+        with Image.open(p) as im:
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            fitted = ImageOps.fit(im, (tile_w, tile_h), method=Image.Resampling.LANCZOS)
+            canvas.paste(fitted, (x, y))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(out_path, optimize=True)
+    return out_path
 
 
 def compose_comparison_strip(

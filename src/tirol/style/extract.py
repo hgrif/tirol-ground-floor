@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"}
+IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".avif"}
 
 
 def _register_heif() -> None:
@@ -33,10 +33,14 @@ def _register_heif() -> None:
         pass
 
 
-def list_inspiration_images(image_dir: Path) -> list[Path]:
+def list_inspiration_images(image_dir: Path, recursive: bool = True) -> list[Path]:
     if not image_dir.is_dir():
         return []
-    return sorted(p for p in image_dir.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTS)
+    it = image_dir.rglob("*") if recursive else image_dir.iterdir()
+    return sorted(
+        (p for p in it if p.is_file() and p.suffix.lower() in IMAGE_EXTS and not p.name.startswith(".")),
+        key=lambda p: p.relative_to(image_dir).as_posix(),
+    )
 
 
 def _rgb_to_hex(rgb: tuple[int, int, int]) -> str:
@@ -126,6 +130,7 @@ def extract_palette(
     k_per_image: int = 5,
     out_converted: Path | None = None,
     out_figure: Path | None = None,
+    max_sheet_images: int = 80,
 ) -> dict:
     """Compute per-image and global Lab palettes from `image_dir`, plus a moodboard contact sheet PNG."""
     images = list_inspiration_images(image_dir)
@@ -143,7 +148,10 @@ def extract_palette(
     thumbs: list[tuple[str, Image.Image, list[dict]]] = []
 
     for img_path in images:
-        thumb_path = conv_dir / f"{img_path.stem}.jpg"
+        rel = img_path.relative_to(image_dir)
+        rel_key = rel.as_posix()
+        thumb_stem = "__".join(rel.with_suffix("").parts)
+        thumb_path = conv_dir / f"{thumb_stem}.jpg"
         rgb_arr, pil_im = _load_rgb_pixels(img_path, max_dim=400, thumb_out=thumb_path)
         lab_px = _sample_lab_pixels(rgb_arr, max_samples=6000)
         per_image_samples.append(lab_px)
@@ -165,7 +173,7 @@ def extract_palette(
             )
         per_image.append(
             {
-                "file": img_path.name,
+                "file": rel_key,
                 "swatches": swatches,
                 "mean_warmth_b": round(float(np.mean(lab_px[:, 2]) - 128.0), 2),
                 "mean_chroma": round(
@@ -174,7 +182,7 @@ def extract_palette(
                 ),
             }
         )
-        thumbs.append((img_path.stem, pil_im, swatches))
+        thumbs.append((rel.with_suffix("").as_posix(), pil_im, swatches))
 
     stacked = np.vstack(all_samples)
     g_centers, g_shares = _kmeans_lab(stacked, k_global)
@@ -204,7 +212,7 @@ def extract_palette(
         "name": name,
         "source_dir": str(image_dir),
         "image_count": len(images),
-        "images": [p.name for p in images],
+        "images": [p.relative_to(image_dir).as_posix() for p in images],
         "mean_warmth_b": round(float(np.mean(stacked[:, 2]) - 128.0), 2),
         "mean_chroma": round(
             float(np.mean(np.hypot(stacked[:, 1].astype(float) - 128.0, stacked[:, 2].astype(float) - 128.0))),
@@ -216,7 +224,11 @@ def extract_palette(
     }
 
     (conv_dir / "palette_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    _render_moodboard_sheet(thumbs, global_swatches, summary, fig_path)
+    sheet_thumbs = thumbs
+    if len(thumbs) > max_sheet_images:
+        sample_idx = np.linspace(0, len(thumbs) - 1, max_sheet_images, dtype=int)
+        sheet_thumbs = [thumbs[i] for i in sample_idx]
+    _render_moodboard_sheet(sheet_thumbs, global_swatches, summary, fig_path)
     return summary
 
 
@@ -227,6 +239,7 @@ def _render_moodboard_sheet(
     out_path: Path,
 ) -> None:
     n = len(thumbs)
+    total_n = int(summary.get("image_count", n))
     cols = min(5, max(1, n))
     rows = math.ceil(n / cols)
     fig_w = max(12.0, cols * 3.0)
@@ -235,8 +248,9 @@ def _render_moodboard_sheet(
     fig = plt.figure(figsize=(fig_w, fig_h), dpi=150, facecolor="#FAF9F6")
     gs = fig.add_gridspec(rows + 1, cols, height_ratios=[*([1.0] * rows), 0.95], hspace=0.35, wspace=0.14)
 
+    sample_note = f", showing {n} sampled" if n < total_n else ""
     fig.suptitle(
-        f"Tirol 104 — Pixel-extracted style palette ({summary['name']}, {n} images, "
+        f"Tirol 104 — Pixel-extracted style palette ({summary['name']}, {total_n} images{sample_note}, "
         f"warmth b*={summary['mean_warmth_b']:+.1f}, chroma={summary['mean_chroma']:.1f})",
         fontsize=12,
         fontweight="bold",
@@ -282,7 +296,7 @@ def _render_moodboard_sheet(
             Rectangle((i + 0.06, 0.44), 0.88, 0.72, facecolor=sw["hex"], edgecolor="#666666", linewidth=0.7)
         )
         pct = sw["pixel_share"] * 100.0
-        txt = f"{sw['hex']}\n{sw['role']}: {sw['name']}\n{pct:.1f}% ({sw['image_count']}/{n} imgs)"
+        txt = f"{sw['hex']}\n{sw['role']}: {sw['name']}\n{pct:.1f}% ({sw['image_count']}/{total_n} imgs)"
         ax_pal.text(i + 0.5, 0.37, txt, ha="center", va="top", fontsize=7.5, color="#222222")
 
     fig.savefig(out_path, bbox_inches="tight", facecolor=fig.get_facecolor())
