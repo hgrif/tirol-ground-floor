@@ -138,7 +138,10 @@ def blender_cmd(blender: str, job: Job, extra: list[str]) -> list[str]:
 
 
 ORBIT_ORDER = ["front_left", "front_right", "rear_right", "rear_left"]  # as build_model.py renders them
-EYE_ORDER = ["living_to_kitchen", "kitchen_to_dining", "dining_to_living", "living_front"]
+EYE_ORDER = [
+    "living_to_kitchen", "kitchen_to_dining", "dining_to_living", "living_front",
+    "backroom_to_street", "front_to_garden", "entrance_to_stairs", "stairs_side",
+]  # fmt: skip
 
 
 def overview_sources(renders: Path) -> list[Path]:
