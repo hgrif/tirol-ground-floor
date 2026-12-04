@@ -1,3 +1,4 @@
 {
-  "--only eye/backroom_to_street,eye/living_front --angles 0 --renders-subdir views/neutral": "57dbd4033e9c398c7c0f857709988cbc1ee15761c8909876db2822b3f67669f4"
+  "--only eye/backroom_to_street,eye/living_front --angles 0 --renders-subdir views/neutral": "57dbd4033e9c398c7c0f857709988cbc1ee15761c8909876db2822b3f67669f4",
+  "--only eye/living_front,eye/backroom_to_street,birdseye --angles 0 --renders-subdir views/neutral": "09fb4a804081f76cf9bd9b7cff6a637e51f64c6935d3def6d14e44c27829ef8c"
 }

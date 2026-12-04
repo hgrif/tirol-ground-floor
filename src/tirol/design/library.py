@@ -182,6 +182,20 @@ _ITEMS += [
 ]
 # fmt: on
 
+# --- appended for the living-room rework (owner 2026-12-04: "L couches fill the living room too much") -----------
+# fmt: off
+_ITEMS += [
+    _i("sofa_chaise_l", "Low sofa with chaise longue (one piece, L)", "living", 2600, 2000, 700,
+       clearance={"front": 450}, resizable=True, min_w=1600, max_w=3800, l_leg=950,
+       note="Same L footprint as sofa_l (main run = w with its back at local +y, return = d at local +x), but the "
+            "main run is a chaise longue: open free end (no arm), one long lounge cushion. Low, relaxed build: "
+            "seat ~400, back top ~700 (sofa_l: 420 / 800). Arm only at the return's free end."),
+    _i("ottoman", "Ottoman / pouf (movable, on glides)", "living", 700, 700, 420, soft=True, resizable=True,
+       min_w=450, max_w=1200,
+       note="Loose footrest / extra seat; soft = may stand in a sofa's front zone (it is moved, not walked around)."),
+]
+# fmt: on
+
 LIBRARY: dict[str, LibraryItem] = {it.key: it for it in _ITEMS}
 
 

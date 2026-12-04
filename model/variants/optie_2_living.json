@@ -1,10 +1,10 @@
 {
  "$schema": "variant.schema.json",
  "name": "optie_2_living",
- "title": "Owner sketch option II — living room turned: L-sofa on the end wall facing the TV, window bench",
+ "title": "Owner sketch option II — living room turned: low sofa with chaise longue on the end wall facing the TV, window bench",
  "status": "draft",
  "source_sketch": "data/schetsen/optie_2.jpg",
- "description": "Derived from optie_2 (walls, openings, hall, kitchen, dining, shed, TV position unchanged). Only the living sofa changes, after owner feedback 2026-12-04 ('living room always feels small; want a lot of couch for a family of 5'): the L-sofa leaves the 2.57 m front alcove under the window. Its 3000 main run goes against the end wall W_left facing the existing TV on the solid hall wall, and its return at the garden end closes off the living zone towards the open kitchen. A built-in window bench (2540 x 450) under the front window keeps the window fully clear and adds seats/toy storage; the alcove becomes play/reading floor. Seats 5-6 on the sofa + 2-3 on the bench.\n\nOriginal description: Owner sketch option II (intent only, no dimensions taken from the photo), updated with the owner's answers of 2026-12-03 and 2026-12-04. The 1985 rear wall W_rear_orig is kept with its two openings and the pier; the kitchen sits in the rear half of the house, the extension strip behind the wall holds the dining corner and opens into the insulated shed alcove. Living (street side) and kitchen are one open space: no glass wall between them (owner 2026-12-03). The hall is extended alongside the stair (x 3100-4200, y 2825-5160): the solid hall wall W_entree_o2 runs to y 3600 (with the old living-hall door closed into wall), followed by a 2-pane fixed glass wall G_hall (y 3600-5160) towards the living room and a glass door at its garden-side end into the kitchen; the under-stair cupboard has a closed door opening into the extended hall (owner 2026-12-04). Living: one L-shaped sofa (long leg along the end wall, shorter leg full width along the front street wall between W_left and W_wc_living), rug and a TV unit (no coffee table, owner 2026-12-03) tucked behind the solid hall wall W_entree_o2. Kitchen: a 3220 mm run along the party wall from the stair to the 1985 rear wall (tall fridge + stacked oven/compact-oven columns at the stair end, then an expanded 2020 mm dishwasher + sink + prep run with matching wall cabinets), a 3200 island through the pier perpendicular to the rear wall with the hob across the sink (2 bar stools on the end-wall side at the garden end), and an insulated kitchen alcove in the old shed (R_pantry_o2, only X_right removed, supported by a 200x200 corner pillar + steel beam, 120 mm internal wall insulation, X_dining_kast kept) housing the 600 mm tall freezer column (h 2000) + a 1200 mm coffee/appliance niche with low wall cabinets (h 550) under the 2.12 m ceiling. Dining: 8-seat table parallel to the slanted wall, central in the bay. The storage stays closed: the partition moves towards the garden so that the ceiling-height (2350 mm) 3-compartment cabinet wall on its kitchen/dining side lines up with the 1985 rear wall; a standard 900 closed interior door through the end wall W_left connects the kitchen side of the house to the storage.",
+ "description": "Living rework 2026-12-04 (owner: 'L couches fill the living room too much'): low sofa with a chaise longue on the end-wall side (sofa_chaise_l, 2600 x 2000, back ~700, open chaise end towards the window), wall-coloured fabric #DAD3C8, 1.24 m clear floor between chaise and window bench, rug turned across the room, two offset frames on the end wall.\n\nDerived from optie_2 (walls, openings, hall, kitchen, dining, shed, TV position unchanged). Only the living sofa changes, after owner feedback 2026-12-04 ('living room always feels small; want a lot of couch for a family of 5'): the L-sofa leaves the 2.57 m front alcove under the window. Its 3000 main run goes against the end wall W_left facing the existing TV on the solid hall wall, and its return at the garden end closes off the living zone towards the open kitchen. A built-in window bench (2540 x 450) under the front window keeps the window fully clear and adds seats/toy storage; the alcove becomes play/reading floor. Seats 5-6 on the sofa + 2-3 on the bench.\n\nOriginal description: Owner sketch option II (intent only, no dimensions taken from the photo), updated with the owner's answers of 2026-12-03 and 2026-12-04. The 1985 rear wall W_rear_orig is kept with its two openings and the pier; the kitchen sits in the rear half of the house, the extension strip behind the wall holds the dining corner and opens into the insulated shed alcove. Living (street side) and kitchen are one open space: no glass wall between them (owner 2026-12-03). The hall is extended alongside the stair (x 3100-4200, y 2825-5160): the solid hall wall W_entree_o2 runs to y 3600 (with the old living-hall door closed into wall), followed by a 2-pane fixed glass wall G_hall (y 3600-5160) towards the living room and a glass door at its garden-side end into the kitchen; the under-stair cupboard has a closed door opening into the extended hall (owner 2026-12-04). Living: one L-shaped sofa (long leg along the end wall, shorter leg full width along the front street wall between W_left and W_wc_living), rug and a TV unit (no coffee table, owner 2026-12-03) tucked behind the solid hall wall W_entree_o2. Kitchen: a 3220 mm run along the party wall from the stair to the 1985 rear wall (tall fridge + stacked oven/compact-oven columns at the stair end, then an expanded 2020 mm dishwasher + sink + prep run with matching wall cabinets), a 3200 island through the pier perpendicular to the rear wall with the hob across the sink (2 bar stools on the end-wall side at the garden end), and an insulated kitchen alcove in the old shed (R_pantry_o2, only X_right removed, supported by a 200x200 corner pillar + steel beam, 120 mm internal wall insulation, X_dining_kast kept) housing the 600 mm tall freezer column (h 2000) + a 1200 mm coffee/appliance niche with low wall cabinets (h 550) under the 2.12 m ceiling. Dining: 8-seat table parallel to the slanted wall, central in the bay. The storage stays closed: the partition moves towards the garden so that the ceiling-height (2350 mm) 3-compartment cabinet wall on its kitchen/dining side lines up with the 1985 rear wall; a standard 900 closed interior door through the end wall W_left connects the kitchen side of the house to the storage.",
  "assumptions": [
   "All positions computed from wall faces + library sizes; nothing scaled from photos.",
   "Sofa: library sofa_l, rotation 90 (main run back at world -x = end wall, return back at world +y = garden side), w = main run along y, d = return along x; 10 mm off W_left.",
@@ -717,16 +717,6 @@
    "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing beside the dining table"
   },
   {
-   "id": "L_sofa",
-   "type": "sofa_l",
-   "x": 1010.0,
-   "y": 2800.0,
-   "rotation": 90,
-   "w": 3000.0,
-   "d": 2000.0,
-   "note": "Main run (3000) with its back to the end wall W_left (x 10-960, y 1300-4300) facing the TV on W_entree_o2; return leg (2000) at the garden end (y 3350-4300, x 10-2010) with its back to the kitchen as a room divider. The 1020 mm gap between the return and the hall wall is the way into the living zone."
-  },
-  {
    "id": "L_bench",
    "type": "bench",
    "x": 1290.0,
@@ -737,22 +727,54 @@
    "note": "Built-in window bench with storage under the front window (x 20-2560, y 10-460, h 450; window sill 900): the whole window stays clear."
   },
   {
-   "id": "L_rug",
-   "type": "rug",
-   "x": 1625.0,
-   "y": 2400.0,
-   "rotation": 0,
-   "w": 1850,
-   "d": 3000,
-   "note": "Rug in front of the main run, x 700-2550, y 900-3900 (no coffee table, owner 2026-12-03)."
-  },
-  {
    "id": "H_child",
    "type": "person_child",
    "x": 1500,
    "y": 800,
    "rotation": 0,
    "note": "Scale figure (ignored by the checks). Child at the window bench."
+  },
+  {
+   "id": "L_sofa",
+   "type": "sofa_chaise_l",
+   "x": 1010.0,
+   "y": 3000.0,
+   "rotation": 90,
+   "w": 2600.0,
+   "d": 2000.0,
+   "color": "#DAD3C8",
+   "note": "Owner 2026-12-04: wall side = chaise longue (open end towards the window), low relaxed back (~700), fabric close to the wall colour. Garden-end back unchanged (y 4300); the chaise stops at y 1700 -> 1.24 m free floor to the window bench (was 0.84)."
+  },
+  {
+   "id": "L_rug",
+   "type": "rug",
+   "x": 1450.0,
+   "y": 2150.0,
+   "rotation": 0,
+   "w": 2000,
+   "d": 1600,
+   "note": "Rug turned across the room (2000 x 1600) and pushed towards the window: it runs under the chaise front and past its foot, so it does not trace the L."
+  },
+  {
+   "id": "L_art_1",
+   "type": "wall_art",
+   "x": 20,
+   "y": 3450,
+   "rotation": 90,
+   "w": 1200,
+   "h": 800,
+   "note": "End wall above the chaise: breaks the long wall + wall-coloured sofa; bottom edge ~350 above the 700 back"
+  },
+  {
+   "id": "L_art_2",
+   "type": "wall_art",
+   "x": 20,
+   "y": 2300,
+   "rotation": 90,
+   "w": 500,
+   "h": 650,
+   "color": "#B5654A",
+   "note": "Smaller, offset frame: asymmetric pair so the wall does not read as one block"
   }
  ],
  "camera": {

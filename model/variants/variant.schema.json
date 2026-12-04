@@ -247,6 +247,19 @@
      "default": null,
      "title": "Style Tag"
     },
+    "color": {
+     "anyOf": [
+      {
+       "pattern": "^#[0-9A-Fa-f]{6}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Color"
+    },
     "note": {
      "default": "",
      "title": "Note",

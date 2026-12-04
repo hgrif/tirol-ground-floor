@@ -76,6 +76,12 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
   wall facing the owner's TV on the solid hall wall (1.65 m viewing distance; ~2.0 m if wall-mounted), return at the garden end as a
   divider towards the open kitchen; built-in window bench 2540 x 450 under the front window. Both 0 errors, no living findings; 2D only.
   Before/after: `docs/figures/living_rotated/optie_2_3_before_after.png`. (An `optie_1_living` draft was dropped: owner wants II/III only.)
+  Rework 2026-12-04 (owner: "L couches fill the living room too much"): new library items `sofa_chaise_l` (L with an
+  open-ended chaise longue on the main run, low relaxed build: seat ~400, back ~700) and `ottoman` (movable, soft), and a
+  per-item finish `color` (hex) used by both Blender builders. Both variants: chaise on the end-wall side, wall-coloured
+  fabric #DAD3C8, two offset frames on the end wall, rug no longer traces the L. II: chaise stops 1.24 m from the window
+  bench (was 0.84). III: sofa shifted ~1.0 m towards the garden (1.84 m to the bench), round D2000 rug, 700x700 ottoman;
+  a 2 m shift would put the seats beyond the solid TV wall (ends y 2825, glass beyond) - only with the TV moved.
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
   stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.
