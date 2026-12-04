@@ -17,3 +17,6 @@ model/derived/variants/**/*.glb
 model/derived/variants/**/*.FCStd
 model/derived/variants/**/*.step
 model/derived/variants/**/*.ifc
+
+# local Blender user resources (MPFB add-on + MakeHuman asset pack), see scripts/make_people.py
+.tools/
