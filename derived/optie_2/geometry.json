@@ -370,30 +370,6 @@
    "status": "existing"
   },
   {
-   "id": "X_dining_kast",
-   "polygon": [
-    [
-     5180.0,
-     10820.0
-    ],
-    [
-     4260.0,
-     10820.0
-    ],
-    [
-     4260.0,
-     10970.0
-    ],
-    [
-     5180.0,
-     10970.0
-    ]
-   ],
-   "height": 2600,
-   "type": "partition",
-   "status": "existing"
-  },
-  {
    "id": "X_kast",
    "polygon": [
     [
@@ -565,35 +541,43 @@
    "id": "W_shed_insul",
    "polygon": [
     [
-     5380.0,
-     10940.0
-    ],
-    [
-     6280.0,
-     10940.0
-    ],
-    [
-     6280.0,
-     8627.0
-    ],
-    [
-     5400.0,
-     8627.0
-    ],
-    [
-     5400.0,
-     8747.0
-    ],
-    [
-     6160.0,
-     8747.0
-    ],
-    [
-     6160.0,
+     4260.0,
      10820.0
     ],
     [
-     5380.0,
+     4260.0,
+     11657.0
+    ],
+    [
+     6280.0,
+     11657.0
+    ],
+    [
+     6280.0,
+     8627.0
+    ],
+    [
+     5405.0,
+     8627.0
+    ],
+    [
+     5405.0,
+     8777.0
+    ],
+    [
+     6130.0,
+     8777.0
+    ],
+    [
+     6130.0,
+     11507.0
+    ],
+    [
+     4410.0,
+     11507.0
+    ],
+    [
+     4410.0,
      10820.0
     ]
    ],
@@ -841,6 +825,14 @@
     ],
     [
      5180.0,
+     11507.0
+    ],
+    [
+     4410.0,
+     11507.0
+    ],
+    [
+     4410.0,
      10820.0
     ],
     [
@@ -873,26 +865,42 @@
   },
   {
    "id": "R_pantry_o2",
-   "name": "Kitchen alcove (insulated old shed)",
+   "name": "Recessed cabinet wall (insulated old shed)",
    "polygon": [
     [
      5180.0,
      8650.0
     ],
     [
-     5400.0,
+     5405.0,
      8650.0
     ],
     [
-     5400.0,
-     8747.0
+     5405.0,
+     8777.0
     ],
     [
-     6160.0,
-     8747.0
+     6130.0,
+     8777.0
     ],
     [
-     6160.0,
+     6130.0,
+     11507.0
+    ],
+    [
+     5180.0,
+     11507.0
+    ],
+    [
+     5180.0,
+     11020.0
+    ],
+    [
+     5380.0,
+     11020.0
+    ],
+    [
+     5380.0,
      10820.0
     ],
     [
@@ -1997,121 +2005,6 @@
    "feature_offsets": []
   },
   {
-   "id": "K_shed_freezer",
-   "type": "kitchen_run_tall",
-   "name": "Tall kitchen units (oven/fridge columns)",
-   "category": "kitchen",
-   "polygon": [
-    [
-     5530.0,
-     8820.0
-    ],
-    [
-     6150.0,
-     8820.0
-    ],
-    [
-     6150.0,
-     9420.0
-    ],
-    [
-     5530.0,
-     9420.0
-    ]
-   ],
-   "center": [
-    5840.0,
-    9120.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 600.0,
-   "d": 620,
-   "z0": 0,
-   "h": 2000.0,
-   "features": {
-    "freezer": [
-     5840.0,
-     9120.0
-    ]
-   },
-   "feature_offsets": [
-    {
-     "role": "freezer",
-     "offset": 300.0
-    }
-   ]
-  },
-  {
-   "id": "K_shed_coffee",
-   "type": "kitchen_run",
-   "name": "Kitchen base run (worktop)",
-   "category": "kitchen",
-   "polygon": [
-    [
-     5530.0,
-     9420.0
-    ],
-    [
-     6150.0,
-     9420.0
-    ],
-    [
-     6150.0,
-     10620.0
-    ],
-    [
-     5530.0,
-     10620.0
-    ]
-   ],
-   "center": [
-    5840.0,
-    10020.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 1200.0,
-   "d": 620,
-   "z0": 0,
-   "h": 900,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "K_shed_wall_cab",
-   "type": "wall_cabinets",
-   "name": "Kitchen wall cabinets",
-   "category": "kitchen",
-   "polygon": [
-    [
-     5780.0,
-     9420.0
-    ],
-    [
-     6150.0,
-     9420.0
-    ],
-    [
-     6150.0,
-     10620.0
-    ],
-    [
-     5780.0,
-     10620.0
-    ]
-   ],
-   "center": [
-    5965.0,
-    10020.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 1200.0,
-   "d": 370,
-   "z0": 1450,
-   "h": 550.0,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
    "id": "K_island",
    "type": "kitchen_island",
    "name": "Kitchen island",
@@ -2580,12 +2473,12 @@
   {
    "id": "L_bench",
    "type": "bench",
-   "name": "Bench",
+   "name": "Low cabinet / window seat",
    "category": "dining",
    "polygon": [
     [
      20.0,
-     460.0
+     510.0
     ],
     [
      20.0,
@@ -2597,20 +2490,56 @@
     ],
     [
      2560.0,
-     460.0
+     510.0
     ]
    ],
    "center": [
     1290.0,
-    235.0
+    260.0
    ],
    "rotation_deg": 180.0,
    "w": 2540.0,
-   "d": 450.0,
+   "d": 500.0,
    "z0": 0,
    "h": 450,
    "features": {},
    "feature_offsets": []
+  },
+  {
+   "id": "L_play_mat",
+   "type": "rug",
+   "name": "Kids' play zone",
+   "category": "living",
+   "polygon": [
+    [
+     2390.0,
+     530.0
+    ],
+    [
+     2390.0,
+     1680.0
+    ],
+    [
+     190.0,
+     1680.0
+    ],
+    [
+     190.0,
+     530.0
+    ]
+   ],
+   "center": [
+    1290.0,
+    1105.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 2200.0,
+   "d": 1150.0,
+   "z0": 0,
+   "h": 5,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#C9D7C3"
   },
   {
    "id": "H_child",
@@ -2700,24 +2629,24 @@
    "polygon": [
     [
      2450.0,
-     1350.0
+     1700.0
     ],
     [
      2450.0,
-     2950.0
+     3300.0
     ],
     [
      450.0,
-     2950.0
+     3300.0
     ],
     [
      450.0,
-     1350.0
+     1700.0
     ]
    ],
    "center": [
     1450.0,
-    2150.0
+    2500.0
    ],
    "rotation_deg": 0.0,
    "w": 2000.0,
@@ -2832,6 +2761,86 @@
    "h": 1000,
    "features": {},
    "feature_offsets": []
+  },
+  {
+   "id": "K_shed_tall",
+   "type": "kitchen_run_tall",
+   "name": "Recessed tall cabinets (green)",
+   "category": "kitchen",
+   "polygon": [
+    [
+     5190.0,
+     8780.0
+    ],
+    [
+     5810.0,
+     8780.0
+    ],
+    [
+     5810.0,
+     10810.0
+    ],
+    [
+     5190.0,
+     10810.0
+    ]
+   ],
+   "center": [
+    5500.0,
+    9795.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 2030.0,
+   "d": 620,
+   "z0": 0,
+   "h": 1920.0,
+   "features": {
+    "freezer": [
+     5500.0,
+     10510.0
+    ]
+   },
+   "feature_offsets": [
+    {
+     "role": "freezer",
+     "offset": 300.0
+    }
+   ]
+  },
+  {
+   "id": "S_shed_cab_rear",
+   "type": "wardrobe",
+   "name": "Recessed cabinet (blue)",
+   "category": "storage",
+   "polygon": [
+    [
+     5170.0,
+     10820.0
+    ],
+    [
+     5170.0,
+     11420.0
+    ],
+    [
+     4420.0,
+     11420.0
+    ],
+    [
+     4420.0,
+     10820.0
+    ]
+   ],
+   "center": [
+    4795.0,
+    11120.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 750.0,
+   "d": 600.0,
+   "z0": 0,
+   "h": 1920.0,
+   "features": {},
+   "feature_offsets": []
   }
  ],
  "levels": {
@@ -2894,6 +2903,29 @@
    "type": "partition"
   },
   {
+   "id": "X_dining_kast",
+   "polygon": [
+    [
+     5180.0,
+     10820.0
+    ],
+    [
+     4260.0,
+     10820.0
+    ],
+    [
+     4260.0,
+     10970.0
+    ],
+    [
+     5180.0,
+     10970.0
+    ]
+   ],
+   "height": 2600,
+   "type": "partition"
+  },
+  {
    "id": "X_right",
    "polygon": [
     [
@@ -2919,7 +2951,7 @@
  ],
  "variant": {
   "name": "optie_2",
-  "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run, insulated shed kitchen alcove, extended hall, low chaise sofa facing a wall-mounted TV",
+  "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run, insulated shed with recessed cabinets, extended hall, low chaise sofa facing a wall-mounted TV, kids play zone at the window",
   "status": "owner_sketch",
   "camera": {
    "location": [
