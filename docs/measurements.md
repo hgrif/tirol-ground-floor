@@ -119,6 +119,8 @@ below `funda_indicative` for positions and is used where Funda has nothing.
    0.94 m, toilet sideways, door from the hall. Meterkast directly behind (≈0.355 m deep, door to hall). The block reaches
    1.435 m from the front wall in the hall. The 'thick wall' in the living room (41.7 cm × 1.15 m) is the pipe shaft plus the
    remainder of the 1985 's.k.' column (p16, manual p46). The real sizes are 12–19 cm larger than scaled from the 1985 drawing.
+   An overhead ceiling koof (`F_wc_ceiling_koof`) comes out from the back wall of the WC (estimated 400 mm deep, 300 mm down
+   from the 2.45 m ceiling; measure on site: M109, M110).
 5. **Ceiling heights.** 2.45 m (house) vs 2.35 m (extension) per Funda. Check for a level difference in the floor
    (relevant for underfloor heating screed thickness).
 6. **Load-bearing.** Assumed: party wall and end wall bear the floors. The pier in the 1985 rear wall and the
@@ -128,7 +130,7 @@ below `funda_indicative` for positions and is used where Funda has nothing.
 
 ## 6. Site measurements and open questions
 
-- **How to measure:** [`docs/measurement_plan.md`](measurement_plan.md) — 108 tape readings (M01…) in walking order over 6 zones,
+- **How to measure:** [`docs/measurement_plan.md`](measurement_plan.md) — 110 tape readings (M01…) in walking order over 6 zones,
   priorities A (geometry) / B (details), each with the model's current value, why it matters and tips (diagonals/triangulation
   for the slanted wall and kitchen facets, floor-level step, L-shaped cupboard leg, optional LiDAR cross-check).
   Printable A4 sheets: [`docs/measurement_sheets/measurement_sheets.pdf`](measurement_sheets/measurement_sheets.pdf).
