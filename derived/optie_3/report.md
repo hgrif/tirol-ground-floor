@@ -24,8 +24,8 @@
 
 ## Kitchen
 
-- **info**: kitchen programme complete: sink K_counter, hob K_counter, dishwasher K_counter, fridge K_tall, freezer K_tall, oven K_rear, oven_compact K_rear
-- **info**: work triangle OK: sink-hob 1200, hob-fridge 2217, fridge-sink 1237, sum 4654 mm `K_counter, K_tall`
+- **info**: kitchen programme complete: sink K_counter, hob K_counter, dishwasher K_counter, fridge K_shed_tall, freezer S_shed_cab_rear, oven K_shed_tall, oven_compact K_shed_tall
+- **info**: work triangle OK: sink-hob 1200, hob-fridge 2208, fridge-sink 1231, sum 4638 mm `K_counter, K_shed_tall`
 
 ## Sanitary
 
@@ -48,7 +48,7 @@
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_strip_passage (added) in possibly load-bearing (unknown) wall X_berging_kitchen_o3: lintel / structural engineer `O_strip_passage, X_berging_kitchen_o3`
 - **info**: K_counter (kitchen_counter_through_wall) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_counter (W_party, W_rear_orig); K_slats (W_rear_orig); K_tall (W_shed_pillar); K_rear (W_shed_pillar); C_strip_w (X_slant); C_strip_e (W_left); S_desk (W_party); L_lounge (X_rear_kitchen); L_bench (W_front, W_left); L_sofa (W_left) `I_wc_fontein, W_front, K_counter, W_party, W_rear_orig, K_slats, K_tall, W_shed_pillar, K_rear, C_strip_w, X_slant, C_strip_e, W_left, S_desk, L_lounge, X_rear_kitchen, L_bench, L_sofa`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_counter (W_party, W_rear_orig); K_slats (W_rear_orig); K_shed_tall (W_shed_pillar); C_strip_w (X_slant); C_strip_e (W_left); S_desk (W_party); L_lounge (X_rear_kitchen); L_bench (W_front, W_left); L_sofa (W_left) `I_wc_fontein, W_front, K_counter, W_party, W_rear_orig, K_slats, K_shed_tall, W_shed_pillar, C_strip_w, X_slant, C_strip_e, W_left, S_desk, L_lounge, X_rear_kitchen, L_bench, L_sofa`
 
 ## Floor build-up / headroom
 
@@ -59,10 +59,10 @@
 
 ## Metrics
 
-- Room area: 90.2 m2 (dining 23.1, hall 17.2, kitchen 20.3, living 26.1, stair 2.1, technical 0.3, wc 1.1)
+- Room area: 90.1 m2 (dining 23.1, hall 17.2, kitchen 20.2, living 26.1, stair 2.1, technical 0.3, wc 1.1)
 - Counts: items 26, walls_removed 5, walls_added 8, openings_removed 4, openings_added 4, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3600 mm
-- Work triangle: sink-hob 1200 mm, hob-fridge 2217 mm, fridge-sink 1237 mm, sum 4654 mm
+- Work triangle: sink-hob 1200 mm, hob-fridge 2208 mm, fridge-sink 1231 mm, sum 4638 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
