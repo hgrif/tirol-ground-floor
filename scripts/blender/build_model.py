@@ -901,12 +901,16 @@ def build(geo: dict, style: dict | None = None) -> dict:
                 rf_cut = prism(f"{rf['id']}_cut", rf["polygon"], 2.20, 2.75, cols["Openings"])
                 rf_cut.hide_render = True
                 bpy.context.view_layer.update()
+                cut_tops = []
                 for c_ob in ceilings_objs:
                     if overlaps(bbox2d(c_ob), bbox2d(rf_cut)) and meshes_intersect(c_ob, rf_cut):
+                        cut_tops.append(max((c_ob.matrix_world @ Vector(v)).z for v in c_ob.bound_box))
                         apply_boolean(c_ob, rf_cut)
                 rf_cut.hide_set(True)
-                # Vertical lightwell kerb connecting top of ceiling slab up to the skylight glass (in Ceilings so cutaways stay open)
-                kerb_z0 = adjacent_ceiling(rf["polygon"], geo["rooms"]) + CEILING_T + 0.001
+                # Vertical lightwell kerb connecting top of cut ceiling slab up to the skylight glass (in Ceilings so cutaways stay open)
+                kerb_z0 = (
+                    max(cut_tops) if cut_tops else adjacent_ceiling(rf["polygon"], geo["rooms"]) + CEILING_T
+                ) + 0.001
                 _add_rooflight_kerb(rf["id"], rf["polygon"], kerb_z0, 2.61, cols["Ceilings"], ceiling_mat)
                 # Skylight glass
                 ob = prism(rf["id"], rf["polygon"], 2.58, 2.61, cols["Openings"], glass)
