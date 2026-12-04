@@ -190,7 +190,7 @@ def blender_cmd(blender: str, job: Job, extra: list[str], *, auto_threads: int |
 ORBIT_ORDER = ["front_left", "front_right", "rear_right", "rear_left"]  # as build_model.py renders them
 EYE_ORDER = [
     "living_to_kitchen", "kitchen_to_dining", "dining_wide", "dining_to_living", "living_front",
-    "backroom_to_street", "front_to_garden", "entrance_to_stairs", "stairs_side", "hall_to_toilet",
+    "backroom_to_street", "front_to_garden", "entrance_to_stairs", "stairs_side", "hall_to_toilet", "dining_to_shed",
 ]  # fmt: skip
 
 

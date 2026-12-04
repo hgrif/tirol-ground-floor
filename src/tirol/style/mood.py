@@ -24,6 +24,7 @@ DISCLAIMER = (
 REAR_FACING_CAMERAS = {
     "living_to_kitchen",
     "kitchen_to_dining",
+    "dining_to_shed",
     "front_to_garden",
     "eye_level",
     "living_to_garden",
@@ -75,6 +76,7 @@ def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str =
     camera_hint = {
         "living_to_kitchen": "Eye-level interior view from the living room looking through the 1985 rear-wall openings and pier toward the kitchen and garden extension.",
         "kitchen_to_dining": "Eye-level interior view from the kitchen looking toward the dining area in the faceted rear-left glazed bay and garden.",
+        "dining_to_shed": "Eye-level interior view from the dining/kitchen area along the room towards the open alcove of the old shed (former 1985 shed, now the cupboard/pantry) at the party-wall end.",
         "dining_wide": "Wide eye-level interior view from just inside the garden doors of the faceted rear-left dining bay (between the slanted left extension wall and the bay's corner pier), looking back over the dining table along the slanted left wall towards the (old) storage door.",
         "dining_to_living": "Eye-level interior view from the rear dining bay looking back past the kitchen island/peninsula into the living room.",
         "living_front": "Eye-level interior view across the living room toward the sofa, rug, TV wall, and front facade window.",
