@@ -48,6 +48,22 @@ def test_parse_args_defaults_and_filters(monkeypatch):
     assert cfg_only.backends == ["librecad", "freecad"]
     assert cfg_only.workers == 2
 
+    cfg_styled = parallel.parse_args(
+        [
+            "--variant",
+            "optie_1",
+            "--only",
+            "blender",
+            "--style",
+            "warm_minimal_playful",
+            "--device",
+            "gpu",
+            "--passes",
+            "--no-glb",
+        ]
+    )
+    assert cfg_styled.blender_extra == ["--style", "warm_minimal_playful", "--device", "gpu", "--passes", "--no-glb"]
+
 
 def test_parse_args_rejects_unknown_backend():
     with pytest.raises(SystemExit):

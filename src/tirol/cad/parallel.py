@@ -156,12 +156,12 @@ def parse_args(argv: list[str], default_backends: tuple[str, ...] = ALL_BACKENDS
             allow_fallback = False
         elif a == "--strict":
             strict = True
-        elif a in ("--engine", "--angles", "--samples"):
+        elif a in ("--engine", "--angles", "--samples", "--style", "--lighting", "--device", "--threads"):
             if i + 1 >= len(argv):
                 raise SystemExit(f"{a} requires a value")
             blender_extra.extend([a, argv[i + 1]])
             i += 1
-        elif a == "--no-render":
+        elif a in ("--no-render", "--passes", "--glb", "--no-glb"):
             blender_extra.append(a)
         elif a in ("-h", "--help"):
             raise SystemExit(__doc__)
@@ -263,7 +263,8 @@ def _run_blender_job(
 ) -> BackendOutcome:
     t0 = time.monotonic()
     with sem:
-        cmd = [sys.executable, str(ROOT / "scripts/blender/run.py")]
+        # Stage 1 already exported fresh geometry.json; pass --skip-export so run.py doesn't re-run render-variant
+        cmd = [sys.executable, str(ROOT / "scripts/blender/run.py"), "--skip-export"]
         if target.variant is not None:
             cmd += ["--variant", str(target.variant)]
         cmd += extra
@@ -339,13 +340,20 @@ def execute(config: RunConfig) -> list[BackendOutcome]:
     stage2_backends = [b for b in config.backends if b != "mpl"]
 
     # Stage 1: prepare geometry.json + architectural DXF (+ optional Matplotlib renders)
+    # Run in parallel processes when there are multiple targets so Matplotlib + Shapely checks overlap across cores
     prep_ok: set[str] = set()
-    for target in config.targets:
-        res = _prep_target(target, render_mpl=run_mpl, refresh=config.refresh)
+    if len(config.targets) > 1 and config.workers > 1 and (run_mpl or config.refresh):
+        max_prep = min(config.workers, len(config.targets))
+        with concurrent.futures.ProcessPoolExecutor(max_workers=max_prep) as pool:
+            futs = [pool.submit(_prep_target, t, run_mpl, config.refresh) for t in config.targets]
+            prep_results = [f.result() for f in futs]
+    else:
+        prep_results = [_prep_target(t, render_mpl=run_mpl, refresh=config.refresh) for t in config.targets]
+    for res in prep_results:
         if run_mpl or res.status == "FAILED":
             outcomes.append(res)
         if res.status == "OK":
-            prep_ok.add(target.name)
+            prep_ok.add(res.target)
 
     if not stage2_backends:
         return outcomes

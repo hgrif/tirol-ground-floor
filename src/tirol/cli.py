@@ -82,6 +82,17 @@ def run_variant(name: str, render_outputs: bool) -> bool:
     return report.ok
 
 
+def _run_variant_captured(name: str) -> tuple[str, bool, str]:
+    """Run `run_variant(name, render_outputs=True)` in a worker process and return (name, ok, stdout)."""
+    import io
+    from contextlib import redirect_stdout
+
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        ok = run_variant(name, render_outputs=True)
+    return name, ok, buf.getvalue()
+
+
 def main() -> None:
     args = sys.argv[1:]
     cmd = args[0] if args else "all"
@@ -132,7 +143,21 @@ def main() -> None:
         ok = run_variant(args[1], render_outputs=cmd == "render-variant")
         raise SystemExit(0 if ok else 1)
     elif cmd == "variant-all":
-        results = {n: run_variant(n, render_outputs=True) for n in list_variants()}
+        import concurrent.futures
+        import os
+
+        vnames = list_variants()
+        if len(vnames) > 1:
+            workers = min(4, os.cpu_count() or 4, len(vnames))
+            with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as pool:
+                rows = list(pool.map(_run_variant_captured, vnames))
+            results: dict[str, bool] = {}
+            for n, ok, out_text in rows:
+                if out_text:
+                    print(out_text, end="")
+                results[n] = ok
+        else:
+            results = {n: run_variant(n, render_outputs=True) for n in vnames}
         print("\n".join(f"{n}: {'OK' if ok else 'ERRORS'}" for n, ok in results.items()))
         raise SystemExit(0 if all(results.values()) else 1)
     elif cmd == "variant-schema":

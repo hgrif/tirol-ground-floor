@@ -20,10 +20,12 @@ Blender is looked up in: $BLENDER_BIN, `blender` on PATH (Homebrew wrapper /opt/
 
 from __future__ import annotations
 
+import concurrent.futures
 import os
 import shutil
 import subprocess
 import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -124,8 +126,38 @@ def renders_subdir_for(extra: list[str]) -> str:
     return f"renders/styled_{style_name}" if style_name else "renders"
 
 
-def blender_cmd(blender: str, job: Job, extra: list[str]) -> list[str]:
-    clean_extra = [a for a in extra if a != "--compare"]
+def extract_workers(extra: list[str]) -> int:
+    """Read `--workers N` from pass-through args (default 1)."""
+    for i, a in enumerate(extra):
+        if a == "--workers" and i + 1 < len(extra):
+            return max(1, int(extra[i + 1]))
+        if a.startswith("--workers="):
+            return max(1, int(a.split("=", 1)[1]))
+    return 1
+
+
+def _strip_run_flags(extra: list[str]) -> list[str]:
+    """Remove run.py-only flags (--compare, --skip-export, --workers) before invoking build_model.py."""
+    clean: list[str] = []
+    i = 0
+    while i < len(extra):
+        a = extra[i]
+        if a in ("--compare", "--skip-export"):
+            i += 1
+            continue
+        if a == "--workers":
+            i += 2
+            continue
+        if a.startswith("--workers="):
+            i += 1
+            continue
+        clean.append(a)
+        i += 1
+    return clean
+
+
+def blender_cmd(blender: str, job: Job, extra: list[str], *, auto_threads: int | None = None) -> list[str]:
+    clean_extra = _strip_run_flags(extra)
     cmd = [
         blender, "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(SCRIPT), "--",
         "--geometry", str(job.geometry), "--out", str(job.out), *clean_extra,
@@ -134,6 +166,8 @@ def blender_cmd(blender: str, job: Job, extra: list[str]) -> list[str]:
         cmd += ["--blend-name", job.name]
     if extract_style_name(clean_extra) and not any(a.startswith("--renders-subdir") for a in clean_extra):
         cmd += ["--renders-subdir", renders_subdir_for(clean_extra)]
+    if auto_threads and not any(a == "--threads" or a.startswith("--threads=") for a in clean_extra):
+        cmd += ["--threads", str(auto_threads)]
     return cmd
 
 
@@ -247,6 +281,7 @@ def write_comparison_matrix(jobs: list[Job], extra: list[str]) -> Path | None:
 
 
 def main() -> None:
+    t0 = time.monotonic()
     refresh, jobs, extra = parse(sys.argv[1:])
     if refresh:
         subprocess.run([sys.executable, "-m", "tirol.cli", "all"], cwd=ROOT, check=True)
@@ -255,10 +290,20 @@ def main() -> None:
     blender = find_blender()
     style_name = extract_style_name(extra)
     subdir = renders_subdir_for(extra)
-    failed = []
-    for job in jobs:
-        if job.variant is not None:
+    skip_export = "--skip-export" in extra
+    workers = min(extract_workers(extra), len(jobs))
+    auto_threads = max(1, (os.cpu_count() or 4) // workers) if workers > 1 else None
+
+    # Export variant geometry.json files (in parallel when running multiple variants)
+    variant_jobs = [j for j in jobs if j.variant is not None and not skip_export]
+    if len(variant_jobs) > 1:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, len(variant_jobs))) as pool:
+            list(pool.map(export_variant, variant_jobs))
+    else:
+        for job in variant_jobs:
             export_variant(job)
+
+    def _run_one(job: Job) -> tuple[str, int]:
         if not job.geometry.exists():
             msg = f"{job.geometry} missing: " + (
                 "run `uv run tirol all` (or pass --refresh)" if job.variant is None else "variant export failed"
@@ -266,9 +311,8 @@ def main() -> None:
             if len(jobs) == 1:
                 raise SystemExit(msg)
             print("ERROR:", msg, flush=True)
-            failed.append(job.name)
-            continue
-        cmd = blender_cmd(blender, job, extra)
+            return job.name, 1
+        cmd = blender_cmd(blender, job, extra, auto_threads=auto_threads)
         print("+", " ".join(cmd), flush=True)
         rc = subprocess.run(cmd, check=False, cwd=ROOT).returncode
         if rc == 0 and "--no-render" not in extra:
@@ -278,14 +322,24 @@ def main() -> None:
             if sheet:
                 print(f"[run] overview {sheet}", flush=True)
             write_pass_prompts(job, rdir, style_name)
+        return job.name, rc
+
+    failed: list[str] = []
+    if workers > 1:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            results = list(pool.map(_run_one, jobs))
+    else:
+        results = [_run_one(j) for j in jobs]
+    for name, rc in results:
         if len(jobs) == 1:
             raise SystemExit(rc)
         if rc != 0:
-            failed.append(job.name)
+            failed.append(name)
     if len(jobs) > 1:
         if "--compare" in extra or (style_name and not failed):
             write_comparison_matrix([j for j in jobs if j.name not in failed], extra)
         print("\n".join(f"{j.name}: {'FAILED' if j.name in failed else 'OK'}" for j in jobs))
+        print(f"[run] total wall time: {time.monotonic() - t0:.1f}s")
     raise SystemExit(1 if failed else 0)
 
 
