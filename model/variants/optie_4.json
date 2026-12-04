@@ -371,52 +371,60 @@
   {
    "id": "K_tall",
    "type": "kitchen_run_tall",
-   "x": -2227.0,
-   "y": 5844.0,
+   "x": -2276.2,
+   "y": 6139.9,
    "rotation": 99.43,
-   "w": 1200,
+   "w": 1800,
    "features": [
     {
      "role": "oven",
      "offset": 300
     },
     {
-     "role": "fridge",
+     "role": "oven_compact",
+     "offset": 300
+    },
+    {
+     "role": "freezer",
      "offset": 900
+    },
+    {
+     "role": "fridge",
+     "offset": 1500
     }
    ],
-   "note": "Tall units at the storage end of the run: oven/microwave column + integrated fridge-freezer."
+   "note": "Tall units at the storage end of the run: oven/microwave column + integrated fridge-freezer. Owner 2026-12-04 (all options): large fridge + large freezer each in a tall unit (178 niche), dishwasher, two ovens (60 cm oven + 45 cm compact combi-microwave), induction hob, sink. Now 3 x 600: oven + compact oven stacked, freezer column, fridge column (fridge next to the run: shortest legs) (street end fixed at the storage partition)."
   },
   {
    "id": "K_run",
    "type": "kitchen_run",
-   "x": -2571.0,
-   "y": 7915.7,
+   "x": -2702.1,
+   "y": 8704.8,
    "rotation": 99.43,
-   "w": 3000,
+   "w": 3400,
    "features": [
     {
-     "role": "dishwasher",
-     "offset": 300
+     "role": "hob",
+     "offset": 950
     },
     {
      "role": "sink",
-     "offset": 1000
+     "offset": 2350
     },
     {
-     "role": "hob",
-     "offset": 2250
+     "role": "dishwasher",
+     "offset": 3050
     }
    ],
-   "note": "'K' on the sketch: run against the slanted wall X_slant, now from the shrunk storage towards the garden. Dishwasher next to the fridge column, sink, hob at the garden end (ASSUMPTION; moved from the island so the work triangle stays short now the run starts at the storage)."
+   "note": "'K' on the sketch: run against the slanted wall X_slant, now from the shrunk storage towards the garden. Dishwasher next to the fridge column, sink, hob at the garden end (ASSUMPTION; moved from the island so the work triangle stays short now the run starts at the storage). Owner 2026-12-04: starts 600 further towards the garden (freezer column added) and grows to 3400; order hob - prep - sink - dishwasher so the dishwasher stands past the island's garden end (door clear of the island aisle)."
   },
   {
    "id": "K_wall_cab",
    "type": "wall_cabinets",
-   "x": -2694.4,
-   "y": 7895.3,
+   "x": -2825.5,
+   "y": 8684.4,
    "rotation": 99.43,
-   "w": 3000,
+   "w": 3400,
    "note": "Above the run (wall-hung)."
   },
   {

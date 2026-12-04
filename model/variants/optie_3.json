@@ -350,9 +350,13 @@
     {
      "role": "oven",
      "offset": 1690.0
+    },
+    {
+     "role": "oven_compact",
+     "offset": 2290.0
     }
    ],
-   "note": "One custom counter on both sides of the 1985 rear wall (owner 2026-12-03): 600 deep working side on the garden side (y 8650-9250), the wall band filled where it is open (pier x 2600-3230 enclosed) and a 400 deep counter on the house side (y 8000-8400) for the stools; x 1170-5190. Sink, dishwasher and hob on the garden side, facing the garden glazing: sink ~x 4700, dishwasher ~4100, hob ~3500 (all legs to the fridge in the shed within 1.2-2.7 m; hob not behind the stools). Oven built in under the hob (owner 2026-12-04: the oven column left the shed for the sitting nook)."
+   "note": "One custom counter on both sides of the 1985 rear wall (owner 2026-12-03): 600 deep working side on the garden side (y 8650-9250), the wall band filled where it is open (pier x 2600-3230 enclosed) and a 400 deep counter on the house side (y 8000-8400) for the stools; x 1170-5190. Sink, dishwasher and hob on the garden side, facing the garden glazing: sink ~x 4700, dishwasher ~4100, hob ~3500 (all legs to the fridge in the shed within 1.2-2.7 m; hob not behind the stools). Oven built in under the hob (owner 2026-12-04: the oven column left the shed for the sitting nook). Compact combi-microwave (45 cm) built in under the worktop next to the oven (owner 2026-12-04: second oven; no room for a third tall column without losing the nook)."
   },
   {
    "id": "K_slats",
@@ -383,17 +387,21 @@
    "id": "K_tall",
    "type": "kitchen_run_tall",
    "x": 5960.0,
-   "y": 9545.0,
+   "y": 9845.0,
    "rotation": 270,
-   "w": 600.0,
+   "w": 1200.0,
    "h": 2000,
    "features": [
     {
-     "role": "fridge",
+     "role": "freezer",
      "offset": 300.0
+    },
+    {
+     "role": "fridge",
+     "offset": 900.0
     }
    ],
-   "note": "Fridge-freezer column (600) along the shed's east wall, directly against the garden edge of the shed counter K_counter_shed (y 9245-9845, no gap: owner 2026-12-04 'cabinets should connect'), forming the L with the counter. Was 3 units (fridge, oven, larder) up to y 11050: shortened so the rear of the shed can become the sitting nook (owner 2026-12-04). Lowered to 2000 for the 2120 shed ceiling."
+   "note": "Fridge-freezer column (600) along the shed's east wall, directly against the garden edge of the shed counter K_counter_shed (y 9245-9845, no gap: owner 2026-12-04 'cabinets should connect'), forming the L with the counter. Was 3 units (fridge, oven, larder) up to y 11050: shortened so the rear of the shed can become the sitting nook (owner 2026-12-04). Lowered to 2000 for the 2120 shed ceiling. Owner 2026-12-04 (all options): large fridge + large freezer each in a tall unit (178 niche), dishwasher, two ovens (60 cm oven + 45 cm compact combi-microwave), induction hob, sink. Extended to 2 x 600 (y 9245-10445): fridge column against the counter, freezer column towards the sitting nook; the nook keeps its sofa (the plant moved)."
   },
   {
    "id": "P_sofa",
@@ -406,11 +414,11 @@
   {
    "id": "P_plant",
    "type": "plant",
-   "x": 5960.0,
-   "y": 10050.0,
+   "x": 4500.0,
+   "y": 10450.0,
    "rotation": 0,
    "w": 400,
-   "note": "Plant beside the sofa in the narrow part of the shed, between the fridge column and the sofa's front zone (owner: a couch + a small table/plant, as option II)."
+   "note": "Plant beside the sofa in the narrow part of the shed, between the fridge column and the sofa's front zone (owner: a couch + a small table/plant, as option II). Moved 2026-12-04 to the street-side corner of the nook (x 4500): the tall block grew to fridge + freezer and now runs to y 10445."
   },
   {
    "id": "K_stool_1",
