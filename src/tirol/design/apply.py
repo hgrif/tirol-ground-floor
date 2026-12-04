@@ -314,9 +314,9 @@ def variant_geometry(av: AppliedVariant) -> dict:
     geo["items"] = items_geometry(av.items)
     geo["variant"] = {"name": av.name, "title": av.variant.title, "status": av.variant.status}
     if av.variant.camera:
-        geo["variant"]["camera"] = av.variant.camera.model_dump()
+        geo["variant"]["camera"] = av.variant.camera.model_dump(exclude_none=True)
     if av.variant.cameras:
-        geo["variant"]["cameras"] = {k: c.model_dump() for k, c in av.variant.cameras.items()}
+        geo["variant"]["cameras"] = {k: c.model_dump(exclude_none=True) for k, c in av.variant.cameras.items()}
     return geo
 
 
