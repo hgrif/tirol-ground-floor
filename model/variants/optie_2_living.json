@@ -1,0 +1,904 @@
+{
+ "$schema": "variant.schema.json",
+ "name": "optie_2_living",
+ "title": "Owner sketch option II — living room turned: L-sofa on the end wall facing the TV, window bench",
+ "status": "draft",
+ "source_sketch": "data/schetsen/optie_2.jpg",
+ "description": "Derived from optie_2 (walls, openings, hall, kitchen, dining, shed, TV position unchanged). Only the living sofa changes, after owner feedback 2026-12-04 ('living room always feels small; want a lot of couch for a family of 5'): the L-sofa leaves the 2.57 m front alcove under the window. Its 3000 main run goes against the end wall W_left facing the existing TV on the solid hall wall, and its return at the garden end closes off the living zone towards the open kitchen. A built-in window bench (2540 x 450) under the front window keeps the window fully clear and adds seats/toy storage; the alcove becomes play/reading floor. Seats 5-6 on the sofa + 2-3 on the bench.\n\nOriginal description: Owner sketch option II (intent only, no dimensions taken from the photo), updated with the owner's answers of 2026-12-03 and 2026-12-04. The 1985 rear wall W_rear_orig is kept with its two openings and the pier; the kitchen sits in the rear half of the house, the extension strip behind the wall holds the dining corner and opens into the insulated shed alcove. Living (street side) and kitchen are one open space: no glass wall between them (owner 2026-12-03). The hall is extended alongside the stair (x 3100-4200, y 2825-5160): the solid hall wall W_entree_o2 runs to y 3600 (with the old living-hall door closed into wall), followed by a 2-pane fixed glass wall G_hall (y 3600-5160) towards the living room and a glass door at its garden-side end into the kitchen; the under-stair cupboard has a closed door opening into the extended hall (owner 2026-12-04). Living: one L-shaped sofa (long leg along the end wall, shorter leg full width along the front street wall between W_left and W_wc_living), rug and a TV unit (no coffee table, owner 2026-12-03) tucked behind the solid hall wall W_entree_o2. Kitchen: a 3220 mm run along the party wall from the stair to the 1985 rear wall (tall fridge + stacked oven/compact-oven columns at the stair end, then an expanded 2020 mm dishwasher + sink + prep run with matching wall cabinets), a 3200 island through the pier perpendicular to the rear wall with the hob across the sink (2 bar stools on the end-wall side at the garden end), and an insulated kitchen alcove in the old shed (R_pantry_o2, only X_right removed, supported by a 200x200 corner pillar + steel beam, 120 mm internal wall insulation, X_dining_kast kept) housing the 600 mm tall freezer column (h 2000) + a 1200 mm coffee/appliance niche with low wall cabinets (h 550) under the 2.12 m ceiling. Dining: 8-seat table parallel to the slanted wall, central in the bay. The storage stays closed: the partition moves towards the garden so that the ceiling-height (2350 mm) 3-compartment cabinet wall on its kitchen/dining side lines up with the 1985 rear wall; a standard 900 closed interior door through the end wall W_left connects the kitchen side of the house to the storage.",
+ "assumptions": [
+  "All positions computed from wall faces + library sizes; nothing scaled from photos.",
+  "Sofa: library sofa_l, rotation 90 (main run back at world -x = end wall, return back at world +y = garden side), w = main run along y, d = return along x; 10 mm off W_left.",
+  "Viewing distance sofa front (x 960) to TV unit front (x 2610) = 1.65 m: fine for a 55-65\" screen; a wall-mounted TV instead of the 420 deep unit gives ~2.0 m.",
+  "TV unit kept where the owner put it (against solid hall wall W_entree_o2, y 1450-3250, centre 2350).",
+  "All positions computed in code from plan.json wall faces and library sizes, backs 10 mm off faces; the sketch was read for intent only.",
+  "1985 rear wall W_rear_orig kept with both openings (x 220-2600, 3230-4830) and the pier x 2600-3230 (owner, 2026-12-03).",
+  "Shed opening & insulation (owner 2026-12-04): only X_right (x 5180) is removed (O_kast_door disappears with it); X_dining_kast (x 4260-5180, y 10820-10970) is kept, leaving the shallow rear leg behind X_dining_kast closed off / unused. A 200x200 structural corner pillar W_shed_pillar (x 5180-5380, y 10820-11020) carries an overhead steel beam along the removed X_right line. Exposed shed walls are lined with 120 mm internal wall insulation W_shed_insul (south y 8627->8747, east x 6280->6160, closing north face flush at y 10820, height 2120); R_pantry_o2 (zone 'kitchen', 2.12 m ceiling) matches the insulated usable alcove.",
+  "Glass wall living | kitchen REMOVED (owner 2026-12-03, artifact comment: 'remove the glass wall B'): living (street side) and kitchen (rear half of the house) are one open space; the zone boundary stays on the stair-wall line (y 5160). Earlier: G_living with fixed glass + a 930 door (x 0-3030, y 5060-5160).",
+  "Extended hall (owner, 2026-12-03 & 2026-12-04): the hall continues past its old rear wall alongside the stair to y 5060. W_entree is replaced by solid wall W_entree_o2 (x 3030-3100, y 1150-3600, solid run 2450 mm after replacing the street-most ~775 mm glass panel by solid wall on 2026-12-04) and fixed glass wall G_hall (x 3030-3100, y 3600-5160, 1560 mm = 2 panes of 780 mm) towards the living room; G_hall_end (y 5060-5160, x 3100-4200) holds a 930 glass door (x 3185-4115) into the kitchen, opening into the hall. The existing hall door O_living_hall (y 1450-2120) is closed into wall (owner 2026-12-04), so the hall reaches the living room only through the glass door and the kitchen. The under-stair cupboard door O_stair_kast (y 4240-5030) is a closed interior door opening into the extended hall, hinged on the garden side (owner 2026-12-04). Living room loses ~2.6 m2 (14.8 m2).",
+  "Party-wall run from the stair to the 1985 rear wall (3220 mm, y 5170-8390; updated 2026-12-04): moving the 600 mm tall freezer column into the insulated shed alcove frees up the party wall for tall fridge + stacked oven/oven_compact columns K_tall (1200, y 5170-6370 at the stair end) plus an expanded 2020 mm sink/prep run K_run_sink (y 6370-8390: 400 prep + 600 dishwasher + 600 sink + 420 landing) with matching 2020 mm wall cabinets K_wall_cab. Island stays 3200 (y 6620-9820).",
+  "Hob on the island across the sink (owner). The hob centre stays at y 7720 (offset 1100) to keep >= 300 landing to the island's street end and clear of the pier; the sink centre (y 7670) sits nearly dead-opposite the hob (50 mm offset), with fridge at y 6070. Work triangle 2.02 / 2.61 / 1.60 m (sum 6.23 m), all legs within 1.2-2.7 m.",
+  "Run and island: 1210 mm aisle (>= 1200). The island encloses the pier; O_rear_1 and O_rear_2 stay walkable on both sides.",
+  "Bar stools (owner: 'on the wrong side'): moved from the house end to the garden end of the island (y 9000/9550), still on the end-wall side, behind the 1985 rear wall as drawn on the sketch. The party-wall side is the cook's working aisle, so stools there are not an option.",
+  "Wet run against the party wall: supply and drain in a pre-wall/plinth, no chases in the party wall; drain via the crawl space to the stack (long run) - to be checked on site.",
+  "New end-wall door: standard 900 closed interior door (owner 2026-12-03 & 2026-12-04, leaf='closed' in 3D), y 6500-7400, leaf opens into the storage, hinges at the partition end.",
+  "Cabinet wall (owner: extend it to the garden side, in line with the 1985 rear wall): the storage partition is moved 366 mm towards the garden (kitchen face y 8040) so the 600-deep wardrobe fronts are flush with the 1985 rear wall's garden face (y 8650); the storage grows accordingly. Alternative: keep the partition and use deeper/double-row cabinets. 3 wardrobes between the slanted wall and W_left. Owner 2026-12-04: S_cab_1 widened to touch X_slant at its front corner (end panel scribed on site), and all three cabinets (S_cab_1..3) raised to full ceiling height h=2350 (custom/scribed ceiling-height joinery under the 2350 mm extension ceiling, accepting the < 50 mm ceiling-margin warning).",
+  "Old shed = insulated kitchen / coffee & freezer alcove (owner 2026-12-04, replacing the earlier sitting nook P_sofa + P_sideboard and structural window O_nook_window): along the insulated east wall (x 6160, y 8820-10620, 1800 mm total) sits a 600 mm tall freezer column K_shed_freezer (h 2000, 120 mm clear of the 2120 ceiling) at the south end plus a 1200 mm dry coffee/appliance niche K_shed_coffee with low wall cabinets K_shed_wall_cab (h 550, z0 1450, top 2000 aligned with the freezer column) at the garden/dining end. No drain/water needed in the shed.",
+  "Dining table: dining_table_6 at its max width 2200 for 8 seats, parallel to the slanted wall; moved ~700 towards the street and ~500 towards the party wall to sit more centrally in the dining bay (owner).",
+  "The round object in the dining corner is a plant (owner): new library item plant_floor (500x500), in the rear-left corner. Owner 2026-12-04 (sketch pad 'Delete these boxes'): both plants (D_plant, V_plant_bay) removed.",
+  "TV unit (owner 2026-12-03 & 2026-12-04): tv_unit 1800 against the solid hall wall W_entree_o2 at x 2810, y 1450-3250 (centre y 2350), completely behind the solid wall (300 mm clear of W_shaft at y 1150, 350 mm clear of G_hall at y 3600) and clear of the widened L-sofa's front clearance (y <= 1410).",
+  "Underfloor heating milled into the existing screed (no added height); island and run need pipe-free zones for fixings.",
+  "Closed: no glass wall between living and kitchen (owner 2026-12-03), so the door question is moot; the extended hall's glass door also opens into the kitchen.",
+  "OPEN QUESTION: cabinet wall - move the storage partition (modelled) or deeper cabinets in front of the existing partition?",
+  "OPEN QUESTION: ground-floor bathroom (budgeted) is not on this sketch - dropped for option II?",
+  "Owner 2026-12-04 (sketch pad 'Cabinets seem to be taller than the wall'): the cut-away height in bird's-eye/angle renders was raised to 2.25 m (Blender builder, all variants). Subsequently, dining cabinets S_cab_1..3 were raised to full 2350 mm ceiling height (custom/scribed joinery under the 2350 mm extension ceiling)."
+ ],
+ "structural_notes": [
+  "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230 and lintels unchanged): no structural work there.",
+  "NEW door opening (900 x 2300) in the end wall W_left (load-bearing prefab concrete, x 0) at y 6500-7400 into the storage: lintel / opening in a load-bearing concrete wall -> structural engineer (and check reinforcement).",
+  "X_right (former extension side wall, marked load-bearing in plan.json, in line with the party wall) removed to open the shed alcove: replaced by a 200x200 structural corner pillar W_shed_pillar (x 5180-5380, y 10820-11020, height 2350) supporting an overhead steel beam along the removed X_right line from W_party/W_rear_orig to the pillar -> structural engineer to size steel beam, pillar and footing/bearing.",
+  "X_dining_kast (x 4260-5180, y 10820-10970) is KEPT intact and the earlier O_nook_window opening in X_kast is DROPPED, avoiding structural work on the rear shed walls. Storage partition X_berging_kitchen moved (load-bearing status unknown) -> check with the engineer.",
+  "W_shed_insul (120 mm internal wall insulation lining the shed's south, east and north alcove faces, height 2120) is non-load-bearing; check vapour barrier / condensation detailing against the uninsulated single-leaf former shed brickwork.",
+  "Glass walls G_hall, G_hall_end and the solid hall wall W_entree_o2 are non-load-bearing partitions.",
+  "Kitchen run and tall units fixed to the party wall W_party: fixing is fine, no pipe chases (use a pre-wall).",
+  "Drains from the party-wall run to the soil stack pass the prefab floor: only through existing sleeves/crawl space; core drilling needs the engineer."
+ ],
+ "walls_remove": [
+  "X_right",
+  "W_entree",
+  "X_berging_kitchen"
+ ],
+ "walls_add": [
+  {
+   "id": "W_entree_o2",
+   "name": "Hall wall (solid living-side run extended to y 3600 to back the TV unit)",
+   "path": [
+    [
+     3030,
+     1150
+    ],
+    [
+     3030,
+     3600
+    ]
+   ],
+   "thickness": 70,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "source": "variant: owner, 2026-12-03 & 2026-12-04 (extended to y 3600, replacing the street-most glass panel of G_hall so the TV sits fully behind a solid wall)"
+  },
+  {
+   "id": "G_hall",
+   "name": "Glass wall between the extended hall and the living room (2 panes)",
+   "path": [
+    [
+     3030,
+     3600
+    ],
+    [
+     3030,
+     5160
+    ]
+   ],
+   "thickness": 70,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "source": "variant: owner, 2026-12-03 & 2026-12-04 (shortened to y 3600-5160 = 1560 mm, 2 panes of 780 mm)"
+  },
+  {
+   "id": "G_hall_end",
+   "name": "Glass front of the extended hall towards the kitchen (glass door)",
+   "path": [
+    [
+     3100,
+     5160
+    ],
+    [
+     4200,
+     5160
+    ]
+   ],
+   "thickness": 100,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "source": "variant: owner, 2026-12-03 (glass door from the hall on the garden side)"
+  },
+  {
+   "id": "X_berging_kitchen_o2",
+   "name": "Storage partition, moved towards the garden (cabinet fronts in line with the 1985 rear wall)",
+   "path": [
+    [
+     -2898.0,
+     7923
+    ],
+    [
+     -371,
+     7923
+    ]
+   ],
+   "thickness": 117,
+   "grow": "left",
+   "height": 2350,
+   "type": "partition",
+   "load_bearing": "unknown",
+   "source": "variant: owner, 2026-12-03 (sheet comment 7)"
+  },
+  {
+   "id": "W_wc_koof",
+   "name": "WC koof (voorzetwand) around a Geberit Duofix UP320 frame",
+   "path": [
+    [
+     2643,
+     0
+    ],
+    [
+     2643,
+     940
+    ]
+   ],
+   "thickness": 150,
+   "grow": "right",
+   "height": 1200,
+   "type": "partition",
+   "load_bearing": false,
+   "confidence": "design",
+   "source": "Owner 2026-12-04: wall-hung toilet on a koof. Duofix UP320 frame 112 mm + 2x12.5 mm board + tiles ≈ 150 mm deep, ≈1.2 m high (frame 1120 mm). Against the WC side wall towards the living room, full WC width."
+  },
+  {
+   "id": "W_shed_insul",
+   "name": "Internal wall insulation lining the old shed alcove (120 mm)",
+   "path": [
+    [
+     5400,
+     8627
+    ],
+    [
+     6280,
+     8627
+    ],
+    [
+     6280,
+     10940
+    ],
+    [
+     5380,
+     10940
+    ]
+   ],
+   "thickness": 120,
+   "grow": "left",
+   "height": 2120,
+   "type": "partition",
+   "load_bearing": false,
+   "confidence": "design",
+   "source": "Owner 2026-12-04: 120 mm internal wall insulation lining the exposed shed south (y 8627->8747) and east (x 6280->6160) walls and closing the north face flush at y 10820 (leaving the shallow rear leg behind X_dining_kast closed off)."
+  },
+  {
+   "id": "W_shed_pillar",
+   "name": "Structural corner pillar supporting overhead steel beam along removed X_right",
+   "path": [
+    [
+     5180,
+     10820
+    ],
+    [
+     5180,
+     11020
+    ]
+   ],
+   "thickness": 200,
+   "grow": "right",
+   "height": 2350,
+   "type": "partition",
+   "load_bearing": true,
+   "confidence": "design",
+   "source": "Owner 2026-12-04: 200x200 structural corner pillar (x 5180-5380, y 10820-11020) carrying an overhead steel beam along the removed X_right line (engineer to confirm sizing and footing)."
+  }
+ ],
+ "openings_remove": [
+  "O_berging_kitchen"
+ ],
+ "openings_add": [
+  {
+   "id": "O_end_wall_storage",
+   "wall": "W_left",
+   "kind": "door",
+   "y_range": [
+    6500,
+    7400
+   ],
+   "height": 2300,
+   "swing": {
+    "into": "left",
+    "hinge": "end"
+   },
+   "leaf": "closed",
+   "note": "NEW opening in the load-bearing concrete end wall from the kitchen side into the storage; standard 900 door (owner, 2026-12-03), leaf opens into the storage, hinges on the partition side; drawn as a closed interior door in 3D (owner, 2026-12-04). Structural engineer."
+  },
+  {
+   "id": "O_hall_glass",
+   "wall": "G_hall",
+   "kind": "window",
+   "y_range": [
+    3600,
+    5160
+   ],
+   "height": 2400,
+   "sill": 0,
+   "note": "Fixed full-height glass between the extended hall and the living room (1560 mm = 2 panes of 780 mm; street-most panel replaced by solid wall W_entree_o2, owner 2026-12-04)."
+  },
+  {
+   "id": "O_hall_glass_door",
+   "wall": "G_hall_end",
+   "kind": "door",
+   "x_range": [
+    3185,
+    4115
+   ],
+   "height": 2300,
+   "swing": {
+    "into": "right",
+    "hinge": "end"
+   },
+   "note": "Glass door from the extended hall into the kitchen (owner); 930 frame centred in the 1100 hall width, opens into the hall."
+  }
+ ],
+ "openings_modify": [
+  {
+   "id": "O_stair_kast",
+   "leaf": "closed",
+   "swing": {
+    "into": "left",
+    "hinge": "end"
+   },
+   "note": "Under-stair cupboard door in W_stair (y 4240-5030): opens into the extended hall, hinged on the garden side; drawn as a closed interior door in 3D (owner 2026-12-04)."
+  }
+ ],
+ "rooms_remove": [
+  "R_living",
+  "R_kitchen_dining",
+  "R_kast"
+ ],
+ "rooms_add": [
+  {
+   "id": "R_living_o2",
+   "name_en": "Living (front of the house)",
+   "zone": "living",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     2573,
+     0
+    ],
+    [
+     2573,
+     1150
+    ],
+    [
+     3030,
+     1150
+    ],
+    [
+     3030,
+     5160
+    ],
+    [
+     0,
+     5160
+    ]
+   ],
+   "note": "Ends at the glass wall G_living (y 5060-5160) and the glass wall G_hall of the extended hall (x 3030-3100)."
+  },
+  {
+   "id": "R_kitchen_o2",
+   "name_en": "Kitchen (rear half of the house)",
+   "zone": "kitchen",
+   "polygon": [
+    [
+     0,
+     5160
+    ],
+    [
+     5200,
+     5160
+    ],
+    [
+     5200,
+     8400
+    ],
+    [
+     0,
+     8400
+    ]
+   ]
+  },
+  {
+   "id": "R_dining_o2",
+   "name_en": "Dining + extension strip (behind the 1985 rear wall)",
+   "zone": "dining",
+   "polygon": [
+    [
+     -2917.4,
+     8040
+    ],
+    [
+     -371,
+     8040
+    ],
+    [
+     -371,
+     8650
+    ],
+    [
+     5180,
+     8650
+    ],
+    [
+     5180,
+     10820
+    ],
+    [
+     650,
+     10820
+    ],
+    [
+     610,
+     11530
+    ],
+    [
+     30,
+     13320
+    ],
+    [
+     -1640,
+     14340
+    ],
+    [
+     -2600,
+     14450
+    ],
+    [
+     -3953,
+     14287
+    ]
+   ]
+  },
+  {
+   "id": "R_pantry_o2",
+   "name_en": "Kitchen alcove (insulated old shed)",
+   "zone": "kitchen",
+   "ceiling_height": 2120,
+   "polygon": [
+    [
+     5180,
+     8650
+    ],
+    [
+     5400,
+     8650
+    ],
+    [
+     5400,
+     8747
+    ],
+    [
+     6160,
+     8747
+    ],
+    [
+     6160,
+     10820
+    ],
+    [
+     5180,
+     10820
+    ]
+   ],
+   "note": "Insulated kitchen alcove in the old shed (X_right removed, X_dining_kast kept, 120 mm internal insulation W_shed_insul on south/east/north faces, 200x200 corner pillar W_shed_pillar at x 5180-5380 / y 10820-11020)."
+  }
+ ],
+ "rooms_modify": [
+  {
+   "id": "R_storage",
+   "zone": "storage",
+   "polygon": [
+    [
+     -1993,
+     2466
+    ],
+    [
+     -371,
+     2466
+    ],
+    [
+     -371,
+     7923
+    ],
+    [
+     -2898.0,
+     7923
+    ]
+   ]
+  },
+  {
+   "id": "R_hall",
+   "polygon": [
+    [
+     3983,
+     0
+    ],
+    [
+     5200,
+     0
+    ],
+    [
+     5200,
+     2735
+    ],
+    [
+     4200,
+     2735
+    ],
+    [
+     4200,
+     5060
+    ],
+    [
+     3100,
+     5060
+    ],
+    [
+     3100,
+     1435
+    ],
+    [
+     3983,
+     1435
+    ]
+   ]
+  },
+  {
+   "id": "R_toilet",
+   "polygon": [
+    [
+     2793,
+     0
+    ],
+    [
+     3913,
+     0
+    ],
+    [
+     3913,
+     940
+    ],
+    [
+     2793,
+     940
+    ]
+   ],
+   "note": "Floor area in front of the koof (W_wc_koof, 150 mm): 1.12 × 0.94 m; full 1.27 m above 1.2 m."
+  }
+ ],
+ "items_remove": [
+  "I_wc_toilet"
+ ],
+ "items": [
+  {
+   "id": "I_wc_toilet_new",
+   "type": "toilet_bowl_wall_hung",
+   "x": 3038,
+   "y": 470,
+   "rotation": 90,
+   "room": "R_toilet",
+   "note": "Wall-hung compact bowl on the koof (W_wc_koof), sideways as now, facing the hall door; replaces the floor-standing I_wc_toilet. Free space in front ≈ 630 mm."
+  },
+  {
+   "id": "K_tall",
+   "type": "kitchen_run_tall",
+   "x": 4880.0,
+   "y": 5770.0,
+   "rotation": 270,
+   "w": 1200,
+   "features": [
+    {
+     "role": "fridge",
+     "offset": 300
+    },
+    {
+     "role": "oven",
+     "offset": 900
+    },
+    {
+     "role": "oven_compact",
+     "offset": 900
+    }
+   ],
+   "note": "Tall columns at the stair end of the party-wall run (y 5170-6370; owner 2026-12-04): large fridge column (garden side, y 6070) + stacked 60 cm oven and 45 cm compact combi-microwave (street side, y 5470). Moving the freezer to the insulated shed alcove frees 600 mm to expand the sink/prep run."
+  },
+  {
+   "id": "K_run_sink",
+   "type": "kitchen_run",
+   "x": 4880.0,
+   "y": 7380.0,
+   "rotation": 270,
+   "w": 2020,
+   "features": [
+    {
+     "role": "sink",
+     "offset": 720
+    },
+    {
+     "role": "dishwasher",
+     "offset": 1320
+    }
+   ],
+   "note": "Expanded 2020 mm sink & prep run towards the 1985 rear wall (y 6370-8390; owner 2026-12-04): 400 mm landing/prep unit next to tall columns, 600 mm integrated dishwasher (y 7070), 600 mm sink unit (y 7670, directly across the island hob at y 7720), and 420 mm landing to W_rear_orig."
+  },
+  {
+   "id": "K_wall_cab",
+   "type": "wall_cabinets",
+   "x": 5005.0,
+   "y": 7380.0,
+   "rotation": 270,
+   "w": 2020,
+   "note": "Wall cabinets above the expanded 2020 mm sink & prep run (y 6370-8390)."
+  },
+  {
+   "id": "K_shed_freezer",
+   "type": "kitchen_run_tall",
+   "x": 5840.0,
+   "y": 9120.0,
+   "rotation": 270,
+   "w": 600,
+   "h": 2000,
+   "features": [
+    {
+     "role": "freezer",
+     "offset": 300
+    }
+   ],
+   "note": "Tall 600 mm freezer column (h 2000, 178 cm niche, 120 mm clear of the 2120 mm ceiling) tucked into the south end of the insulated shed alcove along W_shed_insul (x 6160, y 8820-9420; owner 2026-12-04)."
+  },
+  {
+   "id": "K_shed_coffee",
+   "type": "kitchen_run",
+   "x": 5840.0,
+   "y": 10020.0,
+   "rotation": 270,
+   "w": 1200,
+   "features": [],
+   "note": "1200 mm dry coffee/appliance niche (base cabinets + worktop, no drain/water) along the insulated east shed wall (x 6160, y 9420-10620) beside the freezer column and dining area (owner 2026-12-04)."
+  },
+  {
+   "id": "K_shed_wall_cab",
+   "type": "wall_cabinets",
+   "x": 5965.0,
+   "y": 10020.0,
+   "rotation": 270,
+   "w": 1200,
+   "h": 550,
+   "note": "Low wall cabinets (h 550, z0 1450, top 2000 aligned with K_shed_freezer and 120 mm clear of the 2120 mm shed ceiling) above the 1200 mm coffee/appliance niche (owner 2026-12-04)."
+  },
+  {
+   "id": "K_island",
+   "type": "kitchen_island",
+   "x": 2860.0,
+   "y": 8220.0,
+   "rotation": 90,
+   "w": 3200.0,
+   "features": [
+    {
+     "role": "hob",
+     "offset": 1100.0
+    }
+   ],
+   "note": "Perpendicular to the 1985 rear wall (along y), x 2360-3360 / y 6620-9820, enclosing the pier x 2600-3230 (owner). Owner 2026-12-04 (sketch pad 'Extend the island a bit like this'): street end extended by 400 mm (y 7020 -> 6620, w 2800 -> 3200); hob stays at y ~7720 across the sink. Working side faces the party-wall run at 1210 mm; seating overhang on the end-wall side.",
+   "encloses": [
+    "W_rear_orig"
+   ],
+   "room": "R_kitchen_o2"
+  },
+  {
+   "id": "K_stool_1",
+   "type": "bar_stool",
+   "x": 2110.0,
+   "y": 9000.0,
+   "rotation": 270,
+   "note": "Bar stool on the end-wall side at the garden end of the island (behind the 1985 rear wall, as on the sketch), away from the hob."
+  },
+  {
+   "id": "K_stool_2",
+   "type": "bar_stool",
+   "x": 2110.0,
+   "y": 9550.0,
+   "rotation": 270,
+   "note": "Bar stool on the end-wall side at the garden end of the island (behind the 1985 rear wall, as on the sketch), away from the hob."
+  },
+  {
+   "id": "S_cab_1",
+   "type": "wardrobe",
+   "x": -2541.62,
+   "y": 8350.0,
+   "rotation": 180,
+   "w": 952.8,
+   "h": 2350,
+   "note": "Cabinet wall facing the kitchen/dining (3 compartments), fronts in line with the garden face of the 1985 rear wall (owner). Owner 2026-12-04: widened towards the slanted wall X_slant so its front corner touches the wall face (x -3018 at y 8650) with end panel scribed to the 9.4 deg angle on site (back corner runs ~100 mm into the wall line, hence 'encloses'), and raised to full ceiling height h=2350 (custom/scribed ceiling-height joinery under the 2350 mm extension ceiling).",
+   "encloses": [
+    "X_slant"
+   ]
+  },
+  {
+   "id": "S_cab_2",
+   "type": "wardrobe",
+   "x": -1644.2,
+   "y": 8350.0,
+   "rotation": 180,
+   "w": 842.1,
+   "h": 2350,
+   "note": "Cabinet wall facing the kitchen/dining (3 compartments), fronts in line with the garden face of the 1985 rear wall (owner). Raised to full ceiling height h=2350 (custom/scribed ceiling-height joinery under the 2350 mm extension ceiling, owner 2026-12-04)."
+  },
+  {
+   "id": "S_cab_3",
+   "type": "wardrobe",
+   "x": -802.1,
+   "y": 8350.0,
+   "rotation": 180,
+   "w": 842.1,
+   "h": 2350,
+   "note": "Cabinet wall facing the kitchen/dining (3 compartments), fronts in line with the garden face of the 1985 rear wall (owner). Raised to full ceiling height h=2350 (custom/scribed ceiling-height joinery under the 2350 mm extension ceiling, owner 2026-12-04)."
+  },
+  {
+   "id": "D_table",
+   "type": "dining_table_6",
+   "x": -1850.0,
+   "y": 11600.0,
+   "rotation": 99.43,
+   "w": 2200,
+   "note": "8 seats (3 per long side + 1 at each end), long axis parallel to X_slant; moved ~700 towards the street and ~500 towards the party wall to sit more centrally in the dining bay (owner)."
+  },
+  {
+   "id": "L_tv",
+   "type": "tv_unit",
+   "x": 2810.0,
+   "y": 2350.0,
+   "rotation": 270,
+   "note": "TV unit (1800x420) against the extended solid hall wall W_entree_o2 (y 1450-3250: 300 mm clear of W_shaft at y 1150, 350 mm clear of G_hall at y 3600), completely behind the solid wall and clear of the widened L-sofa's front clearance (y <= 1410) (owner 2026-12-04)."
+  },
+  {
+   "id": "V_pendant_dining",
+   "type": "pendant_light",
+   "x": -1850.0,
+   "y": 11600.0,
+   "rotation": 99.43,
+   "w": 600,
+   "style_tag": "accent_primary",
+   "note": "Sculptural pendant suspended above the 8-seat dining table."
+  },
+  {
+   "id": "V_pendant_island",
+   "type": "pendant_light",
+   "x": 2860.0,
+   "y": 7750.0,
+   "rotation": 90,
+   "w": 900,
+   "note": "Pendant light above the house-side end of the kitchen island."
+  },
+  {
+   "id": "H_cook",
+   "type": "person_standing",
+   "x": 3950,
+   "y": 7400,
+   "rotation": 90,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Cooking at the run along the party wall"
+  },
+  {
+   "id": "H_living",
+   "type": "person_standing",
+   "x": 1700,
+   "y": 4500,
+   "rotation": 0,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing in the living room"
+  },
+  {
+   "id": "H_dining",
+   "type": "person_standing",
+   "x": -950,
+   "y": 12100,
+   "rotation": 270,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing beside the dining table"
+  },
+  {
+   "id": "L_sofa",
+   "type": "sofa_l",
+   "x": 1010.0,
+   "y": 2800.0,
+   "rotation": 90,
+   "w": 3000.0,
+   "d": 2000.0,
+   "note": "Main run (3000) with its back to the end wall W_left (x 10-960, y 1300-4300) facing the TV on W_entree_o2; return leg (2000) at the garden end (y 3350-4300, x 10-2010) with its back to the kitchen as a room divider. The 1020 mm gap between the return and the hall wall is the way into the living zone."
+  },
+  {
+   "id": "L_bench",
+   "type": "bench",
+   "x": 1290.0,
+   "y": 235.0,
+   "rotation": 180,
+   "w": 2540,
+   "d": 450,
+   "note": "Built-in window bench with storage under the front window (x 20-2560, y 10-460, h 450; window sill 900): the whole window stays clear."
+  },
+  {
+   "id": "L_rug",
+   "type": "rug",
+   "x": 1625.0,
+   "y": 2400.0,
+   "rotation": 0,
+   "w": 1850,
+   "d": 3000,
+   "note": "Rug in front of the main run, x 700-2550, y 900-3900 (no coffee table, owner 2026-12-03)."
+  },
+  {
+   "id": "H_child",
+   "type": "person_child",
+   "x": 1500,
+   "y": 800,
+   "rotation": 0,
+   "note": "Scale figure (ignored by the checks). Child at the window bench."
+  }
+ ],
+ "camera": {
+  "location": [
+   1300,
+   2600,
+   1600
+  ],
+  "target": [
+   4300,
+   9800,
+   1150
+  ],
+  "lens": 18
+ },
+ "cameras": {
+  "living_to_kitchen": {
+   "location": [
+    800,
+    4600,
+    1550
+   ],
+   "target": [
+    2800,
+    9600,
+    1100
+   ],
+   "lens": 20
+  },
+  "kitchen_to_dining": {
+   "location": [
+    1400,
+    9800,
+    1550
+   ],
+   "target": [
+    -2100,
+    12100,
+    1000
+   ],
+   "lens": 21
+  },
+  "dining_to_living": {
+   "location": [
+    -2900,
+    13600,
+    1550
+   ],
+   "target": [
+    1800,
+    7400,
+    1050
+   ],
+   "lens": 20
+  },
+  "living_front": {
+   "location": [
+    2550,
+    4650,
+    1550
+   ],
+   "target": [
+    1100,
+    1400,
+    950
+   ],
+   "lens": 19
+  },
+  "backroom_to_street": {
+   "location": [
+    1300,
+    8150,
+    1550
+   ],
+   "target": [
+    1800,
+    0,
+    1050
+   ],
+   "lens": 20
+  },
+  "front_to_garden": {
+   "location": [
+    1500,
+    1300,
+    1550
+   ],
+   "target": [
+    1600,
+    11800,
+    1150
+   ],
+   "lens": 18
+  },
+  "entrance_to_stairs": {
+   "location": [
+    4600,
+    300,
+    1600
+   ],
+   "target": [
+    4750,
+    4000,
+    1350
+   ],
+   "lens": 18
+  },
+  "stairs_side": {
+   "location": [
+    1200,
+    4800,
+    1550
+   ],
+   "target": [
+    4740,
+    4000,
+    1300
+   ],
+   "lens": 22
+  },
+  "dining_wide": {
+   "location": [
+    -500,
+    13400,
+    1550
+   ],
+   "target": [
+    -3202,
+    9193,
+    1050
+   ],
+   "lens": 20.0
+  },
+  "hall_to_toilet": {
+   "location": [
+    4950,
+    520,
+    1450
+   ],
+   "target": [
+    2793,
+    470,
+    1120
+   ],
+   "lens": 18,
+   "orientation": "portrait"
+  }
+ }
+}
