@@ -5,7 +5,7 @@ Inputs per shot (see docs/style_workflow.md §5):
   2. the prompt `_work/passes/<style>/<cam>/prompt.txt`, or one built with `build_mood_prompt()`
   3. the style's reference board (rear-facing -> kitchen_dining, front-facing -> living_play)
   4. the real site exterior photos for that camera direction
-Output: `views/<style>/mood/<cam>_mood.png` + `<cam>_compare.png`.
+Output: `views/<style>/mood/<cam>_mood.png` (the web viewer pairs it with `eye/<cam>.png`).
 
 Budget guard: every paid call is appended to a JSONL ledger (`.tirol/gemini_spend.jsonl` in the *main*
 checkout, shared by all worktrees). A call is refused when (spent + worst-case estimate) would exceed the cap
@@ -33,12 +33,12 @@ from tirol.style.mood import (
     REAR_FACING_CAMERAS,
     build_mood_prompt,
     camera_exterior_photos,
-    compose_comparison_strip,
 )
 
 DEFAULT_BUDGET_EUR = 20.0
-DEFAULT_MAX_IMAGES = 2  # project rule: max 2 hero shots per round
-HERO_CAMERAS = ("living_to_kitchen", "living_front")
+DEFAULT_MAX_IMAGES = 3  # project rule: max 3 hero shots per round
+HERO_CAMERAS = ("living_to_kitchen", "living_front", "dining_wide")
+DINING_CAMERAS = {"dining_wide"}  # look into the house, but get the kitchen/dining board
 INPUT_MAX_SIDE = 1536  # downscale every input image (fewer input tokens, smaller requests)
 
 
@@ -162,7 +162,6 @@ class MoodJob:
     references: list[Path]
     exterior: list[Path]
     out_mood: Path
-    out_compare: Path
 
     @property
     def n_images(self) -> int:
@@ -173,7 +172,7 @@ def reference_boards(style: StyleProfile, camera: str, root: Path = ROOT) -> lis
     boards = style.reference_boards or {}
     if camera in FRONT_FACING_CAMERAS:
         rels = boards.get("living_play", [])
-    elif camera in REAR_FACING_CAMERAS:
+    elif camera in REAR_FACING_CAMERAS or camera in DINING_CAMERAS:
         rels = boards.get("kitchen_dining", [])
     else:
         rels = []
@@ -207,7 +206,6 @@ def plan_job(variant: str, camera: str, style_name: str = "tirol_main", root: Pa
         references=reference_boards(style, camera, root),
         exterior=camera_exterior_photos(style, camera, root),
         out_mood=mood_dir / f"{camera}_mood.png",
-        out_compare=mood_dir / f"{camera}_compare.png",
     )
 
 
@@ -321,12 +319,6 @@ def generate(job: MoodJob, model: str = "flash", image_size: str = "1K", *, budg
     job.out_mood.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(io.BytesIO(image)) as im:
         im.convert("RGB").save(job.out_mood, optimize=True)
-    compose_comparison_strip(
-        job.base_render,
-        job.out_mood,
-        job.out_compare,
-        title=f"{job.variant} · {job.camera} · {job.style} · {model_id} {image_size}",
-    )
     return entry
 
 
@@ -394,7 +386,7 @@ def main(argv: list[str]) -> int:
     for j in jobs:
         try:
             e = generate(j, a.model, a.size, budget=cap)
-            print(f"  wrote {j.out_mood.relative_to(ROOT)} + {j.out_compare.name}  (€{e['cost_eur']:.3f})")
+            print(f"  wrote {j.out_mood.relative_to(ROOT)}  (€{e['cost_eur']:.3f})")
         except BudgetExceeded as exc:
             print(f"  STOP {j.camera}: {exc}")
             return 2

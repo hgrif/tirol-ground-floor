@@ -39,7 +39,6 @@ def _job(tmp_path, n_ext=1):
         references=[],
         exterior=ext,
         out_mood=tmp_path / "mood" / "living_to_kitchen_mood.png",
-        out_compare=tmp_path / "mood" / "living_to_kitchen_compare.png",
     )
 
 
@@ -75,14 +74,15 @@ def test_estimates_are_conservative_and_ordered():
     assert 20 / pro > 60 and 20 / flash > 100
 
 
-def test_generate_writes_mood_compare_and_ledger(tmp_path, ledger, monkeypatch):
+def test_generate_writes_mood_and_ledger(tmp_path, ledger, monkeypatch):
     from google import genai
 
     calls: list = []
     monkeypatch.setattr(genai, "Client", _fake_client(calls))
     job = _job(tmp_path, n_ext=2)
     entry = gemini.generate(job, "flash", "1K")
-    assert job.out_mood.is_file() and job.out_compare.is_file()
+    assert job.out_mood.is_file()
+    assert not (job.out_mood.parent / "living_to_kitchen_compare.png").exists()
     assert len(calls) == 1 and calls[0]["model"] == "gemini-3.1-flash-image"
     assert len(calls[0]["contents"]) == 1 + 3  # instruction + base + 2 site photos
     assert entry["ok"] and entry["cost_eur"] == gemini.usage_cost("flash", 3000, 1120)
@@ -116,7 +116,7 @@ def test_cli_dry_run_by_default_and_shot_limit(ledger, monkeypatch, capsys):
     assert gemini.main(["optie_1", "--cam", "living_to_kitchen"]) == 0
     assert "dry run" in capsys.readouterr().out
     with pytest.raises(SystemExit, match="max-images"):
-        gemini.main(["optie_1", "--cam", "a,b,c"])
+        gemini.main(["optie_1", "--cam", "a,b,c,d"])
 
 
 def test_load_dotenv_does_not_override_environment(tmp_path, monkeypatch):

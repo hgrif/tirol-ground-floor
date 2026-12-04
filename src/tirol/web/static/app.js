@@ -793,6 +793,7 @@
     add("styled:birdseye", "Bird's-eye (Styled)");
     add("styled:living_to_kitchen", "Eye: Living → Kitchen");
     add("styled:kitchen_to_dining", "Eye: Kitchen → Dining");
+    add("styled:dining_wide", "Eye: Dining (wide)");
     add("styled:dining_to_living", "Eye: Dining → Living");
     add("styled:living_front", "Eye: Living Front");
     add("styled:backroom_to_street", "Eye: Back Room → Street");
@@ -800,6 +801,7 @@
     add("styled:entrance_to_stairs", "Eye: Entrance → Stairs");
     add("styled:stairs_side", "Eye: Stairs (side)");
     add("mood:living_to_kitchen", "AI Mood: Living → Kitchen");
+    add("mood:dining_wide", "AI Mood: Dining (wide)");
     add("plan:plan", "2D Floor Plan");
     add("plan:compare", "2D Plan vs Existing");
     add("styled:overview", "Overview Contact Sheet");
