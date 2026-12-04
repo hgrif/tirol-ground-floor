@@ -168,20 +168,20 @@
    "note": "Owner choice 2026-12-04: warm khaki / sand-olive matte lacquer like data/inspiratie/tirol-woonkamer/22_504121752061991027.png (pixel median of the lit tall-door area x350-480 y260-480 = #BAA57C; shaded doors #A5824C)."
   },
   "kitchen_island_fronts": {
-   "color": "#B6B9BA",
-   "secondary_color": "#9EA2A4",
-   "roughness": 0.32,
-   "metallic": 0.95,
+   "color": "#C9C3BA",
+   "secondary_color": "#AEA9A2",
+   "roughness": 0.42,
+   "metallic": 0.85,
    "pattern": "brushed_metal",
-   "note": "Owner choice 2026-12-04: brushed stainless steel (RVS) island / through-wall counter / peninsula body."
+   "note": "Owner choice 2026-12-04: brushed stainless steel (RVS) island / through-wall counter / peninsula body. Base colour slightly warm so the metal does not read blue from the reflected sky (render check 2026-12-04)."
   },
   "kitchen_island_worktop": {
-   "color": "#BDC0C1",
-   "secondary_color": "#A4A8AA",
-   "roughness": 0.26,
-   "metallic": 0.95,
+   "color": "#CEC8BF",
+   "secondary_color": "#B3AEA7",
+   "roughness": 0.36,
+   "metallic": 0.85,
    "pattern": "brushed_metal",
-   "note": "Owner choice 2026-12-04: brushed stainless steel (RVS) island top with integrated sink - all-RVS island."
+   "note": "Owner choice 2026-12-04: brushed stainless steel (RVS) island top with integrated sink - all-RVS island. Base colour slightly warm so the metal does not read blue from the reflected sky (render check 2026-12-04)."
   },
   "kitchen_worktop": {
    "color": "#ECE5DA",
