@@ -93,7 +93,16 @@ def export_geometry(plan: Plan, out=_DEFAULT) -> dict:
             for r in plan.rooms
         ],
         "openings": opening_boxes(plan),
-        "fixtures": [{"id": f["id"], "kind": f["kind"], "polygon": f["polygon"]} for f in plan.fixtures],
+        "fixtures": [
+            {
+                "id": f["id"],
+                "kind": f["kind"],
+                "polygon": f["polygon"],
+                **({"z0": f["z0"]} if "z0" in f else {}),
+                **({"z1": f["z1"]} if "z1" in f else {}),
+            }
+            for f in plan.fixtures
+        ],
         "roof_features": [
             {"id": f["id"], "kind": f["kind"], "polygon": f["polygon"]} for f in plan.roof_features if "polygon" in f
         ],

@@ -16,6 +16,11 @@ and angles/ (cut-away views around the floor, `--angles N`, default 4, 0 = off) 
 <name> may also be a path to a variant .json (its file stem is the variant name). A variant with design
 errors (non-zero exit of render-variant) is still built, as long as its geometry.json was written.
 
+Render queue + skip (src/tirol/render_queue.py): every Blender job waits for a machine-wide render slot (shared by all
+worktrees and agents; `TIROL_RENDER_SLOTS`, default 1), and is skipped when its inputs (geometry.json, Blender scripts,
+assets, styles, arguments) match the `render_inputs.json` stamp in its views folder. `--force` renders anyway;
+`--no-render` and `--passes` runs are never skipped.
+
 Blender is looked up in: $BLENDER_BIN, `blender` on PATH (Homebrew wrapper /opt/homebrew/bin/blender),
 /Applications/Blender.app/Contents/MacOS/Blender.
 """
@@ -31,6 +36,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+from tirol import render_queue
 from tirol.paths import BASE_NAME, PlanOutputs, compare_sheet, outputs
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -147,12 +153,12 @@ def extract_workers(extra: list[str]) -> int:
 
 
 def _strip_run_flags(extra: list[str]) -> list[str]:
-    """Remove run.py-only flags (--compare, --skip-export, --workers) before invoking build_model.py."""
+    """Remove run.py-only flags (--compare, --skip-export, --force, --workers) before invoking build_model.py."""
     clean: list[str] = []
     i = 0
     while i < len(extra):
         a = extra[i]
-        if a in ("--compare", "--skip-export"):
+        if a in ("--compare", "--skip-export", "--force"):
             i += 1
             continue
         if a == "--workers":
@@ -302,8 +308,12 @@ def main() -> None:
     style_name = extract_style_name(extra)
     subdir = renders_subdir_for(extra)
     skip_export = "--skip-export" in extra
-    workers = min(extract_workers(extra), len(jobs))
-    auto_threads = max(1, (os.cpu_count() or 4) // workers) if workers > 1 else None
+    force = "--force" in extra
+    # parallel Blender jobs are bounded by the machine-wide render slots; split the cores over those slots
+    queue_slots = render_queue.slots() if render_queue.queue_enabled() else len(jobs)
+    workers = min(extract_workers(extra), len(jobs), queue_slots)
+    n_parallel = max(workers, render_queue.slots() if render_queue.queue_enabled() else 1)
+    auto_threads = max(1, (os.cpu_count() or 4) // n_parallel) if n_parallel > 1 else None
 
     # Export variant geometry.json files (in parallel when running multiple variants)
     variant_jobs = [j for j in jobs if j.variant is not None and not skip_export]
@@ -324,10 +334,21 @@ def main() -> None:
             print("ERROR:", msg, flush=True)
             return job.name, 1
         cmd = blender_cmd(blender, job, extra, auto_threads=auto_threads)
-        print("+", " ".join(cmd), flush=True)
-        rc = subprocess.run(cmd, check=False, cwd=ROOT).returncode
-        if rc == 0 and "--no-render" not in extra:
-            rdir = job.out / subdir
+        build_args = cmd[cmd.index("--") + 1 :]
+        rdir = job.out / subdir
+        renders = "--no-render" not in extra
+        cacheable = renders and "--passes" not in extra
+        key = render_queue.input_key(job.geometry, build_args, blender, root=ROOT) if cacheable else None
+        if key and not force and render_queue.is_current(rdir, build_args, key):
+            print(f"[run] {job.name}: renders in {rdir.relative_to(ROOT)} are current (inputs unchanged); "
+                  "skipping Blender (--force to render anyway)", flush=True)  # fmt: skip
+            return job.name, 0
+        with render_queue.render_slot(f"{job.name} [{subdir}]", root=ROOT):
+            print("+", " ".join(cmd), flush=True)
+            rc = subprocess.run(cmd, check=False, cwd=ROOT).returncode
+        if rc == 0 and key:
+            render_queue.record(rdir, build_args, key)
+        if rc == 0 and renders:
             title = f"Tirol 104 ground floor: {job.name}" + (f" ({style_name})" if style_name else "")
             sheet = contact_sheet(rdir, title=title)
             if sheet:

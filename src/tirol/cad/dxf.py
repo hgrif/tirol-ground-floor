@@ -295,7 +295,8 @@ def _draw_rooms(msp, plan: Plan, avoid_geom=None) -> None:
 def _draw_fixtures(msp, plan: Plan) -> None:
     for f in plan.fixtures:
         poly = Polygon(f["polygon"])
-        msp.add_lwpolyline(f["polygon"], close=True, dxfattribs={"layer": "A-FIXT"})
+        attribs = {"layer": "A-FIXT", "linetype": "DASHED"} if f.get("z0", 0) >= 1500 else {"layer": "A-FIXT"}
+        msp.add_lwpolyline(f["polygon"], close=True, dxfattribs=attribs)
         if "stair" in f.get("kind", ""):
             minx, miny, maxx, maxy = poly.bounds
             y = miny + 220.0

@@ -45,7 +45,10 @@ def render(plan: Plan, out=None, title="Tirol 104 — ground floor (current situ
         c = p.representative_point()
         ax.text(c.x, c.y, f"{r['name_en']}\n{p.area / 1e6:.1f} m²", ha="center", va="center", fontsize=8)
     for f in plan.fixtures:
-        ax.add_patch(MplPolygon(f["polygon"], closed=True, fc="#e5e7eb", ec="#6b7280", lw=0.5, hatch="///"))
+        if f.get("z0", 0) >= 1500:  # overhead ceiling koof / bulkhead: dashed outline only
+            ax.add_patch(MplPolygon(f["polygon"], closed=True, fc="none", ec="#6b7280", lw=0.7, ls="--"))
+        else:
+            ax.add_patch(MplPolygon(f["polygon"], closed=True, fc="#e5e7eb", ec="#6b7280", lw=0.5, hatch="///"))
     for w in plan.walls:
         s = wall_solid(w)
         ax.add_patch(
