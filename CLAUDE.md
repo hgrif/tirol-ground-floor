@@ -50,6 +50,8 @@ uv run tirol render-variant <name>     # + geometry.json, plan/{plan.png,compare
 uv run tirol variant-all               # all variants in model/variants/
 uv run python scripts/blender/run.py --variant <name>   # Blender top/bird's-eye/eye-level renders of a variant
 uv run python scripts/variant_discussion.py [name]      # sketch | render discussion sheets (docs/figures/variant_discussion/)
+uv run tirol mood <name> [--cam a,b] [--model flash|pro] [--yes]   # Layer-2 AI mood via Gemini: dry run unless --yes;
+                                                                   # €20 cap (GEMINI_BUDGET_EUR), `tirol mood --spend` = ledger
 uv run tirol style-status [<name>]                     # check age (>24h) of styled & AI mood renders before rerunning
 uv run tirol cad [--variant <name> | --all-variants | --all]        # LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM in parallel (opt-in)
 uv run tirol render-all [--variant <name> | --all-variants | --all] # Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
