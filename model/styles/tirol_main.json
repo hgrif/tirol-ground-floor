@@ -227,13 +227,10 @@
    "note": "Plush high-pile colourful patterned wool rug anchoring the living area"
   },
   "stair": {
-   "color": "#A08263",
-   "secondary_color": "#737E4B",
-   "roughness": 0.5,
-   "pattern": "oak_plank",
-   "scale": 1.4,
-   "bump_strength": 0.07,
-   "note": "Warm honey oak treads with optional olive/striped runner detail from tirol-hal board"
+   "color": "#4F2A43",
+   "roughness": 0.42,
+   "pattern": "solid",
+   "note": "Aubergine-painted stair (owner, 2026-12-04), same for all variants"
   },
   "storage_fronts": {
    "color": "#D4C6B2",
