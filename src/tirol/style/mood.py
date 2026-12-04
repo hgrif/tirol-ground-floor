@@ -18,8 +18,8 @@ DISCLAIMER = (
     "All dimensions, clearances & structure come from model/plan.json and Blender."
 )
 
-REAR_FACING_CAMERAS = {"living_to_kitchen", "kitchen_to_dining", "eye_level", "living_to_garden"}
-FRONT_FACING_CAMERAS = {"living_front", "dining_to_living"}
+REAR_FACING_CAMERAS = {"living_to_kitchen", "kitchen_to_dining", "front_to_garden", "eye_level", "living_to_garden"}
+FRONT_FACING_CAMERAS = {"living_front", "dining_to_living", "backroom_to_street"}
 
 
 def _load_font(size: int):
