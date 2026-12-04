@@ -818,6 +818,13 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         for ox, oy, oz, sc in offsets:
             f.sphere(ox, oy, crown_z + oz, crown_r * 1.2 * sc, crown_r * 1.2 * sc, h * 0.30 * sc, mats["foliage"])
 
+    elif t == "slat_screen":
+        sw, pitch = it.get("slat_w", 40) * MM, it.get("slat_pitch", 100) * MM
+        n = max(2, round((w - sw) / pitch) + 1)
+        step = (w - sw) / (n - 1)
+        for k in range(n):
+            f.box(-w / 2 + sw / 2 + k * step, 0, 0.0, sw, d, h, accent_mat or mats["walls"], bevel=0.003)
+
     elif t == "wall_art":
         f.box(0, 0, 0.0, w, d, h, mats["dining_wood"], bevel=0.005)
         f.box(0, -d * 0.35, 0.04, w - 0.08, d * 0.4, h - 0.08, mats["art"])

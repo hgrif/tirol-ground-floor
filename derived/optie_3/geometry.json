@@ -1861,6 +1861,41 @@
    ]
   },
   {
+   "id": "K_slats",
+   "type": "slat_screen",
+   "name": "Slatted screen (vertical fins) standing on a counter",
+   "category": "living",
+   "polygon": [
+    [
+     3235.0,
+     8600.0
+    ],
+    [
+     3235.0,
+     8450.0
+    ],
+    [
+     4825.0,
+     8450.0
+    ],
+    [
+     4825.0,
+     8600.0
+    ]
+   ],
+   "center": [
+    4030.0,
+    8525.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 1590.0,
+   "d": 150.0,
+   "z0": 900,
+   "h": 1400.0,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
    "id": "K_counter_shed",
    "type": "kitchen_run",
    "name": "Kitchen base run (worktop)",
