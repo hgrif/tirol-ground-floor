@@ -1,6 +1,6 @@
 # check-variant optie_2: OK
 
-**0 errors, 8 warnings, 22 info**
+**0 errors, 8 warnings, 23 info**
 
 ## Geometry validity
 
@@ -9,17 +9,14 @@
 ## Items in rooms
 
 - **info**: K_island (kitchen_island) is built around W_rear_orig on purpose (0.157 m2 of wall inside it) `K_island, W_rear_orig`
-
-## Clearance zones
-
-- **warning**: L_sofa_front (sofa_2): front clearance (450 mm) 50% blocked by L_sofa `L_sofa_front, L_sofa`
+- **info**: S_cab_1 (wardrobe) is built around X_slant on purpose (0.030 m2 of wall inside it) `S_cab_1, X_slant`
 
 ## Walkway widths
 
-- **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living_o2, R_pantry_o2`
-- **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run_stair, K_run_sink, K_island`
-- **info**: front door -> garden door O_dining_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
-- **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
+- **info**: front door -> living: narrowest free width 1090 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living_o2, R_pantry_o2`
+- **info**: front door -> kitchen work zone: narrowest free width 1090 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run_sink, K_island`
+- **info**: front door -> garden door O_dining_doors: narrowest free width 1090 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
+- **info**: front door -> garden door O_kitchen_doors: narrowest free width 1090 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
 - **info**: front door -> door O_toilet (wc/bathroom): narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_toilet`
 
@@ -27,6 +24,7 @@
 
 - **info**: work triangle OK: sink-hob 2035, hob-fridge 2277, fridge-sink 1300, sum 5612 mm `K_run_sink, K_island, K_tall`
 - **info**: K_island <-> K_run_sink: 1210 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_run_sink`
+- **info**: K_island <-> K_tall: 1210 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_tall`
 
 ## Sanitary
 
@@ -48,9 +46,9 @@
 - **warning**: X_dining_kast (partition) removed: load-bearing status unknown - needs structural engineer `X_dining_kast`
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_end_wall_storage (added) in load-bearing wall W_left: lintel / structural engineer `O_end_wall_storage, W_left`
-- **info**: K_run_stair (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_run_stair, W_party`
+- **warning**: O_nook_window (added) in possibly load-bearing (unknown) wall X_kast: lintel / structural engineer `O_nook_window, X_kast`
 - **info**: K_run_sink (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_run_sink, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_run_stair (W_party); K_tall (W_party); K_run_sink (W_party, W_rear_orig); K_wall_cab (W_party, W_rear_orig); K_island (W_rear_orig); P_sofa (X_rear_dining); S_cab_1 (X_slant); S_cab_3 (W_left); L_sofa_front (W_front, W_left); L_sofa (W_left) `I_wc_fontein, W_front, K_run_stair, W_party, K_tall, K_run_sink, W_rear_orig, K_wall_cab, K_island, P_sofa, X_rear_dining, S_cab_1, X_slant, S_cab_3, W_left, L_sofa_front, L_sofa`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_run_stair (W_party); K_tall (W_party); K_run_sink (W_party, W_rear_orig); K_wall_cab (W_party, W_rear_orig); K_island (W_rear_orig); P_sofa (X_rear_dining); S_cab_1 (X_slant); S_cab_3 (W_left); L_sofa (W_front, W_left) `I_wc_fontein, W_front, K_run_stair, W_party, K_tall, K_run_sink, W_rear_orig, K_wall_cab, K_island, P_sofa, X_rear_dining, S_cab_1, X_slant, S_cab_3, W_left, L_sofa`
 
 ## Floor build-up / headroom
 
@@ -62,16 +60,16 @@
 ## Metrics
 
 - Room area: 90.8 m2 (dining 33.0, hall 7.0, kitchen 16.9, living 19.2, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
-- Counts: items 23, walls_removed 4, walls_added 5, openings_removed 3, openings_added 4, openings_modified 0, rooms_removed 3, rooms_added 4
-- Counter length: 4820 mm
+- Counts: items 20, walls_removed 4, walls_added 5, openings_removed 3, openings_added 4, openings_modified 0, rooms_removed 3, rooms_added 4
+- Counter length: 4620 mm
 - Work triangle: sink-hob 2035 mm, hob-fridge 2277 mm, fridge-sink 1300 mm, sum 5612 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
-| living | 1210 |
-| kitchen work zone | 1210 |
-| garden door O_dining_doors | 1210 |
-| garden door O_kitchen_doors | 1210 |
+| living | 1090 |
+| kitchen work zone | 1090 |
+| garden door O_dining_doors | 1090 |
+| garden door O_kitchen_doors | 1090 |
 | stair foot F_stair | 1210 |
 | door O_toilet (wc/bathroom) | 1210 |
 
