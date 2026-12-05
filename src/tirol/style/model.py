@@ -77,6 +77,7 @@ class MaterialSpec(_Strict):
     bump_strength: float = Field(default=0.08, ge=0.0, le=1.0)
     texture: str | None = None  # image_tile: repo-relative image of one tile (square)
     tile_size_mm: float | None = Field(default=None, gt=0.0)  # image_tile: real-world edge length of that tile
+    rotation_deg: float = 0.0  # image_tile: rotate the tile grid about Z (45 = laid diagonally to the house grid)
     note: str = ""
     # Layer-2 AI mood: binding wording for this material; with `texture` the image is attached as a sample
     ai_prompt: str | None = None
