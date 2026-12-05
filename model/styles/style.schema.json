@@ -346,6 +346,11 @@
      "default": null,
      "title": "Tile Size Mm"
     },
+    "rotation_deg": {
+     "default": 0.0,
+     "title": "Rotation Deg",
+     "type": "number"
+    },
     "note": {
      "default": "",
      "title": "Note",

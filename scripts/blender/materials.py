@@ -5,6 +5,7 @@ All colours are converted from sRGB #RRGGBB hex to linear RGB so they render acc
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import bpy
@@ -224,6 +225,8 @@ def _image_tile(nt, bsdf, spec: dict, rough: float, bump_s: float) -> None:
     mapping = nt.nodes.new("ShaderNodeMapping")
     s = 1000.0 / float(spec["tile_size_mm"])  # world metres -> tile repeats
     mapping.inputs["Scale"].default_value = (s, s, s)
+    # Rotate the tile grid about world Z (POINT mapping applies scale then rotation; -angle turns the pattern by +angle)
+    mapping.inputs["Rotation"].default_value = (0.0, 0.0, -math.radians(float(spec.get("rotation_deg", 0.0))))
     nt.links.new(geo.outputs["Position"], mapping.inputs["Vector"])
     tex = nt.nodes.new("ShaderNodeTexImage")
     tex.image = bpy.data.images.load(str(path), check_existing=True)
