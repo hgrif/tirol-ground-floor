@@ -10,7 +10,25 @@ edits back into the variant JSON is the planned next step (see the end of this p
 uv run tirol pascal                 # base plan     -> derived/current/pascal/scene.json
 uv run tirol pascal optie_1         # one variant   -> derived/optie_1/pascal/scene.json
 uv run tirol pascal --all           # base + every variant
+uv run tirol pascal optie_1 --open  # export + push into the local editor + open it in the browser
+uv run tirol pascal optie_1 --pull  # save the editor's current graph (your edits) without exporting
 ```
+
+**One command to open a plan: `--open`.** It exports, starts the local editor if it isn't running (`pascal start`),
+sends the scene to the editor as project **`tirol-<name>`** (`_` becomes `-`: `tirol-optie-1`, title
+"Tirol 104 · optie_1") and opens `http://pascal.localhost:<port>/scene/tirol-<name>`. Each plan keeps one project and
+one URL; re-running `--open` overwrites that project with a fresh export. `--no-browser` only prints the URL; with
+`--all` every plan is pushed. No Load Build dialog, no file picker.
+
+**Your edits are saved before an overwrite.** `derived/<name>/pascal/pushed.json` records the version we sent. If the
+editor's version differs on the next `--open` (you edited, or the project existed already), the stored graph is first
+written to `derived/<name>/pascal/edited/tirol-<name>-v<version>.json` and `edited/latest.json`. Just viewing a scene
+doesn't change its version. `--pull` writes the same files on demand; `edited/latest.json` is what the import step will
+read. Reload the browser tab after an `--open`, so an open tab doesn't keep showing (and saving) the old scene.
+
+How it works (`src/tirol/pascal_live.py`): the local editor's own scene API on `127.0.0.1`, no login: `POST /api/scenes`
+`{id, name, graph}` creates, `PUT /api/scenes/<id>` `{graph, expectedVersion}` overwrites, `GET /api/scenes/<id>`
+returns `{version, graph, …}`. The `pascal` command is used when installed, else `npx @pascal-app/cli@1.1.6`.
 
 The scene files are derived (gitignored, regenerated in < 1 s, byte-identical for the same input). **`model/plan.json`
 and `model/variants/*.json` stay the source of truth**: edits made in Pascal are lost on the next export until the
@@ -30,11 +48,11 @@ API key.
    Projects live in `~/.pascal/data/pascal.db`. Note: on an *interactive* first `npx` run the CLI also installs itself
    globally (`npm i -g`); run it once with `--no-open` from a non-interactive shell, or accept that.
    `npx @pascal-app/cli stop` stops it.
-3. Load the scene: **Settings panel → Load Build** and pick `derived/<plan>/pascal/scene.json`, or **drag the file onto
+3. Load the scene: `uv run tirol pascal <name> --open` (above), or by hand: **Settings panel → Load Build** and pick `derived/<plan>/pascal/scene.json`, or **drag the file onto
    the editor**. The *Ready to import* dialog lists the counts (walls, doors, windows, zones, ceilings, items) and runs
    the same checks as `scripts/pascal/validate_scene.mjs`.
-4. To keep a copy of your edits, use the editor's save / download (project file); that JSON has the same
-   `{ nodes, rootNodeIds }` shape and is what the import step will read.
+4. To keep a copy of your edits: `uv run tirol pascal <name> --pull` (or the editor's save / download); that JSON has
+   the same `{ nodes, rootNodeIds }` shape and is what the import step will read.
 
 Furniture models are Pascal's own catalogue GLBs, referenced by their public catalogue URL (Pascal's asset CDN), exactly as
 the editor stores an item dropped from its catalogue; fetching them sends no plan data.
@@ -123,12 +141,12 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 - Freezer columns use `fridge-single` (Pascal has no freezer-only compartment); the compact combi-microwave is
   Pascal's `microwave` compartment.
 - Pascal may rebuild room zones / floors from the walls on load; the zone polygons are ours.
-- Not yet opened in the running editor by the exporter's author (needs a browser and the runtime download); only the
-  schema / Load Build pre-flight has been run.
+- 2026-12-06: `current` and `optie_1` pushed with `--open` and opened in the local editor (1.1.6): walls, rooms and
+  furniture load; the editor reports a few wall ends as not joined (the in-line walls listed under Coordinates).
 
 ## Import back (planned, step 2)
 
-Read the saved project JSON (`{ nodes, rootNodeIds }`), match nodes by `metadata.tirol_id`, and write changes into the
+Read the saved project JSON (`derived/<name>/pascal/edited/latest.json` from `--pull`, `{ nodes, rootNodeIds }`), match nodes by `metadata.tirol_id`, and write changes into the
 variant JSON: item `x, y` = (X × 1000, −Z × 1000), rotation = yaw in degrees; sofa parts → back to the L item; a
 cabinet run's module widths / order / compartments → the item's `w`, `features` (role + offset from the run's left end)
 and `h` = plinth + carcass (+ worktop). Walls and openings are imported only as a reviewed diff (structural walls need
