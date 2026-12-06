@@ -14,7 +14,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 4 | Structural engineer questions | ⬜ not started | — |
 | 5 | Style profile + furnishing + visualisation | ✅ Phase 1 & 2 done (`tirol_main` owner profile + real front/rear exteriors rendered across optie_1–4) | `src/tirol/style/`, `model/styles/tirol_main.json`, `data/inspiratie/`, `data/tuin/`, `docs/style_workflow.md`, `derived/_compare/tirol_main*.png` |
 | 3b | Hand editing in Sweet Home 3D (export → edit → import) | 🟡 export done 2026-12-06; import next | `docs/tools/sweet_home_3d.md`, `src/tirol/sh3d.py`, `uv run tirol sh3d` |
-| 3c | Hand editing in Pascal Editor (spike: export → edit kitchen runs / furniture → import) | 🟡 export spike done 2026-12-06 (schema-validated against `@pascal-app/core` 1.1.6); import next | `docs/tools/pascal_editor.md`, `src/tirol/pascal.py`, `uv run tirol pascal` |
+| 3c | Hand editing in Pascal Editor (spike: export → edit kitchen runs / furniture → import) | 🟡 export spike done 2026-12-06 (schema-validated against `@pascal-app/core` 1.1.6); `--open`/`--pull` to the local editor 2026-12-06; import next | `docs/tools/pascal_editor.md`, `src/tirol/pascal.py`, `src/tirol/pascal_live.py`, `uv run tirol pascal <name> --open` |
 | 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | 🟡 CAD pipeline ready (`tirol cad` / `tirol render-all`) | `docs/tools/cad.md`, `src/tirol/cad/`, `scripts/cad/build_freecad.py` |
 
 ## 0. Foundation — done

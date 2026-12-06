@@ -757,13 +757,31 @@ def export_variant(name: str) -> Path:
 
 
 def main(args: list[str]) -> None:
-    """`tirol pascal [<variant> ...] [--all]`: no names = the base plan; --all = base plan + every variant."""
+    """`tirol pascal [<variant> ...] [--all] [--open [--no-browser] | --pull]`.
+
+    No names = the base plan; --all = base plan + every variant. --open sends each scene to the local editor (project
+    `tirol-<name>`) and opens it; --pull saves the editor's current graph without exporting (pascal_live.py).
+    """
     from tirol.design.apply import list_variants
+    from tirol.pascal_live import PascalError, open_scene, pull
     from tirol.plan import ROOT
 
+    unknown = [a for a in args if a.startswith("-") and a not in {"--all", "--open", "--pull", "--no-browser"}]
+    if unknown or ("--open" in args and "--pull" in args):
+        raise SystemExit(f"usage: tirol pascal [<variant> ...] [--all] [--open [--no-browser] | --pull]  (got {args})")
     names = [a for a in args if not a.startswith("-")]
     if "--all" in args:
         names = ["current", *list_variants()]
-    paths = [export_base() if n == "current" else export_variant(n) for n in names or ["current"]]
-    for p in paths:
-        print(f"pascal: {p.relative_to(ROOT)}")
+    names = names or ["current"]
+    try:
+        if "--pull" in args:
+            for n in names:
+                pull(n)
+            return
+        paths = [export_base() if n == "current" else export_variant(n) for n in names]
+        for n, p in zip(names, paths, strict=True):
+            print(f"pascal: {p.relative_to(ROOT)}")
+            if "--open" in args:
+                open_scene(n, p, browser="--no-browser" not in args)
+    except PascalError as e:
+        raise SystemExit(f"pascal: {e}") from None

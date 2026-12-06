@@ -18,7 +18,7 @@ Styles:        styles                        list model/styles/*.json
                style-schema                  write model/styles/style.schema.json
 Sweet Home 3D: sh3d [<variant> ...] [--all]     .sh3d to edit in Sweet Home 3D (derived/<name>/model/<name>.sh3d;
                                              no names = base plan, --all = base + every variant)
-Pascal:        pascal [<variant> ...] [--all] Pascal Editor scene graph (derived/<name>/pascal/scene.json; Load Build)
+Pascal:        pascal [<variant> ...] [--all] [--open|--pull] Pascal Editor scene (derived/<name>/pascal/); --open = into the local editor
 CAD & All:     cad [options]                 LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM (.FCStd/.step/.ifc/SVG) in parallel
                render-all [options]          Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
 CI:            check-derived                 verify derived/ geometry, reports, and variant schema are in sync
