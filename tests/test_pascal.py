@@ -13,6 +13,7 @@ import os
 import shutil
 import subprocess
 
+import numpy as np
 import pytest
 from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
@@ -25,7 +26,6 @@ from tirol.pascal import (
     build_scene,
     layout_modules,
     local_to_pascal,
-    nid,
     opening_segment,
     to_pascal,
     wall_lines,
@@ -194,6 +194,8 @@ def test_items_and_runs_sit_on_their_footprint(exported):
                 continue
             if n["metadata"].get("part"):  # L-sofa parts: checked separately
                 continue
+            if n["metadata"].get("run_part") or n["metadata"].get("back_mm"):  # split / back runs: own test
+                continue
             assert to_plan([n["position"][0], n["position"][2]]) == pytest.approx((it.spec.x, it.spec.y), abs=0.1)
             rot = n["rotation"][1] if n["type"] == "item" else n["rotation"]
             assert rot == pytest.approx(yaw(it.spec.rotation))
@@ -206,16 +208,47 @@ def test_kitchen_features_land_in_their_module(exported):
     for it in items:
         if not it.spec.features:
             continue
-        run = nodes.get(nid("cabinet", it.id))
-        if run is None:
+        runs = [n for n in _front_runs(nodes, it.id)]
+        if not runs:
             continue
         pts = it.feature_points()
-        for mid in run["children"]:
-            mod = nodes[mid]
-            for role in mod["metadata"]["roles"]:
-                lx, lz = mod["position"][0], 0.0
-                centre = to_plan(local_to_pascal(run["position"], run["rotation"], lx, lz))
-                assert math.dist(centre, pts[role]) <= mod["width"] * 500 + 1, (it.id, role)
+        for run in runs:
+            for mid in run["children"]:
+                mod = nodes[mid]
+                for role in mod["metadata"]["roles"]:
+                    lx, lz = mod["position"][0], 0.0
+                    centre = to_plan(local_to_pascal(run["position"], run["rotation"], lx, lz))
+                    assert math.dist(centre, pts[role]) <= mod["width"] * 500 + 1, (it.id, role)
+
+
+def _front_runs(nodes: dict, item_id: str) -> list[dict]:
+    """The item's own cabinet runs (one, or several when split at Pascal's 3 m limit), without island back runs."""
+    return [
+        n
+        for n in nodes.values()
+        if n["type"] == "cabinet" and n["metadata"].get("tirol_id") == item_id and not n["metadata"].get("back_mm")
+    ]
+
+
+def test_cabinet_runs_respect_pascal_limits_and_cover_the_item(exported):
+    """Runs stay within Pascal's schema limits (width <= 3 m, back overhang <= 0.45 m); split runs add up to the
+    item's full width, and a two-sided island gets one back-facing run per back stretch."""
+    _, _, items, scene = exported
+    nodes = scene["nodes"]
+    for n in nodes.values():
+        if n["type"] == "cabinet":
+            assert n["width"] <= 3.0 + 1e-9, n["id"]
+            assert n["countertopBackOverhang"] <= 0.45 + 1e-9, n["id"]
+    for it in items:
+        runs = _front_runs(nodes, it.id)
+        if len(runs) > 1:
+            assert sum(r["width"] for r in runs) == pytest.approx(it.w / 1000, abs=1e-3), it.id
+            centre = sum(np.array(to_plan([r["position"][0], r["position"][2]])) * r["width"] for r in runs)
+            assert tuple(centre / sum(r["width"] for r in runs)) == pytest.approx((it.spec.x, it.spec.y), abs=0.5)
+        backs = [n for n in nodes.values() if n["type"] == "cabinet" and n["metadata"].get("tirol_id") == it.id
+                 and n["metadata"].get("back_mm")]  # fmt: skip
+        for b in backs:
+            assert b["rotation"] == pytest.approx(yaw(it.spec.rotation + 180))
 
 
 @pytest.mark.parametrize(

@@ -343,6 +343,8 @@ def add_rooms(scene: Scene, plan: Plan) -> None:
 PLINTH = 100  # mm, Pascal's default plinth
 COUNTERTOP = 20  # mm, Pascal's default worktop thickness
 BASE_DEPTH = 600  # mm, module depth of islands / peninsulas (the rest is worktop overhang at the back)
+MAX_RUN_WIDTH = 3000  # mm: Pascal cabinet.width max (schema/nodes/cabinet.js @ core 1.1.6)
+MAX_BACK_OVERHANG = 450  # mm: Pascal cabinet.countertopBackOverhang max
 FILLER_MIN = 150  # mm: a smaller leftover gap widens its neighbour instead of becoming a module
 
 # role -> (module width mm, module label); widths follow our library (IKEA METOD 60 / 80)
@@ -466,6 +468,123 @@ def _module_label(tier: str, roles: list[str]) -> str:
     return {"base": "Drawer base", "tall": "Tall larder", "wall": "Wall cabinet"}[tier]
 
 
+def _split_runs(modules: list[dict], width: float) -> list[tuple[float, float, list[dict]]]:
+    """Cut a module list into consecutive runs of at most ``MAX_RUN_WIDTH`` (Pascal's schema limit), at module
+    boundaries. Returns ``(x0, x1, modules)`` per run in mm from the item's local left end."""
+    runs: list[tuple[float, float, list[dict]]] = []
+    x0, cur = 0.0, []
+    for mod in modules:
+        if cur and mod["x0"] + mod["w"] - x0 > MAX_RUN_WIDTH + 1e-6:
+            runs.append((x0, mod["x0"], cur))
+            x0, cur = mod["x0"], []
+        cur.append(mod)
+    runs.append((x0, width, cur))
+    return runs
+
+
+def _emit_runs(
+    scene: Scene,
+    it,
+    *,
+    key: str,
+    label: str,
+    tier: str,
+    modules: list[dict],
+    width: float,
+    lx0: float,
+    ly: float,
+    rotation: float,
+    depth: float,
+    carcass: float,
+    countertop: bool,
+    back_overhang: float,
+    z_shift: float,
+    freestanding: bool,
+    meta: dict,
+) -> str:
+    """One or more Pascal cabinet runs (split at MAX_RUN_WIDTH) for a strip of ``modules`` that starts at item-local
+    x ``lx0`` (mm, from the item centre) at item-local depth ``ly``. ``rotation`` = plan degrees of the strip's front.
+    Returns the first run's id."""
+    a = math.radians(rotation - it.spec.rotation)  # strip direction inside the item frame (0 or 180 deg)
+    first = ""
+    parts = _split_runs(modules, width)
+    for p, (x0, x1, mods) in enumerate(parts):
+        rw = x1 - x0
+        cx_local = lx0 + (x0 + rw / 2) * math.cos(a)
+        wx, wy = it.local_to_world(cx_local, ly)
+        suffix = [key] if key else []
+        if len(parts) > 1 and p:
+            suffix.append(f"part{p + 1}")
+        run_id = nid("cabinet", it.id, *suffix)
+        first = first or run_id
+        name = label if len(parts) == 1 else f"{label} ({p + 1}/{len(parts)})"
+        scene.add(
+            {
+                "id": run_id,
+                "type": "cabinet",
+                "name": _name(it.id, name),
+                "runTier": tier,
+                "position": [m(wx), m(it.z0) if tier == "wall" else 0, m(-wy)],
+                "rotation": yaw(rotation),
+                "width": m(rw),
+                "depth": m(depth),
+                "carcassHeight": m(carcass),
+                "plinthHeight": m(PLINTH) if tier != "wall" else 0,
+                "showPlinth": tier != "wall",
+                "toeKickDepth": 0.075 if tier != "wall" else 0,
+                "withCountertop": countertop,
+                "countertopThickness": m(COUNTERTOP) if countertop else 0,
+                "countertopOverhang": 0.02 if countertop else 0,
+                "countertopBackOverhang": m(back_overhang),
+                "withFinishedBack": freestanding,
+                "withFinishedEnds": freestanding,
+                "children": [],
+                "metadata": _meta(it.id, "design", None, **meta, **({"run_part": p + 1} if len(parts) > 1 else {})),
+            },
+            scene.level_id,
+        )
+        cab_type = "tall" if tier == "tall" else "base"
+        for mod in mods:
+            k = modules.index(mod)
+            mid = nid("cabinet-module", it.id, f"{key}m{k}" if key else f"m{k}")
+            scene.add(
+                {
+                    "id": mid,
+                    "type": "cabinet-module",
+                    "name": _name(it.id, f"{key + ' ' if key else ''}{k + 1} {_module_label(tier, mod['roles'])}"),
+                    "cabinetType": cab_type,
+                    "position": [
+                        m(mod["x0"] - x0 + mod["w"] / 2 - rw / 2),
+                        m(PLINTH) if tier != "wall" else 0,
+                        m(z_shift),
+                    ],
+                    "rotation": 0,
+                    "width": m(mod["w"]),
+                    "depth": m(depth),
+                    "carcassHeight": m(carcass),
+                    "plinthHeight": m(PLINTH) if tier != "wall" else 0,
+                    "showPlinth": False,
+                    "withCountertop": False,
+                    "countertopThickness": 0,
+                    "toeKickDepth": 0.075 if tier != "wall" else 0,
+                    "stack": _stack(mid, tier, mod["roles"], carcass / 1000),
+                    "children": [],
+                    "metadata": _meta(
+                        it.id,
+                        "design",
+                        None,
+                        module=k,
+                        roles=mod["roles"],
+                        x0_mm=round(mod["x0"], 1),
+                        w_mm=round(mod["w"], 1),
+                        **({"part": key} if key else {}),
+                    ),
+                },
+                run_id,
+            )
+    return first
+
+
 def add_cabinet_run(
     scene: Scene,
     it,
@@ -476,15 +595,17 @@ def add_cabinet_run(
     freestanding: bool = False,
     tirol_type: str | None = None,
 ) -> str:
-    """One Pascal cabinet run for placed item ``it``: run node at the footprint centre, modules along local x."""
+    """Pascal cabinet run(s) for placed item ``it``: modules along local x, split into runs of at most
+    MAX_RUN_WIDTH. A two-sided island (``back_cabinets``) gets back-facing runs too, each with its own worktop
+    (Pascal caps the worktop's back overhang at MAX_BACK_OVERHANG)."""
     w, d, h, z0 = it.w, it.d, it.h, it.z0
     backs = list(getattr(it.spec, "back_cabinets", None) or []) if freestanding else []
     if backs:  # cupboards on both long sides: the front row is what the back rows leave of the depth
         depth = max(300.0, d - max(b.depth for b in backs))
-        back_overhang = d - depth  # the worktop covers the back rows (and any knee-space overhang)
+        back_overhang = 0.0
     else:
         depth = BASE_DEPTH if freestanding and d > BASE_DEPTH else d
-        back_overhang = min(450, d - depth) if freestanding else 0
+        back_overhang = min(MAX_BACK_OVERHANG, d - depth) if freestanding else 0
     z_shift = (d - depth) / 2  # modules sit at the front of a deeper island footprint; the worktop overhangs behind
     if tier == "base":
         carcass = h - PLINTH - COUNTERTOP
@@ -494,150 +615,31 @@ def add_cabinet_run(
         carcass = h
     carcass = min(max(carcass, 400), 2400)
     depth = min(max(depth, 300), 1200)
-    pos = [m(it.spec.x), m(z0) if tier == "wall" else 0, m(-it.spec.y)]
-    run_id = nid("cabinet", it.id)
-    run = {
-        "id": run_id,
-        "type": "cabinet",
-        "name": _name(it.id, label),
-        "runTier": tier,
-        "position": pos,
-        "rotation": yaw(it.spec.rotation),
-        "width": m(min(w, 3000)),
-        "depth": m(depth),
-        "carcassHeight": m(carcass),
-        "plinthHeight": m(PLINTH) if tier != "wall" else 0,
-        "showPlinth": tier != "wall",
-        "toeKickDepth": 0.075 if tier != "wall" else 0,
-        "withCountertop": tier == "base",
-        "countertopThickness": m(COUNTERTOP) if tier == "base" else 0,
-        "countertopOverhang": 0.02 if tier == "base" else 0,
-        "countertopBackOverhang": m(back_overhang),
-        "withFinishedBack": freestanding,
-        "withFinishedEnds": freestanding,
-        "children": [],
-        "metadata": _meta(
-            it.id,
-            "design",
-            None,
-            tirol_type=tirol_type or it.lib.key,
-            footprint_mm={"w": w, "d": d, "h": h, "z0": z0},
-            features=[{"role": r, "offset": o} for r, o in features],
-        ),
+    meta = {
+        "tirol_type": tirol_type or it.lib.key,
+        "footprint_mm": {"w": w, "d": d, "h": h, "z0": z0},
+        "features": [{"role": r, "offset": o} for r, o in features],
     }
-    scene.add(run, scene.level_id)
-    for k, mod in enumerate(layout_modules(w, features, tier)):
-        mid = nid("cabinet-module", it.id, f"m{k}")
-        cab_type = "tall" if tier == "tall" else "base"
-        scene.add(
-            {
-                "id": mid,
-                "type": "cabinet-module",
-                "name": _name(it.id, f"{k + 1} {_module_label(tier, mod['roles'])}"),
-                "cabinetType": cab_type,
-                "position": [m(mod["x0"] + mod["w"] / 2 - w / 2), m(PLINTH) if tier != "wall" else 0, m(z_shift)],
-                "rotation": 0,
-                "width": m(mod["w"]),
-                "depth": m(depth),
-                "carcassHeight": m(carcass),
-                "plinthHeight": m(PLINTH) if tier != "wall" else 0,
-                "showPlinth": False,
-                "withCountertop": False,
-                "countertopThickness": 0,
-                "toeKickDepth": 0.075 if tier != "wall" else 0,
-                "stack": _stack(mid, tier, mod["roles"], carcass / 1000),
-                "children": [],
-                "metadata": _meta(
-                    it.id,
-                    "design",
-                    None,
-                    module=k,
-                    roles=mod["roles"],
-                    x0_mm=round(mod["x0"], 1),
-                    w_mm=round(mod["w"], 1),
-                ),
-            },
-            run_id,
-        )
+    run_id = _emit_runs(
+        scene, it, key="", label=label, tier=tier, modules=layout_modules(w, features, tier), width=w,
+        lx0=-w / 2, ly=0.0, rotation=it.spec.rotation, depth=depth, carcass=carcass, countertop=tier == "base",
+        back_overhang=back_overhang, z_shift=z_shift, freestanding=freestanding, meta=meta,
+    )  # fmt: skip
+    y_back0 = -d / 2 + depth  # item-local y of the front row's back face (front = -y)
     for j, b in enumerate(backs):
-        _add_back_run(scene, it, j, b, depth, carcass, label)
+        bw, bd = b.end - b.start, b.depth
+        if bw <= 50 or bd <= 50:
+            continue
+        knee = min(MAX_BACK_OVERHANG, max(0.0, d / 2 - (y_back0 + bd)))  # open worktop beyond the back units
+        _emit_runs(
+            scene, it, key=f"back{j}", label=f"{label} back {j + 1}", tier="base",
+            modules=layout_modules(bw, [], "base"), width=bw,
+            lx0=b.end - w / 2,  # the back run faces the other way: its local left end is the stretch's end
+            ly=y_back0 + bd / 2, rotation=it.spec.rotation + 180, depth=bd, carcass=carcass, countertop=True,
+            back_overhang=knee, z_shift=0.0, freestanding=True,
+            meta={"tirol_type": it.lib.key, "back_mm": {"start": b.start, "end": b.end, "depth": bd}},
+        )  # fmt: skip
     return run_id
-
-
-def _add_back_run(scene: Scene, it, j: int, b, front_depth: float, carcass: float, label: str) -> None:
-    """Back-side cupboards of a two-sided island: a worktop-less base run facing the other way (local +y)."""
-    bw, bd = b.end - b.start, b.depth
-    if bw <= 50 or bd <= 50:
-        return
-    lx = b.start + bw / 2 - it.w / 2
-    ly = -it.d / 2 + front_depth + bd / 2  # plan local, front = -y
-    wx, wy = it.local_to_world(lx, ly)
-    run_id = nid("cabinet", it.id, f"back{j}")
-    scene.add(
-        {
-            "id": run_id,
-            "type": "cabinet",
-            "name": _name(it.id, f"{label} back {j + 1}"),
-            "runTier": "base",
-            "position": [m(wx), 0, m(-wy)],
-            "rotation": yaw(it.spec.rotation + 180),
-            "width": m(bw),
-            "depth": m(bd),
-            "carcassHeight": m(carcass),
-            "plinthHeight": m(PLINTH),
-            "showPlinth": True,
-            "toeKickDepth": 0.075,
-            "withCountertop": False,
-            "countertopThickness": 0,
-            "countertopOverhang": 0,
-            "countertopBackOverhang": 0,
-            "withFinishedBack": False,
-            "withFinishedEnds": True,
-            "children": [],
-            "metadata": _meta(
-                it.id,
-                "design",
-                None,
-                tirol_type=it.lib.key,
-                part=f"back{j}",
-                back_mm={"start": b.start, "end": b.end, "depth": bd},
-            ),
-        },
-        scene.level_id,
-    )
-    for k, mod in enumerate(layout_modules(bw, [], "base")):
-        mid = nid("cabinet-module", it.id, f"back{j}m{k}")
-        scene.add(
-            {
-                "id": mid,
-                "type": "cabinet-module",
-                "name": _name(it.id, f"back {j + 1}.{k + 1} Drawer base"),
-                "cabinetType": "base",
-                "position": [m(mod["x0"] + mod["w"] / 2 - bw / 2), m(PLINTH), 0],
-                "rotation": 0,
-                "width": m(mod["w"]),
-                "depth": m(bd),
-                "carcassHeight": m(carcass),
-                "plinthHeight": m(PLINTH),
-                "showPlinth": False,
-                "withCountertop": False,
-                "countertopThickness": 0,
-                "toeKickDepth": 0.075,
-                "stack": _stack(mid, "base", [], carcass / 1000),
-                "children": [],
-                "metadata": _meta(
-                    it.id,
-                    "design",
-                    None,
-                    module=k,
-                    roles=[],
-                    x0_mm=round(mod["x0"], 1),
-                    w_mm=round(mod["w"], 1),
-                    part=f"back{j}",
-                ),
-            },
-            run_id,
-        )
 
 
 # ---------------------------------------------------------------- furniture: catalogue items
