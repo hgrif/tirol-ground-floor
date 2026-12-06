@@ -66,7 +66,7 @@
 ## Metrics
 
 - Room area: 89.7 m2 (dining 33.0, hall 7.0, kitchen 19.8, living 15.1, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
-- Counts: items 25, walls_removed 4, walls_added 7, openings_removed 3, openings_added 2, openings_modified 1, rooms_removed 3, rooms_added 4
+- Counts: items 23, walls_removed 4, walls_added 7, openings_removed 3, openings_added 2, openings_modified 1, rooms_removed 3, rooms_added 4
 - Counter length: 5220 mm
 - Work triangle: sink-hob 1820 mm, hob-fridge 2539 mm, fridge-sink 1800 mm, sum 6159 mm
 

@@ -601,7 +601,7 @@ def add_cabinet_run(
     w, d, h, z0 = it.w, it.d, it.h, it.z0
     backs = list(getattr(it.spec, "back_cabinets", None) or []) if freestanding else []
     if backs:  # cupboards on both long sides: the front row is what the back rows leave of the depth
-        depth = max(300.0, d - max(b.depth for b in backs))
+        depth = max(300.0, d - max(b.depth + b.offset for b in backs))
         back_overhang = 0.0
     else:
         depth = BASE_DEPTH if freestanding and d > BASE_DEPTH else d
@@ -630,14 +630,14 @@ def add_cabinet_run(
         bw, bd = b.end - b.start, b.depth
         if bw <= 50 or bd <= 50:
             continue
-        knee = min(MAX_BACK_OVERHANG, max(0.0, d / 2 - (y_back0 + bd)))  # open worktop beyond the back units
+        knee = min(MAX_BACK_OVERHANG, max(0.0, d / 2 - (y_back0 + b.offset + bd)))  # open worktop beyond the back units
         _emit_runs(
             scene, it, key=f"back{j}", label=f"{label} back {j + 1}", tier="base",
             modules=layout_modules(bw, [], "base"), width=bw,
             lx0=b.end - w / 2,  # the back run faces the other way: its local left end is the stretch's end
-            ly=y_back0 + bd / 2, rotation=it.spec.rotation + 180, depth=bd, carcass=carcass, countertop=True,
+            ly=y_back0 + b.offset + bd / 2, rotation=it.spec.rotation + 180, depth=bd, carcass=carcass, countertop=True,
             back_overhang=knee, z_shift=0.0, freestanding=True,
-            meta={"tirol_type": it.lib.key, "back_mm": {"start": b.start, "end": b.end, "depth": bd}},
+            meta={"tirol_type": it.lib.key, "back_mm": {"start": b.start, "end": b.end, "depth": bd, "offset": b.offset}},
         )  # fmt: skip
     return run_id
 

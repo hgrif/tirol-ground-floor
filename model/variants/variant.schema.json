@@ -2,7 +2,7 @@
  "$defs": {
   "BackCabinet": {
    "additionalProperties": false,
-   "description": "Base cupboards on the BACK side (local +y) of a freestanding counter (island/peninsula), back to back with the\nfront (cook-side) units. ``start``/``end`` = mm from the item's local left end (as feature offsets); ``depth`` =\ncarcass depth (mm) measured from the front units' back face. Worktop beyond it is open overhang (knee space).\nStretches not covered (e.g. at an enclosed pier) get no back units.",
+   "description": "Base cupboards on the BACK side (local +y) of a freestanding counter (island/peninsula), back to back with the\nfront (cook-side) units. ``start``/``end`` = mm from the item's local left end (as feature offsets); ``depth`` =\ncarcass depth (mm) measured from the front units' back face; ``offset`` = gap (mm) between the front units' back\nface and this unit (e.g. where an enclosed pier sits behind the front row), so its back face is at\n``offset + depth``. Worktop beyond that is open overhang (knee space). Stretches not covered get no back units.",
    "properties": {
     "start": {
      "title": "Start",
@@ -15,6 +15,11 @@
     "depth": {
      "default": 600,
      "title": "Depth",
+     "type": "number"
+    },
+    "offset": {
+     "default": 0,
+     "title": "Offset",
      "type": "number"
     }
    },
