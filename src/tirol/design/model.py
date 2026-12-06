@@ -143,6 +143,17 @@ class Feature(_Strict):
     depth: float = 0
 
 
+class BackCabinet(_Strict):
+    """Base cupboards on the BACK side (local +y) of a freestanding counter (island/peninsula), back to back with the
+    front (cook-side) units. ``start``/``end`` = mm from the item's local left end (as feature offsets); ``depth`` =
+    carcass depth (mm) measured from the front units' back face. Worktop beyond it is open overhang (knee space).
+    Stretches not covered (e.g. at an enclosed pier) get no back units."""
+
+    start: float
+    end: float
+    depth: float = 600
+
+
 class ItemSpec(_Strict):
     id: str
     type: str  # key in tirol.design.library.LIBRARY
@@ -154,6 +165,8 @@ class ItemSpec(_Strict):
     h: float | None = None
     room: str | None = None  # None -> detected from the position
     features: list[Feature] = []
+    # islands with cupboards on both long sides: back-side units; the front units are then d - max(depth) deep
+    back_cabinets: list[BackCabinet] = []
     # walls this item is built around on purpose (e.g. an island that encloses a pier): overlap with them is
     # reported as info instead of an error, and their floor-level openings do not block its clearances
     encloses: list[str] = []
