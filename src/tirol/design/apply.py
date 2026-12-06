@@ -22,6 +22,7 @@ from shapely.geometry import Polygon, box
 
 from tirol.design.library import LibraryItem, get
 from tirol.design.model import ItemSpec, Variant
+from tirol.design.shapes import organic_outline
 from tirol.paths import is_reserved, outputs
 from tirol.plan import ROOT, Plan, room_polygon, wall_solid
 
@@ -129,6 +130,8 @@ def item_geometry(spec: ItemSpec, lib: LibraryItem) -> tuple[float, float, float
     if (lib.min_w and w < lib.min_w) or (lib.max_w and w > lib.max_w):
         raise ValueError(f"item {spec.id}: width {w} outside {lib.key} range {lib.min_w}..{lib.max_w}")
     local = {"body": box(-w / 2, -d / 2, w / 2, d / 2)}
+    if lib.shape == "organic":
+        local["body"] = Polygon(organic_outline(w, d))
     leg = min(lib.l_leg, w, d) if lib.l_leg else None
     if leg:  # L footprint: the inner (front-left) corner of the bounding box is free floor
         local["body"] = local["body"].difference(box(-w / 2, -d / 2, w / 2 - leg, d / 2 - leg))

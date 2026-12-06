@@ -39,7 +39,8 @@
   "Sitting nook (lead decision 2026-12-06, owner request; style from optie_2's 2026-12-03 nook, commit 7c16ef6): the green recessed larder run K_shed_tall is replaced by P_sofa (library sofa_2, 1900 x 950) in the main leg of the old shed, back against the lined east wall (x 6090), facing west to the kitchen/dining, x 5140..6090, y 8864..10764 (72 mm to the south lining, 71 mm short of the y 10835 line). The leg is 890 clear after the 150 lining, so the standard 950 sofa projects 60 mm past the house-wall line x 5200 (no shallower sofa in the library; a custom ~850 deep sofa would sit flush). A floor lamp P_floor_lamp stands in the main leg's back corner beside the sofa's garden-end arm (2026-12-06: the corner pillar is gone, that corner is open floor; sofa position kept). No armchair (does not fit). Blue rear-leg cabinet S_shed_cab_rear removed 2026-12-06 (owner); the rear leg (x 4350..5200, y 10835..11512) is open floor of the nook. The nook's clear height is ~2120 (< 2300 warning, accepted: it is a seat, not a standing room).",
   "Larder storage (2026-12-06): the shed's ~2030 mm larder run (~3 bays) is lost. Partly recovered by extending the tall column K_tall_col from 4 to 5 units (w 3000, garden end at y ~10130, clear of the dining chair zone) and moving the stacked ovens to unit 4: the column now has two larder units (units 2 and 5) instead of one. Net loss ~1 larder bay; extra dry storage could go into the storage room R_storage (open point for the owner). 2026-12-06: with the blue rear-leg cabinet S_shed_cab_rear also removed, the shed has NO storage at all; the tall column K_tall_col (5 units) keeps two larder units (2 and 5) - open point: where the lost shed storage (larder run + 750 cabinet) goes.",
   "Shed structure 2026-12-06 (owner, same spec in optie_1/2/3): no corner pillar. The 200x200 W_shed_pillar at the corner (5200, 10835) is removed and the corner is open floor. Two steel beams follow the removed walls: one along the old X_right line (x 5200) from the 1985 rear wall to y 10835, one along the old X_dining_kast line (y 10835) from x 4200 to x 5200; they meet at the corner without a post (beam-to-beam connection, one carries the other). Each bears on an end pillar flush with the 150 shed lining so nothing protrudes: W_shed_pillar_s x 5200-5405, y 8665-8792 (between the 1985 rear wall face and the lining's south face; west face on the house-wall line x 5200; also bears on W_rear_orig) and W_shed_pillar_w x 4200-4350, y 10835-11035 (within the rear-leg west lining, inner face x 4350, front face on the dining line y 10835; the lining now starts at y 11035). The beams mostly carry the extension (uitbouw) roof and sit in the 230 mm step between the 2350 extension ceiling and the 2120 shed ceiling where possible, otherwise largely flush with the lining; structural engineer to size the beams, the beam-to-beam connection, the pillars and their footings.",
-  "Appliance logic (2026-12-06): reviewed against standard kitchen logic. Kept: fridge in unit 3 of the tall column (the unit nearest the sink, 2.61 m, and next to the kitchen entry through the end-wall opening); freezer in unit 1 (furthest away is fine); island order dishwasher -> sink -> hob (owner), dishwasher directly next to the sink on the dining/tall-column side, 700 prep between sink and hob, hob landing 700 / 1000. Moved: stacked 60 oven + 45 compact from unit 2 to unit 4, so they sit at eye level directly across the 1232 aisle from the island's west end (landing space for hot dishes) and no longer open into the entry path from the end-wall opening (y 7174..8400). Door check: fridge, oven and freezer doors open into the 1232 aisle, the dishwasher door opens to the cook's garden side, so no appliance door blocks another. Work triangle (computed from the feature positions): sink-hob 1300, fridge-sink 2605, hob-fridge 3885, sum 7790 mm - unchanged, sum within 4.0-7.9 m; the hob-fridge leg stays above 2.7 m because the fridge stands on the slanted wall with the sink between them (the fridge -> sink -> hob workflow legs are both within guidance); accepted warning."
+  "Appliance logic (2026-12-06): reviewed against standard kitchen logic. Kept: fridge in unit 3 of the tall column (the unit nearest the sink, 2.61 m, and next to the kitchen entry through the end-wall opening); freezer in unit 1 (furthest away is fine); island order dishwasher -> sink -> hob (owner), dishwasher directly next to the sink on the dining/tall-column side, 700 prep between sink and hob, hob landing 700 / 1000. Moved: stacked 60 oven + 45 compact from unit 2 to unit 4, so they sit at eye level directly across the 1232 aisle from the island's west end (landing space for hot dishes) and no longer open into the entry path from the end-wall opening (y 7174..8400). Door check: fridge, oven and freezer doors open into the 1232 aisle, the dishwasher door opens to the cook's garden side, so no appliance door blocks another. Work triangle (computed from the feature positions): sink-hob 1300, fridge-sink 2605, hob-fridge 3885, sum 7790 mm - unchanged, sum within 4.0-7.9 m; the hob-fridge leg stays above 2.7 m because the fridge stands on the slanted wall with the sink between them (the fridge -> sink -> hob workflow legs are both within guidance); accepted warning.",
+  "Furniture picks 2026-12-06 (owner): living sofa = Loods 5 Fat Joe corner sofa (chaise left), shed nook = Bronx71 Luca lounge chairs in peach (two side by side), dining = organic table for 8. Product dimensions from the shop pages; the Fat Joe seat depth (l_leg 1000) is an estimate."
  ],
  "structural_notes": [
   "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230, lintels): no structural work there.",
@@ -602,21 +603,21 @@
   },
   {
    "id": "D_table",
-   "type": "dining_table_6",
+   "type": "dining_table_organic",
    "x": -2230.0,
    "y": 12400.0,
    "rotation": 99.43,
-   "note": "Oval 6-seat table on the sketch, long side parallel to the slanted wall X_slant (rotation 99.43 = wall direction; owner 2026-12-03), in the rear-left bay; library rectangle 1800x900 with chair zones."
+   "note": "Owner 2026-12-06 (product pick): Organic (pebble-shaped) dining table for 8 (library dining_table_organic, 2400 x 1100: 3 per long side + 1 at each end), long axis parallel to the slanted wall X_slant (rotation 99.43). Previous: Oval 6-seat table on the sketch, long side parallel to the slanted wall X_slant (rotation 99.43 = wall direction; owner 2026-12-03), in the rear-left bay; library rectangle 1800x900 with chair zones.",
+   "w": 2400
   },
   {
    "id": "L_sofa",
-   "type": "sofa_l",
-   "x": 1285.0,
-   "y": 1635.0,
+   "type": "sofa_fat_joe",
+   "x": 860.0,
+   "y": 1610.0,
    "rotation": 180,
-   "w": 2550.0,
-   "d": 3250.0,
-   "note": "Owner 2026-12-04: L-shaped sofa (library sofa_l, legs 950 deep) extended to span the full front street wall between W_left (x 0) and W_wc_living (x 2573). Rotation 180: main run x 10..2560 (10 mm off W_left, 13 mm off W_wc_living), return leg y 10..3260 (10 mm off W_front)."
+   "color": "#8A5A1C",
+   "note": "Owner 2026-12-06 (product pick): Loods 5 'Fat Joe' corner sofa, chaise left (library sofa_fat_joe, 3200 x 1700 x 670, ochre/brown tufted velvet, photo data/inspiratie/couch.jpg). Rotation 180: backed run (3200) against W_left, x 10..1010, y 10..3210, facing the TV; the chaise (1700 x 1000, no back rest) under the front window, x 10..1710, y 10..1010 - chaise on the left as seen from the TV ('links'). Replaces the 2550 x 3250 sofa_l; frees ~850 along the front wall to W_wc_living. Previous: Owner 2026-12-04: L-shaped sofa (library sofa_l, legs 950 deep) extended to span the full front street wall between W_left (x 0) and W_wc_living (x 2573). Rotation 180: main run x 10..2560 (10 mm off W_left, 13 mm off W_wc_living), return leg y 10..3260 (10 mm off W_front)."
   },
   {
    "id": "L_tv",
@@ -703,13 +704,24 @@
    "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing beside the dining table"
   },
   {
-   "id": "P_sofa",
-   "type": "sofa_2",
-   "x": 5615.0,
-   "y": 9813.5,
+   "id": "P_chair_s",
+   "type": "armchair_luca",
+   "label": "Luca lounge chair (nook)",
+   "x": 5555.0,
+   "y": 9325.0,
    "rotation": 270,
-   "label": "Sofa (sitting nook)",
-   "note": "Sitting nook in the old shed (lead decision 2026-12-06, after optie_2's 2026-12-03 nook): library sofa_2 (1900 x 950) in the main leg, back against the lined east wall (inner face x 6090), facing west towards the kitchen/dining. Spans x 5140..6090, y 8864..10764: 72 mm to the south lining (y 8792) and 71 mm short of the y 10835 line (2026-12-06: the corner pillar is gone, so the leg runs on open to the back lining y 11512; sofa position kept, lamp in the back corner). The main leg is 890 clear (x 5200..6090 after the 150 lining), so the 950-deep sofa projects 60 mm past the house-wall line x 5200 into the kitchen; its 450 front zone (x 4690..5140) is open kitchen floor (island ends at x 2450). Seat ~420, back ~800 under the 2120 shed ceiling and the steel beam along x 5200 (depth to confirm): ample headroom seated. Replaces the recessed green larder run K_shed_tall."
+   "color": "#E6B08C",
+   "note": "Owner 2026-12-06 (product pick): Bronx71 'Luca' armless chenille lounge chair in peach (library armchair_luca, 920 x 1070 x 740, photo data/inspiratie/fauteuil-shed.webp). Two side by side form the nook couch (armless, so they read as one 2-seater): back against the lined east wall (x 6090), x 5020..6090, y 8865..9785. 1070 deep vs 890 clear: projects 180 mm past the house-wall line x 5200 into the kitchen (island ends at x 2450). Replaces P_sofa (sofa_2). Previous: Sitting nook in the old shed (lead decision 2026-12-06, after optie_2's 2026-12-03 nook): library sofa_2 (1900 x 950) in the main leg, back against the lined east wall (inner face x 6090), facing west towards the kitchen/dining. Spans x 5140..6090, y 8864..10764: 72 mm to the south lining (y 8792) and 71 mm short of the y 10835 line (2026-12-06: the corner pillar is gone, so the leg runs on open to the back lining y 11512; sofa position kept, lamp in the back corner). The main leg is 890 clear (x 5200..6090 after the 150 lining), so the 950-deep sofa projects 60 mm past the house-wall line x 5200 into the kitchen; its 450 front zone (x 4690..5140) is open kitchen floor (island ends at x 2450). Seat ~420, back ~800 under the 2120 shed ceiling and the steel beam along x 5200 (depth to confirm): ample headroom seated. Replaces the recessed green larder run K_shed_tall."
+  },
+  {
+   "id": "P_chair_n",
+   "type": "armchair_luca",
+   "label": "Luca lounge chair (nook)",
+   "x": 5555.0,
+   "y": 10245.0,
+   "rotation": 270,
+   "color": "#E6B08C",
+   "note": "Owner 2026-12-06 (product pick): Second Luca chair of the pair: x 5020..6090, y 9785..10705."
   },
   {
    "id": "P_floor_lamp",

@@ -45,7 +45,8 @@
   "Shed structure 2026-12-06 (owner: 'there shouldn't be a pillar, we'll have two pillars at the end of both walls + 2 beams that intersect. Most of it can sit flush with the insulation as it mostly carries the uitbouw'): W_shed_pillar (x 5200-5400, y 10835-11035) removed, the corner (5200, 10835) is free. Two pillars at the outer ends of the removed walls, flush with the 150 lining W_shed_insul so nothing protrudes into the room: W_shed_pillar_s at the south end of the X_right line, x 5200-5405, y 8665-8792 (205 x 127; south face on the 1985 rear wall / party-wall end y 8665, east face against the X_kast wall end x 5405, north face flush with the lining's south face y 8792, west face on the house-wall line x 5200; 10 mm east of K_counter's end x 5190, so the counter is unchanged - its 490 landing ends beside the pillar); W_shed_pillar_w at the west end of the X_dining_kast line, x 4200-4350, y 10835-11035 (150 x 200, inside the west lining, which now starts at y 11035; west face against X_rear_dining's end x 4200, east face flush with the lining's inner face x 4350, south face flush with the dining face y 10835; 70 mm west of the fridge cabinet S_shed_cab_rear). Two steel beams: one along the old X_right line (x 5200, from the 1985 rear wall / W_shed_pillar_s to the corner) and one along the old X_dining_kast line (y 10835, from W_shed_pillar_w to the corner), meeting at (5200, 10835) without a post (beam-to-beam connection: one beam carries the other); they mostly carry the extension roof and sit in the 230 mm step between the 2350 and 2120 ceilings. Pillar sections (drawn at the lining thickness), beam sizes, the connection and footings -> structural engineer.",
   "Sitting nook couch (2026-12-06, after the pillar was removed): P_sofa kept at 1500 x 860, x 5220-6080, y 9300-10800. Opening the corner does not let it grow usefully: sofa_1_5 is already at its 1500 library maximum (sofa_2 is 1900 x 950, too deep for the 890 clear width), and past y 10835 the sofa's 450 legroom (x 4770-5220) would run into the side of the fridge cabinet S_shed_cab_rear (x 4420-5170, y >= 10835); the 35 mm gained is not worth a change. The freed corner behind the sofa's north arm (x 5200-6090, y 10835-11512, now without the pillar) is a side-table / shelf / plant pocket (not modelled).",
   "Work triangle (2026-12-06, computed in code from module positions): check (item-centre points, the through-wall counter's centre lies in the wall band 625 behind its garden face): sink-hob 1485, hob-fridge 3092, fridge-sink 2530, sum 7107 mm (before: 1200 / 2214 / 1242, sum 4656). Front-to-front (where you stand): sink-hob 1485, hob-fridge 2402, fridge-sink 1617, sum 5504 mm, all within 1.2-2.7 m / 4.0-7.9 m. Accepted warning: the check's hob-fridge leg (3092 > 2700) - with the fridge in the rear leg no counter layout keeps that centre-based leg <= 2700 and the sink-hob prep >= 600 (it would need the sink within 300 of the counter end); the real walking distance is 2.4 m.",
-  "Lounge loveseat L_lounge kept (2026-12-06): with the shed nook there are now two lounge seats near the kitchen, but L_lounge was an explicit owner request (2026-12-04) and serves the garden corner of the dining bay (garden view, away from the cooking zone); the nook faces the kitchen. Open question: keep both, or drop L_lounge for more dining-bay floor?"
+  "Lounge loveseat L_lounge kept (2026-12-06): with the shed nook there are now two lounge seats near the kitchen, but L_lounge was an explicit owner request (2026-12-04) and serves the garden corner of the dining bay (garden view, away from the cooking zone); the nook faces the kitchen. Open question: keep both, or drop L_lounge for more dining-bay floor?",
+  "Furniture picks 2026-12-06 (owner): living sofa = Loods 5 Fat Joe corner sofa (chaise left), shed nook = one Bronx71 Luca lounge chair in peach (a pair does not fit beside the counter), dining = organic table for 8. Product dimensions from the shop pages; the Fat Joe seat depth (l_leg 1000) is an estimate."
  ],
  "structural_notes": [
   "W_rear_orig (1985 rear wall) kept: openings, lintels and the pier x 2600-3230 unchanged. The counter is built around the pier and fills the openings' floor band: no fixing/chasing into the pier without the engineer.",
@@ -404,16 +405,15 @@
    "note": "Slatted screen on the counter in O_rear_2, between the pier (x 2600-3230) and the wall stub at the party wall (x 4830-5200) (owner 2026-12-04, reference photo + 'pier and wall'): vertical painted fins ~30 x 150 at ~130 c/c (opened up from 40 @ 100, owner 2026-12-04), centred in the 250 wall band (y 8450-8600), from the worktop (900) up to the opening head (2300). Keeps the kitchen work zone partly screened from the living side while light and view pass through. Non-structural joinery fixed to the counter and the lintel (no chasing into the pier without the engineer)."
   },
   {
-   "id": "P_sofa",
-   "type": "sofa_1_5",
-   "label": "Compact 2-seat sofa (sitting nook)",
-   "x": 5650.0,
-   "y": 10050.0,
+   "id": "P_chair",
+   "type": "armchair_luca",
+   "label": "Luca lounge chair (nook)",
+   "x": 5545.0,
+   "y": 10043.0,
    "rotation": 270,
-   "w": 1500,
-   "d": 860,
    "room": "R_kast",
-   "note": "Sitting nook in the old shed (lead decision 2026-12-06, replaces the green tall run K_shed_tall; item style as optie_2's P_sofa, commit 7c16ef6): compact 2-seat sofa in the main leg, back 10 mm off the 150 lining of the east wall (x 6080), facing west to the kitchen/dining and the garden doors. 1500 x 860 (library sofa_1_5 at its maximum length, depth reduced to 860 for the 890 clear width): x 5220-6080, y 9300-10800. The main leg is only free over y 9260-10825 (K_counter's east end / garden face y 9250 to the south, the corner pillar W_shed_pillar from y 10835 to the north), so a 1900-2000 sofa does not fit; 1500 is the longest that keeps 50 mm to the counter line and 35 mm to the pillar. 2026-12-06: the pillar is gone, but the sofa stays 1500 (library maximum; past y 10835 its legroom would hit the side of the fridge cabinet S_shed_cab_rear); the open corner behind the north arm is a side-table / shelf pocket. Front edge 20 mm inside the house-wall line (x 5200), 450 legroom to x 4770, clear of K_counter's work aisle and of the sink (moved west to ~x 4400). The 890 x 460 pocket behind the counter's east end (x 5200-6090, y 8792-9250) becomes a side table / shelf at the sofa's south arm (not modelled). 2120 mm ceiling: low, cosy nook, accepted."
+   "color": "#E6B08C",
+   "note": "Owner 2026-12-06 (product pick): Bronx71 'Luca' armless chenille lounge chair in peach (library armchair_luca, 920 x 1070 x 740, photo data/inspiratie/fauteuil-shed.webp). ONE chair: the main leg is only free over y 9260..10825 (K_counter's garden face y 9250; past y 10835 the legroom would hit the fridge cabinet S_shed_cab_rear), 1565 mm, so a pair (1840) does not fit. Back 10 mm off the lining (x 6080), x 5010..6080, y 9583..10503, centred in the free length; 1070 deep, projects 190 mm past the house-wall line x 5200, 450 legroom to x 4560, its front 190 mm (x 5010..5200) touches the corners of K_counter's garden-side work zone (3%) and of the fridge cabinet's front zone (13%, fridge door hinged west, so it opens away) - accepted, flagged as warnings. Side-table room at both sides. Replaces P_sofa (sofa_1_5). Previous: Sitting nook in the old shed (lead decision 2026-12-06, replaces the green tall run K_shed_tall; item style as optie_2's P_sofa, commit 7c16ef6): compact 2-seat sofa in the main leg, back 10 mm off the 150 lining of the east wall (x 6080), facing west to the kitchen/dining and the garden doors. 1500 x 860 (library sofa_1_5 at its maximum length, depth reduced to 860 for the 890 clear width): x 5220-6080, y 9300-10800. The main leg is only free over y 9260-10825 (K_counter's east end / garden face y 9250 to the south, the corner pillar W_shed_pillar from y 10835 to the north), so a 1900-2000 sofa does not fit; 1500 is the longest that keeps 50 mm to the counter line and 35 mm to the pillar. 2026-12-06: the pillar is gone, but the sofa stays 1500 (library maximum; past y 10835 its legroom would hit the side of the fridge cabinet S_shed_cab_rear); the open corner behind the north arm is a side-table / shelf pocket. Front edge 20 mm inside the house-wall line (x 5200), 450 legroom to x 4770, clear of K_counter's work aisle and of the sink (moved west to ~x 4400). The 890 x 460 pocket behind the counter's east end (x 5200-6090, y 8792-9250) becomes a side table / shelf at the sofa's south arm (not modelled). 2120 mm ceiling: low, cosy nook, accepted."
   },
   {
    "id": "S_shed_cab_rear",
@@ -525,12 +525,13 @@
   },
   {
    "id": "D_table",
-   "type": "dining_table_6",
-   "x": -2110.0,
-   "y": 11946.0,
+   "type": "dining_table_organic",
+   "x": -2077.0,
+   "y": 11749.0,
    "rotation": 99.43,
-   "w": 2000,
-   "note": "Oval 6-8 seat table on the sketch; library 6-seat, long axis along the slanted wall. Owner 2026-12-04: 'move the dining table a bit south'; owner clarified 'south' = downwards on the plan (-y, towards the street): moved 400 mm in -y (was -2110, 12346), which also opens up the garden-side corner for the loveseat L_lounge."
+   "w": 2400,
+   "note": "Owner 2026-12-06 (product pick): Organic (pebble-shaped) dining table for 8 (library dining_table_organic, 2400 x 1100: 3 per long side + 1 at each end), long axis parallel to the slanted wall X_slant (rotation 99.43). Shifted 200 mm along its long axis towards the street (was -2110, 11946) so the garden-end chair clears the loveseat L_lounge. Previous: Oval 6-8 seat table on the sketch; library 6-seat, long axis along the slanted wall. Owner 2026-12-04: 'move the dining table a bit south'; owner clarified 'south' = downwards on the plan (-y, towards the street): moved 400 mm in -y (was -2110, 12346), which also opens up the garden-side corner for the loveseat L_lounge.",
+   "d": 1100
   },
   {
    "id": "V_pendant_dining",
@@ -618,35 +619,33 @@
   },
   {
    "id": "L_sofa",
-   "type": "sofa_chaise_l",
+   "type": "sofa_fat_joe",
    "x": 860.0,
-   "y": 3600.0,
-   "rotation": 90,
-   "w": 2600.0,
-   "d": 1700.0,
-   "color": "#DAD3C8",
-   "note": "Owner 2026-12-04: shifted ~1.0 m towards the garden (garden-end back y 3900 -> 4900) and shortened to a chaise (open end towards the window, y 2300): 1.84 m free floor to the window bench. Low relaxed back (~700), fabric close to the wall colour. 2026-12-04 owner ('the L side should be not so long, you can't really walk past it'): return shortened 1900 -> 1700 (corner + one seat), so the walk past its free end is ~1.3 m."
+   "y": 3900.0,
+   "rotation": 180,
+   "color": "#8A5A1C",
+   "note": "Owner 2026-12-06 (product pick): Loods 5 'Fat Joe' corner sofa, chaise left (library sofa_fat_joe, 3200 x 1700 x 670, ochre/brown tufted velvet, photo data/inspiratie/couch.jpg). Rotation 180: backed run (3200) against W_left, x 10..1010, y 2300..5500, facing the TV wall; the chaise (1700 x 1000, no back rest) at the street end, x 10..1710, y 2300..3300, so the street-side start (y 2300) and the 1.8 m to the window bench are kept. The run now reaches y 5500 (was 4900); the 1700 projection moved from the garden end to the street end, so the walk past the garden end is free from x 1010. Replaces the sofa_chaise_l. Previous: Owner 2026-12-04: shifted ~1.0 m towards the garden (garden-end back y 3900 -> 4900) and shortened to a chaise (open end towards the window, y 2300): 1.84 m free floor to the window bench. Low relaxed back (~700), fabric close to the wall colour. 2026-12-04 owner ('the L side should be not so long, you can't really walk past it'): return shortened 1900 -> 1700 (corner + one seat), so the walk past its free end is ~1.3 m."
   },
   {
    "id": "L_rug",
    "type": "rug_round",
    "x": 1500.0,
-   "y": 2900.0,
+   "y": 3700.0,
    "rotation": 0,
    "w": 2000,
    "d": 2000,
-   "note": "Round D2000 (was D1600), centred between chaise and TV and half under the chaise front: one round shape against the straight sofa lines."
+   "note": "Round D2000 (was D1600), centred between chaise and TV and half under the chaise front: one round shape against the straight sofa lines. 2026-12-06: moved to y 3700 to sit centred in front of the Fat Joe sofa."
   },
   {
    "id": "L_ottoman",
    "type": "ottoman",
-   "x": 1700.0,
-   "y": 3150.0,
+   "x": 1750.0,
+   "y": 3950.0,
    "rotation": 0,
    "w": 700,
    "d": 700,
    "color": "#8C6A4F",
-   "note": "Owner 2026-12-04: movable ottoman (footrest / extra seat / play), on glides; parked here, can roll to the window or the TV."
+   "note": "Owner 2026-12-04: movable ottoman (footrest / extra seat / play), on glides; parked here, can roll to the window or the TV. 2026-12-06: moved to (1750, 3950), in front of the Fat Joe's backed run, clear of its chaise."
   },
   {
    "id": "L_art_1",

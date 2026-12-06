@@ -572,10 +572,11 @@ CATALOG = {
 # our library key -> Pascal catalogue id
 ITEM_MAP = {
     "sofa_2": "sofa", "sofa_3": "sofa", "sofa_1_5": "sofa", "sofa_corner": "sofa",
-    "sofa_l": "sofa", "sofa_chaise_l": "sofa",  # two sofas forming the L (see add_l_sofa)
-    "armchair": "livingroom-chair", "ottoman": "stool", "bar_stool": "stool",
+    "sofa_l": "sofa", "sofa_chaise_l": "sofa", "sofa_fat_joe": "sofa",  # two sofas forming the L (see add_l_sofa)
+    "armchair": "livingroom-chair", "armchair_luca": "livingroom-chair", "ottoman": "stool", "bar_stool": "stool",
     "coffee_table": "coffee-table",
     "dining_table_4": "dining-table", "dining_table_6": "dining-table", "dining_table_oval": "dining-table",
+    "dining_table_organic": "dining-table",
     "dining_table_round": "dining-table", "dining_table_round_d140": "dining-table",
     "dining_chair": "dining-chair",
     "tv_unit": "tv-stand", "tv_wall": "television",
