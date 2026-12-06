@@ -3194,41 +3194,6 @@
    "h": 1650,
    "features": {},
    "feature_offsets": []
-  },
-  {
-   "id": "S_shed_cab_rear",
-   "type": "wardrobe",
-   "name": "Larder cabinet (blue, recessed)",
-   "category": "storage",
-   "polygon": [
-    [
-     5130.0,
-     10835.0
-    ],
-    [
-     5130.0,
-     11435.0
-    ],
-    [
-     4360.0,
-     11435.0
-    ],
-    [
-     4360.0,
-     10835.0
-    ]
-   ],
-   "center": [
-    4745.0,
-    11135.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 770.0,
-   "d": 600.0,
-   "z0": 0,
-   "h": 2120.0,
-   "features": {},
-   "feature_offsets": []
   }
  ],
  "levels": {
