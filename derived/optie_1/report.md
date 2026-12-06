@@ -1,6 +1,6 @@
 # check-variant optie_1: OK
 
-**0 errors, 13 warnings, 17 info**
+**0 errors, 12 warnings, 17 info**
 
 ## Geometry validity
 
@@ -8,7 +8,6 @@
 
 ## Items in rooms
 
-- **warning**: K_shed_tall (kitchen_run_tall) top at 2120 mm is built to the 2130 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_shed_tall, R_kast`
 - **warning**: S_shed_cab_rear (wardrobe) top at 2120 mm is built to the 2130 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_shed_cab_rear, R_kast`
 - **info**: K_tall_col (kitchen_run_tall) is built around X_berging_kitchen_new on purpose (0.031 m2 of wall inside it) `K_tall_col, X_berging_kitchen_new`
 
@@ -18,7 +17,7 @@
 
 ## Walkway widths
 
-- **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living`
+- **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living, R_kast`
 - **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_island`
 - **info**: front door -> garden door O_dining_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
 - **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
@@ -53,7 +52,7 @@
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_berging_kitchen_new (added) in possibly load-bearing (unknown) wall X_berging_kitchen_new: lintel / structural engineer `O_berging_kitchen_new, X_berging_kitchen_new`
 - **warning**: O_endwall_corner (added) in load-bearing wall W_left: lintel / structural engineer `O_endwall_corner, W_left`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_tall_col (X_slant); L_sofa (W_front, W_left); S_desk (W_party); K_shed_tall (W_shed_pillar); S_shed_cab_rear (W_shed_pillar) `I_wc_fontein, W_front, K_tall_col, X_slant, L_sofa, W_left, S_desk, W_party, K_shed_tall, W_shed_pillar, S_shed_cab_rear`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_tall_col (X_slant); L_sofa (W_front, W_left); S_desk (W_party) `I_wc_fontein, W_front, K_tall_col, X_slant, L_sofa, W_left, S_desk, W_party`
 
 ## Floor build-up / headroom
 
@@ -64,8 +63,8 @@
 
 ## Metrics
 
-- Room area: 89.6 m2 (dining 13.1, hall 4.5, kitchen 31.3, living 28.1, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
-- Counts: items 14, walls_removed 4, walls_added 6, openings_removed 4, openings_added 6, openings_modified 0, rooms_removed 1, rooms_added 3
+- Room area: 89.6 m2 (dining 13.1, hall 4.5, kitchen 28.4, living 31.0, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
+- Counts: items 15, walls_removed 4, walls_added 6, openings_removed 4, openings_added 6, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3600 mm
 - Work triangle: sink-hob 1300 mm, hob-fridge 3885 mm, fridge-sink 2605 mm, sum 7790 mm
 
