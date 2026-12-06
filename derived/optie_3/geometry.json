@@ -805,7 +805,7 @@
   },
   {
    "id": "R_kast",
-   "name": "Old shed (insulated, cabinet alcove)",
+   "name": "Sitting nook (old shed)",
    "polygon": [
     [
      5200.0,
@@ -2021,30 +2021,30 @@
    "h": 900,
    "features": {
     "sink": [
-     4700.0,
+     4400.0,
      8625.0
     ],
     "dishwasher": [
-     4100.0,
+     3800.0,
      8625.0
     ],
     "hob": [
-     3500.0,
+     2915.0,
      8625.0
     ]
    },
    "feature_offsets": [
     {
      "role": "sink",
-     "offset": 490.0
+     "offset": 790.0
     },
     {
      "role": "dishwasher",
-     "offset": 1090.0
+     "offset": 1390.0
     },
     {
      "role": "hob",
-     "offset": 1690.0
+     "offset": 2275.0
     }
    ]
   },
@@ -2084,70 +2084,44 @@
    "feature_offsets": []
   },
   {
-   "id": "K_shed_tall",
-   "type": "kitchen_run_tall",
-   "name": "Recessed tall cabinets (green)",
-   "category": "kitchen",
+   "id": "P_sofa",
+   "type": "sofa_1_5",
+   "name": "Compact 2-seat sofa (sitting nook)",
+   "category": "living",
    "polygon": [
     [
-     5200.0,
-     9275.0
+     5220.0,
+     9300.0
     ],
     [
-     5800.0,
-     9275.0
+     6080.0,
+     9300.0
     ],
     [
-     5800.0,
-     10825.0
+     6080.0,
+     10800.0
     ],
     [
-     5200.0,
-     10825.0
+     5220.0,
+     10800.0
     ]
    ],
    "center": [
-    5500.0,
+    5650.0,
     10050.0
    ],
    "rotation_deg": 270.0,
-   "w": 1550.0,
-   "d": 600.0,
+   "w": 1500.0,
+   "d": 860.0,
    "z0": 0,
-   "h": 2120.0,
-   "features": {
-    "fridge": [
-     5500.0,
-     9575.0
-    ],
-    "oven": [
-     5500.0,
-     10175.0
-    ],
-    "oven_compact": [
-     5500.0,
-     10175.0
-    ]
-   },
-   "feature_offsets": [
-    {
-     "role": "fridge",
-     "offset": 1250.0
-    },
-    {
-     "role": "oven",
-     "offset": 650.0
-    },
-    {
-     "role": "oven_compact",
-     "offset": 650.0
-    }
-   ]
+   "h": 800,
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "S_shed_cab_rear",
    "type": "kitchen_run_tall",
-   "name": "Recessed cabinet (blue)",
+   "name": "Recessed fridge cabinet (blue)",
    "category": "kitchen",
    "polygon": [
     [
@@ -2177,14 +2151,14 @@
    "z0": 0,
    "h": 2120.0,
    "features": {
-    "freezer": [
+    "fridge": [
      4720.0,
      11135.0
     ]
    },
    "feature_offsets": [
     {
-     "role": "freezer",
+     "role": "fridge",
      "offset": 300.0
     }
    ]
@@ -2261,9 +2235,9 @@
   },
   {
    "id": "C_strip_w",
-   "type": "wardrobe",
-   "name": "Wardrobe (PAX 100x58x201)",
-   "category": "storage",
+   "type": "kitchen_run_tall",
+   "name": "Freezer column (cabinet strip)",
+   "category": "kitchen",
    "polygon": [
     [
      -2909.0,
@@ -2288,17 +2262,27 @@
    ],
    "rotation_deg": 180.0,
    "w": 604.0,
-   "d": 600,
+   "d": 600.0,
    "z0": 0,
    "h": 2350.0,
-   "features": {},
-   "feature_offsets": []
+   "features": {
+    "freezer": [
+     -2607.0,
+     8350.0
+    ]
+   },
+   "feature_offsets": [
+    {
+     "role": "freezer",
+     "offset": 302.0
+    }
+   ]
   },
   {
    "id": "C_strip_e",
-   "type": "wardrobe",
-   "name": "Wardrobe (PAX 100x58x201)",
-   "category": "storage",
+   "type": "kitchen_run_tall",
+   "name": "Oven column + larder (cabinet strip)",
+   "category": "kitchen",
    "polygon": [
     [
      -1500.0,
@@ -2323,11 +2307,29 @@
    ],
    "rotation_deg": 180.0,
    "w": 1119.0,
-   "d": 600,
+   "d": 600.0,
    "z0": 0,
    "h": 2350.0,
-   "features": {},
-   "feature_offsets": []
+   "features": {
+    "oven": [
+     -681.0,
+     8350.0
+    ],
+    "oven_compact": [
+     -681.0,
+     8350.0
+    ]
+   },
+   "feature_offsets": [
+    {
+     "role": "oven",
+     "offset": 300.0
+    },
+    {
+     "role": "oven_compact",
+     "offset": 300.0
+    }
+   ]
   },
   {
    "id": "L_tv",
@@ -3183,7 +3185,7 @@
  ],
  "variant": {
   "name": "optie_3",
-  "title": "Owner sketch option III \u2014 through-wall counter, insulated shed with tall columns, storage as second entrance, low chaise sofa set back ~1 m with ottoman",
+  "title": "Owner sketch option III \u2014 through-wall counter, insulated shed as sitting nook, storage as second entrance, low chaise sofa set back ~1 m with ottoman",
   "status": "owner_sketch",
   "camera": {
    "location": [

@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461379.9547222224
+2461381.5341435187
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461379.9547222224
+2461381.5341435187
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{91794E27-3C60-478A-B258-476A3481F0EF}
+{57E5B7A6-1597-4EAE-99B0-015624C80BEA}
   9
 $VERSIONGUID
   2
-{8ACEE239-FF3C-4A1E-AA2A-565398B73A34}
+{D5547654-AEB4-40C5-98F1-A231B169D169}
   9
 $EXTNAMES
 290
@@ -8477,9 +8477,9 @@ A-AREA-TEXT
 100
 AcDbMText
  10
-5735.4
+5735.5
  20
-11143.6
+11141.2
  30
 0.0
  40
@@ -8487,7 +8487,7 @@ AcDbMText
  71
 5
   1
-Old shed\P(insulated,\Pcabinet alcove)\P3.0 m2\Ph=2.13 m
+Sitting nook\P(old shed)\P3.0 m2\Ph=2.13 m
   0
 LWPOLYLINE
   5
@@ -15915,21 +15915,21 @@ AcDbPolyline
  70
 1
  10
-5200.0
+5220.0
  20
-10825.0
+10800.0
  10
-5200.0
+5220.0
  20
-9275.0
+9300.0
  10
-5800.0
+6080.0
  20
-9275.0
+9300.0
  10
-5800.0
+6080.0
  20
-10825.0
+10800.0
   0
 TEXT
   5
@@ -15943,7 +15943,7 @@ A-FURN
 100
 AcDbText
  10
-5500.0
+5650.0
  20
 10050.0
  30
@@ -15951,13 +15951,13 @@ AcDbText
  40
 85.0
   1
-Recessed tall c.
+Compact 2-seat .
  50
 90.0
  72
 1
  11
-5500.0
+5650.0
  21
 10050.0
  31
@@ -15983,21 +15983,21 @@ AcDbPolyline
  70
 1
  10
-4300.0
+4770.0
  20
-9275.0
+9300.0
  10
-5200.0
+5220.0
  20
-9275.0
+9300.0
  10
-5200.0
+5220.0
  20
-10825.0
+10800.0
  10
-4300.0
+4770.0
  20
-10825.0
+10800.0
   0
 LWPOLYLINE
   5
@@ -16051,7 +16051,7 @@ AcDbText
  40
 85.0
   1
-Recessed cabine.
+Recessed fridge.
  72
 1
  11
@@ -16213,7 +16213,7 @@ AcDbText
  40
 85.0
   1
-Wardrobe
+Freezer column .
  72
 1
  11
@@ -16311,7 +16311,7 @@ AcDbText
  40
 85.0
   1
-Wardrobe
+Oven column + l.
  72
 1
  11
@@ -17937,7 +17937,7 @@ AcDbLine
  30
 0.0
  11
-4700.0
+4400.0
  21
 8625.0
  31
@@ -18627,7 +18627,7 @@ AcDbText
  40
 115.0
   1
-insulated shed with tall columns, storage as second
+insulated shed as sitting nook, storage as second
  11
 -5680.5
  21
@@ -20787,7 +20787,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-04T21:54:48.246821+00:00
+1.4.5 @ 2026-12-06T11:49:10.560278+00:00
   0
 VISUALSTYLE
   5
@@ -21499,7 +21499,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-04T21:54:48.263811+00:00
+1.4.5 @ 2026-12-06T11:49:10.577599+00:00
   0
 ENDSEC
   0
