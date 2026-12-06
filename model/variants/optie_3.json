@@ -4,7 +4,7 @@
  "title": "Owner sketch option III — through-wall counter, insulated shed as sitting nook, storage as second entrance, low chaise sofa set back ~1 m with ottoman",
  "status": "owner_sketch",
  "source_sketch": "data/schetsen/optie_3.heic",
- "description": "2026-12-06 (lead decision + appliance review): the old shed's main leg becomes a sitting nook - a compact 2-seat sofa P_sofa (1500 x 860) with its back to the lined east wall, facing the kitchen/dining and the garden doors - replacing the green recessed tall run K_shed_tall. Its appliances are relocated by kitchen logic: fridge in the blue rear-leg cabinet S_shed_cab_rear (closest tall slot to the sink), freezer and the stacked 60 oven + 45 compact combi at eye level in the ceiling-height cabinet strip on the dining side (C_strip_w / C_strip_e, larder with a pull-out landing shelf beside the ovens); on the counter the sink moves 300 west and the hob onto the masonry pier. The 1.5-seat lounge loveseat in the dining bay is kept.\n\nOwner 2026-12-04 (sketch-pad notes): (a) shed as in all options: the standard shed of all options (as optie_2): green tall run K_shed_tall with fronts on the house-wall line x 5200 (SUPERSEDED 2026-12-06 in optie_3: sitting nook instead), blue cabinet S_shed_cab_rear flush with y 10820, both 1920 high under a ~200 mm beam/bulkhead, 150 mm PIR+MDF lining, corner pillar at x 5200-5400; (b) low sit-on cabinet along the front facade with a kids' play zone; (c) 1.5-seat lounge loveseat in the garden corner of the dining bay, dining table moved 400 mm south (+x).\n\n2026-12-04: glass door from the hall into the living room (O_hall_glass_door); TV cabinet removed, TV wall-mounted (tv_wall); sofa return shortened to 1700; hanging plant on a wall bracket at the window end of the chaise (was a 300-wide tall cabinet).\n\n2026-12-04 follow-up: the glass part of the hall wall next to the TV is solid (O_hall_glass removed), TV moved to y 3000 (centred on the chaise seats); tall wall-hung cabinet 300 x 350 x 1800 (floating, z 350-2150) on the end wall at the window end of the chaise.\n\nLiving rework 2026-12-04 (owner: 'L couches fill the living room too much'; option III: 'shift the couch 1-2 m from the window + a moveable ottoman'): low sofa with a chaise longue on the end-wall side (sofa_chaise_l, 2600 x 1900, back ~700), shifted ~1.0 m towards the garden, wall-coloured fabric #DAD3C8, round D2000 rug, a movable 700 x 700 ottoman, two offset frames on the end wall. A 2 m shift would put the seats past the solid TV wall (TV wall ends at y 2825; glass beyond) - see report.\n\nLiving room turned (was the separate sub-variant optie_3_living, promoted to optie_3 on 2026-12-04 at the owner's request), after owner feedback 2026-12-04 ('living room always feels small; want a lot of couch for a family of 5'): the L-sofa leaves the 2.57 m front alcove under the window. Its 3000 main run goes against the end wall W_left facing the existing TV on the solid hall wall, and its return at the garden end closes off the living zone towards the open kitchen. A built-in window bench (2540 x 450) under the front window keeps the window fully clear and adds seats/toy storage; the alcove becomes play/reading floor. Seats 5-6 on the sofa + 2-3 on the bench.\n\nOriginal description: Intent read from the owner's sketch 'Optie III — Begane grond — schaal ca. 1:100' (brief: docs/knowledge/owner_sketches.md §2-3), updated with the owner's answers of 2026-12-03/04. (1) Functions: living stays at the street side of the house (L-sofa spanning the full front street wall and front-left end wall, TV on the hall wall where the old hall door was, a smaller round rug, a desk with chair on the party wall behind the stair); the living room runs open into a kitchen strip in front of the 1985 rear wall (no glass wall, owner 2026-12-03); the kitchen is a through-wall custom counter on both sides of the 1985 rear wall (x 1590-5190, leaving a 1370 mm walkway through O_rear_1), paired with an insulated former shed (R_kast) holding three tall columns (fridge, freezer, stacked eye-level ovens) along the insulated east wall and a coffee/appliance niche along the insulated rear wall (no sitting nook); dining stays in the rear-left corner of the extension; the storage becomes a second entrance / mudroom, kept empty (owner 2026-12-04), with a ceiling-height (2350 mm) cabinet strip on its dining/kitchen side whose closed flush storage door matches the cabinet fronts. (2) Walls: W_rear_orig kept with its openings; X_right and X_dining_kast removed with an overhead steel beam supported on a 200 x 200 structural corner pillar (W_shed_pillar) where X_rear_dining meets the shed; 120 mm internal wall insulation (W_shed_insul) lines X_kast; under-stair cupboard W_stair replaced; the hall is extended alongside the stair: W_entree is replaced by its solid front part (old door closed up) plus a glass wall G_hall up to halfway along the stair, with the hall -> living door at its garden-side end; the under-stair cupboard (trapkast) under the stair's upper half is a thin solid wall again with a closed door for storage (owner 2026-12-04). (3) Kitchen: custom counter x 1590-5190 (3.6 m), 600 deep on the garden side + the wall band + 400 deep on the house side (2 stools between x 1590 and pier), with sink, dishwasher and hob on the garden side; 3 tall columns (fridge, freezer, stacked oven + compact combi-microwave) along the shed's insulated east wall + coffee/appliance niche along the insulated rear wall. (4) No wet room. (5) Open questions: see assumptions.",
+ "description": "2026-12-06 (lead decision + appliance review): the old shed's main leg becomes a sitting nook - a compact 2-seat sofa P_sofa (1500 x 860) with its back to the lined east wall, facing the kitchen/dining and the garden doors - replacing the green recessed tall run K_shed_tall. Its appliances are relocated by kitchen logic: fridge in the blue rear-leg cabinet S_shed_cab_rear (closest tall slot to the sink), freezer and the stacked 60 oven + 45 compact combi at eye level side by side in the ceiling-height cabinet strip on the dining side (C_strip_e = freezer 600 + oven column 600 with a pull-out landing shelf under the ovens, owner 2026-12-06 'freezer can go next to the oven'; C_strip_w back to plain larder storage); on the counter the sink moves 300 west and the hob onto the masonry pier. The 1.5-seat lounge loveseat in the dining bay is kept.\n\nShed structure 2026-12-06 (owner: 'there shouldn't be a pillar, we'll have two pillars at the end of both walls + 2 beams that intersect'): the corner pillar W_shed_pillar is gone; two steel beams along the old X_right (x 5200) and X_dining_kast (y 10835) lines meet at the corner without a post and bear on two end pillars flush with the shed lining: W_shed_pillar_s (x 5200-5405, y 8665-8792, on the 1985 rear wall / party-wall end) and W_shed_pillar_w (x 4200-4350, y 10835-11035, in the west lining by X_rear_dining). They mostly carry the extension (uitbouw) roof; sizes, connection and footings -> structural engineer.\n\nOwner 2026-12-04 (sketch-pad notes): (a) shed as in all options: the standard shed of all options (as optie_2): green tall run K_shed_tall with fronts on the house-wall line x 5200 (SUPERSEDED 2026-12-06 in optie_3: sitting nook instead), blue cabinet S_shed_cab_rear flush with y 10820, both 1920 high under a ~200 mm beam/bulkhead, 150 mm PIR+MDF lining, corner pillar at x 5200-5400 (SUPERSEDED 2026-12-06: two end pillars, see above); (b) low sit-on cabinet along the front facade with a kids' play zone; (c) 1.5-seat lounge loveseat in the garden corner of the dining bay, dining table moved 400 mm south (+x).\n\n2026-12-04: glass door from the hall into the living room (O_hall_glass_door); TV cabinet removed, TV wall-mounted (tv_wall); sofa return shortened to 1700; hanging plant on a wall bracket at the window end of the chaise (was a 300-wide tall cabinet).\n\n2026-12-04 follow-up: the glass part of the hall wall next to the TV is solid (O_hall_glass removed), TV moved to y 3000 (centred on the chaise seats); tall wall-hung cabinet 300 x 350 x 1800 (floating, z 350-2150) on the end wall at the window end of the chaise.\n\nLiving rework 2026-12-04 (owner: 'L couches fill the living room too much'; option III: 'shift the couch 1-2 m from the window + a moveable ottoman'): low sofa with a chaise longue on the end-wall side (sofa_chaise_l, 2600 x 1900, back ~700), shifted ~1.0 m towards the garden, wall-coloured fabric #DAD3C8, round D2000 rug, a movable 700 x 700 ottoman, two offset frames on the end wall. A 2 m shift would put the seats past the solid TV wall (TV wall ends at y 2825; glass beyond) - see report.\n\nLiving room turned (was the separate sub-variant optie_3_living, promoted to optie_3 on 2026-12-04 at the owner's request), after owner feedback 2026-12-04 ('living room always feels small; want a lot of couch for a family of 5'): the L-sofa leaves the 2.57 m front alcove under the window. Its 3000 main run goes against the end wall W_left facing the existing TV on the solid hall wall, and its return at the garden end closes off the living zone towards the open kitchen. A built-in window bench (2540 x 450) under the front window keeps the window fully clear and adds seats/toy storage; the alcove becomes play/reading floor. Seats 5-6 on the sofa + 2-3 on the bench.\n\nOriginal description: Intent read from the owner's sketch 'Optie III — Begane grond — schaal ca. 1:100' (brief: docs/knowledge/owner_sketches.md §2-3), updated with the owner's answers of 2026-12-03/04. (1) Functions: living stays at the street side of the house (L-sofa spanning the full front street wall and front-left end wall, TV on the hall wall where the old hall door was, a smaller round rug, a desk with chair on the party wall behind the stair); the living room runs open into a kitchen strip in front of the 1985 rear wall (no glass wall, owner 2026-12-03); the kitchen is a through-wall custom counter on both sides of the 1985 rear wall (x 1590-5190, leaving a 1370 mm walkway through O_rear_1), paired with an insulated former shed (R_kast) holding three tall columns (fridge, freezer, stacked eye-level ovens) along the insulated east wall and a coffee/appliance niche along the insulated rear wall (no sitting nook); dining stays in the rear-left corner of the extension; the storage becomes a second entrance / mudroom, kept empty (owner 2026-12-04), with a ceiling-height (2350 mm) cabinet strip on its dining/kitchen side whose closed flush storage door matches the cabinet fronts. (2) Walls: W_rear_orig kept with its openings; X_right and X_dining_kast removed with an overhead steel beam supported on a 200 x 200 structural corner pillar (W_shed_pillar) where X_rear_dining meets the shed (SUPERSEDED 2026-12-06: two intersecting beams on two end pillars W_shed_pillar_s / W_shed_pillar_w); 120 mm internal wall insulation (W_shed_insul) lines X_kast; under-stair cupboard W_stair replaced; the hall is extended alongside the stair: W_entree is replaced by its solid front part (old door closed up) plus a glass wall G_hall up to halfway along the stair, with the hall -> living door at its garden-side end; the under-stair cupboard (trapkast) under the stair's upper half is a thin solid wall again with a closed door for storage (owner 2026-12-04). (3) Kitchen: custom counter x 1590-5190 (3.6 m), 600 deep on the garden side + the wall band + 400 deep on the house side (2 stools between x 1590 and pier), with sink, dishwasher and hob on the garden side; 3 tall columns (fridge, freezer, stacked oven + compact combi-microwave) along the shed's insulated east wall + coffee/appliance niche along the insulated rear wall. (4) No wet room. (5) Open questions: see assumptions.",
  "assumptions": [
   "All positions computed from wall faces + library sizes; nothing scaled from photos.",
   "Sofa: library sofa_l, rotation 90 (main run back at world -x = end wall, return back at world +y = garden side), w = main run along y, d = return along x; 10 mm off W_left.",
@@ -17,7 +17,7 @@
   "Sink / hob (owner: 'a natural good position on the garden side'): all on the garden side facing the garden glazing: sink ~x 4700 with the dishwasher west of it (~4100), hob ~3500 (east of the pier line, not behind the stools). Both ovens moved off the counter to eye level in the north tall column of K_tall in the shed. Work triangle sink-hob 1.20 m, hob-fridge 2.53 m, fridge-sink 1.48 m (sum 5.21 m, well within NKBA guidance). [SUPERSEDED 2026-12-06: see 'Sitting nook' and 'Appliance logic' below.]",
   "Tall units (owner 2026-12-04 shed redesign): K_tall (1800 x 620 x 2000, rotation 270, x 5540-6160, y 9260-11060) sits against the insulated east wall of R_kast (x 6160) with all 3 tall columns: fridge in the south unit (y 9560, closest to K_counter for the shortest work triangle), freezer in the middle unit (y 10160), and stacked oven + compact combi-microwave at eye level in the north unit (y 10760). Starting K_tall at y 9260 keeps its 900 mm front clearance (x 4640-5540, y 9260-11060) 100% clear of K_counter (y <= 9250). Lowered to 2000 mm for the 2120 mm shed ceiling. [SUPERSEDED 2026-12-06: see 'Sitting nook' and 'Appliance logic' below.]",
   "Old shed R_kast insulated & converted to tall-unit wall + coffee/appliance niche (owner 2026-12-04): sitting nook (P_sofa, P_plant) and blind-corner shed counter (K_counter_shed) removed. 120 mm internal wall insulation (W_shed_insul, height 2120 mm) lines all exposed exterior walls of X_kast (south y 8627->8747, east x 6280->6160, rear y 11657->11537, west stub x 4260->4380 up to W_shed_pillar), and R_kast's floor polygon matches the insulated interior. A 1040 x 450 x 900 coffee/appliance niche counter (K_coffee, x 4470-5510, y 11077-11527, facing south) sits along the insulated rear wall between W_shed_pillar (x <= 4460) and K_tall's front plane (x 5540), clear of both K_tall's front zone (y <= 11060) and the pillar. Zero clearance warnings in the shed. The heat-pump indoor unit is not on the ground floor (attic). [SUPERSEDED 2026-12-06: see 'Sitting nook' and 'Appliance logic' below.]",
-  "Shed structure: both X_right and X_dining_kast removed (shed open to the kitchen), replaced by an overhead steel beam supported at the west corner by a 200 x 200 structural corner pillar W_shed_pillar (x 4260-4460, y 10820-11020, height 2350 mm) where X_rear_dining meets the shed. The existing cupboard door O_kast_door disappears with X_right. X_kast (outer shed wall) kept and internally insulated.",
+  "Shed structure: both X_right and X_dining_kast removed (shed open to the kitchen), replaced by an overhead steel beam supported at the west corner by a 200 x 200 structural corner pillar W_shed_pillar (x 4260-4460, y 10820-11020, height 2350 mm) where X_rear_dining meets the shed. The existing cupboard door O_kast_door disappears with X_right. X_kast (outer shed wall) kept and internally insulated. [SUPERSEDED 2026-12-06: no corner pillar; two end pillars W_shed_pillar_s / W_shed_pillar_w + two intersecting beams, see 'Shed structure 2026-12-06'.]",
   "Cabinet strip (owner 2026-12-03: faces the kitchen, the door is part of the cabinet strip; 2026-12-04 sketch pad: 'these cabinets should align with the wall'; 2026-12-04 ceiling-height update): the storage partition is moved 366 mm towards the garden (X_berging_kitchen -> X_berging_kitchen_o3, kitchen face y 8040, as optie_2) so the 600-deep wardrobe fronts (C_strip_w, C_strip_e) are flush with the 1985 rear wall's garden face (y 8650); strip from the slanted wall to W_left. Both cabinets are raised to full ceiling height (h = 2350 mm, custom/scribed ceiling-height joinery under the 2350 mm R_dining extension ceiling; accepted warning for < 50 mm ceiling margin, verify exact site ceiling height). The storage door O_strip_door (805 x 2350 mm, leaf: 'cabinet') sits in that same front plane as a full-height closed flush cabinet-style door matching the adjacent wardrobe fronts, hinged on the slanted-wall side and opening into the kitchen/dining towards the garden (as sketched); behind it a frameless passage O_strip_passage in the moved partition (600 reveal). The storage (mudroom) grows by ~0.9 m2. Alternative (open): keep the partition and use ~980-deep cabinets.",
   "Storage = side entrance / mudroom with bike storage (owner, 2026-12-03): coat cabinet and bench removed; two bike places (new library item bike_parking, 1800 x 600) in line along the end wall, free route of >= 1 m from the side-path door O_berging_front to the kitchen door. Owner 2026-12-04: mudroom emptied - the two bike places M_bike_1/M_bike_2 are removed; nothing is modelled in the storage.",
   "Round rug a bit smaller (owner): 1600 x 1600 (was 2000; library rug is rectangular), near the end wall in the middle zone, as on the sketch.",
@@ -31,28 +31,32 @@
   "Sketch-pad review 2026-12-04, note 'Remove these cabinets from the mudroom' (two loops): NOT applied, ambiguous. Intersecting the loops with derived/optie_3/geometry.json, the mudroom loop holds only the two bike places M_bike_1/M_bike_2 (the sketch pad draws every item as a plain box, so they read as cabinets) and the other loop holds only the desk S_desk + chair S_chair in the living room; there are no cabinets in either loop. Owner confirmed 2026-12-04: empty the mudroom -> M_bike_1/M_bike_2 removed. The desk + chair in the living room are kept (the note was about the mudroom).",
   "Slatted screen (owner 2026-12-04, reference photo, 'pier and wall'): K_slats (new library item slat_screen) fills O_rear_2 above the counter, x 3235-4825, between the pier and the wall stub at the party wall; worktop 900 to opening head 2300. O_rear_1 (pier to the left wall) stays open: its west part is the walkway. Fin size/pitch from the photo's look (~30 x 150 @ 130 c/c, opened up from 40 @ 100 after the first render, owner 2026-12-04), not measured. O_rear_1 stays fully open, no slats over its counter part (owner 2026-12-04). Note the hob (~x 3500) is directly in front of the screen's west end: use a non-combustible finish or keep a gap/back panel there. 2026-12-06: the hob moved onto the pier (~x 2615-3215), so it is no longer in front of the timber fins.",
   "Under-stair cupboard (owner 2026-12-04: 'trapkast is now from glass.. make it a thin wall again; it's for storage' + closed door): the stair's upper half (y 3950-5160) and its garden end are a solid 70 mm gypsum-block wall again (W_stair_kast_o3) instead of fixed glass, with a closed cupboard door from the living room at the current Funda position (O_stair_kast_o3, y 4240-5030, leaf: 'closed' drawn closed in 3D). The cupboard's low end under the stair at y 3950 (towards the hall) is closed by a panel under the stringer (not modelled). Glass remains only between the hall and the living room (O_hall_glass) and in the hall door.",
-  "Shed = the standard shed of all options (owner 2026-12-04; optie_2 commit cd614af): X_right and X_dining_kast removed; 150 mm lining W_shed_insul (100 PIR + 32 battens/service void + 18 MDF: south y 8627->8777, east x 6280->6130, back y 11657->11507, rear-leg west x 4260->4410); green run K_shed_tall 600 deep with fronts on the house-wall line x 5200 (330 service void behind); blue cabinet S_shed_cab_rear 750 x 600 in the rear leg, front flush with y 10820 (87 dead space behind); both 1920 high under a ~200 mm beam/bulkhead; pillar W_shed_pillar at x 5200-5400 (flush with the house-wall line). Depth 600 = standard PAX/METOD carcass, fits integrated appliances; deeper units rejected (back unreachable). optie_3 adaptations only: (1) the counter K_counter ends against the green front plane, so the green run is y 9260-10810 (1550) instead of 8780-10810; (2) optie_3 has no tall units in the house, so the green run holds fridge + stacked ovens + 350 larder and the blue cabinet holds the freezer (kitchen_run_tall instead of wardrobe); the green run's coffee bay does not fit - coffee machine on the counter (open question). [2026-12-06: in optie_3 the green run K_shed_tall is replaced by the sitting nook and the blue cabinet holds the fridge instead of the freezer; see below.]",
-  "Corner pillar (owner red mark on the optie_1 sketch, x ~5180-5500, y 10800-11020): W_shed_pillar moved from the west end (x 4260-4460) to the junction of the removed X_right and X_dining_kast lines (x 5200-5400, y 10820-11020), as in optie_1; its two room-side faces are flush with the two cabinet front planes, so it disappears into the dead corner. The west end of the X_dining_kast beam bears on X_rear_dining / the X_kast stub (x 4260). To confirm by the structural engineer.",
+  "Shed = the standard shed of all options (owner 2026-12-04; optie_2 commit cd614af): X_right and X_dining_kast removed; 150 mm lining W_shed_insul (100 PIR + 32 battens/service void + 18 MDF: south y 8627->8777, east x 6280->6130, back y 11657->11507, rear-leg west x 4260->4410); green run K_shed_tall 600 deep with fronts on the house-wall line x 5200 (330 service void behind); blue cabinet S_shed_cab_rear 750 x 600 in the rear leg, front flush with y 10820 (87 dead space behind); both 1920 high under a ~200 mm beam/bulkhead; pillar W_shed_pillar at x 5200-5400 (flush with the house-wall line). Depth 600 = standard PAX/METOD carcass, fits integrated appliances; deeper units rejected (back unreachable). optie_3 adaptations only: (1) the counter K_counter ends against the green front plane, so the green run is y 9260-10810 (1550) instead of 8780-10810; (2) optie_3 has no tall units in the house, so the green run holds fridge + stacked ovens + 350 larder and the blue cabinet holds the freezer (kitchen_run_tall instead of wardrobe); the green run's coffee bay does not fit - coffee machine on the counter (open question). [2026-12-06: in optie_3 the green run K_shed_tall is replaced by the sitting nook and the blue cabinet holds the fridge instead of the freezer; see below.] [2026-12-06: W_shed_pillar replaced by two end pillars, see 'Shed structure 2026-12-06'.]",
+  "Corner pillar (owner red mark on the optie_1 sketch, x ~5180-5500, y 10800-11020): W_shed_pillar moved from the west end (x 4260-4460) to the junction of the removed X_right and X_dining_kast lines (x 5200-5400, y 10820-11020), as in optie_1; its two room-side faces are flush with the two cabinet front planes, so it disappears into the dead corner. The west end of the X_dining_kast beam bears on X_rear_dining / the X_kast stub (x 4260). To confirm by the structural engineer. [SUPERSEDED 2026-12-06: no corner pillar; two end pillars W_shed_pillar_s / W_shed_pillar_w + two intersecting beams, see 'Shed structure 2026-12-06'.]",
   "Compass: owner 2026-12-04 means 'south' as downwards on the plan (-y, towards the street) for moving the dining table; plan-down convention, not a true compass bearing.",
   "Loveseat: no 1.5-seat item in the library (armchair 850, sofa_2 1900), so a new library item sofa_1_5 (1300 x 900 x 800, resizable 1100-1500) was added.",
   "Front low cabinet + play zone (owner 2026-12-04, options II and III): L_bench is a built-in low bench cabinet with drawers (library item bench_cabinet, 2540 x 500 x 450, x 20-2560) you can sit on, with a 2540 x 1300 play mat L_play in front of it (y 520-1820). The sketch's x ~2900 end runs past the WC wall (x 2573): not adopted.",
   "Shed cabinet height (owner 2026-12-04): both shed cabinets (K_shed_tall, S_shed_cab_rear) extend to full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery under the 2120 shed ceiling, accepting the < 50 mm ceiling-margin warning). The 230 mm vertical step between the 2350 extension ceiling and 2120 shed ceiling along x 5200 / y 10820 naturally houses/boxes in the overhead steel beam above the cabinet fronts (exact beam depth to confirm with the structural engineer). [2026-12-06: K_shed_tall removed for the sitting nook; S_shed_cab_rear (now the fridge cabinet) keeps the full 2120 height.]",
   "Site measurements 2026-12-04 (M52, M69-M72): end-wall face x -371 -> -380 and the old shed X_kast shifted (east x 6280 -> 6240, back y 11657 -> 11647, rear-leg west x 4260 -> 4200); shed lining/room coordinates in this variant shifted with it (lining inner faces x 6090, y 11497, x 4350). Older coordinates quoted in the text above are pre-measurement. M29 (2026-12-04): 1985 rear wall 265 thick, so the dining strip's rear wall and the whole shed (walls, lining, pillar, cabinets) moved +15 mm in y.",
-  "Sitting nook (lead decision 2026-12-06, owner request): the green recessed tall run K_shed_tall is removed; P_sofa (library sofa_1_5 at its 1500 maximum, depth 860 for the ~890 clear width between the 150 lining x 6090 and the house-wall line x 5200) stands in the shed's main leg, back 10 mm off the lined east wall, facing west: x 5220-6080, y 9300-10800. The requested ~1900-2000 does not fit: the free length is only y 9260-10825 (K_counter's east end / garden face y 9250 to the south, corner pillar W_shed_pillar from y 10835 to the north; sofa_2 is also 950 deep). Clearances: 50 mm to the counter line, 35 mm to the pillar, 450 legroom to x 4770 (clear of the sink zone x 4100-4700 and of the fridge door, hinged west). The pocket behind the counter's east end (x 5200-6090, y 8792-9250) is a side table / shelf at the sofa arm (not modelled). Reference: optie_2's P_sofa/P_armchair nook (commit 7c16ef6).",
-  "Storage lost (open point): the nook removes the green run's 350 pull-out larder and its tall carcasses; to house the fridge, freezer and ovens, the cabinet strip gives up ~1200 of its 1723 mm of ceiling-height wardrobe (C_strip_w -> freezer, C_strip_e -> oven column + 519 larder). Remaining closed storage near the kitchen: the 519 larder, the 150 pull-out beside the fridge, the counter's base units (house side 400 deep too) and the under-stair cupboard. The coffee machine stays on the counter (open question). Owner to confirm this trade-off.",
-  "Appliance logic (2026-12-06): reviewed against standard kitchen logic. (1) Fridge K_shed_tall south unit -> S_shed_cab_rear (rear leg, x 4420-5020, front y 10835): the only tall slot left near the sink, ~1.6 m straight across the aisle from it and next to the garden doors; door hinged west. (2) Freezer S_shed_cab_rear -> C_strip_w (cabinet strip by the mudroom door, where the shopping comes in; a freezer may be further away). (3) 60 oven + 45 compact combi K_shed_tall middle unit -> C_strip_e east 600 (eye level, stacked, the strip end nearest the counter / O_rear_1, not boxed in; 519 larder beside it with a pull-out landing shelf). (4) Sink ~x 4700 -> ~4400 (490 landing at the shed end, sink zone clear of the sofa legroom). (5) Dishwasher stays directly west of the sink (~4100 -> ~3800), towards the dining/crockery side. (6) Hob ~3500 -> ~2915, centred on the masonry pier (non-combustible backing instead of the slat screen, out of the stools' line): prep between sink and hob 885 (>= 600), landing 1025 west / 285 + dishwasher + sink east. No appliance door opens into another's or into the work aisle of the counter (fridge 1.6 m from the counter, ovens on the far side of the walkway).",
+  "Sitting nook (lead decision 2026-12-06, owner request): the green recessed tall run K_shed_tall is removed; P_sofa (library sofa_1_5 at its 1500 maximum, depth 860 for the ~890 clear width between the 150 lining x 6090 and the house-wall line x 5200) stands in the shed's main leg, back 10 mm off the lined east wall, facing west: x 5220-6080, y 9300-10800. The requested ~1900-2000 does not fit: the free length is only y 9260-10825 (K_counter's east end / garden face y 9250 to the south, corner pillar W_shed_pillar from y 10835 to the north [2026-12-06: pillar removed; the north limit is now the fridge cabinet S_shed_cab_rear, whose side x 5170 from y 10835 would sit in the sofa's 450 legroom]; sofa_2 is also 950 deep). Clearances: 50 mm to the counter line, 35 mm to the pillar, 450 legroom to x 4770 (clear of the sink zone x 4100-4700 and of the fridge door, hinged west). The pocket behind the counter's east end (x 5200-6090, y 8792-9250) is a side table / shelf at the sofa arm (not modelled). Reference: optie_2's P_sofa/P_armchair nook (commit 7c16ef6).",
+  "Storage lost (open point): the nook removes the green run's 350 pull-out larder and its tall carcasses; to house the fridge, freezer and ovens, the cabinet strip gives up 1200 of its 1723 mm of ceiling-height wardrobe (2026-12-06: C_strip_e -> freezer 600 + oven column 600; C_strip_w -> 523 larder; was C_strip_w -> freezer, C_strip_e -> oven column + 519 larder). Remaining closed storage near the kitchen: the 523 larder C_strip_w, the 150 pull-out beside the fridge, the counter's base units (house side 400 deep too) and the under-stair cupboard. The coffee machine stays on the counter (open question). Owner to confirm this trade-off.",
+  "Appliance logic (2026-12-06): reviewed against standard kitchen logic. (1) Fridge K_shed_tall south unit -> S_shed_cab_rear (rear leg, x 4420-5020, front y 10835): the only tall slot left near the sink, ~1.6 m straight across the aisle from it and next to the garden doors; door hinged west. (2) Freezer S_shed_cab_rear -> C_strip_w (cabinet strip by the mudroom door, where the shopping comes in; a freezer may be further away) [SUPERSEDED 2026-12-06, see 'Appliance logic (2026-12-06, owner)']. (3) 60 oven + 45 compact combi K_shed_tall middle unit -> C_strip_e east 600 (eye level, stacked, the strip end nearest the counter / O_rear_1, not boxed in; 519 larder beside it with a pull-out landing shelf [2026-12-06: freezer beside it instead, landing shelf under the ovens]). (4) Sink ~x 4700 -> ~4400 (490 landing at the shed end, sink zone clear of the sofa legroom). (5) Dishwasher stays directly west of the sink (~4100 -> ~3800), towards the dining/crockery side. (6) Hob ~3500 -> ~2915, centred on the masonry pier (non-combustible backing instead of the slat screen, out of the stools' line): prep between sink and hob 885 (>= 600), landing 1025 west / 285 + dishwasher + sink east. No appliance door opens into another's or into the work aisle of the counter (fridge 1.6 m from the counter, ovens on the far side of the walkway).",
+  "Appliance logic (2026-12-06, owner): 'Freezer can go next to the oven.' The cabinet strip is re-split: the storage door O_strip_door (805, unchanged width) and the passage O_strip_passage behind it shift 81 mm west (door x -2386..-1581, passage x -2381..-1586, still fully inside X_berging_kitchen_o3 and in front of the mudroom), so C_strip_e grows from 1119 to 1200 = two standard 600 tall carcasses side by side: integrated freezer column x -1581..-981 (west) + the stacked 60 oven + 45 compact combi at eye level x -981..-381 (east, unchanged, against W_left), with a pull-out landing shelf at ~900 directly under the oven stack (replaces the 519 larder's landing shelf). The freezer door is hinged on its west side (towards the storage door): the open leaf swings away from the oven fronts, and it stands 805 from the storage door's hinge (x -2386) so both can be open at once. C_strip_w (x -2909..-2386, 523 wide) is plain ceiling-height larder / cabinet storage again (shelves or pull-outs; the scribed filler along the slant as before). The freezer is now ~0.6 m further from the mudroom door but in one appliance wall with the ovens. Work triangle recomputed in code: unchanged (sink, hob and fridge did not move): sink-hob 1485, hob-fridge 3092, fridge-sink 2530, sum 7107 mm.",
+  "Shed structure 2026-12-06 (owner: 'there shouldn't be a pillar, we'll have two pillars at the end of both walls + 2 beams that intersect. Most of it can sit flush with the insulation as it mostly carries the uitbouw'): W_shed_pillar (x 5200-5400, y 10835-11035) removed, the corner (5200, 10835) is free. Two pillars at the outer ends of the removed walls, flush with the 150 lining W_shed_insul so nothing protrudes into the room: W_shed_pillar_s at the south end of the X_right line, x 5200-5405, y 8665-8792 (205 x 127; south face on the 1985 rear wall / party-wall end y 8665, east face against the X_kast wall end x 5405, north face flush with the lining's south face y 8792, west face on the house-wall line x 5200; 10 mm east of K_counter's end x 5190, so the counter is unchanged - its 490 landing ends beside the pillar); W_shed_pillar_w at the west end of the X_dining_kast line, x 4200-4350, y 10835-11035 (150 x 200, inside the west lining, which now starts at y 11035; west face against X_rear_dining's end x 4200, east face flush with the lining's inner face x 4350, south face flush with the dining face y 10835; 70 mm west of the fridge cabinet S_shed_cab_rear). Two steel beams: one along the old X_right line (x 5200, from the 1985 rear wall / W_shed_pillar_s to the corner) and one along the old X_dining_kast line (y 10835, from W_shed_pillar_w to the corner), meeting at (5200, 10835) without a post (beam-to-beam connection: one beam carries the other); they mostly carry the extension roof and sit in the 230 mm step between the 2350 and 2120 ceilings. Pillar sections (drawn at the lining thickness), beam sizes, the connection and footings -> structural engineer.",
+  "Sitting nook couch (2026-12-06, after the pillar was removed): P_sofa kept at 1500 x 860, x 5220-6080, y 9300-10800. Opening the corner does not let it grow usefully: sofa_1_5 is already at its 1500 library maximum (sofa_2 is 1900 x 950, too deep for the 890 clear width), and past y 10835 the sofa's 450 legroom (x 4770-5220) would run into the side of the fridge cabinet S_shed_cab_rear (x 4420-5170, y >= 10835); the 35 mm gained is not worth a change. The freed corner behind the sofa's north arm (x 5200-6090, y 10835-11512, now without the pillar) is a side-table / shelf / plant pocket (not modelled).",
   "Work triangle (2026-12-06, computed in code from module positions): check (item-centre points, the through-wall counter's centre lies in the wall band 625 behind its garden face): sink-hob 1485, hob-fridge 3092, fridge-sink 2530, sum 7107 mm (before: 1200 / 2214 / 1242, sum 4656). Front-to-front (where you stand): sink-hob 1485, hob-fridge 2402, fridge-sink 1617, sum 5504 mm, all within 1.2-2.7 m / 4.0-7.9 m. Accepted warning: the check's hob-fridge leg (3092 > 2700) - with the fridge in the rear leg no counter layout keeps that centre-based leg <= 2700 and the sink-hob prep >= 600 (it would need the sink within 300 of the counter end); the real walking distance is 2.4 m.",
   "Lounge loveseat L_lounge kept (2026-12-06): with the shed nook there are now two lounge seats near the kitchen, but L_lounge was an explicit owner request (2026-12-04) and serves the garden corner of the dining bay (garden view, away from the cooking zone); the nook faces the kitchen. Open question: keep both, or drop L_lounge for more dining-bay floor?"
  ],
  "structural_notes": [
   "W_rear_orig (1985 rear wall) kept: openings, lintels and the pier x 2600-3230 unchanged. The counter is built around the pier and fills the openings' floor band: no fixing/chasing into the pier without the engineer.",
-  "X_right and X_dining_kast (shed walls towards the dining strip, ~1995 extension) removed: replaced by an overhead steel beam spanning the shed opening supported on a 200 x 200 structural corner pillar W_shed_pillar (x 4260-4460, y 10820-11020, height 2350 mm) where X_rear_dining meets the shed -> structural engineer to size steel beam, pillar section, roof bearing and foundation/pile load transfer against the 1995 extension drawings.",
+  "X_right and X_dining_kast (shed walls towards the dining strip, ~1995 extension) removed: replaced by an overhead steel beam spanning the shed opening supported on a 200 x 200 structural corner pillar W_shed_pillar (x 4260-4460, y 10820-11020, height 2350 mm) where X_rear_dining meets the shed -> structural engineer to size steel beam, pillar section, roof bearing and foundation/pile load transfer against the 1995 extension drawings. [SUPERSEDED 2026-12-06: no corner pillar; two end pillars W_shed_pillar_s / W_shed_pillar_w + two intersecting beams, see 'Shed structure 2026-12-06'.]",
   "Shed thermal envelope (W_shed_insul): 120 mm internal wall insulation added on all exposed exterior faces of the 1985 single-leaf shed X_kast (south, east, rear, west stub); contractor/building-physics check for vapour barrier, thermal bridges (slab edge / roof junction) and moisture detail against neighbour 106's unheated garden shed behind y 11657.",
   "Storage front door used as a second entrance: check the opening against the extension drawings and the permit (vergunning) of the ~1995 extension; no structural change if the existing door is used as is.",
   "New glass wall G_hall is a light non-load-bearing partition; W_stair and W_entree are light partitions too. The stair's open side in the extended hall (lower half) needs a balustrade/handrail (Bbl guarding); its upper half is enclosed by the cupboard wall.",
   "Counter, tall units, coffee niche and cabinets are fixed to the floor: keep them out of the underfloor-heating loops (pipe-free zones).",
   "Desk against the load-bearing party wall: no fixing/chasing problem (no pipes in the party wall).",
-  "Shed (standard for all options, owner 2026-12-04): X_right and X_dining_kast removed; the beams along both old wall lines meet on the 200 x 200 corner pillar W_shed_pillar (x 5200-5400, y 10820-11020); a ~200 mm beam/bulkhead (underside ~1920) runs above the recessed cabinet fronts. Beam sizes, bearing on X_rear_dining/X_kast and the pillar footing -> structural engineer. W_shed_insul (150, non-load-bearing): check vapour control / condensation against the single-leaf shed brickwork."
+  "Shed (standard for all options, owner 2026-12-04): X_right and X_dining_kast removed; the beams along both old wall lines meet on the 200 x 200 corner pillar W_shed_pillar (x 5200-5400, y 10820-11020); a ~200 mm beam/bulkhead (underside ~1920) runs above the recessed cabinet fronts. Beam sizes, bearing on X_rear_dining/X_kast and the pillar footing -> structural engineer. W_shed_insul (150, non-load-bearing): check vapour control / condensation against the single-leaf shed brickwork. [SUPERSEDED 2026-12-06: no corner pillar; two end pillars W_shed_pillar_s / W_shed_pillar_w + two intersecting beams, see 'Shed structure 2026-12-06'.]",
+  "Shed structure 2026-12-06 (owner): no corner pillar. Two steel beams along the old X_right line (x 5200) and the old X_dining_kast line (y 10835) intersect at (5200, 10835) without a post (beam-to-beam connection; one carries the other). The X_right beam bears on the 1985 rear wall / party-wall end and on W_shed_pillar_s (x 5200-5405, y 8665-8792) at its south end; the X_dining_kast beam bears on W_shed_pillar_w (x 4200-4350, y 10835-11035) at its west end, next to X_rear_dining. Both pillars sit flush with the 150 shed lining (sections drawn at lining thickness: 205 x 127 and 150 x 200). The beams mostly carry the extension (uitbouw) roof -> structural engineer to size both beams, the beam-to-beam connection, the pillars (section, fire/thermal detailing inside the lining) and their footings / pile load transfer, checked against the 1995 extension drawings."
  ],
  "walls_remove": [
   "X_right",
@@ -259,14 +263,6 @@
    "polygon": [
     [
      5200,
-     8665
-    ],
-    [
-     5405,
-     8665
-    ],
-    [
-     5405,
      8792
     ],
     [
@@ -288,33 +284,9 @@
     [
      5200,
      10835
-    ],
-    [
-     5200,
-     11035
-    ],
-    [
-     5400,
-     11035
-    ],
-    [
-     5400,
-     10835
-    ],
-    [
-     5205,
-     10835
-    ],
-    [
-     5205,
-     10830
-    ],
-    [
-     5200,
-     10830
     ]
    ],
-   "note": "Interior floor inside the 150 mm lining W_shed_insul (standard shed of all options, 2120 mm ceiling), notched around W_shed_pillar (x 5200-5400, y 10835-11035), starting at x 5200 and y 10835 so the 2350 -> 2120 ceiling step aligns with the house-wall line and the recessed fridge cabinet S_shed_cab_rear. optie_3 2026-12-06: main leg = sitting nook (P_sofa), rear leg = fridge cabinet."
+   "note": "Interior floor inside the 150 mm lining W_shed_insul (standard shed of all options, 2120 mm ceiling), starting at x 5200 and y 10835 so the 2350 -> 2120 ceiling step aligns with the house-wall line and the recessed fridge cabinet S_shed_cab_rear. 2026-12-06: no corner pillar any more (corner (5200, 10835) open); starts at y 8792 north of the end pillar W_shed_pillar_s (x 5200-5405, y 8665-8792); W_shed_pillar_w sits in the west lining (x 4200-4350). optie_3 2026-12-06: main leg = sitting nook (P_sofa), rear leg = fridge cabinet."
   },
   {
    "id": "R_storage",
@@ -414,7 +386,7 @@
      "offset": 2275.0
     }
    ],
-   "note": "One custom counter on both sides of the 1985 rear wall (owner 2026-12-03/04): shortened 420 mm on the west end to x 1590-5190 (3.6 m) so O_rear_1 has a 1370 mm clear passage (x 220-1590). 600 deep working side on the garden side (y 8650-9250), the wall band filled where it is open (pier x 2600-3230 enclosed) and a 400 deep counter on the house side (y 8000-8400) for the stools. Appliance logic 2026-12-06 (garden side, east -> west): 490 landing/drainer at the shed end, sink ~x 4400 (x 4100-4700; was ~4700, moved 300 west so the sink zone is clear of the new sofa's legroom), dishwasher directly west of the sink (x 3500-4100, towards the dining / crockery side), 285 pull-out, hob centred on the pier ~x 2915 (x 2615-3215 for a 60 hob; was ~3500 in front of the timber slat screen: now backed by the masonry pier and out of the stools' line through O_rear_1); 885 prep between sink and hob over the dishwasher, 1025 landing west of the hob to the counter's west end. Ovens are not in the counter: eye level in the cabinet strip C_strip_e; fridge in S_shed_cab_rear, freezer in C_strip_w."
+   "note": "One custom counter on both sides of the 1985 rear wall (owner 2026-12-03/04): shortened 420 mm on the west end to x 1590-5190 (3.6 m) so O_rear_1 has a 1370 mm clear passage (x 220-1590). 600 deep working side on the garden side (y 8650-9250), the wall band filled where it is open (pier x 2600-3230 enclosed) and a 400 deep counter on the house side (y 8000-8400) for the stools. Appliance logic 2026-12-06 (garden side, east -> west): 490 landing/drainer at the shed end, sink ~x 4400 (x 4100-4700; was ~4700, moved 300 west so the sink zone is clear of the new sofa's legroom), dishwasher directly west of the sink (x 3500-4100, towards the dining / crockery side), 285 pull-out, hob centred on the pier ~x 2915 (x 2615-3215 for a 60 hob; was ~3500 in front of the timber slat screen: now backed by the masonry pier and out of the stools' line through O_rear_1); 885 prep between sink and hob over the dishwasher, 1025 landing west of the hob to the counter's west end. Ovens are not in the counter: eye level in the cabinet strip C_strip_e; fridge in S_shed_cab_rear, freezer in C_strip_e beside the ovens (2026-12-06). The counter's east end (x 5190) stops 10 mm short of the end pillar W_shed_pillar_s (x 5200-5405, y 8665-8792, 2026-12-06)."
   },
   {
    "id": "K_slats",
@@ -441,7 +413,7 @@
    "w": 1500,
    "d": 860,
    "room": "R_kast",
-   "note": "Sitting nook in the old shed (lead decision 2026-12-06, replaces the green tall run K_shed_tall; item style as optie_2's P_sofa, commit 7c16ef6): compact 2-seat sofa in the main leg, back 10 mm off the 150 lining of the east wall (x 6080), facing west to the kitchen/dining and the garden doors. 1500 x 860 (library sofa_1_5 at its maximum length, depth reduced to 860 for the 890 clear width): x 5220-6080, y 9300-10800. The main leg is only free over y 9260-10825 (K_counter's east end / garden face y 9250 to the south, the corner pillar W_shed_pillar from y 10835 to the north), so a 1900-2000 sofa does not fit; 1500 is the longest that keeps 50 mm to the counter line and 35 mm to the pillar. Front edge 20 mm inside the house-wall line (x 5200), 450 legroom to x 4770, clear of K_counter's work aisle and of the sink (moved west to ~x 4400). The 890 x 460 pocket behind the counter's east end (x 5200-6090, y 8792-9250) becomes a side table / shelf at the sofa's south arm (not modelled). 2120 mm ceiling: low, cosy nook, accepted."
+   "note": "Sitting nook in the old shed (lead decision 2026-12-06, replaces the green tall run K_shed_tall; item style as optie_2's P_sofa, commit 7c16ef6): compact 2-seat sofa in the main leg, back 10 mm off the 150 lining of the east wall (x 6080), facing west to the kitchen/dining and the garden doors. 1500 x 860 (library sofa_1_5 at its maximum length, depth reduced to 860 for the 890 clear width): x 5220-6080, y 9300-10800. The main leg is only free over y 9260-10825 (K_counter's east end / garden face y 9250 to the south, the corner pillar W_shed_pillar from y 10835 to the north), so a 1900-2000 sofa does not fit; 1500 is the longest that keeps 50 mm to the counter line and 35 mm to the pillar. 2026-12-06: the pillar is gone, but the sofa stays 1500 (library maximum; past y 10835 its legroom would hit the side of the fridge cabinet S_shed_cab_rear); the open corner behind the north arm is a side-table / shelf pocket. Front edge 20 mm inside the house-wall line (x 5200), 450 legroom to x 4770, clear of K_counter's work aisle and of the sink (moved west to ~x 4400). The 890 x 460 pocket behind the counter's east end (x 5200-6090, y 8792-9250) becomes a side table / shelf at the sofa's south arm (not modelled). 2120 mm ceiling: low, cosy nook, accepted."
   },
   {
    "id": "S_shed_cab_rear",
@@ -460,7 +432,7 @@
      "offset": 300.0
     }
    ],
-   "note": "Standard shed of all options (optie_2): blue 750 x 600 cabinet recessed into the rear leg where X_dining_kast stood, front flush with the inner face of X_rear_dining (y 10835), x 4420-5170, y 10835-11435, 77 mm dead space to the lining (y 11512). Appliance logic 2026-12-06: holds the integrated fridge column (west, x 4420-5020) + 150 pull-out (was the freezer; the fridge's old slot in the green run became the sitting nook). It is the only tall slot left in the shed and the closest tall slot to the sink: fridge front -> sink front ~1.6 m straight across the aisle, next to the garden doors. Fridge door hinged on its west side so the open leaf stays out of the sofa's legroom (x >= 4770). Full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery; overhead beam in the 230 mm step between the 2350 and 2120 ceilings, beam depth to confirm with the structural engineer)."
+   "note": "Standard shed of all options (optie_2): blue 750 x 600 cabinet recessed into the rear leg where X_dining_kast stood, front flush with the inner face of X_rear_dining (y 10835), x 4420-5170, y 10835-11435, 77 mm dead space to the lining (y 11512). Appliance logic 2026-12-06: holds the integrated fridge column (west, x 4420-5020) + 150 pull-out (was the freezer; the fridge's old slot in the green run became the sitting nook). It is the only tall slot left in the shed and the closest tall slot to the sink: fridge front -> sink front ~1.6 m straight across the aisle, next to the garden doors. Fridge door hinged on its west side so the open leaf stays out of the sofa's legroom (x >= 4770). Full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery; overhead beam in the 230 mm step between the 2350 and 2120 ceilings, beam depth to confirm with the structural engineer). 2026-12-06: W_shed_pillar_w (x 4200-4350) stands 70 mm west of the cabinet, inside the lining; the corner east of it is free (no pillar)."
   },
   {
    "id": "K_stool_1",
@@ -480,31 +452,25 @@
   },
   {
    "id": "C_strip_w",
-   "type": "kitchen_run_tall",
-   "x": -2607.0,
+   "type": "wardrobe",
+   "x": -2647.5,
    "y": 8350.0,
    "rotation": 180,
-   "w": 604.0,
+   "w": 523.0,
    "h": 2350,
-   "note": "Cabinet strip, part 1: from the slanted wall to the storage door; front flush with the garden face of the 1985 rear wall (y 8650), facing the dining/kitchen (owner 2026-12-04 'these cabinets should align with the wall'). Full extension ceiling height (2350, custom/scribed). Appliance logic 2026-12-06: was a wardrobe, now the integrated freezer column (a freezer may be further from the work zone; it sits right by the mudroom door where the shopping comes in). Freezer door hinged on the slanted-wall side so it does not clash with the open storage door O_strip_door (hinged at x -2305). Back corner 10 mm off X_slant at y 8050 (the filler along the slant is scribed on site).",
+   "note": "Cabinet strip, part 1: from the slanted wall to the storage door (x -2909..-2386); front flush with the garden face of the 1985 rear wall (y 8650), facing the dining/kitchen (owner 2026-12-04 'these cabinets should align with the wall'). Full extension ceiling height (2350, custom/scribed). 2026-12-06 (owner: 'freezer can go next to the oven'): plain larder / cabinet storage again (shelves or pull-outs), 523 wide (was 604 with the freezer column; the storage door shifted 81 mm west so the freezer fits beside the ovens in C_strip_e). Back corner 10 mm off X_slant at y 8050 (the filler along the slant is scribed on site). Library type wardrobe (ceiling-height storage carcass; kitchen_run_tall has a 600 minimum).",
    "d": 600.0,
-   "features": [
-    {
-     "role": "freezer",
-     "offset": 302.0
-    }
-   ],
-   "label": "Freezer column (cabinet strip)"
+   "label": "Larder cabinet (cabinet strip)"
   },
   {
    "id": "C_strip_e",
    "type": "kitchen_run_tall",
-   "x": -940.5,
+   "x": -981.0,
    "y": 8350.0,
    "rotation": 180,
-   "w": 1119.0,
+   "w": 1200.0,
    "h": 2350,
-   "note": "Cabinet strip, part 2: from the storage door to the end wall W_left, front flush with the 1985 rear wall's garden face (y 8650), facing the dining/kitchen; ceiling height 2350 (custom/scribed). Appliance logic 2026-12-06: was a wardrobe; now the 60 oven + 45 compact combi-microwave stacked at eye level in its east 600 (x -980..-380, the end of the strip nearest the counter and the O_rear_1 walkway; the end wall beside it is flush with the fronts, so the ovens are not boxed in) + a 519 larder (x -1500..-980) with a pull-out worktop shelf at ~900 as the ovens' landing space. Oven front -> counter west end ~2.3 m. With C_strip_w and the flush storage door O_strip_door it still reads as one ceiling-height cabinet wall.",
+   "note": "Cabinet strip, part 2: from the storage door to the end wall W_left (x -1581..-381), front flush with the 1985 rear wall's garden face (y 8650), facing the dining/kitchen; ceiling height 2350 (custom/scribed). Appliance logic 2026-12-06 (owner: 'freezer can go next to the oven'): two 600 tall columns side by side: east (x -981..-381, against the end wall, nearest the counter and the O_rear_1 walkway) the 60 oven + 45 compact combi-microwave stacked at eye level with a pull-out landing shelf at ~900 directly under them; west (x -1581..-981) the integrated freezer column, door hinged on its west side so the open leaf swings away from the oven fronts and stays clear of the storage door O_strip_door (hinge x -2386, 805 away). Was 1119 wide (oven column + 519 larder, freezer in C_strip_w). With C_strip_w and the flush storage door it still reads as one ceiling-height cabinet wall.",
    "d": 600.0,
    "features": [
     {
@@ -514,9 +480,13 @@
     {
      "role": "oven_compact",
      "offset": 300.0
+    },
+    {
+     "role": "freezer",
+     "offset": 900.0
     }
    ],
-   "label": "Oven column + larder (cabinet strip)"
+   "label": "Oven column + freezer column (cabinet strip)"
   },
   {
    "id": "L_tv",
@@ -802,11 +772,11 @@
    "name": "Cabinet-strip door panel (storage door in the cabinet front plane)",
    "path": [
     [
-     -2305,
+     -2386,
      8665
     ],
     [
-     -1500,
+     -1581,
      8665
     ]
    ],
@@ -815,7 +785,7 @@
    "height": 2350,
    "type": "partition",
    "load_bearing": false,
-   "source": "variant: owner 2026-12-03/2026-12-04 (storage door is part of the cabinet strip, in its kitchen-facing front, flush with the 1985 rear wall's garden face y 8650)"
+   "source": "variant: owner 2026-12-03/2026-12-04 (storage door is part of the cabinet strip, in its kitchen-facing front, flush with the 1985 rear wall's garden face y 8650); 2026-12-06 shifted 81 mm west (x -2386..-1581) so the freezer fits beside the ovens in C_strip_e"
   },
   {
    "id": "W_wc_koof",
@@ -839,15 +809,36 @@
    "source": "Owner 2026-12-04: wall-hung toilet on a koof. Duofix UP320 frame 112 mm + 2x12.5 mm board + tiles ≈ 150 mm deep, ≈1.2 m high (frame 1120 mm). Against the WC side wall towards the living room, full WC width."
   },
   {
-   "id": "W_shed_pillar",
-   "name": "Structural corner pillar supporting overhead steel beam (replaces X_right / X_dining_kast)",
+   "id": "W_shed_pillar_s",
+   "name": "Structural end pillar, south end of the old X_right line (beam bearing; flush with the shed lining)",
    "path": [
     [
      5200,
+     8665
+    ],
+    [
+     5405,
+     8665
+    ]
+   ],
+   "thickness": 127,
+   "grow": "left",
+   "height": 2350,
+   "type": "partition",
+   "load_bearing": true,
+   "confidence": "design",
+   "source": "variant: owner 2026-12-06 ('there shouldn't be a pillar, we'll have two pillars at the end of both walls + 2 beams that intersect. Most of it can sit flush with the insulation as it mostly carries the uitbouw'): end pillar at the south end of the removed X_right, x 5200-5405, y 8665-8792: on the 1985 rear wall / party-wall end (y 8665), against the X_kast wall end (x 5405), north face flush with the lining W_shed_insul's south face (y 8792), west face on the house-wall line x 5200. Carries the south end of the X_right-line beam (with the 1985 wall). Replaces the corner pillar W_shed_pillar. Section, beam and footing -> structural engineer."
+  },
+  {
+   "id": "W_shed_pillar_w",
+   "name": "Structural end pillar, west end of the old X_dining_kast line (beam bearing; inside the west shed lining)",
+   "path": [
+    [
+     4200,
      10835
     ],
     [
-     5400,
+     4350,
      10835
     ]
    ],
@@ -857,7 +848,7 @@
    "type": "partition",
    "load_bearing": true,
    "confidence": "design",
-   "source": "variant: owner 2026-12-04 shed note ('all options should have the shed like this'; red mark at the X_right / X_dining_kast corner, as optie_1): 200 x 200 structural corner pillar x 5200-5400, y 10820-11020 where the removed X_right (party-wall line) and X_dining_kast lines meet, carrying the overhead steel beams that replace both walls; the west end of the X_dining_kast beam bears on X_rear_dining / the X_kast stub at x 4260. Shifted from optie_2's x 5180-5380 to x 5200-5400 so it is flush with the house-wall line x 5200 (owner 2026-12-04, standard for all options); hidden in the dead corner behind the cabinets (its faces are flush with both cabinet front planes). Size, beams and foundation -> structural engineer. Was x 4260-4460 (west end)."
+   "source": "variant: owner 2026-12-06 (two end pillars + 2 intersecting beams, flush with the insulation): end pillar at the west end of the removed X_dining_kast, x 4200-4350, y 10835-11035, inside the 150 west lining (east face flush with the lining's inner face x 4350, south face flush with the dining face y 10835, west face against X_rear_dining's end x 4200). Carries the west end of the X_dining_kast-line beam. Replaces the corner pillar W_shed_pillar. Section, beam and footing -> structural engineer."
   },
   {
    "id": "W_shed_insul",
@@ -865,7 +856,7 @@
    "path": [
     [
      4200,
-     10835
+     11035
     ],
     [
      4200,
@@ -890,7 +881,7 @@
    "type": "partition",
    "load_bearing": false,
    "confidence": "design",
-   "source": "Owner 2026-12-04 (sketch pad, all options): insulation across the shed's back wall (y 11657->11507), the east wall (x 6280->6130), the west wall of the rear leg (x 4260->4410, incl. the reveal where X_dining_kast stood) and the south wall (y 8627->8777). Build-up 100 PIR + 32 battens/service void + 18 MDF = 150."
+   "source": "Owner 2026-12-04 (sketch pad, all options): insulation across the shed's back wall (y 11657->11507), the east wall (x 6280->6130), the west wall of the rear leg (x 4260->4410, incl. the reveal where X_dining_kast stood) and the south wall (y 8627->8777). Build-up 100 PIR + 32 battens/service void + 18 MDF = 150. 2026-12-06: the west lining starts at y 11035, north of the end pillar W_shed_pillar_w (x 4200-4350, y 10835-11035) that takes its place at the X_dining_kast line."
   }
  ],
  "openings_remove": [],
@@ -900,11 +891,11 @@
    "wall": "X_berging_kitchen_o3",
    "kind": "opening",
    "x_range": [
-    -2300,
-    -1505
+    -2381,
+    -1586
    ],
    "height": 2300,
-   "note": "Frameless passage in the moved storage partition behind the cabinet-strip door (same x as the old storage doorway O_berging_kitchen); 600 deep reveal through the cabinet strip to the door O_strip_door."
+   "note": "Frameless passage in the moved storage partition behind the cabinet-strip door (same x as the old storage doorway O_berging_kitchen); 600 deep reveal through the cabinet strip to the door O_strip_door. 2026-12-06: shifted 81 mm west with the storage door (freezer beside the ovens in C_strip_e)."
   },
   {
    "id": "O_hall_glass_door",
@@ -944,8 +935,8 @@
    "wall": "C_strip_door_wall",
    "kind": "door",
    "x_range": [
-    -2305,
-    -1500
+    -2386,
+    -1581
    ],
    "height": 2350,
    "leaf": "cabinet",
@@ -953,7 +944,7 @@
     "into": "left",
     "hinge": "start"
    },
-   "note": "Full-height (2350 mm) closed flush storage door integrated in the cabinet strip in the same style as the adjacent ceiling-height wardrobe cabinets C_strip_w and C_strip_e (owner 2026-12-03/2026-12-04), sitting in the cabinet front plane (y 8650) flush with the cabinet fronts. Hinged on its slanted-wall side, opens into the dining/kitchen towards the garden (owner 2026-12-04 sketch: 'opens like this')."
+   "note": "Full-height (2350 mm) closed flush storage door integrated in the cabinet strip in the same style as the adjacent ceiling-height wardrobe cabinets C_strip_w and C_strip_e (owner 2026-12-03/2026-12-04), sitting in the cabinet front plane (y 8650) flush with the cabinet fronts. Hinged on its slanted-wall side, opens into the dining/kitchen towards the garden (owner 2026-12-04 sketch: 'opens like this'). 2026-12-06: shifted 81 mm west (x -2386..-1581, width unchanged) so C_strip_e takes the freezer beside the ovens."
   }
  ],
  "openings_modify": [],
