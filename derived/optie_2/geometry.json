@@ -562,22 +562,46 @@
    "status": "added"
   },
   {
-   "id": "W_shed_pillar",
+   "id": "W_shed_pillar_s",
    "polygon": [
     [
      5200.0,
-     10835.0
+     8665.0
     ],
     [
      5200.0,
+     8792.0
+    ],
+    [
+     5405.0,
+     8792.0
+    ],
+    [
+     5405.0,
+     8665.0
+    ]
+   ],
+   "height": 2350.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "W_shed_pillar_w",
+   "polygon": [
+    [
+     4200.0,
+     10835.0
+    ],
+    [
+     4200.0,
      11035.0
     ],
     [
-     5400.0,
+     4350.0,
      11035.0
     ],
     [
-     5400.0,
+     4350.0,
      10835.0
     ]
    ],
@@ -837,14 +861,6 @@
    "polygon": [
     [
      5200.0,
-     8665.0
-    ],
-    [
-     5405.0,
-     8665.0
-    ],
-    [
-     5405.0,
      8792.0
     ],
     [
@@ -866,30 +882,6 @@
     [
      5200.0,
      10835.0
-    ],
-    [
-     5200.0,
-     11035.0
-    ],
-    [
-     5400.0,
-     11035.0
-    ],
-    [
-     5400.0,
-     10835.0
-    ],
-    [
-     5205.0,
-     10835.0
-    ],
-    [
-     5205.0,
-     10830.0
-    ],
-    [
-     5200.0,
-     10830.0
     ]
    ],
    "ceiling_height": 2130.0,
@@ -1939,11 +1931,7 @@
    "z0": 0,
    "h": 2200,
    "features": {
-    "oven": [
-     4880.0,
-     6070.0
-    ],
-    "oven_compact": [
+    "freezer": [
      4880.0,
      6070.0
     ],
@@ -1954,11 +1942,7 @@
    },
    "feature_offsets": [
     {
-     "role": "oven",
-     "offset": 300.0
-    },
-    {
-     "role": "oven_compact",
+     "role": "freezer",
      "offset": 300.0
     },
     {
@@ -2091,12 +2075,28 @@
     "hob": [
      2860.0,
      7240.0
+    ],
+    "oven": [
+     2860.0,
+     7240.0
+    ],
+    "oven_compact": [
+     2860.0,
+     7840.0
     ]
    },
    "feature_offsets": [
     {
      "role": "hob",
      "offset": 620.0
+    },
+    {
+     "role": "oven",
+     "offset": 620.0
+    },
+    {
+     "role": "oven_compact",
+     "offset": 1220.0
     }
    ]
   },
@@ -2885,48 +2885,38 @@
   },
   {
    "id": "S_shed_cab_rear",
-   "type": "kitchen_run_tall",
-   "name": "Freezer column (blue, recessed)",
-   "category": "kitchen",
+   "type": "wardrobe",
+   "name": "Larder cabinet (blue, recessed)",
+   "category": "storage",
    "polygon": [
     [
-     5120.0,
+     5130.0,
      10835.0
     ],
     [
-     5120.0,
+     5130.0,
      11435.0
     ],
     [
-     4420.0,
+     4360.0,
      11435.0
     ],
     [
-     4420.0,
+     4360.0,
      10835.0
     ]
    ],
    "center": [
-    4770.0,
+    4745.0,
     11135.0
    ],
    "rotation_deg": 0.0,
-   "w": 700.0,
+   "w": 770.0,
    "d": 600.0,
    "z0": 0,
    "h": 2120.0,
-   "features": {
-    "freezer": [
-     4720.0,
-     11135.0
-    ]
-   },
-   "feature_offsets": [
-    {
-     "role": "freezer",
-     "offset": 300.0
-    }
-   ]
+   "features": {},
+   "feature_offsets": []
   }
  ],
  "levels": {
