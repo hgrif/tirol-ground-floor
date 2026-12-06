@@ -31,6 +31,7 @@ AI does **not** measure by eye. Every dimension lives in `model/plan.json` with 
 - `docs/` — `roadmap.md`, `measurements.md`, `knowledge/` (structured facts with page citations), `sources/` (document catalogue), `research/`, `tools/`.
 
 ## Commands
+Full user reference (every command and flag, Blender and style renders): `docs/commands.md`.
 ```bash
 uv run tirol all          # validate + room table + export (geometry.json, DXF) + render PNG
 uv run tirol validate

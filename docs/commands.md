@@ -264,7 +264,7 @@ Edits made in Sweet Home 3D are **not** read back (yet): they are lost on the ne
 
 ### Pascal Editor: `tirol pascal`
 ```bash
-uv run tirol pascal [<variant> ...] [--all] [--open [--no-browser]] [--pull]
+uv run tirol pascal [<variant> ...] [--all] [--open [--no-browser] | --pull]
 ```
 
 | Form | What it does |
@@ -272,11 +272,11 @@ uv run tirol pascal [<variant> ...] [--all] [--open [--no-browser]] [--pull]
 | `tirol pascal` | Export the base plan to `derived/current/pascal/scene.json` |
 | `tirol pascal optie_1 optie_2` | Export those variants to `derived/<name>/pascal/scene.json` |
 | `tirol pascal --all` | Base plan + every variant |
-| `--open` | Export, start the local editor if it is not running, push the scene to it as project `tirol-<name>` through its scene API, and open `http://pascal.localhost:<port>/scene/tirol-<name>`. If the scene in the editor changed since the last push, the stored graph is first saved to `derived/<name>/pascal/edited/` so hand edits are not lost. |
+| `--open` | Export, start the local editor if it is not running, push the scene to it as project `tirol-<name>` (`_` becomes `-`, e.g. `tirol-optie-1`) through its scene API, and open `http://pascal.localhost:<port>/scene/tirol-<name>`. If the scene in the editor changed since the last push, the stored graph is first saved to `derived/<name>/pascal/edited/tirol-<name>-v<version>.json` (+ `latest.json`) so hand edits are not lost. Reload an already open tab afterwards. |
 | `--open --no-browser` | Same, but do not open the browser |
-| `--pull` | Save the editor's current graph of `tirol-<name>` to `derived/<name>/pascal/edited/` without pushing |
+| `--pull` | Save the editor's current graph of `tirol-<name>` to `derived/<name>/pascal/edited/` (+ `latest.json`) without exporting or pushing |
 
-Caveats: `--open` and `--pull` need Node (`npx`); the scene file can also be loaded by hand through the editor's
+Caveats: `--open` and `--pull` need the `pascal` CLI or Node for `npx` (see the Node versions in the Pascal doc); the scene file can also be loaded by hand through the editor's
 *Load Build* dialog. Edits are not yet imported back into variant JSON. Scene validation against Pascal's schemas:
 `PASCAL_CORE_DIR=<dir>/node_modules/@pascal-app/core node scripts/pascal/validate_scene.mjs <scene.json>`.
 Details: [tools/pascal_editor.md](tools/pascal_editor.md).
