@@ -1,5 +1,30 @@
 {
  "$defs": {
+  "BackCabinet": {
+   "additionalProperties": false,
+   "description": "Base cupboards on the BACK side (local +y) of a freestanding counter (island/peninsula), back to back with the\nfront (cook-side) units. ``start``/``end`` = mm from the item's local left end (as feature offsets); ``depth`` =\ncarcass depth (mm) measured from the front units' back face. Worktop beyond it is open overhang (knee space).\nStretches not covered (e.g. at an enclosed pier) get no back units.",
+   "properties": {
+    "start": {
+     "title": "Start",
+     "type": "number"
+    },
+    "end": {
+     "title": "End",
+     "type": "number"
+    },
+    "depth": {
+     "default": 600,
+     "title": "Depth",
+     "type": "number"
+    }
+   },
+   "required": [
+    "start",
+    "end"
+   ],
+   "title": "BackCabinet",
+   "type": "object"
+  },
   "CameraSpec": {
    "additionalProperties": false,
    "description": "Eye-level camera for the Blender render (mm). Default: chosen by the Blender script.",
@@ -218,6 +243,14 @@
       "$ref": "#/$defs/Feature"
      },
      "title": "Features",
+     "type": "array"
+    },
+    "back_cabinets": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/BackCabinet"
+     },
+     "title": "Back Cabinets",
      "type": "array"
     },
     "encloses": {

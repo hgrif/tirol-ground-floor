@@ -199,6 +199,7 @@ def items_geometry(items: list[PlacedItem]) -> list[dict]:
                 {"role": f.role, "offset": f.offset, **({"depth": f.depth} if f.depth else {})}
                 for f in it.spec.features
             ],
+            **({"back_cabinets": [b.model_dump() for b in it.spec.back_cabinets]} if it.spec.back_cabinets else {}),
             **({"style_tag": it.spec.style_tag} if it.spec.style_tag else {}),
             **({"color": it.spec.color} if it.spec.color else {}),
             **({"l_leg": min(it.lib.l_leg, it.w, it.d)} if it.lib.l_leg else {}),

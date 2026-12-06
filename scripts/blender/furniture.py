@@ -422,8 +422,10 @@ def _add_oven_unit(f: StyledItemFrame, lx: float, z0: float, ov_h: float, mats: 
         f.box(lx + sx * (bar_w / 2 - 0.035), y_front - 0.022, hz + 0.002, 0.012, 0.020, 0.010, trim_mat)
 
 
-def _add_built_in_ovens(f: StyledItemFrame, mats: dict, plinth: float) -> None:
-    """Place built-in oven and/or stacked compact combi-microwave per column, with horizontal niche seams."""
+def _add_built_in_ovens(f: StyledItemFrame, mats: dict, plinth: float, under_counter: float | None = None) -> None:
+    """Place built-in oven and/or stacked compact combi-microwave per column, with horizontal niche seams.
+
+    ``under_counter`` = worktop underside (m): base-unit ovens (island/run) sit just under it, side by side."""
     cols: list[tuple[float, set[str]]] = []
     for feat in f.it.get("feature_offsets", []):
         role = feat.get("role")
@@ -441,7 +443,10 @@ def _add_built_in_ovens(f: StyledItemFrame, mats: dict, plinth: float) -> None:
         has_main = "oven" in roles
         has_compact = "oven_compact" in roles
         units: list[tuple[float, float]] = []
-        if has_main and has_compact:
+        if under_counter is not None:
+            ov_h = 0.595 if has_main else 0.455
+            units = [(max(plinth + 0.02, under_counter - 0.02 - ov_h), ov_h)]
+        elif has_main and has_compact:
             oven_h, compact_h, gap = 0.595, 0.455, 0.008
             z_base = min(0.76, max(plinth + 0.30, f.h - (oven_h + gap + compact_h) - 0.16))
             units = [(z_base, oven_h), (z_base + oven_h + gap, compact_h)]
@@ -455,7 +460,7 @@ def _add_built_in_ovens(f: StyledItemFrame, mats: dict, plinth: float) -> None:
             units = [(z_base, compact_h)]
         for z0, ov_h in units:
             _add_oven_unit(f, lx, z0, ov_h, mats)
-        if units:
+        if units and under_counter is None:
             col_w = min(0.60, f.w)
             z_lo = units[0][0]
             z_hi = units[-1][0] + units[-1][1]
@@ -762,6 +767,37 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         _add_cabinet_seams(f, -d / 2 + 0.004, plinth, h - plinth - top, mats)
         top_mat = mats["kitchen_island_worktop"] if t == "kitchen_peninsula" else mats["kitchen_worktop"]
         f.box(0, 0, h - top, w + 0.01, d + 0.01, top, top_mat, bevel=0.008)
+        _add_kitchen_features(f, mats, h)
+
+    elif t == "kitchen_island" and it.get("back_cabinets"):
+        # Cupboards on both long sides: front (cook-side, local -y) row full length, back rows per stretch
+        plinth, top = 0.10, 0.04
+        front_mat = accent_mat or mats["kitchen_island_fronts"]
+        backs = it["back_cabinets"]
+        back_d = max(float(b["depth"]) for b in backs) * MM
+        front_d = max(0.30, d - back_d)
+        carc_h = h - plinth - top
+        fy = -d / 2 + front_d / 2
+        f.box(0, fy + 0.04, 0.0, w - 0.08, front_d - 0.08, plinth, mats["metal_hardware"])
+        f.box(0, fy, plinth, w - 0.02, front_d, carc_h, front_mat, bevel=0.008)
+        _add_cabinet_seams(f, -d / 2 - 0.001, plinth, carc_h, mats, w_span=w - 0.02, features=it.get("feature_offsets"))
+        _add_built_in_ovens(f, mats, plinth, under_counter=h - top)
+        y_back0 = -d / 2 + front_d  # back face of the front row
+        for b in backs:
+            x0, x1 = float(b["start"]) * MM, float(b["end"]) * MM
+            bd = float(b["depth"]) * MM
+            bw = x1 - x0
+            if bw <= 0.05 or bd <= 0.05:
+                continue
+            lx = -w / 2 + (x0 + x1) / 2
+            by = y_back0 + bd / 2
+            f.box(lx, by - 0.04, 0.0, bw - 0.02, bd - 0.08, plinth, mats["metal_hardware"])
+            f.box(lx, by, plinth, bw - 0.004, bd, carc_h, front_mat, bevel=0.006)
+            n_mod = max(1, round(bw / 0.60))
+            for k in range(1, n_mod):  # door seams on the back face
+                f.box(lx - bw / 2 + bw * k / n_mod, y_back0 + bd + 0.001, plinth, 0.005, 0.008, carc_h,
+                      mats["metal_hardware"])  # fmt: skip
+        f.box(0, 0, h - top, w, d, top, mats["kitchen_island_worktop"], bevel=0.008)
         _add_kitchen_features(f, mats, h)
 
     elif t == "kitchen_island":

@@ -1120,6 +1120,21 @@ def build_item(it: dict, coll) -> None:
         top = 0.04
         f.box(0, 0.02, 0.0, w, d - 0.04, h - top, body)  # carcass, fronts set back slightly
         f.box(0, 0, h - top, w, d, top, worktop)  # worktop slab
+    elif t == "kitchen_island" and it.get("back_cabinets"):  # cupboards on both long sides
+        top = 0.04
+        backs = it["back_cabinets"]
+        front_d = max(0.30, d - max(float(b["depth"]) for b in backs) * MM)
+        f.box(0, -d / 2 + front_d / 2 + 0.01, 0.0, w, front_d - 0.02, h - top, body)  # cook-side row
+        for feat in it.get("feature_offsets", []):  # dark oven fronts under the worktop
+            if feat.get("role") in ("oven", "oven_compact"):
+                ov_h = 0.595 if feat["role"] == "oven" else 0.455
+                lx = -w / 2 + float(feat["offset"]) * MM
+                f.box(lx, -d / 2 - 0.004, h - top - 0.02 - ov_h, 0.58, 0.01, ov_h, dark)
+        for b in backs:  # back-side rows per stretch; the rest of the back is open overhang
+            x0, x1, bd = float(b["start"]) * MM, float(b["end"]) * MM, float(b["depth"]) * MM
+            if x1 - x0 > 0.05 and bd > 0.05:
+                f.box(-w / 2 + (x0 + x1) / 2, -d / 2 + front_d + bd / 2 - 0.01, 0.0, x1 - x0, bd - 0.02, h - top, body)
+        f.box(0, 0, h - top, w, d, top, worktop)
     elif t == "kitchen_island":
         top = 0.04
         f.box(0, -0.12, 0.0, w - 0.1, d - 0.3, h - top, body)  # carcass, overhang on the back (seating) side

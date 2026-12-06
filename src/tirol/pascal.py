@@ -346,7 +346,13 @@ BASE_DEPTH = 600  # mm, module depth of islands / peninsulas (the rest is workto
 FILLER_MIN = 150  # mm: a smaller leftover gap widens its neighbour instead of becoming a module
 
 # role -> (module width mm, module label); widths follow our library (IKEA METOD 60 / 80)
-BASE_ROLES = {"sink": (800, "Sink"), "hob": (800, "Induction hob"), "dishwasher": (600, "Dishwasher")}
+BASE_ROLES = {
+    "sink": (800, "Sink"),
+    "hob": (800, "Induction hob"),
+    "dishwasher": (600, "Dishwasher"),
+    "oven": (600, "Oven"),  # built-under oven (e.g. under the hob of an island)
+    "oven_compact": (600, "Compact oven"),
+}
 TALL_ROLES = {
     "fridge": (600, "Fridge"),
     "freezer": (600, "Freezer"),
@@ -383,7 +389,9 @@ def layout_modules(width: float, features: list[tuple[str, float]], tier: str) -
             groups.setdefault(off, []).append(role)
     placed, end = [], 0.0
     for off, roles in sorted(groups.items()):
-        w = max(roles_table[r][0] for r in roles)
+        ovens = [r for r in roles if r in ("oven", "oven_compact")]
+        # a hob over a built-under oven sits on the oven's 600 unit (the hob glass may span the neighbours)
+        w = max(roles_table[r][0] for r in (ovens or roles))
         x0 = min(max(off - w / 2, end, 0.0), width - w)
         if x0 < end - 1e-6:  # no room left: squeeze into what remains
             x0, w = end, width - end
@@ -429,6 +437,17 @@ def _stack(module_id: str, tier: str, roles: list[str], carcass: float) -> list[
         return [c(0, "door", doorType="double", shelfCount=4)]
     if "sink" in roles:
         return [c(0, "door", doorType="double"), c(1, "sink", sinkLayout="single")]
+    if "hob" in roles and "oven" in roles:  # built-under oven below the hob
+        return [
+            c(0, "drawer", drawerCount=1),
+            c(1, "oven", height=0.595),
+            c(2, "cooktop-induction", height=0.08, cooktopLayout="induction-4zone", cooktopBurnersOn=False,
+              cooktopActiveBurners=[], cooktopKnobProgress=[], cooktopShowGrate=True),
+        ]  # fmt: skip
+    if "oven" in roles:
+        return [c(0, "drawer", drawerCount=1), c(1, "oven", height=0.595)]
+    if "oven_compact" in roles:
+        return [c(0, "drawer", drawerCount=2), c(1, "microwave", height=0.39)]
     if "hob" in roles:
         return [
             c(0, "drawer", drawerCount=2),
@@ -459,8 +478,13 @@ def add_cabinet_run(
 ) -> str:
     """One Pascal cabinet run for placed item ``it``: run node at the footprint centre, modules along local x."""
     w, d, h, z0 = it.w, it.d, it.h, it.z0
-    depth = BASE_DEPTH if freestanding and d > BASE_DEPTH else d
-    back_overhang = min(450, d - depth) if freestanding else 0
+    backs = list(getattr(it.spec, "back_cabinets", None) or []) if freestanding else []
+    if backs:  # cupboards on both long sides: the front row is what the back rows leave of the depth
+        depth = max(300.0, d - max(b.depth for b in backs))
+        back_overhang = d - depth  # the worktop covers the back rows (and any knee-space overhang)
+    else:
+        depth = BASE_DEPTH if freestanding and d > BASE_DEPTH else d
+        back_overhang = min(450, d - depth) if freestanding else 0
     z_shift = (d - depth) / 2  # modules sit at the front of a deeper island footprint; the worktop overhangs behind
     if tier == "base":
         carcass = h - PLINTH - COUNTERTOP
@@ -535,7 +559,85 @@ def add_cabinet_run(
             },
             run_id,
         )
+    for j, b in enumerate(backs):
+        _add_back_run(scene, it, j, b, depth, carcass, label)
     return run_id
+
+
+def _add_back_run(scene: Scene, it, j: int, b, front_depth: float, carcass: float, label: str) -> None:
+    """Back-side cupboards of a two-sided island: a worktop-less base run facing the other way (local +y)."""
+    bw, bd = b.end - b.start, b.depth
+    if bw <= 50 or bd <= 50:
+        return
+    lx = b.start + bw / 2 - it.w / 2
+    ly = -it.d / 2 + front_depth + bd / 2  # plan local, front = -y
+    wx, wy = it.local_to_world(lx, ly)
+    run_id = nid("cabinet", it.id, f"back{j}")
+    scene.add(
+        {
+            "id": run_id,
+            "type": "cabinet",
+            "name": _name(it.id, f"{label} back {j + 1}"),
+            "runTier": "base",
+            "position": [m(wx), 0, m(-wy)],
+            "rotation": yaw(it.spec.rotation + 180),
+            "width": m(bw),
+            "depth": m(bd),
+            "carcassHeight": m(carcass),
+            "plinthHeight": m(PLINTH),
+            "showPlinth": True,
+            "toeKickDepth": 0.075,
+            "withCountertop": False,
+            "countertopThickness": 0,
+            "countertopOverhang": 0,
+            "countertopBackOverhang": 0,
+            "withFinishedBack": False,
+            "withFinishedEnds": True,
+            "children": [],
+            "metadata": _meta(
+                it.id,
+                "design",
+                None,
+                tirol_type=it.lib.key,
+                part=f"back{j}",
+                back_mm={"start": b.start, "end": b.end, "depth": bd},
+            ),
+        },
+        scene.level_id,
+    )
+    for k, mod in enumerate(layout_modules(bw, [], "base")):
+        mid = nid("cabinet-module", it.id, f"back{j}m{k}")
+        scene.add(
+            {
+                "id": mid,
+                "type": "cabinet-module",
+                "name": _name(it.id, f"back {j + 1}.{k + 1} Drawer base"),
+                "cabinetType": "base",
+                "position": [m(mod["x0"] + mod["w"] / 2 - bw / 2), m(PLINTH), 0],
+                "rotation": 0,
+                "width": m(mod["w"]),
+                "depth": m(bd),
+                "carcassHeight": m(carcass),
+                "plinthHeight": m(PLINTH),
+                "showPlinth": False,
+                "withCountertop": False,
+                "countertopThickness": 0,
+                "toeKickDepth": 0.075,
+                "stack": _stack(mid, "base", [], carcass / 1000),
+                "children": [],
+                "metadata": _meta(
+                    it.id,
+                    "design",
+                    None,
+                    module=k,
+                    roles=[],
+                    x0_mm=round(mod["x0"], 1),
+                    w_mm=round(mod["w"], 1),
+                    part=f"back{j}",
+                ),
+            },
+            run_id,
+        )
 
 
 # ---------------------------------------------------------------- furniture: catalogue items
