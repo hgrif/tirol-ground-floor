@@ -126,6 +126,8 @@ def test_wall_ends_are_joined(exported):
     for ln in lines:
         ux, uy = ln.end[0] - ln.start[0], ln.end[1] - ln.start[1]
         last = len(ln.wall["path"]) - 2
+        if ln.unsnapped:  # a pillar shorter than the walls it meets is kept as drawn, inside their bodies
+            continue
         free = ([Point(ln.start)] if ln.i == 0 else []) + ([Point(ln.end)] if ln.i == last else [])
         for e in free:  # bends inside one wall are joined by construction
             others = [o for o in lines if o.wall is not ln.wall]

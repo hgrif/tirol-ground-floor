@@ -148,6 +148,7 @@ class WallLine:
     i: int
     start: tuple[float, float]
     end: tuple[float, float]
+    unsnapped: bool = False  # ends left as drawn: snapping would collapse or flip this (short) wall, e.g. a pillar
 
     @property
     def shift(self) -> float:
@@ -228,11 +229,21 @@ def wall_lines(plan: Plan) -> list[WallLine]:
                     best = (key, (e[0] + ux * s, e[1] + uy * s))
             if best is not None:
                 snapped.append((ln, which, best[1]))
+    moved: dict[int, dict[str, tuple[float, float]]] = {}
     for ln, which, p in snapped:
-        if which == "start":
-            ln.start = p
-        else:
-            ln.end = p
+        moved.setdefault(id(ln), {})[which] = p
+    for ln in lines:
+        m_ = moved.get(id(ln))
+        if not m_:
+            continue
+        start, end = m_.get("start", ln.start), m_.get("end", ln.end)
+        # a short wall (a pillar) can have both ends snapped onto the same crossing line, or past each other:
+        # keep it as drawn rather than collapse or flip it
+        dot = (end[0] - start[0]) * (ln.end[0] - ln.start[0]) + (end[1] - start[1]) * (ln.end[1] - ln.start[1])
+        if math.dist(start, end) < JOIN_TOUCH_MM or dot <= 0:
+            ln.unsnapped = True
+            continue
+        ln.start, ln.end = start, end
     return lines
 
 
