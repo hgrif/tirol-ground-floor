@@ -23,7 +23,7 @@ AI does **not** measure by eye. Every dimension lives in `model/plan.json` with 
   (renders; `neutral` = unstyled) and `_work/` (render passes, gitignored); `_compare/` = cross-variant sheets.
   Paths come only from `src/tirol/paths.py`; variant names `current` and `_*` are reserved.
 - `src/tirol/` — `plan.py` (load + geometry), `validate.py`, `export.py`, `render.py`, `funda.py` (pixel extraction from the Funda plan), `cli.py`,
-  `sh3d.py` (Sweet Home 3D export), `pascal.py` (Pascal Editor export), `measurements.py` (site-measurement registry M01…), `apply_measurements.py`, `measure_sheet.py`, `measure_doc.py`, `fields.py`.
+  `sh3d.py` (Sweet Home 3D export), `pascal.py` (Pascal Editor export), `pascal_live.py` (push to / pull from the local editor), `measurements.py` (site-measurement registry M01…), `apply_measurements.py`, `measure_sheet.py`, `measure_doc.py`, `fields.py`.
 - `scripts/` — `ocr_documents.py` (tesseract nld), `blender/` (bpy build + render).
 - `data/` — raw inputs (never modify): `originele_bouw_documenten/*.heic` (49 photos of the 1985 brochure/drawings),
   `funda_ground_floor.webp`, `uitbouw_documenten/` (1995 extension drawings, 5 sheets), `context/` (inspection, energy report, tracker, earlier sketches).
@@ -31,6 +31,7 @@ AI does **not** measure by eye. Every dimension lives in `model/plan.json` with 
 - `docs/` — `roadmap.md`, `measurements.md`, `knowledge/` (structured facts with page citations), `sources/` (document catalogue), `research/`, `tools/`.
 
 ## Commands
+Full user reference (every command and flag, Blender and style renders): `docs/commands.md`.
 ```bash
 uv run tirol all          # validate + room table + export (geometry.json, DXF) + render PNG
 uv run tirol validate
@@ -57,7 +58,7 @@ uv run tirol cad [--variant <name> | --all-variants | --all]        # LibreCAD 2
 uv run tirol render-all [--variant <name> | --all-variants | --all] # Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
 uv run python scripts/build_sketch_pad.py                           # sketch-pad artifact bundle: draw over any plan (docs/tools/sketch_pad.md)
 uv run tirol sh3d [<variant> ... | --all]                           # Sweet Home 3D file to hand-edit a plan (docs/tools/sweet_home_3d.md)
-uv run tirol pascal [<variant> ... | --all]                         # Pascal Editor scene JSON, local editor only (docs/tools/pascal_editor.md)
+uv run tirol pascal [<variant> ... | --all] [--open | --pull]      # Pascal Editor scene JSON; --open = push + open in the local editor (docs/tools/pascal_editor.md)
 ```
 
 ## Design variants
