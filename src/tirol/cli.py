@@ -16,6 +16,8 @@ Styles:        styles                        list model/styles/*.json
                mood <variant> [options]      Layer-2 AI mood renders via Gemini (dry run unless --yes; budget cap)
                mood --spend                  show the Gemini spend ledger vs. GEMINI_BUDGET_EUR
                style-schema                  write model/styles/style.schema.json
+Sweet Home 3D: sh3d [<variant> ...] [--all]     .sh3d to edit in Sweet Home 3D (derived/<name>/model/<name>.sh3d;
+                                             no names = base plan, --all = base + every variant)
 CAD & All:     cad [options]                 LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM (.FCStd/.step/.ifc/SVG) in parallel
                render-all [options]          Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
 CI:            check-derived                 verify derived/ geometry, reports, and variant schema are in sync
@@ -124,6 +126,11 @@ def main() -> None:
 
         rc = parallel_main(args[1:], default_backends=CAD_BACKENDS if cmd == "cad" else ALL_BACKENDS)
         raise SystemExit(rc)
+    if cmd == "sh3d":
+        from tirol.sh3d import main as sh3d_main
+
+        sh3d_main(args[1:])
+        return
     if cmd == "mood":
         from tirol.style.gemini import main as mood_main
 
