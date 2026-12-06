@@ -2073,30 +2073,33 @@
    "h": 900,
    "features": {
     "hob": [
-     2760.0,
+     3060.0,
      7240.0
     ],
     "oven": [
-     2760.0,
+     3060.0,
      7240.0
     ],
     "oven_compact": [
-     2760.0,
+     3060.0,
      7840.0
     ]
    },
    "feature_offsets": [
     {
      "role": "hob",
-     "offset": 620.0
+     "offset": 620.0,
+     "depth": 300.0
     },
     {
      "role": "oven",
-     "offset": 620.0
+     "offset": 620.0,
+     "depth": 300.0
     },
     {
      "role": "oven_compact",
-     "offset": 1220.0
+     "offset": 1220.0,
+     "depth": 300.0
     }
    ]
   },

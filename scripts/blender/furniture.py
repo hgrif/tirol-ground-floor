@@ -307,12 +307,13 @@ def _add_kitchen_features(f: StyledItemFrame, mats: dict, y_top: float, ly_cente
     for feat in f.it.get("feature_offsets", []):
         role = feat.get("role")
         lx = -f.w / 2 + float(feat.get("offset", 0.0)) * MM
+        ly_center_feat = ly_center - float(feat.get("depth", 0.0)) * MM  # front of the item is -y
         if role == "sink":
             # Brushed RVS sink rim + recessed dark basin + brushed RVS Quooker gooseneck tap
-            f.box(lx, ly_center, y_top - 0.008, 0.54, 0.40, 0.016, mats["rvs_fittings"])
-            f.box(lx, ly_center, y_top - 0.002, 0.48, 0.34, 0.012, mats["hob_glass"])
+            f.box(lx, ly_center_feat, y_top - 0.008, 0.54, 0.40, 0.016, mats["rvs_fittings"])
+            f.box(lx, ly_center_feat, y_top - 0.002, 0.48, 0.34, 0.012, mats["hob_glass"])
             # Tap stem + curved spout on back edge of sink
-            ty = ly_center + 0.22
+            ty = ly_center_feat + 0.22
             f.cyl(lx, ty, y_top, 0.032, 0.032, 0.28, mats["rvs_fittings"], segments=16)
             f.box(lx, ty - 0.075, y_top + 0.265, 0.026, 0.16, 0.026, mats["rvs_fittings"])
             f.cyl(lx, ty - 0.14, y_top + 0.21, 0.024, 0.024, 0.07, mats["rvs_fittings"], segments=16)
@@ -320,11 +321,18 @@ def _add_kitchen_features(f: StyledItemFrame, mats: dict, y_top: float, ly_cente
             # Flush black glass induction hob (760 x 520 mm)
             hw = min(0.76, f.w * 0.45)
             hd = min(0.50, f.d * 0.65)
-            f.box(lx, ly_center, y_top, hw, hd, 0.008, mats["hob_glass"], bevel=0.02)
+            f.box(lx, ly_center_feat, y_top, hw, hd, 0.008, mats["hob_glass"], bevel=0.02)
             for dx in (-hw * 0.24, hw * 0.24):
                 for dy in (-hd * 0.22, hd * 0.22):
                     f.cyl(
-                        lx + dx, ly_center + dy, y_top + 0.007, 0.15, 0.15, 0.003, mats["metal_hardware"], segments=20
+                        lx + dx,
+                        ly_center_feat + dy,
+                        y_top + 0.007,
+                        0.15,
+                        0.15,
+                        0.003,
+                        mats["metal_hardware"],
+                        segments=20,
                     )
 
 
