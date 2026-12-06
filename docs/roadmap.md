@@ -172,6 +172,11 @@ milling for underfloor heating; permit check for any footprint change.
     into the living room. Dropped the `mood/<cam>_compare.png` strips (unused).
   - Removed the static web viewer (`tirol build-web`, `src/tirol/web/`, `site/`) (2026-12-04).
   - Added the portrait eye camera `hall_to_toilet` for optie_1-3 (`orientation` field on `CameraSpec`; hall/toilet lights in the Blender build) (2026-12-04); Layer-1 renders in `views/tirol_main/eye/hall_to_toilet.png`.
+  - Owner product picks (2026-12-06) in optie_1 and optie_3: living sofa = Loods 5 Fat Joe corner sofa, chaise left
+    (`sofa_fat_joe`, 320 x 170, ochre velvet, tufted), shed nook = Bronx71 Luca armless chenille chair in peach
+    (`armchair_luca`, 92 x 107; a pair in optie_1, one in optie_3, where a pair does not fit beside the counter), dining =
+    organic pebble-shaped table for 8 (`dining_table_organic`, 240 x 110, footprint from `tirol.design.shapes`).
+    2D plans updated; Blender builders added (neutral + styled), not yet rendered.
 
 ## 6. Hand-off — not started
 - Per chosen variant: dimensioned plan (PNG/PDF), DXF, optionally IFC (Bonsai/ifcopenshell), wall demolition/new-build plan,

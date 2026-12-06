@@ -543,6 +543,78 @@ def _sofa_l_styled(f: StyledItemFrame, leg: float, fab, mats: dict, chaise: bool
           extra_rot=(0.15, 0.0, 0.1))  # fmt: skip
 
 
+def _sofa_fat_joe_styled(f: StyledItemFrame, leg: float, fab, mats: dict) -> None:
+    """Fat Joe-style corner sofa (library sofa_fat_joe, sofa_l frame): main run along local x (+y side) = backless
+    chaise, return leg at local +x = backed run with one arm at its free (-y) end. Low (seat 0.42, back 0.67) and
+    deep-tufted: every seat, back and arm is a grid of plump, heavily bevelled cushion blocks on a recessed plinth."""
+    w, d, h = f.w, f.d, f.h
+    leg = min(leg, w, d)
+    plinth, seat_h, back, arm = 0.05, 0.42, 0.26, 0.24
+    dark = mats["metal_hardware"]
+    f.box(-leg / 2, d / 2 - leg / 2, 0.0, w - leg - 0.04, leg - 0.06, plinth, dark)  # recessed plinths
+    f.box(w / 2 - leg / 2, -0.02, 0.0, leg - 0.06, d - 0.06, plinth, dark)
+    tuft = 0.33
+
+    def grid(cx, cy, sx, sy, z0, hz):  # tufted cushion grid filling the (sx, sy) rectangle centred at (cx, cy)
+        nx, ny = max(1, round(sx / tuft)), max(1, round(sy / tuft))
+        for i in range(nx):
+            for j in range(ny):
+                f.box(cx - sx / 2 + (i + 0.5) * sx / nx, cy - sy / 2 + (j + 0.5) * sy / ny, z0, sx / nx - 0.01,
+                      sy / ny - 0.01, hz, fab, bevel=min(0.07, sx / nx * 0.3, sy / ny * 0.3))  # fmt: skip
+
+    # chaise (main run up to the corner block): seat only, open end
+    grid(-leg / 2, d / 2 - leg / 2, w - leg, leg, plinth, seat_h - plinth)
+    # backed run incl. the corner block: seat in front of the back, back rest along +x, back behind the corner block
+    run_len = d - arm
+    grid(w / 2 - back - (leg - back) / 2, arm / 2, leg - back, run_len, plinth, seat_h - plinth)
+    grid(w / 2 - back / 2, arm / 2, back, run_len, plinth, h - plinth)
+    grid(w / 2 - leg / 2 - back / 2, d / 2 - back / 2, leg - back, back, seat_h, h - seat_h)
+    grid(w / 2 - leg / 2, -d / 2 + arm / 2, leg, arm, plinth, 0.685 - plinth)  # arm at the run's free end
+    # scatter cushions in the corner (photo: stripes / chevron in rust, cream, olive)
+    f.box(w / 2 - back - 0.28, d / 2 - back - 0.30, seat_h, 0.48, 0.16, 0.40, mats["accent_primary"], bevel=0.06,
+          extra_rot=(0.15, 0.0, -0.785))  # fmt: skip
+    f.box(w / 2 - back - 0.10, d / 2 - leg - 0.40, seat_h, 0.16, 0.46, 0.38, mats["accent_secondary"], bevel=0.06,
+          extra_rot=(0.0, -0.15, 0.0))  # fmt: skip
+
+
+def _armchair_luca_styled(f: StyledItemFrame, fab, mats: dict) -> None:
+    """Armless lounge chair with 3 vertical channels (library armchair_luca): seat channels + rounded back channels."""
+    w, d, h = f.w, f.d, f.h
+    back, seat_h = 0.30, 0.42
+    f.box(0, 0.0, 0.0, w - 0.08, d - 0.10, 0.04, mats["metal_hardware"])  # recessed plinth
+    for k in range(3):
+        cx = -w / 3 + k * w / 3
+        f.box(cx, -back / 2, 0.04, w / 3 - 0.012, d - back, seat_h - 0.04, fab, bevel=0.08)
+        f.box(cx, d / 2 - back / 2, 0.04, w / 3 - 0.012, back, h - 0.04, fab, bevel=0.10)
+
+
+def _organic_table_top(f: StyledItemFrame, z0: float, z1: float, mat) -> None:
+    """Pebble table top: prism of the item's world footprint (geometry.json polygon, mm) between z0 and z1 (m)."""
+    f.n += 1
+    name = f"{f.it['id']}_{f.n:02d}"
+    pts = [(x * MM, y * MM) for x, y in f.it["polygon"]]
+    if sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1], strict=True)) < 0:
+        pts.reverse()
+    bm = bmesh.new()
+    bot = [bm.verts.new((x, y, f.z0 + z0)) for x, y in pts]
+    top = [bm.verts.new((x, y, f.z0 + z1)) for x, y in pts]
+    bm.faces.new(list(reversed(bot)))
+    bm.faces.new(top)
+    for i in range(len(pts)):
+        j = (i + 1) % len(pts)
+        bm.faces.new((bot[i], bot[j], top[j], top[i]))
+    bm.normal_update()
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(mat)
+    ob = bpy.data.objects.new(name, me)
+    f.coll.objects.link(ob)
+    ob["item_id"], ob["item_type"], ob["category"] = f.it["id"], f.it.get("type", ""), f.it.get("category", "")
+    for p in me.polygons:
+        p.use_smooth = False
+
+
 # --------------------------------------------------------------------------- scale figures (people)
 _PERSON_MATS: dict[str, bpy.types.Material] = {}
 
@@ -720,6 +792,25 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
 
     elif t == "desk_chair":
         _desk_chair_styled(f, accent_mat or mats["dining_chairs"], mats["metal_hardware"])
+
+    elif t == "sofa_fat_joe":
+        _sofa_fat_joe_styled(f, it.get("l_leg", 1000) * MM, accent_mat or mats["sofa_fabric"], mats)
+
+    elif t == "armchair_luca":
+        _armchair_luca_styled(f, accent_mat or mats["sofa_fabric"], mats)
+
+    elif t == "dining_table_organic":  # pebble top, two pedestals, 3 + 3 chairs along the sides + 1 at each end
+        wood = accent_mat or mats["dining_wood"]
+        _organic_table_top(f, h - 0.04, h, wood)
+        for sx in (-1, 1):
+            f.cyl(sx * w * 0.28, 0, 0.0, 0.20, 0.20, h - 0.04, wood, segments=24)
+            f.cyl(sx * w * 0.28, 0, 0.0, 0.50, 0.34, 0.03, wood, segments=24)
+        for k in range(3):
+            lx = -w * 0.33 + w * 0.33 * k
+            _dining_chair_styled(f, lx, -(d / 2 + 0.20), 180.0, mats["dining_chairs"], wood)
+            _dining_chair_styled(f, lx, (d / 2 + 0.20), 0.0, mats["dining_chairs"], wood)
+        _dining_chair_styled(f, -(w / 2 + 0.22), 0.0, 90.0, mats["accent_primary"], wood)
+        _dining_chair_styled(f, (w / 2 + 0.22), 0.0, -90.0, mats["accent_primary"], wood)
 
     elif t in ("sofa_l", "sofa_chaise_l") or it.get("l_leg"):
         _sofa_l_styled(
