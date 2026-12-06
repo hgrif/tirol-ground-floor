@@ -1,0 +1,296 @@
+"""Pascal Editor export: coordinate mapping, wall handedness, item/cabinet placement and scene structure.
+
+The schema check against Pascal's own zod schemas needs Node + `@pascal-app/core` installed outside the repo
+(docs/tools/pascal_editor.md); it runs when PASCAL_CORE_DIR points at that package and is skipped otherwise.
+"""
+
+from __future__ import annotations
+
+import itertools
+import json
+import math
+import os
+import shutil
+import subprocess
+
+import pytest
+from shapely import affinity
+from shapely.geometry import Polygon, box
+from shapely.ops import unary_union
+
+from tirol.design.apply import apply_variant, base_items, list_variants, load_variant
+from tirol.export import opening_boxes
+from tirol.pascal import (
+    PASCAL_CORE_VERSION,
+    build_scene,
+    justification,
+    layout_modules,
+    local_to_pascal,
+    nid,
+    opening_segment,
+    to_pascal,
+    write_scene,
+    yaw,
+)
+from tirol.plan import ROOT, Plan, wall_solid
+
+VARIANTS = [n for n in list_variants() if n != "optie_4"]  # optie_4 is paused (not exported)
+
+
+def _plans():
+    plan = Plan.load()
+    yield "current", plan, base_items(plan)
+    for name in VARIANTS:
+        av = apply_variant(load_variant(name))
+        yield name, av.plan, av.items
+
+
+PLANS = {name: (plan, items) for name, plan, items in _plans()}
+
+
+@pytest.fixture(scope="module", params=sorted(PLANS))
+def exported(request):
+    plan, items = PLANS[request.param]
+    return request.param, plan, items, build_scene(plan, items, request.param)
+
+
+def to_plan(p: list[float]) -> tuple[float, float]:
+    """Inverse of to_pascal: Pascal [x, z] metres -> plan mm."""
+    return p[0] * 1000, -p[1] * 1000
+
+
+# ---------------------------------------------------------------- mapping
+
+
+def test_to_pascal_flips_y_and_converts_to_metres():
+    assert to_pascal(5200, 8400) == [5.2, -8.4]
+    assert to_pascal(0, 0) == [0.0, 0.0]
+
+
+def test_plan_is_not_mirrored():
+    """Pascal's top view shows +x right and +z down. The street (y < 0) must end up at the bottom (large z) and the
+    garden at the top, with the party wall (+x) on the right: a rotation-free copy of our plan PNG."""
+    street, garden = to_pascal(2600, -500), to_pascal(2600, 12000)
+    assert street[1] > garden[1]  # street lower on screen
+    left, right = to_pascal(0, 4000), to_pascal(5200, 4000)
+    assert right[0] > left[0]
+    # orientation preserved: a counter-clockwise plan triangle stays counter-clockwise on screen (x right, z down)
+    tri = [to_pascal(0, 0), to_pascal(1000, 0), to_pascal(0, 1000)]
+    screen = Polygon([(x, -z) for x, z in tri])  # screen up = -z
+    assert screen.exterior.is_ccw
+
+
+def _pascal_wall_quad(start, end, thickness, just):
+    """Pascal's getThickPlanLinePolygon (core/lib/floorplan/plan-math + systems/wall/wall-frame), in [x, z]."""
+    a, b = {"a": (thickness, 0), "b": (0, -thickness)}.get(just, (thickness / 2, -thickness / 2))
+    dx, dz = end[0] - start[0], end[1] - start[1]
+    length = math.hypot(dx, dz)
+    nx, nz = -dz / length, dx / length
+    return [
+        (start[0] + nx * a, start[1] + nz * a),
+        (end[0] + nx * a, end[1] + nz * a),
+        (end[0] + nx * b, end[1] + nz * b),
+        (start[0] + nx * b, start[1] + nz * b),
+    ]
+
+
+def test_wall_bodies_match_plan_solids(exported):
+    """Every exported wall segment, drawn the way Pascal draws it, covers exactly our wall solid (grow side)."""
+    _, plan, _, scene = exported
+    walls = [n for n in scene["nodes"].values() if n["type"] == "wall"]
+    by_id: dict[str, list] = {}
+    for n in walls:
+        quad = _pascal_wall_quad(n["start"], n["end"], n["thickness"], n["justification"])
+        by_id.setdefault(n["metadata"]["tirol_id"], []).append(Polygon([to_plan(p) for p in quad]))
+    for w in plan.walls:
+        ours = wall_solid(w)
+        theirs = unary_union(by_id[w["id"]])
+        # per-segment quads leave the outer corner square (<= t x t per joint) to Pascal's own wall-junction mitre
+        corners = (len(w["path"]) - 2) * w["thickness"] ** 2
+        assert theirs.symmetric_difference(ours).area <= corners + 1, w["id"]
+        assert theirs.intersection(ours).area >= ours.area - corners - 1, w["id"]
+        assert justification(w["grow"]) in ("a", "b")
+
+
+@pytest.mark.parametrize("deg", [0, 90, 180, 270, 99.43, 315])
+def test_yaw_maps_item_front(deg):
+    """Our front = local -y rotated CCW by the plan rotation; Pascal's front = local +z under three.js rotation.y."""
+    a = math.radians(deg)
+    plan_front = (math.sin(a), -math.cos(a))
+    t = yaw(deg)
+    pascal_front = (math.sin(t), math.cos(t))  # (0, 0, 1) rotated about +y by t, as [x, z]
+    assert pascal_front[0] == pytest.approx(plan_front[0], abs=1e-6)
+    assert -pascal_front[1] == pytest.approx(plan_front[1], abs=1e-6)  # z = -y
+
+
+def test_openings_land_on_their_plan_position(exported):
+    _, plan, _, scene = exported
+    nodes = scene["nodes"]
+    boxes = {b["id"]: b for b in opening_boxes(plan)}
+    for n in nodes.values():
+        if n["type"] not in ("door", "window"):
+            continue
+        b = boxes[n["metadata"]["tirol_id"]]
+        wall = nodes[n["wallId"]]
+        assert n["parentId"] == n["wallId"] and n["id"] in wall["children"]
+        (sx, sz), (ex, ez) = wall["start"], wall["end"]
+        length = math.hypot(ex - sx, ez - sz)
+        along = n["position"][0]
+        assert 0 <= along - n["width"] / 2 + 1e-6 and along + n["width"] / 2 <= length + 1e-6
+        on_line = to_plan([sx + (ex - sx) * along / length, sz + (ez - sz) * along / length])
+        # opening_boxes shifts the centre half a thickness into the body; undo that and compare on the face line
+        w = plan.wall(wall["metadata"]["tirol_id"])
+        sign = 1 if w["grow"] == "left" else -1
+        cx = b["center"][0] + math.sin(b["angle_rad"]) * sign * w["thickness"] / 2
+        cy = b["center"][1] - math.cos(b["angle_rad"]) * sign * w["thickness"] / 2
+        assert on_line == pytest.approx((cx, cy), abs=1.0)
+        assert n["width"] * 1000 == pytest.approx(b["length"], abs=0.2)
+        assert (n["position"][1] - n["height"] / 2) * 1000 == pytest.approx(b["z0"], abs=0.2)
+
+
+def test_opening_segment_matches_x_range():
+    plan = Plan.load()
+    o = next(o for o in plan.openings if o["id"] == "O_rear_1")
+    seg, along, width = opening_segment(plan, o)
+    p = plan.wall(o["wall"])["path"][seg]
+    assert width == o["x_range"][1] - o["x_range"][0]
+    assert along == pytest.approx(abs((o["x_range"][0] + o["x_range"][1]) / 2 - p[0]))
+
+
+# ---------------------------------------------------------------- items and kitchen runs
+
+
+def test_items_and_runs_sit_on_their_footprint(exported):
+    _, _, items, scene = exported
+    nodes = scene["nodes"]
+    for it in items:
+        for n in nodes.values():
+            if n["metadata"].get("tirol_id") != it.id or n["type"] not in ("item", "cabinet"):
+                continue
+            if n["metadata"].get("part"):  # L-sofa parts: checked separately
+                continue
+            assert to_plan([n["position"][0], n["position"][2]]) == pytest.approx((it.spec.x, it.spec.y), abs=0.1)
+            rot = n["rotation"][1] if n["type"] == "item" else n["rotation"]
+            assert rot == pytest.approx(yaw(it.spec.rotation))
+
+
+def test_kitchen_features_land_in_their_module(exported):
+    """Each feature (sink, hob, oven, ...) lies inside the module that carries it, in world coordinates."""
+    _, _, items, scene = exported
+    nodes = scene["nodes"]
+    for it in items:
+        if not it.spec.features:
+            continue
+        run = nodes.get(nid("cabinet", it.id))
+        if run is None:
+            continue
+        pts = it.feature_points()
+        for mid in run["children"]:
+            mod = nodes[mid]
+            for role in mod["metadata"]["roles"]:
+                lx, lz = mod["position"][0], 0.0
+                centre = to_plan(local_to_pascal(run["position"], run["rotation"], lx, lz))
+                assert math.dist(centre, pts[role]) <= mod["width"] * 500 + 1, (it.id, role)
+
+
+@pytest.mark.parametrize(
+    ("width", "features", "tier"),
+    [
+        (3600, [("hob", 1300), ("sink", 2600), ("dishwasher", 3250)], "base"),
+        (2400, [("freezer", 300), ("oven", 900), ("oven_compact", 900), ("fridge", 1500)], "tall"),
+        (2030, [], "tall"),
+        (800, [("sink", 400)], "base"),
+        (1000, [("sink", 100), ("hob", 200)], "base"),
+    ],
+)
+def test_layout_modules_fill_the_run(width, features, tier):
+    mods = layout_modules(width, features, tier)
+    assert mods[0]["x0"] == pytest.approx(0)
+    for a, b in itertools.pairwise(mods):
+        assert b["x0"] == pytest.approx(a["x0"] + a["w"])
+    assert mods[-1]["x0"] + mods[-1]["w"] == pytest.approx(width)
+    assert all(50 <= m["w"] <= 3000 for m in mods)
+    carried = [r for m in mods for r in m["roles"]]
+    assert sorted(carried) == sorted(r for r, _ in features if r in carried)
+
+
+def test_l_sofa_is_two_sofas_covering_the_l():
+    av = apply_variant(load_variant("optie_1"))
+    it = next(i for i in av.items if i.id == "L_sofa")
+    scene = build_scene(av.plan, av.items, "optie_1")
+    parts = [n for n in scene["nodes"].values() if n["metadata"].get("tirol_id") == "L_sofa"]
+    assert sorted(p["metadata"]["part"] for p in parts) == ["main", "return"]
+    rects = []
+    for p in parts:
+        cx, cy = to_plan([p["position"][0], p["position"][2]])
+        w = p["asset"]["dimensions"][0] * p["scale"][0] * 1000
+        d = p["asset"]["dimensions"][2] * p["scale"][2] * 1000
+        r = math.degrees(p["rotation"][1])
+        rects.append(affinity.translate(affinity.rotate(box(-w / 2, -d / 2, w / 2, d / 2), r, origin=(0, 0)), cx, cy))
+    assert unary_union(rects).symmetric_difference(it.footprint).area < 1000  # < 10 cm2
+    cid = parts[0]["collectionIds"][0]
+    assert sorted(scene["collections"][cid]["nodeIds"]) == sorted(p["id"] for p in parts)
+
+
+# ---------------------------------------------------------------- structure
+
+
+def test_scene_structure(exported):
+    name, _, _, scene = exported
+    nodes = scene["nodes"]
+    assert scene["rootNodeIds"] == ["site_tirol-104"]
+    for nid_, n in nodes.items():
+        assert n["id"] == nid_ and nid_.startswith(n["type"] + "_"), nid_
+        assert " · " in n.get("name", " · ") or n["type"] in ("site", "building", "level")
+        if n["parentId"] is not None:
+            assert nid_ in nodes[n["parentId"]]["children"]
+        for c in n.get("children", []):
+            assert nodes[c]["parentId"] == nid_
+        if n["type"] not in ("site", "building", "level"):
+            assert n["metadata"]["tirol_id"]
+    meta = nodes["site_tirol-104"]["metadata"]["tirol_export"]
+    assert meta["plan"] == name and meta["pascal_core_version"] == PASCAL_CORE_VERSION
+
+
+def test_cabinet_runs_follow_pascal_rules(exported):
+    """CabinetNode / CabinetModuleNode ranges (core schema) and validateCabinetRun (nodes/cabinet/validation.ts):
+    tiers match, modules are contiguous along the run without overlaps."""
+    _, _, _, scene = exported
+    nodes = scene["nodes"]
+    for run in (n for n in nodes.values() if n["type"] == "cabinet"):
+        assert 0.05 <= run["width"] <= 3 and 0.3 <= run["depth"] <= 1.2 and 0.4 <= run["carcassHeight"] <= 2.4
+        mods = sorted((nodes[c] for c in run["children"]), key=lambda m: m["position"][0])
+        assert mods
+        for mod in mods:
+            assert 0.05 <= mod["width"] <= 3 and 0.4 <= mod["carcassHeight"] <= 2.4
+            assert (mod["cabinetType"] == "tall") == (run["runTier"] == "tall")
+        for a, b in itertools.pairwise(mods):
+            gap = (b["position"][0] - b["width"] / 2) - (a["position"][0] + a["width"] / 2)
+            assert abs(gap) <= 1e-4, (run["id"], a["id"], b["id"])
+
+
+def test_export_is_deterministic(tmp_path):
+    av = apply_variant(load_variant("optie_1"))
+    a = write_scene(av.plan, av.items, "optie_1", tmp_path / "a.json").read_text()
+    b = write_scene(av.plan, av.items, "optie_1", tmp_path / "b.json").read_text()
+    assert a == b
+    json.loads(a)
+
+
+# ---------------------------------------------------------------- Pascal's own schemas (optional)
+
+CORE_DIR = os.environ.get("PASCAL_CORE_DIR")
+
+
+@pytest.mark.skipif(not (CORE_DIR and shutil.which("node")), reason="PASCAL_CORE_DIR / node not available")
+def test_nodes_validate_against_pascal_core(tmp_path):
+    files = []
+    for name, (plan, items) in PLANS.items():
+        files.append(str(write_scene(plan, items, name, tmp_path / f"{name}.json")))
+    res = subprocess.run(
+        ["node", str(ROOT / "scripts/pascal/validate_scene.mjs"), *files],
+        capture_output=True, text=True, env={**os.environ, "PASCAL_CORE_DIR": CORE_DIR}, check=False,
+    )  # fmt: skip
+    report = json.loads(res.stdout)
+    bad = {f: (r["nodeIssues"], r["loadBuild"]["errors"]) for f, r in report["files"].items() if not r["ok"]}
+    assert res.returncode == 0 and not bad, bad

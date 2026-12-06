@@ -17,6 +17,7 @@ derived/*/model/*.FCStd
 derived/*/model/*.step
 derived/*/model/*.ifc
 derived/*/model/*.sh3d
+derived/*/pascal/
 derived/*/_work/
 
 # local Blender user resources (MPFB add-on + MakeHuman asset pack), see scripts/make_people.py
