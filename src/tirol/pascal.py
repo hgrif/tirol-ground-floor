@@ -6,8 +6,9 @@ plan (``derived/<plan>/pascal/scene.json``), checked against the zod schemas of 
 ``PASCAL_CORE_VERSION`` (``scripts/pascal/validate_scene.mjs``):
 
 - site -> building -> level (floor-to-floor height) -> walls / zones / ceilings / items / cabinet runs;
-- walls: one wall per face-path segment; the face path *is* the Pascal start -> end line and ``justification``
-  puts the body on the ``grow`` side, so faces land exactly where plan.json has them;
+- walls: one centred wall per path segment on the wall's centreline (face path shifted half the thickness to the
+  ``grow`` side, as in ``sh3d``), free ends snapped onto the centreline of the wall they run into so Pascal sees
+  every corner and tee as joined (``wall_lines``); the faces still land where plan.json has them;
 - openings: ``door`` / ``window`` children of the wall segment they sit on (passages = door with
   ``openingKind: 'opening'``), ``position`` = centre in wall-local metres from the segment start;
 - rooms: ``zone`` (polygon, name, ``ceilingHeight``) + a ``ceiling`` at the room's ceiling height;
@@ -18,8 +19,7 @@ plan (``derived/<plan>/pascal/scene.json``), checked against the zod schemas of 
 
 Coordinates: Pascal is metres, y up, floor plane ``[x, z]``; a top view shows +x right and +z *down*. Plan mm
 ``(x, y)`` map to ``[x / 1000, -y / 1000]`` so the plan is not mirrored: street at the bottom, garden at the top, as
-in our plan PNGs. That flip swaps handedness, so a wall growing to the *left* of its path gets
-``justification: 'b'`` and *right* gets ``'a'``, and a plan rotation ``r`` (counter-clockwise, front = local -y)
+in our plan PNGs. That flip swaps handedness, so a plan rotation ``r`` (counter-clockwise, front = local -y)
 becomes the yaw ``+r`` (Pascal fronts face local +z). Every node is named ``<plan id> · <name>`` and carries
 ``metadata.tirol_id`` (+ ``confidence`` / ``source``) for the planned import-back step.
 """
@@ -33,8 +33,11 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from shapely.geometry import LineString, Polygon
+
 from tirol.paths import outputs
 from tirol.plan import Plan
+from tirol.sh3d import centreline
 
 PASCAL_CORE_VERSION = "1.1.6"  # @pascal-app/core / @pascal-app/cli the output was validated against
 GENERATOR = "tirol.pascal"
@@ -50,11 +53,6 @@ def m(v_mm: float) -> float:
 def to_pascal(x: float, y: float) -> list[float]:
     """Plan mm (y towards the garden) -> Pascal floor-plane metres [x, z] (z towards the street)."""
     return [m(x), m(-y)]
-
-
-def justification(grow: str) -> str:
-    """Wall body side: Pascal 'a' = +normal of start -> end, normal = (-dz, dx); the z flip makes that plan-right."""
-    return "b" if grow == "left" else "a"
 
 
 def yaw(rotation_deg: float) -> float:
@@ -138,34 +136,136 @@ def _segment_wall_id(w: dict, i: int) -> str:
     return nid("wall", w["id"], f"s{i}") if len(w["path"]) > 2 else nid("wall", w["id"])
 
 
-def add_walls(scene: Scene, plan: Plan) -> None:
+JOIN_TOUCH_MM = 30.0  # a wall end whose cap lies this close to another wall's body runs into it (Pascal: <3 cm = joint)
+JOIN_MIN_SIN = math.sin(math.radians(10))  # flatter than this the two walls continue each other: no join point
+
+
+@dataclass
+class WallLine:
+    """One exported wall segment on its centreline, plan mm."""
+
+    wall: dict
+    i: int
+    start: tuple[float, float]
+    end: tuple[float, float]
+
+    @property
+    def shift(self) -> float:
+        """How far the start lies ahead of the face-path vertex along the wall (mitre at a bend, or a snapped end):
+        subtract it from a distance measured along the face path."""
+        (fx, fy), (qx, qy) = self.wall["path"][self.i], self.wall["path"][self.i + 1]
+        length = math.hypot(qx - fx, qy - fy)
+        return ((self.start[0] - fx) * (qx - fx) + (self.start[1] - fy) * (qy - fy)) / length
+
+
+def _body(p, q, t: float) -> Polygon:
+    return LineString([p, q]).buffer(t / 2, cap_style="flat")
+
+
+def _stretch(p, q, d: float):
+    """The segment p -> q lengthened by ``d`` at both ends."""
+    length = math.dist(p, q)
+    ux, uy = (q[0] - p[0]) / length, (q[1] - p[1]) / length
+    return (p[0] - ux * d, p[1] - uy * d), (q[0] + ux * d, q[1] + uy * d)
+
+
+def wall_lines(plan: Plan) -> list[WallLine]:
+    """Wall segments on their centrelines, free ends snapped onto the centreline of the wall they run into.
+
+    Pascal joins walls by their reference lines: two ends within 8 cm of each other, or an end on another wall's
+    line (a tee). Our walls are face paths that meet face to face, so their lines miss each other by up to a wall
+    thickness ("wall ends aren't joined"). Each end that touches another wall's body is moved along its own line to
+    where it crosses that wall's centreline: an L corner then shares one point (both ends move there), a T ends on
+    the through wall's line. Bends inside one wall are already mitred by ``centreline``. Parallel continuations
+    (two walls in line) are left as they are.
+    """
+    lines: list[WallLine] = []
     for w in plan.walls:
+        cl = centreline(w["path"], w["thickness"], w["grow"])
+        lines += [WallLine(w, i, cl[i], cl[i + 1]) for i in range(len(cl) - 1)]
+    t_max = max(w["thickness"] for w in plan.walls)
+    # bodies stretched a wall thickness past both ends: two walls whose ends meet diagonally at an L corner
+    # (the slanted extension wall) count as touching too
+    bodies = [_body(*_stretch(ln.start, ln.end, t_max), ln.wall["thickness"]) for ln in lines]
+    real_bodies = [_body(ln.start, ln.end, ln.wall["thickness"]) for ln in lines]
+    n_seg = {id(w): len(w["path"]) - 1 for w in plan.walls}
+    snapped: list[tuple[WallLine, str, tuple[float, float]]] = []
+    for ln in lines:
+        t = ln.wall["thickness"]
+        dx, dy = ln.end[0] - ln.start[0], ln.end[1] - ln.start[1]
+        length = math.hypot(dx, dy)
+        ux, uy = dx / length, dy / length
+        ends = []
+        if ln.i == 0:
+            ends.append(("start", ln.start))
+        if ln.i == n_seg[id(ln.wall)] - 1:
+            ends.append(("end", ln.end))
+        for which, e in ends:
+            reach_in = min(length / 2, 2 * t_max)
+            cap = LineString([(e[0] - uy * t / 2, e[1] + ux * t / 2), (e[0] + uy * t / 2, e[1] - ux * t / 2)])
+            best = None
+            for other, body, real in zip(lines, bodies, real_bodies, strict=True):
+                if other.wall is ln.wall:
+                    continue
+                # the end's cap touches the body, or the wall runs on through it (an overshooting end)
+                tip = LineString([(e[0] - ux * reach_in, e[1] - uy * reach_in), e])
+                d = min(cap.distance(body), tip.distance(body) + JOIN_TOUCH_MM / 2)
+                if d > JOIN_TOUCH_MM:
+                    continue
+                ox, oy = other.end[0] - other.start[0], other.end[1] - other.start[1]
+                olen = math.hypot(ox, oy)
+                cross = (ux * oy - uy * ox) / olen
+                if abs(cross) < JOIN_MIN_SIN:
+                    continue
+                # crossing of this wall's line with the other's centreline, as a distance along this wall from e
+                s = ((other.start[0] - e[0]) * oy - (other.start[1] - e[1]) * ox) / (ux * oy - uy * ox)
+                reach = (max(t, other.wall["thickness"]) / abs(cross)) + JOIN_TOUCH_MM
+                if abs(s) > reach:
+                    continue
+                # a wall the end really touches wins over one it only meets past that wall's end
+                key = (cap.distance(real) > JOIN_TOUCH_MM and tip.distance(real) > 0, d, abs(s))
+                if best is None or key < best[0]:
+                    best = (key, (e[0] + ux * s, e[1] + uy * s))
+            if best is not None:
+                snapped.append((ln, which, best[1]))
+    for ln, which, p in snapped:
+        if which == "start":
+            ln.start = p
+        else:
+            ln.end = p
+    return lines
+
+
+def add_walls(scene: Scene, plan: Plan) -> None:
+    shifts: dict[tuple[str, int], float] = {}
+    for ln in wall_lines(plan):
+        w, i = ln.wall, ln.i
         n = len(w["path"]) - 1
-        for i in range(n):
-            scene.add(
-                {
-                    "id": _segment_wall_id(w, i),
-                    "type": "wall",
-                    "name": _name(w["id"] + (f"#{i}" if n > 1 else ""), w.get("name")),
-                    "start": to_pascal(*w["path"][i]),
-                    "end": to_pascal(*w["path"][i + 1]),
-                    "thickness": m(w["thickness"]),
-                    "height": m(w.get("height", 2700)),
-                    "justification": justification(w["grow"]),
-                    "children": [],
-                    "metadata": _meta(
-                        w["id"],
-                        w.get("confidence"),
-                        w.get("source"),
-                        segment=i if n > 1 else None,
-                        wall_type=w.get("type"),
-                    ),
-                },
-                scene.level_id,
-            )
+        shifts[(w["id"], i)] = ln.shift
+        scene.add(
+            {
+                "id": _segment_wall_id(w, i),
+                "type": "wall",
+                "name": _name(w["id"] + (f"#{i}" if n > 1 else ""), w.get("name")),
+                "start": to_pascal(*ln.start),
+                "end": to_pascal(*ln.end),
+                "thickness": m(w["thickness"]),
+                "height": m(w.get("height", 2700)),
+                "children": [],
+                "metadata": _meta(
+                    w["id"],
+                    w.get("confidence"),
+                    w.get("source"),
+                    segment=i if n > 1 else None,
+                    wall_type=w.get("type"),
+                ),
+            },
+            scene.level_id,
+        )
     for o in plan.openings:
         w = plan.wall(o["wall"])
         seg, along, width = opening_segment(plan, o)
+        along -= shifts[(w["id"], seg)]  # the segment start moved along the wall when its joint was snapped
         sill, height = o.get("sill", 0), o.get("height", 2100)
         node = {
             "name": _name(o["id"], o["kind"].replace("_", " ")),

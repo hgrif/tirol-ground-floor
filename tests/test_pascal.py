@@ -15,7 +15,7 @@ import subprocess
 
 import pytest
 from shapely import affinity
-from shapely.geometry import Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 from tirol.design.apply import apply_variant, base_items, list_variants, load_variant
@@ -23,12 +23,12 @@ from tirol.export import opening_boxes
 from tirol.pascal import (
     PASCAL_CORE_VERSION,
     build_scene,
-    justification,
     layout_modules,
     local_to_pascal,
     nid,
     opening_segment,
     to_pascal,
+    wall_lines,
     write_scene,
     yaw,
 )
@@ -80,36 +80,63 @@ def test_plan_is_not_mirrored():
     assert screen.exterior.is_ccw
 
 
-def _pascal_wall_quad(start, end, thickness, just):
-    """Pascal's getThickPlanLinePolygon (core/lib/floorplan/plan-math + systems/wall/wall-frame), in [x, z]."""
-    a, b = {"a": (thickness, 0), "b": (0, -thickness)}.get(just, (thickness / 2, -thickness / 2))
+def _pascal_wall_quad(start, end, thickness):
+    """Pascal's body of a centred wall (no justification): the line widened half the thickness each side, [x, z]."""
     dx, dz = end[0] - start[0], end[1] - start[1]
     length = math.hypot(dx, dz)
-    nx, nz = -dz / length, dx / length
+    nx, nz = -dz / length * thickness / 2, dx / length * thickness / 2
     return [
-        (start[0] + nx * a, start[1] + nz * a),
-        (end[0] + nx * a, end[1] + nz * a),
-        (end[0] + nx * b, end[1] + nz * b),
-        (start[0] + nx * b, start[1] + nz * b),
+        (start[0] + nx, start[1] + nz),
+        (end[0] + nx, end[1] + nz),
+        (end[0] - nx, end[1] - nz),
+        (start[0] - nx, start[1] - nz),
     ]
 
 
 def test_wall_bodies_match_plan_solids(exported):
-    """Every exported wall segment, drawn the way Pascal draws it, covers exactly our wall solid (grow side)."""
+    """Exported walls, drawn the way Pascal draws them, cover our walls and stay inside them.
+
+    A snapped end reaches into the wall it runs into (to its centreline), so per wall the excess has to lie inside
+    the other walls, and together the bodies cover all our wall solids up to the outer corner of each bend (left to
+    Pascal's own junction mitre).
+    """
     _, plan, _, scene = exported
     walls = [n for n in scene["nodes"].values() if n["type"] == "wall"]
-    by_id: dict[str, list] = {}
-    for n in walls:
-        quad = _pascal_wall_quad(n["start"], n["end"], n["thickness"], n["justification"])
-        by_id.setdefault(n["metadata"]["tirol_id"], []).append(Polygon([to_plan(p) for p in quad]))
-    for w in plan.walls:
-        ours = wall_solid(w)
-        theirs = unary_union(by_id[w["id"]])
-        # per-segment quads leave the outer corner square (<= t x t per joint) to Pascal's own wall-junction mitre
-        corners = (len(w["path"]) - 2) * w["thickness"] ** 2
-        assert theirs.symmetric_difference(ours).area <= corners + 1, w["id"]
-        assert theirs.intersection(ours).area >= ours.area - corners - 1, w["id"]
-        assert justification(w["grow"]) in ("a", "b")
+    assert all("justification" not in n for n in walls)
+    quads = [Polygon([to_plan(p) for p in _pascal_wall_quad(n["start"], n["end"], n["thickness"])]) for n in walls]
+    ours = unary_union([wall_solid(w) for w in plan.walls])
+    theirs = unary_union(quads)
+    t_max = max(w["thickness"] for w in plan.walls)
+    bends = sum((len(w["path"]) - 2) * w["thickness"] ** 2 for w in plan.walls)
+    # excess = the outer corner squares a snapped L now fills: right at our walls, never out in a room
+    excess = theirs.difference(ours)
+    assert excess.difference(ours.buffer(t_max, join_style="mitre")).area <= 1
+    assert excess.area <= 2 * len(walls) * t_max**2
+    assert ours.difference(theirs).area <= bends + 1
+
+
+PASCAL_JUNCTION_MM = 80  # core lib/room-graph WALL_JUNCTION_TOLERANCE (0.08 m)
+
+
+def test_wall_ends_are_joined(exported):
+    """A wall end inside another wall's body ends on some other wall's centreline (Pascal: joined), unless the two
+    walls run in line (a parallel continuation, which Pascal cannot join either)."""
+    _, plan, _, _ = exported
+    lines = wall_lines(plan)
+    for ln in lines:
+        ux, uy = ln.end[0] - ln.start[0], ln.end[1] - ln.start[1]
+        last = len(ln.wall["path"]) - 2
+        free = ([Point(ln.start)] if ln.i == 0 else []) + ([Point(ln.end)] if ln.i == last else [])
+        for e in free:  # bends inside one wall are joined by construction
+            others = [o for o in lines if o.wall is not ln.wall]
+            if any(LineString([o.start, o.end]).distance(e) <= PASCAL_JUNCTION_MM for o in others):
+                continue
+            for o in others:
+                seg = LineString([o.start, o.end])
+                if seg.buffer(o.wall["thickness"] / 2, cap_style="flat").distance(e) < 1:
+                    ox, oy = o.end[0] - o.start[0], o.end[1] - o.start[1]
+                    sin = abs(ux * oy - uy * ox) / math.hypot(ox, oy) / math.hypot(ux, uy)
+                    assert sin < 0.2, (ln.wall["id"], ln.i, o.wall["id"], e)
 
 
 @pytest.mark.parametrize("deg", [0, 90, 180, 270, 99.43, 315])
@@ -138,12 +165,8 @@ def test_openings_land_on_their_plan_position(exported):
         along = n["position"][0]
         assert 0 <= along - n["width"] / 2 + 1e-6 and along + n["width"] / 2 <= length + 1e-6
         on_line = to_plan([sx + (ex - sx) * along / length, sz + (ez - sz) * along / length])
-        # opening_boxes shifts the centre half a thickness into the body; undo that and compare on the face line
-        w = plan.wall(wall["metadata"]["tirol_id"])
-        sign = 1 if w["grow"] == "left" else -1
-        cx = b["center"][0] + math.sin(b["angle_rad"]) * sign * w["thickness"] / 2
-        cy = b["center"][1] - math.cos(b["angle_rad"]) * sign * w["thickness"] / 2
-        assert on_line == pytest.approx((cx, cy), abs=1.0)
+        # opening_boxes puts the centre half a thickness into the body: on the wall's centreline
+        assert on_line == pytest.approx(tuple(b["center"]), abs=1.0)
         assert n["width"] * 1000 == pytest.approx(b["length"], abs=0.2)
         assert (n["position"][1] - n["height"] / 2) * 1000 == pytest.approx(b["z0"], abs=0.2)
 

@@ -64,9 +64,15 @@ Pascal works in metres, y up, floor plane `[x, z]`; its top view shows +x to the
 `(x, y)` → Pascal `[x / 1000, −y / 1000]`, heights → `y / 1000`. The plan therefore looks like our plan PNGs (street at
 the bottom, garden at the top, party wall on the right), **not mirrored**. Because one axis flips:
 
-- walls: our wall is a *face* path + thickness grown `left`/`right`. Each path segment becomes one Pascal wall whose
-  start → end line *is* the face, with `justification` putting the body on the grow side: **`grow: left` → `'b'`,
-  `grow: right` → `'a'`** (Pascal's `'a'` is the +normal `(−dz, dx)` side, which the flip turns into plan-right);
+- walls: our wall is a *face* path + thickness grown `left`/`right`. Each path segment becomes one centred Pascal
+  wall (no `justification`) on the wall's **centreline** (the face shifted half the thickness to the grow side, mitred at
+  bends, as in the Sweet Home 3D export), so the faces still land where plan.json has them. Pascal joins walls by
+  these lines (ends within 8 cm, or an end on another wall's line), while ours meet face to face; so every free end
+  that touches another wall (or crosses it, or meets it diagonally at an L corner) is moved along its own line to
+  that wall's centreline (`wall_lines`). L corners then share one point and tees end on the through wall's line.
+  Door/window positions follow the moved start. Left open on purpose: walls that continue each other in line (Pascal
+  cannot join parallel walls), e.g. the pipe shaft on top of the WC wall, the hall stub after `W_entree`, and the rear
+  cupboard's open end beside the shed lining in `optie_1`;
 - rotations: our rotation `r` (deg, counter-clockwise, front = local −y) → Pascal yaw `+r` in radians (three.js
   `rotation.y`, front = local +z). Same number, because the flip of y and of the front axis cancel;
 - to read a Pascal position back: plan x = X × 1000, plan y = −Z × 1000.
@@ -76,7 +82,7 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 | Plan | Pascal | Notes |
 |---|---|---|
 | — | `site` → `building` → `level` | level height = floor-to-floor (2.70 m, `levels`) |
-| wall (face path, thickness, grow) | one `wall` per segment, `justification` a/b | height from plan.json; corners are left to Pascal's wall junctions |
+| wall (face path, thickness, grow) | one centred `wall` per segment on the centreline, free ends snapped to the wall they meet | height from plan.json; see the coordinate notes |
 | opening `door` / `door_pair` / `sliding_door` | `door` child of its wall segment: hinged / `french` 2 leaves / `sliding` | `position` = centre, wall-local metres from the segment start; swing not mapped (kept in `metadata.swing`) |
 | opening `opening` (passage) | `door` with `openingKind: 'opening'` | frameless hole, no leaf |
 | opening `window` | `window` (`fixed`), centre height = sill + h/2 | glazing to the floor = sill 0 |
