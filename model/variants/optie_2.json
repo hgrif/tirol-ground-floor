@@ -644,9 +644,9 @@
    "id": "L_tv",
    "type": "tv_wall",
    "x": 3000.0,
-   "y": 2350.0,
+   "y": 3500.0,
    "rotation": 270,
-   "note": "Owner 2026-12-04: no TV cabinet, TV hung on the hall wall (flat bracket, screen centre ~1.17 m); floor under it free. Was a 1800 x 420 media unit."
+   "note": "Owner 2026-12-04: no TV cabinet, TV hung on the hall wall (flat bracket, screen centre ~1.17 m); floor under it free. Was a 1800 x 420 media unit. 2026-12-06 (owner): moved y 2350 -> 3500 (screen y 2775..4225 on the solid hall wall W_entree_o2, y 1150..5160) to face the Fat Joe sofa's backed run (seats y ~2700..4660) while still in view from the chaise."
   },
   {
    "id": "V_pendant_dining",
