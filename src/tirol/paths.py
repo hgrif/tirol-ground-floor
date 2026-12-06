@@ -7,6 +7,7 @@
         report.md               design checks (variants only)
         plan/                   2D, printable: plan.png, compare.png, plan.dxf, cad_plan.{pdf,png}, freecad_plan.svg
         model/                  3D files to open elsewhere: model.blend/.glb, model.FCStd/.step/.ifc, freecad_iso.svg
+        pascal/                 scene.json for the Pascal Editor (Load Build), gitignored
         views/<style>/          rendered pictures; <style> = "neutral" (unstyled) or a model/styles/ profile
           top_ortho.png, birdseye.png, overview.png, eye/<camera>.png, angles/<view>.png, mood/<camera>*.png
         _work/                  intermediates (gitignored): passes/<style>/<camera>/{clay,depth,edges}.png, prompt.txt
@@ -78,6 +79,15 @@ class PlanOutputs:
         return self.root / "model"
 
     MODEL_STEM = "model"
+
+    # Pascal Editor scene graph (docs/tools/pascal_editor.md)
+    @property
+    def pascal_dir(self) -> Path:
+        return self.root / "pascal"
+
+    @property
+    def pascal_scene(self) -> Path:
+        return self.pascal_dir / "scene.json"
 
     # pictures
     @property

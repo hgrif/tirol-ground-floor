@@ -1,0 +1,658 @@
+"""Export a plan (base or design variant) to a Pascal Editor scene graph (spike) for interactive editing.
+
+Pascal (https://github.com/pascalorg/editor, MIT; run locally with ``npx @pascal-app/cli editor``) loads a
+``{ nodes: {id: node}, rootNodeIds: [...] }`` JSON file through *Load Build*. This writes one such file per
+plan (``derived/<plan>/pascal/scene.json``), checked against the zod schemas of ``@pascal-app/core``
+``PASCAL_CORE_VERSION`` (``scripts/pascal/validate_scene.mjs``):
+
+- site -> building -> level (floor-to-floor height) -> walls / zones / ceilings / items / cabinet runs;
+- walls: one wall per face-path segment; the face path *is* the Pascal start -> end line and ``justification``
+  puts the body on the ``grow`` side, so faces land exactly where plan.json has them;
+- openings: ``door`` / ``window`` children of the wall segment they sit on (passages = door with
+  ``openingKind: 'opening'``), ``position`` = centre in wall-local metres from the segment start;
+- rooms: ``zone`` (polygon, name, ``ceilingHeight``) + a ``ceiling`` at the room's ceiling height;
+- kitchen items: real ``cabinet`` runs (base / tall / wall tier) with ``cabinet-module`` children laid out from the
+  item's ``features`` (sink, hob, dishwasher, oven, fridge, ...), so modules can be swapped, resized and raised;
+- furniture: catalogue ``item`` nodes (Pascal's own models) scaled to our width / height / depth; built-in storage
+  without a catalogue match becomes a one-module cabinet run (a parametric box).
+
+Coordinates: Pascal is metres, y up, floor plane ``[x, z]``; a top view shows +x right and +z *down*. Plan mm
+``(x, y)`` map to ``[x / 1000, -y / 1000]`` so the plan is not mirrored: street at the bottom, garden at the top, as
+in our plan PNGs. That flip swaps handedness, so a wall growing to the *left* of its path gets
+``justification: 'b'`` and *right* gets ``'a'``, and a plan rotation ``r`` (counter-clockwise, front = local -y)
+becomes the yaw ``+r`` (Pascal fronts face local +z). Every node is named ``<plan id> · <name>`` and carries
+``metadata.tirol_id`` (+ ``confidence`` / ``source``) for the planned import-back step.
+"""
+
+from __future__ import annotations
+
+import itertools
+import json
+import math
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+from tirol.paths import outputs
+from tirol.plan import Plan
+
+PASCAL_CORE_VERSION = "1.1.6"  # @pascal-app/core / @pascal-app/cli the output was validated against
+GENERATOR = "tirol.pascal"
+
+# ---------------------------------------------------------------- coordinates
+
+
+def m(v_mm: float) -> float:
+    """mm -> metres, rounded to 0.1 mm so the output is stable."""
+    return round(v_mm / 1000.0, 4) + 0.0  # + 0.0 turns -0.0 into 0.0
+
+
+def to_pascal(x: float, y: float) -> list[float]:
+    """Plan mm (y towards the garden) -> Pascal floor-plane metres [x, z] (z towards the street)."""
+    return [m(x), m(-y)]
+
+
+def justification(grow: str) -> str:
+    """Wall body side: Pascal 'a' = +normal of start -> end, normal = (-dz, dx); the z flip makes that plan-right."""
+    return "b" if grow == "left" else "a"
+
+
+def yaw(rotation_deg: float) -> float:
+    """Plan rotation (deg, CCW, front = local -y) -> Pascal yaw about +y (rad, front = local +z)."""
+    return round(math.radians(rotation_deg) % (2 * math.pi), 6)
+
+
+def local_to_pascal(position: list[float], yaw_rad: float, lx: float, lz: float) -> list[float]:
+    """Pascal's own ``runLocalToPlan`` (three.js rotation.y) on the floor plane: run-local [x, z] -> level [x, z]."""
+    c, s = math.cos(yaw_rad), math.sin(yaw_rad)
+    return [position[0] + lx * c + lz * s, position[2] - lx * s + lz * c]
+
+
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def nid(prefix: str, *parts: str) -> str:
+    """Stable Pascal id ``<prefix>_<slug>`` (Pascal ids are ``<type>_<anything>``)."""
+    return f"{prefix}_{'-'.join(slug(p) for p in parts if p)}"
+
+
+def _meta(tirol_id: str, confidence: str | None = None, source: str | None = None, **extra) -> dict:
+    out = {"tirol_id": tirol_id}
+    if confidence:
+        out["confidence"] = confidence
+    if source:
+        out["source"] = source
+    out.update({k: v for k, v in extra.items() if v is not None})
+    return out
+
+
+# ---------------------------------------------------------------- scene builder
+
+
+@dataclass
+class Scene:
+    nodes: dict
+    level_id: str
+
+    def add(self, node: dict, parent: str | None) -> str:
+        node.setdefault("object", "node")
+        node.setdefault("visible", True)
+        node["parentId"] = parent
+        node.setdefault("metadata", {})
+        if node["id"] in self.nodes:
+            raise ValueError(f"duplicate Pascal id {node['id']}")
+        self.nodes[node["id"]] = node
+        if parent is not None:
+            self.nodes[parent].setdefault("children", []).append(node["id"])
+        return node["id"]
+
+
+def _name(tirol_id: str, name: str | None) -> str:
+    return f"{tirol_id} · {name}" if name else tirol_id
+
+
+# ---------------------------------------------------------------- walls + openings
+
+
+def opening_segment(plan: Plan, o: dict) -> tuple[int, float, float]:
+    """(segment index, centre distance from the segment start, width) in mm; mirrors ``export.opening_boxes``."""
+    pts = plan.wall(o["wall"])["path"]
+    if "segment" in o and "x_range" not in o and "y_range" not in o:
+        i = o["segment"]
+        seg_len = math.dist(pts[i], pts[i + 1])
+        margin = min(150, seg_len * 0.1)
+        return i, seg_len / 2, seg_len - 2 * margin
+    key, axis = ("x_range", 0) if "x_range" in o else ("y_range", 1)
+    a, b = o[key]
+    mid = (a + b) / 2
+    for i, (p, q) in enumerate(itertools.pairwise(pts)):
+        if "segment" in o and i != o["segment"]:
+            continue
+        if p[1 - axis] == q[1 - axis] and min(p[axis], q[axis]) <= mid <= max(p[axis], q[axis]):
+            return i, abs(mid - p[axis]), b - a
+    raise ValueError(f"opening {o['id']}: no axis-aligned segment of {o['wall']} spans {key}={o[key]}")
+
+
+def _segment_wall_id(w: dict, i: int) -> str:
+    return nid("wall", w["id"], f"s{i}") if len(w["path"]) > 2 else nid("wall", w["id"])
+
+
+def add_walls(scene: Scene, plan: Plan) -> None:
+    for w in plan.walls:
+        n = len(w["path"]) - 1
+        for i in range(n):
+            scene.add(
+                {
+                    "id": _segment_wall_id(w, i),
+                    "type": "wall",
+                    "name": _name(w["id"] + (f"#{i}" if n > 1 else ""), w.get("name")),
+                    "start": to_pascal(*w["path"][i]),
+                    "end": to_pascal(*w["path"][i + 1]),
+                    "thickness": m(w["thickness"]),
+                    "height": m(w.get("height", 2700)),
+                    "justification": justification(w["grow"]),
+                    "children": [],
+                    "metadata": _meta(
+                        w["id"],
+                        w.get("confidence"),
+                        w.get("source"),
+                        segment=i if n > 1 else None,
+                        wall_type=w.get("type"),
+                    ),
+                },
+                scene.level_id,
+            )
+    for o in plan.openings:
+        w = plan.wall(o["wall"])
+        seg, along, width = opening_segment(plan, o)
+        sill, height = o.get("sill", 0), o.get("height", 2100)
+        node = {
+            "name": _name(o["id"], o["kind"].replace("_", " ")),
+            "wallId": _segment_wall_id(w, seg),
+            "width": m(width),
+            "height": m(height),
+            "position": [m(along), m(sill + height / 2), 0],
+            "rotation": [0, 0, 0],
+            "metadata": _meta(
+                o["id"], o.get("confidence"), o.get("source"), kind=o["kind"], swing=o.get("swing"), leaf=o.get("leaf")
+            ),
+        }
+        if o["kind"] == "window":
+            node |= {"id": nid("window", o["id"]), "type": "window", "windowType": "fixed"}
+        else:
+            node |= {"id": nid("door", o["id"]), "type": "door"}
+            if o["kind"] == "opening":
+                node["openingKind"] = "opening"
+            elif o["kind"] == "door_pair":
+                node |= {"doorType": "french", "leafCount": 2}
+            elif o["kind"] == "sliding_door":
+                node |= {"doorType": "sliding"}
+        scene.add(node, node["wallId"])
+
+
+# ---------------------------------------------------------------- rooms
+
+
+def add_rooms(scene: Scene, plan: Plan) -> None:
+    for r in plan.rooms:
+        zone_id = nid("zone", r["id"])
+        poly = [to_pascal(*p) for p in r["polygon"]]
+        ceiling = r.get("ceiling_height") or 2450
+        meta = _meta(r["id"], r.get("confidence"), r.get("source"), name_nl=r.get("name_nl"))
+        scene.add(
+            {
+                "id": zone_id,
+                "type": "zone",
+                "name": _name(r["id"], r.get("name_en")),
+                "polygon": poly,
+                "spaceRole": "room",
+                "ceilingHeight": m(ceiling),
+                "metadata": meta,
+            },
+            scene.level_id,
+        )
+        scene.add(
+            {
+                "id": nid("ceiling", r["id"]),
+                "type": "ceiling",
+                "name": _name(r["id"], f"ceiling {ceiling / 1000:.2f} m"),
+                "polygon": poly,
+                "height": m(ceiling),
+                "zoneId": zone_id,
+                "children": [],
+                "metadata": meta,
+            },
+            scene.level_id,
+        )
+
+
+# ---------------------------------------------------------------- kitchen: cabinet runs + modules
+
+PLINTH = 100  # mm, Pascal's default plinth
+COUNTERTOP = 20  # mm, Pascal's default worktop thickness
+BASE_DEPTH = 600  # mm, module depth of islands / peninsulas (the rest is worktop overhang at the back)
+FILLER_MIN = 150  # mm: a smaller leftover gap widens its neighbour instead of becoming a module
+
+# role -> (module width mm, module label); widths follow our library (IKEA METOD 60 / 80)
+BASE_ROLES = {"sink": (800, "Sink"), "hob": (800, "Induction hob"), "dishwasher": (600, "Dishwasher")}
+TALL_ROLES = {
+    "fridge": (600, "Fridge"),
+    "freezer": (600, "Freezer"),
+    "oven": (600, "Oven"),
+    "oven_compact": (600, "Compact oven"),
+}
+# single-unit library items -> (tier, role)
+SINGLE_UNITS = {
+    "sink_unit": ("base", "sink"),
+    "hob_unit": ("base", "hob"),
+    "dishwasher": ("base", "dishwasher"),
+    "oven_column": ("tall", "oven"),
+    "fridge_tall": ("tall", "fridge"),
+}
+RUN_TIERS = {
+    "kitchen_run": "base",
+    "kitchen_island": "base",
+    "kitchen_peninsula": "base",
+    "kitchen_counter_through_wall": "base",
+    "kitchen_run_tall": "tall",
+    "wall_cabinets": "wall",
+}
+FREESTANDING_RUNS = {"kitchen_island", "kitchen_peninsula", "kitchen_counter_through_wall"}
+
+
+def layout_modules(width: float, features: list[tuple[str, float]], tier: str) -> list[dict]:
+    """Split a run of ``width`` mm into modules: one per feature group (roles at the same offset share a module),
+    centred on its offset where it fits, and 600-ish filler modules in between. Returns ``{x0, w, roles}`` in mm
+    from the run's local left end."""
+    roles_table = TALL_ROLES if tier == "tall" else BASE_ROLES
+    groups: dict[float, list[str]] = {}
+    for role, off in sorted(features, key=lambda f: f[1]):
+        if role in roles_table:
+            groups.setdefault(off, []).append(role)
+    placed, end = [], 0.0
+    for off, roles in sorted(groups.items()):
+        w = max(roles_table[r][0] for r in roles)
+        x0 = min(max(off - w / 2, end, 0.0), width - w)
+        if x0 < end - 1e-6:  # no room left: squeeze into what remains
+            x0, w = end, width - end
+        if w <= 0:
+            continue
+        placed.append({"x0": x0, "w": w, "roles": roles})
+        end = x0 + w
+    out, cursor = [], 0.0
+    for mod in [*placed, {"x0": width, "w": 0.0, "roles": None}]:
+        gap = mod["x0"] - cursor
+        if gap >= FILLER_MIN:
+            n = max(1, round(gap / 600))
+            out += [{"x0": cursor + k * gap / n, "w": gap / n, "roles": []} for k in range(n)]
+        elif gap > 1e-6:  # sliver: widen the previous module, or the next one at the start of the run
+            if out:
+                out[-1]["w"] += gap
+            elif mod["roles"] is not None:
+                mod["x0"], mod["w"] = cursor, mod["w"] + gap
+        if mod["roles"] is not None:
+            out.append(mod)
+        cursor = mod["x0"] + mod["w"]
+    return out
+
+
+def _stack(module_id: str, tier: str, roles: list[str], carcass: float) -> list[dict]:
+    """Compartments bottom -> top, as Pascal's presets build them (presets.ts / stack.ts)."""
+
+    def c(i: int, kind: str, **kw) -> dict:
+        return {"id": f"{module_id}-c{i}", "type": kind, **kw}
+
+    if tier == "wall":
+        return [c(0, "door", doorType="double", shelfCount=2)]
+    if tier == "tall":
+        if "oven" in roles or "oven_compact" in roles:
+            stack = [c(0, "drawer", height=0.42, drawerCount=2)]
+            if "oven" in roles:
+                stack.append(c(len(stack), "oven", height=0.595))
+            if "oven_compact" in roles:
+                stack.append(c(len(stack), "microwave", height=0.39))
+            return [*stack, c(len(stack), "door", doorType="double", shelfCount=2)]
+        if "fridge" in roles or "freezer" in roles:
+            return [c(0, "fridge-single")]
+        return [c(0, "door", doorType="double", shelfCount=4)]
+    if "sink" in roles:
+        return [c(0, "door", doorType="double"), c(1, "sink", sinkLayout="single")]
+    if "hob" in roles:
+        return [
+            c(0, "drawer", drawerCount=2),
+            c(1, "cooktop-induction", height=0.08, cooktopLayout="induction-4zone", cooktopBurnersOn=False,
+              cooktopActiveBurners=[], cooktopKnobProgress=[], cooktopShowGrate=True),
+        ]  # fmt: skip
+    if "dishwasher" in roles:
+        return [c(0, "dishwasher", height=round(carcass, 4))]
+    return [c(0, "drawer", drawerCount=3)]
+
+
+def _module_label(tier: str, roles: list[str]) -> str:
+    table = TALL_ROLES if tier == "tall" else BASE_ROLES
+    if roles:
+        return " + ".join(table[r][1] for r in roles)
+    return {"base": "Drawer base", "tall": "Tall larder", "wall": "Wall cabinet"}[tier]
+
+
+def add_cabinet_run(
+    scene: Scene,
+    it,
+    tier: str,
+    features: list[tuple[str, float]],
+    label: str,
+    *,
+    freestanding: bool = False,
+    tirol_type: str | None = None,
+) -> str:
+    """One Pascal cabinet run for placed item ``it``: run node at the footprint centre, modules along local x."""
+    w, d, h, z0 = it.w, it.d, it.h, it.z0
+    depth = BASE_DEPTH if freestanding and d > BASE_DEPTH else d
+    back_overhang = min(450, d - depth) if freestanding else 0
+    z_shift = (d - depth) / 2  # modules sit at the front of a deeper island footprint; the worktop overhangs behind
+    if tier == "base":
+        carcass = h - PLINTH - COUNTERTOP
+    elif tier == "tall":
+        carcass = h - PLINTH
+    else:
+        carcass = h
+    carcass = min(max(carcass, 400), 2400)
+    depth = min(max(depth, 300), 1200)
+    pos = [m(it.spec.x), m(z0) if tier == "wall" else 0, m(-it.spec.y)]
+    run_id = nid("cabinet", it.id)
+    run = {
+        "id": run_id,
+        "type": "cabinet",
+        "name": _name(it.id, label),
+        "runTier": tier,
+        "position": pos,
+        "rotation": yaw(it.spec.rotation),
+        "width": m(min(w, 3000)),
+        "depth": m(depth),
+        "carcassHeight": m(carcass),
+        "plinthHeight": m(PLINTH) if tier != "wall" else 0,
+        "showPlinth": tier != "wall",
+        "toeKickDepth": 0.075 if tier != "wall" else 0,
+        "withCountertop": tier == "base",
+        "countertopThickness": m(COUNTERTOP) if tier == "base" else 0,
+        "countertopOverhang": 0.02 if tier == "base" else 0,
+        "countertopBackOverhang": m(back_overhang),
+        "withFinishedBack": freestanding,
+        "withFinishedEnds": freestanding,
+        "children": [],
+        "metadata": _meta(
+            it.id,
+            "design",
+            None,
+            tirol_type=tirol_type or it.lib.key,
+            footprint_mm={"w": w, "d": d, "h": h, "z0": z0},
+            features=[{"role": r, "offset": o} for r, o in features],
+        ),
+    }
+    scene.add(run, scene.level_id)
+    for k, mod in enumerate(layout_modules(w, features, tier)):
+        mid = nid("cabinet-module", it.id, f"m{k}")
+        cab_type = "tall" if tier == "tall" else "base"
+        scene.add(
+            {
+                "id": mid,
+                "type": "cabinet-module",
+                "name": _name(it.id, f"{k + 1} {_module_label(tier, mod['roles'])}"),
+                "cabinetType": cab_type,
+                "position": [m(mod["x0"] + mod["w"] / 2 - w / 2), m(PLINTH) if tier != "wall" else 0, m(z_shift)],
+                "rotation": 0,
+                "width": m(mod["w"]),
+                "depth": m(depth),
+                "carcassHeight": m(carcass),
+                "plinthHeight": m(PLINTH) if tier != "wall" else 0,
+                "showPlinth": False,
+                "withCountertop": False,
+                "countertopThickness": 0,
+                "toeKickDepth": 0.075 if tier != "wall" else 0,
+                "stack": _stack(mid, tier, mod["roles"], carcass / 1000),
+                "children": [],
+                "metadata": _meta(
+                    it.id,
+                    "design",
+                    None,
+                    module=k,
+                    roles=mod["roles"],
+                    x0_mm=round(mod["x0"], 1),
+                    w_mm=round(mod["w"], 1),
+                ),
+            },
+            run_id,
+        )
+    return run_id
+
+
+# ---------------------------------------------------------------- furniture: catalogue items
+
+CATALOG_CDN = "https://byrpxoiotywskoojsrzd.supabase.co/storage/v1/object/public/items/system/"
+# Pascal catalogue (packages/editor/src/components/ui/item-catalog/catalog-items.tsx @ core PASCAL_CORE_VERSION):
+# id -> (name, category, dimensions [w, h, d] m, offset, surface height or None)
+CATALOG = {
+    "sofa": ("Sofa", "furniture", [2.06, 0.74, 1.01], [-0.0023, 0.009, 0.0459], None),
+    "livingroom-chair": ("Livingroom Chair", "furniture", [1.1, 0.75, 1.07], [0, 0.0001, 0.0053], None),
+    "coffee-table": ("Coffee Table", "furniture", [1.72, 0.3, 1.04], [0, 0, 0.0089], 0.3),
+    "dining-table": ("Dining Table", "furniture", [2.16, 0.7, 0.95], [0, 0, -0.0077], 0.7),
+    "dining-chair": ("Dining Chair", "furniture", [0.47, 0.87, 0.5], [0, 0, 0.0016], None),
+    "stool": ("Stool", "furniture", [0.52, 1.16, 0.55], [0, 0, 0], None),
+    "tv-stand": ("TV Stand", "furniture", [1.86, 0.35, 0.32], [0, 0.2066, 0], 0.35),
+    "bookshelf": ("Bookshelf", "furniture", [0.93, 1.99, 0.33], [0, 0, 0.0032], None),
+    "closet": ("Closet", "furniture", [1.95, 2.26, 0.6], [0, 0, -0.0141], None),
+    "dresser": ("Dresser", "furniture", [1.23, 0.73, 0.61], [0, 0, -0.0066], 0.73),
+    "double-bed": ("Double Bed", "furniture", [1.52, 0.71, 2], [0.0042, 0, -0.0277], None),
+    "office-table": ("Office Table", "furniture", [1.51, 0.76, 0.62], [-0.0001, 0, -0.0052], 0.75),
+    "office-chair": ("Office Chair", "furniture", [0.66, 1.16, 0.69], [0.0024, 0.0015, 0.0332], None),
+    "floor-lamp": ("Floor Lamp", "furniture", [0.7, 1.86, 0.69], [0.0341, 0.0045, 0.0219], None),
+    "indoor-plant": ("Indoor Plant", "furniture", [0.69, 1.63, 0.83], [-0.0506, 0, 0.0664], None),
+    "rectangular-carpet": ("Rectangular Carpet", "furniture", [2.78, 0.04, 1.81], [0, 0, 0], 0.03),
+    "round-carpet": ("Round Carpet", "furniture", [1.99, 0.05, 1.99], [0, 0, 0], 0.04),
+    "television": ("Television", "appliance", [1.62, 1.07, 0.38], [0, 0, 0], None),
+    "toilet": ("Toilet", "bathroom", [0.42, 0.82, 0.72], [0, 0, -0.2393], None),
+    "bathroom-sink": ("Bathroom Sink", "bathroom", [1.83, 0.97, 0.63], [0.1037, 0, 0.0221], None),
+    "shower-square": ("Squared Shower", "bathroom", [0.81, 1.8, 0.81], [0.4, 0, -0.3995], None),
+    "bathtub": ("Bathtub", "bathroom", [2.34, 0.79, 1.11], [0, 0, 0], None),
+    "washing-machine": ("Washing Machine", "bathroom", [0.6, 0.86, 0.53], [0, 0, -0.0114], None),
+    "fridge": ("Fridge", "kitchen", [0.7, 1.92, 0.72], [0, 0, -0.0507], None),
+}
+# our library key -> Pascal catalogue id
+ITEM_MAP = {
+    "sofa_2": "sofa", "sofa_3": "sofa", "sofa_1_5": "sofa", "sofa_corner": "sofa",
+    "sofa_l": "sofa", "sofa_chaise_l": "sofa",  # two sofas forming the L (see add_l_sofa)
+    "armchair": "livingroom-chair", "ottoman": "stool", "bar_stool": "stool",
+    "coffee_table": "coffee-table",
+    "dining_table_4": "dining-table", "dining_table_6": "dining-table", "dining_table_oval": "dining-table",
+    "dining_table_round": "dining-table", "dining_table_round_d140": "dining-table",
+    "dining_chair": "dining-chair",
+    "tv_unit": "tv-stand", "tv_wall": "television",
+    "bookcase": "bookshelf", "shelving": "bookshelf", "wardrobe": "closet", "sideboard": "dresser",
+    "rug": "rectangular-carpet", "rug_round": "round-carpet",
+    "floor_lamp": "floor-lamp", "plant": "indoor-plant", "plant_floor": "indoor-plant",
+    "desk": "office-table", "desk_160x80": "office-table", "desk_chair": "office-chair",
+    "bed_double": "double-bed",
+    "toilet_wall_hung": "toilet", "toilet_bowl_wall_hung": "toilet", "toilet_floor": "toilet",
+    "washbasin": "bathroom-sink", "washbasin_double": "bathroom-sink", "hand_basin": "bathroom-sink",
+    "shower": "shower-square", "bathtub": "bathtub",
+    "washing_machine": "washing-machine", "dryer": "washing-machine", "washer_dryer_stack": "washing-machine",
+    "fridge_american": "fridge",
+}  # fmt: skip
+# built-in storage / technical boxes without a catalogue match -> one-module cabinet run of the given tier
+BOX_CABINETS = {
+    "bench_cabinet": "base",
+    "bench": "base",
+    "coat_cabinet": "tall",
+    "hp_indoor_unit": "tall",
+    "stove": "base",
+    "tall_wall_cabinet": "wall",
+    "ufh_manifold": "wall",
+}
+# left out, with the reason (listed in the scene's site metadata and in docs/tools/pascal_editor.md)
+SKIPPED = {
+    "pendant_light": "ceiling-hung light: Pascal ceiling items need a ceiling host; not exported yet",
+    "plant_hanging": "wall-bracket plant: no catalogue match",
+    "wall_art": "wall-hung art: Pascal wall items need a wall host; not exported yet",
+    "slat_screen": "slatted screen on a counter: no Pascal equivalent",
+    "bike_parking": "parking place, not an object",
+}
+
+
+def _item_node(item_id: str, tirol_id: str, name: str, cat_id: str, centre_mm, rot_deg, w, h, d, z0, meta) -> dict:
+    cname, category, dims, offset, surface = CATALOG[cat_id]
+    asset = {
+        "id": cat_id,
+        "category": category,
+        "name": cname,
+        "thumbnail": f"{CATALOG_CDN}{cat_id}/thumbnail.png",
+        "floorPlanUrl": f"{CATALOG_CDN}{cat_id}/floor-plan.png",
+        "src": f"{CATALOG_CDN}{cat_id}/model.glb",
+        "dimensions": dims,
+        "offset": offset,
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1],
+        "source": "library",
+    }
+    if surface is not None:
+        asset["surface"] = {"height": surface}
+    scale = [round(w / 1000 / dims[0], 4), round(max(h, 10) / 1000 / dims[1], 4), round(d / 1000 / dims[2], 4)]
+    return {
+        "id": item_id,
+        "type": "item",
+        "name": _name(tirol_id, name),
+        "position": [m(centre_mm[0]), m(z0), m(-centre_mm[1])],
+        "rotation": [0, yaw(rot_deg), 0],
+        "scale": scale,
+        "children": [],
+        "asset": asset,
+        "metadata": meta,
+    }
+
+
+def add_l_sofa(scene: Scene, it, name: str) -> list[str]:
+    """L-shaped sofa (library ``l_leg``) as two catalogue sofas: the main run along local x (full width, back at
+    local +y) and the return leg along local y (back at local +x, front facing local -x)."""
+    w, d, h, leg = it.w, it.d, it.h, min(it.lib.l_leg, it.w, it.d)
+    parts = [
+        ("main", it.local_to_world(0, d / 2 - leg / 2), it.spec.rotation, w, leg),
+        ("return", it.local_to_world(w / 2 - leg / 2, -leg / 2), it.spec.rotation + 270, d - leg, leg),
+    ]
+    ids = []
+    for part, centre, rot, pw, pd in parts:
+        meta = _meta(it.id, "design", None, tirol_type=it.lib.key, part=part,
+                     footprint_mm={"w": w, "d": d, "h": h, "leg": leg})  # fmt: skip
+        node = _item_node(nid("item", it.id, part), it.id, f"{name} ({part})", "sofa", centre, rot, pw, h, pd, 0, meta)
+        ids.append(scene.add(node, scene.level_id))
+    return ids
+
+
+def add_items(scene: Scene, items) -> tuple[list[dict], dict]:
+    """Furniture, kitchen and sanitary items. Returns (skipped [{id, type, reason}], collections)."""
+    from tirol.design.library import is_person
+
+    skipped, collections = [], {}
+    for it in items:
+        key, name = it.lib.key, it.spec.label or it.lib.name
+        features = [(f.role, f.offset) for f in it.spec.features]
+        if is_person(key):
+            skipped.append({"id": it.id, "type": key, "reason": "scale figure"})
+        elif key in SKIPPED:
+            skipped.append({"id": it.id, "type": key, "reason": SKIPPED[key]})
+        elif key in RUN_TIERS:
+            add_cabinet_run(scene, it, RUN_TIERS[key], features, name, freestanding=key in FREESTANDING_RUNS)
+        elif key in SINGLE_UNITS:
+            tier, role = SINGLE_UNITS[key]
+            add_cabinet_run(scene, it, tier, [(role, it.w / 2)], name)
+        elif key in BOX_CABINETS:
+            add_cabinet_run(scene, it, BOX_CABINETS[key], [], name)
+        elif key in ITEM_MAP and it.lib.l_leg:
+            ids = add_l_sofa(scene, it, name)
+            cid = nid("collection", it.id)
+            collections[cid] = {"id": cid, "name": _name(it.id, name), "nodeIds": ids}
+            for i in ids:
+                scene.nodes[i]["collectionIds"] = [cid]
+        elif key in ITEM_MAP:
+            meta = _meta(it.id, "design", None, tirol_type=key, footprint_mm={"w": it.w, "d": it.d, "h": it.h})
+            node = _item_node(nid("item", it.id), it.id, name, ITEM_MAP[key], (it.spec.x, it.spec.y),
+                              it.spec.rotation, it.w, it.h, it.d, it.z0, meta)  # fmt: skip
+            scene.add(node, scene.level_id)
+        else:  # unknown library type: keep it visible as a parametric box
+            add_cabinet_run(scene, it, "tall" if it.h > 1200 else "base", [], name)
+    return skipped, collections
+
+
+# ---------------------------------------------------------------- scene
+
+
+def build_scene(plan: Plan, items, name: str) -> dict:
+    levels = plan.raw.get("levels") or {}
+    storey = levels.get("first_floor_finish", 2700) - levels.get("ground_floor_finish", 0)
+    site_id, building_id, level_id = nid("site", "tirol-104"), nid("building", "tirol-104"), nid("level", "ground")
+    scene = Scene({}, level_id)
+    scene.add({"id": site_id, "type": "site", "name": f"Tirol 104 · {name}", "children": []}, None)
+    scene.add(
+        {"id": building_id, "type": "building", "name": "Tirol 104", "children": [],
+         "position": [0, 0, 0], "rotation": [0, 0, 0]},
+        site_id,
+    )  # fmt: skip
+    scene.add(
+        {"id": level_id, "type": "level", "name": "Ground floor (begane grond)", "level": 0, "height": m(storey),
+         "baseElevation": 0, "children": [], "metadata": _meta("ground_floor", "original_drawing", levels.get("source"))},
+        building_id,
+    )  # fmt: skip
+    add_walls(scene, plan)
+    add_rooms(scene, plan)
+    skipped, collections = add_items(scene, items)
+    skipped += [{"id": f["id"], "type": f["kind"], "reason": "fixture (stair / ceiling box) not exported"}
+                for f in plan.fixtures]  # fmt: skip
+    scene.nodes[site_id]["metadata"] = {
+        "tirol_export": {
+            "plan": name,
+            "generator": GENERATOR,
+            "pascal_core_version": PASCAL_CORE_VERSION,
+            "units": "m; plan (x, y) mm -> [x/1000, y up, -y/1000]",
+            "skipped": skipped,
+        }
+    }
+    out = {"nodes": scene.nodes, "rootNodeIds": [site_id]}
+    if collections:
+        out["collections"] = collections
+    return out
+
+
+def scene_path(name: str | None = None) -> Path:
+    return outputs(name).pascal_scene
+
+
+def write_scene(plan: Plan, items, name: str, out: Path) -> Path:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(build_scene(plan, items, name), indent=1, ensure_ascii=False) + "\n")
+    return out
+
+
+def export_base(plan: Plan | None = None) -> Path:
+    from tirol.design.apply import base_items
+
+    plan = plan or Plan.load()
+    return write_scene(plan, base_items(plan), "current", scene_path())
+
+
+def export_variant(name: str) -> Path:
+    from tirol.design.apply import apply_variant, load_variant
+
+    av = apply_variant(load_variant(name))
+    return write_scene(av.plan, av.items, av.name, scene_path(av.name))
+
+
+def main(args: list[str]) -> None:
+    """`tirol pascal [<variant> ...] [--all]`: no names = the base plan; --all = base plan + every variant."""
+    from tirol.design.apply import list_variants
+    from tirol.plan import ROOT
+
+    names = [a for a in args if not a.startswith("-")]
+    if "--all" in args:
+        names = ["current", *list_variants()]
+    paths = [export_base() if n == "current" else export_variant(n) for n in names or ["current"]]
+    for p in paths:
+        print(f"pascal: {p.relative_to(ROOT)}")

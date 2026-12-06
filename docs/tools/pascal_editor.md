@@ -1,0 +1,129 @@
+# Pascal Editor (hand editing, export spike)
+
+[Pascal](https://github.com/pascalorg/editor) (MIT) is a browser-based 3D building editor with **parametric kitchen
+cabinets** (runs of modules with sink / hob / oven / fridge compartments, adjustable heights) and a furniture
+catalogue. We use it, like [Sweet Home 3D](sweet_home_3d.md), as a **hand-editing front-end**: export a plan, then
+interactively raise kitchen cabinets to the ceiling, move the oven to another module, move the couch. Reading the
+edits back into the variant JSON is the planned next step (see the end of this page).
+
+```bash
+uv run tirol pascal                 # base plan     -> derived/current/pascal/scene.json
+uv run tirol pascal optie_1         # one variant   -> derived/optie_1/pascal/scene.json
+uv run tirol pascal --all           # base + every variant
+```
+
+The scene files are derived (gitignored, regenerated in < 1 s, byte-identical for the same input). **`model/plan.json`
+and `model/variants/*.json` stay the source of truth**: edits made in Pascal are lost on the next export until the
+import step exists.
+
+## Run Pascal locally — never the hosted workspace
+
+Use only the **local** editor. Do not open the plan in the hosted workspace at `editor.pascal.app`, and do not use
+`pascal architect …`, `pascal agent …` or `pascal viewer deploy`: those upload the plan to Pascal's servers or need an
+API key.
+
+1. Node: the CLI needs Node **22.23.4+ (22.x), 24.22.1+ (24.x) or 26.12.1+** (Node 25 is refused). Without changing the
+   global Node, e.g. `fnm install 24 && fnm exec --using=24 npx @pascal-app/cli@1.1.6 editor`, or
+   `npx -p node@24 -p @pascal-app/cli@1.1.6 pascal editor`.
+2. `npx @pascal-app/cli@1.1.6 editor` — the first run downloads the web runtime once (~126 MiB, from the Pascal GitHub
+   release, into `~/.pascal/runtime/`), starts the editor on `127.0.0.1` and opens `http://pascal.localhost:<port>`.
+   Projects live in `~/.pascal/data/pascal.db`. Note: on an *interactive* first `npx` run the CLI also installs itself
+   globally (`npm i -g`); run it once with `--no-open` from a non-interactive shell, or accept that.
+   `npx @pascal-app/cli stop` stops it.
+3. Load the scene: **Settings panel → Load Build** and pick `derived/<plan>/pascal/scene.json`, or **drag the file onto
+   the editor**. The *Ready to import* dialog lists the counts (walls, doors, windows, zones, ceilings, items) and runs
+   the same checks as `scripts/pascal/validate_scene.mjs`.
+4. To keep a copy of your edits, use the editor's save / download (project file); that JSON has the same
+   `{ nodes, rootNodeIds }` shape and is what the import step will read.
+
+Furniture models are Pascal's own catalogue GLBs, referenced by their public catalogue URL (Pascal's asset CDN), exactly as
+the editor stores an item dropped from its catalogue; fetching them sends no plan data.
+
+## Validation
+
+Every export is checked against Pascal's own zod schemas, outside the repo:
+
+```bash
+mkdir -p "$TMPDIR/pascal-validate" && cd "$TMPDIR/pascal-validate" && npm init -y && npm i @pascal-app/core@1.1.6
+cd -   # back in the repo
+PASCAL_CORE_DIR="$TMPDIR/pascal-validate/node_modules/@pascal-app/core" \
+  node scripts/pascal/validate_scene.mjs derived/current/pascal/scene.json derived/optie_1/pascal/scene.json
+PASCAL_CORE_DIR=... uv run pytest -q tests/test_pascal.py   # also runs the Node check (skipped without the env var)
+```
+
+The script parses every node with `AnyNode`, flags fields the schema would silently drop (typos), and runs
+`validateBuildJson` — the pre-flight of the editor's Load Build dialog (envelope, parent/child links, openings inside
+their wall). 2026-12-06, `@pascal-app/core` 1.1.6: all nodes of `current` (67) and `optie_1` (101) pass, no Load
+Build errors or warnings. The pytest suite additionally checks the coordinate mapping, wall handedness (Pascal's own
+wall-body formula vs `wall_solid`), opening and item positions, and the cabinet-run rules of
+`packages/nodes/src/cabinet/validation.ts` (tier match, modules contiguous, no overlap).
+
+## Coordinates
+
+Pascal works in metres, y up, floor plane `[x, z]`; its top view shows +x to the right and +z downwards. Plan mm
+`(x, y)` → Pascal `[x / 1000, −y / 1000]`, heights → `y / 1000`. The plan therefore looks like our plan PNGs (street at
+the bottom, garden at the top, party wall on the right), **not mirrored**. Because one axis flips:
+
+- walls: our wall is a *face* path + thickness grown `left`/`right`. Each path segment becomes one Pascal wall whose
+  start → end line *is* the face, with `justification` putting the body on the grow side: **`grow: left` → `'b'`,
+  `grow: right` → `'a'`** (Pascal's `'a'` is the +normal `(−dz, dx)` side, which the flip turns into plan-right);
+- rotations: our rotation `r` (deg, counter-clockwise, front = local −y) → Pascal yaw `+r` in radians (three.js
+  `rotation.y`, front = local +z). Same number, because the flip of y and of the front axis cancel;
+- to read a Pascal position back: plan x = X × 1000, plan y = −Z × 1000.
+
+## What maps to what (`src/tirol/pascal.py`)
+
+| Plan | Pascal | Notes |
+|---|---|---|
+| — | `site` → `building` → `level` | level height = floor-to-floor (2.70 m, `levels`) |
+| wall (face path, thickness, grow) | one `wall` per segment, `justification` a/b | height from plan.json; corners are left to Pascal's wall junctions |
+| opening `door` / `door_pair` / `sliding_door` | `door` child of its wall segment: hinged / `french` 2 leaves / `sliding` | `position` = centre, wall-local metres from the segment start; swing not mapped (kept in `metadata.swing`) |
+| opening `opening` (passage) | `door` with `openingKind: 'opening'` | frameless hole, no leaf |
+| opening `window` | `window` (`fixed`), centre height = sill + h/2 | glazing to the floor = sill 0 |
+| room | `zone` (polygon, name, `ceilingHeight`, `spaceRole: room`) + `ceiling` at the room's height | 2.45 house, 2.35 extension, 2.12/2.13 rear cupboard |
+| `kitchen_run`, `kitchen_island`, `kitchen_peninsula`, `kitchen_counter_through_wall` | `cabinet` run, `runTier: base`, worktop | islands: 600 modules at the front + worktop overhang behind (`countertopBackOverhang`), finished back/ends |
+| `kitchen_run_tall` | `cabinet` run, `runTier: tall` | carcass = h − 100 plinth |
+| `wall_cabinets`, `tall_wall_cabinet`, `ufh_manifold` | `cabinet` run, `runTier: wall`, hung at `z0` | |
+| run `features` | `cabinet-module` children | sink 800 (door + `sink`), hob 800 (drawers + `cooktop-induction`), dishwasher 600, oven / compact oven 600 (oven tower: drawers + `oven` + `microwave` + door), fridge / freezer 600 (`fridge-single`); the rest is ~600 drawer bases (base) or larder doors (tall) |
+| single units (`sink_unit`, `hob_unit`, `dishwasher`, `oven_column`, `fridge_tall`) | one-module run | |
+| furniture, sanitary | catalogue `item` scaled to our w × h × d | sofa → `sofa`, armchair → `livingroom-chair`, tables → `dining-table` / `coffee-table`, desk → `office-table`, wardrobe → `closet`, TV unit → `tv-stand`, toilet / basin / shower / bath / washing machine … |
+| `sofa_l`, `sofa_chaise_l` (L) | two `sofa` items (main run + return leg) in one collection | together they cover the L footprint exactly |
+| built-in storage without a catalogue match (`bench_cabinet`, `coat_cabinet`, `hp_indoor_unit`, …) | one-module `cabinet` run | a parametric box you can resize |
+
+- Every node is named `<id> · <name>` (e.g. `K_island · Kitchen island`, modules `K_island · 3 Induction hob`) and
+  carries `metadata.tirol_id` (+ `confidence`, `source`, item `tirol_type`, module `roles`, the original
+  `footprint_mm`). Keep the id in the name when you duplicate or replace something, so the import can match it.
+- Ids are stable: `<type>_<slug of our id>` (`wall_w-front`, `wall_x-rear-kitchen-s2`, `cabinet_k-island`,
+  `cabinet-module_k-island-m3`, `item_l-sofa-main`).
+- `site.metadata.tirol_export` records the plan name, the Pascal version and what was left out.
+
+## Doing the three edits
+
+- **Raise kitchen cabinets to the ceiling**: select a module (or the run) and raise *Carcass height* (max 2.40 m), or
+  add a top cabinet / trim (`topFinish`). Pascal's "to the ceiling" helpers measure against the **level height**
+  (2.70 m floor-to-floor), not our room ceiling: in the extension (2.35 m) set the carcass to 2.35 − 0.10 plinth =
+  2.25 m by hand. The ceiling nodes show where the ceiling is.
+- **Move the oven**: in the tall run (`K_tall_col` in optie_1) the oven tower is its own module; swap compartments
+  between modules or drag the module along the run.
+- **Move the couch**: drag the sofa item(s); the L-sofa is two items grouped in a collection (`L_sofa`), move both.
+
+## Known gaps (spike)
+
+- Not exported: the stair and the WC ceiling box (fixtures), pendant lights and wall art (need a ceiling / wall host),
+  hanging plants, the slatted screen, bike parking, scale figures. They are listed in `site.metadata.tirol_export.skipped`.
+- Door swing / hinge side is not mapped (Pascal defaults); our swing is in `metadata.swing`.
+- Catalogue models are scaled non-uniformly to our sizes, so arms / legs stretch; a round table is a scaled
+  rectangular table; the L-sofa is two straight sofas.
+- Freezer columns use `fridge-single` (Pascal has no freezer-only compartment); the compact combi-microwave is
+  Pascal's `microwave` compartment.
+- Pascal may rebuild room zones / floors from the walls on load; the zone polygons are ours.
+- Not yet opened in the running editor by the exporter's author (needs a browser and the runtime download); only the
+  schema / Load Build pre-flight has been run.
+
+## Import back (planned, step 2)
+
+Read the saved project JSON (`{ nodes, rootNodeIds }`), match nodes by `metadata.tirol_id`, and write changes into the
+variant JSON: item `x, y` = (X × 1000, −Z × 1000), rotation = yaw in degrees; sofa parts → back to the L item; a
+cabinet run's module widths / order / compartments → the item's `w`, `features` (role + offset from the run's left end)
+and `h` = plinth + carcass (+ worktop). Walls and openings are imported only as a reviewed diff (structural walls need
+the engineer). Nodes without a `tirol_id` are new objects to review by hand.
