@@ -17,7 +17,7 @@
   "Extended hall (owner, 2026-12-03 & 2026-12-04): the hall continues past its old rear wall alongside the stair to y 5060. W_entree is replaced by a full-length solid hall wall W_entree_o2 (x 3030-3100, y 1150-5160, updated 2026-12-04: the full wall behind the TV is solid instead of glass; G_hall / O_hall_glass removed); G_hall_end (y 5060-5160, x 3100-4200) holds a 930 glass door (x 3185-4115) into the kitchen, opening into the hall. The existing hall door O_living_hall (y 1450-2120) is closed into wall (owner 2026-12-04), so the hall reaches the living room only through the glass door and the kitchen. The under-stair cupboard door O_stair_kast (y 4240-5030) is a closed interior door opening into the extended hall, hinged on the garden side (owner 2026-12-04). Living room loses ~2.6 m2 (14.8 m2).",
   "Party-wall run from the stair to the 1985 rear wall (3220 mm, y 5170-8390; updated 2026-12-04): moving the 600 mm tall freezer column into the insulated shed alcove frees up the party wall for tall fridge + stacked oven/oven_compact columns K_tall (1200, y 5170-6370 at the stair end) plus an expanded 2020 mm sink/prep run K_run_sink (y 6370-8390: 400 prep + 600 dishwasher + 600 sink + 420 landing) with matching 2020 mm wall cabinets K_wall_cab. Island stays 3200 (y 6620-9820). Appliance order re-sequenced 2026-12-06 (see 'Appliance logic'): fridge 5170-5770, oven stack 5770-6370, prep 6370-6970, sink 6970-7570, dishwasher 7570-8170, filler 8170-8390. SUPERSEDED 2026-12-06 (owner): K_tall = fridge (y 5170-5770) + freezer (y 5770-6370) columns; both ovens are under the island counter on the cook side (see 'Appliance logic (2026-12-06, owner)').",
   "Hob on the island across the sink (owner). Updated 2026-12-06: hob centre y 7240 (offset 620, 320 landing to the island's street end), sink centre y 7270 (30 mm offset, back-to-back), fridge y 5470. Work triangle (computed by check-variant from the feature positions, unchanged by the 2026-12-06 owner appliance swap since sink, hob and fridge stay put): sink-hob 2.02 / hob-fridge 2.69 / fridge-sink 1.80 m, sum 6.51 m, all legs within 1.2-2.7 m. Before 2026-12-06: 2.02 / 2.61 / 1.60 m, sum 6.23 m.",
-  "Appliance logic (2026-12-06, owner): 'Freezer can go to where the ovens [are]; island should be cupboards on both sides; the side of the tap should contain both ovens.' (1) K_tall at the stair end of the party-wall run = fridge column (y 5170-5770, centre 5470, at the kitchen entry) + freezer column (y 5770-6370, centre 6070); the freezer left the shed cabinet, which is a larder again. (2) Island K_island: cupboards on both long sides; on the cook side facing the sink/tap run, a 60 cm oven under the induction hob (centre y 7240) and a 45 cm compact combi-microwave beside it on the garden side (centre y 7840), so hot dishes land on the island and the cook works hob + ovens without turning away from the hob; back side = 400 deep cupboards up to the pier, knee-space overhang for the 2 bar stools at the garden end. (3) Run unchanged: 600 prep (y 6370-6970, now landing next to the freezer/fridge), sink centre 7270 back-to-back with the hob, dishwasher on the garden side (centre 7870), 220 filler. Aisle 1210: an open oven door (~500) leaves ~710; compact oven (~450) and dishwasher (~600) are opposite each other (y 7540-8140 vs 7570-8170) and do not touch when both open (1050 < 1210) but block the aisle. Work triangle unchanged 2.02 / 2.69 / 1.80 m, sum 6.51 m (computed by check-variant). Earlier 2026-12-06 logic SUPERSEDED: oven + compact-oven stack in the garden-side K_tall column and freezer in the recessed shed cabinet.",
+  "Appliance logic (2026-12-06, owner): 'Freezer can go to where the ovens [are]; island should be cupboards on both sides; the side of the tap should contain both ovens.' (1) K_tall at the stair end of the party-wall run = fridge column (y 5170-5770, centre 5470, at the kitchen entry) + freezer column (y 5770-6370, centre 6070); the freezer left the shed cabinet, which is a larder again. (2) Island K_island: cupboards on both long sides; on the cook side facing the sink/tap run, a 60 cm oven under the induction hob (centre y 7240) and a 45 cm compact combi-microwave beside it on the garden side (centre y 7840), so hot dishes land on the island and the cook works hob + ovens without turning away from the hob; back side = 600 deep cupboards up to the pier, 300 deep cupboards + 300 knee-space overhang for the 2 bar stools at the garden end (owner, later 2026-12-06: island widened 1000 -> 1200 for full cabinets on both sides). (3) Run unchanged: 600 prep (y 6370-6970, now landing next to the freezer/fridge), sink centre 7270 back-to-back with the hob, dishwasher on the garden side (centre 7870), 220 filler. Aisle 1210: an open oven door (~500) leaves ~710; compact oven (~450) and dishwasher (~600) are opposite each other (y 7540-8140 vs 7570-8170) and do not touch when both open (1050 < 1210) but block the aisle. Work triangle unchanged 2.02 / 2.69 / 1.80 m, sum 6.51 m (computed by check-variant). Earlier 2026-12-06 logic SUPERSEDED: oven + compact-oven stack in the garden-side K_tall column and freezer in the recessed shed cabinet.",
   "Sitting nook (2026-12-06): couch P_sofa (library sofa_2, 1900 x 950, the only 1.9-2.0 m sofa type) in the main leg of the shed, x 5130-6080 / y 8863-10763, back 10 mm off the east lining (x 6090), facing west; 71 mm to the south lining, 72 mm to the pillar line. The lined main leg is 890 clear (x 5200-6090), so the seat front projects 70 mm into the dining strip past the house-wall line; a slim 850-880 deep model would sit flush. Floor lamp P_lamp in the corner at the couch's north arm (open since 2026-12-06, no corner pillar); no armchair (the open corner x 5200-6090 / y 10835-11512 is only 677 deep). Front clearance 450 lies in the dining strip, clear of the island (x 3360) and the routes through O_rear_2.",
   "OPEN POINT (2026-12-06): the green shed run's larder/pantry bays and pocket-door coffee/appliance garage are lost with the couch (~2 x 600 mm of 2120 high storage plus the coffee niche). Remaining storage: wall cabinets over the 2020 run, base units in run and island, the dining cabinet wall S_cab_1..3 and the 100 slot next to the freezer. Update 2026-12-06: the rear-leg cabinet S_shed_cab_rear (770 x 600 x 2120) is a larder/pantry again now the freezer is in K_tall. Owner to confirm this is enough, or assign one dining cabinet compartment as larder / coffee station.",
   "Run and island: 1210 mm aisle (>= 1200). The island encloses the pier; O_rear_1 and O_rear_2 stay walkable on both sides.",
@@ -552,10 +552,11 @@
   {
    "id": "K_island",
    "type": "kitchen_island",
-   "x": 2860.0,
+   "x": 2760.0,
    "y": 8220.0,
    "rotation": 90,
    "w": 3200.0,
+   "d": 1200.0,
    "features": [
     {
      "role": "hob",
@@ -570,7 +571,7 @@
      "offset": 1220.0
     }
    ],
-   "note": "Perpendicular to the 1985 rear wall (along y), x 2360-3360 / y 6620-9820, enclosing the pier x 2600-3230 (owner). Owner 2026-12-04 (sketch pad 'Extend the island a bit like this'): street end extended by 400 mm (y 7020 -> 6620, w 2800 -> 3200). Owner 2026-12-06: cupboards on BOTH long sides, both ovens under the counter on the tap side. COOK SIDE (front, x 2760-3360, 600 deep, facing the sink run across the 1210 aisle), street -> garden: 320 end drawers/tray pull-out (y 6620-6940); 60 cm oven under the induction hob (y 6940-7540, hob + oven centre y 7240, offset 620); 45 cm compact combi-microwave in a 600 base unit with a drawer under it (y 7540-8140, centre 7840) - hot dishes land straight on the island worktop next to the hob; 260 pull-out (y 8140-8400); pier zone (y 8400-8665, x 2600-3230 enclosed); 600 + 555 drawer units on the garden side of the pier (y 8665-9820). Oven door drop ~500 into the 1210 aisle leaves ~710 to the run; the compact oven (door ~450) is opposite the dishwasher (y 7570-8170, door ~600): 450 + 600 = 1050 < 1210, so both doors can be open without touching, but the aisle is then blocked (rarely both at once). Induction hob over a built-under oven: use a combination approved by the manufacturer (oven with cooling fan). BACK SIDE (x 2360-2760, 400 deep, end-wall side): shallow cupboards y 6620-8400 (3 x ~590 doors, plates/glasses towards the dining side); from the pier to the garden end (y 8665-9820) a 300 knee-space overhang over 100 deep panels for the 2 bar stools (kept). Worktop 1000 deep throughout.",
+   "note": "Perpendicular to the 1985 rear wall (along y), x 2160-3360 / y 6620-9820, enclosing the pier x 2600-3230 (owner). Owner 2026-12-04 (sketch pad 'Extend the island a bit like this'): street end extended by 400 mm (y 7020 -> 6620, w 2800 -> 3200). Owner 2026-12-06 (later): full cabinets on BOTH long sides - worktop widened 1000 -> 1200 towards the end wall (x 2360 -> 2160; the 1210 aisle to the sink run is unchanged), so two rows of 600 deep base units stand back to back. COOK SIDE (x 2760-3360, 600 deep, facing the sink run across the 1210 aisle), street -> garden: 320 end drawers/tray pull-out (y 6620-6940); 60 cm oven under the induction hob (y 6940-7540, hob + oven centre y 7240, offset 620); 45 cm compact combi-microwave in a 600 base unit with a drawer under it (y 7540-8140, centre 7840); 260 pull-out (y 8140-8400); pier zone (y 8400-8665, x 2600-3230 enclosed); 600 + 555 drawer units on the garden side of the pier (y 8665-9820). BACK SIDE (x 2160-2760, end-wall side): 600 deep cupboards/drawers y 6620-8400 (3 x ~590, plates/glasses/pans) up to the pier zone; garden side of the pier (y 8665-9820) 300 deep shallow cupboards (x 2460-2760) under a 300 knee-space overhang (x 2160-2460) for the 2 bar stools (kept). Oven door drop ~500 into the 1210 aisle leaves ~710 to the run; the compact oven (door ~450) is opposite the dishwasher (y 7570-8170, door ~600): 450 + 600 = 1050 < 1210, so both doors can be open without touching, but the aisle is then blocked. Induction hob over a built-under oven: use a combination approved by the manufacturer (oven with cooling fan). Worktop 1200 deep throughout. Before 2026-12-06 (later): 1000 deep worktop, 400 deep back-side cupboards up to the pier only.",
    "encloses": [
     "W_rear_orig"
    ],
@@ -579,18 +580,18 @@
   {
    "id": "K_stool_1",
    "type": "bar_stool",
-   "x": 2110.0,
+   "x": 1910.0,
    "y": 9000.0,
    "rotation": 270,
-   "note": "Bar stool on the end-wall side at the garden end of the island (behind the 1985 rear wall, as on the sketch), away from the hob. 2026-12-06: kept - the island's back-side cupboards stop at the pier, the garden end keeps a 300 knee-space overhang."
+   "note": "Bar stool on the end-wall side at the garden end of the island (behind the 1985 rear wall, as on the sketch), away from the hob. 2026-12-06: kept - the garden end of the island keeps a 300 knee-space overhang over 300 deep back-side cupboards (island widened to 1200, stool moved 200 towards the end wall)."
   },
   {
    "id": "K_stool_2",
    "type": "bar_stool",
-   "x": 2110.0,
+   "x": 1910.0,
    "y": 9550.0,
    "rotation": 270,
-   "note": "Bar stool on the end-wall side at the garden end of the island (behind the 1985 rear wall, as on the sketch), away from the hob. 2026-12-06: kept - the island's back-side cupboards stop at the pier, the garden end keeps a 300 knee-space overhang."
+   "note": "Bar stool on the end-wall side at the garden end of the island (behind the 1985 rear wall, as on the sketch), away from the hob. 2026-12-06: kept - the garden end of the island keeps a 300 knee-space overhang over 300 deep back-side cupboards (island widened to 1200, stool moved 200 towards the end wall)."
   },
   {
    "id": "S_cab_1",
@@ -655,7 +656,7 @@
   {
    "id": "V_pendant_island",
    "type": "pendant_light",
-   "x": 2860.0,
+   "x": 2760.0,
    "y": 7750.0,
    "rotation": 90,
    "w": 900,
