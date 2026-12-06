@@ -13,6 +13,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I & III active; II & IV paused (2026-12-04) | `model/variants/` (optie_1, optie_3 active; optie_2, optie_4 paused), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `derived/` |
 | 4 | Structural engineer questions | ⬜ not started | — |
 | 5 | Style profile + furnishing + visualisation | ✅ Phase 1 & 2 done (`tirol_main` owner profile + real front/rear exteriors rendered across optie_1–4) | `src/tirol/style/`, `model/styles/tirol_main.json`, `data/inspiratie/`, `data/tuin/`, `docs/style_workflow.md`, `derived/_compare/tirol_main*.png` |
+| 3b | Hand editing in Sweet Home 3D (export → edit → import) | 🟡 export done 2026-12-06; import next | `docs/tools/sweet_home_3d.md`, `src/tirol/sh3d.py`, `uv run tirol sh3d` |
 | 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | 🟡 CAD pipeline ready (`tirol cad` / `tirol render-all`) | `docs/tools/cad.md`, `src/tirol/cad/`, `scripts/cad/build_freecad.py` |
 
 ## 0. Foundation — done
