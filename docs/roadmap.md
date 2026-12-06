@@ -10,7 +10,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 0 | Project setup, conversions, knowledge base, current-situation model | ✅ done | `main` |
 | 1 | Site measurements (tape measure, optional iPhone LiDAR) | 🟡 in progress (M01, M04–M08 applied 2026-12-03) | `docs/measurement_plan.md` (M01–M108), A4 sheets in `docs/measurement_sheets/`, `model/measurements.csv` → `uv run tirol apply-measurements`; tracker `docs/validation_todo.md` |
 | 2 | Extension (1995) drawings → `plan.json` | ✅ done (v0.2) | `docs/knowledge/extension_documents.md`, `src/tirol/extension_drawing.py`; open items in `docs/validation_todo.md` |
-| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I & III active; II & IV paused (2026-12-04) | `model/variants/` (optie_1, optie_3 active; optie_2, optie_4 paused), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `derived/` |
+| 3 | Owner's sketches → design variants (as data, checked, rendered) | 🟡 options I, II & III active; IV paused (II paused 2026-12-04, active again 2026-12-06) | `model/variants/` (optie_1, optie_2, optie_3 active; optie_4 paused), `uv run tirol variant-all`, `docs/design_workflow.md`, renders in `derived/` |
 | 4 | Structural engineer questions | ⬜ not started | — |
 | 5 | Style profile + furnishing + visualisation | ✅ Phase 1 & 2 done (`tirol_main` owner profile + real front/rear exteriors rendered across optie_1–4) | `src/tirol/style/`, `model/styles/tirol_main.json`, `data/inspiratie/`, `data/tuin/`, `docs/style_workflow.md`, `derived/_compare/tirol_main*.png` |
 | 3b | Hand editing in Sweet Home 3D (export → edit → import) | 🟡 export done 2026-12-06; import next | `docs/tools/sweet_home_3d.md`, `src/tirol/sh3d.py`, `uv run tirol sh3d` |
@@ -96,8 +96,7 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
   **Promoted 2026-12-04 (owner prefers them):** `optie_2_living` / `optie_3_living` replaced `optie_2` / `optie_3`; the
   `_living` variants no longer exist. Old-sofa versions: in git before this commit.
 - Option II variant `optie_2`:
-  **Paused (2026-12-04, owner):** no further work on option II and no re-renders of `optie_2` (Blender, styled,
-  CAD, compare sheets) until the owner asks; existing renders stay as they are.
+  Paused 2026-12-04; **active again 2026-12-06 (owner: "option 2 should not be paused")**: treat like optie_1 / optie_3.
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
   stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.
@@ -176,7 +175,7 @@ milling for underfloor heating; permit check for any footprint change.
     (`sofa_fat_joe`, 320 x 170, ochre velvet, tufted), shed nook = Bronx71 Luca armless chenille chair in peach
     (`armchair_luca`, 92 x 107; a pair in optie_1, one in optie_3, where a pair does not fit beside the counter), dining =
     organic pebble-shaped table for 8 (`dining_table_organic`, 240 x 110, footprint from `tirol.design.shapes`).
-    Also applied to the paused optie_2 on request (two Luca chairs, as optie_1).
+    optie_2: two Luca chairs (as optie_1); TV moved to y 3500 to face the sofa's backed run.
     2D plans updated; Blender builders added (neutral + styled), not yet rendered.
 
 ## 6. Hand-off — not started
