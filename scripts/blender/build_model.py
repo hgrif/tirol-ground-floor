@@ -1048,9 +1048,10 @@ def _chairs(f: ItemFrame, n_side: int, ends: bool, mat) -> None:
             f.box(lx + sgn * (cd / 2 - 0.03), 0.0, 0.45, 0.05, cw, 0.42, mat)
 
 
-def _sofa_l(f: ItemFrame, leg: float, fabric, chaise: bool = False) -> None:
+def _sofa_l(f: ItemFrame, leg: float, fabric, chaise: bool = False, main_back: bool = True) -> None:
     """One-piece L sofa in its bbox: main run along local x with its back at +y, return leg at local +x with its back
-    on the +x side; both legs `leg` deep; arms at the two free ends; the inner (front-left) corner stays free."""
+    on the +x side; both legs `leg` deep; arms at the two free ends; the inner (front-left) corner stays free.
+    main_back=False: the main run is a backless chaise (back rest only behind the corner block)."""
     w, d, h = f.w, f.d, f.h
     leg = min(leg, w, d)
     back, arm, seat_h = min(0.22, leg * 0.25), min(0.18, leg * 0.2), 0.42
@@ -1059,7 +1060,10 @@ def _sofa_l(f: ItemFrame, leg: float, fabric, chaise: bool = False) -> None:
     # Disjoint seat, back, and arm boxes (no coplanar overlapping faces in Cycles)
     f.box(-leg / 2, d / 2 - leg / 2, 0.0, w - leg, leg, seat_h, fabric)  # main-run seat (up to the corner block)
     f.box(w / 2 - leg / 2, 0.0, 0.0, leg, d, seat_h, fabric)  # return-leg seat incl. the corner block
-    f.box(-back / 2, d / 2 - back / 2, seat_h, w - back, back, h - seat_h, fabric)  # back rest along +y
+    if main_back:
+        f.box(-back / 2, d / 2 - back / 2, seat_h, w - back, back, h - seat_h, fabric)  # back rest along +y
+    else:  # only behind the corner block
+        f.box(w / 2 - leg / 2 - back / 2, d / 2 - back / 2, seat_h, leg - back, back, h - seat_h, fabric)
     f.box(w / 2 - back / 2, 0.0, seat_h, back, d, h - seat_h, fabric)  # back rest along +x
     arm_h = max(0.62 - seat_h, 0.05)
     if not chaise:
@@ -1127,8 +1131,20 @@ def build_item(it: dict, coll) -> None:
     elif t in ("bar_stool",):
         f.box(0, 0, 0.0, 0.06, 0.06, h - 0.05, dark)
         f.box(0, 0, h - 0.05, w, d, 0.05, wood, cyl=True)
+    elif t == "sofa_fat_joe":  # main run = backless chaise, return = backed run with one arm
+        _sofa_l(f, it.get("l_leg", 1000) * MM, fabric, chaise=True, main_back=False)
     elif t in ("sofa_l", "sofa_chaise_l") or it.get("l_leg"):
         _sofa_l(f, it.get("l_leg", 950) * MM, fabric, chaise=t == "sofa_chaise_l")
+    elif t == "armchair_luca":  # armless, channel-tufted: seat block + 3 back channels
+        f.box(0, -0.10, 0.0, w, d - 0.20, 0.42, fabric)
+        for k in range(3):
+            f.box(-w / 3 + k * w / 3, d / 2 - 0.12, 0.0, w / 3 - 0.01, 0.24, h, fabric)
+    elif t == "dining_table_organic":  # pebble top from the footprint, two pedestals, 3 + 3 + 2 chairs
+        top = prism(f"{it['id']}_top", it["polygon"], h - 0.04, h, f.coll, wood)
+        top["item_id"] = it["id"]
+        for sx in (-1, 1):
+            f.box(sx * w * 0.28, 0, 0.0, 0.16, 0.16, h - 0.04, wood, cyl=True)
+        _chairs(f, 3, True, item_mat("_chair", (0.30, 0.30, 0.32), roughness=0.7))
     elif t == "ottoman":
         f.box(0, 0, 0.0, w * 0.9, d * 0.9, 0.06, dark)  # recessed plinth on glides
         f.box(0, 0, 0.06, w, d, h - 0.06, fabric)

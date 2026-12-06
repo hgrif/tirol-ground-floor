@@ -41,6 +41,7 @@ class LibraryItem:
     counter: bool = False  # part of a counter run (worktop)
     soft: bool = False  # may stand inside another item's clearance zone (rug, coffee table, chairs, stool)
     l_leg: float | None = None  # L-shaped footprint: depth of both legs (main run at the back, return at local +x)
+    shape: str | None = None  # footprint outline inside the w x d box: None = rectangle, "organic" = pebble
     note: str = ""
 
 
@@ -306,3 +307,32 @@ _ITEMS_BENCH_CABINET = [
 # fmt: on
 _ITEMS.extend(_ITEMS_BENCH_CABINET)
 LIBRARY.update({it.key: it for it in _ITEMS_BENCH_CABINET})
+
+# --- appended: owner product picks (2026-12-06) -------------------------------------------------------------------
+# fmt: off
+_ITEMS_PICKS = [
+    _i("sofa_fat_joe", "Corner sofa Fat Joe, chaise left (tufted velvet)", "living", 1700, 3200, 670,
+       clearance={"front": 450}, l_leg=1000,
+       note="Owner pick 2026-12-06: Loods 5 'Hoekbank Fat Joe royal wood links' (art. 713825), brown/ochre velvet, "
+            "deep-tufted cushions; inspiration photo data/inspiratie/couch.jpg. Listed 320 x 170 x 67, seat 42, "
+            "arm 68.5 (loods5.nl); seat depth / chaise width not listed -> l_leg 1000 is an estimate. Modelled "
+            "in the sofa_l frame with w/d swapped: the main run (w 1700, back side at local +y) is the chaise "
+            "(no back rest, open free end) and the return (d 3200, back at local +x) is the backed run with one "
+            "arm at its free end. Seen from the front of the backed run the chaise is on the LEFT ('links'). "
+            "Not resizable (catalogue product)."),
+    _i("armchair_luca", "Armless lounge chair Luca (chenille, peach)", "living", 920, 1070, 740,
+       clearance={"front": 450},
+       note="Owner pick 2026-12-06: Bronx71 'Fauteuil Luca chenille peach' (livin24.com), photo "
+            "data/inspiratie/fauteuil-shed.webp. Listed W 92 x D 107 x H 74, seat height 42, seat depth 65, "
+            "back 38 high above the seat; armless, channel-tufted (3 vertical channels). Two side by side read "
+            "as a 2-seat couch."),
+    _i("dining_table_organic", "Organic-shaped dining table, 8 seats", "dining", 2400, 1100, 750,
+       clearance={"front": 750, "back": 750, "left": 600, "right": 600}, resizable=True, min_w=2200,
+       max_w=2800, shape="organic",
+       note="Owner 2026-12-06: organic (pebble / free-form) top seating 8 = 3 per long side + 1 at each end. "
+            "Footprint = the pebble outline inside the w x d box (tirol.design.shapes.organic_outline); chair "
+            "zones as the rectangular tables. Typical free-form 8-seaters are 240-260 x 105-120."),
+]
+# fmt: on
+_ITEMS.extend(_ITEMS_PICKS)
+LIBRARY.update({it.key: it for it in _ITEMS_PICKS})
