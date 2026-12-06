@@ -765,7 +765,7 @@
   },
   {
    "id": "R_kast",
-   "name": "Pantry alcove (insulated former shed, open to the kitchen)",
+   "name": "Sitting nook (insulated old shed, open to the kitchen)",
    "polygon": [
     [
      5200.0,
@@ -825,7 +825,7 @@
     ]
    ],
    "ceiling_height": 2130,
-   "zone": "kitchen"
+   "zone": "living"
   },
   {
    "id": "R_kitchen",
@@ -1980,12 +1980,12 @@
    "category": "kitchen",
    "polygon": [
     [
-     -2538.2,
-     9541.6
+     -2636.6,
+     10133.4
     ],
     [
-     -3149.8,
-     9440.0
+     -3248.2,
+     10031.8
     ],
     [
      -2756.6,
@@ -1997,30 +1997,30 @@
     ]
    ],
    "center": [
-    -2647.4,
-    8307.0
+    -2696.6,
+    8602.9
    ],
    "rotation_deg": 99.43,
-   "w": 2400.0,
+   "w": 3000.0,
    "d": 620,
    "z0": 0,
    "h": 2200,
    "features": {
     "freezer": [
-     -2499.9,
-     7419.2
-    ],
-    "oven": [
-     -2598.2,
-     8011.1
-    ],
-    "oven_compact": [
-     -2598.2,
-     8011.1
+     -2500.0,
+     7419.1
     ],
     "fridge": [
      -2696.6,
      8602.9
+    ],
+    "oven": [
+     -2794.9,
+     9194.8
+    ],
+    "oven_compact": [
+     -2794.9,
+     9194.8
     ]
    },
    "feature_offsets": [
@@ -2029,16 +2029,16 @@
      "offset": 300.0
     },
     {
+     "role": "fridge",
+     "offset": 1500.0
+    },
+    {
      "role": "oven",
-     "offset": 900.0
+     "offset": 2100.0
     },
     {
      "role": "oven_compact",
-     "offset": 900.0
-    },
-    {
-     "role": "fridge",
-     "offset": 1500.0
+     "offset": 2100.0
     }
    ]
   },
@@ -2535,37 +2535,72 @@
    "feature_offsets": []
   },
   {
-   "id": "K_shed_tall",
-   "type": "kitchen_run_tall",
-   "name": "Recessed tall cabinets (green): larder / pantry",
-   "category": "kitchen",
+   "id": "P_sofa",
+   "type": "sofa_2",
+   "name": "Sofa (sitting nook)",
+   "category": "living",
    "polygon": [
     [
-     5190.0,
-     8795.0
+     5140.0,
+     8863.5
     ],
     [
-     5810.0,
-     8795.0
+     6090.0,
+     8863.5
     ],
     [
-     5810.0,
-     10825.0
+     6090.0,
+     10763.5
     ],
     [
-     5190.0,
-     10825.0
+     5140.0,
+     10763.5
     ]
    ],
    "center": [
-    5500.0,
-    9810.0
+    5615.0,
+    9813.5
    ],
    "rotation_deg": 270.0,
-   "w": 2030.0,
-   "d": 620,
+   "w": 1900,
+   "d": 950,
    "z0": 0,
-   "h": 2120.0,
+   "h": 800,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "P_floor_lamp",
+   "type": "floor_lamp",
+   "name": "Floor lamp",
+   "category": "living",
+   "polygon": [
+    [
+     5650.0,
+     10820.0
+    ],
+    [
+     6050.0,
+     10820.0
+    ],
+    [
+     6050.0,
+     11220.0
+    ],
+    [
+     5650.0,
+     11220.0
+    ]
+   ],
+   "center": [
+    5850.0,
+    11020.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 400,
+   "d": 400,
+   "z0": 0,
+   "h": 1650,
    "features": {},
    "feature_offsets": []
   },
@@ -2576,24 +2611,24 @@
    "category": "storage",
    "polygon": [
     [
-     5190.0,
+     5140.0,
      10835.0
     ],
     [
-     5190.0,
+     5140.0,
      11435.0
     ],
     [
-     4440.0,
+     4390.0,
      11435.0
     ],
     [
-     4440.0,
+     4390.0,
      10835.0
     ]
    ],
    "center": [
-    4815.0,
+    4765.0,
     11135.0
    ],
    "rotation_deg": 0.0,
@@ -2713,7 +2748,7 @@
  ],
  "variant": {
   "name": "optie_1",
-  "title": "Owner sketch option I \u2014 island parallel to the 1985 rear wall, shed as pantry, living at the front",
+  "title": "Owner sketch option I \u2014 island parallel to the 1985 rear wall, shed as sitting nook, living at the front",
   "status": "owner_sketch",
   "camera": {
    "location": [
