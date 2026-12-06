@@ -135,10 +135,12 @@ class RoomModify(_Strict):
 
 class Feature(_Strict):
     """A point of use inside a resizable item (sink/hob/fridge in a kitchen run or island), measured as the
-    offset (mm) of its centre from the item's local left end (local -x edge)."""
+    offset (mm) of its centre from the item's local left end (local -x edge). ``depth`` (mm, default 0) moves it
+    from the item's centre line towards its front, e.g. a hob on the 600 deep cook side of a 1200 deep island = 300."""
 
     role: Literal["sink", "hob", "fridge", "freezer", "oven", "oven_compact", "dishwasher", "tap"]
     offset: float
+    depth: float = 0
 
 
 class ItemSpec(_Strict):

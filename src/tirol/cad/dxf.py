@@ -341,17 +341,17 @@ def _draw_item(msp, it: PlacedItem) -> None:
     if key in ("kitchen_run", "kitchen_island", "kitchen_peninsula", "sink_unit", "hob_unit", "dishwasher"):
         # Worktop inner edge + feature symbols
         for feat in it.spec.features:
-            fx = feat.offset - hw
+            fx, fy = feat.offset - hw, -feat.depth
             if feat.role == "sink":
-                rect(fx - 260, -210, fx + 260, 210)
-                msp.add_circle(wp(fx, 0), radius=35, dxfattribs={"layer": "A-FURN"})
+                rect(fx - 260, fy - 210, fx + 260, fy + 210)
+                msp.add_circle(wp(fx, fy), radius=35, dxfattribs={"layer": "A-FURN"})
             elif feat.role == "hob":
-                rect(fx - 300, -240, fx + 300, 240)
+                rect(fx - 300, fy - 240, fx + 300, fy + 240)
                 for bx, by in [(-130, -100), (130, -100), (-130, 100), (130, 100)]:
-                    msp.add_circle(wp(fx + bx, by), radius=70, dxfattribs={"layer": "A-FURN"})
+                    msp.add_circle(wp(fx + bx, fy + by), radius=70, dxfattribs={"layer": "A-FURN"})
             elif feat.role == "dishwasher":
-                msp.add_line(wp(fx - 260, -240), wp(fx + 260, 240), dxfattribs={"layer": "A-FURN"})
-                msp.add_line(wp(fx - 260, 240), wp(fx + 260, -240), dxfattribs={"layer": "A-FURN"})
+                msp.add_line(wp(fx - 260, fy - 240), wp(fx + 260, fy + 240), dxfattribs={"layer": "A-FURN"})
+                msp.add_line(wp(fx - 260, fy + 240), wp(fx + 260, fy - 240), dxfattribs={"layer": "A-FURN"})
         if key == "sink_unit" and not it.spec.features:
             rect(-260, -210, 260, 210)
             msp.add_circle(wp(0, 0), radius=35, dxfattribs={"layer": "A-FURN"})
