@@ -36,7 +36,8 @@
   "Owner 2026-12-04 (sketch pad 'Cabinets seem to be taller than the wall'): the cut-away height in bird's-eye/angle renders was raised to 2.25 m (Blender builder, all variants). Subsequently, dining cabinets S_cab_1..3 were raised to full 2350 mm ceiling height (custom/scribed joinery under the 2350 mm extension ceiling).",
   "Shed cabinet height (owner 2026-12-04): both shed cabinets (K_shed_tall, S_shed_cab_rear) extend to full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery under the 2120 shed ceiling, accepting the < 50 mm ceiling-margin warning). The 230 mm vertical step between the 2350 extension ceiling and 2120 shed ceiling along x 5200 / y 10820 naturally houses/boxes in the overhead steel beam above the cabinet fronts (exact beam depth to confirm with the structural engineer). (2026-12-06: only S_shed_cab_rear remains; K_shed_tall replaced by the couch. The beams are now two intersecting beams along x 5200 and y 10835 on end pillars, still boxed in by the same ceiling step.)",
   "Front low cabinet (owner 2026-12-04, options II and III): L_bench is a built-in low bench cabinet with drawers (library item bench_cabinet, 2540 x 500 x 450) you can sit on, x 20-2560 between the end wall and the WC wall (the sketch's outline past x 2573 is read as intent: the WC wall stops it). The play zone (L_play_mat, 2200 x 1150) fills the free floor between the cabinet and the chaise foot (y 510-1700); the living rug moved 350 towards the garden. No radiators (underfloor heating), so nothing under the window clashes.",
-  "Site measurements 2026-12-04 (M52, M69-M72): end-wall face x -371 -> -380 and the old shed X_kast shifted (east x 6280 -> 6240, back y 11657 -> 11647, rear-leg west x 4260 -> 4200); shed lining/room coordinates in this variant shifted with it (lining inner faces x 6090, y 11497, x 4350). Older coordinates quoted in the text above are pre-measurement. M29 (2026-12-04): 1985 rear wall 265 thick, so the dining strip's rear wall and the whole shed (walls, lining, pillar, cabinets) moved +15 mm in y."
+  "Site measurements 2026-12-04 (M52, M69-M72): end-wall face x -371 -> -380 and the old shed X_kast shifted (east x 6280 -> 6240, back y 11657 -> 11647, rear-leg west x 4260 -> 4200); shed lining/room coordinates in this variant shifted with it (lining inner faces x 6090, y 11497, x 4350). Older coordinates quoted in the text above are pre-measurement. M29 (2026-12-04): 1985 rear wall 265 thick, so the dining strip's rear wall and the whole shed (walls, lining, pillar, cabinets) moved +15 mm in y.",
+  "Furniture picks 2026-12-06 (owner, same as optie_1/optie_3): living sofa = Loods 5 Fat Joe corner sofa (chaise left), shed nook = two Bronx71 Luca lounge chairs in peach, dining = organic table for 8. Fat Joe seat depth (l_leg 1000) is an estimate."
  ],
  "structural_notes": [
   "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230 and lintels unchanged): no structural work there.",
@@ -628,12 +629,13 @@
   },
   {
    "id": "D_table",
-   "type": "dining_table_6",
+   "type": "dining_table_organic",
    "x": -1850.0,
    "y": 11600.0,
    "rotation": 99.43,
-   "w": 2200,
-   "note": "8 seats (3 per long side + 1 at each end), long axis parallel to X_slant; moved ~700 towards the street and ~500 towards the party wall to sit more centrally in the dining bay (owner)."
+   "w": 2400,
+   "note": "Owner 2026-12-06 (product pick, as optie_1/optie_3): Organic (pebble-shaped) dining table for 8 (library dining_table_organic, 2400 x 1100: 3 per long side + 1 at each end), long axis parallel to X_slant (rotation 99.43), same centre. Previous: 8 seats (3 per long side + 1 at each end), long axis parallel to X_slant; moved ~700 towards the street and ~500 towards the party wall to sit more centrally in the dining bay (owner).",
+   "d": 1100
   },
   {
    "id": "L_tv",
@@ -719,24 +721,22 @@
   },
   {
    "id": "L_sofa",
-   "type": "sofa_chaise_l",
+   "type": "sofa_fat_joe",
    "x": 860.0,
-   "y": 3000.0,
-   "rotation": 90,
-   "w": 2600.0,
-   "d": 1700.0,
-   "color": "#DAD3C8",
-   "note": "Owner 2026-12-04: wall side = chaise longue (open end towards the window), low relaxed back (~700), fabric close to the wall colour. Garden-end back unchanged (y 4300); the chaise stops at y 1700 -> 1.24 m free floor to the window bench (was 0.84). 2026-12-04 owner ('the L side should be not so long, you can't really walk past it'): return shortened 2000 -> 1700 (corner + one seat), so the walk past its free end is ~1.3 m."
+   "y": 3300.0,
+   "rotation": 180,
+   "color": "#8A5A1C",
+   "note": "Owner 2026-12-06 (product pick, as optie_1/optie_3): Loods 5 'Fat Joe' corner sofa, chaise left (library sofa_fat_joe, 3200 x 1700 x 670, ochre/brown tufted velvet, photo data/inspiratie/couch.jpg). Rotation 180: backed run (3200) against W_left, x 10..1010, y 1700..4900, facing the TV wall; the chaise (1700 x 1000, no back rest) at the window end, x 10..1710, y 1700..2700, so the 1.24 m to the window bench is kept. The run reaches y 4900 (was 4300); the 1700 projection moved from the garden end to the window end, so the walk past the garden end is free from x 1010. Replaces the sofa_chaise_l. Previous: Owner 2026-12-04: wall side = chaise longue (open end towards the window), low relaxed back (~700), fabric close to the wall colour. Garden-end back unchanged (y 4300); the chaise stops at y 1700 -> 1.24 m free floor to the window bench (was 0.84). 2026-12-04 owner ('the L side should be not so long, you can't really walk past it'): return shortened 2000 -> 1700 (corner + one seat), so the walk past its free end is ~1.3 m."
   },
   {
    "id": "L_rug",
    "type": "rug",
-   "x": 1450.0,
-   "y": 2500.0,
+   "x": 1900.0,
+   "y": 3500.0,
    "rotation": 0,
    "w": 2000,
    "d": 1600,
-   "note": "Living rug (2000 x 1600) under the chaise front, moved garden-wards (y 1700-3300) to leave the window zone for the play mat."
+   "note": "Living rug (2000 x 1600) under the chaise front, moved garden-wards (y 1700-3300) to leave the window zone for the play mat. 2026-12-06: moved to (1900, 3500), in front of the Fat Joe's backed run, clear of its chaise."
   },
   {
    "id": "L_art_1",
@@ -768,13 +768,24 @@
    "note": "Owner 2026-12-04: hanging plant from the end wall (bracket at ~2.15 m, pot ~250 off the wall) at the window end of the chaise, instead of the tall cabinet: vertical accent that breaks the low sofa / bench line. Bracket needs a plug fixing in the end wall. 2026-12-04: hangs above the play zone - keep the pot above ~1.6 m or move it if the trailing foliage is in reach of the kids."
   },
   {
-   "id": "P_sofa",
-   "type": "sofa_2",
-   "x": 5605.0,
-   "y": 9813.0,
+   "id": "P_chair_s",
+   "type": "armchair_luca",
+   "label": "Luca lounge chair (nook)",
+   "x": 5545.0,
+   "y": 9325.0,
    "rotation": 270,
-   "label": "Couch (sitting nook)",
-   "note": "Sitting nook in the old shed (owner 2026-12-03: 'turn the walk-in pantry into a place where we can sit'; decision 2026-12-06): 2.5-seat sofa (1900 x 950) in the main leg, back 10 mm off the east insulation lining (x 6090), facing west towards the kitchen/dining; x 5130-6080, y 8863-10763: 71 mm to the south lining (y 8792) and 72 mm to the y 10835 line (2026-12-06: the corner pillar is gone, the corner behind the couch's north arm is open floor up to the back lining y 11512; the couch stays - the 890 x 677 corner is too shallow for an armchair, it takes the reading lamp). The lined leg is only 890 clear, so the front 70 mm of the seat projects past the house-wall line x 5200 into the dining strip (the beam bulkhead is well above the 800 back). Replaces the green recessed tall run K_shed_tall."
+   "color": "#E6B08C",
+   "note": "Owner 2026-12-06 (product pick, as optie_1/optie_3): Bronx71 'Luca' armless chenille lounge chair in peach (library armchair_luca, 920 x 1070 x 740, photo data/inspiratie/fauteuil-shed.webp). Two side by side form the nook couch (armless, read as one 2-seater): back 10 mm off the east lining (x 6080), x 5010..6080, y 8865..9785. 1070 deep vs 890 clear: projects 190 mm past the house-wall line x 5200. Replaces P_sofa (sofa_2). Previous: Sitting nook in the old shed (owner 2026-12-03: 'turn the walk-in pantry into a place where we can sit'; decision 2026-12-06): 2.5-seat sofa (1900 x 950) in the main leg, back 10 mm off the east insulation lining (x 6090), facing west towards the kitchen/dining; x 5130-6080, y 8863-10763: 71 mm to the south lining (y 8792) and 72 mm to the y 10835 line (2026-12-06: the corner pillar is gone, the corner behind the couch's north arm is open floor up to the back lining y 11512; the couch stays - the 890 x 677 corner is too shallow for an armchair, it takes the reading lamp). The lined leg is only 890 clear, so the front 70 mm of the seat projects past the house-wall line x 5200 into the dining strip (the beam bulkhead is well above the 800 back). Replaces the green recessed tall run K_shed_tall."
+  },
+  {
+   "id": "P_chair_n",
+   "type": "armchair_luca",
+   "label": "Luca lounge chair (nook)",
+   "x": 5545.0,
+   "y": 10245.0,
+   "rotation": 270,
+   "color": "#E6B08C",
+   "note": "Owner 2026-12-06 (product pick, as optie_1/optie_3): Second Luca chair of the pair: x 5010..6080, y 9785..10705; its front corner (x 5010..5130) touches the front zone of the larder cabinet S_shed_cab_rear (flagged as a warning, accepted)."
   },
   {
    "id": "P_lamp",

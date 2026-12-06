@@ -1,6 +1,6 @@
 # check-variant optie_2: OK
 
-**0 errors, 13 warnings, 22 info**
+**0 errors, 14 warnings, 22 info**
 
 ## Geometry validity
 
@@ -14,6 +14,10 @@
 - **warning**: S_shed_cab_rear (wardrobe) top at 2120 mm is built to the 2130 mm ceiling of R_pantry_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_shed_cab_rear, R_pantry_o2`
 - **info**: K_island (kitchen_island) is built around W_rear_orig on purpose (0.167 m2 of wall inside it) `K_island, W_rear_orig`
 - **info**: S_cab_1 (wardrobe) is built around X_slant on purpose (0.030 m2 of wall inside it) `S_cab_1, X_slant`
+
+## Clearance zones
+
+- **warning**: S_shed_cab_rear (wardrobe): front clearance (900 mm) 13% blocked by P_chair_n `S_shed_cab_rear, P_chair_n`
 
 ## Walkway widths
 
@@ -67,7 +71,7 @@
 ## Metrics
 
 - Room area: 89.7 m2 (dining 33.0, hall 7.0, kitchen 19.8, living 15.1, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
-- Counts: items 25, walls_removed 4, walls_added 7, openings_removed 3, openings_added 2, openings_modified 1, rooms_removed 3, rooms_added 4
+- Counts: items 26, walls_removed 4, walls_added 7, openings_removed 3, openings_added 2, openings_modified 1, rooms_removed 3, rooms_added 4
 - Counter length: 5220 mm
 - Work triangle: sink-hob 2120 mm, hob-fridge 2762 mm, fridge-sink 1800 mm, sum 6682 mm
 
