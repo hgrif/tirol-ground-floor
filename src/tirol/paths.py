@@ -7,7 +7,7 @@
         report.md               design checks (variants only)
         plan/                   2D, printable: plan.png, compare.png, plan.dxf, cad_plan.{pdf,png}, freecad_plan.svg
         model/                  3D files to open elsewhere: model.blend/.glb, model.FCStd/.step/.ifc, freecad_iso.svg
-        pascal/                 scene.json for the Pascal Editor (Load Build), gitignored
+        pascal/                 scene.json for the Pascal Editor; pushed.json, edited/ (--open/--pull), gitignored
         views/<style>/          rendered pictures; <style> = "neutral" (unstyled) or a model/styles/ profile
           top_ortho.png, birdseye.png, overview.png, eye/<camera>.png, angles/<view>.png, mood/<camera>*.png
         _work/                  intermediates (gitignored): passes/<style>/<camera>/{clay,depth,edges}.png, prompt.txt
@@ -88,6 +88,16 @@ class PlanOutputs:
     @property
     def pascal_scene(self) -> Path:
         return self.pascal_dir / "scene.json"
+
+    @property
+    def pascal_push_state(self) -> Path:
+        """Id + version of the scene last sent to the local editor (`tirol pascal --open`)."""
+        return self.pascal_dir / "pushed.json"
+
+    @property
+    def pascal_edited_dir(self) -> Path:
+        """Graphs saved from the local editor before an overwrite, or with `--pull`."""
+        return self.pascal_dir / "edited"
 
     # pictures
     @property
