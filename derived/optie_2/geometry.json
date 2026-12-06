@@ -2106,84 +2106,22 @@
     {
      "start": 0.0,
      "end": 1780.0,
-     "depth": 600.0
+     "depth": 600.0,
+     "offset": 0
+    },
+    {
+     "start": 1780.0,
+     "end": 2045.0,
+     "depth": 440.0,
+     "offset": 160.0
     },
     {
      "start": 2045.0,
      "end": 3200.0,
-     "depth": 300.0
+     "depth": 600.0,
+     "offset": 0
     }
    ]
-  },
-  {
-   "id": "K_stool_1",
-   "type": "bar_stool",
-   "name": "Bar stool",
-   "category": "dining",
-   "polygon": [
-    [
-     1710.0,
-     8800.0
-    ],
-    [
-     2110.0,
-     8800.0
-    ],
-    [
-     2110.0,
-     9200.0
-    ],
-    [
-     1710.0,
-     9200.0
-    ]
-   ],
-   "center": [
-    1910.0,
-    9000.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 400,
-   "d": 400,
-   "z0": 0,
-   "h": 750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "K_stool_2",
-   "type": "bar_stool",
-   "name": "Bar stool",
-   "category": "dining",
-   "polygon": [
-    [
-     1710.0,
-     9350.0
-    ],
-    [
-     2110.0,
-     9350.0
-    ],
-    [
-     2110.0,
-     9750.0
-    ],
-    [
-     1710.0,
-     9750.0
-    ]
-   ],
-   "center": [
-    1910.0,
-    9550.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 400,
-   "d": 400,
-   "z0": 0,
-   "h": 750,
-   "features": {},
-   "feature_offsets": []
   },
   {
    "id": "S_cab_1",

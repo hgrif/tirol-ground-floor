@@ -774,7 +774,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         plinth, top = 0.10, 0.04
         front_mat = accent_mat or mats["kitchen_island_fronts"]
         backs = it["back_cabinets"]
-        back_d = max(float(b["depth"]) for b in backs) * MM
+        back_d = max(float(b["depth"]) + float(b.get("offset", 0)) for b in backs) * MM
         front_d = max(0.30, d - back_d)
         carc_h = h - plinth - top
         fy = -d / 2 + front_d / 2
@@ -786,16 +786,17 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         for b in backs:
             x0, x1 = float(b["start"]) * MM, float(b["end"]) * MM
             bd = float(b["depth"]) * MM
+            bo = float(b.get("offset", 0)) * MM
             bw = x1 - x0
             if bw <= 0.05 or bd <= 0.05:
                 continue
             lx = -w / 2 + (x0 + x1) / 2
-            by = y_back0 + bd / 2
+            by = y_back0 + bo + bd / 2
             f.box(lx, by - 0.04, 0.0, bw - 0.02, bd - 0.08, plinth, mats["metal_hardware"])
             f.box(lx, by, plinth, bw - 0.004, bd, carc_h, front_mat, bevel=0.006)
             n_mod = max(1, round(bw / 0.60))
             for k in range(1, n_mod):  # door seams on the back face
-                f.box(lx - bw / 2 + bw * k / n_mod, y_back0 + bd + 0.001, plinth, 0.005, 0.008, carc_h,
+                f.box(lx - bw / 2 + bw * k / n_mod, y_back0 + bo + bd + 0.001, plinth, 0.005, 0.008, carc_h,
                       mats["metal_hardware"])  # fmt: skip
         f.box(0, 0, h - top, w, d, top, mats["kitchen_island_worktop"], bevel=0.008)
         _add_kitchen_features(f, mats, h)

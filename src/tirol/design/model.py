@@ -146,12 +146,14 @@ class Feature(_Strict):
 class BackCabinet(_Strict):
     """Base cupboards on the BACK side (local +y) of a freestanding counter (island/peninsula), back to back with the
     front (cook-side) units. ``start``/``end`` = mm from the item's local left end (as feature offsets); ``depth`` =
-    carcass depth (mm) measured from the front units' back face. Worktop beyond it is open overhang (knee space).
-    Stretches not covered (e.g. at an enclosed pier) get no back units."""
+    carcass depth (mm) measured from the front units' back face; ``offset`` = gap (mm) between the front units' back
+    face and this unit (e.g. where an enclosed pier sits behind the front row), so its back face is at
+    ``offset + depth``. Worktop beyond that is open overhang (knee space). Stretches not covered get no back units."""
 
     start: float
     end: float
     depth: float = 600
+    offset: float = 0
 
 
 class ItemSpec(_Strict):

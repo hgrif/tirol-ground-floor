@@ -251,6 +251,24 @@ def test_cabinet_runs_respect_pascal_limits_and_cover_the_item(exported):
             assert b["rotation"] == pytest.approx(yaw(it.spec.rotation + 180))
 
 
+def test_island_back_units_wrap_the_pier_flush_at_the_island_edge(exported):
+    """optie_2 island: every back stretch (incl. the shallow 440 unit wrapping the pier, offset 160) has its back
+    face at the island's end-wall edge (x 2160) and no knee overhang."""
+    _, _, items, scene = exported
+    isl = next((i for i in items if i.id == "K_island" and i.spec.back_cabinets), None)
+    if isl is None:
+        pytest.skip("no two-sided island in this variant")
+    assert any(b.offset > 0 for b in isl.spec.back_cabinets)
+    backs = [n for n in scene["nodes"].values() if n["type"] == "cabinet" and n["metadata"].get("tirol_id") == "K_island"
+             and n["metadata"].get("back_mm")]  # fmt: skip
+    assert len(backs) == len(isl.spec.back_cabinets)
+    for n in backs:
+        cx, _ = to_plan([n["position"][0], n["position"][2]])
+        assert n["countertopBackOverhang"] == pytest.approx(0)
+        assert cx - n["depth"] * 1000 / 2 == pytest.approx(isl.spec.x - isl.spec.d / 2, abs=1)
+        assert n["metadata"]["back_mm"]["offset"] + n["metadata"]["back_mm"]["depth"] <= 600
+
+
 @pytest.mark.parametrize(
     ("width", "features", "tier"),
     [
