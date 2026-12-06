@@ -833,7 +833,7 @@
   },
   {
    "id": "R_pantry_o2",
-   "name": "Recessed cabinet wall (insulated old shed)",
+   "name": "Sitting nook (old shed)",
    "polygon": [
     [
      5200.0,
@@ -1939,30 +1939,30 @@
    "z0": 0,
    "h": 2200,
    "features": {
-    "fridge": [
+    "oven": [
      4880.0,
      6070.0
     ],
-    "oven": [
-     4880.0,
-     5470.0
-    ],
     "oven_compact": [
+     4880.0,
+     6070.0
+    ],
+    "fridge": [
      4880.0,
      5470.0
     ]
    },
    "feature_offsets": [
     {
-     "role": "fridge",
+     "role": "oven",
      "offset": 300.0
     },
     {
-     "role": "oven",
-     "offset": 900.0
+     "role": "oven_compact",
+     "offset": 300.0
     },
     {
-     "role": "oven_compact",
+     "role": "fridge",
      "offset": 900.0
     }
    ]
@@ -2002,21 +2002,21 @@
    "features": {
     "sink": [
      4880.0,
-     7670.0
+     7270.0
     ],
     "dishwasher": [
      4880.0,
-     7070.0
+     7870.0
     ]
    },
    "feature_offsets": [
     {
      "role": "sink",
-     "offset": 720.0
+     "offset": 1120.0
     },
     {
      "role": "dishwasher",
-     "offset": 1320.0
+     "offset": 520.0
     }
    ]
   },
@@ -2090,13 +2090,13 @@
    "features": {
     "hob": [
      2860.0,
-     7720.0
+     7240.0
     ]
    },
    "feature_offsets": [
     {
      "role": "hob",
-     "offset": 1100.0
+     "offset": 620.0
     }
    ]
   },
@@ -2814,84 +2814,119 @@
    "feature_offsets": []
   },
   {
-   "id": "K_shed_tall",
-   "type": "kitchen_run_tall",
-   "name": "Recessed tall cabinets (green)",
-   "category": "kitchen",
+   "id": "P_sofa",
+   "type": "sofa_2",
+   "name": "Couch (sitting nook)",
+   "category": "living",
    "polygon": [
     [
-     5190.0,
-     8795.0
+     5130.0,
+     8863.0
     ],
     [
-     5810.0,
-     8795.0
+     6080.0,
+     8863.0
     ],
     [
-     5810.0,
-     10825.0
+     6080.0,
+     10763.0
     ],
     [
-     5190.0,
-     10825.0
+     5130.0,
+     10763.0
     ]
    ],
    "center": [
-    5500.0,
-    9810.0
+    5605.0,
+    9813.0
    ],
    "rotation_deg": 270.0,
-   "w": 2030.0,
-   "d": 620,
+   "w": 1900,
+   "d": 950,
+   "z0": 0,
+   "h": 800,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "P_lamp",
+   "type": "floor_lamp",
+   "name": "Floor lamp",
+   "category": "living",
+   "polygon": [
+    [
+     5680.0,
+     10773.0
+    ],
+    [
+     6080.0,
+     10773.0
+    ],
+    [
+     6080.0,
+     11173.0
+    ],
+    [
+     5680.0,
+     11173.0
+    ]
+   ],
+   "center": [
+    5880.0,
+    10973.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 400,
+   "d": 400,
+   "z0": 0,
+   "h": 1650,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "S_shed_cab_rear",
+   "type": "kitchen_run_tall",
+   "name": "Freezer column (blue, recessed)",
+   "category": "kitchen",
+   "polygon": [
+    [
+     5120.0,
+     10835.0
+    ],
+    [
+     5120.0,
+     11435.0
+    ],
+    [
+     4420.0,
+     11435.0
+    ],
+    [
+     4420.0,
+     10835.0
+    ]
+   ],
+   "center": [
+    4770.0,
+    11135.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 700.0,
+   "d": 600.0,
    "z0": 0,
    "h": 2120.0,
    "features": {
     "freezer": [
-     5500.0,
-     9095.0
+     4720.0,
+     11135.0
     ]
    },
    "feature_offsets": [
     {
      "role": "freezer",
-     "offset": 1730.0
+     "offset": 300.0
     }
    ]
-  },
-  {
-   "id": "S_shed_cab_rear",
-   "type": "wardrobe",
-   "name": "Recessed cabinet (blue)",
-   "category": "storage",
-   "polygon": [
-    [
-     5190.0,
-     10835.0
-    ],
-    [
-     5190.0,
-     11435.0
-    ],
-    [
-     4420.0,
-     11435.0
-    ],
-    [
-     4420.0,
-     10835.0
-    ]
-   ],
-   "center": [
-    4805.0,
-    11135.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 770.0,
-   "d": 600.0,
-   "z0": 0,
-   "h": 2120.0,
-   "features": {},
-   "feature_offsets": []
   }
  ],
  "levels": {
@@ -3002,7 +3037,7 @@
  ],
  "variant": {
   "name": "optie_2",
-  "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run, insulated shed with recessed cabinets, extended hall, low chaise sofa facing a wall-mounted TV, kids play zone at the window",
+  "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run, insulated shed as a sitting nook, extended hall, low chaise sofa facing a wall-mounted TV, kids play zone at the window",
   "status": "owner_sketch",
   "camera": {
    "location": [
