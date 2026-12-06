@@ -69,7 +69,7 @@
   },
   "Feature": {
    "additionalProperties": false,
-   "description": "A point of use inside a resizable item (sink/hob/fridge in a kitchen run or island), measured as the\noffset (mm) of its centre from the item's local left end (local -x edge).",
+   "description": "A point of use inside a resizable item (sink/hob/fridge in a kitchen run or island), measured as the\noffset (mm) of its centre from the item's local left end (local -x edge). ``depth`` (mm, default 0) moves it\nfrom the item's centre line towards its front, e.g. a hob on the 600 deep cook side of a 1200 deep island = 300.",
    "properties": {
     "role": {
      "enum": [
@@ -87,6 +87,11 @@
     },
     "offset": {
      "title": "Offset",
+     "type": "number"
+    },
+    "depth": {
+     "default": 0,
+     "title": "Depth",
      "type": "number"
     }
    },

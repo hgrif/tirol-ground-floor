@@ -59,7 +59,7 @@ class PlacedItem:
 
     def feature_points(self) -> dict[str, tuple[float, float]]:
         """World position of each role (sink/hob/fridge/...): features of a run, or the item itself."""
-        pts = {f.role: self.local_to_world(f.offset - self.w / 2, 0) for f in self.spec.features}
+        pts = {f.role: self.local_to_world(f.offset - self.w / 2, -f.depth) for f in self.spec.features}
         if self.lib.role and self.lib.role not in pts:
             pts[self.lib.role] = (self.spec.x, self.spec.y)
         return pts
@@ -195,7 +195,10 @@ def items_geometry(items: list[PlacedItem]) -> list[dict]:
             "z0": it.z0,
             "h": it.h,
             "features": {k: [round(x, 1), round(y, 1)] for k, (x, y) in it.feature_points().items()},
-            "feature_offsets": [{"role": f.role, "offset": f.offset} for f in it.spec.features],
+            "feature_offsets": [
+                {"role": f.role, "offset": f.offset, **({"depth": f.depth} if f.depth else {})}
+                for f in it.spec.features
+            ],
             **({"style_tag": it.spec.style_tag} if it.spec.style_tag else {}),
             **({"color": it.spec.color} if it.spec.color else {}),
             **({"l_leg": min(it.lib.l_leg, it.w, it.d)} if it.lib.l_leg else {}),

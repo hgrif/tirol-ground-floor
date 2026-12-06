@@ -260,3 +260,14 @@ def test_kitchen_programme():
     low = [*full[:2], dict(full[2], features=[f for f in full[2]["features"] if f["role"] != "freezer"])]
     low[0] = dict(low[0], features=[*low[0]["features"], {"role": "freezer", "offset": 1700}])
     assert has(run(items=low), "kitchen", "warning", "run", text="not in a tall unit")
+
+
+def test_feature_depth_moves_point_towards_front():
+    """A hob on the cook side of a deep island sits `depth` mm in front of the island's centre line."""
+    items = [dict(KITCHEN[1], d=1200, features=[{"role": "hob", "offset": 1000, "depth": 300}])]
+    island = next(it for it in apply_variant(Variant.model_validate(
+        {"name": "t", "title": "test", "status": "draft", "items_remove": BASE_ITEMS, "items": items})).items
+        if it.id == "island")  # fmt: skip
+    hx, hy = island.feature_points()["hob"]
+    # rotation 90: the front faces +x
+    assert abs(hx - 3160) < 1e-6 and abs(hy - 9700) < 1e-6
