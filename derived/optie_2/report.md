@@ -1,6 +1,6 @@
 # check-variant optie_2: OK
 
-**0 errors, 12 warnings, 23 info**
+**0 errors, 13 warnings, 22 info**
 
 ## Geometry validity
 
@@ -30,8 +30,8 @@
 
 ## Kitchen
 
+- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 2120, hob-fridge 2762, fridge-sink 1800, sum 6682 mm `K_run_sink, K_island, K_tall`
 - **info**: kitchen programme complete: sink K_run_sink, hob K_island, dishwasher K_run_sink, fridge K_tall, freezer K_tall, oven K_island, oven_compact K_island
-- **info**: work triangle OK: sink-hob 2020, hob-fridge 2686, fridge-sink 1800, sum 6506 mm `K_run_sink, K_island, K_tall`
 - **info**: K_island <-> K_run_sink: 1210 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_run_sink`
 
 ## Sanitary
@@ -69,7 +69,7 @@
 - Room area: 89.7 m2 (dining 33.0, hall 7.0, kitchen 19.8, living 15.1, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
 - Counts: items 25, walls_removed 4, walls_added 7, openings_removed 3, openings_added 2, openings_modified 1, rooms_removed 3, rooms_added 4
 - Counter length: 5220 mm
-- Work triangle: sink-hob 2020 mm, hob-fridge 2686 mm, fridge-sink 1800 mm, sum 6506 mm
+- Work triangle: sink-hob 2120 mm, hob-fridge 2762 mm, fridge-sink 1800 mm, sum 6682 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
