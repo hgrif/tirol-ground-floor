@@ -400,6 +400,12 @@ def build_style_palette(style: dict) -> dict[str, bpy.types.Material]:
     out["garden_green"] = build_pbr_material(
         "style_garden_green", {"color": "#5C7847", "secondary_color": "#476035", "pattern": "boucle", "roughness": 0.9}
     )
+    out["neighbour_brick"] = build_pbr_material(
+        "style_neighbour_brick",
+        {"color": "#9C5A45", "secondary_color": "#84483A", "pattern": "boucle", "roughness": 0.88},
+    )
+    out["neighbour_roof"] = build_pbr_material("style_neighbour_roof", {"color": "#2B2B2D", "roughness": 0.92})
+    out["neighbour_door"] = build_pbr_material("style_neighbour_door", {"color": "#4A3626", "roughness": 0.7})
     out["art"] = art_canvas(
         "style_art",
         mats_spec.get("accent_primary", defaults["accent_primary"])["color"],

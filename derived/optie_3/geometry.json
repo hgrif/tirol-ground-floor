@@ -2321,6 +2321,41 @@
    14550.2
   ]
  ],
+ "neighbours": [
+  {
+   "id": "N106_shed",
+   "owner": "Tirol 106",
+   "kind": "garden_shed",
+   "polygon": [
+    [
+     4260,
+     11807
+    ],
+    [
+     6280,
+     11807
+    ],
+    [
+     6280,
+     14807
+    ],
+    [
+     4260,
+     14807
+    ]
+   ],
+   "top_level": 2400,
+   "wall_thickness": 100,
+   "confidence": "extension_drawing",
+   "door": {
+    "wall_side": "rear (garden)",
+    "x_range": [
+     5300,
+     6200
+    ]
+   }
+  }
+ ],
  "items": [
   {
    "id": "I_wc_fontein",
