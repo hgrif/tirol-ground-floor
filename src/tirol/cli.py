@@ -8,7 +8,7 @@ Variants:      variants                      list model/variants/*.json
                check-variant <name>          apply + validate + design checks -> report (exit 1 on errors)
                render-variant <name>         check + geometry.json + plan/{plan.png,plan.dxf} (derived/<name>/)
                variant-all                   render-variant for every variant
-               variant-schema                write model/variants/variant.schema.json
+               variant-schema                write model/variants/variant.schema.json + model/parts/part.schema.json
 Styles:        styles                        list model/styles/*.json
                style-palette <dir> [--name N] extract Lab pixel palette + moodboard PNG from inspiration images
                style-validate <name>         validate a style profile + check any referenced GLB assets
@@ -19,6 +19,12 @@ Styles:        styles                        list model/styles/*.json
 Sweet Home 3D: sh3d [<variant> ...] [--all]     .sh3d to edit in Sweet Home 3D (derived/<name>/model/<name>.sh3d;
                                              no names = base plan, --all = base + every variant)
 Pascal:        pascal [<variant> ...] [--all] [--style=S] [--open|--pull] Pascal Editor scene (derived/<name>/pascal/); --open = into the local editor
+               pascal --mix <variant> --<slot> <part> ... [--open]   push a mix-and-match variant
+Parts (mix):   parts [<slot>]                slots, parts and which variants use them (model/parts/)
+               mix <variant> --<slot> <part> ... [--save <name>]   throwaway _mix_ variant: checks + 2D plan
+               compare-slot <slot> --on <variant>   every part of a slot side by side (derived/_compare/)
+Edit ops:      op <command> <variant> ...    edit a variant / its parts and re-run the checks (`tirol op help`)
+               fit <op command ...>          fits / does not fit / insufficient evidence for an op, without writing
 CAD & All:     cad [options]                 LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM (.FCStd/.step/.ifc/SVG) in parallel
                render-all [options]          Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
 CI:            check-derived                 verify derived/ geometry, reports, and variant schema are in sync
@@ -135,8 +141,22 @@ def main() -> None:
     if cmd == "pascal":
         from tirol.pascal import main as pascal_main
 
-        pascal_main(args[1:])
+        rest = args[1:]
+        if "--mix" in rest:
+            from tirol.mix import pascal_mix_args
+
+            rest = pascal_mix_args(rest)
+        pascal_main(rest)
         return
+    if cmd in ("parts", "mix", "compare-slot"):
+        from tirol.mix import main as mix_main
+
+        mix_main(cmd, args[1:])
+        return
+    if cmd in ("op", "fit"):
+        from tirol.design.ops import main as ops_main
+
+        raise SystemExit(ops_main(cmd, args[1:]))
     if cmd == "mood":
         from tirol.style.gemini import main as mood_main
 
@@ -177,11 +197,14 @@ def main() -> None:
         print("\n".join(f"{n}: {'OK' if ok else 'ERRORS'}" for n, ok in results.items()))
         raise SystemExit(0 if all(results.values()) else 1)
     elif cmd == "variant-schema":
-        from tirol.design.model import json_schema
+        from tirol.design.model import json_schema, part_json_schema
+        from tirol.design.parts import PARTS_DIR
 
         p = VARIANTS_DIR / "variant.schema.json"
         p.write_text(json.dumps(json_schema(), indent=1) + "\n")
-        print(f"wrote {p.relative_to(ROOT)}")
+        pp = PARTS_DIR / "part.schema.json"
+        pp.write_text(json.dumps(part_json_schema(), indent=1) + "\n")
+        print(f"wrote {p.relative_to(ROOT)}, {pp.relative_to(ROOT)}")
     elif cmd == "styles":
         from tirol.style import list_styles
 

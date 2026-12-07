@@ -19,6 +19,9 @@ derived/*/model/*.ifc
 derived/*/model/*.sh3d
 derived/*/pascal/
 derived/*/_work/
+# throwaway mix-and-match variants and slot comparisons (`tirol mix`, `tirol compare-slot`)
+derived/_mix/
+derived/_compare/slot_*
 
 # local Blender user resources (MPFB add-on + MakeHuman asset pack), see scripts/make_people.py
 .tools/

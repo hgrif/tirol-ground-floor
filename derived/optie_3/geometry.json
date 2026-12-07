@@ -386,166 +386,6 @@
    "status": "existing"
   },
   {
-   "id": "X_berging_kitchen_o3",
-   "polygon": [
-    [
-     -380.0,
-     7923.0
-    ],
-    [
-     -2898.0,
-     7923.0
-    ],
-    [
-     -2898.0,
-     8040.0
-    ],
-    [
-     -380.0,
-     8040.0
-    ]
-   ],
-   "height": 2350.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
-   "id": "W_entree_solid",
-   "polygon": [
-    [
-     3030.0,
-     1150.0
-    ],
-    [
-     3030.0,
-     2825.0
-    ],
-    [
-     3100.0,
-     2825.0
-    ],
-    [
-     3100.0,
-     1150.0
-    ]
-   ],
-   "height": 2450.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
-   "id": "G_hall",
-   "polygon": [
-    [
-     3030.0,
-     2825.0
-    ],
-    [
-     3030.0,
-     3950.0
-    ],
-    [
-     4210.0,
-     3950.0
-    ],
-    [
-     4210.0,
-     3880.0
-    ],
-    [
-     3100.0,
-     3880.0
-    ],
-    [
-     3100.0,
-     2825.0
-    ]
-   ],
-   "height": 2450.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
-   "id": "W_stair_kast_o3",
-   "polygon": [
-    [
-     4210.0,
-     3950.0
-    ],
-    [
-     4210.0,
-     5160.0
-    ],
-    [
-     5200.0,
-     5160.0
-    ],
-    [
-     5200.0,
-     5090.0
-    ],
-    [
-     4280.0,
-     5090.0
-    ],
-    [
-     4280.0,
-     3950.0
-    ]
-   ],
-   "height": 2450.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
-   "id": "C_strip_door_wall",
-   "polygon": [
-    [
-     -2386.0,
-     8665.0
-    ],
-    [
-     -1581.0,
-     8665.0
-    ],
-    [
-     -1581.0,
-     8645.0
-    ],
-    [
-     -2386.0,
-     8645.0
-    ]
-   ],
-   "height": 2350.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
-   "id": "W_wc_koof",
-   "polygon": [
-    [
-     2643.0,
-     0.0
-    ],
-    [
-     2643.0,
-     940.0
-    ],
-    [
-     2793.0,
-     940.0
-    ],
-    [
-     2793.0,
-     0.0
-    ]
-   ],
-   "height": 1200.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
    "id": "W_shed_pillar_s",
    "polygon": [
     [
@@ -638,6 +478,166 @@
     ]
    ],
    "height": 2120.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "W_wc_koof",
+   "polygon": [
+    [
+     2643.0,
+     0.0
+    ],
+    [
+     2643.0,
+     940.0
+    ],
+    [
+     2793.0,
+     940.0
+    ],
+    [
+     2793.0,
+     0.0
+    ]
+   ],
+   "height": 1200.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "W_entree_solid",
+   "polygon": [
+    [
+     3030.0,
+     1150.0
+    ],
+    [
+     3030.0,
+     2825.0
+    ],
+    [
+     3100.0,
+     2825.0
+    ],
+    [
+     3100.0,
+     1150.0
+    ]
+   ],
+   "height": 2450.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "G_hall",
+   "polygon": [
+    [
+     3030.0,
+     2825.0
+    ],
+    [
+     3030.0,
+     3950.0
+    ],
+    [
+     4210.0,
+     3950.0
+    ],
+    [
+     4210.0,
+     3880.0
+    ],
+    [
+     3100.0,
+     3880.0
+    ],
+    [
+     3100.0,
+     2825.0
+    ]
+   ],
+   "height": 2450.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "W_stair_kast_o3",
+   "polygon": [
+    [
+     4210.0,
+     3950.0
+    ],
+    [
+     4210.0,
+     5160.0
+    ],
+    [
+     5200.0,
+     5160.0
+    ],
+    [
+     5200.0,
+     5090.0
+    ],
+    [
+     4280.0,
+     5090.0
+    ],
+    [
+     4280.0,
+     3950.0
+    ]
+   ],
+   "height": 2450.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "X_berging_kitchen_o3",
+   "polygon": [
+    [
+     -380.0,
+     7923.0
+    ],
+    [
+     -2898.0,
+     7923.0
+    ],
+    [
+     -2898.0,
+     8040.0
+    ],
+    [
+     -380.0,
+     8040.0
+    ]
+   ],
+   "height": 2350.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "C_strip_door_wall",
+   "polygon": [
+    [
+     -2386.0,
+     8665.0
+    ],
+    [
+     -1581.0,
+     8665.0
+    ],
+    [
+     -1581.0,
+     8645.0
+    ],
+    [
+     -2386.0,
+     8645.0
+    ]
+   ],
+   "height": 2350.0,
    "type": "partition",
    "status": "added"
   }
@@ -1134,19 +1134,6 @@
    "leaf": "closed"
   },
   {
-   "id": "O_strip_passage",
-   "kind": "opening",
-   "center": [
-    -1983.5,
-    7981.5
-   ],
-   "length": 795.0,
-   "depth": 157.0,
-   "angle_rad": 0.0,
-   "z0": 0,
-   "z1": 2300.0
-  },
-  {
    "id": "O_hall_glass_door",
    "kind": "door",
    "center": [
@@ -1181,6 +1168,19 @@
     "hinge": "end"
    },
    "leaf": "closed"
+  },
+  {
+   "id": "O_strip_passage",
+   "kind": "opening",
+   "center": [
+    -1983.5,
+    7981.5
+   ],
+   "length": 795.0,
+   "depth": 157.0,
+   "angle_rad": 0.0,
+   "z0": 0,
+   "z1": 2300.0
   },
   {
    "id": "O_strip_door",
@@ -2393,6 +2393,107 @@
    "feature_offsets": []
   },
   {
+   "id": "P_chair",
+   "type": "armchair_luca",
+   "name": "Luca lounge chair (nook)",
+   "category": "living",
+   "polygon": [
+    [
+     5010.0,
+     9583.0
+    ],
+    [
+     6080.0,
+     9583.0
+    ],
+    [
+     6080.0,
+     10503.0
+    ],
+    [
+     5010.0,
+     10503.0
+    ]
+   ],
+   "center": [
+    5545.0,
+    10043.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 920,
+   "d": 1070,
+   "z0": 0,
+   "h": 740,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#E6B08C"
+  },
+  {
+   "id": "S_shed_cab_rear",
+   "type": "kitchen_run_tall",
+   "name": "Recessed fridge cabinet (blue)",
+   "category": "kitchen",
+   "polygon": [
+    [
+     5170.0,
+     10835.0
+    ],
+    [
+     5170.0,
+     11435.0
+    ],
+    [
+     4420.0,
+     11435.0
+    ],
+    [
+     4420.0,
+     10835.0
+    ]
+   ],
+   "center": [
+    4795.0,
+    11135.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 750.0,
+   "d": 600.0,
+   "z0": 0,
+   "h": 2120.0,
+   "features": {
+    "fridge": [
+     4720.0,
+     11135.0
+    ]
+   },
+   "feature_offsets": [
+    {
+     "role": "fridge",
+     "offset": 300.0
+    }
+   ],
+   "kitchen": {
+    "tier": "tall",
+    "freestanding": false,
+    "front_depth": 600.0,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 600,
+      "roles": [
+       "fridge"
+      ]
+     },
+     {
+      "x0": 600.0,
+      "w": 150.0,
+      "roles": []
+     }
+    ],
+    "back": []
+   }
+  },
+  {
    "id": "I_wc_toilet_new",
    "type": "toilet_bowl_wall_hung",
    "name": "Toilet bowl, wall-hung (on a koof / Duofix frame)",
@@ -2426,6 +2527,125 @@
    "h": 400,
    "features": {},
    "feature_offsets": []
+  },
+  {
+   "id": "C_strip_w",
+   "type": "wardrobe",
+   "name": "Larder cabinet (cabinet strip)",
+   "category": "storage",
+   "polygon": [
+    [
+     -2909.0,
+     8650.0
+    ],
+    [
+     -2909.0,
+     8050.0
+    ],
+    [
+     -2386.0,
+     8050.0
+    ],
+    [
+     -2386.0,
+     8650.0
+    ]
+   ],
+   "center": [
+    -2647.5,
+    8350.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 523.0,
+   "d": 600.0,
+   "z0": 0,
+   "h": 2350.0,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "C_strip_e",
+   "type": "kitchen_run_tall",
+   "name": "Oven column + freezer column (cabinet strip)",
+   "category": "kitchen",
+   "polygon": [
+    [
+     -1581.0,
+     8650.0
+    ],
+    [
+     -1581.0,
+     8050.0
+    ],
+    [
+     -381.0,
+     8050.0
+    ],
+    [
+     -381.0,
+     8650.0
+    ]
+   ],
+   "center": [
+    -981.0,
+    8350.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 1200.0,
+   "d": 600.0,
+   "z0": 0,
+   "h": 2350.0,
+   "features": {
+    "oven": [
+     -681.0,
+     8350.0
+    ],
+    "oven_compact": [
+     -681.0,
+     8350.0
+    ],
+    "freezer": [
+     -1281.0,
+     8350.0
+    ]
+   },
+   "feature_offsets": [
+    {
+     "role": "oven",
+     "offset": 300.0
+    },
+    {
+     "role": "oven_compact",
+     "offset": 300.0
+    },
+    {
+     "role": "freezer",
+     "offset": 900.0
+    }
+   ],
+   "kitchen": {
+    "tier": "tall",
+    "freestanding": false,
+    "front_depth": 600.0,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 600,
+      "roles": [
+       "oven",
+       "oven_compact"
+      ]
+     },
+     {
+      "x0": 600.0,
+      "w": 600,
+      "roles": [
+       "freezer"
+      ]
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "K_counter",
@@ -2568,107 +2788,6 @@
    "feature_offsets": []
   },
   {
-   "id": "P_chair",
-   "type": "armchair_luca",
-   "name": "Luca lounge chair (nook)",
-   "category": "living",
-   "polygon": [
-    [
-     5010.0,
-     9583.0
-    ],
-    [
-     6080.0,
-     9583.0
-    ],
-    [
-     6080.0,
-     10503.0
-    ],
-    [
-     5010.0,
-     10503.0
-    ]
-   ],
-   "center": [
-    5545.0,
-    10043.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 920,
-   "d": 1070,
-   "z0": 0,
-   "h": 740,
-   "features": {},
-   "feature_offsets": [],
-   "color": "#E6B08C"
-  },
-  {
-   "id": "S_shed_cab_rear",
-   "type": "kitchen_run_tall",
-   "name": "Recessed fridge cabinet (blue)",
-   "category": "kitchen",
-   "polygon": [
-    [
-     5170.0,
-     10835.0
-    ],
-    [
-     5170.0,
-     11435.0
-    ],
-    [
-     4420.0,
-     11435.0
-    ],
-    [
-     4420.0,
-     10835.0
-    ]
-   ],
-   "center": [
-    4795.0,
-    11135.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 750.0,
-   "d": 600.0,
-   "z0": 0,
-   "h": 2120.0,
-   "features": {
-    "fridge": [
-     4720.0,
-     11135.0
-    ]
-   },
-   "feature_offsets": [
-    {
-     "role": "fridge",
-     "offset": 300.0
-    }
-   ],
-   "kitchen": {
-    "tier": "tall",
-    "freestanding": false,
-    "front_depth": 600.0,
-    "modules": [
-     {
-      "x0": 0.0,
-      "w": 600,
-      "roles": [
-       "fridge"
-      ]
-     },
-     {
-      "x0": 600.0,
-      "w": 150.0,
-      "roles": []
-     }
-    ],
-    "back": []
-   }
-  },
-  {
    "id": "K_stool_1",
    "type": "bar_stool",
    "name": "Bar stool",
@@ -2739,226 +2858,72 @@
    "feature_offsets": []
   },
   {
-   "id": "C_strip_w",
-   "type": "wardrobe",
-   "name": "Larder cabinet (cabinet strip)",
-   "category": "storage",
+   "id": "V_pendant_peninsula",
+   "type": "pendant_light",
+   "name": "Pendant light (ceiling-hung)",
+   "category": "living",
    "polygon": [
     [
-     -2909.0,
-     8650.0
+     1650.0,
+     9120.0
     ],
     [
-     -2909.0,
-     8050.0
+     1650.0,
+     8800.0
     ],
     [
-     -2386.0,
-     8050.0
+     2550.0,
+     8800.0
     ],
     [
-     -2386.0,
-     8650.0
+     2550.0,
+     9120.0
     ]
    ],
    "center": [
-    -2647.5,
-    8350.0
+    2100.0,
+    8960.0
    ],
    "rotation_deg": 180.0,
-   "w": 523.0,
-   "d": 600.0,
-   "z0": 0,
-   "h": 2350.0,
+   "w": 900.0,
+   "d": 320.0,
+   "z0": 1820,
+   "h": 240,
    "features": {},
    "feature_offsets": []
   },
   {
-   "id": "C_strip_e",
-   "type": "kitchen_run_tall",
-   "name": "Oven column + freezer column (cabinet strip)",
-   "category": "kitchen",
+   "id": "H_cook",
+   "type": "person_standing",
+   "name": "Person, standing (scale figure, 1.75 m)",
+   "category": "people",
    "polygon": [
     [
-     -1581.0,
-     8650.0
+     3250.0,
+     9400.0
     ],
     [
-     -1581.0,
-     8050.0
+     3250.0,
+     9700.0
     ],
     [
-     -381.0,
-     8050.0
+     2750.0,
+     9700.0
     ],
     [
-     -381.0,
-     8650.0
-    ]
-   ],
-   "center": [
-    -981.0,
-    8350.0
-   ],
-   "rotation_deg": 180.0,
-   "w": 1200.0,
-   "d": 600.0,
-   "z0": 0,
-   "h": 2350.0,
-   "features": {
-    "oven": [
-     -681.0,
-     8350.0
-    ],
-    "oven_compact": [
-     -681.0,
-     8350.0
-    ],
-    "freezer": [
-     -1281.0,
-     8350.0
-    ]
-   },
-   "feature_offsets": [
-    {
-     "role": "oven",
-     "offset": 300.0
-    },
-    {
-     "role": "oven_compact",
-     "offset": 300.0
-    },
-    {
-     "role": "freezer",
-     "offset": 900.0
-    }
-   ],
-   "kitchen": {
-    "tier": "tall",
-    "freestanding": false,
-    "front_depth": 600.0,
-    "modules": [
-     {
-      "x0": 0.0,
-      "w": 600,
-      "roles": [
-       "oven",
-       "oven_compact"
-      ]
-     },
-     {
-      "x0": 600.0,
-      "w": 600,
-      "roles": [
-       "freezer"
-      ]
-     }
-    ],
-    "back": []
-   }
-  },
-  {
-   "id": "L_tv",
-   "type": "tv_wall",
-   "name": "TV, wall-mounted (65\", flat bracket)",
-   "category": "living",
-   "polygon": [
-    [
-     2970.0,
-     2275.0
-    ],
-    [
-     3030.0,
-     2275.0
-    ],
-    [
-     3030.0,
-     3725.0
-    ],
-    [
-     2970.0,
-     3725.0
+     2750.0,
+     9400.0
     ]
    ],
    "center": [
     3000.0,
-    3000.0
+    9550.0
    ],
-   "rotation_deg": 270.0,
-   "w": 1450,
-   "d": 60,
-   "z0": 750,
-   "h": 830,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "S_desk",
-   "type": "desk_160x80",
-   "name": "Desk 160x80 (top only; place a chair as a separate item)",
-   "category": "study",
-   "polygon": [
-    [
-     4390.0,
-     5290.0
-    ],
-    [
-     5190.0,
-     5290.0
-    ],
-    [
-     5190.0,
-     6890.0
-    ],
-    [
-     4390.0,
-     6890.0
-    ]
-   ],
-   "center": [
-    4790.0,
-    6090.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 1600.0,
-   "d": 800,
+   "rotation_deg": 0.0,
+   "w": 500,
+   "d": 300,
    "z0": 0,
-   "h": 750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "S_chair",
-   "type": "dining_chair",
-   "name": "Dining chair",
-   "category": "dining",
-   "polygon": [
-    [
-     4380.0,
-     6315.0
-    ],
-    [
-     3880.0,
-     6315.0
-    ],
-    [
-     3880.0,
-     5865.0
-    ],
-    [
-     4380.0,
-     5865.0
-    ]
-   ],
-   "center": [
-    4130.0,
-    6090.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 450,
-   "d": 500,
-   "z0": 0,
-   "h": 900,
+   "h": 1750,
    "features": {},
    "feature_offsets": []
   },
@@ -3341,41 +3306,6 @@
    "style_tag": "accent_primary"
   },
   {
-   "id": "V_pendant_peninsula",
-   "type": "pendant_light",
-   "name": "Pendant light (ceiling-hung)",
-   "category": "living",
-   "polygon": [
-    [
-     1650.0,
-     9120.0
-    ],
-    [
-     1650.0,
-     8800.0
-    ],
-    [
-     2550.0,
-     8800.0
-    ],
-    [
-     2550.0,
-     9120.0
-    ]
-   ],
-   "center": [
-    2100.0,
-    8960.0
-   ],
-   "rotation_deg": 180.0,
-   "w": 900.0,
-   "d": 320.0,
-   "z0": 1820,
-   "h": 240,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
    "id": "V_plant_bay",
    "type": "plant",
    "name": "Indoor potted plant",
@@ -3411,37 +3341,142 @@
    "feature_offsets": []
   },
   {
-   "id": "H_cook",
+   "id": "H_dining",
    "type": "person_standing",
    "name": "Person, standing (scale figure, 1.75 m)",
    "category": "people",
    "polygon": [
     [
-     3250.0,
-     9400.0
+     -1100.0,
+     11850.0
     ],
     [
-     3250.0,
-     9700.0
+     -800.0,
+     11850.0
     ],
     [
-     2750.0,
-     9700.0
+     -800.0,
+     12350.0
     ],
     [
-     2750.0,
-     9400.0
+     -1100.0,
+     12350.0
     ]
    ],
    "center": [
-    3000.0,
-    9550.0
+    -950.0,
+    12100.0
    ],
-   "rotation_deg": 0.0,
+   "rotation_deg": 270.0,
    "w": 500,
    "d": 300,
    "z0": 0,
    "h": 1750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "L_tv",
+   "type": "tv_wall",
+   "name": "TV, wall-mounted (65\", flat bracket)",
+   "category": "living",
+   "polygon": [
+    [
+     2970.0,
+     2275.0
+    ],
+    [
+     3030.0,
+     2275.0
+    ],
+    [
+     3030.0,
+     3725.0
+    ],
+    [
+     2970.0,
+     3725.0
+    ]
+   ],
+   "center": [
+    3000.0,
+    3000.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 1450,
+   "d": 60,
+   "z0": 750,
+   "h": 830,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "S_desk",
+   "type": "desk_160x80",
+   "name": "Desk 160x80 (top only; place a chair as a separate item)",
+   "category": "study",
+   "polygon": [
+    [
+     4390.0,
+     5290.0
+    ],
+    [
+     5190.0,
+     5290.0
+    ],
+    [
+     5190.0,
+     6890.0
+    ],
+    [
+     4390.0,
+     6890.0
+    ]
+   ],
+   "center": [
+    4790.0,
+    6090.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 1600.0,
+   "d": 800,
+   "z0": 0,
+   "h": 750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "S_chair",
+   "type": "dining_chair",
+   "name": "Dining chair",
+   "category": "dining",
+   "polygon": [
+    [
+     4380.0,
+     6315.0
+    ],
+    [
+     3880.0,
+     6315.0
+    ],
+    [
+     3880.0,
+     5865.0
+    ],
+    [
+     4380.0,
+     5865.0
+    ]
+   ],
+   "center": [
+    4130.0,
+    6090.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 450,
+   "d": 500,
+   "z0": 0,
+   "h": 900,
    "features": {},
    "feature_offsets": []
   },
@@ -3477,41 +3512,6 @@
    "d": 220,
    "z0": 0,
    "h": 1200,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "H_dining",
-   "type": "person_standing",
-   "name": "Person, standing (scale figure, 1.75 m)",
-   "category": "people",
-   "polygon": [
-    [
-     -1100.0,
-     11850.0
-    ],
-    [
-     -800.0,
-     11850.0
-    ],
-    [
-     -800.0,
-     12350.0
-    ],
-    [
-     -1100.0,
-     12350.0
-    ]
-   ],
-   "center": [
-    -950.0,
-    12100.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 500,
-   "d": 300,
-   "z0": 0,
-   "h": 1750,
    "features": {},
    "feature_offsets": []
   },

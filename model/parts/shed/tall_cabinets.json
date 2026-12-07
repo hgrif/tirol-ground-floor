@@ -1,0 +1,38 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Old shed as built-in storage: a 2030 recessed tall run (larder / pantry, green) against the east lining, facing the dining room, and a 750 recessed cabinet (blue) in the rear leg. Revives optie_1's shed before 2026-12-06 (git 05925c1^), refitted to today's lining and pillars.",
+ "requires": ["shed_structure"],
+ "rooms_modify": [
+  {
+   "id": "R_kast",
+   "name_en": "Built-in cabinets (old shed)",
+   "zone": "storage",
+   "polygon": [[5200, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10835], [5200, 10835]]
+  }
+ ],
+ "items": [
+  {
+   "id": "S_shed_tall",
+   "type": "kitchen_run_tall",
+   "x": 5780.0,
+   "y": 9815.0,
+   "rotation": 270,
+   "w": 2030,
+   "h": 1920,
+   "label": "Recessed tall cabinets (green): larder / pantry",
+   "note": "Back on the lining's inner face (x 6090), y 8800-10830; depth 620."
+  },
+  {
+   "id": "S_shed_cab_rear",
+   "type": "wardrobe",
+   "x": 4795.0,
+   "y": 11135.0,
+   "rotation": 0,
+   "w": 750,
+   "d": 600,
+   "h": 1920,
+   "label": "Recessed cabinet (blue)",
+   "note": "Front flush with y 10835, x 4420-5170 (as optie_3's fridge cabinet)."
+  }
+ ]
+}

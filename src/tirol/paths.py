@@ -11,7 +11,8 @@
         views/<style>/          rendered pictures; <style> = "neutral" (unstyled) or a model/styles/ profile
           top_ortho.png, birdseye.png, overview.png, eye/<camera>.png, angles/<view>.png, mood/<camera>*.png
         _work/                  intermediates (gitignored): passes/<style>/<camera>/{clay,depth,edges}.png, prompt.txt
-      _compare/                 sheets comparing all options: <style>.png, <style>_mood.png
+      _compare/                 sheets comparing all options: <style>.png, <style>_mood.png; slot_<slot>_on_<variant>.png
+      _mix/<_mix_name>/         throwaway mix-and-match variants (`tirol mix`): recipe.json, report.md, plan/ (gitignored)
 
 Names starting with ``_`` and the name ``current`` are reserved; variants may not use them.
 """
@@ -26,6 +27,14 @@ DERIVED = ROOT / "derived"
 BASE_NAME = "current"
 NEUTRAL_STYLE = "neutral"
 COMPARE_DIR = DERIVED / "_compare"
+
+
+MIX_PREFIX = "_mix_"
+
+
+def is_mix(name: str) -> bool:
+    """A throwaway mix-and-match variant from `tirol mix` (lives in derived/_mix/<name>/, never in git)."""
+    return name.startswith(MIX_PREFIX)
 
 
 def is_reserved(name: str) -> bool:
@@ -117,7 +126,10 @@ class PlanOutputs:
 
 
 def outputs(name: str | None = None, derived: Path = DERIVED) -> PlanOutputs:
-    """Output paths for variant `name`, or for the base plan when `name` is None / ``current``."""
+    """Output paths for variant `name`, or for the base plan when `name` is None / ``current``.
+    A `_mix_…` variant from `tirol mix` lives in derived/_mix/<name>/."""
+    if name and is_mix(name):
+        return PlanOutputs(name, derived / "_mix")
     return PlanOutputs(name or BASE_NAME, derived)
 
 

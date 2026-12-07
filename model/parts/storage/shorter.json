@@ -1,0 +1,38 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Storage shortened by 500 towards the street (X_berging_kitchen_new) with a new door into the kitchen.",
+ "walls_remove": ["X_berging_kitchen"],
+ "walls_add": [
+  {
+   "id": "X_berging_kitchen_new",
+   "name": "Storage partition, moved 500 towards the street",
+   "path": [[-2754.4, 7057], [-380, 7057]],
+   "thickness": 117,
+   "grow": "left",
+   "height": 2350,
+   "type": "partition",
+   "load_bearing": "unknown",
+   "source": "variant: owner 2026-12-03 (storage reduced; 500 = owner's earlier ~0.5 m)"
+  }
+ ],
+ "openings_remove": ["O_berging_kitchen"],
+ "openings_add": [
+  {
+   "id": "O_berging_kitchen_new",
+   "wall": "X_berging_kitchen_new",
+   "kind": "door",
+   "x_range": [-1460, -665],
+   "height": 2300,
+   "swing": {"into": "right", "hinge": "end"},
+   "leaf": "closed",
+   "note": "Storage door to the kitchen, moved to the east end of the reduced partition, clear of the tall-unit column on the slanted wall (795 frame, as before); drawn closed in 3D (owner 2026-12-04)."
+  }
+ ],
+ "rooms_modify": [
+  {
+   "id": "R_storage",
+   "name_en": "Storage (reduced by 500 towards the street)",
+   "polygon": [[-1993, 2466], [-380, 2466], [-380, 7057], [-2754.4, 7057]]
+  }
+ ]
+}

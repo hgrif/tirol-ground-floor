@@ -1,0 +1,43 @@
+{
+ "description": "Slots for mix-and-match variants (docs/pascal_plan.md §2b), in composition order. A part's new walls, rooms and item centres stay inside its slot's zone; main-floor slots (no zone) keep item centres out of every exclusive zone. Zones in plan mm.",
+ "slots": [
+  {
+   "name": "shed_structure",
+   "structural": true,
+   "description": "Walls, beams and pillars of the old shed (engineer).",
+   "zone": [[4150, 8600], [6300, 8600], [6300, 11720], [4150, 11720]],
+   "exclusive": true
+  },
+  {
+   "name": "shed",
+   "description": "Fit-out of the old shed (R_kast).",
+   "zone": [[4150, 8600], [6300, 8600], [6300, 11720], [4150, 11720]],
+   "exclusive": true
+  },
+  {
+   "name": "wc",
+   "description": "Toilet room fit-out.",
+   "zone": [[2573, 0], [3913, 0], [3913, 940], [2573, 940]],
+   "exclusive": true
+  },
+  {
+   "name": "hall",
+   "description": "Hall, stair enclosure and the hall door.",
+   "zone": [[3913, 0], [5200, 0], [5200, 5220], [4150, 5220], [4150, 3960], [3025, 3960], [3025, 940], [3913, 940]],
+   "exclusive": true
+  },
+  {
+   "name": "storage",
+   "description": "Storage (berging) beside the house and the cabinet strip on its garden side.",
+   "zone": [[-1993, 2400], [-380, 2400], [-380, 8700], [-3110, 8700], [-2050, 2400]]
+  },
+  {
+   "name": "layout",
+   "structural": true,
+   "description": "Main-floor room split: rooms, glass walls and openings that set where living, kitchen and dining are."
+  },
+  {"name": "kitchen", "description": "Kitchen runs, island or counter, appliances, stools, pendant over the worktop."},
+  {"name": "dining", "description": "Dining table, its pendant and loose dining-room furniture."},
+  {"name": "living", "description": "Living-room furniture, TV, rugs, art, desk."}
+ ]
+}

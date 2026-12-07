@@ -1,0 +1,44 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Sitting nook in the old shed: two Luca lounge chairs facing the dining room and a floor lamp; room zone living.",
+ "requires": ["shed_structure"],
+ "rooms_modify": [
+  {
+   "id": "R_kast",
+   "name_en": "Sitting nook (insulated old shed, open to the kitchen)",
+   "zone": "living",
+   "polygon": [[5200, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10835], [5200, 10835]],
+   "note": "Lined interior of the old shed (150 mm W_shed_insul), open to the kitchen along the house-wall line x 5200 (main leg, y 8792..10835) and to the dining strip along y 10835 (rear leg, x 4350..5200); the corner (5200, 10835) is open floor (2026-12-06: corner pillar removed; end pillars W_shed_pillar_s at x 5200-5405, y 8665-8792 and W_shed_pillar_w at x 4200-4350, y 10835-11035 sit flush with the lining). Whole shed = sitting nook (P_sofa + P_floor_lamp in the main leg; rear leg open floor since S_shed_cab_rear was removed 2026-12-06). No storage left in the shed."
+  }
+ ],
+ "items": [
+  {
+   "id": "P_chair_s",
+   "type": "armchair_luca",
+   "label": "Luca lounge chair (nook)",
+   "x": 5555.0,
+   "y": 9325.0,
+   "rotation": 270,
+   "color": "#E6B08C",
+   "note": "Owner 2026-12-06 (product pick): Bronx71 'Luca' armless chenille lounge chair in peach (library armchair_luca, 920 x 1070 x 740, photo data/inspiratie/fauteuil-shed.webp). Two side by side form the nook couch (armless, so they read as one 2-seater): back against the lined east wall (x 6090), x 5020..6090, y 8865..9785. 1070 deep vs 890 clear: projects 180 mm past the house-wall line x 5200 into the kitchen (island ends at x 2450). Replaces P_sofa (sofa_2). Previous: Sitting nook in the old shed (lead decision 2026-12-06, after optie_2's 2026-12-03 nook): library sofa_2 (1900 x 950) in the main leg, back against the lined east wall (inner face x 6090), facing west towards the kitchen/dining. Spans x 5140..6090, y 8864..10764: 72 mm to the south lining (y 8792) and 71 mm short of the y 10835 line (2026-12-06: the corner pillar is gone, so the leg runs on open to the back lining y 11512; sofa position kept, lamp in the back corner). The main leg is 890 clear (x 5200..6090 after the 150 lining), so the 950-deep sofa projects 60 mm past the house-wall line x 5200 into the kitchen; its 450 front zone (x 4690..5140) is open kitchen floor (island ends at x 2450). Seat ~420, back ~800 under the 2120 shed ceiling and the steel beam along x 5200 (depth to confirm): ample headroom seated. Replaces the recessed green larder run K_shed_tall."
+  },
+  {
+   "id": "P_chair_n",
+   "type": "armchair_luca",
+   "label": "Luca lounge chair (nook)",
+   "x": 5555.0,
+   "y": 10245.0,
+   "rotation": 270,
+   "color": "#E6B08C",
+   "note": "Owner 2026-12-06 (product pick): Second Luca chair of the pair: x 5020..6090, y 9785..10705."
+  },
+  {
+   "id": "P_floor_lamp",
+   "type": "floor_lamp",
+   "x": 5850.0,
+   "y": 11020.0,
+   "rotation": 270,
+   "note": "Reading lamp beside the sofa's garden-end arm, in the main leg's back corner (x 5400..6090, y 10835..11512). 2026-12-06: the corner pillar is gone, so this corner and the rear leg (x 4350..5200, y 10835..11512, former blue cabinet S_shed_cab_rear) are open floor of the sitting nook."
+  }
+ ]
+}

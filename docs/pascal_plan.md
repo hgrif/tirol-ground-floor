@@ -1,6 +1,6 @@
 # Plan: moving day-to-day design work into Pascal
 
-Status: proposal, 2026-12-07. Background:
+Status: phases 1, 2 and 2b done (2026-12-07); phase 3 (pull → ops) next. Background:
 - [research/pascal_vs_blender/README.md](research/pascal_vs_blender/README.md) (side-by-side test of `optie_2`);
 - [tools/pascal_editor.md](tools/pascal_editor.md) (current export and push);
 - the architecture review of 2026-12-07 (step B is done: one shared kitchen model in `src/tirol/design/kitchen.py`).
@@ -58,8 +58,17 @@ Done when a pushed variant shows everything in its `report.md` item list, with n
 `tests/test_pascal_completeness.py` guards this for current + optie_1–3. Still left out on purpose: the WC ceiling
 koof box (`F_wc_ceiling_koof`), the slatted screen (optie_3), bike parking and the scale figures.
 
-### 2. Edit commands (`tirol op`)
-The agent's way in, and the target format for Pascal imports.
+### 2. Edit commands (`tirol op`) (done 2026-12-07)
+The agent's way in, and the target format for Pascal imports. Reference: [tools/ops.md](tools/ops.md).
+
+Built: `src/tirol/design/ops.py` with every command below (+ `--remove`/`--by` on `move-appliance`, `fork-part`),
+`walls_modify` in the variant format, `tirol fit` (`src/tirol/design/fit.py`) and the three skills.
+Decisions: a base-plan node goes to the recipe's `tweaks` unless `--part` names a slot; wall ends / room corners on a
+crossing wall (the slanted `X_slant`) slide along it; appliance rules follow `kitchen.layout_modules` (stacking
+allowed, a push of more than 150 mm refused); a wall a cabinet stands against adds its uncertainty to the other gaps.
+Tests: `tests/test_ops.py`.
+
+The original brief:
 - `ops.py`: `move-item`, `place`, `remove-item`, `add-appliance` / `move-appliance` / `resize-run`, `move-wall`
   (also updates the openings and rooms that refer to the wall; needs `walls_modify` in the variant model),
   `add-wall`, `add-opening` / `move-opening`, `paint` (finishes into the variant's style), `show` (a compact table),
@@ -68,6 +77,68 @@ The agent's way in, and the target format for Pascal imports.
 - Check skills in the furniture-fit style (`.claude/skills/kitchen-fit`, `clearance-fit`, `place-appliance`). Each
   returns *fits / does not fit / insufficient evidence* plus one next action. "Insufficient evidence" is driven by
   the `confidence` of the dimensions involved, e.g. "measure M23".
+
+### 2b. Mix and match: variants built from parts (done 2026-12-07)
+Reference: [tools/ops.md](tools/ops.md). optie_1–3 are recipes (~40 lines each); optie_4 stays monolithic (paused).
+The composed geometry is semantically unchanged (only list order and free text moved; the check reports differ only
+in the order of names inside two summary lines). Tests: `tests/test_parts.py`.
+
+What differs from the brief below:
+- **Slots**: `layout` (main-floor room split, glass walls; structural) was added, because the rooms decide where
+  living, kitchen and dining are and must stay consistent; kitchen parts `require` their layout.
+- **Zones**: fixed zones only where the extent is the same in every option (`shed`, `shed_structure`, `wc`,
+  `hall` = *exclusive*); `storage` has a zone but is not exclusive (optie_1 shrinks it for the kitchen);
+  kitchen / dining / living / layout have none.
+- **Near-duplicates kept**, so nothing changes: the shed structure differs slightly per option (optie_2's lining
+  starts at y 10835, optie_3's pillars run across) and so do the nook fit-outs (chairs at x 5545 vs 5555).
+  Unifying them is an owner decision.
+- The hall was already the same in optie_2 and optie_3 (both `W_entree_solid` / `G_hall`): one part
+  `hall/extended`. `hall/original` and `wc/original` (empty = the base plan) were added for comparisons.
+- `shed/tall_cabinets` revives optie_1's pre-2026-12-06 larder run, refitted to today's lining.
+- History: the full descriptions + assumptions moved verbatim to `docs/variant_history/<name>.md`.
+
+The original brief:
+The owner wants to combine choices freely, e.g. "optie_2, but with cabinets in the old shed instead of the couch",
+or "try the three hallway versions on optie_3". Today each variant is one 750–1070 line delta file. Pieces that
+should be shared are copied by hand: `W_shed_insul`, `W_shed_pillar_s/w` and `W_wc_koof` appear word for word in
+optie_1–3, and the extended hall is written twice with different ids (`W_entree_o2`/`G_hall_end` in optie_2,
+`W_entree_solid`/`G_hall` in optie_3).
+
+- **Parts per slot**: `model/parts/<slot>/<part>.json`, using the same delta format as a variant (walls/openings/rooms
+  add/remove/modify, items) plus a one-line description. Slots (first cut): `shed_structure`, `shed`, `hall`,
+  `living`, `kitchen`, `dining`, `storage`, `wc`. Examples: `shed/sofa_nook`, `shed/tall_cabinets`,
+  `hall/original`, `hall/extended_glass`, `hall/extended_solid`.
+- **A variant is a recipe**: `"parts": {"shed": "sofa_nook", "hall": "extended_glass", …}` plus optional `tweaks`
+  (a normal delta applied last). `parts` is optional, so the current monolithic variants keep working during the
+  migration.
+- **Structure separate from fit-out**: walls, beams and pillars that need the structural engineer go in their own
+  slots (`shed_structure`), so a fit-out part can be swapped without touching the structure.
+- **Rules for combining**:
+  - Each slot has a zone polygon. A part's items and new walls must stay inside it, so parts in different slots
+    can't collide.
+  - A part may refer to base-plan ids. It may refer to another part's ids only through a declared
+    `requires: ["shed_structure:beams_two_pillars"]`. `conflicts` covers known bad pairs.
+  - Composition fails on duplicate ids and on unmet `requires`, with a message naming both parts.
+  - The design checks always run on the composed plan, so cross-zone problems (a hall that eats into the kitchen
+    aisle) still show up in `report.md`.
+- **Commands**:
+  - `tirol mix <variant> --<slot> <part> …` composes a throwaway `_mix_…` variant, runs the checks and renders
+    the 2D plan. `--save <name>` keeps it as a recipe.
+  - `tirol compare-slot <slot> --on <variant>` puts every part of one slot side by side in a `_compare/` sheet.
+  - `tirol pascal --mix … --open` pushes a mix to the local editor as its own project.
+- **Tie-in with ops and pull**:
+  - `tirol op` writes into the part that owns the node. A change to a shared part therefore reaches every variant
+    that uses it; `op fork-part <slot> <part> <new>` makes a copy instead.
+  - Pascal nodes carry `metadata.tirol_part` next to `tirol_id`, so phase 3 knows which file an edit belongs to.
+- **History out of the data**: the long dated "SUPERSEDED …" variant descriptions move to git history or a
+  changelog. A part keeps a short description, so the agent reads ~40 lines instead of ~1000 (see *Why*).
+- **Migration, one slot at a time**: shed + shed_structure first (shared by optie_1–3), then wc and hall, then
+  living, kitchen, dining and storage. After each step, `tirol check-derived` must show unchanged `geometry.json`
+  for every variant, so the refactor provably changes nothing. optie_4 stays paused, so migrate it last or leave
+  it monolithic.
+
+Done when optie_1–3 are recipes of parts, and `tirol mix optie_2 --shed tall_cabinets` and
+`tirol compare-slot hall --on optie_3` work.
 
 ### 3. Pull edits back (`tirol pascal <v> --pull --apply`)
 - Read `edited/latest.json` (already saved by `--pull`). Match nodes on `metadata.tirol_id` and compare with the
@@ -115,8 +186,9 @@ The agent's way in, and the target format for Pascal imports.
 | # | Work | Size | Depends on |
 |---|---|---|---|
 | 1 | Export completeness (GLBs, slabs, bearing, then remaining items) | M | — |
-| 2 | `tirol op` + check skills | L | step B (done) |
-| 3 | Pull → ops | M | 2 |
+| 2 | `tirol op` + check skills (done) | L | step B (done) |
+| 2b | Parts + recipes, `tirol mix`, `compare-slot` (done) | M–L | best before 2's `op` writes land, so ops target parts from the start |
+| 3 | Pull → ops | M | 2 (and 2b for `tirol_part`) |
 | 4 | Finishes from Pascal | S–M | 3 |
 | 5 | `--shots` capture | S | 1 |
 

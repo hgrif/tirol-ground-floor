@@ -204,6 +204,29 @@ def check_derived(root: Path = ROOT) -> list[str]:
         if actual_schema != expected_schema:
             issues.append("model/variants/variant.schema.json is out of sync — run 'uv run tirol variant-schema'")
 
+    parts_root = root / "model/parts"
+    if parts_root.is_dir():
+        from tirol.design.model import Part, part_json_schema
+        from tirol.design.parts import load_slots
+
+        part_schema = parts_root / "part.schema.json"
+        if not part_schema.exists() or json.loads(part_schema.read_text(encoding="utf-8")) != part_json_schema():
+            issues.append("model/parts/part.schema.json is missing or out of sync — run 'uv run tirol variant-schema'")
+        try:
+            slot_names = {s.name for s in load_slots(root)}
+        except Exception as exc:  # noqa: BLE001
+            issues.append(f"model/parts/slots.json: {exc}")
+            slot_names = set()
+        for pf in sorted(parts_root.glob("*/*.json")):
+            rel = pf.relative_to(root).as_posix()
+            if pf.parent.name not in slot_names:
+                issues.append(f"{rel}: folder {pf.parent.name!r} is not a slot in model/parts/slots.json")
+                continue
+            try:
+                Part.model_validate_json(pf.read_text(encoding="utf-8"))
+            except Exception as exc:  # noqa: BLE001
+                issues.append(f"{rel}: invalid part ({exc})")
+
     variant_files = sorted(p for p in variants_dir.glob("*.json") if not p.name.endswith(".schema.json"))
     for vpath in variant_files:
         name = vpath.stem

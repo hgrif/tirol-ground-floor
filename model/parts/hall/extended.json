@@ -1,0 +1,72 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Hall extended alongside the stair to its midpoint: solid W_entree_solid + G_hall with a glass door O_hall_glass_door at the garden end; lower stair open to the hall, trapkast behind W_stair_kast_o3.",
+ "walls_remove": ["W_entree", "W_stair"],
+ "walls_add": [
+  {
+   "id": "W_entree_solid",
+   "name": "Hall wall, solid part (old hall door closed up; TV on its living side)",
+   "path": [[3030, 1150], [3030, 2825]],
+   "thickness": 70,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "source": "variant: owner 2026-12-03 (hall door moved, TV where the door was); = W_entree's first segment | ported from optie_3 (owner 2026-12-07: use optie_3's hallway)"
+  },
+  {
+   "id": "G_hall",
+   "name": "Hall wall alongside the stair (solid since 2026-12-04; was glass), across the hall's garden end with the hall door",
+   "path": [[3030, 2825], [3030, 3950], [4210, 3950]],
+   "thickness": 70,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "source": "variant: owner 2026-12-03 (hallway extended alongside the stair, door on the garden side); first segment in line with W_entree, second on the line of the old under-stair cupboard rear (W_stair); shortened to the stair's midpoint (owner 2026-12-03: 'the hallway is shorter in the sketch'); 2026-12-04: the part along the stair's upper half and across its garden end is the solid under-stair cupboard again (W_stair_kast_o3); 2026-12-04 owner: glass next to the TV becomes solid so the TV can move towards the sofa (O_hall_glass removed) | ported from optie_3 (owner 2026-12-07: use optie_3's hallway)"
+  },
+  {
+   "id": "W_stair_kast_o3",
+   "name": "Under-stair cupboard (trapkast) enclosure, thin solid wall",
+   "path": [[4210, 3950], [4210, 5160], [5200, 5160]],
+   "thickness": 70,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "source": "variant: owner 2026-12-04 ('trapkast is now from glass.. make it a thin wall again; it's for storage'); gypsum block 7 cm as the original W_stair (p23), on the same line as G_hall's old stair part | ported from optie_3 (owner 2026-12-07: use optie_3's hallway)"
+  }
+ ],
+ "openings_add": [
+  {
+   "id": "O_hall_glass_door",
+   "wall": "G_hall",
+   "kind": "door",
+   "x_range": [3170, 4100],
+   "height": 2300,
+   "swing": {"into": "right", "hinge": "start"},
+   "note": "Hall -> living door at the garden-side end of the extended hall (owner 2026-12-03), 930 frame, glass; opens into the hall (as in optie_3; in optie_2 there is no desk, the leaf simply stays out of the living/kitchen route). Ported from optie_3 (owner 2026-12-07: use optie_3's hallway). Leads into the living-room pocket x 3030-4210 / y 3950-5160 in front of the trapkast, which opens straight into the kitchen (y 5160).",
+   "leaf": "glass"
+  },
+  {
+   "id": "O_stair_kast_o3",
+   "wall": "W_stair_kast_o3",
+   "kind": "door",
+   "y_range": [4240, 5030],
+   "height": 2100,
+   "sill": 0,
+   "leaf": "closed",
+   "confidence": "funda_indicative",
+   "note": "Under-stair cupboard door from the living room, at the current (Funda) position of O_stair_kast (owner 2026-12-04: the trapkast is storage again; drawn closed in 3D). Usable height under the stair soffit to be checked on site. Opens out into the living room, hinged on its garden side.",
+   "swing": {"into": "left", "hinge": "end"}
+  }
+ ],
+ "rooms_modify": [
+  {
+   "id": "R_hall",
+   "name_en": "Hall (extended alongside the stair)",
+   "polygon": [[3983, 0], [5200, 0], [5200, 2825], [4280, 2825], [4280, 3880], [3100, 3880], [3100, 1435], [3983, 1435]]
+  },
+  {"id": "R_stair", "name_en": "Stair (lower half open to the hall, trapkast under the upper half)"}
+ ]
+}
