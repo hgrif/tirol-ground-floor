@@ -14,8 +14,9 @@ plan (``derived/<plan>/pascal/scene.json``), checked against the zod schemas of 
 - rooms: ``zone`` (polygon, name, ``ceilingHeight``) + a ``ceiling`` at the room's ceiling height;
 - kitchen items: real ``cabinet`` runs (base / tall / wall tier) with ``cabinet-module`` children laid out from the
   item's ``features`` (sink, hob, dishwasher, oven, fridge, ...), so modules can be swapped, resized and raised;
-- furniture: catalogue ``item`` nodes (Pascal's own models) scaled to our width / height / depth; built-in storage
-  without a catalogue match becomes a one-module cabinet run (a parametric box).
+- furniture: catalogue ``item`` nodes (Pascal's own models) scaled to our width / height / depth; items with our own
+  model (``OWN_GLBS``, assets/furniture/<key>.glb) reference it as ``artifact://<sha256>`` (uploaded by
+  ``pascal_live.push``); built-in storage without a catalogue match becomes a one-module cabinet run (a parametric box).
 
 Coordinates: Pascal is metres, y up, floor plane ``[x, z]``; a top view shows +x right and +z *down*. Plan mm
 ``(x, y)`` map to ``[x / 1000, -y / 1000]`` so the plan is not mirrored: street at the bottom, garden at the top, as
@@ -26,11 +27,13 @@ becomes the yaw ``+r`` (Pascal fronts face local +z). Every node is named ``<pla
 
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
 import math
 import re
-from dataclasses import dataclass
+import struct
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from shapely.geometry import LineString, Polygon
@@ -102,6 +105,7 @@ def _meta(tirol_id: str, confidence: str | None = None, source: str | None = Non
 class Scene:
     nodes: dict
     level_id: str
+    artifacts: dict = field(default_factory=dict)  # sha256 -> repo-relative path of an own GLB used by an item
 
     def add(self, node: dict, parent: str | None) -> str:
         node.setdefault("object", "node")
@@ -610,7 +614,7 @@ CATALOG = {
 # our library key -> Pascal catalogue id
 ITEM_MAP = {
     "sofa_2": "sofa", "sofa_3": "sofa", "sofa_1_5": "sofa", "sofa_corner": "sofa",
-    "sofa_l": "sofa", "sofa_chaise_l": "sofa", "sofa_fat_joe": "sofa",  # two sofas forming the L (see add_l_sofa)
+    "sofa_l": "sofa", "sofa_chaise_l": "sofa", "sofa_fat_joe": "sofa",  # L: two sofas (add_l_sofa) unless OWN_GLBS
     "armchair": "livingroom-chair", "armchair_luca": "livingroom-chair", "ottoman": "stool", "bar_stool": "stool",
     "coffee_table": "coffee-table",
     "dining_table_4": "dining-table", "dining_table_6": "dining-table", "dining_table_oval": "dining-table",
@@ -697,6 +701,116 @@ def add_l_sofa(scene: Scene, it, name: str) -> list[str]:
     return ids
 
 
+# ---------------------------------------------------------------- furniture: our own models (GLB artifacts)
+
+# library key -> our own model, built with `uv run python scripts/build_item_glbs.py` (Blender, from the styled
+# builders in scripts/blender/furniture.py) at the library's default w x d x h, origin = footprint centre on the floor,
+# glTF +y up, front +z. Used instead of the catalogue model when the file exists.
+OWN_GLBS = {
+    "sofa_fat_joe": {"path": "assets/furniture/sofa_fat_joe.glb", "name": "Sofa Fat Joe (Loods 5)"},
+    "armchair_luca": {"path": "assets/furniture/armchair_luca.glb", "name": "Lounge chair Luca (Bronx71)"},
+    "dining_table_organic": {"path": "assets/furniture/dining_table_organic.glb", "name": "Organic dining table"},
+}
+_GLB_MAGIC, _CHUNK_JSON = 0x46546C67, 0x4E4F534A  # b"glTF", b"JSON"
+
+
+def _quat_rotate(q, v):
+    x, y, z, w = q
+    tx, ty, tz = 2 * (y * v[2] - z * v[1]), 2 * (z * v[0] - x * v[2]), 2 * (x * v[1] - y * v[0])
+    return [v[0] + w * tx + y * tz - z * ty, v[1] + w * ty + z * tx - x * tz, v[2] + w * tz + x * ty - y * tx]
+
+
+def _gltf_bbox(gltf: dict) -> tuple[list[float], list[float]]:
+    """World bounding box of all mesh primitives (POSITION accessor min/max), through the node hierarchy (TRS)."""
+    nodes = gltf.get("nodes", [])
+    pts: list[list[float]] = []
+
+    def visit(i: int, chain: list) -> None:
+        n = nodes[i]
+        if "matrix" in n:
+            raise ValueError("glTF node matrices are not supported; export with TRS")
+        chain = [(n.get("translation", [0, 0, 0]), n.get("rotation", [0, 0, 0, 1]), n.get("scale", [1, 1, 1])), *chain]
+        for prim in gltf["meshes"][n["mesh"]]["primitives"] if "mesh" in n else []:
+            acc = gltf["accessors"][prim["attributes"]["POSITION"]]
+            for corner in itertools.product(*zip(acc["min"], acc["max"], strict=True)):
+                v = list(corner)
+                for t, r, s in chain:  # innermost node first
+                    v = _quat_rotate(r, [v[k] * s[k] for k in range(3)])
+                    v = [v[k] + t[k] for k in range(3)]
+                pts.append(v)
+        for c in n.get("children", []):
+            visit(c, chain)
+
+    roots = gltf["scenes"][gltf.get("scene", 0)]["nodes"] if gltf.get("scenes") else range(len(nodes))
+    for i in roots:
+        visit(i, [])
+    if not pts:
+        raise ValueError("GLB has no mesh")
+    return [min(p[k] for p in pts) for k in range(3)], [max(p[k] for p in pts) for k in range(3)]
+
+
+def glb_info(path: Path) -> dict:
+    """sha256 of a .glb and its bounding box from the JSON chunk (stdlib only): dimensions [w, h, d] m, min, max."""
+    data = Path(path).read_bytes()
+    magic, version, _ = struct.unpack_from("<III", data, 0)
+    clen, ctype = struct.unpack_from("<II", data, 12)
+    if magic != _GLB_MAGIC or version != 2 or ctype != _CHUNK_JSON:
+        raise ValueError(f"{path}: not a glTF 2.0 binary")
+    lo, hi = _gltf_bbox(json.loads(data[20 : 20 + clen]))
+    return {
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "dimensions": [round(b - a, 4) + 0.0 for a, b in zip(lo, hi, strict=True)],
+        "min": [round(v, 4) + 0.0 for v in lo],
+        "max": [round(v, 4) + 0.0 for v in hi],
+    }
+
+
+def own_glb(key: str, root: Path | None = None) -> tuple[str, Path] | None:
+    """(repo-relative path, absolute path) of our own model for a library key, or None (no entry / not built)."""
+    from tirol.plan import ROOT
+
+    entry = OWN_GLBS.get(key)
+    if not entry:
+        return None
+    path = (root or ROOT) / entry["path"]
+    return (entry["path"], path) if path.is_file() else None
+
+
+def add_own_item(scene: Scene, it, name: str, rel: str, path: Path) -> str:
+    """One item node with our own model: ``asset.src = artifact://<sha256>`` (``source: mine``), dimensions = the
+    GLB's bbox, placed at the item's footprint centre with its rotation. The model is built at the library size, so
+    the scale is 1 unless the variant resized the item (then stretched by item / library size per axis)."""
+    info = glb_info(path)
+    lib = it.lib
+    scale = [round(it.w / lib.w, 4), round(max(it.h, 10) / lib.h, 4), round(it.d / lib.d, 4)]
+    scene.artifacts[info["sha256"]] = rel
+    footprint = {"w": it.w, "d": it.d, "h": it.h} | ({"leg": min(lib.l_leg, it.w, it.d)} if lib.l_leg else {})
+    meta = _meta(it.id, "design", None, tirol_type=lib.key, footprint_mm=footprint, model=rel)
+    node = {
+        "id": nid("item", it.id),
+        "type": "item",
+        "name": _name(it.id, name),
+        "position": [m(it.spec.x), m(it.z0), m(-it.spec.y)],
+        "rotation": [0, yaw(it.spec.rotation), 0],
+        "scale": scale,
+        "children": [],
+        "asset": {
+            "id": f"tirol-{slug(lib.key)}",
+            "category": "furniture",
+            "name": OWN_GLBS[lib.key]["name"],
+            "thumbnail": "",
+            "src": f"artifact://{info['sha256']}",
+            "dimensions": info["dimensions"],
+            "offset": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1],
+            "source": "mine",
+        },
+        "metadata": meta,
+    }
+    return scene.add(node, scene.level_id)
+
+
 def add_items(scene: Scene, items) -> tuple[list[dict], dict]:
     """Furniture, kitchen and sanitary items. Returns (skipped [{id, type, reason}], collections)."""
     from tirol.design.library import is_person
@@ -716,6 +830,8 @@ def add_items(scene: Scene, items) -> tuple[list[dict], dict]:
             add_cabinet_run(scene, it, tier, [(role, it.w / 2)], name)
         elif key in BOX_CABINETS:
             add_cabinet_run(scene, it, BOX_CABINETS[key], [], name)
+        elif own := own_glb(key):
+            add_own_item(scene, it, name, *own)
         elif key in ITEM_MAP and it.lib.l_leg:
             ids = add_l_sofa(scene, it, name)
             cid = nid("collection", it.id)
@@ -765,6 +881,10 @@ def build_scene(plan: Plan, items, name: str) -> dict:
             "skipped": skipped,
         }
     }
+    if scene.artifacts:  # own models: pascal_live.push uploads them to the editor's /api/artifacts/<sha256>
+        scene.nodes[site_id]["metadata"]["tirol_export"]["artifacts"] = [
+            {"sha256": sha, "path": rel} for sha, rel in sorted(scene.artifacts.items(), key=lambda kv: kv[1])
+        ]
     out = {"nodes": scene.nodes, "rootNodeIds": [site_id]}
     if collections:
         out["collections"] = collections

@@ -8,6 +8,10 @@ pillows on procedural sofas. Binding options: `fit_mode` (`exact_bbox` | `fit_as
 `front_axis`, `repeat: "auto"` (row of copies along a long item), `clamp_top_mm` (pendant cord vs ceiling), `yaw_deg`.
 The HDRI is set in the style's `lighting.hdri`; it is visible to the camera and reflections only.
 
+`sofa_fat_joe.glb`, `armchair_luca.glb` and `dining_table_organic.glb` are **our own** models for the Pascal export
+only (not used by the renders): built from the styled builders in `scripts/blender/furniture.py` with
+`uv run python scripts/build_item_glbs.py` (see `docs/tools/pascal_editor.md`, "Own furniture models").
+
 
 By default, `scripts/blender/furniture.py` generates detailed procedural 3D meshes strictly sized to the mm
 dimensions in `model/variants/<name>.json` and `src/tirol/design/library.py` — so styled renders work completely
