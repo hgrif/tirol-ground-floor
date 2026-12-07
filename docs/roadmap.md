@@ -162,8 +162,12 @@ milling for underfloor heating; permit check for any footprint change.
   - 2026-12-04: Layer-2 generator via the Gemini API (`uv run tirol mood`, `src/tirol/style/gemini.py`): dry run by
     default, Flash/Pro models, spend ledger with a hard €20 cap (`GEMINI_BUDGET_EUR`). See `docs/style_workflow.md` §5.
 - Next (Phase 2 polish, optional):
-  - Incorporate any kept/specific furniture pieces, confirm exact garden compass orientation (`garden_azimuth_deg`), and
-    render additional mood angles (`kitchen_to_dining`, `dining_to_living`) for the shortlisted option(s).
+  - Incorporate any kept/specific furniture pieces and render additional mood angles (`kitchen_to_dining`,
+    `dining_to_living`) for the shortlisted option(s).
+  - 2026-12-07: garden compass orientation is data: `plan.json` `site.garden_azimuth_deg` = 78° (ENE, scaled from the
+    1985 site plan's north arrow, ±3°; `docs/measurements.md`) → `geometry.json` `site` → Blender sun (styles no longer
+    hard-code 90°, they may override) and Pascal `site.northRotation`. The Pascal export also has floor slabs now.
+    Styled/neutral renders made before this used 90° (east).
   - Added `dining_wide` and `dining_to_living` to the default mood hero cameras (`HERO_CAMERAS`, max 4 shots/round;
     both use the `kitchen_dining` reference board) (2026-12-04). `dining_wide`: just inside the garden doors of the
     dining bay (between the slanted left wall and the bay's corner pier), a wide view over the dining table towards

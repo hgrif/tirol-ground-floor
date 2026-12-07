@@ -26,3 +26,12 @@ def test_footprint_plausible():
 def test_geometry_export_roundtrip():
     geo = export_geometry(Plan.load())
     assert {"walls", "rooms", "openings", "footprint"} <= geo.keys()
+
+
+def test_site_bearing_is_data_and_reaches_geometry():
+    plan = Plan.load()
+    assert 0 <= plan.garden_azimuth_deg < 360 and plan.site["source"]
+    assert export_geometry(plan, out=None)["site"]["garden_azimuth_deg"] == plan.garden_azimuth_deg
+    bad = Plan({**plan.raw, "site": {"garden_azimuth_deg": 400, "confidence": "guess"}})
+    issues = " ".join(validate(bad))
+    assert "garden_azimuth_deg" in issues and "site.confidence" in issues and "no source" in issues

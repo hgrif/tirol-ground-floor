@@ -11,6 +11,7 @@ from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parents[2]
 PLAN_PATH = ROOT / "model/plan.json"
+DEFAULT_GARDEN_AZIMUTH_DEG = 90.0  # used only when plan.json has no site.garden_azimuth_deg
 
 
 @dataclass
@@ -49,6 +50,19 @@ class Plan:
     @property
     def drainage(self) -> list[dict]:
         return self.raw.get("drainage", [])
+
+    @property
+    def site(self) -> dict:
+        return self.raw.get("site") or {}
+
+    @property
+    def garden_azimuth_deg(self) -> float:
+        """Compass bearing (deg clockwise from true north) of plan +y, the view from the house into the garden.
+
+        +x (party wall) then bears azimuth + 90 and the street (-y) azimuth + 180. Falls back to 90 (east, the old
+        default of the Blender styles) when plan.json has no ``site`` block.
+        """
+        return float(self.site.get("garden_azimuth_deg", DEFAULT_GARDEN_AZIMUTH_DEG)) % 360.0
 
     def wall(self, wall_id: str) -> dict:
         return next(w for w in self.walls if w["id"] == wall_id)

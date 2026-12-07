@@ -105,9 +105,11 @@ class LightingSpec(_Strict):
     """Daylight & interior lighting settings for Utrecht (52.06 N, 5.13 E).
 
     `garden_azimuth_deg` is the compass bearing of +y (the rear garden): 0 = North, 90 = East, 180 = South, 270 = West.
+    Leave it out (None) to use the plan's own bearing (plan.json `site.garden_azimuth_deg` -> geometry.json `site`);
+    set it only to override that, e.g. for a lighting study.
     """
 
-    garden_azimuth_deg: float = Field(default=90.0, ge=0.0, lt=360.0)
+    garden_azimuth_deg: float | None = Field(default=None, ge=0.0, lt=360.0)
     latitude_deg: float = 52.06
     preset: LightingPreset = "afternoon"
     interior_kelvin: int = Field(default=2800, ge=2000, le=6500)
