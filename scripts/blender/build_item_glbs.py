@@ -58,15 +58,9 @@ def frame(key: str, w: float, d: float, h: float, coll, **extra) -> furniture.St
 def build_sofa_fat_joe(coll) -> None:
     """Loods 5 Fat Joe: ochre / bronze tufted velvet (photo data/inspiratie/couch.jpg) on a dark plinth."""
     fab = mat("velvet_ochre", "#8A5A1C", 0.8, sheen=1.0)
-    mats = {"metal_hardware": mat("plinth_dark", "#1E1A16", 0.6),
-            "accent_primary": mat("cushion_rust", "#B4643C", 0.9),
-            "accent_secondary": mat("cushion_cream", "#E8DCC4", 0.9)}  # fmt: skip
     f = frame("sofa_fat_joe", 1700, 3200, 670, coll, l_leg=1000)
-    furniture._sofa_fat_joe_styled(f, 1.0, fab, mats)
-    # the two loose scatter cushions stick out above the 670 back (bbox would be 0.82 m high): leave them out
-    for o in list(coll.objects):
-        if o.data.materials and o.data.materials[0].name.startswith("cushion_"):
-            bpy.data.objects.remove(o)
+    # same tufted builder as the Blender renders; no scatter cushions (they would stick out above the 670 back)
+    furniture.build_fat_joe(f, 1.0, fab, mat("plinth_dark", "#1E1A16", 0.6))
 
 
 def build_armchair_luca(coll) -> None:
