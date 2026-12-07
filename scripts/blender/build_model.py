@@ -714,6 +714,34 @@ def _build_exterior_context(bounds, coll, mats: dict, style: dict | None = None)
         )
 
 
+def _build_neighbour_context(geo: dict, coll, mats: dict | None) -> None:
+    """Neighbours' structures from geometry["neighbours"] (context only, outside 104's footprint).
+
+    Tirol 106's garden shed (N106_shed): flat-roofed brick shed directly behind 104's old shed / rear cupboard.
+    Footprint and roof-edge height come from plan.json (1995 extension drawing, blad 02); the roof build-up and
+    the garden door are visual assumptions.
+    """
+    brick = mats["neighbour_brick"] if mats else material("neighbour_brick", (0.62, 0.36, 0.28), roughness=0.85)
+    roof = mats["neighbour_roof"] if mats else material("neighbour_roof", (0.16, 0.16, 0.17), roughness=0.9)
+    door_mat = mats["neighbour_door"] if mats else material("neighbour_door", (0.30, 0.22, 0.16), roughness=0.7)
+    for n in geo.get("neighbours", []):
+        if n.get("kind") != "garden_shed":
+            continue
+        ring = clean_ring(n["polygon"])
+        xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+        top = n.get("top_level", 2400) * MM
+        prism(f"{n['id']}_walls", n["polygon"], 0.0, top, coll, brick)
+        ov, rt = 0.12, 0.14  # roof overhang and build-up (bitumen/gravel, fascia): assumption, not measured
+        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)  # already metres (clean_ring)
+        # no overhang on the side that abuts 104's rear cupboard (y0)
+        roof_poly = [[x0 - ov, y0], [x1 + ov, y0], [x1 + ov, y1 + ov], [x0 - ov, y1 + ov]]
+        prism(f"{n['id']}_roof", [[x / MM, y / MM] for x, y in roof_poly], top, top + rt, coll, roof)
+        door = n.get("door") or {}
+        if door.get("x_range"):
+            a, b = door["x_range"]
+            box(f"{n['id']}_door", ((a + b) / 2 * MM, y1 + 0.015, 1.0), ((b - a) * MM, 0.03, 2.0), 0.0, coll, door_mat)
+
+
 def build(geo: dict, style: dict | None = None) -> dict:
     assert geo.get("units", "mm") == "mm", "geometry.json is expected in mm"
     cols = {n: collection(n) for n in ["Walls", "Floors", "Openings", "Fixtures", "Labels", "Cameras", "Lights"]}
@@ -978,6 +1006,9 @@ def build(geo: dict, style: dict | None = None) -> dict:
     if styled:
         cols["Exterior"] = collection("Exterior")
         _build_exterior_context(bounds, cols["Exterior"], smats, style=style)
+    if geo.get("neighbours"):
+        cols["Neighbours"] = collection("Neighbours")
+        _build_neighbour_context(geo, cols["Neighbours"], smats if styled else None)
 
     report["bounds"] = bounds
     return report
@@ -2012,6 +2043,8 @@ def render_conditioning_passes(
         lc["ScaleFigures"].exclude = True  # keep conditioning passes free of low-poly mannequins
     if "Exterior" in lc:
         lc["Exterior"].exclude = True  # keep conditioning passes strictly on interior + openings
+    if "Neighbours" in lc:
+        lc["Neighbours"].exclude = True
 
     # Hide glass panes during clay/depth/edges so windows don't occlude depth or edges
     glass_obs = [ob for ob in cols["Openings"].objects if ob.get("kind") == "glass"]
@@ -2152,6 +2185,8 @@ def render_conditioning_passes(
         ob.hide_render = False
     if "Exterior" in lc:
         lc["Exterior"].exclude = False
+    if "Neighbours" in lc:
+        lc["Neighbours"].exclude = False
     return out_files
 
 
@@ -2237,6 +2272,8 @@ def render_all(
         lc["Labels"].exclude = label_z is None  # variant perspective views: no labels inside furniture
         if "Exterior" in lc:
             lc["Exterior"].exclude = not show_ext
+        if "Neighbours" in lc:  # neighbour context in every perspective view, never in the flat plan view
+            lc["Neighbours"].exclude = key == "top_ortho"
         if "ScaleFigures" in lc:
             # Show scale figures in bird's-eye overviews, hide in styled eye-level & named eye/* shots so mannequins don't block lenses
             lc["ScaleFigures"].exclude = ceilings and (styled or key.startswith("eye/"))
