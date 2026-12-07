@@ -1,6 +1,6 @@
 # check-variant optie_4: OK
 
-**0 errors, 12 warnings, 19 info**
+**0 errors, 12 warnings, 20 info**
 
 ## Geometry validity
 
@@ -20,6 +20,10 @@
 - **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
 - **info**: front door -> door O_toilet (wc/bathroom): narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_toilet`
+
+## Door swings
+
+- **info**: O_living_hall: swing not specified (cannot check the leaf) `O_living_hall`
 
 ## Kitchen
 
@@ -60,7 +64,7 @@
 ## Metrics
 
 - Room area: 90.9 m2 (hall 4.5, kitchen_dining 29.7, living 26.7, stair 2.1, storage 8.7, study 17.8, technical 0.3, wc 1.1)
-- Counts: items 24, walls_removed 3, walls_added 2, openings_removed 4, openings_added 3, openings_modified 0, rooms_removed 1, rooms_added 3
+- Counts: items 24, walls_removed 3, walls_added 2, openings_removed 4, openings_added 3, openings_modified 1, rooms_removed 1, rooms_added 3
 - Counter length: 4920 mm
 - Work triangle: sink-hob 1400 mm, hob-fridge 1250 mm, fridge-sink 2650 mm, sum 5300 mm
 

@@ -842,7 +842,8 @@
    "depth": 110,
    "angle_rad": 1.5708,
    "z0": 0,
-   "z1": 1990
+   "z1": 1990,
+   "leaf": "glass"
   },
   {
    "id": "O_toilet",
@@ -907,7 +908,8 @@
    "depth": 290,
    "angle_rad": 0.0,
    "z0": 0,
-   "z1": 2300
+   "z1": 2300,
+   "leaf": "glass"
   },
   {
    "id": "O_dining_window_r",
@@ -946,7 +948,8 @@
    "depth": 290,
    "angle_rad": -0.54831,
    "z0": 0,
-   "z1": 2300
+   "z1": 2300,
+   "leaf": "glass"
   },
   {
    "id": "O_kitchen_glazing_2",
