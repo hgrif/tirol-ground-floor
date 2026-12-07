@@ -1434,85 +1434,53 @@ def adjacent_ceiling(poly_mm, rooms, tol_mm=50.0) -> float:
     return (min(hs) if hs else 2400) * MM
 
 
-STAIR_TREAD_T = 0.040  # tread thickness (m)
-STAIR_STEP_T = STAIR_TREAD_T  # folded-plate / stepped riser slab thickness (m)
-STAIR_NOSING = 0.020  # tread overhang past the riser board
-
-
-def _extruded_x(bm, profile_yz, xa: float, xb: float) -> None:
-    """Add a closed solid to bm: a convex (y, z) profile (metres) extruded along x from xa to xb."""
-    if signed_area(profile_yz) < 0:  # counter-clockwise in (y, z) -> the +x cap faces +x
-        profile_yz = list(reversed(profile_yz))
-    a = [bm.verts.new((xa, y, z)) for y, z in profile_yz]
-    b = [bm.verts.new((xb, y, z)) for y, z in profile_yz]
-    bm.faces.new(list(reversed(a)))  # normal -x
-    bm.faces.new(b)  # normal +x
-    n = len(profile_yz)
-    for i in range(n):
-        j = (i + 1) % n
-        bm.faces.new((a[i], a[j], b[j], b[i]))
-
-
-def _mesh_object(name: str, bm, coll, mat) -> bpy.types.Object:
-    bm.normal_update()
-    me = bpy.data.meshes.new(name)
-    bm.to_mesh(me)
-    bm.free()
-    ob = bpy.data.objects.new(name, me)
-    coll.objects.link(ob)
-    if mat:
-        me.materials.append(mat)
-    return ob
-
-
-STAIR_RISER_TARGET = 0.19  # m, target riser height: the riser count follows from the floor-to-floor height
+STAIR_TREAD_T = 0.040  # tread and riser plate thickness (m)
 STAIR_WELL_T = 0.05  # lining of the stairwell above the ground-floor ceiling (eye-level views only)
 FIRST_FLOOR_CEILING = 2.45  # m above the first floor: closes the stairwell at the top (1985 drawing: 2700 - slab)
 
 
 def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=None, panel_mat=None) -> list:
-    """Closed straight folded-plate zig-zag flight over the fixture's bbox, rising towards +y (rear) to the first floor.
+    """Stair from the layout in geometry.json (`f["stair"]`, computed by `tirol.stair.stair_layout`, the same numbers
+    the Pascal export uses): `risers` equal steps (13, M22) of `storey / risers`, rising towards the rear, with a
+    quarter turn (winder) over the last `turn_steps` steps when the plan says so.
 
-    The riser count follows from `floor_to_floor` (m; 2700 per the 1985 drawing p.15, ~0.19 per riser = 14 risers);
-    the last riser lands on the first-floor floor at the garden end of the bbox, so the flight has n - 1 treads over
-    the bbox length. Treads ({id}_stepNN) and risers/stootborden ({id}_riserNN) span the full stair width x0..x1 with
-    40 mm folded-plate thickness, meeting edge-to-edge with zero gap or overlap so the stepping pattern is visible from
-    the side (no stringers, flat diagonal soffit, or upward triangular side panels). Both treads and risers use `mat`
-    (aubergine). `panel_coll` and `panel_mat` are accepted for call-site compatibility; returns `[]`.
+    Each step is a folded plate: a tread slab ({id}_stepNN, top at the step's elevation, 40 mm thick, over the step's
+    plan polygon) and a riser/stootbord ({id}_riserNN, 40 mm, under the tread's front edge down to the previous step).
+    The last tread is level with the first floor. `panel_*` and `floor_to_floor` are kept for call-site compatibility;
+    returns `[]`.
     """
-    del panel_coll, panel_mat
-    ring = clean_ring(f["polygon"])
-    xs, ys = [p[0] for p in ring], [p[1] for p in ring]
-    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-    n_risers = max(2, round(floor_to_floor / STAIR_RISER_TARGET))
-    riser = floor_to_floor / n_risers
-    n = n_risers - 1  # treads; the top riser arrives at the first-floor floor (y1)
-    g = (y1 - y0) / n
-
-    def rect(ya, yb, za, zb):  # (y, z) rectangle
-        return [(ya, za), (yb, za), (yb, zb), (ya, zb)]
-
-    for k in range(n):
-        yf = y0 + k * g  # riser line of step k
-        zt = (k + 1) * riser  # top of tread k
-        bm = bmesh.new()
-        _extruded_x(bm, rect(max(y0, yf - STAIR_NOSING), yf + g + STAIR_STEP_T, zt - STAIR_TREAD_T, zt), x0, x1)
-        ob = _mesh_object(f"{f['id']}_step{k + 1:02d}", bm, coll, mat)
+    del panel_coll, panel_mat, floor_to_floor
+    lay = f["stair"]
+    rise = lay["rise"] * MM
+    t_mm = STAIR_TREAD_T / MM
+    for k, st in enumerate(lay["steps"], 1):
+        z1 = st["elevation"] * MM
+        ob = prism(f"{f['id']}_step{k:02d}", st["polygon"], z1 - STAIR_TREAD_T, z1, coll, mat)
         ob["kind"] = f["kind"]
-        bm = bmesh.new()
-        _extruded_x(bm, rect(yf, yf + STAIR_STEP_T, k * riser, zt - STAIR_TREAD_T), x0, x1)
-        ob = _mesh_object(f"{f['id']}_riser{k + 1:02d}", bm, coll, mat)
+        (px, py), (qx, qy) = st["front"]
+        poly = st["polygon"]
+        cx = sum(p[0] for p in poly) / len(poly)
+        cy = sum(p[1] for p in poly) / len(poly)
+        nx, ny = -(qy - py), qx - px  # normal of the front edge, flipped to point into the tread
+        if nx * (cx - px) + ny * (cy - py) < 0:
+            nx, ny = -nx, -ny
+        ln = math.hypot(nx, ny)
+        nx, ny = nx / ln * t_mm, ny / ln * t_mm
+        ob = prism(
+            f"{f['id']}_riser{k:02d}",
+            [[px, py], [qx, qy], [qx + nx, qy + ny], [px + nx, py + ny]],
+            z1 - rise,
+            z1 - STAIR_TREAD_T,
+            coll,
+            mat,
+        )
         ob["kind"] = f["kind"]
-    # top riser + nosing strip at the first-floor edge (the floor itself is part of the stairwell)
-    bm = bmesh.new()
-    _extruded_x(bm, rect(y1, y1 + STAIR_STEP_T, n * riser, floor_to_floor - STAIR_TREAD_T), x0, x1)
-    ob = _mesh_object(f"{f['id']}_riser{n + 1:02d}", bm, coll, mat)
-    ob["kind"] = f["kind"]
-    bm = bmesh.new()
-    _extruded_x(bm, rect(y1 - STAIR_NOSING, y1 + 0.10, floor_to_floor - STAIR_TREAD_T, floor_to_floor), x0, x1)
-    ob = _mesh_object(f"{f['id']}_step{n + 1:02d}", bm, coll, mat)
-    ob["kind"] = f["kind"]
     return []
+
+
+def lay_w(f: dict) -> float:
+    """Stair width in m (the winder square beside a turned stair)."""
+    return f["stair"]["width"] * MM
 
 
 def build_stairwell(f: dict, floor_to_floor: float, ceilings: list, ceil_z: float, cols: dict, mat) -> None:
@@ -1539,8 +1507,13 @@ def build_stairwell(f: dict, floor_to_floor: float, ceilings: list, ceil_z: floa
     t = STAIR_WELL_T
     land = 1.0  # m of first-floor landing past the top step
     top = floor_to_floor + FIRST_FLOOR_CEILING
-    ya, yb = y0, y1 + land
     coll = cols["Ceilings"]
+    ex = (f.get("stair") or {}).get("exit_dir", [0.0, 1.0])[0]  # -1 / +1: the flight turns out through the x0 / x1 side
+    ya, yb = y0, y1 + (0.0 if ex else land)
+    la, lb = (
+        (x0 - land if ex < 0 else x0),
+        (x1 + land if ex > 0 else x1),
+    )  # lining extent along x (landing beside a turn)
 
     def slab(name, xa, xb, y_a, y_b, za, zb):
         ob = prism(f"{f['id']}_{name}", [[xa / MM, y_a / MM], [xb / MM, y_a / MM], [xb / MM, y_b / MM],
@@ -1550,17 +1523,23 @@ def build_stairwell(f: dict, floor_to_floor: float, ceilings: list, ceil_z: floa
 
     z_well = ceil_z + CEILING_T + 0.001  # start just above ceiling slab so stairwell walls never z-fight in Cycles
     xr_off = 0.002  # keep well_R clear of W_party's inner face (x = x1)
-    slab("well_L", x0 - t, x0, ya - t, yb + t, z_well, top)
-    slab("well_R", x1 + xr_off, x1 + t + xr_off, ya - t, yb + t, z_well, top)
-    slab("well_front", x0, x1 + xr_off, ya - t, ya, z_well, top)
-    slab("well_back", x0, x1 + xr_off, yb, yb + t, z_well, top)
-    slab("landing", x0, x1, y1 + 0.10, yb, ceil_z + CEILING_T, floor_to_floor)
-    slab("well_cap", x0 - t, x1 + t + xr_off, ya - t, yb + t, top, top + CEILING_T)
+    if ex >= 0:  # the turn side is left open: the stair walks out through it onto the landing
+        slab("well_L", x0 - t, x0, ya - t, yb + t, z_well, top)
+    if ex <= 0:
+        slab("well_R", x1 + xr_off, x1 + t + xr_off, ya - t, yb + t, z_well, top)
+    slab("well_front", la, lb + xr_off, ya - t, ya, z_well, top)
+    slab("well_back", la, lb + xr_off, yb, yb + t, z_well, top)
+    if ex:  # landing beside the turn (the last tread is level with it), closed at its far end
+        slab("landing", la, lb, y1 - lay_w(f), y1, ceil_z + CEILING_T, floor_to_floor)
+        slab("well_end", la - t if ex < 0 else lb, la if ex < 0 else lb + t, ya - t, yb + t, z_well, top)
+    else:
+        slab("landing", x0, x1, y1 + 0.10, yb, ceil_z + CEILING_T, floor_to_floor)
+    slab("well_cap", la - t, lb + t + xr_off, ya - t, yb + t, top, top + CEILING_T)
     light = bpy.data.lights.new(f"{f['id']}_well_light", "POINT")
     light.energy = 40
     light.shadow_soft_size = 0.5
     lo = bpy.data.objects.new(f"{f['id']}_well_light", light)
-    lo.location = ((x0 + x1) / 2, (y1 + yb) / 2, top - 0.4)
+    lo.location = (((la + lb) / 2 if ex else (x0 + x1) / 2), (y1 - lay_w(f) / 2 if ex else (y1 + yb) / 2), top - 0.4)
     cols["Lights"].objects.link(lo)
 
 
