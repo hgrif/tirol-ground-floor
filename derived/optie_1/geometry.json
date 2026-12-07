@@ -2032,7 +2032,47 @@
      "role": "oven_compact",
      "offset": 2100.0
     }
-   ]
+   ],
+   "kitchen": {
+    "tier": "tall",
+    "freestanding": false,
+    "front_depth": 620,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 600,
+      "roles": [
+       "freezer"
+      ]
+     },
+     {
+      "x0": 600.0,
+      "w": 600.0,
+      "roles": []
+     },
+     {
+      "x0": 1200.0,
+      "w": 600,
+      "roles": [
+       "fridge"
+      ]
+     },
+     {
+      "x0": 1800.0,
+      "w": 600,
+      "roles": [
+       "oven",
+       "oven_compact"
+      ]
+     },
+     {
+      "x0": 2400.0,
+      "w": 600.0,
+      "roles": []
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "K_island",
@@ -2093,7 +2133,51 @@
      "role": "dishwasher",
      "offset": 3250.0
     }
-   ]
+   ],
+   "kitchen": {
+    "tier": "base",
+    "freestanding": true,
+    "front_depth": 600.0,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 450.0,
+      "roles": []
+     },
+     {
+      "x0": 450.0,
+      "w": 450.0,
+      "roles": []
+     },
+     {
+      "x0": 900.0,
+      "w": 800,
+      "roles": [
+       "hob"
+      ]
+     },
+     {
+      "x0": 1700.0,
+      "w": 500.0,
+      "roles": []
+     },
+     {
+      "x0": 2200.0,
+      "w": 800,
+      "roles": [
+       "sink"
+      ]
+     },
+     {
+      "x0": 3000.0,
+      "w": 600,
+      "roles": [
+       "dishwasher"
+      ]
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "D_table",
