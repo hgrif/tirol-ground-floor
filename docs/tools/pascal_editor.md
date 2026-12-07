@@ -279,7 +279,16 @@ values the styled Blender renders use; `site.metadata.tirol_export.style` record
   TV hangs flat on the living-room face of the entrance wall (no foot), the island pendant hangs from the kitchen
   ceiling; no console errors.
 
-## Import back (planned, step 2)
+## Mixes and part tags
+
+`uv run tirol pascal --mix optie_2 --shed tall_cabinets --open` pushes a mix-and-match variant as its own project
+(`tirol-_mix_optie_2_shed-tall_cabinets`). Every node a part owns carries `metadata.tirol_part` ("slot/part", or
+"tweaks") next to `tirol_id`, so the import step knows which file an edit belongs to ([ops.md](ops.md)).
+
+## Import back (planned, step 3)
+
+The import writes its changes as `tirol op` commands ([ops.md](ops.md)): moved item → `move-item`, resized run →
+`resize-run` / `move-appliance`, moved wall → `move-wall`, deleted node → `remove-item`, paint → `paint`.
 
 Read the saved project JSON (`derived/<name>/pascal/edited/latest.json` from `--pull`, `{ nodes, rootNodeIds }`), match nodes by `metadata.tirol_id`, and write changes into the
 variant JSON: item `x, y` = (X × 1000, −Z × 1000), rotation = yaw in degrees; sofa parts → back to the L item; a

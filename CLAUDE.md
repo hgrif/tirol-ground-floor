@@ -49,6 +49,9 @@ uv run python scripts/make_people.py   # (re)generate MakeHuman scale figures as
 uv run tirol check-variant <name>      # design variant: apply + checks -> report.md
 uv run tirol render-variant <name>     # + geometry.json, plan/{plan.png,compare.png,plan.dxf}
 uv run tirol variant-all               # all variants in model/variants/
+uv run tirol op show <name> | op <command> <name> …   # edit a variant / its parts by command (docs/tools/ops.md)
+uv run tirol fit <op command …>        # fits / does not fit / insufficient evidence (+ next action)
+uv run tirol parts | mix <v> --<slot> <part> | compare-slot <slot> --on <v>   # mix and match parts
 uv run python scripts/blender/run.py --variant <name>   # Blender top/bird's-eye/eye-level renders of a variant
 uv run python scripts/variant_discussion.py [name]      # sketch | render discussion sheets (docs/figures/variant_discussion/)
 uv run tirol mood <name> [--cam a,b] [--yes]   # Layer-2 AI mood via Gemini (Pro 2K): dry run unless --yes;
@@ -64,6 +67,10 @@ uv run tirol pascal [<variant> ... | --all] [--open | --pull]      # Pascal Edit
 ## Design variants
 `model/variants/<name>.json` = base plan.json + changes as data (walls/openings/rooms removed/added/modified,
 furniture from `src/tirol/design/library.py`). Format: `src/tirol/design/model.py`; checks: `checks*.py`.
+optie_1–3 are **recipes**: `"parts": {slot: part}` picking `model/parts/<slot>/<part>.json` (+ optional `tweaks`);
+history in `docs/variant_history/`. Edit them with `uv run tirol op …` (edits the owning part, re-runs the checks;
+a shared part reaches every variant using it) rather than by hand; judge placements with `uv run tirol fit …`
+(skills `kitchen-fit`, `clearance-fit`, `place-appliance`). Reference: `docs/tools/ops.md`.
 Sketch → variant workflow: `docs/design_workflow.md` (read intent from sketches, never dimensions).
 
 ## Key facts
