@@ -1,0 +1,124 @@
+# Plan: moving day-to-day design work into Pascal
+
+Status: proposal, 2026-12-07. Background:
+- [research/pascal_vs_blender/README.md](research/pascal_vs_blender/README.md) (side-by-side test of `optie_2`);
+- [tools/pascal_editor.md](tools/pascal_editor.md) (current export and push);
+- the architecture review of 2026-12-07 (step B is done: one shared kitchen model in `src/tirol/design/kitchen.py`).
+
+## Why
+
+Making a new variant costs many tokens: the agent reads and rewrites variant JSON files of 750–1070 lines. "Add a
+fridge" or "move a wall" is not obvious. The local Pascal editor lets the owner do those edits by dragging,
+painting and looking in 3D, at no token cost. On a fixed camera its geometry matches Blender (see the research page).
+
+## What stays where
+
+| Concern | Lives in | Why |
+|---|---|---|
+| Measured base: walls, openings, rooms, heights, each with a `confidence` tag and source | `model/plan.json` + `model/measurements.csv` | Pascal has no confidence or source per value. Site measurements are applied here (`tirol apply-measurements`). |
+| Design variants: what changes per option | `model/variants/<name>.json` (git) | Readable diffs, can be replayed on a corrected base, reviewed per commit. Pascal stores scenes in a local SQLite file. |
+| Design checks: walkways, clearances, work triangle, drains, structure, underfloor heating | `src/tirol/design/checks*.py` → `report.md` | Pascal's own checks (collisions, `verify_scene`) are far narrower. |
+| Kitchen layout: modules, appliances, back rows | `src/tirol/design/kitchen.py` → `geometry.json` | One model that every exporter draws from. |
+| **Hand editing**: moving furniture, a wall, a cabinet; trying a layout | **Pascal (local)** | Interactive, instant, no tokens. |
+| **Quick looks**: layout and sightlines, rough light and mood | **Pascal (local)** | Real-time 3D with a sun and sky. Good enough to judge a layout. |
+| **Finishes**: wall colours, floor, cabinet fronts | **Pascal (paint)**, pulled back into `model/styles/` | Painting is far quicker than editing style JSON. |
+| Own furniture (Fat Joe sofa, Luca chairs, organic table) | `assets/furniture/<key>.glb`, built by a Blender script | One model that Blender renders and Pascal shows (uploaded to the local editor's file store). |
+| Realistic daylight renders, fixed cameras for comparing variants | Blender (on request only) | Pascal draws in real time with no bounce light. Its Sky settings live in the browser, so they can't be scripted. |
+| Hand-off to engineer and contractor | IFC export (later) | Pascal can export IFC4 too. Decide at step 6 of the roadmap. |
+
+**Rule: one way in per editor.** The owner edits in Pascal. The agent edits through `tirol op …` commands. Both end
+up as variant JSON changes in git, and the checks run on every change. Nothing is edited in Pascal *and* in the JSON
+at the same time.
+
+## The loop
+
+```
+plan.json + variant.json ──tirol pascal <v> --open──▶ local Pascal (tirol-<v>)
+        ▲                                                │  owner drags / paints
+        │                                                ▼
+   git commit ◀── review diff + report.md ◀── tirol pascal <v> --pull --apply
+                                                (edits → tirol op commands → variant.json; checks run)
+```
+
+## Phases
+
+### 1. Export completeness (in progress)
+Make the Pascal scene show what the variant contains, so what you edit is what you get.
+- [x] Kitchen runs and islands from the shared kitchen model (step B).
+- [ ] Own furniture GLBs uploaded on `--open` (Fat Joe sofa first, then Luca chairs and organic table); subagent at
+  work.
+- [ ] Floor slabs per room, so floors show and can be painted; subagent at work.
+- [ ] Garden bearing in `plan.json` → Pascal north and Blender's sun default; subagent at work. Needs the owner to
+  confirm the bearing if no drawing states it.
+- [ ] Still missing: dining chairs (part of the table item), pendants and wall art (need a ceiling or wall host), the
+  stair, the wall-mounted TV (renders on a foot). Approach: own GLBs where the catalogue has no fit; a hosted
+  item for pendants and wall art if the schema allows it.
+- [ ] Fix the "wall ends not joined" warnings: our walls are exported as centrelines and snapped, and four ends do
+  not meet.
+
+Done when a pushed variant shows everything in its `report.md` item list, with no editor warnings.
+
+### 2. Edit commands (`tirol op`)
+The agent's way in, and the target format for Pascal imports.
+- `ops.py`: `move-item`, `place`, `remove-item`, `add-appliance` / `move-appliance` / `resize-run`, `move-wall`
+  (also updates the openings and rooms that refer to the wall; needs `walls_modify` in the variant model),
+  `add-wall`, `add-opening` / `move-opening`, `paint` (finishes into the variant's style), `show` (a compact table),
+  `fork`.
+- Each command validates, writes the variant JSON, runs the checks and prints a short summary.
+- Check skills in the furniture-fit style (`.claude/skills/kitchen-fit`, `clearance-fit`, `place-appliance`). Each
+  returns *fits / does not fit / insufficient evidence* plus one next action. "Insufficient evidence" is driven by
+  the `confidence` of the dimensions involved, e.g. "measure M23".
+
+### 3. Pull edits back (`tirol pascal <v> --pull --apply`)
+- Read `edited/latest.json` (already saved by `--pull`). Match nodes on `metadata.tirol_id` and compare with the
+  pushed version (`pushed.json`).
+- Turn the differences into ops:
+  - an item moved or rotated → `move-item`;
+  - a cabinet module resized or swapped → `resize-run` / `move-appliance`;
+  - a wall moved → `move-wall`;
+  - a node deleted → `remove-item`;
+  - a new catalogue item → `place` with the nearest library type, flagged for review;
+  - paint → `paint`.
+- Print the ops for review (dry run by default), then apply, re-run the checks and show the git diff.
+- Unknown edits (new walls drawn freehand, Pascal-only features) are listed, not applied silently.
+- Test: push, then pull with no edits, gives an empty op list. Moving one cabinet and one wall gives exactly
+  those ops.
+
+### 4. Finishes from Pascal
+- Pull the paint per surface (walls inside and outside, floors, cabinet fronts, item parts) into
+  `model/styles/<style>.json` or the variant's item `color`.
+- Blender's styled renders then reproduce what the owner painted.
+- Limits found: painting needs a named wall face for 12 of 34 walls, and cabinet fronts paint per module.
+
+### 5. Pictures from Pascal
+- Keep the browser camera capture (`docs/research/pascal_vs_blender/scripts/`) as an optional
+  `tirol pascal <v> --shots`. It uses the variant's cameras, at about 2 s per view.
+- It is fragile: it reaches into Pascal internals. Pin the CLI version and keep a smoke test.
+- Revisit when local `view_scene` gets a renderer (in 1.1.6 it returns `view_unavailable`).
+- Blender renders become the exception: final daylight shots per variant, on request.
+
+## Risks and how we handle them
+
+- **Pascal changes quickly.** Pin `@pascal-app/cli@1.1.6`, validate every scene with `validate_scene.mjs`, and
+  upgrade deliberately with the tests as the gate.
+- **Edits made only in Pascal are lost on the next `--open`.** `--open` already backs up the stored graph first.
+  Phase 3 makes pulling routine; until then, `--pull` before pushing.
+- **Two sources of truth creep in.** Hold the rule above: the variant JSON is what is committed. A Pascal project is
+  a view of it, re-creatable at any time.
+- **Credits or uploads by accident.** Local editor only. Never `editor.pascal.app`, `pascal architect`,
+  `pascal agent` or `viewer deploy`.
+- **The sun is not reproducible.** The Sky panel's time and weather live in the browser and follow today's date.
+  For decisions about light, use Blender with the recorded garden bearing.
+
+## Order and size
+
+| # | Work | Size | Depends on |
+|---|---|---|---|
+| 1 | Export completeness (GLBs, slabs, bearing, then remaining items) | M | — |
+| 2 | `tirol op` + check skills | L | step B (done) |
+| 3 | Pull → ops | M | 2 |
+| 4 | Finishes from Pascal | S–M | 3 |
+| 5 | `--shots` capture | S | 1 |
+
+Merge each phase to `main` when its checks pass. The full neutral Blender refresh happens once, on `main`, and only
+when the owner asks for renders.
