@@ -3,8 +3,8 @@
 [Pascal](https://github.com/pascalorg/editor) (MIT) is a browser-based 3D building editor with **parametric kitchen
 cabinets** (runs of modules with sink / hob / oven / fridge compartments, adjustable heights) and a furniture
 catalogue. We use it, like [Sweet Home 3D](sweet_home_3d.md), as a **hand-editing front-end**: export a plan, then
-interactively raise kitchen cabinets to the ceiling, move the oven to another module, move the couch. Reading the
-edits back into the variant JSON is the planned next step (see the end of this page).
+interactively raise kitchen cabinets to the ceiling, move the oven to another module, move the couch. `--pull` reads
+the edits back as `tirol op` commands, `--pull --apply` writes them into the variant (see the end of this page).
 
 ```bash
 uv run tirol pascal                 # base plan     -> derived/current/pascal/scene.json
@@ -12,7 +12,8 @@ uv run tirol pascal optie_1         # one variant   -> derived/optie_1/pascal/sc
 uv run tirol pascal --all           # base + every variant
 uv run tirol pascal --all --style=tirol_main   # wall / frame colours from another style profile (default tirol_main)
 uv run tirol pascal optie_1 --open  # export + push into the local editor + open it in the browser
-uv run tirol pascal optie_1 --pull  # save the editor's current graph (your edits) without exporting
+uv run tirol pascal optie_1 --pull  # save the editor's graph (your edits) + print them as `tirol op` commands, paint included (dry run)
+uv run tirol pascal optie_1 --pull --apply   # ... and apply them (owning part / style, checks, report), then git diff --stat
 ```
 
 **One command to open a plan: `--open`.** It exports, starts the local editor if it isn't running (`pascal start`),
@@ -24,16 +25,16 @@ one URL; re-running `--open` overwrites that project with a fresh export. `--no-
 **Your edits are saved before an overwrite.** `derived/<name>/pascal/pushed.json` records the version we sent. If the
 editor's version differs on the next `--open` (you edited, or the project existed already), the stored graph is first
 written to `derived/<name>/pascal/edited/tirol-<name>-v<version>.json` and `edited/latest.json`. Just viewing a scene
-doesn't change its version. `--pull` writes the same files on demand; `edited/latest.json` is what the import step will
-read. Reload the browser tab after an `--open`, so an open tab doesn't keep showing (and saving) the old scene.
+doesn't change its version. `--pull` writes the same files on demand; `edited/latest.json` is what the import reads.
+The graph we pushed is kept as `pushed_scene.json`: the baseline a pull is compared with. Reload the browser tab after an `--open`, so an open tab doesn't keep showing (and saving) the old scene.
 
 How it works (`src/tirol/pascal_live.py`): the local editor's own scene API on `127.0.0.1`, no login: `POST /api/scenes`
 `{id, name, graph}` creates, `PUT /api/scenes/<id>` `{graph, expectedVersion}` overwrites, `GET /api/scenes/<id>`
 returns `{version, graph, …}`. The `pascal` command is used when installed, else `npx @pascal-app/cli@1.1.6`.
 
 The scene files are derived (gitignored, regenerated in < 1 s, byte-identical for the same input). **`model/plan.json`
-and `model/variants/*.json` stay the source of truth**: edits made in Pascal are lost on the next export until the
-import step exists.
+and `model/variants/*.json` stay the source of truth**: edits made in Pascal are lost on the next `--open` unless you
+`--pull --apply` them first (the graph is backed up either way).
 
 ## Run Pascal locally — never the hosted workspace
 
@@ -53,7 +54,7 @@ API key.
    the editor**. The *Ready to import* dialog lists the counts (walls, doors, windows, zones, ceilings, items) and runs
    the same checks as `scripts/pascal/validate_scene.mjs`.
 4. To keep a copy of your edits: `uv run tirol pascal <name> --pull` (or the editor's save / download); that JSON has
-   the same `{ nodes, rootNodeIds }` shape and is what the import step will read.
+   the same `{ nodes, rootNodeIds }` shape and is what the import reads.
 
 Furniture models are Pascal's own catalogue GLBs, referenced by their public catalogue URL (Pascal's asset CDN), exactly as
 the editor stores an item dropped from its catalogue; fetching them sends no plan data. The exceptions are our own
@@ -154,7 +155,7 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 | opening `window` | `window` (`fixed`), centre height = sill + h/2 | glazing to the floor = sill 0 |
 | room | `zone` (polygon, name, `ceilingHeight`, `spaceRole: room`) + `ceiling` at the room's height | 2.45 house, 2.35 extension, 2.12/2.13 rear cupboard |
 | fixture `F_stair` (risers, `turn`, `turn_steps`) | native `stair` (+ `stair-segment` children): straight flight + square winder | see [Stair](#stair) |
-| room floor | `slab` (`slab_<room>`, `zoneIds` = its zone), top `elevation` 0 = finished floor (+ the variant's `floor_buildup.added_height_mm`), `thickness` 0.25 (estimate: system floor + screed) | one per room; overlapping rooms (stair in the living room) are cut, smallest room first, so each spot has one slab top (no z-fighting). Gives a real floor surface to paint |
+| room floor | `slab` (`slab_<room>`, `zoneIds` = its zone), top `elevation` 0 = finished floor (+ the variant's `floor_buildup.added_height_mm`), `thickness` 0.25 (estimate: system floor + screed) | one per room; overlapping rooms (stair in the living room) are cut, smallest room first, so each spot has one slab top (no z-fighting). Gives a real floor surface to paint; `metadata.zone` = the room's zone (decides `floor` vs `terrace` when paint is pulled back) |
 | `kitchen_run`, `kitchen_island`, `kitchen_peninsula`, `kitchen_counter_through_wall` | `cabinet` run, `runTier: base`, worktop | islands: 600 modules at the front + worktop overhang behind (`countertopBackOverhang`), finished back/ends |
 | `kitchen_run_tall` | `cabinet` run, `runTier: tall` | carcass = h − 100 plinth |
 | `wall_cabinets`, `tall_wall_cabinet`, `ufh_manifold` | `cabinet` run, `runTier: wall`, hung at `z0` | |
@@ -254,6 +255,49 @@ values the styled Blender renders use; `site.metadata.tirol_export.style` record
 - **Move the couch**: drag the sofa item; the Fat Joe is one item (own model); a catalogue L-sofa (`sofa_l`) is two
   items grouped in a collection, move both.
 
+## Painting: finishes back into the variant / style
+
+Paint in the editor (the brush, or a node's *Finish* field), then `tirol pascal <v> --pull`. It compares the
+pulled graph (`edited/latest.json`) with what we pushed (`pushed_scene.json`, else `scene.json`; only paint is compared, so moving things
+since the push does not matter) and prints `tirol op paint` commands next to the geometry ops (see *Import back*); `--apply` runs them (each one re-runs the
+checks, like any op). `src/tirol/pascal_paint.py` (`paint_ops(pushed, edited, variant)`), tests
+`tests/test_pascal_paint.py`. Phase 3's `--pull --apply` calls the same function.
+
+**What Pascal stores.** Paint lands in the node's `slots.<role>`: walls `a` / `b` (+ skirting / crown / chair rail),
+slabs and ceilings `surface`, cabinet runs *and* each module `front` / `carcass` / `countertop` / `plinth` / ...,
+doors and windows `frame` / `panel` / `casing-a` / `casing-b` / `sill`, items their model's surface names. A value
+is `#rrggbb` (what we export), `library:<id>` (a library material: colour = its preview colour from
+`src/tirol/pascal_materials.json`, regenerated by `scripts/pascal_material_library.py`; textured ones such as
+parquet are flagged as approximated) or `scene:<id>` (an exact-hex paint: the graph's
+`materials[<id>].material.properties.color`). `set_zone_intent`'s zone `floor.finish` counts as paint on that room's
+slabs.
+
+**Where it goes** (what Blender's styled renders read):
+
+| Painted in Pascal | Becomes |
+|---|---|
+| every interior wall face, one colour | style material `walls` (`tirol op paint <v> walls #… --style tirol_main`) |
+| every floor slab except the storage / technical / utility rooms (Blender's fixed `terrace` floor), one colour | style `floor` |
+| every ceiling, one colour | style `ceiling` |
+| every door / window frame, casing, sill and door leaf, one colour | style `window_frames` |
+| the stair (treads / body) | style `stair` |
+| every module front of one cabinet run / island / box cabinet, one colour | that item's `color` (`--part <slot>` of its part) |
+| a furniture item, one colour | that item's `color` (`--part <slot>`) |
+
+The style is the one the scene was exported with (`site.metadata.tirol_export.style`); a style op changes every
+variant rendered in that style. **Printed as notes, not applied** (the format has no place for them yet; Blender
+draws every wall with one material and every floor with `floor`): one wall face or some rooms only, exterior faces
+(no facade material), a single module's front (an item has one front colour: paint all its modules, back runs of an
+island included), worktop / carcass / plinth, generated dining chairs (style `dining_chairs`), two colours on one
+item, unknown values and paint reset to the editor's default.
+
+**The "12 of 34 walls" limit** (research, 2026-12-07) is the MCP `paint` tool's `role: "interior"`: Pascal refuses
+(`side_unknown`) a wall whose face lies in a room for part of its length only, whatever its stored sides. The brush
+in the editor paints a face directly, and the pull reads `slots.a` / `slots.b` whatever wrote them, so it is not a
+limit for painting by hand. A script must name the face (`a` / `b`); the export marks each face `interior` /
+`exterior` (`frontSide` / `backSide`) and paints the interior ones, so `slots` shows which face is which. Cabinet
+fronts are per module (`paint role:"front"` on a run only paints its end and back panels): paint the modules.
+
 ## Known gaps (spike)
 
 - Not exported: the WC ceiling box (fixture `F_wc_ceiling_koof`), the slatted screen, bike parking, scale figures.
@@ -283,15 +327,49 @@ values the styled Blender renders use; `site.metadata.tirol_export.style` record
 
 `uv run tirol pascal --mix optie_2 --shed tall_cabinets --open` pushes a mix-and-match variant as its own project
 (`tirol-_mix_optie_2_shed-tall_cabinets`). Every node a part owns carries `metadata.tirol_part` ("slot/part", or
-"tweaks") next to `tirol_id`, so the import step knows which file an edit belongs to ([ops.md](ops.md)).
+"tweaks") next to `tirol_id`, so the import knows which file an edit belongs to ([ops.md](ops.md)).
+Pull a mix with `--mix … --pull [--apply]` or its `_mix_…` name: with `--pull`, `--mix` reuses the existing mix
+instead of re-composing it (that would drop the tweaks a pull applied). `--mix … --open` *does* re-compose, so push an
+edited mix again by its `_mix_…` name. A pulled edit to a node a part owns lands in that (shared) part file, as with
+any `tirol op`.
 
-## Import back (planned, step 3)
+## Import back (`--pull [--apply]`, done 2026-12-07)
 
-The import writes its changes as `tirol op` commands ([ops.md](ops.md)): moved item → `move-item`, resized run →
-`resize-run` / `move-appliance`, moved wall → `move-wall`, deleted node → `remove-item`, paint → `paint`.
+```bash
+uv run tirol pascal optie_2 --pull             # fetch the editor's graph, print the edits as `tirol op` commands
+uv run tirol pascal optie_2 --pull --no-fetch  # the same from the last saved edited/latest.json (no editor needed)
+uv run tirol pascal optie_2 --pull --apply     # run them: each op edits its owning part, re-runs the checks
+```
 
-Read the saved project JSON (`derived/<name>/pascal/edited/latest.json` from `--pull`, `{ nodes, rootNodeIds }`), match nodes by `metadata.tirol_id`, and write changes into the
-variant JSON: item `x, y` = (X × 1000, −Z × 1000), rotation = yaw in degrees; sofa parts → back to the L item; a
-cabinet run's module widths / order / compartments → the item's `w`, `features` (role + offset from the run's left end)
-and `h` = plinth + carcass (+ worktop). Walls and openings are imported only as a reviewed diff (structural walls need
-the engineer). Nodes without a `tirol_id` are new objects to review by hand.
+`src/tirol/pascal_pull.py` compares the graph we pushed (`pascal/pushed_scene.json`; the last export `scene.json` if
+the scene was pushed before this existed) with `edited/latest.json`, node by node (Pascal ids are stable, derived from
+`metadata.tirol_id`), in plan mm: item `x, y` = (X × 1000, −Z × 1000), rotation = yaw in degrees. Differences under
+5 mm / 0.5° are float noise. Each op prints as a runnable command with the reason, and `--part <slot>` from
+`metadata.tirol_part` (none for base-plan nodes: they go to the recipe's tweaks).
+
+| Edit in Pascal | Op |
+|---|---|
+| item or cabinet run moved / turned | `move-item <id> --dx --dy --drot` (relative, so a variant edited since the push is not clobbered) |
+| run width changed | `resize-run <id> --w --anchor left\|right\|centre` (the end that stayed put) + `move-item` for any rest |
+| one appliance module moved / resized | `move-appliance <run> <role> --by [--w]` |
+| several modules moved (a swap) | `move-appliance … --remove` for each, then `add-appliance … --offset` (one by one they would collide) |
+| appliance module deleted | `move-appliance <run> <role> --remove` |
+| wall moved (every segment by the same vector) | `move-wall <id> --dx --dy` — flagged: may be structural, joints are listed, not moved |
+| door / window slid along its wall | `move-opening <id> --dx --dy` |
+| item / run deleted | `remove-item <id>` |
+| new catalogue item, or a copy of one of ours | `place <type> --x --y --rot [--w --d]` — flagged: nearest library type (same catalogue model, closest w × d) |
+| new cabinet run | `place kitchen_run\|kitchen_run_tall\|wall_cabinets … --w` — flagged: appliances are not copied |
+
+**Listed as unmapped, never applied:** walls drawn freehand (with their centreline in mm, for `op add-wall`), a wall
+end dragged on its own, deleted walls / openings / pillars, opening width / height / sill, a wall's thickness or
+height, resized furniture (scale), run depth / carcass height, a module's compartments (drawer → sink …), back runs of
+an island and L-sofa legs or generated dining chairs moved on their own, rooms / slabs / ceilings, stairs and every
+other Pascal-only field. Fields the editor adds that were not in the push are ignored.
+
+**Paint is separate.** Material / colour fields (`slots`, `material(s)`, `color`, …) are never compared here; phase 4
+(`tirol.pascal_paint.paint_ops`, when present) appends the `paint` ops, so the two never double-report.
+
+`--apply` runs the ops in order (walls, openings, resizes, moves, appliances, removals, placements) through
+`tirol op`; a rejected op is printed for running by hand, the others still apply. Afterwards the edited graph becomes
+the baseline, so pulling again does not apply the same edits twice; `--open` then pushes the updated variant back.
+Review `git diff --stat model/` (printed) and `report.md` before committing.

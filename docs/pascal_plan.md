@@ -1,6 +1,6 @@
 # Plan: moving day-to-day design work into Pascal
 
-Status: phases 1, 2 and 2b done (2026-12-07); phase 3 (pull → ops) next. Background:
+Status: phases 1, 2, 2b, 3 and 4 done (2026-12-07); phase 5 (pictures from Pascal) next. Background:
 - [research/pascal_vs_blender/README.md](research/pascal_vs_blender/README.md) (side-by-side test of `optie_2`);
 - [tools/pascal_editor.md](tools/pascal_editor.md) (current export and push);
 - the architecture review of 2026-12-07 (step B is done: one shared kitchen model in `src/tirol/design/kitchen.py`).
@@ -141,7 +141,35 @@ optie_1–3, and the extended hall is written twice with different ids (`W_entre
 Done when optie_1–3 are recipes of parts, and `tirol mix optie_2 --shed tall_cabinets` and
 `tirol compare-slot hall --on optie_3` work.
 
-### 3. Pull edits back (`tirol pascal <v> --pull --apply`)
+### 3. Pull edits back (`tirol pascal <v> --pull --apply`) (done 2026-12-07)
+Reference: [tools/pascal_editor.md](tools/pascal_editor.md#import-back---pull---apply-done-2026-12-07).
+
+Built: `src/tirol/pascal_pull.py` (diff → op list → `tirol op`), `--pull` now prints the ops (dry run), `--apply`
+runs them and prints `git diff --stat model/`, `--no-fetch` diffs the last saved pull without the editor. `--open`
+keeps the pushed graph as `pascal/pushed_scene.json`. Tests: `tests/test_pascal_pull.py` (graphs built in-process;
+an apply round trip on a throwaway mix with `derived/` in a tmp dir and `model/` restored).
+Decisions:
+- **Baseline = the pushed graph**, not a fresh export: the edits started from it. Scenes pushed before this existed
+  fall back to `scene.json` (with a warning). After `--apply` the edited graph becomes the baseline, so a second pull
+  does not apply the same edits again; `--open` then re-pushes the variant.
+- **Relative ops** (`--dx/--dy/--drot`, `--by`), so a variant changed since the push is not overwritten.
+- **Match on the Pascal node id** (stable, made from `tirol_id`), grouped by `tirol_id`: an island's runs, an L sofa's
+  legs and the generated dining chairs are one item; the front run / main leg is the reference and the rest must
+  follow rigidly (else a note). A copied node (new id, old `tirol_id`) is a new item → `place` its `tirol_type`.
+- **Module positions come from the geometry**, not the export metadata (stale once the edited graph is the baseline).
+  After a run resize, a module shift shared by every module is the run re-flowing, not an appliance move.
+- **A swap** (several modules moved in one run) becomes `--remove` + `add-appliance`, because one-by-one moves collide
+  in `_check_features` (the extra feature fields, e.g. `depth`, are reset: flagged).
+- **Walls** only as a whole: every segment by the same vector → `move-wall`, always flagged structural. One end
+  dragged, deleted walls, freehand walls → unmapped.
+- **Paint** is left to phase 4: material fields are stripped before any comparison; `diff()` calls
+  `tirol.pascal_paint.paint_ops` when that module exists (ImportError → skipped).
+- **Mixes**: `--mix … --pull` reuses the existing mix (re-composing would drop the applied tweaks).
+Limits: Pascal's own behaviour on a run resize (do modules re-flow or keep their places?) and on wall drags (do joined
+walls follow?) is not yet observed in the live editor; both cases are handled conservatively (note, not op). Room /
+slab / ceiling edits, opening resizes and furniture scaling have no op yet.
+
+The original brief:
 - Read `edited/latest.json` (already saved by `--pull`). Match nodes on `metadata.tirol_id` and compare with the
   pushed version (`pushed.json`).
 - Turn the differences into ops:
@@ -156,11 +184,36 @@ Done when optie_1–3 are recipes of parts, and `tirol mix optie_2 --shed tall_c
 - Test: push, then pull with no edits, gives an empty op list. Moving one cabinet and one wall gives exactly
   those ops.
 
-### 4. Finishes from Pascal
-- Pull the paint per surface (walls inside and outside, floors, cabinet fronts, item parts) into
-  `model/styles/<style>.json` or the variant's item `color`.
-- Blender's styled renders then reproduce what the owner painted.
-- Limits found: painting needs a named wall face for 12 of 34 walls, and cabinet fronts paint per module.
+### 4. Finishes from Pascal (done 2026-12-07)
+Reference: [tools/pascal_editor.md](tools/pascal_editor.md#painting-finishes-back-into-the-variant--style).
+Built: `src/tirol/pascal_paint.py` — `paint_ops(pushed, edited, variant) -> (op argv lists, notes)`, which phase 3
+calls, so paint comes back through the same `tirol pascal <v> --pull [--apply]` as the geometry (dry run by default; the `--paint` flag of the first cut was folded into it at the merge). Tests: `tests/test_pascal_paint.py`.
+
+Decisions:
+- **Uniform → style, local → item.** A paint that covers *every* surface of one style material in one colour becomes
+  `paint <v> <material> <hex> --style <style>`: interior wall faces → `walls`, floor slabs (not the storage /
+  technical / utility rooms, which Blender floors with its fixed `terrace`) → `floor`, ceilings → `ceiling`, door /
+  window frames, casings, sills, leaves → `window_frames`, the stair → `stair`. Cabinets (every module front of a
+  run, island or box cabinet) and furniture items become the item's `color` with `--part <slot>` of the owning part
+  (base items go to the tweaks), which Blender's styled build already prefers over the style material.
+- **No format change.** Per-wall, per-room, per-module and exterior-face finishes have no target that Blender draws
+  (one wall material, one floor material, one front colour per item, no facade material); they are printed as notes,
+  never silently dropped. Worktop / carcass / plinth, generated dining chairs, two colours on one item and paint
+  reset to the default are notes too.
+- **Values**: plain hex, `library:<id>` (mapped to its preview colour; `src/tirol/pascal_materials.json`, 138
+  materials of Pascal 1.1.6, `scripts/pascal_material_library.py`; textured ones flagged) and `scene:<id>` (exact-hex
+  paint, the graph's `materials`). A zone's `floor.finish` counts as its slabs' paint.
+- **Baseline**: `pushed.json` keeps only id + version, so the comparison base is `scene.json` (what `--open` sent;
+  `baseline()` takes a `graph` from `pushed.json` if phase 3 starts storing one). Only paint fields are compared.
+- Exporter: slabs carry `metadata.zone`, so a floor paint knows `floor` vs `terrace`.
+
+Limits, investigated:
+- "Named wall face for 12 of 34 walls" is the MCP `paint role:"interior"` refusing (`side_unknown`) walls whose face is
+  only partly inside a room; the brush paints a face directly and the pull reads `slots.a` / `slots.b`, so hand
+  painting is not limited. Not fixable in the export (it depends on Pascal's room coverage); scripts must name `a` /
+  `b`, which the export's `frontSide` / `backSide` + interior `slots` make clear.
+- Cabinet fronts paint per module (a run's `front` only paints end / back panels): the pull maps a run only when all
+  its modules carry one front colour.
 
 ### 5. Pictures from Pascal
 - Keep the browser camera capture (`docs/research/pascal_vs_blender/scripts/`) as an optional
@@ -174,7 +227,7 @@ Done when optie_1–3 are recipes of parts, and `tirol mix optie_2 --shed tall_c
 - **Pascal changes quickly.** Pin `@pascal-app/cli@1.1.6`, validate every scene with `validate_scene.mjs`, and
   upgrade deliberately with the tests as the gate.
 - **Edits made only in Pascal are lost on the next `--open`.** `--open` already backs up the stored graph first.
-  Phase 3 makes pulling routine; until then, `--pull` before pushing.
+  Phase 3 makes pulling routine: `--pull --apply` before pushing again.
 - **Two sources of truth creep in.** Hold the rule above: the variant JSON is what is committed. A Pascal project is
   a view of it, re-creatable at any time.
 - **Credits or uploads by accident.** Local editor only. Never `editor.pascal.app`, `pascal architect`,
@@ -189,8 +242,8 @@ Done when optie_1–3 are recipes of parts, and `tirol mix optie_2 --shed tall_c
 | 1 | Export completeness (GLBs, slabs, bearing, then remaining items) | M | — |
 | 2 | `tirol op` + check skills (done) | L | step B (done) |
 | 2b | Parts + recipes, `tirol mix`, `compare-slot` (done) | M–L | best before 2's `op` writes land, so ops target parts from the start |
-| 3 | Pull → ops | M | 2 (and 2b for `tirol_part`) |
-| 4 | Finishes from Pascal | S–M | 3 |
+| 3 | Pull → ops (done) | M | 2 (and 2b for `tirol_part`) |
+| 4 | Finishes from Pascal (done) | S–M | 3 |
 | 5 | `--shots` capture | S | 1 |
 
 Merge each phase to `main` when its checks pass. The full neutral Blender refresh happens once, on `main`, and only

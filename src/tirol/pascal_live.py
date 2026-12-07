@@ -9,7 +9,9 @@ uploaded first, as raw bytes to the editor's content-addressed store: `PUT /api/
 `HEAD` already finds it).
 
 Overwriting a scene loses what was edited in the editor, so before a push the stored graph is saved to
-`derived/<name>/pascal/edited/` when its version differs from the one we pushed last (`pushed.json`).
+`derived/<name>/pascal/edited/` when its version differs from the one we pushed last (`pushed.json`). The pushed
+graph itself is kept as `pushed_scene.json`: `--pull` diffs the edits against it and prints them as `tirol op`
+commands (`--apply` runs them; pascal_pull.py).
 See docs/tools/pascal_editor.md.
 """
 
@@ -185,6 +187,10 @@ def push(name: str, graph: dict, port: int) -> tuple[dict, Path | None]:
     state = outputs(name).pascal_push_state
     state.parent.mkdir(parents=True, exist_ok=True)
     state.write_text(json.dumps({"id": sid, "version": meta["version"]}) + "\n")
+    # the baseline `--pull` compares the editor's graph with (pascal_pull.py)
+    outputs(name).pascal_pushed_scene.write_text(
+        json.dumps(graph, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     return meta, backup
 
 

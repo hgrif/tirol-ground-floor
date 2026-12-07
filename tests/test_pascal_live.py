@@ -66,6 +66,9 @@ def test_first_push_creates_project(editor):
     assert backup is None and meta["version"] == 1
     s = editor.scenes["tirol-optie-1"]
     assert s["name"] == "Tirol 104 · optie_1" and s["graph"]["nodes"] == {"a": 1}
+    # the pushed graph is kept as the baseline `--pull` diffs against (pascal_pull.py)
+    pushed = pascal_live.outputs("optie_1").pascal_pushed_scene
+    assert json.loads(pushed.read_text())["nodes"] == {"a": 1}
 
 
 def test_repush_without_edits_keeps_no_backup(editor):
