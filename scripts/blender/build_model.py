@@ -1156,8 +1156,13 @@ def build_item(it: dict, coll) -> None:
     elif t in ("bar_stool",):
         f.box(0, 0, 0.0, 0.06, 0.06, h - 0.05, dark)
         f.box(0, 0, h - 0.05, w, d, 0.05, wood, cyl=True)
-    elif t == "sofa_fat_joe":  # main run = backless chaise, return = backed run with one arm
-        _sofa_l(f, it.get("l_leg", 1000) * MM, fabric, chaise=True, main_back=False)
+    elif t == "sofa_fat_joe":  # owner's product pick: tufted velvet corner sofa, same builder as the styled mode
+        styled_furniture.build_fat_joe(
+            styled_furniture.StyledItemFrame(it, coll),
+            it.get("l_leg", 1000) * MM,
+            styled_furniture.velvet_material(it.get("color")),
+            dark,
+        )
     elif t in ("sofa_l", "sofa_chaise_l") or it.get("l_leg"):
         _sofa_l(f, it.get("l_leg", 950) * MM, fabric, chaise=t == "sofa_chaise_l")
     elif t == "armchair_luca":  # armless, channel-tufted: seat block + 3 back channels

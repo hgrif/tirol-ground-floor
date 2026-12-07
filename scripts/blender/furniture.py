@@ -37,6 +37,46 @@ def _box_mesh(name: str, bevel: float = 0.0, size=(1.0, 1.0, 1.0)) -> bpy.types.
     return me
 
 
+def _pillow_mesh(name: str, half, radius: float, puff, n: int = 10) -> bpy.types.Mesh:
+    """Upholstered 'pillow' block: a rounded box (true edge radius `radius`, m) with half extents `half` whose faces
+    bulge outward. `puff` = outward bulge (m) at the centre of the (+x, -x, +y, -y, +z, -z) faces; the bulged
+    pillow spans exactly half + puff. Built as a cube-sphere grid (n x n quads per face, clustered towards the
+    edges so the rounding stays smooth)."""
+    hx, hy, hz = half
+    r = max(0.002, min(radius, 0.95 * min(half)))
+    inner = (hx - r, hy - r, hz - r)
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=2.0)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=n - 1, use_grid_fill=True)
+    for v in bm.verts:
+        t = [math.sin(max(-1.0, min(1.0, c)) * math.pi / 2) for c in v.co]  # cluster grid lines near the edges
+        p = [t[0] * hx, t[1] * hy, t[2] * hz]
+        q = [max(-i, min(i, c)) for c, i in zip(p, inner, strict=True)]
+        dv = Vector((p[0] - q[0], p[1] - q[1], p[2] - q[2]))
+        if dv.length > 1e-9:
+            dv = dv.normalized() * r
+        pos = Vector(q) + dv
+        hs = (hx, hy, hz)
+        u = [max(-1.0, min(1.0, pos[k] / hs[k])) for k in range(3)]
+        disp = Vector((0.0, 0.0, 0.0))
+        for k in range(3):  # bulge of face k: strongest at the face centre, zero on its rounded rim
+            amt = puff[2 * k] if u[k] >= 0 else puff[2 * k + 1]
+            if amt <= 0:
+                continue
+            wgt = abs(u[k]) ** 8
+            for j in range(3):
+                if j != k:
+                    wgt *= max(0.0, 1.0 - u[j] * u[j])
+            disp[k] += math.copysign(amt * wgt, u[k])
+        v.co = pos + disp
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for poly in me.polygons:
+        poly.use_smooth = True
+    return me
+
+
 class StyledItemFrame:
     """Local frame of a placed item: origin = footprint centre, width along local x, depth along local y,
     FRONT at local -y, rotated `rotation_deg` counter-clockwise. All helper inputs are in metres."""
@@ -81,6 +121,21 @@ class StyledItemFrame:
         size = (max(w, 0.002), max(d, 0.002), max(h, 0.002))
         me = _box_mesh(f"{self.it['id']}_{self.n:02d}", bevel=bevel, size=size)
         ob = self._place(f"{self.it['id']}_{self.n:02d}", me, lx, ly, z0, w, d, h, mat, extra_rot=extra_rot)
+        ob.scale = (1.0, 1.0, 1.0)
+        return ob
+
+    def pillow(self, x0, x1, y0, y1, z0, z1, mat, radius: float, puff=(0.0,) * 6, n: int = 10) -> bpy.types.Object:
+        """Upholstered block filling the local cell [x0, x1] x [y0, y1] x [z0, z1] (bulges included, so it never
+        leaves the cell). `puff` = bulge per face (+x, -x, +y, -y, +z, -z), m."""
+        self.n += 1
+        name = f"{self.it['id']}_{self.n:02d}"
+        half = ((x1 - x0 - puff[0] - puff[1]) / 2, (y1 - y0 - puff[2] - puff[3]) / 2, (z1 - z0 - puff[4] - puff[5]) / 2)
+        half = tuple(max(0.003, c) for c in half)
+        me = _pillow_mesh(name, half, radius, puff, n=n)
+        cx = (x0 + puff[1] + x1 - puff[0]) / 2
+        cy = (y0 + puff[3] + y1 - puff[2]) / 2
+        hz = 2 * half[2]
+        ob = self._place(name, me, cx, cy, z0 + puff[5], 1.0, 1.0, hz, mat)
         ob.scale = (1.0, 1.0, 1.0)
         return ob
 
@@ -527,38 +582,67 @@ def _sofa_l_styled(f: StyledItemFrame, leg: float, fab, mats: dict, chaise: bool
           extra_rot=(0.15, 0.0, 0.1))  # fmt: skip
 
 
-def _sofa_fat_joe_styled(f: StyledItemFrame, leg: float, fab, mats: dict) -> None:
-    """Fat Joe-style corner sofa (library sofa_fat_joe, sofa_l frame): main run along local x (+y side) = backless
-    chaise, return leg at local +x = backed run with one arm at its free (-y) end. Low (seat 0.42, back 0.67) and
-    deep-tufted: every seat, back and arm is a grid of plump, heavily bevelled cushion blocks on a recessed plinth."""
+FAT_JOE_COLOUR = "#8A5A1C"  # ochre / tobacco velvet (inspiration photo data/inspiratie/couch.jpg)
+
+
+def velvet_material(hex_color: str | None = None) -> bpy.types.Material:
+    """Shared velvet upholstery material for a finish colour (sRGB hex; default the Fat Joe's ochre/brown)."""
+    from materials import build_pbr_material
+
+    hex_color = hex_color or FAT_JOE_COLOUR
+    key = f"velvet_{hex_color.lstrip('#').lower()}"
+    return bpy.data.materials.get(key) or build_pbr_material(
+        key, {"color": hex_color, "pattern": "velvet", "roughness": 0.78}
+    )
+
+
+def build_fat_joe(f: StyledItemFrame, leg: float, fab, plinth_mat, throws=None) -> None:
+    """Loods 5 'Fat Joe' corner sofa (library sofa_fat_joe) in the sofa_l frame: main run along local x (back side
+    +y) = backless chaise, return leg at local +x = backed run (back on the +x side) with one arm at its free (-y)
+    end. Shared by the neutral and the styled build. As in the photo: no visible legs, a dark plinth recessed under
+    a body made entirely of plump square 'bubble' tufts (~0.35 m) pressed together into deep creases; seat 0.42,
+    back 0.67, rounded arm. Every piece stays inside the item's L footprint and height. `throws` = optional
+    (mat_a, mat_b) for two scatter cushions in the corner."""
     w, d, h = f.w, f.d, f.h
     leg = min(leg, w, d)
-    plinth, seat_h, back, arm = 0.05, 0.42, 0.26, 0.24
-    dark = mats["metal_hardware"]
-    f.box(-leg / 2, d / 2 - leg / 2, 0.0, w - leg - 0.04, leg - 0.06, plinth, dark)  # recessed plinths
-    f.box(w / 2 - leg / 2, -0.02, 0.0, leg - 0.06, d - 0.06, plinth, dark)
-    tuft = 0.33
+    plinth, seat_h, back, arm = 0.025, 0.42, 0.27, 0.25
+    arm_h = min(0.685, h)  # listed arm height 68.5 > overall height 67: capped at the item height
+    x0, x1, y0, y1 = -w / 2, w / 2, -d / 2, d / 2
+    xb, xs = x1 - leg, x1 - back  # inner edge of the backed run / front face of its back rest
+    yc = y1 - leg  # inner edge of the chaise (and of the corner block)
+    ins = 0.10  # plinth set back under the body (photo: the body seems to sit on the floor)
+    f.box((x0 + x1) / 2, (yc + y1) / 2, 0.0, w - 2 * ins, leg - 2 * ins, plinth, plinth_mat)  # chaise + corner
+    f.box((xb + x1) / 2, (y0 + yc) / 2 + ins, 0.0, leg - 2 * ins, yc - y0, plinth, plinth_mat)  # backed run
 
-    def grid(cx, cy, sx, sy, z0, hz):  # tufted cushion grid filling the (sx, sy) rectangle centred at (cx, cy)
-        nx, ny = max(1, round(sx / tuft)), max(1, round(sy / tuft))
-        for i in range(nx):
-            for j in range(ny):
-                f.box(cx - sx / 2 + (i + 0.5) * sx / nx, cy - sy / 2 + (j + 0.5) * sy / ny, z0, sx / nx - 0.01,
-                      sy / ny - 0.01, hz, fab, bevel=min(0.07, sx / nx * 0.3, sy / ny * 0.3))  # fmt: skip
+    def splits(a: float, b: float, size: float) -> list[tuple[float, float]]:
+        n = max(1, round((b - a) / size))
+        return [(a + (b - a) * k / n, a + (b - a) * (k + 1) / n) for k in range(n)]
 
-    # chaise (main run up to the corner block): seat only, open end
-    grid(-leg / 2, d / 2 - leg / 2, w - leg, leg, plinth, seat_h - plinth)
-    # backed run incl. the corner block: seat in front of the back, back rest along +x, back behind the corner block
-    run_len = d - arm
-    grid(w / 2 - back - (leg - back) / 2, arm / 2, leg - back, run_len, plinth, seat_h - plinth)
-    grid(w / 2 - back / 2, arm / 2, back, run_len, plinth, h - plinth)
-    grid(w / 2 - leg / 2 - back / 2, d / 2 - back / 2, leg - back, back, seat_h, h - seat_h)
-    grid(w / 2 - leg / 2, -d / 2 + arm / 2, leg, arm, plinth, 0.685 - plinth)  # arm at the run's free end
-    # scatter cushions in the corner (photo: stripes / chevron in rust, cream, olive)
-    f.box(w / 2 - back - 0.28, d / 2 - back - 0.30, seat_h, 0.48, 0.16, 0.40, mats["accent_primary"], bevel=0.06,
-          extra_rot=(0.15, 0.0, -0.785))  # fmt: skip
-    f.box(w / 2 - back - 0.10, d / 2 - leg - 0.40, seat_h, 0.16, 0.46, 0.38, mats["accent_secondary"], bevel=0.06,
-          extra_rot=(0.0, -0.15, 0.0))  # fmt: skip
+    def tuft(cx0, cx1, cy0, cy1, z0, z1, r, puff, o):  # cell grown by o into its neighbours, kept inside the L
+        ax0 = x0 if cy0 >= yc - 1e-6 else xb
+        ay0 = y0 if cx0 >= xb - 1e-6 else yc
+        f.pillow(max(ax0, cx0 - o), min(x1, cx1 + o), max(ay0, cy0 - o), min(y1, cy1 + o), z0, z1, fab, r, puff)
+
+    cols_chaise, cols_run = splits(x0, xb, 0.35), splits(xb, xs, 0.37)
+    rows_corner, rows_run = splits(yc, y1, 0.34), splits(y0 + arm, yc, 0.34)
+    # neighbouring tufts overlap by ~2 x o, so only the top of each rounded edge shows: a pinched crease
+    seat = {"z0": plinth, "z1": seat_h, "r": 0.07, "puff": (0.014, 0.014, 0.014, 0.014, 0.03, 0.0), "o": 0.027}
+    for cx0, cx1 in cols_chaise:  # chaise seat
+        for cy0, cy1 in rows_corner:
+            tuft(cx0, cx1, cy0, cy1, **seat)
+    for cx0, cx1 in cols_run:  # backed-run seat incl. the corner block
+        for cy0, cy1 in rows_run + rows_corner:
+            tuft(cx0, cx1, cy0, cy1, **seat)
+    for cy0, cy1 in rows_run + rows_corner:  # back rest along +x, one tuft per seat row
+        tuft(xs, x1, cy0, cy1, plinth, h, 0.095, (0.01, 0.03, 0.012, 0.012, 0.022, 0.0), 0.025)
+    for cx0, cx1 in cols_run:  # back wrapping round the corner seat (photo), resting on the seat
+        tuft(cx0, cx1, y1 - back, y1, seat_h - 0.10, h, 0.095, (0.012, 0.012, 0.01, 0.03, 0.022, 0.0), 0.025)
+    for cx0, cx1 in [*cols_run, (xs, x1)]:  # rounded arm at the run's free end, one tuft per seat column + back
+        tuft(cx0, cx1, y0, y0 + arm, plinth, arm_h, 0.10, (0.012, 0.012, 0.03, 0.01, 0.022, 0.0), 0.025)
+    if throws:  # scatter cushions in the corner (photo: stripes / chevron in rust, cream, olive)
+        f.box(xs - 0.20, y1 - back - 0.22, seat_h, 0.46, 0.15, 0.40, throws[0], bevel=0.06,
+              extra_rot=(0.15, 0.0, -0.785))  # fmt: skip
+        f.box(xs - 0.10, yc - 0.45, seat_h, 0.15, 0.44, 0.38, throws[1], bevel=0.06, extra_rot=(0.0, -0.15, 0.0))
 
 
 def _armchair_luca_styled(f: StyledItemFrame, fab, mats: dict) -> None:
@@ -809,7 +893,9 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         _desk_chair_styled(f, accent_mat or mats["dining_chairs"], mats["metal_hardware"])
 
     elif t == "sofa_fat_joe":
-        _sofa_fat_joe_styled(f, it.get("l_leg", 1000) * MM, accent_mat or mats["sofa_fabric"], mats)
+        fab = mats[tag] if tag and tag in mats else velvet_material(it.get("color"))
+        build_fat_joe(f, it.get("l_leg", 1000) * MM, fab, mats["metal_hardware"],
+                      throws=(mats["accent_primary"], mats["accent_secondary"]))  # fmt: skip
 
     elif t == "armchair_luca":
         _armchair_luca_styled(f, accent_mat or mats["sofa_fabric"], mats)
