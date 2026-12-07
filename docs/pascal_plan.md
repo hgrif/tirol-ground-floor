@@ -42,22 +42,21 @@ plan.json + variant.json ──tirol pascal <v> --open──▶ local Pascal (ti
 
 ## Phases
 
-### 1. Export completeness (in progress)
+### 1. Export completeness (done 2026-12-07)
 Make the Pascal scene show what the variant contains, so what you edit is what you get.
 - [x] Kitchen runs and islands from the shared kitchen model (step B).
-- [ ] Own furniture GLBs uploaded on `--open` (Fat Joe sofa first, then Luca chairs and organic table); subagent at
-  work.
-- [ ] Floor slabs per room, so floors show and can be painted; subagent at work.
-- [ ] Garden bearing in `plan.json` → Pascal north and Blender's sun default; subagent at work. Needs the owner to
-  confirm the bearing if no drawing states it.
+- [x] Own furniture GLBs uploaded on `--open` (Fat Joe sofa, Luca chairs, organic table).
+- [x] Floor slabs per room, so floors show and can be painted.
+- [x] Garden bearing in `plan.json` (78°, 1985 site plan) → Pascal north and Blender's sun default.
 - [x] Pendants (catalogue ceiling lamp, child of the room's ceiling), wall art (catalogue picture, child of the wall
   behind it) and the wall-mounted TV (own flat-panel GLB on the wall, no foot): hosted items, 2026-12-07; see
   [tools/pascal_editor.md](tools/pascal_editor.md#wall-and-ceiling-items).
 - [x] Dining chairs around every dining table and the native Pascal stair (earlier commits, 2026-12-07).
-- [ ] Fix the "wall ends not joined" warnings: our walls are exported as centrelines and snapped, and four ends do
-  not meet.
+- [x] "Wall ends not joined" warnings fixed (every loose wall end joined; `test_wall_ends_are_joined`).
 
 Done when a pushed variant shows everything in its `report.md` item list, with no editor warnings.
+`tests/test_pascal_completeness.py` guards this for current + optie_1–3. Still left out on purpose: the WC ceiling
+koof box (`F_wc_ceiling_koof`), the slatted screen (optie_3), bike parking and the scale figures.
 
 ### 2. Edit commands (`tirol op`)
 The agent's way in, and the target format for Pascal imports.
