@@ -831,15 +831,13 @@ def build(geo: dict, style: dict | None = None) -> dict:
             _add_exterior_door(o, cols["Openings"], door_mats)
         elif styled and o["kind"] in ("window", "door_pair", "sliding_door"):
             _add_opening_frame(o, cols["Openings"], smats["window_frames"], glass)
-        elif (
-            styled and o["kind"] == "door" and (in_glass_wall or "glass" in o["id"].lower() or o["id"] == "O_hall_door")
-        ):
+        elif styled and o["kind"] == "door" and in_glass_wall:  # fallback; glass-wall doors carry leaf "glass"
             _add_door_frame(o, cols["Openings"], smats["window_frames"])
-            if in_glass_wall or "glass" in o["id"].lower():  # closed glass leaf in a slim frame
-                _add_glass_leaf(o, cols["Openings"], smats["window_frames"], glass, door_mats["handle"])
-        elif o["kind"] == "door" and (in_glass_wall or "glass" in o["id"].lower()):  # diagnostic: glass leaf pane
+            _add_glass_leaf(o, cols["Openings"], smats["window_frames"], glass, door_mats["handle"])
+        elif o["kind"] == "door" and in_glass_wall:  # diagnostic: glass leaf pane
             _add_glass_leaf(o, cols["Openings"], None, glass, None)
-        elif o["kind"] == "window":  # diagnostic thin glass pane in the middle of the wall
+        elif o["kind"] == "window" or (o["kind"] in ("door_pair", "sliding_door") and o.get("leaf") == "glass"):
+            # diagnostic thin glass pane in the middle of the wall (windows and glazed garden doors)
             pane = box(
                 f"{o['id']}_glass",
                 (cx, cy, (z0 + z1) / 2),

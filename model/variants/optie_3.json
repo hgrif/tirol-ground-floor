@@ -909,7 +909,8 @@
     "into": "right",
     "hinge": "start"
    },
-   "note": "Hall -> living door at the garden-side end of the extended hall (owner 2026-12-03), 930 frame, glass; opens into the hall so its leaf stays clear of the desk. 2026-12-04 owner: glass door (closed glass leaf drawn; the wall around it is solid now)."
+   "note": "Hall -> living door at the garden-side end of the extended hall (owner 2026-12-03), 930 frame, glass; opens into the hall so its leaf stays clear of the desk. 2026-12-04 owner: glass door (closed glass leaf drawn; the wall around it is solid now).",
+   "leaf": "glass"
   },
   {
    "id": "O_stair_kast_o3",

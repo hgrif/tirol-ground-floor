@@ -1074,6 +1074,7 @@
     1830,
     3300
    ],
+   "leaf": "glass",
    "height": 2300,
    "sill": 0,
    "confidence": "funda_indicative"
@@ -1106,6 +1107,7 @@
    "kind": "door_pair",
    "segment": 2,
    "note": "segment (-1640,14340)->(30,13320)",
+   "leaf": "glass",
    "height": 2300,
    "sill": 0,
    "confidence": "funda_indicative"

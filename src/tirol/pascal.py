@@ -39,7 +39,7 @@ import struct
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, Point, Polygon
 
 from tirol.design.kitchen import (
     FREESTANDING_RUNS,
@@ -52,11 +52,12 @@ from tirol.design.kitchen import (
     roles_for,
 )
 from tirol.paths import outputs
-from tirol.plan import Plan
+from tirol.plan import Plan, footprint
 from tirol.sh3d import centreline
 
 PASCAL_CORE_VERSION = "1.1.6"  # @pascal-app/core / @pascal-app/cli the output was validated against
 GENERATOR = "tirol.pascal"
+DEFAULT_STYLE = "tirol_main"  # model/styles/<name>.json: wall + joinery colours (same profile as the styled renders)
 
 # ---------------------------------------------------------------- coordinates
 
@@ -400,7 +401,80 @@ def _close_loose_ends(lines: list[WallLine], n_seg: dict) -> None:
                 break
 
 
-def add_walls(scene: Scene, plan: Plan) -> None:
+@dataclass(frozen=True)
+class Finish:
+    """Surface colours of the export, from a style profile (``model/styles/<style>.json``)."""
+
+    style: str
+    wall: str  # interior wall faces: materials.walls.color (plaster)
+    joinery: str  # window + door frames, casings, sills, door leaves: materials.window_frames.color
+
+    @classmethod
+    def from_style(cls, style: str = DEFAULT_STYLE) -> Finish:
+        from tirol.style.model import load_style
+
+        mats = load_style(style).materials
+        missing = [k for k in ("walls", "window_frames") if k not in mats]
+        if missing:
+            raise ValueError(f"style {style!r} has no materials {missing}: needed for the Pascal wall / frame colours")
+        return cls(style, mats["walls"].color.lower(), mats["window_frames"].color.lower())
+
+
+def glazed(o: dict) -> bool:
+    """A glass door: the opening's ``leaf`` is ``"glass"`` (plan / variant data; the Blender build reads the same)."""
+    return o["kind"] in ("door", "door_pair", "sliding_door") and o.get("leaf") == "glass"
+
+
+def glass_segments() -> list[dict]:
+    """Pascal door ``segments``: one full-height glass pane in each leaf (a French pair repeats it per leaf)."""
+    return [{"type": "glass", "heightRatio": 1, "columnRatios": [1], "dividerThickness": 0.03,
+             "panelDepth": 0.01, "panelInset": 0.04}]  # fmt: skip
+
+
+GLASS_DOOR_STILE = 0.07  # m: slim stiles / rails around a glass pane (Pascal's panelled default is 0.11)
+INTERIOR_PROBE = 100.0  # mm beyond a wall face where we look whether that side is inside the house
+
+
+def wall_sides(ln: WallLine, house: Polygon) -> tuple[str, str]:
+    """Pascal ``(frontSide, backSide)`` of an exported wall: ``interior`` where the space beyond that face lies inside
+    the house footprint, else ``exterior``. Pascal's front (face ``a``) is the +normal side, normal (-dz, dx) of
+    start -> end on its floor plane; with z = -y that is the right-hand side of the plan direction."""
+    (sx, sy), (ex, ey) = ln.start, ln.end
+    length = math.hypot(ex - sx, ey - sy)
+    rx, ry = (ey - sy) / length, -(ex - sx) / length  # right-hand normal in plan mm
+    reach = ln.wall["thickness"] / 2 + INTERIOR_PROBE
+
+    def side(sign: int) -> str:
+        probes = [(sx + (ex - sx) * f + sign * rx * reach, sy + (ey - sy) * f + sign * ry * reach)
+                  for f in (0.25, 0.5, 0.75)]  # fmt: skip
+        return "interior" if any(house.contains(Point(p)) for p in probes) else "exterior"
+
+    return side(1), side(-1)
+
+
+def wall_finish(ln: WallLine, house: Polygon, finish: Finish) -> dict:
+    """Plaster colour on every interior face (slot ``a`` / ``b``); exterior faces keep Pascal's exterior finish."""
+    front, back = wall_sides(ln, house)
+    slots = {face: finish.wall for face, s in (("a", front), ("b", back)) if s == "interior"}
+    return {"frontSide": front, "backSide": back, **({"slots": slots} if slots else {})}
+
+
+def opening_finish(o: dict, finish: Finish) -> dict:
+    """Pascal fields painting a window / door in the joinery colour, and glazing glass doors."""
+    if o["kind"] == "opening":  # frameless passage: nothing to paint
+        return {}
+    if o["kind"] == "window":
+        return {"slots": {k: finish.joinery for k in ("frame", "sill", "casing-a", "casing-b")}}
+    out: dict = {"slots": {k: finish.joinery for k in ("frame", "panel", "casing-a", "casing-b")}}
+    if glazed(o):
+        out |= {"segments": glass_segments(),
+                "contentPadding": [GLASS_DOOR_STILE, GLASS_DOOR_STILE]}  # fmt: skip
+    return out
+
+
+def add_walls(scene: Scene, plan: Plan, finish: Finish | None = None) -> None:
+    finish = finish or Finish.from_style()
+    house = footprint(plan)
     shifts: dict[tuple[str, int], float] = {}
     for ln in wall_lines(plan):
         w, i = ln.wall, ln.i
@@ -423,6 +497,7 @@ def add_walls(scene: Scene, plan: Plan) -> None:
                     segment=i if n > 1 else None,
                     wall_type=w.get("type"),
                 ),
+                **wall_finish(ln, house, finish),
             },
             scene.level_id,
         )
@@ -447,6 +522,7 @@ def add_walls(scene: Scene, plan: Plan) -> None:
                 o["id"], o.get("confidence"), o.get("source"), kind=o["kind"], swing=o.get("swing"), leaf=o.get("leaf")
             ),
         }
+        node |= opening_finish(o, finish)
         if o["kind"] == "window":
             node |= {"id": nid("window", o["id"]), "type": "window", "windowType": "fixed"}
         else:
@@ -1085,7 +1161,8 @@ def north_rotation(garden_azimuth_deg: float) -> float:
     return round(math.radians((360.0 - garden_azimuth_deg) % 360.0), 6)
 
 
-def build_scene(plan: Plan, items, name: str, floor_top_mm: float = 0.0) -> dict:
+def build_scene(plan: Plan, items, name: str, floor_top_mm: float = 0.0, style: str = DEFAULT_STYLE) -> dict:
+    finish = Finish.from_style(style)
     levels = plan.raw.get("levels") or {}
     storey = levels.get("first_floor_finish", 2700) - levels.get("ground_floor_finish", 0)
     site_id, building_id, level_id = nid("site", "tirol-104"), nid("building", "tirol-104"), nid("level", "ground")
@@ -1105,7 +1182,7 @@ def build_scene(plan: Plan, items, name: str, floor_top_mm: float = 0.0) -> dict
          "baseElevation": 0, "children": [], "metadata": _meta("ground_floor", "original_drawing", levels.get("source"))},
         building_id,
     )  # fmt: skip
-    add_walls(scene, plan)
+    add_walls(scene, plan, finish)
     add_rooms(scene, plan)
     add_slabs(scene, plan, floor_top_mm)
     skipped, collections = add_items(scene, items)
@@ -1119,6 +1196,7 @@ def build_scene(plan: Plan, items, name: str, floor_top_mm: float = 0.0) -> dict
             "units": "m; plan (x, y) mm -> [x/1000, y up, -y/1000]",
             "garden_azimuth_deg": plan.garden_azimuth_deg,
             "garden_azimuth_confidence": plan.site.get("confidence", "estimate"),
+            "style": {"name": finish.style, "walls": finish.wall, "joinery": finish.joinery},
             "skipped": skipped,
         }
     }
@@ -1136,41 +1214,47 @@ def scene_path(name: str | None = None) -> Path:
     return outputs(name).pascal_scene
 
 
-def write_scene(plan: Plan, items, name: str, out: Path, floor_top_mm: float = 0.0) -> Path:
+def write_scene(plan: Plan, items, name: str, out: Path, floor_top_mm: float = 0.0, style: str = DEFAULT_STYLE) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
-    scene = build_scene(plan, items, name, floor_top_mm)
+    scene = build_scene(plan, items, name, floor_top_mm, style)
     out.write_text(json.dumps(scene, indent=1, ensure_ascii=False) + "\n")
     return out
 
 
-def export_base(plan: Plan | None = None) -> Path:
+def export_base(plan: Plan | None = None, style: str = DEFAULT_STYLE) -> Path:
     from tirol.design.apply import base_items
 
     plan = plan or Plan.load()
-    return write_scene(plan, base_items(plan), "current", scene_path())
+    return write_scene(plan, base_items(plan), "current", scene_path(), style=style)
 
 
-def export_variant(name: str) -> Path:
+def export_variant(name: str, style: str = DEFAULT_STYLE) -> Path:
     from tirol.design.apply import apply_variant, load_variant
 
     av = apply_variant(load_variant(name))
     floor_top = max(av.variant.floor_buildup.added_height_mm, 0.0)  # raised finished floor (UFH build-up), if any
-    return write_scene(av.plan, av.items, av.name, scene_path(av.name), floor_top)
+    return write_scene(av.plan, av.items, av.name, scene_path(av.name), floor_top, style)
 
 
 def main(args: list[str]) -> None:
-    """`tirol pascal [<variant> ...] [--all] [--open [--no-browser] | --pull]`.
+    """`tirol pascal [<variant> ...] [--all] [--style=<name>] [--open [--no-browser] | --pull]`.
 
     No names = the base plan; --all = base plan + every variant. --open sends each scene to the local editor (project
     `tirol-<name>`) and opens it; --pull saves the editor's current graph without exporting (pascal_live.py).
+    --style picks the style profile for the wall / frame colours (default DEFAULT_STYLE).
     """
     from tirol.design.apply import list_variants
     from tirol.pascal_live import PascalError, open_scene, pull
     from tirol.plan import ROOT
 
-    unknown = [a for a in args if a.startswith("-") and a not in {"--all", "--open", "--pull", "--no-browser"}]
+    styles = [a.split("=", 1)[1] for a in args if a.startswith("--style=")]
+    style = styles[-1] if styles else DEFAULT_STYLE
+    flags = {"--all", "--open", "--pull", "--no-browser"}
+    unknown = [a for a in args if a.startswith("-") and a not in flags and not a.startswith("--style=")]
     if unknown or ("--open" in args and "--pull" in args):
-        raise SystemExit(f"usage: tirol pascal [<variant> ...] [--all] [--open [--no-browser] | --pull]  (got {args})")
+        raise SystemExit(
+            f"usage: tirol pascal [<variant> ...] [--all] [--style=<name>] [--open [--no-browser] | --pull]  (got {args})"
+        )
     names = [a for a in args if not a.startswith("-")]
     if "--all" in args:
         names = ["current", *list_variants()]
@@ -1180,7 +1264,7 @@ def main(args: list[str]) -> None:
             for n in names:
                 pull(n)
             return
-        paths = [export_base() if n == "current" else export_variant(n) for n in names]
+        paths = [export_base(style=style) if n == "current" else export_variant(n, style) for n in names]
         for n, p in zip(names, paths, strict=True):
             print(f"pascal: {p.relative_to(ROOT)}")
             if "--open" in args:
