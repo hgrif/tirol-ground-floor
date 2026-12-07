@@ -54,6 +54,7 @@ from tirol.design.kitchen import (
 from tirol.paths import outputs
 from tirol.plan import Plan
 from tirol.sh3d import centreline
+from tirol.stair import is_stair, stair_layout
 
 PASCAL_CORE_VERSION = "1.1.6"  # @pascal-app/core / @pascal-app/cli the output was validated against
 GENERATOR = "tirol.pascal"
@@ -1070,6 +1071,92 @@ def add_items(scene: Scene, items) -> tuple[list[dict], dict]:
     return skipped, collections
 
 
+# ---------------------------------------------------------------- stairs
+
+
+def add_stairs(scene: Scene, plan: Plan) -> list[dict]:
+    """Native Pascal ``stair`` (+ ``stair-segment`` children) for every stair fixture; returns [] or skip records.
+
+    Numbers come from ``tirol.stair.stair_layout`` (the same layout Blender builds): a straight flight of
+    ``risers - turn_steps`` steps rising towards the rear (plan +y) and, when the fixture has ``turn_steps``, a square
+    winder segment with the remaining steps (``innerGap`` 0, walking line at half the width, equal going). The stair
+    is rotated by pi so its local +z (travel) is plan +y; Pascal's ``left`` winder turns towards local -x = plan +x, so
+    the physical left turn (plan -x) is exported as ``right`` (and vice versa). ``totalRise`` = the storey height.
+    """
+    skipped = []
+    for f in plan.fixtures:
+        if not is_stair(f):
+            continue
+        lay = stair_layout(f, plan.raw.get("levels"))
+        x0, y0, x1, _ = lay["box"]
+        rise = m(lay["rise"])
+        sid = nid("stair", f["id"])
+        segments = [
+            {
+                "id": nid("sseg", f["id"], "flight"),
+                "type": "stair-segment",
+                "name": _name(f["id"], "straight flight"),
+                "segmentType": "stair",
+                "width": m(lay["width"]),
+                "length": m(lay["straight_length"]),
+                "height": round(rise * lay["straight_steps"], 6),
+                "stepCount": lay["straight_steps"],
+                "attachmentSide": "front",
+                "fillToFloor": True,
+                "thickness": 0.25,
+            }
+        ]
+        if lay["turn"]:
+            segments.append(
+                {
+                    "id": nid("sseg", f["id"], "winder"),
+                    "type": "stair-segment",
+                    "name": _name(f["id"], "quarter turn (winder)"),
+                    "segmentType": "stair",
+                    "width": m(lay["width"]),
+                    "length": m(lay["width"]),
+                    "height": round(rise * lay["turn_steps"], 6),
+                    "stepCount": lay["turn_steps"],
+                    "attachmentSide": "front",
+                    "fillToFloor": True,
+                    "thickness": 0.25,
+                    "winder": {
+                        "turn": "right" if lay["turn"] == "left" else "left",
+                        "innerGap": 0,
+                        "walkingLineOffset": m(lay["width"]) / 2,
+                        "division": "equal-going",
+                    },
+                }
+            )
+        scene.add(
+            {
+                "id": sid,
+                "type": "stair",
+                "name": _name(f["id"], f["kind"]),
+                "children": [],
+                "position": [m((x0 + x1) / 2), 0, m(-y0)],
+                "rotation": round(math.pi, 6),
+                "stairType": "straight",
+                "fromLevelId": scene.level_id,
+                "width": m(lay["width"]),
+                "totalRise": m(lay["storey"]),
+                "stepCount": lay["risers"],
+                "fillToFloor": True,
+                "thickness": 0.25,
+                "metadata": _meta(
+                    f["id"], f.get("confidence"), f.get("source"),
+                    risers=lay["risers"], turn=lay["turn"], turn_steps=lay["turn_steps"],
+                    footprint_mm=f["polygon"],
+                ),
+            },
+            scene.level_id,
+        )  # fmt: skip
+        for seg in segments:
+            seg["metadata"] = _meta(f["id"], f.get("confidence"), f.get("source"), part=seg["name"].split(" · ")[1])
+            scene.add(seg, sid)
+    return skipped
+
+
 # ---------------------------------------------------------------- scene
 
 
@@ -1109,8 +1196,9 @@ def build_scene(plan: Plan, items, name: str, floor_top_mm: float = 0.0) -> dict
     add_rooms(scene, plan)
     add_slabs(scene, plan, floor_top_mm)
     skipped, collections = add_items(scene, items)
-    skipped += [{"id": f["id"], "type": f["kind"], "reason": "fixture (stair / ceiling box) not exported"}
-                for f in plan.fixtures]  # fmt: skip
+    add_stairs(scene, plan)
+    skipped += [{"id": f["id"], "type": f["kind"], "reason": "fixture (ceiling box) not exported"}
+                for f in plan.fixtures if not is_stair(f)]  # fmt: skip
     scene.nodes[site_id]["metadata"] = {
         "tirol_export": {
             "plan": name,

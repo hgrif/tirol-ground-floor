@@ -407,7 +407,7 @@ def test_scene_structure(exported):
     nodes = scene["nodes"]
     assert scene["rootNodeIds"] == ["site_tirol-104"]
     for nid_, n in nodes.items():
-        assert n["id"] == nid_ and nid_.startswith(n["type"] + "_"), nid_
+        assert n["id"] == nid_ and nid_.startswith({"stair-segment": "sseg"}.get(n["type"], n["type"]) + "_"), nid_
         assert " · " in n.get("name", " · ") or n["type"] in ("site", "building", "level")
         if n["parentId"] is not None:
             assert nid_ in nodes[n["parentId"]]["children"]
