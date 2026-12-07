@@ -542,6 +542,83 @@ def test_cabinet_runs_follow_pascal_rules(exported):
             assert abs(gap) <= 1e-4, (run["id"], a["id"], b["id"])
 
 
+# ---------------------------------------------------------------- finishes (style) + glass doors
+
+# the openings that must be glass doors per plan: garden doors in the extension rear glazing + the hall door
+GLASS_DOORS = {
+    "current": {"O_dining_doors", "O_kitchen_doors"},
+    "optie_1": {"O_dining_doors", "O_kitchen_doors", "O_glass_door", "O_living_hall_new"},
+    "optie_2": {"O_dining_doors", "O_kitchen_doors", "O_hall_glass_door"},
+    "optie_3": {"O_dining_doors", "O_kitchen_doors", "O_hall_glass_door"},
+    "optie_4": {"O_dining_doors", "O_kitchen_doors", "O_living_hall"},
+}
+
+
+def test_finish_comes_from_the_style_profile():
+    style = json.loads((ROOT / "model/styles/tirol_main.json").read_text())["materials"]
+    f = pascal.Finish.from_style()
+    assert f.style == pascal.DEFAULT_STYLE == "tirol_main"
+    assert f.wall == style["walls"]["color"].lower()
+    assert f.joinery == style["window_frames"]["color"].lower()
+
+
+def _luminance(hex_colour: str) -> float:
+    r, g, b = (int(hex_colour[i : i + 2], 16) / 255 for i in (1, 3, 5))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def test_walls_and_frames_are_painted_from_the_style(exported):
+    _, _, _, scene = exported
+    f = pascal.Finish.from_style()
+    assert _luminance(f.joinery) > 0.7  # frames light, explicitly not Pascal's dark default
+    nodes = scene["nodes"].values()
+    for w in (n for n in nodes if n["type"] == "wall"):
+        sides = {"a": w["frontSide"], "b": w["backSide"]}
+        assert "interior" in sides.values(), w["id"]  # every wall borders the house on at least one side
+        assert w.get("slots", {}) == {face: f.wall for face, s in sides.items() if s == "interior"}, w["id"]
+    for o in (n for n in nodes if n["type"] in ("door", "window") and n.get("openingKind") != "opening"):
+        assert o["slots"]["frame"] == o["slots"]["casing-a"] == o["slots"]["casing-b"] == f.joinery, o["id"]
+    assert scene["nodes"]["site_tirol-104"]["metadata"]["tirol_export"]["style"]["name"] == f.style
+
+
+def test_facade_faces_outside_are_exterior():
+    """The garden-side face of the extension rear facade lies outside the footprint, its living side inside."""
+    plan, items = PLANS["current"]
+    nodes = build_scene(plan, items, "current")["nodes"]
+    w = next(n for n in nodes.values() if n["type"] == "wall" and n["metadata"]["tirol_id"] == "X_rear_dining")
+    assert sorted([w["frontSide"], w["backSide"]]) == ["exterior", "interior"]
+
+
+@pytest.mark.parametrize("name", sorted(GLASS_DOORS))
+def test_glass_doors_are_glazed(name):
+    if name in PLANS:
+        plan, items = PLANS[name]
+    else:
+        av = apply_variant(load_variant(name))
+        plan, items = av.plan, av.items
+    nodes = build_scene(plan, items, name)["nodes"].values()
+    glass = {n["metadata"]["tirol_id"] for n in nodes if n["type"] == "door" and n.get("segments")}
+    assert glass == GLASS_DOORS[name]
+    for n in nodes:
+        if n["type"] == "door" and n["metadata"]["tirol_id"] in glass:
+            assert [s["type"] for s in n["segments"]] == ["glass"] and n["segments"][0]["heightRatio"] == 1
+            assert n["metadata"]["leaf"] == "glass"
+
+
+def test_doors_in_glass_walls_are_glass_in_the_data():
+    """A door in a glass partition (a wall with floor-to-ceiling windows) is glass in Blender; the data must say
+    so (leaf "glass"), so Pascal and Blender agree without guessing from ids or wall types."""
+    for name in ["current", *list_variants()]:
+        plan = Plan.load() if name == "current" else apply_variant(load_variant(name)).plan
+        glass_walls = {
+            o["wall"] for o in plan.openings
+            if o["kind"] == "window" and o.get("sill", 0) <= 0 and plan.wall(o["wall"])["thickness"] < 120
+        }  # fmt: skip
+        for o in plan.openings:
+            if o["kind"] == "door" and o["wall"] in glass_walls:
+                assert o.get("leaf") == "glass", (name, o["id"])
+
+
 def test_export_is_deterministic(tmp_path):
     av = apply_variant(load_variant("optie_1"))
     a = write_scene(av.plan, av.items, "optie_1", tmp_path / "a.json").read_text()

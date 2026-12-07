@@ -1059,7 +1059,8 @@
    "depth": 290,
    "angle_rad": 0.0,
    "z0": 0,
-   "z1": 2300
+   "z1": 2300,
+   "leaf": "glass"
   },
   {
    "id": "O_dining_window_r",
@@ -1098,7 +1099,8 @@
    "depth": 290,
    "angle_rad": -0.54831,
    "z0": 0,
-   "z1": 2300
+   "z1": 2300,
+   "leaf": "glass"
   },
   {
    "id": "O_kitchen_glazing_2",
@@ -1159,7 +1161,8 @@
    "swing": {
     "into": "right",
     "hinge": "start"
-   }
+   },
+   "leaf": "glass"
   },
   {
    "id": "O_stair_kast_o3",

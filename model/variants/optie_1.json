@@ -261,7 +261,8 @@
     "into": "right",
     "hinge": "start"
    },
-   "note": "Glass door in the middle, as on the sketch (930 frame)."
+   "note": "Glass door in the middle, as on the sketch (930 frame).",
+   "leaf": "glass"
   },
   {
    "id": "O_glass_r",

@@ -129,7 +129,12 @@
    "note": "Owner 2026-12-03: opening in the end wall from line A (y 5160). Owner sketch pad 2026-12-04 (Sketch 1, red): 'wall should be here' along the end-wall line from y ~6550 to the corner pier -> the opening is SHORTENED to y 5160-6550 (1390 clear) and the existing load-bearing end wall W_left simply stays at y 6550-8650 (no new wall needed; less structural work than the 3240 opening). The island stands against its kitchen face, the TV against its living face. End wall is load-bearing: STRUCTURAL ENGINEER for the remaining lintel."
   }
  ],
- "openings_modify": [],
+ "openings_modify": [
+  {
+   "id": "O_living_hall",
+   "leaf": "glass"
+  }
+ ],
  "rooms_remove": [
   "R_kitchen_dining"
  ],

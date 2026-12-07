@@ -10,6 +10,7 @@ edits back into the variant JSON is the planned next step (see the end of this p
 uv run tirol pascal                 # base plan     -> derived/current/pascal/scene.json
 uv run tirol pascal optie_1         # one variant   -> derived/optie_1/pascal/scene.json
 uv run tirol pascal --all           # base + every variant
+uv run tirol pascal --all --style=tirol_main   # wall / frame colours from another style profile (default tirol_main)
 uv run tirol pascal optie_1 --open  # export + push into the local editor + open it in the browser
 uv run tirol pascal optie_1 --pull  # save the editor's current graph (your edits) without exporting
 ```
@@ -147,8 +148,8 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 |---|---|---|
 | — | `site` → `building` → `level` | level height = floor-to-floor (2.70 m, `levels`) |
 | `site.garden_azimuth_deg` (compass bearing of +y) | `site.northRotation` (rad) | true north clockwise from plan up = (360 − bearing) mod 360: 78° → 282° (the editor's `northDeg`); drives the editor's sun and floor-plan compass |
-| wall (face path, thickness, grow) | one centred `wall` per segment on the centreline, free ends snapped to the wall they meet | height from plan.json; see the coordinate notes |
-| opening `door` / `door_pair` / `sliding_door` | `door` child of its wall segment: hinged / `french` 2 leaves / `sliding` | `position` = centre, wall-local metres from the segment start; swing not mapped (kept in `metadata.swing`) |
+| wall (face path, thickness, grow) | one centred `wall` per segment on the centreline, free ends snapped to the wall they meet | height from plan.json; see the coordinate notes; colours under [Finishes](#finishes-style-and-glass-doors) |
+| opening `door` / `door_pair` / `sliding_door` | `door` child of its wall segment: hinged / `french` 2 leaves / `sliding` | `position` = centre, wall-local metres from the segment start; swing not mapped (kept in `metadata.swing`); `leaf: "glass"` → glazed leaves |
 | opening `opening` (passage) | `door` with `openingKind: 'opening'` | frameless hole, no leaf |
 | opening `window` | `window` (`fixed`), centre height = sill + h/2 | glazing to the floor = sill 0 |
 | room | `zone` (polygon, name, `ceilingHeight`, `spaceRole: room`) + `ceiling` at the room's height | 2.45 house, 2.35 extension, 2.12/2.13 rear cupboard |
@@ -190,6 +191,25 @@ left with the last 5 steps"); storey = `levels.first_floor_finish` (2700), so ev
   (checked in Node, 2026-12-07). Every variant carries the fixture, so all plans export it.
 - Blender (`build_stair` in `scripts/blender/build_model.py`): a tread slab + a riser plate per step from the same
   polygons and elevations; the stairwell lining leaves the turn side open and puts the first-floor landing there.
+
+## Finishes (style and glass doors)
+
+Colours come from a style profile, `--style=<name>` (default `tirol_main`, `model/styles/tirol_main.json`), the same
+values the styled Blender renders use; `site.metadata.tirol_export.style` records them:
+
+- walls: `materials.walls.color` (#E8E3DA, warm putty-chalk plaster) in the wall's `slots.a` / `slots.b` (plain
+  `#rrggbb` slot values are literal colours in Pascal 1.1.6) on every **interior** face. `frontSide` / `backSide`
+  are set too: a face is `interior` when the space 10 cm beyond it lies inside the house footprint, else `exterior`
+  (garden / street side of the facades, the neighbour's side of the party wall), which keeps Pascal's exterior finish;
+- windows and doors: `materials.window_frames.color` (#E9E2D4, off-white / warm light beige, "gebroken wit") in
+  `slots.frame`, `casing-a`, `casing-b` (+ `sill` on windows, `panel` = the door leaf on doors), instead of Pascal's
+  dark default frame;
+- glass doors: an opening with `leaf: "glass"` in plan.json / the variant gets `segments` = one full-height `glass`
+  segment per leaf and slim stiles (`contentPadding` 0.07 m). Set in the data: the garden doors `O_dining_doors` and
+  `O_kitchen_doors` (plan.json, every plan) and the hall door (`O_living_hall_new` + `O_glass_door` in optie_1,
+  `O_hall_glass_door` in optie_2 / optie_3, `O_living_hall` via `openings_modify` in optie_4). The Blender build reads
+  the same `leaf` (neutral: a glass pane; styled: frame + glazing), so both show the same doors as glass;
+  `test_doors_in_glass_walls_are_glass_in_the_data` keeps doors in glass partitions marked.
 
 ## Doing the three edits
 
