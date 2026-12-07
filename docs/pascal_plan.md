@@ -1,6 +1,6 @@
 # Plan: moving day-to-day design work into Pascal
 
-Status: phases 1, 2 and 2b done (2026-12-07); phase 3 (pull → ops) next. Background:
+Status: phases 1, 2, 2b and 3 done (2026-12-07); phase 4 (finishes from Pascal) next. Background:
 - [research/pascal_vs_blender/README.md](research/pascal_vs_blender/README.md) (side-by-side test of `optie_2`);
 - [tools/pascal_editor.md](tools/pascal_editor.md) (current export and push);
 - the architecture review of 2026-12-07 (step B is done: one shared kitchen model in `src/tirol/design/kitchen.py`).
@@ -140,7 +140,35 @@ optie_1–3, and the extended hall is written twice with different ids (`W_entre
 Done when optie_1–3 are recipes of parts, and `tirol mix optie_2 --shed tall_cabinets` and
 `tirol compare-slot hall --on optie_3` work.
 
-### 3. Pull edits back (`tirol pascal <v> --pull --apply`)
+### 3. Pull edits back (`tirol pascal <v> --pull --apply`) (done 2026-12-07)
+Reference: [tools/pascal_editor.md](tools/pascal_editor.md#import-back---pull---apply-done-2026-12-07).
+
+Built: `src/tirol/pascal_pull.py` (diff → op list → `tirol op`), `--pull` now prints the ops (dry run), `--apply`
+runs them and prints `git diff --stat model/`, `--no-fetch` diffs the last saved pull without the editor. `--open`
+keeps the pushed graph as `pascal/pushed_scene.json`. Tests: `tests/test_pascal_pull.py` (graphs built in-process;
+an apply round trip on a throwaway mix with `derived/` in a tmp dir and `model/` restored).
+Decisions:
+- **Baseline = the pushed graph**, not a fresh export: the edits started from it. Scenes pushed before this existed
+  fall back to `scene.json` (with a warning). After `--apply` the edited graph becomes the baseline, so a second pull
+  does not apply the same edits again; `--open` then re-pushes the variant.
+- **Relative ops** (`--dx/--dy/--drot`, `--by`), so a variant changed since the push is not overwritten.
+- **Match on the Pascal node id** (stable, made from `tirol_id`), grouped by `tirol_id`: an island's runs, an L sofa's
+  legs and the generated dining chairs are one item; the front run / main leg is the reference and the rest must
+  follow rigidly (else a note). A copied node (new id, old `tirol_id`) is a new item → `place` its `tirol_type`.
+- **Module positions come from the geometry**, not the export metadata (stale once the edited graph is the baseline).
+  After a run resize, a module shift shared by every module is the run re-flowing, not an appliance move.
+- **A swap** (several modules moved in one run) becomes `--remove` + `add-appliance`, because one-by-one moves collide
+  in `_check_features` (the extra feature fields, e.g. `depth`, are reset: flagged).
+- **Walls** only as a whole: every segment by the same vector → `move-wall`, always flagged structural. One end
+  dragged, deleted walls, freehand walls → unmapped.
+- **Paint** is left to phase 4: material fields are stripped before any comparison; `diff()` calls
+  `tirol.pascal_paint.paint_ops` when that module exists (ImportError → skipped).
+- **Mixes**: `--mix … --pull` reuses the existing mix (re-composing would drop the applied tweaks).
+Limits: Pascal's own behaviour on a run resize (do modules re-flow or keep their places?) and on wall drags (do joined
+walls follow?) is not yet observed in the live editor; both cases are handled conservatively (note, not op). Room /
+slab / ceiling edits, opening resizes and furniture scaling have no op yet.
+
+The original brief:
 - Read `edited/latest.json` (already saved by `--pull`). Match nodes on `metadata.tirol_id` and compare with the
   pushed version (`pushed.json`).
 - Turn the differences into ops:
@@ -173,7 +201,7 @@ Done when optie_1–3 are recipes of parts, and `tirol mix optie_2 --shed tall_c
 - **Pascal changes quickly.** Pin `@pascal-app/cli@1.1.6`, validate every scene with `validate_scene.mjs`, and
   upgrade deliberately with the tests as the gate.
 - **Edits made only in Pascal are lost on the next `--open`.** `--open` already backs up the stored graph first.
-  Phase 3 makes pulling routine; until then, `--pull` before pushing.
+  Phase 3 makes pulling routine: `--pull --apply` before pushing again.
 - **Two sources of truth creep in.** Hold the rule above: the variant JSON is what is committed. A Pascal project is
   a view of it, re-creatable at any time.
 - **Credits or uploads by accident.** Local editor only. Never `editor.pascal.app`, `pascal architect`,
