@@ -31,7 +31,7 @@ def test_shared_parts_are_shared():
 def test_owner_map_names_the_part():
     comp = compose(load_recipe("optie_2"))
     assert comp.owner[("item", "K_island")] == "kitchen/island_perpendicular"
-    assert comp.owner[("wall", "W_shed_insul")] == "shed_structure/two_pillars_long_lining"
+    assert comp.owner[("wall", "W_shed_insul")] == "shed_structure/two_pillars"
     assert comp.owner[("wall", "W_entree")] == "hall/extended"  # removed by it
     assert load_variant("optie_2")._part_owner == comp.owner
 
@@ -44,12 +44,10 @@ def _loader_with(slot, part, data):
 
 
 def test_duplicate_ids_name_both_parts():
-    data = json.loads(dump_json(load_part("shed", "sitting_nook_kitchen_zone").model_dump(exclude_unset=True)))
+    data = json.loads(dump_json(load_part("shed", "sitting_nook").model_dump(exclude_unset=True)))
     data["items_remove"] = ["I_wc_toilet"]  # already removed by wc/wall_hung_koof
-    with pytest.raises(
-        CompositionError, match=r"I_wc_toilet is used by both shed/sitting_nook_kitchen_zone and wc/wall_hung_koof"
-    ):
-        compose(load_recipe("optie_2"), part_loader=_loader_with("shed", "sitting_nook_kitchen_zone", data))
+    with pytest.raises(CompositionError, match=r"I_wc_toilet is used by both shed/sitting_nook and wc/wall_hung_koof"):
+        compose(load_recipe("optie_2"), part_loader=_loader_with("shed", "sitting_nook", data))
 
 
 def test_requires_and_cross_part_references():
