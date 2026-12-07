@@ -35,7 +35,6 @@ from tirol.pascal import (
     north_rotation,
     opening_segment,
     to_pascal,
-    wall_lines,
     write_scene,
     yaw,
 )
@@ -111,6 +110,7 @@ def test_wall_bodies_match_plan_solids(exported):
     walls = [n for n in scene["nodes"].values() if n["type"] == "wall"]
     assert all("justification" not in n for n in walls)
     quads = [Polygon([to_plan(p) for p in _pascal_wall_quad(n["start"], n["end"], n["thickness"])]) for n in walls]
+    quads += [_column_rect(n) for n in scene["nodes"].values() if n["type"] == "column"]
     ours = unary_union([wall_solid(w) for w in plan.walls])
     theirs = unary_union(quads)
     t_max = max(w["thickness"] for w in plan.walls)
@@ -122,30 +122,54 @@ def test_wall_bodies_match_plan_solids(exported):
     assert ours.difference(theirs).area <= bends + 1
 
 
-PASCAL_JUNCTION_MM = 80  # core lib/room-graph WALL_JUNCTION_TOLERANCE (0.08 m)
+def _column_rect(n: dict) -> Polygon:
+    """A rectangular column's footprint in plan mm (local x = width, rotated by yaw about +y)."""
+    (cx, _, cz), r = n["position"], n["rotation"]
+    ux, uz = math.cos(r) * n["width"] / 2, -math.sin(r) * n["width"] / 2  # three.js rotation.y: local x -> (cos, -sin)
+    vx, vz = math.sin(r) * n["depth"] / 2, math.cos(r) * n["depth"] / 2  # local z -> (sin, cos)
+    return Polygon(
+        [to_plan((cx + a * ux + b * vx, cz + a * uz + b * vz)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    )
+
+
+FREE_STANDING_MM = 300  # a loose end must be at least this far from any wall it is not already joined to
 
 
 def test_wall_ends_are_joined(exported):
-    """A wall end inside another wall's body ends on some other wall's centreline (Pascal: joined), unless the two
-    walls run in line (a parallel continuation, which Pascal cannot join either)."""
-    _, plan, _, _ = exported
-    lines = wall_lines(plan)
-    for ln in lines:
-        ux, uy = ln.end[0] - ln.start[0], ln.end[1] - ln.start[1]
-        last = len(ln.wall["path"]) - 2
-        if ln.unsnapped:  # a pillar shorter than the walls it meets is kept as drawn, inside their bodies
-            continue
-        free = ([Point(ln.start)] if ln.i == 0 else []) + ([Point(ln.end)] if ln.i == last else [])
-        for e in free:  # bends inside one wall are joined by construction
-            others = [o for o in lines if o.wall is not ln.wall]
-            if any(LineString([o.start, o.end]).distance(e) <= PASCAL_JUNCTION_MM for o in others):
+    """Every wall end is joined the way Pascal's mitering (core systems/wall/wall-mitering) sees it: it shares another
+    wall's end point on the 1 mm grid, or lies within 1 mm on another wall's segment. The only exception is a truly
+    free-standing end (against the stair or a cabinet, which are not walls in Pascal): no other wall near it."""
+    name, _, _, scene = exported
+    walls = [n for n in scene["nodes"].values() if n["type"] == "wall"]
+
+    def key(p):
+        return round(p[0] * 1000), round(p[1] * 1000)
+
+    def on_segment(p, w) -> bool:
+        if key(p) in (key(w["start"]), key(w["end"])):
+            return False
+        (sx, sz), (ex, ez) = w["start"], w["end"]
+        vx, vz = ex - sx, ez - sz
+        t = ((p[0] - sx) * vx + (p[1] - sz) * vz) / (vx * vx + vz * vz)
+        if not 0.001 < t < 0.999:
+            return False
+        return math.hypot(p[0] - sx - t * vx, p[1] - sz - t * vz) < 0.001
+
+    keys: dict = {}
+    for w in walls:
+        for p in (w["start"], w["end"]):
+            keys.setdefault(key(p), set()).add(w["id"])
+    loose = []
+    for w in walls:
+        for p in (w["start"], w["end"]):
+            if len(keys[key(p)]) > 1 or any(on_segment(p, o) for o in walls if o is not w):
                 continue
-            for o in others:
-                seg = LineString([o.start, o.end])
-                if seg.buffer(o.wall["thickness"] / 2, cap_style="flat").distance(e) < 1:
-                    ox, oy = o.end[0] - o.start[0], o.end[1] - o.start[1]
-                    sin = abs(ux * oy - uy * ox) / math.hypot(ox, oy) / math.hypot(ux, uy)
-                    assert sin < 0.2, (ln.wall["id"], ln.i, o.wall["id"], e)
+            joined = {o for k in (key(w["start"]), key(w["end"])) for o in keys[k]}
+            others = [o for o in walls if o["id"] not in joined]
+            d = min(LineString([o["start"], o["end"]]).distance(Point(p)) * 1000 for o in others)
+            assert d > FREE_STANDING_MM, (name, w["name"], p, round(d))
+            loose.append(w["name"].split(" · ")[0])
+    assert len(loose) <= 2, loose
 
 
 @pytest.mark.parametrize("deg", [0, 90, 180, 270, 99.43, 315])

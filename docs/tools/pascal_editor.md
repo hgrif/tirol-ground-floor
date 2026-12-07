@@ -124,9 +124,15 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
   these lines (ends within 8 cm, or an end on another wall's line), while ours meet face to face; so every free end
   that touches another wall (or crosses it, or meets it diagonally at an L corner) is moved along its own line to
   that wall's centreline (`wall_lines`). L corners then share one point and tees end on the through wall's line.
-  Door/window positions follow the moved start. Left open on purpose: walls that continue each other in line (Pascal
-  cannot join parallel walls), e.g. the pipe shaft on top of the WC wall, the hall stub after `W_entree`, and the rear
-  cupboard's open end beside the shed lining in `optie_1`;
+  Door/window positions follow the moved start. Ends Pascal would still see as loose (its mitering joins only ends
+  on one 1 mm grid point or within 1 mm of another wall) are then closed by `_close_loose_ends`: a wall whose free
+  end the loose end continues in line is lengthened to it (e.g. the WC side wall up to the pipe shaft, the 1985 rear
+  wall onto the party-wall line, the rear cupboard leg onto the dining facade), else it welds onto a loose end within
+  3 cm, else it is lengthened up to 10 cm (face to face) onto the wall ahead. Short load-bearing pillars
+  (`is_pillar`, e.g. `W_shed_pillar_*`) are exported as plain rectangular `column` nodes, not walls. The only ends
+  left loose are free-standing ones with no wall within 30 cm (against the stair or a cabinet, which are not walls
+  in Pascal): the hall stair stub in `optie_1`, the stair wall's front end in `optie_2`, the cabinet-strip door
+  panel in `optie_3`. `test_wall_ends_are_joined` checks this with Pascal's own rule;
 - rotations: our rotation `r` (deg, counter-clockwise, front = local −y) → Pascal yaw `+r` in radians (three.js
   `rotation.y`, front = local +z). Same number, because the flip of y and of the front axis cancel;
 - to read a Pascal position back: plan x = X × 1000, plan y = −Z × 1000;
@@ -189,6 +195,8 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
   furniture load; the editor reports a few wall ends as not joined (the in-line walls listed under Coordinates).
 - 2026-12-07: floor slabs + `northRotation` added; all exports pass `validate_scene.mjs` (1.1.6). `optie_3` pushed
   with `--open`: the stored scene has its 10 slabs and `northRotation` 4.9218 (282°); floors render inside the rooms.
+- 2026-12-07: wall ends closed (`_close_loose_ends`) and pillars as columns. Pushed `current` (no "wall end isn't
+  joined" warning) and `optie_1` (one warning: the hall stair stub's end against the stair, by design).
 
 ## Import back (planned, step 2)
 

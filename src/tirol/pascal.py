@@ -8,7 +8,8 @@ plan (``derived/<plan>/pascal/scene.json``), checked against the zod schemas of 
 - site -> building -> level (floor-to-floor height) -> walls / zones / ceilings / items / cabinet runs;
 - walls: one centred wall per path segment on the wall's centreline (face path shifted half the thickness to the
   ``grow`` side, as in ``sh3d``), free ends snapped onto the centreline of the wall they run into so Pascal sees
-  every corner and tee as joined (``wall_lines``); the faces still land where plan.json has them;
+  every corner and tee as joined (``wall_lines``); the faces still land where plan.json has them; ends still loose
+  after that are joined to a wall within reach (``_close_loose_ends``); short load-bearing pillars become columns;
 - openings: ``door`` / ``window`` children of the wall segment they sit on (passages = door with
   ``openingKind: 'opening'``), ``position`` = centre in wall-local metres from the segment start;
 - rooms: ``zone`` (polygon, name, ``ceilingHeight``) + a ``ceiling`` at the room's ceiling height + a floor ``slab``
@@ -186,6 +187,12 @@ def _stretch(p, q, d: float):
     return (p[0] - ux * d, p[1] - uy * d), (q[0] + ux * d, q[1] + uy * d)
 
 
+def is_pillar(w: dict) -> bool:
+    """A short load-bearing block (a structural end pillar): exported as a Pascal column, not as a wall, because a
+    wall shorter than the walls around it cannot share their joints (it would overlap them in line)."""
+    return len(w["path"]) == 2 and w.get("load_bearing") is True and math.dist(*w["path"]) <= 2 * w["thickness"]
+
+
 def wall_lines(plan: Plan) -> list[WallLine]:
     """Wall segments on their centrelines, free ends snapped onto the centreline of the wall they run into.
 
@@ -194,18 +201,20 @@ def wall_lines(plan: Plan) -> list[WallLine]:
     thickness ("wall ends aren't joined"). Each end that touches another wall's body is moved along its own line to
     where it crosses that wall's centreline: an L corner then shares one point (both ends move there), a T ends on
     the through wall's line. Bends inside one wall are already mitred by ``centreline``. Parallel continuations
-    (two walls in line) are left as they are.
+    (two walls in line) are left to ``_close_loose_ends``, which joins every end Pascal would still see as loose.
+    Pillars (``is_pillar``) are not walls here.
     """
+    walls = [w for w in plan.walls if not is_pillar(w)]
     lines: list[WallLine] = []
-    for w in plan.walls:
+    for w in walls:
         cl = centreline(w["path"], w["thickness"], w["grow"])
         lines += [WallLine(w, i, cl[i], cl[i + 1]) for i in range(len(cl) - 1)]
-    t_max = max(w["thickness"] for w in plan.walls)
+    t_max = max(w["thickness"] for w in walls)
     # bodies stretched a wall thickness past both ends: two walls whose ends meet diagonally at an L corner
     # (the slanted extension wall) count as touching too
     bodies = [_body(*_stretch(ln.start, ln.end, t_max), ln.wall["thickness"]) for ln in lines]
     real_bodies = [_body(ln.start, ln.end, ln.wall["thickness"]) for ln in lines]
-    n_seg = {id(w): len(w["path"]) - 1 for w in plan.walls}
+    n_seg = {id(w): len(w["path"]) - 1 for w in walls}
     snapped: list[tuple[WallLine, str, tuple[float, float]]] = []
     for ln in lines:
         t = ln.wall["thickness"]
@@ -260,7 +269,135 @@ def wall_lines(plan: Plan) -> list[WallLine]:
             ln.unsnapped = True
             continue
         ln.start, ln.end = start, end
+    _close_loose_ends(lines, n_seg)
     return lines
+
+
+PASCAL_JOIN_MM = 1.0  # core systems/wall/wall-mitering: ends on one 1 mm grid key, or an end within 1 mm of a wall
+WELD_MM = 30.0  # two loose ends this close become one joint
+EXTEND_MM = 150.0  # a loose end on another wall's line, this far past that wall's free end: that wall is lengthened
+GAP_MM = 100.0  # a loose end whose face stops this short of another wall: lengthened along its own line onto it
+
+
+def _ends(lines: list[WallLine], n_seg: dict) -> list[tuple[WallLine, str]]:
+    """The free (path) ends: bends inside one wall are joined by construction."""
+    out = []
+    for ln in lines:
+        if ln.i == 0:
+            out.append((ln, "start"))
+        if ln.i == n_seg[id(ln.wall)] - 1:
+            out.append((ln, "end"))
+    return out
+
+
+def _outward(ln: WallLine, which: str) -> tuple[float, float]:
+    """Unit vector pointing out of the wall at that end."""
+    p, q = (ln.end, ln.start) if which == "start" else (ln.start, ln.end)
+    d = math.dist(p, q)
+    return (q[0] - p[0]) / d, (q[1] - p[1]) / d
+
+
+def _on_interior(p, ln: WallLine) -> bool:
+    (sx, sy), (ex, ey) = ln.start, ln.end
+    vx, vy = ex - sx, ey - sy
+    length = math.hypot(vx, vy)
+    t = ((p[0] - sx) * vx + (p[1] - sy) * vy) / length
+    return PASCAL_JOIN_MM < t < length - PASCAL_JOIN_MM and abs((p[0] - sx) * vy - (p[1] - sy) * vx) / length < 0.5
+
+
+def is_joined(p, ln: WallLine, lines: list[WallLine]) -> bool:
+    """Pascal mitres this end with another wall: it shares that wall's end point, or it sits on that wall's line."""
+    for o in lines:
+        if o is ln or o.wall is ln.wall and o.i in (ln.i - 1, ln.i + 1):
+            continue
+        if math.dist(p, o.start) < PASCAL_JOIN_MM / 2 or math.dist(p, o.end) < PASCAL_JOIN_MM / 2:
+            return True
+        if _on_interior(p, o):
+            return True
+    return False
+
+
+def _set(ln: WallLine, which: str, p) -> bool:
+    """Move one end, unless that would collapse or flip the segment."""
+    start, end = (p, ln.end) if which == "start" else (ln.start, p)
+    dot = (end[0] - start[0]) * (ln.end[0] - ln.start[0]) + (end[1] - start[1]) * (ln.end[1] - ln.start[1])
+    if math.dist(start, end) < JOIN_TOUCH_MM or dot <= 0:
+        return False
+    ln.start, ln.end = start, end
+    return True
+
+
+def _close_loose_ends(lines: list[WallLine], n_seg: dict) -> None:
+    """Join every free end Pascal would still see as loose (``is_joined``) to the wall next to it, if there is one:
+
+    1. the end lies on another wall's line just past that wall's free end (two walls in line, or a thinner wall
+       running on past a corner): that wall is lengthened to the end, so the ends meet and whatever was joined at
+       the old end becomes a tee on it;
+    2. another loose end lies within ``WELD_MM``: the end moves onto it (a slight skew, at most a few mm/m);
+    3. the end stops short of another wall: lengthened along its own line onto that wall's centreline.
+
+    An end with no wall in reach stays loose (a wall against the stair or a cabinet, which are not walls in Pascal).
+    """
+    ends = _ends(lines, n_seg)
+    for ln, which in ends:
+        e = getattr(ln, which)
+        if ln.unsnapped or is_joined(e, ln, lines):
+            continue
+        best = None  # 1. lengthen the wall whose line it continues
+        for o, ow in ends:
+            if o.wall is ln.wall:
+                continue
+            q, (vx, vy) = getattr(o, ow), _outward(o, ow)
+            along = (e[0] - q[0]) * vx + (e[1] - q[1]) * vy
+            perp = abs((e[0] - q[0]) * vy - (e[1] - q[1]) * vx)
+            other_end = ln.end if which == "start" else ln.start
+            lx, ly = _outward(ln, which)
+            parallel = abs(lx * vy - ly * vx) < JOIN_MIN_SIN
+            if parallel and (other_end[0] - q[0]) * vx + (other_end[1] - q[1]) * vy <= along:
+                continue  # its own wall runs back over that end (already continues it in line, e.g. the hall stub)
+            if perp <= 2 and 0 < along <= EXTEND_MM and (best is None or along < best[0]):
+                best = (along, o, ow, (q[0] + vx * along, q[1] + vy * along))
+        if best is not None:
+            _, o, ow, p = best
+            if _set(o, ow, p) and _set(ln, which, p):
+                continue
+        near = [  # 2. weld onto a nearby loose end
+            (math.dist(e, getattr(o, ow)), getattr(o, ow))
+            for o, ow in ends
+            if o.wall is not ln.wall and 0 < math.dist(e, getattr(o, ow)) <= WELD_MM
+        ]
+        if near and _set(ln, which, min(near)[1]):
+            continue
+        ux, uy = _outward(ln, which)  # 3. lengthen onto the wall ahead
+        best = None
+        for o in lines:
+            if o.wall is ln.wall:
+                continue
+            (sx, sy), (ex, ey) = o.start, o.end
+            ox, oy = ex - sx, ey - sy
+            olen = math.hypot(ox, oy)
+            cross = (ux * oy - uy * ox) / olen
+            if abs(cross) < JOIN_MIN_SIN:
+                continue
+            s = ((sx - e[0]) * oy - (sy - e[1]) * ox) / (ux * oy - uy * ox)  # along ln to o's centreline
+            gap = s - o.wall["thickness"] / 2 / abs(cross)  # face to face
+            p = (e[0] + ux * s, e[1] + uy * s)
+            t = ((p[0] - sx) * ox + (p[1] - sy) * oy) / olen
+            if s <= 0 or gap > GAP_MM or not -PASCAL_JOIN_MM <= t <= olen + PASCAL_JOIN_MM:
+                continue
+            if t < PASCAL_JOIN_MM or t > olen - PASCAL_JOIN_MM:  # onto that wall's end: share the point exactly
+                p = o.start if t < PASCAL_JOIN_MM else o.end
+            if best is None or s < best[0]:
+                best = (s, p)
+        if best is not None:
+            _set(ln, which, best[1])
+    # ends that coincide up to float noise get one point, so they land on the same Pascal 1 mm key
+    pts = [(ln, w, getattr(ln, w)) for ln, w in ends]
+    for k, (ln, w, p) in enumerate(pts):
+        for ln2, w2, p2 in pts[:k]:
+            if 0 < math.dist(getattr(ln, w), getattr(ln2, w2)) < PASCAL_JOIN_MM:
+                setattr(ln, w, getattr(ln2, w2))
+                break
 
 
 def add_walls(scene: Scene, plan: Plan) -> None:
@@ -289,8 +426,13 @@ def add_walls(scene: Scene, plan: Plan) -> None:
             },
             scene.level_id,
         )
+    for w in plan.walls:
+        if is_pillar(w):
+            add_pillar(scene, w)
     for o in plan.openings:
         w = plan.wall(o["wall"])
+        if is_pillar(w):
+            raise ValueError(f"opening {o['id']} sits in pillar {w['id']}: not exportable as a Pascal column")
         seg, along, width = opening_segment(plan, o)
         along -= shifts[(w["id"], seg)]  # the segment start moved along the wall when its joint was snapped
         sill, height = o.get("sill", 0), o.get("height", 2100)
@@ -316,6 +458,33 @@ def add_walls(scene: Scene, plan: Plan) -> None:
             elif o["kind"] == "sliding_door":
                 node |= {"doorType": "sliding"}
         scene.add(node, node["wallId"])
+
+
+def add_pillar(scene: Scene, w: dict) -> str:
+    """A pillar as a plain rectangular Pascal column filling the wall's body (no base, no capital)."""
+    (sx, sy), (ex, ey) = centreline(w["path"], w["thickness"], w["grow"])
+    return scene.add(
+        {
+            "id": nid("column", w["id"]),
+            "type": "column",
+            "name": _name(w["id"], w.get("name")),
+            "children": [],
+            "position": [m((sx + ex) / 2), 0, m(-(sy + ey) / 2)],
+            "rotation": round(math.atan2(ey - sy, ex - sx), 6) + 0.0,  # local x along the plan path
+            "crossSection": "rectangular",
+            "style": "plain",
+            "width": m(math.dist((sx, sy), (ex, ey))),
+            "depth": m(w["thickness"]),
+            "height": m(w.get("height", 2700)),
+            "edgeSoftness": 0,
+            "baseStyle": "none",
+            "baseHeight": 0,
+            "capitalStyle": "none",
+            "capitalHeight": 0,
+            "metadata": _meta(w["id"], w.get("confidence"), w.get("source"), wall_type=w.get("type"), pillar=True),
+        },
+        scene.level_id,
+    )
 
 
 # ---------------------------------------------------------------- rooms
