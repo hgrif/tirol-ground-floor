@@ -111,6 +111,23 @@ def export_geometry(plan: Plan, out=_DEFAULT) -> dict:
         "drainage": [{"id": d["id"], "point": d["point"]} for d in plan.drainage],
         "footprint": _coords(footprint(plan)),
     }
+    # neighbours' structures (context only; Blender draws them, they are not part of the 104 footprint)
+    nb = [
+        {
+            "id": n["id"],
+            "owner": n.get("owner", ""),
+            "kind": n["kind"],
+            "polygon": n["polygon"],
+            "top_level": n.get("top_level", 2400),
+            "wall_thickness": n.get("wall_thickness", 100),
+            "confidence": n.get("confidence", "estimate"),
+            **({"door": n["door"]} if n.get("door") else {}),
+        }
+        for n in plan.raw.get("neighbours", [])
+        if "polygon" in n
+    ]
+    if nb:
+        geo["neighbours"] = nb
     if plan.items:  # existing fittings (WC toilet, hand basin): same shape as variant items
         from tirol.design.apply import base_items, items_geometry
 
