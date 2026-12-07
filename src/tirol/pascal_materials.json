@@ -1,0 +1,692 @@
+{
+ "concrete-drywall": {
+  "category": "concrete",
+  "color": "#b1b1b1",
+  "label": "Prepared Drywall"
+ },
+ "concrete-plaster": {
+  "category": "concrete",
+  "color": "#c8c5bd",
+  "label": "Painted Plaster"
+ },
+ "concrete-plate": {
+  "category": "concrete",
+  "color": "#ababab",
+  "label": "Concrete Plate"
+ },
+ "concrete-polished": {
+  "category": "concrete",
+  "color": "#6d6b69",
+  "label": "Polished Concrete"
+ },
+ "concrete-raw": {
+  "category": "concrete",
+  "color": "#a5a5a5",
+  "label": "Raw Concrete"
+ },
+ "concrete-stucco": {
+  "category": "concrete",
+  "color": "#cccccc",
+  "label": "White Stucco"
+ },
+ "fabric-boucle": {
+  "category": "fabric",
+  "color": "#776d60",
+  "label": "Boucl\u00e9"
+ },
+ "fabric-cotton": {
+  "category": "fabric",
+  "color": "#528bc1",
+  "label": "Cotton"
+ },
+ "fabric-linen": {
+  "category": "fabric",
+  "color": "#aaa49f",
+  "label": "Linen"
+ },
+ "fabric-suede": {
+  "category": "fabric",
+  "color": "#c8be98",
+  "label": "Suede"
+ },
+ "fabric-velvet": {
+  "category": "fabric",
+  "color": "#781113",
+  "label": "Velvet"
+ },
+ "fabric-wool": {
+  "category": "fabric",
+  "color": "#d2d2d2",
+  "label": "Wool"
+ },
+ "flooring-agedbrick": {
+  "category": "brick",
+  "color": "#be9877",
+  "label": "Aged Brick"
+ },
+ "flooring-ceramic53": {
+  "category": "tile",
+  "color": "#b9b6ae",
+  "label": "Ceramic Mosaic"
+ },
+ "flooring-darkceramic22": {
+  "category": "tile",
+  "color": "#535351",
+  "label": "Dark Ceramic Grunge"
+ },
+ "flooring-garagedoor": {
+  "category": "metal",
+  "color": "#d7dad7",
+  "label": "Garage Panel"
+ },
+ "flooring-greenlabradorite": {
+  "category": "stone",
+  "color": "#313828",
+  "label": "Green Labradorite"
+ },
+ "flooring-greenquartzitea": {
+  "category": "stone",
+  "color": "#5d6957",
+  "label": "Green Quartzite A"
+ },
+ "flooring-ground13": {
+  "category": "ground",
+  "color": "#716c62",
+  "label": "Earth Ground"
+ },
+ "flooring-lightceramic24": {
+  "category": "tile",
+  "color": "#9c9b95",
+  "label": "Light Ceramic Grunge"
+ },
+ "flooring-pooltiles": {
+  "category": "tile",
+  "color": "#79b4ce",
+  "label": "Pool Tiles"
+ },
+ "flooring-rusticbrick": {
+  "category": "brick",
+  "color": "#9b6f57",
+  "label": "Rustic Brick"
+ },
+ "flooring-statuarettowhite": {
+  "category": "stone",
+  "color": "#bcbec2",
+  "label": "Statuaretto White"
+ },
+ "flooring-terrazzo19": {
+  "category": "stone",
+  "color": "#939e9f",
+  "label": "Terrazzo"
+ },
+ "flooring-tile20": {
+  "category": "tile",
+  "color": "#d1ccbe",
+  "label": "Mosaic Tile"
+ },
+ "flooring-tile68": {
+  "category": "tile",
+  "color": "#999287",
+  "label": "Pattern Tile"
+ },
+ "flooring-tile79": {
+  "category": "stone",
+  "color": "#d1d0c9",
+  "label": "Stone Tile"
+ },
+ "flooring-tile85a": {
+  "category": "tile",
+  "color": "#484946",
+  "label": "Quarry Tile"
+ },
+ "flooring-tile86": {
+  "category": "tile",
+  "color": "#6e6b65",
+  "label": "Terracotta Tile"
+ },
+ "flooring-tiles3": {
+  "category": "tile",
+  "color": "#bab4b0",
+  "label": "Checker Tiles"
+ },
+ "flooring-tiles4": {
+  "category": "tile",
+  "color": "#828282",
+  "label": "Grid Tiles"
+ },
+ "flooring-wallstone1": {
+  "category": "stone",
+  "color": "#b2845c",
+  "label": "Stone Wall"
+ },
+ "flooring-weatheredbrick": {
+  "category": "brick",
+  "color": "#86513c",
+  "label": "Weathered Brick"
+ },
+ "flooring-woodenceramic2": {
+  "category": "tile",
+  "color": "#786250",
+  "label": "Wooden Ceramic 2"
+ },
+ "flooring-woodenceramic3": {
+  "category": "tile",
+  "color": "#977459",
+  "label": "Wooden Ceramic 3"
+ },
+ "flooring-woodparquet76": {
+  "category": "wood",
+  "color": "#bea27e",
+  "label": "Wood Parquet"
+ },
+ "leather-black": {
+  "category": "leather",
+  "color": "#2b2b2b",
+  "label": "Black Leather"
+ },
+ "leather-calf": {
+  "category": "leather",
+  "color": "#78411a",
+  "label": "Calf Leather"
+ },
+ "metal-black": {
+  "category": "metal",
+  "color": "#1f1f1f",
+  "label": "Matte black"
+ },
+ "metal-brass": {
+  "category": "metal",
+  "color": "#b08d57",
+  "label": "Brass"
+ },
+ "metal-bronze": {
+  "category": "metal",
+  "color": "#4a3a2a",
+  "label": "Oil-rubbed bronze"
+ },
+ "metal-chrome": {
+  "category": "metal",
+  "color": "#c8ccce",
+  "label": "Chrome"
+ },
+ "metal-copper": {
+  "category": "metal",
+  "color": "#cb845d",
+  "label": "Copper"
+ },
+ "metal-polished": {
+  "category": "metal",
+  "color": "#f2f4f3",
+  "label": "Polished Metal"
+ },
+ "metal-steel": {
+  "category": "metal",
+  "color": "#636363",
+  "label": "Brushed Steel"
+ },
+ "preset-aubergine": {
+  "category": "colors",
+  "color": "#594354",
+  "label": "Aubergine"
+ },
+ "preset-beige": {
+  "category": "colors",
+  "color": "#d9c7ad",
+  "label": "Beige"
+ },
+ "preset-berry": {
+  "category": "colors",
+  "color": "#8f4a5a",
+  "label": "Berry"
+ },
+ "preset-blush": {
+  "category": "colors",
+  "color": "#e8c6c0",
+  "label": "Blush"
+ },
+ "preset-brickred": {
+  "category": "colors",
+  "color": "#9e3b34",
+  "label": "Brick red"
+ },
+ "preset-burntorange": {
+  "category": "colors",
+  "color": "#b25a2c",
+  "label": "Burnt orange"
+ },
+ "preset-charcoal": {
+  "category": "colors",
+  "color": "#4e5257",
+  "label": "Charcoal"
+ },
+ "preset-clay": {
+  "category": "colors",
+  "color": "#8f4a2e",
+  "label": "Clay"
+ },
+ "preset-cream": {
+  "category": "colors",
+  "color": "#efe3cc",
+  "label": "Cream"
+ },
+ "preset-deepteal": {
+  "category": "colors",
+  "color": "#2f5f5c",
+  "label": "Deep teal"
+ },
+ "preset-dustyrose": {
+  "category": "colors",
+  "color": "#c48a8d",
+  "label": "Dusty Rose"
+ },
+ "preset-espresso": {
+  "category": "colors",
+  "color": "#4a382c",
+  "label": "Espresso"
+ },
+ "preset-forest": {
+  "category": "colors",
+  "color": "#4f6b57",
+  "label": "Forest"
+ },
+ "preset-glass": {
+  "category": "glass",
+  "color": "#87ceeb",
+  "label": "Glass"
+ },
+ "preset-glass-frosted": {
+  "category": "glass",
+  "color": "#e8edf0",
+  "label": "Frosted glass"
+ },
+ "preset-glass-tinted": {
+  "category": "glass",
+  "color": "#6f8a99",
+  "label": "Tinted glass"
+ },
+ "preset-gold": {
+  "category": "colors",
+  "color": "#9c7320",
+  "label": "Gold"
+ },
+ "preset-greige": {
+  "category": "colors",
+  "color": "#c8c1b8",
+  "label": "Greige"
+ },
+ "preset-lavender": {
+  "category": "colors",
+  "color": "#c9c2da",
+  "label": "Lavender"
+ },
+ "preset-lightgrey": {
+  "category": "colors",
+  "color": "#d8d6d1",
+  "label": "Light grey"
+ },
+ "preset-metal": {
+  "category": "metal",
+  "color": "#c0c0c0",
+  "label": "Metal"
+ },
+ "preset-midgrey": {
+  "category": "colors",
+  "color": "#8b8a86",
+  "label": "Mid grey"
+ },
+ "preset-mint": {
+  "category": "colors",
+  "color": "#cfe0cf",
+  "label": "Mint"
+ },
+ "preset-mustard": {
+  "category": "colors",
+  "color": "#c8a449",
+  "label": "Mustard"
+ },
+ "preset-navy": {
+  "category": "colors",
+  "color": "#2f4865",
+  "label": "Navy"
+ },
+ "preset-nearblack": {
+  "category": "colors",
+  "color": "#232322",
+  "label": "Near-black"
+ },
+ "preset-ochre": {
+  "category": "colors",
+  "color": "#b8852f",
+  "label": "Ochre"
+ },
+ "preset-olive": {
+  "category": "colors",
+  "color": "#8d9368",
+  "label": "Olive"
+ },
+ "preset-oxblood": {
+  "category": "colors",
+  "color": "#6f2c2a",
+  "label": "Oxblood"
+ },
+ "preset-paleteal": {
+  "category": "colors",
+  "color": "#b9d2cf",
+  "label": "Pale teal"
+ },
+ "preset-paleyellow": {
+  "category": "colors",
+  "color": "#f2e3b3",
+  "label": "Pale yellow"
+ },
+ "preset-peach": {
+  "category": "colors",
+  "color": "#f0c3a0",
+  "label": "Peach"
+ },
+ "preset-petal": {
+  "category": "colors",
+  "color": "#f0d3da",
+  "label": "Petal"
+ },
+ "preset-plum": {
+  "category": "colors",
+  "color": "#6d4a63",
+  "label": "Plum"
+ },
+ "preset-powderblue": {
+  "category": "colors",
+  "color": "#cddce8",
+  "label": "Powder blue"
+ },
+ "preset-rose": {
+  "category": "colors",
+  "color": "#cf8fa6",
+  "label": "Rose"
+ },
+ "preset-royalblue": {
+  "category": "colors",
+  "color": "#3a5a9c",
+  "label": "Royal blue"
+ },
+ "preset-sage": {
+  "category": "colors",
+  "color": "#bcc5b2",
+  "label": "Sage"
+ },
+ "preset-sand": {
+  "category": "colors",
+  "color": "#ddccae",
+  "label": "Sand"
+ },
+ "preset-seattlegrey": {
+  "category": "colors",
+  "color": "#d8d6d1",
+  "label": "Seattle grey"
+ },
+ "preset-sky": {
+  "category": "colors",
+  "color": "#8fb4d4",
+  "label": "Sky"
+ },
+ "preset-slateblue": {
+  "category": "colors",
+  "color": "#6f87a4",
+  "label": "Slate Blue"
+ },
+ "preset-softblue": {
+  "category": "colors",
+  "color": "#c7d6e3",
+  "label": "Soft Blue"
+ },
+ "preset-softwhite": {
+  "category": "colors",
+  "color": "#ebe7df",
+  "label": "Soft White"
+ },
+ "preset-tan": {
+  "category": "colors",
+  "color": "#c4a87f",
+  "label": "Tan"
+ },
+ "preset-taupe": {
+  "category": "colors",
+  "color": "#8f7a64",
+  "label": "Taupe"
+ },
+ "preset-teal": {
+  "category": "colors",
+  "color": "#4f8a86",
+  "label": "Teal"
+ },
+ "preset-terracotta": {
+  "category": "colors",
+  "color": "#c86f4c",
+  "label": "Terracotta"
+ },
+ "preset-tomato": {
+  "category": "colors",
+  "color": "#c0594f",
+  "label": "Tomato"
+ },
+ "preset-white": {
+  "category": "colors",
+  "color": "#e9e9e9",
+  "label": "White"
+ },
+ "roof-classicshingles": {
+  "category": "roofing",
+  "color": "#9e5b46",
+  "label": "Classic Shingles"
+ },
+ "roof-claytiles": {
+  "category": "roofing",
+  "color": "#765241",
+  "label": "Clay Tiles"
+ },
+ "roof-greyshingles": {
+  "category": "roofing",
+  "color": "#505050",
+  "label": "Grey Shingles"
+ },
+ "roof-terracottatiles": {
+  "category": "roofing",
+  "color": "#494b4d",
+  "label": "Terracotta Tiles"
+ },
+ "roof-weatheredshingles": {
+  "category": "roofing",
+  "color": "#a15e49",
+  "label": "Weathered Shingles"
+ },
+ "siding-batten-charcoal": {
+  "category": "siding",
+  "color": "#4e5257",
+  "label": "Board & batten \u2014 charcoal"
+ },
+ "siding-batten-cream": {
+  "category": "siding",
+  "color": "#efe3cc",
+  "label": "Board & batten \u2014 cream"
+ },
+ "siding-batten-olive": {
+  "category": "siding",
+  "color": "#8d9368",
+  "label": "Board & batten \u2014 olive"
+ },
+ "siding-batten-sand": {
+  "category": "siding",
+  "color": "#ddccae",
+  "label": "Board & batten \u2014 sand"
+ },
+ "siding-lap-cedar": {
+  "category": "siding",
+  "color": "#b5825a",
+  "label": "Lap siding \u2014 cedar"
+ },
+ "siding-lap-clay": {
+  "category": "siding",
+  "color": "#8f4a2e",
+  "label": "Lap siding \u2014 clay"
+ },
+ "siding-lap-forest": {
+  "category": "siding",
+  "color": "#4f6b57",
+  "label": "Lap siding \u2014 forest"
+ },
+ "siding-lap-gray": {
+  "category": "siding",
+  "color": "#8b8a86",
+  "label": "Lap siding \u2014 gray"
+ },
+ "siding-lap-greige": {
+  "category": "siding",
+  "color": "#c8c1b8",
+  "label": "Lap siding \u2014 greige"
+ },
+ "siding-lap-navy": {
+  "category": "siding",
+  "color": "#2f4865",
+  "label": "Lap siding \u2014 navy"
+ },
+ "siding-lap-nearblack": {
+  "category": "siding",
+  "color": "#232322",
+  "label": "Lap siding \u2014 nearblack"
+ },
+ "siding-lap-sage": {
+  "category": "siding",
+  "color": "#bcc5b2",
+  "label": "Lap siding \u2014 sage"
+ },
+ "siding-lap-white": {
+  "category": "siding",
+  "color": "#e9e9e9",
+  "label": "Lap siding \u2014 white"
+ },
+ "siding-lap-yellow": {
+  "category": "siding",
+  "color": "#f2e3b3",
+  "label": "Lap siding \u2014 yellow"
+ },
+ "siding-vinyl-almond": {
+  "category": "siding",
+  "color": "#ddd2bd",
+  "label": "Vinyl lap siding \u2014 almond"
+ },
+ "siding-vinyl-gray": {
+  "category": "siding",
+  "color": "#a3a6a4",
+  "label": "Vinyl lap siding \u2014 gray"
+ },
+ "siding-vinyl-vertical-white": {
+  "category": "siding",
+  "color": "#ecebe6",
+  "label": "Vinyl vertical siding \u2014 white"
+ },
+ "siding-vinyl-white": {
+  "category": "siding",
+  "color": "#ecebe6",
+  "label": "Vinyl lap siding \u2014 white"
+ },
+ "wood-finewood27": {
+  "category": "wood",
+  "color": "#a7753f",
+  "label": "Finewood 27"
+ },
+ "wood-floorplank1": {
+  "category": "wood",
+  "color": "#bf8552",
+  "label": "Floor Plank 1"
+ },
+ "wood-hungarianparquet10": {
+  "category": "wood",
+  "color": "#a87d50",
+  "label": "Hungarian Parquet 10"
+ },
+ "wood-hungarianparquet2": {
+  "category": "wood",
+  "color": "#673021",
+  "label": "Hungarian Parquet 2"
+ },
+ "wood-squareparquet21": {
+  "category": "wood",
+  "color": "#3f220f",
+  "label": "Square Parquet 21"
+ },
+ "wood-squareparquet23": {
+  "category": "wood",
+  "color": "#7e4108",
+  "label": "Square Parquet 23"
+ },
+ "wood-woodenparquet11": {
+  "category": "wood",
+  "color": "#59392d",
+  "label": "Wooden Parquet 11"
+ },
+ "wood-woodfine1": {
+  "category": "wood",
+  "color": "#ba9a80",
+  "label": "Wood Fine 1"
+ },
+ "wood-woodfine11": {
+  "category": "wood",
+  "color": "#f59d52",
+  "label": "Wood Fine 11"
+ },
+ "wood-woodfine13": {
+  "category": "wood",
+  "color": "#e5a76f",
+  "label": "Wood Fine 13"
+ },
+ "wood-woodfine2": {
+  "category": "wood",
+  "color": "#dcb791",
+  "label": "Wood Fine 2"
+ },
+ "wood-woodfine22": {
+  "category": "wood",
+  "color": "#bfa67e",
+  "label": "Wood Fine 22"
+ },
+ "wood-woodfine24": {
+  "category": "wood",
+  "color": "#a43c28",
+  "label": "Wood Fine 24"
+ },
+ "wood-woodparquet121": {
+  "category": "wood",
+  "color": "#8f7247",
+  "label": "Wood Parquet 121"
+ },
+ "wood-woodparquet14": {
+  "category": "wood",
+  "color": "#e3d4c2",
+  "label": "Wood Parquet 14"
+ },
+ "wood-woodparquet56": {
+  "category": "wood",
+  "color": "#ba8b5d",
+  "label": "Wood Parquet 56"
+ },
+ "wood-woodparquet65": {
+  "category": "wood",
+  "color": "#9f7841",
+  "label": "Wood Parquet 65"
+ },
+ "wood-woodparquet99": {
+  "category": "wood",
+  "color": "#b69573",
+  "label": "Wood Parquet 99"
+ },
+ "wood-woodplank19": {
+  "category": "wood",
+  "color": "#8f7b5f",
+  "label": "Wood Plank 19"
+ },
+ "wood-woodplank48": {
+  "category": "wood",
+  "color": "#89664d",
+  "label": "Wood Plank 48"
+ }
+}

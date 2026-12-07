@@ -43,6 +43,7 @@ All flags: [tools/blender.md](tools/blender.md).
 | CAD drawings (LibreCAD/FreeCAD) | `uv run tirol cad --variant <name>` | [tools/cad.md](tools/cad.md) |
 | Open in Sweet Home 3D | `uv run tirol sh3d <name>` | [tools/sweet_home_3d.md](tools/sweet_home_3d.md) |
 | Open in Pascal Editor | `uv run tirol pascal <name> --open` | [tools/pascal_editor.md](tools/pascal_editor.md) |
+| Take the finishes painted in Pascal back (dry run; `--apply` writes) | `uv run tirol pascal <name> --pull --paint [--apply]` | [tools/pascal_editor.md](tools/pascal_editor.md#painting-finishes-back-into-the-variant--style) |
 | Draw on a plan in the browser | `uv run python scripts/build_sketch_pad.py` | [tools/sketch_pad.md](tools/sketch_pad.md) |
 | Rebuild our own furniture models for Pascal (Blender, no render) | `uv run python scripts/build_item_glbs.py [key ...]` | [tools/pascal_editor.md](tools/pascal_editor.md#own-furniture-models) |
 | Download furniture models | `uv run python scripts/fetch_assets.py` | |

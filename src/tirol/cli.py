@@ -19,6 +19,7 @@ Styles:        styles                        list model/styles/*.json
 Sweet Home 3D: sh3d [<variant> ...] [--all]     .sh3d to edit in Sweet Home 3D (derived/<name>/model/<name>.sh3d;
                                              no names = base plan, --all = base + every variant)
 Pascal:        pascal [<variant> ...] [--all] [--style=S] [--open|--pull] Pascal Editor scene (derived/<name>/pascal/); --open = into the local editor
+               pascal <variant> --pull --paint [--apply]   finishes painted in the editor -> `tirol op paint` (dry run)
                pascal --mix <variant> --<slot> <part> ... [--open]   push a mix-and-match variant
 Parts (mix):   parts [<slot>]                slots, parts and which variants use them (model/parts/)
                mix <variant> --<slot> <part> ... [--save <name>]   throwaway _mix_ variant: checks + 2D plan
