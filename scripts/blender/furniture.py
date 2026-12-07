@@ -7,6 +7,7 @@ Runs inside Blender's bundled Python (bpy + mathutils + stdlib only).
 
 from __future__ import annotations
 
+import importlib.util
 import math
 from pathlib import Path
 
@@ -14,6 +15,18 @@ import bmesh
 import bpy
 import numpy as np
 from mathutils import Euler, Matrix, Vector
+
+
+def _load_seating():
+    """tirol/design/seating.py (stdlib only) by path: Blender's Python has no tirol / shapely."""
+    path = Path(__file__).resolve().parents[2] / "src/tirol/design/seating.py"
+    spec = importlib.util.spec_from_file_location("tirol_seating", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.dining_chair_slots
+
+
+dining_chair_slots = _load_seating()  # shared with the Pascal export and the neutral build_model.py path
 
 MM = 0.001
 SLAT_W, SLAT_PITCH = 30, 130  # slat_screen fins (mm): owner 2026-12-04 "open it up"
@@ -906,12 +919,8 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         for sx in (-1, 1):
             f.cyl(sx * w * 0.28, 0, 0.0, 0.20, 0.20, h - 0.04, wood, segments=24)
             f.cyl(sx * w * 0.28, 0, 0.0, 0.50, 0.34, 0.03, wood, segments=24)
-        for k in range(3):
-            lx = -w * 0.33 + w * 0.33 * k
-            _dining_chair_styled(f, lx, -(d / 2 + 0.20), 180.0, mats["dining_chairs"], wood)
-            _dining_chair_styled(f, lx, (d / 2 + 0.20), 0.0, mats["dining_chairs"], wood)
-        _dining_chair_styled(f, -(w / 2 + 0.22), 0.0, 90.0, mats["accent_primary"], wood)
-        _dining_chair_styled(f, (w / 2 + 0.22), 0.0, -90.0, mats["accent_primary"], wood)
+        for lx, ly, yaw, accent in dining_chair_slots(t, w * 1000, d * 1000):
+            _dining_chair_styled(f, lx, ly, yaw, mats["accent_primary"] if accent else mats["dining_chairs"], wood)
 
     elif t in ("sofa_l", "sofa_chaise_l") or it.get("l_leg"):
         _sofa_l_styled(
@@ -1037,14 +1046,8 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         if t.startswith("dining_table_round"):
             f.cyl(0, 0, h - 0.04, w, d, 0.04, wood, segments=40)
             f.cyl(0, 0, 0.0, 0.22 if w >= 1.35 else 0.18, 0.22 if d >= 1.35 else 0.18, h - 0.04, wood, segments=28)
-            n_chairs = 6 if (t == "dining_table_round_d140" or w >= 1.35) else 4
-            r_chair = max(w, d) / 2 + 0.20
-            for k in range(n_chairs):
-                theta = math.radians(360.0 * k / n_chairs)
-                # Backrest is at chair local +y, so outward radial vector (cos, sin) needs yaw = theta - 90 deg
-                yaw = math.degrees(theta) - 90.0
-                cmat = mats["accent_primary"] if (n_chairs == 6 and k % 3 == 0) else chair_mat
-                _dining_chair_styled(f, r_chair * math.cos(theta), r_chair * math.sin(theta), yaw, cmat, wood)
+            for lx, ly, yaw, accent in dining_chair_slots(t, w * 1000, d * 1000):
+                _dining_chair_styled(f, lx, ly, yaw, mats["accent_primary"] if accent else chair_mat, wood)
             return
         if is_oval:
             f.cyl(0, 0, h - 0.038, w, d, 0.038, wood, segments=44)
@@ -1053,15 +1056,8 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         for sx in (-1, 1):
             for sy in (-1, 1):
                 f.cyl(sx * (w * 0.36), sy * (d * 0.34), 0.0, 0.055, 0.055, h - 0.038, wood, segments=14)
-        n = 3 if (t in ("dining_table_6", "dining_table_oval") or w >= 1.7) else 2
-        for k in range(n):
-            lx = -w * 0.38 + (w * 0.76) * (k / max(1, n - 1)) if n > 1 else 0.0
-            # Backrest is at chair local +y, so a chair on -y side needs yaw=180 (back away from table), +y side yaw=0
-            _dining_chair_styled(f, lx, -(d / 2 + 0.22), 180.0, chair_mat, wood)
-            _dining_chair_styled(f, lx, (d / 2 + 0.22), 0.0, chair_mat, wood)
-        if w >= 2.0:
-            _dining_chair_styled(f, -(w / 2 + 0.24), 0.0, 90.0, mats["accent_primary"], wood)
-            _dining_chair_styled(f, (w / 2 + 0.24), 0.0, -90.0, mats["accent_primary"], wood)
+        for lx, ly, yaw, accent in dining_chair_slots(t, w * 1000, d * 1000):
+            _dining_chair_styled(f, lx, ly, yaw, mats["accent_primary"] if accent else chair_mat, wood)
 
     elif t == "dining_chair":
         _dining_chair_styled(f, 0.0, 0.0, 0.0, accent_mat or mats["dining_chairs"], mats["dining_wood"])

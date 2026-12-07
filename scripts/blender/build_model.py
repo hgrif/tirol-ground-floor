@@ -1008,8 +1008,9 @@ class ItemFrame:
         self.z0 = it.get("z0", 0.0) * MM
         self.n = 0
 
-    def box(self, lx, ly, z0, w, d, h, mat, cyl=False) -> bpy.types.Object:
-        """Box (or vertical cylinder) centred at local (lx, ly), from z0 to z0 + h above the item's z0."""
+    def box(self, lx, ly, z0, w, d, h, mat, cyl=False, yaw_deg=0.0) -> bpy.types.Object:
+        """Box (or vertical cylinder) centred at local (lx, ly), from z0 to z0 + h above the item's z0.
+        ``yaw_deg`` turns the part about its own centre, on top of the item's rotation."""
         self.n += 1
         ca, sa = math.cos(self.a), math.sin(self.a)
         loc = (self.cx + lx * ca - ly * sa, self.cy + lx * sa + ly * ca, self.z0 + z0 + h / 2)
@@ -1021,31 +1022,26 @@ class ItemFrame:
             bm.to_mesh(me)
             bm.free()
             ob = bpy.data.objects.new(name, me)
-            ob.location, ob.rotation_euler, ob.scale = loc, Euler((0, 0, self.a)), (w, d, h)
+            ob.location, ob.rotation_euler, ob.scale = loc, Euler((0, 0, self.a + math.radians(yaw_deg))), (w, d, h)
             self.coll.objects.link(ob)
             me.materials.append(mat)
         else:
-            ob = box(name, loc, (w, d, h), self.a, self.coll, mat)
+            ob = box(name, loc, (w, d, h), self.a + math.radians(yaw_deg), self.coll, mat)
         ob["item_id"] = self.it["id"]
         ob["item_type"] = self.it.get("type", "")
         ob["category"] = self.it.get("category", "")
         return ob
 
 
-def _chairs(f: ItemFrame, n_side: int, ends: bool, mat) -> None:
-    """n_side chairs along each long side (local ±y) and optionally one at each end (local ±x)."""
-    cw, cd = 0.42, 0.42
-    for k in range(n_side):
-        lx = -f.w / 2 + f.w * (k + 0.5) / n_side
-        for sgn in (-1, 1):
-            ly = sgn * (f.d / 2 + 0.12)
-            f.box(lx, ly, 0.0, cw, cd, 0.45, mat)  # seat
-            f.box(lx, ly + sgn * (cd / 2 - 0.03), 0.45, cw, 0.05, 0.42, mat)  # back rest (away from table)
-    if ends:
-        for sgn in (-1, 1):
-            lx = sgn * (f.w / 2 + 0.12)
-            f.box(lx, 0.0, 0.0, cd, cw, 0.45, mat)
-            f.box(lx + sgn * (cd / 2 - 0.03), 0.0, 0.45, 0.05, cw, 0.42, mat)
+def _chairs(f: ItemFrame, mat) -> None:
+    """Chairs around a dining table from the shared layout (tirol.design.seating, same as the styled render and
+    the Pascal export): seat + back rest (back away from the table at the slot's yaw)."""
+    cw = 0.42
+    for lx, ly, yaw, _accent in styled_furniture.dining_chair_slots(f.it["type"], f.w / MM, f.d / MM):
+        f.box(lx, ly, 0.0, cw, cw, 0.45, mat, yaw_deg=yaw)  # seat
+        a = math.radians(yaw)
+        off = cw / 2 - 0.03  # back rest at the chair's local +y
+        f.box(lx - off * math.sin(a), ly + off * math.cos(a), 0.45, cw, 0.05, 0.42, mat, yaw_deg=yaw)
 
 
 def _sofa_l(f: ItemFrame, leg: float, fabric, chaise: bool = False, main_back: bool = True) -> None:
@@ -1174,7 +1170,7 @@ def build_item(it: dict, coll) -> None:
         top["item_id"] = it["id"]
         for sx in (-1, 1):
             f.box(sx * w * 0.28, 0, 0.0, 0.16, 0.16, h - 0.04, wood, cyl=True)
-        _chairs(f, 3, True, item_mat("_chair", (0.30, 0.30, 0.32), roughness=0.7))
+        _chairs(f, item_mat("_chair", (0.30, 0.30, 0.32), roughness=0.7))
     elif t == "ottoman":
         f.box(0, 0, 0.0, w * 0.9, d * 0.9, 0.06, dark)  # recessed plinth on glides
         f.box(0, 0, 0.06, w, d, h - 0.06, fabric)
@@ -1192,16 +1188,14 @@ def build_item(it: dict, coll) -> None:
         if t.startswith("dining_table_round"):
             f.box(0, 0, h - 0.04, w, d, 0.04, wood, cyl=True)
             f.box(0, 0, 0.0, 0.12, 0.12, h - 0.04, wood, cyl=True)
-            for lx, ly in [(0, -1), (0, 1), (-1, 0), (1, 0)]:
-                f.box(lx * (w / 2 + 0.12), ly * (d / 2 + 0.12), 0.0, 0.42, 0.42, 0.45, wood)
+            _chairs(f, item_mat("_chair", (0.30, 0.30, 0.32), roughness=0.7))
             return
         f.box(0, 0, h - 0.04, w, d, 0.04, wood)
         for sx in (-1, 1):
             for sy in (-1, 1):
                 f.box(sx * (w / 2 - legs), sy * (d / 2 - legs), 0.0, legs, legs, h - 0.04, wood)
         if t != "desk":  # a desk's chair is its own item (desk_chair)
-            n = 3 if t == "dining_table_6" else 2
-            _chairs(f, n, t == "dining_table_6" and w >= 2.0, item_mat("_chair", (0.30, 0.30, 0.32), roughness=0.7))
+            _chairs(f, item_mat("_chair", (0.30, 0.30, 0.32), roughness=0.7))
     elif t == "desk_chair":
         _desk_chair(f, dark, item_mat("_chrome", (0.75, 0.75, 0.78), roughness=0.15))
     elif t == "dining_chair":

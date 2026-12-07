@@ -160,6 +160,8 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 | single units (`sink_unit`, `hob_unit`, `dishwasher`, `oven_column`, `fridge_tall`) | one-module run | |
 | furniture, sanitary | catalogue `item` scaled to our w × h × d | sofa → `sofa`, armchair → `livingroom-chair`, tables → `dining-table` / `coffee-table`, desk → `office-table`, wardrobe → `closet`, TV unit → `tv-stand`, toilet / basin / shower / bath / washing machine … |
 | `sofa_fat_joe`, `armchair_luca`, `dining_table_organic` | one `item` with our own model (`artifact://<sha256>`) | see [Own furniture models](#own-furniture-models) |
+| `dining_table_*` | the table (catalogue `dining-table` or own model) + one catalogue `dining-chair` per seat, all in one collection | seat positions and yaw come from `src/tirol/design/seating.py` (`dining_chair_slots`), the same helper the Blender builders use (styled and neutral): organic 3 + 3 + 1 + 1 = 8, `_4` 4, `_6` 6 (+2 ends when w >= 2.0), oval 8, round 4 (6 for D140); rotated with the table, facing it. Not generated when the variant has an explicit `dining_chair` item within the table's ring (half length + 0.6 m) |
+| `plant_hanging` | catalogue `indoor-plant` shrunk (0.8 x footprint wide, 0.6 m tall) and lifted: `position` y = `z0 + h - 0.35` m (pot bottom, just under the bracket) | no hanging model in the catalogue; the bracket and trailing strands are not shown (Blender has them) |
 | `sofa_l`, `sofa_chaise_l` (L) | two `sofa` items (main run + return leg) in one collection | together they cover the L footprint exactly |
 | built-in storage without a catalogue match (`bench_cabinet`, `coat_cabinet`, `hp_indoor_unit`, …) | one-module `cabinet` run | a parametric box you can resize |
 
@@ -184,7 +186,7 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 ## Known gaps (spike)
 
 - Not exported: the stair and the WC ceiling box (fixtures), pendant lights and wall art (need a ceiling / wall host),
-  hanging plants, the slatted screen, bike parking, scale figures. They are listed in `site.metadata.tirol_export.skipped`.
+  the slatted screen, bike parking, scale figures. They are listed in `site.metadata.tirol_export.skipped`.
 - Door swing / hinge side is not mapped (Pascal defaults); our swing is in `metadata.swing`.
 - Catalogue models are scaled non-uniformly to our sizes, so arms / legs stretch; a round table is a scaled
   rectangular table; a catalogue L-sofa is two straight sofas (our own models avoid this for the picked products).

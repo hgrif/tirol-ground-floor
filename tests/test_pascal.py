@@ -14,6 +14,7 @@ import os
 import shutil
 import struct
 import subprocess
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -24,6 +25,7 @@ from shapely.ops import unary_union
 from tirol import pascal
 from tirol.design.apply import apply_variant, base_items, list_variants, load_variant
 from tirol.design.library import LIBRARY
+from tirol.design.seating import dining_chair_slots
 from tirol.export import opening_boxes
 from tirol.pascal import (
     OWN_GLBS,
@@ -34,6 +36,7 @@ from tirol.pascal import (
     local_to_pascal,
     north_rotation,
     opening_segment,
+    slug,
     to_pascal,
     write_scene,
     yaw,
@@ -223,7 +226,7 @@ def test_items_and_runs_sit_on_their_footprint(exported):
         for n in nodes.values():
             if n["metadata"].get("tirol_id") != it.id or n["type"] not in ("item", "cabinet"):
                 continue
-            if n["metadata"].get("part"):  # L-sofa parts: checked separately
+            if n["metadata"].get("part") or "seat" in n["metadata"]:  # L-sofa parts, table chairs: own tests
                 continue
             if n["metadata"].get("run_part") or n["metadata"].get("back_mm"):  # split / back runs: own test
                 continue
@@ -385,7 +388,7 @@ def test_own_glb_item_replaces_the_catalogue_model():
     by_path = {a["path"]: a["sha256"] for a in arts}
     assert set(by_path) == {g["path"] for g in OWN_GLBS.values()}
     sofa = [n for n in nodes.values() if n["metadata"].get("tirol_id") == "L_sofa"]
-    assert len(sofa) == 1 and "collections" not in scene  # one node instead of the two-sofa split
+    assert len(sofa) == 1 and "collection_l-sofa" not in scene.get("collections", {})  # not the two-sofa split
     n, it = sofa[0], next(i for i in av.items if i.id == "L_sofa")
     info = glb_info(ROOT / OWN_GLBS["sofa_fat_joe"]["path"])
     assert n["id"] == "item_l-sofa"
@@ -397,6 +400,74 @@ def test_own_glb_item_replaces_the_catalogue_model():
     assert to_plan([n["position"][0], n["position"][2]]) == pytest.approx((it.spec.x, it.spec.y), abs=0.1)
     assert n["rotation"][1] == pytest.approx(yaw(it.spec.rotation))
     assert n["metadata"]["tirol_type"] == "sofa_fat_joe" and n["metadata"]["footprint_mm"]["leg"] == 1000
+
+
+# ---------------------------------------------------------------- dining chairs, hanging plant
+
+
+def _seat_count(it) -> int:
+    return len(dining_chair_slots(it.lib.key, it.w, it.d))
+
+
+def test_dining_tables_get_chairs_facing_the_table(exported):
+    """Every dining table gets its chairs (count from the shared layout), in the table's collection, each one a
+    catalogue dining-chair at the slot position, rotated with the table, front towards the table centre."""
+    _, _, items, scene = exported
+    nodes = scene["nodes"]
+    for it in (i for i in items if i.lib.key.startswith("dining_table")):
+        chairs = [n for n in nodes.values() if n["metadata"].get("table") == it.id]
+        assert len(chairs) == _seat_count(it) > 0, it.id
+        coll = scene["collections"][f"collection_{slug(it.id)}"]
+        table = [n for n in nodes.values() if n["metadata"].get("tirol_id") == it.id and "seat" not in n["metadata"]]
+        assert set(coll["nodeIds"]) == {n["id"] for n in chairs + table}
+        for n in chairs:
+            assert n["asset"]["id"] == "dining-chair" and n["collectionIds"] == [coll["id"]]
+            cx, cy = to_plan([n["position"][0], n["position"][2]])
+            # Pascal item front = local +z; yaw r -> front direction (sin r, cos r) in [x, z] = plan (sin r, -cos r)
+            r = n["rotation"][1]
+            front = (math.sin(r), -math.cos(r))
+            to_table = (it.spec.x - cx, it.spec.y - cy)
+            cosang = (front[0] * to_table[0] + front[1] * to_table[1]) / math.hypot(*to_table)
+            assert cosang > 0.5, (it.id, n["id"], cosang)  # looks towards the table (side chairs are off-centre)
+            assert math.hypot(*to_table) > min(it.w, it.d) / 2  # outside the table's inner half
+
+
+def test_seat_counts():
+    assert len(dining_chair_slots("dining_table_organic", 2400, 1100)) == 8  # 3 + 3 + 1 + 1
+    assert len(dining_chair_slots("dining_table_4", 1400, 900)) == 4
+    assert len(dining_chair_slots("dining_table_6", 1800, 900)) == 6
+    assert len(dining_chair_slots("dining_table_oval", 2000, 1000)) == 8
+    assert len(dining_chair_slots("dining_table_round", 1200, 1200)) == 4
+    assert len(dining_chair_slots("dining_table_round_d140", 1400, 1400)) == 6
+    assert dining_chair_slots("coffee_table", 1000, 600) == []
+
+
+def test_explicit_chairs_at_the_table_suppress_generated_ones():
+    av = apply_variant(load_variant("optie_1"))
+    table = next(i for i in av.items if i.lib.key == "dining_table_organic")
+    scene = pascal.Scene({"level_x": {"id": "level_x"}}, "level_x")
+    near = SimpleNamespace(lib=LIBRARY["dining_chair"], spec=SimpleNamespace(x=table.spec.x + 500, y=table.spec.y))
+    far = SimpleNamespace(lib=LIBRARY["dining_chair"], spec=SimpleNamespace(x=table.spec.x + 9000, y=table.spec.y))
+    assert pascal.add_dining_chairs(scene, table, "t", [table, near]) == []
+    assert len(pascal.add_dining_chairs(scene, table, "t", [table, far])) == 8
+
+
+def test_hanging_plant_is_visible_and_lifted(exported):
+    _, _, items, scene = exported
+    for it in (i for i in items if i.lib.key == "plant_hanging"):
+        (n,) = [n for n in scene["nodes"].values() if n["metadata"].get("tirol_id") == it.id]
+        assert n["asset"]["id"] == "indoor-plant"
+        assert to_plan([n["position"][0], n["position"][2]]) == pytest.approx((it.spec.x, it.spec.y), abs=0.1)
+        top = n["position"][1] + n["scale"][1] * n["asset"]["dimensions"][1]
+        assert n["position"][1] == pytest.approx((it.z0 + it.h - pascal.HANGING_POT_DROP) / 1000)
+        assert it.z0 / 1000 < n["position"][1] < top <= 2.45  # between the bracket height and the ceiling
+        assert not any(s["type"] == "plant_hanging" for s in _skipped(scene))
+        assert it.spec.x < 600  # on the end wall of the living room, near the street
+        assert it.spec.y < 2500
+
+
+def _skipped(scene: dict) -> list[dict]:
+    return scene["nodes"]["site_tirol-104"]["metadata"]["tirol_export"]["skipped"]
 
 
 # ---------------------------------------------------------------- structure
