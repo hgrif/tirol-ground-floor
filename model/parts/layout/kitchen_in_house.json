@@ -1,0 +1,39 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Main floor: living at the front of the house (to the stair), kitchen in the rear half of the house, dining + extension strip behind the 1985 rear wall.",
+ "rooms_remove": ["R_living", "R_kitchen_dining"],
+ "rooms_add": [
+  {
+   "id": "R_living_o2",
+   "name_en": "Living (front of the house)",
+   "zone": "living",
+   "polygon": [[0, 0], [2573, 0], [2573, 1150], [3030, 1150], [3030, 3950], [4210, 3950], [4210, 5160], [0, 5160]],
+   "note": "Boundary to the kitchen at the stair wall line (y 5160), the dotted line on the sketch. 2026-12-07 (owner 2026-12-07: use optie_3's hallway): includes the pocket x 3030-4210 / y 3950-5160 between the shortened hall (ends y 3950) and the trapkast wall, as optie_3's R_living."
+  },
+  {
+   "id": "R_kitchen_o2",
+   "name_en": "Kitchen (rear half of the house)",
+   "zone": "kitchen",
+   "polygon": [[0, 5160], [5200, 5160], [5200, 8400], [0, 8400]]
+  },
+  {
+   "id": "R_dining_o2",
+   "name_en": "Dining + extension strip (behind the 1985 rear wall)",
+   "zone": "dining",
+   "polygon": [
+    [-2917.4, 8040],
+    [-380, 8040],
+    [-380, 8665],
+    [5200, 8665],
+    [5200, 10835],
+    [650, 10835],
+    [610, 11530],
+    [30, 13320],
+    [-1640, 14340],
+    [-2600, 14450],
+    [-3953, 14287]
+   ],
+   "note": "Extension dining strip (2350 mm ceiling) ending cleanly at the house-wall line x 5200 and extension rear-wall face y 10820, where the 2120 mm shed alcove R_pantry_o2 begins."
+  }
+ ]
+}

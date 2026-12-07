@@ -1,0 +1,58 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Main floor: living at the front, kitchen strip in the house open to the living room, kitchen on the 1985 rear wall in the extension strip, dining in the kitchen bay.",
+ "rooms_remove": ["R_kitchen_dining"],
+ "rooms_add": [
+  {
+   "id": "R_kitchen",
+   "name_en": "Kitchen (extension strip, counter on the 1985 rear-wall line)",
+   "zone": "kitchen",
+   "ceiling_height": 2350,
+   "polygon": [[650, 8665], [5200, 8665], [5200, 10835], [650, 10835]]
+  },
+  {
+   "id": "R_dining",
+   "name_en": "Dining (kitchen bay of the extension)",
+   "zone": "dining",
+   "ceiling_height": 2350,
+   "polygon": [
+    [-2917, 8040],
+    [-380, 8040],
+    [-380, 8665],
+    [650, 8665],
+    [650, 10835],
+    [610, 11530],
+    [30, 13320],
+    [-1640, 14340],
+    [-2600, 14450],
+    [-3953, 14287]
+   ]
+  },
+  {
+   "id": "R_kitchen_strip",
+   "name_en": "Kitchen strip (open to the living room)",
+   "zone": "kitchen",
+   "ceiling_height": 2450,
+   "polygon": [[0, 7000], [5200, 7000], [5200, 8400], [0, 8400]]
+  }
+ ],
+ "rooms_modify": [
+  {
+   "id": "R_living",
+   "zone": "living",
+   "polygon": [
+    [0, 0],
+    [2573, 0],
+    [2573, 1150],
+    [3030, 1150],
+    [3030, 3950],
+    [4210, 3950],
+    [4210, 5160],
+    [5200, 5160],
+    [5200, 7000],
+    [0, 7000]
+   ],
+   "note": "Ends at the (shortened) extended hall and the glass along the stair, and at the glass wall G_living (y 6900)."
+  }
+ ]
+}

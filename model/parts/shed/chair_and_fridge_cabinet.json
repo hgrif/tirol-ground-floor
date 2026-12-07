@@ -1,0 +1,41 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "One Luca lounge chair in the shed's main leg plus the recessed (blue) fridge cabinet in the rear leg; room zone kitchen.",
+ "requires": ["shed_structure"],
+ "rooms_modify": [
+  {
+   "id": "R_kast",
+   "name_en": "Sitting nook (old shed)",
+   "zone": "kitchen",
+   "polygon": [[5200, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10835], [5200, 10835]],
+   "note": "Interior floor inside the 150 mm lining W_shed_insul (standard shed of all options, 2120 mm ceiling), starting at x 5200 and y 10835 so the 2350 -> 2120 ceiling step aligns with the house-wall line and the recessed fridge cabinet S_shed_cab_rear. 2026-12-06: no corner pillar any more (corner (5200, 10835) open); starts at y 8792 north of the end pillar W_shed_pillar_s (x 5200-5405, y 8665-8792); W_shed_pillar_w sits in the west lining (x 4200-4350). optie_3 2026-12-06: main leg = sitting nook (P_sofa), rear leg = fridge cabinet."
+  }
+ ],
+ "items": [
+  {
+   "id": "P_chair",
+   "type": "armchair_luca",
+   "label": "Luca lounge chair (nook)",
+   "x": 5545.0,
+   "y": 10043.0,
+   "rotation": 270,
+   "room": "R_kast",
+   "color": "#E6B08C",
+   "note": "Owner 2026-12-06 (product pick): Bronx71 'Luca' armless chenille lounge chair in peach (library armchair_luca, 920 x 1070 x 740, photo data/inspiratie/fauteuil-shed.webp). ONE chair: the main leg is only free over y 9260..10825 (K_counter's garden face y 9250; past y 10835 the legroom would hit the fridge cabinet S_shed_cab_rear), 1565 mm, so a pair (1840) does not fit. Back 10 mm off the lining (x 6080), x 5010..6080, y 9583..10503, centred in the free length; 1070 deep, projects 190 mm past the house-wall line x 5200, 450 legroom to x 4560, its front 190 mm (x 5010..5200) touches the corners of K_counter's garden-side work zone (3%) and of the fridge cabinet's front zone (13%, fridge door hinged west, so it opens away) - accepted, flagged as warnings. Side-table room at both sides. Replaces P_sofa (sofa_1_5). Previous: Sitting nook in the old shed (lead decision 2026-12-06, replaces the green tall run K_shed_tall; item style as optie_2's P_sofa, commit 7c16ef6): compact 2-seat sofa in the main leg, back 10 mm off the 150 lining of the east wall (x 6080), facing west to the kitchen/dining and the garden doors. 1500 x 860 (library sofa_1_5 at its maximum length, depth reduced to 860 for the 890 clear width): x 5220-6080, y 9300-10800. The main leg is only free over y 9260-10825 (K_counter's east end / garden face y 9250 to the south, the corner pillar W_shed_pillar from y 10835 to the north), so a 1900-2000 sofa does not fit; 1500 is the longest that keeps 50 mm to the counter line and 35 mm to the pillar. 2026-12-06: the pillar is gone, but the sofa stays 1500 (library maximum; past y 10835 its legroom would hit the side of the fridge cabinet S_shed_cab_rear); the open corner behind the north arm is a side-table / shelf pocket. Front edge 20 mm inside the house-wall line (x 5200), 450 legroom to x 4770, clear of K_counter's work aisle and of the sink (moved west to ~x 4400). The 890 x 460 pocket behind the counter's east end (x 5200-6090, y 8792-9250) becomes a side table / shelf at the sofa's south arm (not modelled). 2120 mm ceiling: low, cosy nook, accepted."
+  },
+  {
+   "id": "S_shed_cab_rear",
+   "type": "kitchen_run_tall",
+   "x": 4795.0,
+   "y": 11135.0,
+   "rotation": 0,
+   "w": 750.0,
+   "d": 600.0,
+   "h": 2120,
+   "room": "R_kast",
+   "label": "Recessed fridge cabinet (blue)",
+   "features": [{"role": "fridge", "offset": 300.0}],
+   "note": "Standard shed of all options (optie_2): blue 750 x 600 cabinet recessed into the rear leg where X_dining_kast stood, front flush with the inner face of X_rear_dining (y 10835), x 4420-5170, y 10835-11435, 77 mm dead space to the lining (y 11512). Appliance logic 2026-12-06: holds the integrated fridge column (west, x 4420-5020) + 150 pull-out (was the freezer; the fridge's old slot in the green run became the sitting nook). It is the only tall slot left in the shed and the closest tall slot to the sink: fridge front -> sink front ~1.6 m straight across the aisle, next to the garden doors. Fridge door hinged on its west side so the open leaf stays out of the sofa's legroom (x >= 4770). Full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery; overhead beam in the 230 mm step between the 2350 and 2120 ceilings, beam depth to confirm with the structural engineer). 2026-12-06: W_shed_pillar_w (x 4200-4350) stands 70 mm west of the cabinet, inside the lining; the corner east of it is free (no pillar)."
+  }
+ ]
+}

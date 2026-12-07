@@ -1,0 +1,4 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Hall as it is now (base plan): W_entree with the hall door O_living_hall, closed under-stair cupboard W_stair."
+}

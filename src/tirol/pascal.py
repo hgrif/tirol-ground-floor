@@ -1499,9 +1499,26 @@ def scene_path(name: str | None = None) -> Path:
     return outputs(name).pascal_scene
 
 
-def write_scene(plan: Plan, items, name: str, out: Path, floor_top_mm: float = 0.0, style: str = DEFAULT_STYLE) -> Path:
+def tag_parts(scene: dict, part_owner: dict[tuple[str, str], str]) -> int:
+    """`metadata.tirol_part` = "slot/part" (or "tweaks") next to `tirol_id` on every node a recipe part owns, so a
+    pulled edit can be written back into the right file (docs/pascal_plan.md §2b/§3). Returns the tagged count."""
+    by_id = {i: part for (_, i), part in part_owner.items()}
+    n = 0
+    for node in scene["nodes"].values():
+        meta = node.get("metadata") or {}
+        part = by_id.get(meta.get("tirol_id"))
+        if part:
+            meta["tirol_part"] = part
+            n += 1
+    return n
+
+
+def write_scene(plan: Plan, items, name: str, out: Path, floor_top_mm: float = 0.0, style: str = DEFAULT_STYLE,
+                part_owner: dict | None = None) -> Path:  # fmt: skip
     out.parent.mkdir(parents=True, exist_ok=True)
     scene = build_scene(plan, items, name, floor_top_mm, style)
+    if part_owner:
+        tag_parts(scene, part_owner)
     out.write_text(json.dumps(scene, indent=1, ensure_ascii=False) + "\n")
     return out
 
@@ -1518,7 +1535,7 @@ def export_variant(name: str, style: str = DEFAULT_STYLE) -> Path:
 
     av = apply_variant(load_variant(name))
     floor_top = max(av.variant.floor_buildup.added_height_mm, 0.0)  # raised finished floor (UFH build-up), if any
-    return write_scene(av.plan, av.items, av.name, scene_path(av.name), floor_top, style)
+    return write_scene(av.plan, av.items, av.name, scene_path(av.name), floor_top, style, av.variant._part_owner)
 
 
 def main(args: list[str]) -> None:
