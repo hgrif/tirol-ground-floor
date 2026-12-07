@@ -129,18 +129,24 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
   cupboard's open end beside the shed lining in `optie_1`;
 - rotations: our rotation `r` (deg, counter-clockwise, front = local −y) → Pascal yaw `+r` in radians (three.js
   `rotation.y`, front = local +z). Same number, because the flip of y and of the front axis cancel;
-- to read a Pascal position back: plan x = X × 1000, plan y = −Z × 1000.
+- to read a Pascal position back: plan x = X × 1000, plan y = −Z × 1000;
+- north: plan up (+y, Pascal −z) points at compass bearing `A` = `site.garden_azimuth_deg` (≈78°, see
+  `docs/measurements.md`). Pascal's `northRotation` is true north measured clockwise from plan up, so
+  `northRotation = radians((360 − A) mod 360)` (`north_rotation` in `pascal.py`). Check: A = 90 (garden east) → north
+  270° clockwise = 90° to the left of plan up, as on a map turned with east at the top.
 
 ## What maps to what (`src/tirol/pascal.py`)
 
 | Plan | Pascal | Notes |
 |---|---|---|
 | — | `site` → `building` → `level` | level height = floor-to-floor (2.70 m, `levels`) |
+| `site.garden_azimuth_deg` (compass bearing of +y) | `site.northRotation` (rad) | true north clockwise from plan up = (360 − bearing) mod 360: 78° → 282° (the editor's `northDeg`); drives the editor's sun and floor-plan compass |
 | wall (face path, thickness, grow) | one centred `wall` per segment on the centreline, free ends snapped to the wall they meet | height from plan.json; see the coordinate notes |
 | opening `door` / `door_pair` / `sliding_door` | `door` child of its wall segment: hinged / `french` 2 leaves / `sliding` | `position` = centre, wall-local metres from the segment start; swing not mapped (kept in `metadata.swing`) |
 | opening `opening` (passage) | `door` with `openingKind: 'opening'` | frameless hole, no leaf |
 | opening `window` | `window` (`fixed`), centre height = sill + h/2 | glazing to the floor = sill 0 |
 | room | `zone` (polygon, name, `ceilingHeight`, `spaceRole: room`) + `ceiling` at the room's height | 2.45 house, 2.35 extension, 2.12/2.13 rear cupboard |
+| room floor | `slab` (`slab_<room>`, `zoneIds` = its zone), top `elevation` 0 = finished floor (+ the variant's `floor_buildup.added_height_mm`), `thickness` 0.25 (estimate: system floor + screed) | one per room; overlapping rooms (stair in the living room) are cut, smallest room first, so each spot has one slab top (no z-fighting). Gives a real floor surface to paint |
 | `kitchen_run`, `kitchen_island`, `kitchen_peninsula`, `kitchen_counter_through_wall` | `cabinet` run, `runTier: base`, worktop | islands: 600 modules at the front + worktop overhang behind (`countertopBackOverhang`), finished back/ends |
 | `kitchen_run_tall` | `cabinet` run, `runTier: tall` | carcass = h − 100 plinth |
 | `wall_cabinets`, `tall_wall_cabinet`, `ufh_manifold` | `cabinet` run, `runTier: wall`, hung at `z0` | |
@@ -181,6 +187,8 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 - Pascal may rebuild room zones / floors from the walls on load; the zone polygons are ours.
 - 2026-12-06: `current` and `optie_1` pushed with `--open` and opened in the local editor (1.1.6): walls, rooms and
   furniture load; the editor reports a few wall ends as not joined (the in-line walls listed under Coordinates).
+- 2026-12-07: floor slabs + `northRotation` added; all exports pass `validate_scene.mjs` (1.1.6). `optie_3` pushed
+  with `--open`: the stored scene has its 10 slabs and `northRotation` 4.9218 (282°); floors render inside the rooms.
 
 ## Import back (planned, step 2)
 

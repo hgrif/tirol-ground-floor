@@ -11,7 +11,9 @@ plan (``derived/<plan>/pascal/scene.json``), checked against the zod schemas of 
   every corner and tee as joined (``wall_lines``); the faces still land where plan.json has them;
 - openings: ``door`` / ``window`` children of the wall segment they sit on (passages = door with
   ``openingKind: 'opening'``), ``position`` = centre in wall-local metres from the segment start;
-- rooms: ``zone`` (polygon, name, ``ceilingHeight``) + a ``ceiling`` at the room's ceiling height;
+- rooms: ``zone`` (polygon, name, ``ceilingHeight``) + a ``ceiling`` at the room's ceiling height + a floor ``slab``
+  (top = finished floor, overlapping rooms cut so each spot has one slab);
+- site: ``northRotation`` from plan.json ``site.garden_azimuth_deg`` (``north_rotation``) for Pascal's sun / compass;
 - kitchen items: real ``cabinet`` runs (base / tall / wall tier) with ``cabinet-module`` children laid out from the
   item's ``features`` (sink, hob, dishwasher, oven, fridge, ...), so modules can be swapped, resized and raised;
 - furniture: catalogue ``item`` nodes (Pascal's own models) scaled to our width / height / depth; items with our own
@@ -350,6 +352,57 @@ def add_rooms(scene: Scene, plan: Plan) -> None:
             },
             scene.level_id,
         )
+
+
+# mm, estimate: prefab concrete system floor (~200) + cement screed (TO 4.02 / 5.01, not dimensioned)
+SLAB_THICKNESS = 250
+
+
+def _rings(poly: Polygon) -> tuple[list[list[float]], list[list[list[float]]]]:
+    """Shapely polygon (plan mm) -> Pascal outline + holes, rounded, without the closing point."""
+
+    def ring(coords) -> list[list[float]]:
+        return [to_pascal(x, y) for x, y in list(coords)[:-1]]
+
+    return ring(poly.exterior.coords), [ring(h.coords) for h in poly.interiors]
+
+
+def add_slabs(scene: Scene, plan: Plan, floor_top_mm: float = 0.0) -> None:
+    """One floor ``slab`` per room (its zone's polygon), so the floor is a real surface you can paint.
+
+    Top (``elevation``) = the finished floor (0 = peil, + a variant's added floor build-up), ``thickness`` grows down.
+    Rooms that overlap (the stair inside the living room) would give two coplanar tops that z-fight: rooms are taken
+    smallest first and each slab is cut by the smaller rooms already placed, so every spot has one slab.
+    """
+    from tirol.plan import room_polygon
+
+    rooms = sorted(plan.rooms, key=lambda r: (round(room_polygon(r).area), r["id"]))
+    taken = Polygon()
+    for r in rooms:
+        full = room_polygon(r)
+        own = full.difference(taken) if not taken.is_empty else full
+        taken = taken.union(full)
+        parts = [own] if own.geom_type == "Polygon" else sorted(
+            (g for g in getattr(own, "geoms", []) if g.geom_type == "Polygon"), key=lambda g: (-g.area, g.bounds)
+        )  # fmt: skip
+        parts = [p for p in parts if p.area > 1e4]  # drop slivers < 0.01 m2 from face-line rounding
+        for i, part in enumerate(parts):
+            outline, holes = _rings(part.simplify(0.5))
+            suffix = f"-{i + 1}" if len(parts) > 1 else ""
+            scene.add(
+                {
+                    "id": nid("slab", r["id"]) + suffix,
+                    "type": "slab",
+                    "name": _name(r["id"], f"floor{suffix.replace('-', ' ')}"),
+                    "polygon": outline,
+                    "holes": holes,
+                    "elevation": m(floor_top_mm),
+                    "thickness": m(SLAB_THICKNESS),
+                    "zoneIds": [nid("zone", r["id"])],
+                    "metadata": _meta(r["id"], "estimate", "slab thickness estimated; outline = room polygon"),
+                },
+                scene.level_id,
+            )
 
 
 # ---------------------------------------------------------------- kitchen: cabinet runs + modules
@@ -851,12 +904,28 @@ def add_items(scene: Scene, items) -> tuple[list[dict], dict]:
 # ---------------------------------------------------------------- scene
 
 
-def build_scene(plan: Plan, items, name: str) -> dict:
+def north_rotation(garden_azimuth_deg: float) -> float:
+    """Compass bearing of plan +y -> Pascal ``site.northRotation`` (rad).
+
+    Pascal: "rotation of true north relative to plan -z (up), clockwise" (schema/nodes/site.js @ core 1.1.6); its
+    floor-plan compass and sun use it, and the scene API reports it as ``northDeg``. Plan +y (garden) is Pascal -z, i.e.
+    plan up, and points at bearing ``A``; north (bearing 0) therefore lies ``A`` degrees counter-clockwise of plan up,
+    which is ``(360 - A) % 360`` clockwise. Example: garden due east (A = 90) -> north is 270 deg clockwise of up
+    (= 90 deg to the left), as on a map with east at the top.
+    """
+    return round(math.radians((360.0 - garden_azimuth_deg) % 360.0), 6)
+
+
+def build_scene(plan: Plan, items, name: str, floor_top_mm: float = 0.0) -> dict:
     levels = plan.raw.get("levels") or {}
     storey = levels.get("first_floor_finish", 2700) - levels.get("ground_floor_finish", 0)
     site_id, building_id, level_id = nid("site", "tirol-104"), nid("building", "tirol-104"), nid("level", "ground")
     scene = Scene({}, level_id)
-    scene.add({"id": site_id, "type": "site", "name": f"Tirol 104 · {name}", "children": []}, None)
+    scene.add(
+        {"id": site_id, "type": "site", "name": f"Tirol 104 · {name}", "children": [],
+         "northRotation": north_rotation(plan.garden_azimuth_deg)},
+        None,
+    )  # fmt: skip
     scene.add(
         {"id": building_id, "type": "building", "name": "Tirol 104", "children": [],
          "position": [0, 0, 0], "rotation": [0, 0, 0]},
@@ -869,6 +938,7 @@ def build_scene(plan: Plan, items, name: str) -> dict:
     )  # fmt: skip
     add_walls(scene, plan)
     add_rooms(scene, plan)
+    add_slabs(scene, plan, floor_top_mm)
     skipped, collections = add_items(scene, items)
     skipped += [{"id": f["id"], "type": f["kind"], "reason": "fixture (stair / ceiling box) not exported"}
                 for f in plan.fixtures]  # fmt: skip
@@ -878,6 +948,8 @@ def build_scene(plan: Plan, items, name: str) -> dict:
             "generator": GENERATOR,
             "pascal_core_version": PASCAL_CORE_VERSION,
             "units": "m; plan (x, y) mm -> [x/1000, y up, -y/1000]",
+            "garden_azimuth_deg": plan.garden_azimuth_deg,
+            "garden_azimuth_confidence": plan.site.get("confidence", "estimate"),
             "skipped": skipped,
         }
     }
@@ -895,9 +967,10 @@ def scene_path(name: str | None = None) -> Path:
     return outputs(name).pascal_scene
 
 
-def write_scene(plan: Plan, items, name: str, out: Path) -> Path:
+def write_scene(plan: Plan, items, name: str, out: Path, floor_top_mm: float = 0.0) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(build_scene(plan, items, name), indent=1, ensure_ascii=False) + "\n")
+    scene = build_scene(plan, items, name, floor_top_mm)
+    out.write_text(json.dumps(scene, indent=1, ensure_ascii=False) + "\n")
     return out
 
 
@@ -912,7 +985,8 @@ def export_variant(name: str) -> Path:
     from tirol.design.apply import apply_variant, load_variant
 
     av = apply_variant(load_variant(name))
-    return write_scene(av.plan, av.items, av.name, scene_path(av.name))
+    floor_top = max(av.variant.floor_buildup.added_height_mm, 0.0)  # raised finished floor (UFH build-up), if any
+    return write_scene(av.plan, av.items, av.name, scene_path(av.name), floor_top)
 
 
 def main(args: list[str]) -> None:
