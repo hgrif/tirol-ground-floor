@@ -199,6 +199,41 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
         nt.links.new(col_out, bsdf.inputs["Base Color"])
         _add_bump(nt, bsdf, noise.outputs["Fac"], max(bump_s, 0.14), 0.012)
 
+    elif pattern == "velvet":
+        # Cut-pile velvet: strong sheen (bright rims, darker faces), crushed-pile colour/roughness clouds, fine pile bump
+        bsdf.inputs["Specular IOR Level"].default_value = 0.2
+        bsdf.inputs["Sheen Weight"].default_value = 1.0
+        bsdf.inputs["Sheen Roughness"].default_value = 0.35
+        bsdf.inputs["Sheen Tint"].default_value = (*(min(1.0, c * 1.5 + 0.02) for c in c1), 1.0)
+        crush = nt.nodes.new("ShaderNodeTexNoise")  # large, soft clouds where the pile is brushed the other way
+        crush.inputs["Scale"].default_value = 4.0 * scale
+        crush.inputs["Detail"].default_value = 3.0
+        crush.inputs["Distortion"].default_value = 0.6
+        nt.links.new(mapping.outputs["Vector"], crush.inputs["Vector"])
+        facing = nt.nodes.new("ShaderNodeLayerWeight")  # face-on pile reads deeper than at grazing angles
+        facing.inputs["Blend"].default_value = 0.5
+        _, col_crush = _mix_rgba(nt, crush.outputs["Fac"], c2, tuple(min(1.0, c * 1.12) for c in c1))
+        deep = tuple(c * 0.6 for c in c2)
+        mix_f = nt.nodes.new("ShaderNodeMix")
+        mix_f.data_type = "RGBA"
+        a_f = next(i for i in mix_f.inputs if i.name == "A" and i.type == "RGBA")
+        b_f = next(i for i in mix_f.inputs if i.name == "B" and i.type == "RGBA")
+        nt.links.new(facing.outputs["Facing"], mix_f.inputs["Factor"])
+        a_f.default_value = (*deep, 1.0)
+        nt.links.new(col_crush, b_f)
+        out_f = next(o for o in mix_f.outputs if o.name == "Result" and o.type == "RGBA")
+        nt.links.new(out_f, bsdf.inputs["Base Color"])
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["To Min"].default_value = max(0.05, rough - 0.10)
+        mr.inputs["To Max"].default_value = min(1.0, rough + 0.06)
+        nt.links.new(crush.outputs["Fac"], mr.inputs["Value"])
+        nt.links.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
+        pile = nt.nodes.new("ShaderNodeTexNoise")
+        pile.inputs["Scale"].default_value = 220.0 * scale
+        pile.inputs["Detail"].default_value = 2.0
+        nt.links.new(mapping.outputs["Vector"], pile.inputs["Vector"])
+        _add_bump(nt, bsdf, pile.outputs["Fac"], max(bump_s, 0.08), 0.002)
+
     elif pattern == "brushed_metal":
         mapping.inputs["Scale"].default_value = (1.0, 25.0, 1.0)
         noise = nt.nodes.new("ShaderNodeTexNoise")
