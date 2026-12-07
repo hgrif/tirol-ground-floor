@@ -4,6 +4,10 @@ Talks only to the editor on 127.0.0.1 (started with the `pascal` CLI), through i
 `GET/PUT /api/scenes/<id>`, `POST /api/scenes`. Every plan gets a fixed project id, `tirol-<name>` (`_` -> `-`), so it keeps one
 project and one URL (`http://pascal.localhost:<port>/scene/tirol-<name>`).
 
+Our own furniture models (`site.metadata.tirol_export.artifacts`, items with `asset.src = artifact://<sha256>`) are
+uploaded first, as raw bytes to the editor's content-addressed store: `PUT /api/artifacts/<sha256>` (skipped when
+`HEAD` already finds it).
+
 Overwriting a scene loses what was edited in the editor, so before a push the stored graph is saved to
 `derived/<name>/pascal/edited/` when its version differs from the one we pushed last (`pushed.json`).
 See docs/tools/pascal_editor.md.
@@ -11,6 +15,7 @@ See docs/tools/pascal_editor.md.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -21,6 +26,7 @@ import webbrowser
 from pathlib import Path
 
 from tirol.paths import outputs
+from tirol.plan import ROOT
 
 CLI_VERSION = "1.1.6"
 _URL_RE = re.compile(r"https?://[\w.-]+:(\d+)")
@@ -95,6 +101,45 @@ def _check(status: int, payload: dict, what: str) -> dict:
     return payload
 
 
+def _artifact_request(port: int, method: str, sha: str, data: bytes | None = None) -> int:
+    req = urllib.request.Request(
+        f"http://127.0.0.1:{port}/api/artifacts/{sha}", data=data, method=method,
+        headers={"content-type": "model/gltf-binary"} if data is not None else {},
+    )  # fmt: skip
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            r.read()
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+
+
+def scene_artifacts(graph: dict) -> list[dict]:
+    """The own-model files a scene references: [{sha256, path}] from its site's metadata.tirol_export.artifacts."""
+    out = []
+    for rid in graph.get("rootNodeIds", []):
+        out += graph["nodes"][rid].get("metadata", {}).get("tirol_export", {}).get("artifacts", [])
+    return out
+
+
+def upload_artifacts(port: int, graph: dict, root: Path | None = None) -> list[str]:
+    """Upload every own GLB the scene references (content-addressed, so a re-upload is harmless). Returns the sha256s
+    actually sent; those the editor already has (HEAD 200) are skipped."""
+    sent = []
+    for a in scene_artifacts(graph):
+        sha = a["sha256"]
+        if _artifact_request(port, "HEAD", sha) == 200:
+            continue
+        data = ((root or ROOT) / a["path"]).read_bytes()
+        if hashlib.sha256(data).hexdigest() != sha:
+            raise PascalError(f"{a['path']} changed since the export (sha256 differs): re-export the scene")
+        status = _artifact_request(port, "PUT", sha, data)
+        if status >= 400:
+            raise PascalError(f"upload of {a['path']} (artifact {sha[:12]}...) failed: HTTP {status}")
+        sent.append(sha)
+    return sent
+
+
 def get_scene(port: int, sid: str) -> dict | None:
     status, payload = _request(port, "GET", f"/api/scenes/{sid}")
     if status == 404:
@@ -124,6 +169,8 @@ def push(name: str, graph: dict, port: int) -> tuple[dict, Path | None]:
     Returns (scene metadata, backup path or None).
     """
     sid = scene_id(name)
+    for sha in upload_artifacts(port, graph):
+        print(f"pascal: uploaded model artifact://{sha[:12]}...")
     stored = get_scene(port, sid)
     backup = None
     if stored is None:

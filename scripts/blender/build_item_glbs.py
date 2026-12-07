@@ -1,0 +1,133 @@
+"""Blender --background: build our own furniture models as GLBs for the Pascal export (not a render).
+
+    blender -b --factory-startup --python scripts/blender/build_item_glbs.py -- <repo root> <key> [<key> ...]
+
+Run it through `uv run python scripts/build_item_glbs.py [key ...]`. Each library key in BUILDERS is built with the
+same styled builder as the Blender renders (furniture.py), at the library's default size, and written to
+assets/furniture/<key>.glb as ONE joined mesh (one primitive per material).
+
+Item frame (what src/tirol/pascal.py expects): origin = the item's footprint centre on the floor, rotation 0; Blender
+front = local -y, exported glTF +Y up, so the front faces glTF +z = Pascal's item front. Loose decoration that would
+stick out of the library box (scatter cushions) and the chairs that the Blender table builder adds are left out.
+"""
+
+import math
+import sys
+from pathlib import Path
+
+import bpy
+import mathutils
+
+args = sys.argv[sys.argv.index("--") + 1 :]
+ROOT, KEYS = Path(args[0]), args[1:]
+sys.path.insert(0, str(ROOT / "scripts/blender"))
+sys.path.insert(0, str(ROOT / "src"))
+import furniture
+
+from tirol.design.shapes import organic_outline
+
+OUT_DIR = ROOT / "assets/furniture"
+
+
+def srgb(h: str) -> tuple[float, float, float]:
+    c = [int(h[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
+
+
+def mat(name: str, hexcol: str, rough: float, sheen: float = 0.0, sheen_tint: str = "#C9963F"):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*srgb(hexcol), 1)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = 0.0
+    if sheen:
+        b.inputs["Sheen Weight"].default_value = sheen
+        b.inputs["Sheen Tint"].default_value = (*srgb(sheen_tint), 1)
+        b.inputs["Sheen Roughness"].default_value = 0.35
+    m.diffuse_color = (*srgb(hexcol), 1)
+    return m
+
+
+def frame(key: str, w: float, d: float, h: float, coll, **extra) -> furniture.StyledItemFrame:
+    it = {"id": key, "type": key, "category": "", "center": [0.0, 0.0], "rotation_deg": 0.0,
+          "w": w, "d": d, "h": h, "z0": 0, **extra}  # fmt: skip
+    return furniture.StyledItemFrame(it, coll)
+
+
+def build_sofa_fat_joe(coll) -> None:
+    """Loods 5 Fat Joe: ochre / bronze tufted velvet (photo data/inspiratie/couch.jpg) on a dark plinth."""
+    fab = mat("velvet_ochre", "#8A5A1C", 0.8, sheen=1.0)
+    mats = {"metal_hardware": mat("plinth_dark", "#1E1A16", 0.6),
+            "accent_primary": mat("cushion_rust", "#B4643C", 0.9),
+            "accent_secondary": mat("cushion_cream", "#E8DCC4", 0.9)}  # fmt: skip
+    f = frame("sofa_fat_joe", 1700, 3200, 670, coll, l_leg=1000)
+    furniture._sofa_fat_joe_styled(f, 1.0, fab, mats)
+    # the two loose scatter cushions stick out above the 670 back (bbox would be 0.82 m high): leave them out
+    for o in list(coll.objects):
+        if o.data.materials and o.data.materials[0].name.startswith("cushion_"):
+            bpy.data.objects.remove(o)
+
+
+def build_armchair_luca(coll) -> None:
+    """Bronx71 Luca: armless, 3 channels, peach chenille (photo data/inspiratie/fauteuil-shed.webp)."""
+    fab = mat("chenille_peach", "#E2A88C", 0.92, sheen=0.6, sheen_tint="#F3D2C0")
+    mats = {"metal_hardware": mat("plinth_dark", "#1E1A16", 0.6)}
+    furniture._armchair_luca_styled(frame("armchair_luca", 920, 1070, 740, coll), fab, mats)
+
+
+def build_dining_table_organic(coll) -> None:
+    """Pebble top (tirol.design.shapes.organic_outline, 2400 x 1100) on two oval pedestals; no chairs."""
+    wood = mat("oak_warm", "#A9784A", 0.55)
+    w, d, h = 2400, 1100, 750
+    f = frame("dining_table_organic", w, d, h, coll, polygon=organic_outline(w, d))
+    fw, fh = f.w, f.h
+    furniture._organic_table_top(f, fh - 0.04, fh, wood)
+    for sx in (-1, 1):  # as furniture.build_styled_item's dining_table_organic branch
+        f.cyl(sx * fw * 0.28, 0, 0.0, 0.20, 0.20, fh - 0.04, wood, segments=24)
+        f.cyl(sx * fw * 0.28, 0, 0.0, 0.50, 0.34, 0.03, wood, segments=24)
+
+
+BUILDERS = {
+    "sofa_fat_joe": build_sofa_fat_joe,
+    "armchair_luca": build_armchair_luca,
+    "dining_table_organic": build_dining_table_organic,
+}
+
+
+def export(key: str) -> Path:
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    coll = bpy.data.collections.new(key)
+    bpy.context.scene.collection.children.link(coll)
+    BUILDERS[key](coll)
+    obs = list(coll.objects)
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in obs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = obs[0]
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    bpy.ops.object.join()
+    ob = bpy.context.view_layer.objects.active
+    ob.name = ob.data.name = key
+    for m in list(bpy.data.materials):  # drop materials no longer used by the joined mesh
+        if m.users == 0:
+            bpy.data.materials.remove(m)
+    bb = [ob.matrix_world @ mathutils.Vector(c) for c in ob.bound_box]
+    lo = [round(min(v[i] for v in bb), 4) for i in range(3)]
+    hi = [round(max(v[i] for v in bb), 4) for i in range(3)]
+    assert math.isclose(lo[2], 0.0, abs_tol=1e-4), f"{key}: bottom at z {lo[2]}, expected the floor"
+    out = OUT_DIR / f"{key}.glb"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.export_scene.gltf(
+        filepath=str(out), export_format="GLB", export_yup=True, export_apply=True, use_selection=True,
+        export_extras=False, export_cameras=False, export_lights=False,
+    )  # fmt: skip
+    print(f"built {key}: bbox min {lo} max {hi} (Blender z up) -> {out}")
+    return out
+
+
+unknown = sorted(set(KEYS) - set(BUILDERS))
+if unknown:
+    raise SystemExit(f"no builder for {unknown}; known: {sorted(BUILDERS)}")
+for k in KEYS or BUILDERS:
+    export(k)

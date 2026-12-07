@@ -9,8 +9,9 @@ The kernel drops the lock when the holder exits (also on a crash or kill), so a 
     TIROL_RENDER_LOCK_DIR=path  where the slot files live (default <git common dir>/tirol-render)
     TIROL_RENDER_QUEUE=off      disable the queue (e.g. inside a sandbox without write access)
 
-Skip: ``input_key`` hashes everything a render depends on (geometry.json, scripts/blender/*.py except run.py,
-assets/, model/styles/, the build_model.py arguments, the Blender binary). run.py stores it per argument set in
+Skip: ``input_key`` hashes everything a render depends on (geometry.json, scripts/blender/*.py except run.py
+and build_item_glbs.py, assets/ except the Pascal-only GLBs of ``tirol.pascal.OWN_GLBS``, model/styles/, the
+build_model.py arguments, the Blender binary). run.py stores it per argument set in
 ``views/<style>/render_inputs.json`` after a successful render and skips the next render when it still matches
 and the outputs exist. The stamp is committed with the views, so after a merge `main` knows which renders are current.
 """
@@ -161,9 +162,13 @@ def input_key(geometry: Path, build_args: list[str], blender: str, root: Path = 
         h.update(f"{st.st_size}:{int(st.st_mtime)}".encode() + b"\0")
     h.update(json.dumps(identity_args(build_args)).encode() + b"\0")
     h.update(hashlib.sha256(geometry.read_bytes()).digest())
-    scripts = [p for p in (root / "scripts/blender").glob("*.py") if p.name != "run.py"]
+    from tirol.pascal import OWN_GLBS  # Pascal-only models (built from furniture.py, never loaded by a render)
+
+    skip = {"scripts/blender/run.py", "scripts/blender/build_item_glbs.py", *(g["path"] for g in OWN_GLBS.values())}
+    scripts = [p for p in (root / "scripts/blender").glob("*.py") if p.relative_to(root).as_posix() not in skip]
     _hash_files(h, scripts, root)
-    _hash_files(h, [p for p in (root / "assets").rglob("*") if p.name != ".DS_Store"], root)
+    assets = [p for p in (root / "assets").rglob("*") if p.name != ".DS_Store"]
+    _hash_files(h, [p for p in assets if p.relative_to(root).as_posix() not in skip], root)
     _hash_files(h, list((root / "model/styles").rglob("*")), root)
     return h.hexdigest()
 

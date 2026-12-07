@@ -39,6 +39,7 @@ All flags: [tools/blender.md](tools/blender.md).
 | Open in Sweet Home 3D | `uv run tirol sh3d <name>` | [tools/sweet_home_3d.md](tools/sweet_home_3d.md) |
 | Open in Pascal Editor | `uv run tirol pascal <name> --open` | [tools/pascal_editor.md](tools/pascal_editor.md) |
 | Draw on a plan in the browser | `uv run python scripts/build_sketch_pad.py` | [tools/sketch_pad.md](tools/sketch_pad.md) |
+| Rebuild our own furniture models for Pascal (Blender, no render) | `uv run python scripts/build_item_glbs.py [key ...]` | [tools/pascal_editor.md](tools/pascal_editor.md#own-furniture-models) |
 | Download furniture models | `uv run python scripts/fetch_assets.py` | |
 
 ## Where output goes

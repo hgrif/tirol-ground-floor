@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 
 import pytest
@@ -97,3 +98,42 @@ def test_pull(editor, monkeypatch):
     pascal_live.push("optie_2", {"nodes": {"b": 1}}, 1)
     path = pascal_live.pull("optie_2")
     assert json.loads(path.read_text()) == {"nodes": {"b": 1}}
+
+
+# ---------------------------------------------------------------- own models: /api/artifacts/<sha256>
+
+
+def _graph_with_artifact(sha: str, path: str) -> dict:
+    meta = {"tirol_export": {"artifacts": [{"sha256": sha, "path": path}]}}
+    return {"nodes": {"site_x": {"id": "site_x", "metadata": meta}}, "rootNodeIds": ["site_x"]}
+
+
+def test_push_uploads_artifacts_once_before_the_scene(editor, monkeypatch, tmp_path):
+    data = b"glTF fake model bytes"
+    sha = hashlib.sha256(data).hexdigest()
+    (tmp_path / "m.glb").write_bytes(data)
+    store: dict[str, bytes] = {}
+    calls = []
+
+    def fake_artifact(port, method, sha_, body=None):
+        calls.append(method)
+        if method == "HEAD":
+            return 200 if sha_ in store else 404
+        assert method == "PUT" and not editor.scenes  # artifacts go up before the scene
+        store[sha_] = body
+        return 201
+
+    monkeypatch.setattr(pascal_live, "_artifact_request", fake_artifact)
+    monkeypatch.setattr(pascal_live, "ROOT", tmp_path)
+    graph = _graph_with_artifact(sha, "m.glb")
+    pascal_live.push("optie_1", graph, 1)
+    assert store == {sha: data} and calls == ["HEAD", "PUT"]
+    pascal_live.push("optie_1", graph, 1)  # already in the editor: HEAD only
+    assert calls == ["HEAD", "PUT", "HEAD"]
+
+
+def test_upload_refuses_a_changed_file(monkeypatch, tmp_path):
+    (tmp_path / "m.glb").write_bytes(b"rebuilt")
+    monkeypatch.setattr(pascal_live, "_artifact_request", lambda *a, **k: 404)
+    with pytest.raises(pascal_live.PascalError, match="changed since the export"):
+        pascal_live.upload_artifacts(1, _graph_with_artifact("0" * 64, "m.glb"), root=tmp_path)

@@ -6,11 +6,13 @@ The schema check against Pascal's own zod schemas needs Node + `@pascal-app/core
 
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
 import math
 import os
 import shutil
+import struct
 import subprocess
 
 import numpy as np
@@ -19,11 +21,15 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
+from tirol import pascal
 from tirol.design.apply import apply_variant, base_items, list_variants, load_variant
+from tirol.design.library import LIBRARY
 from tirol.export import opening_boxes
 from tirol.pascal import (
+    OWN_GLBS,
     PASCAL_CORE_VERSION,
     build_scene,
+    glb_info,
     layout_modules,
     local_to_pascal,
     opening_segment,
@@ -290,7 +296,9 @@ def test_layout_modules_fill_the_run(width, features, tier):
     assert sorted(carried) == sorted(r for r, _ in features if r in carried)
 
 
-def test_l_sofa_is_two_sofas_covering_the_l():
+def test_l_sofa_is_two_sofas_covering_the_l(monkeypatch):
+    """Without our own model (OWN_GLBS empty / not built) an L-sofa falls back to two catalogue sofas."""
+    monkeypatch.setattr(pascal, "OWN_GLBS", {})
     av = apply_variant(load_variant("optie_1"))
     it = next(i for i in av.items if i.id == "L_sofa")
     scene = build_scene(av.plan, av.items, "optie_1")
@@ -306,6 +314,64 @@ def test_l_sofa_is_two_sofas_covering_the_l():
     assert unary_union(rects).symmetric_difference(it.footprint).area < 1000  # < 10 cm2
     cid = parts[0]["collectionIds"][0]
     assert sorted(scene["collections"][cid]["nodeIds"]) == sorted(p["id"] for p in parts)
+    assert "artifacts" not in scene["nodes"]["site_tirol-104"]["metadata"]["tirol_export"]
+
+
+# ---------------------------------------------------------------- own models (GLB artifacts)
+
+
+def _write_glb(path, positions_min, positions_max, translation=(0, 0, 0)) -> bytes:
+    """Minimal GLB: one mesh, one POSITION accessor with min/max, one node (binary chunk left out)."""
+    gltf = {
+        "asset": {"version": "2.0"}, "scene": 0, "scenes": [{"nodes": [0]}],
+        "nodes": [{"mesh": 0, "translation": list(translation)}],
+        "meshes": [{"primitives": [{"attributes": {"POSITION": 0}}]}],
+        "accessors": [{"componentType": 5126, "count": 8, "type": "VEC3",
+                       "min": list(positions_min), "max": list(positions_max)}],
+    }  # fmt: skip
+    js = json.dumps(gltf).encode()
+    js += b" " * (-len(js) % 4)
+    data = struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js)) + struct.pack("<II", len(js), 0x4E4F534A) + js
+    path.write_bytes(data)
+    return data
+
+
+def test_glb_info_reads_sha_and_bbox(tmp_path):
+    data = _write_glb(tmp_path / "a.glb", [-0.5, 0, -1.6], [0.5, 0.7, 1.6], translation=(0.1, 0, 0))
+    info = glb_info(tmp_path / "a.glb")
+    assert info["sha256"] == hashlib.sha256(data).hexdigest()
+    assert info["dimensions"] == [1.0, 0.7, 3.2]
+    assert info["min"] == [-0.4, 0.0, -1.6] and info["max"] == [0.6, 0.7, 1.6]
+
+
+def test_own_glbs_are_built_and_sit_on_the_floor():
+    for key, entry in OWN_GLBS.items():
+        info = glb_info(ROOT / entry["path"])
+        lib = LIBRARY[key]
+        assert info["min"][1] == pytest.approx(0, abs=1e-3), key  # bottom on the floor
+        assert info["dimensions"] == pytest.approx([lib.w / 1000, lib.h / 1000, lib.d / 1000], abs=0.03), key
+
+
+def test_own_glb_item_replaces_the_catalogue_model():
+    av = apply_variant(load_variant("optie_1"))
+    scene = build_scene(av.plan, av.items, "optie_1")
+    nodes = scene["nodes"]
+    arts = nodes["site_tirol-104"]["metadata"]["tirol_export"]["artifacts"]
+    by_path = {a["path"]: a["sha256"] for a in arts}
+    assert set(by_path) == {g["path"] for g in OWN_GLBS.values()}
+    sofa = [n for n in nodes.values() if n["metadata"].get("tirol_id") == "L_sofa"]
+    assert len(sofa) == 1 and "collections" not in scene  # one node instead of the two-sofa split
+    n, it = sofa[0], next(i for i in av.items if i.id == "L_sofa")
+    info = glb_info(ROOT / OWN_GLBS["sofa_fat_joe"]["path"])
+    assert n["id"] == "item_l-sofa"
+    assert (
+        n["asset"]["src"] == f"artifact://{info['sha256']}" == f"artifact://{by_path[OWN_GLBS['sofa_fat_joe']['path']]}"
+    )
+    assert n["asset"]["source"] == "mine" and n["asset"]["dimensions"] == info["dimensions"]
+    assert n["scale"] == [1.0, 1.0, 1.0]
+    assert to_plan([n["position"][0], n["position"][2]]) == pytest.approx((it.spec.x, it.spec.y), abs=0.1)
+    assert n["rotation"][1] == pytest.approx(yaw(it.spec.rotation))
+    assert n["metadata"]["tirol_type"] == "sofa_fat_joe" and n["metadata"]["footprint_mm"]["leg"] == 1000
 
 
 # ---------------------------------------------------------------- structure

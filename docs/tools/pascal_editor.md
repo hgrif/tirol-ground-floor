@@ -55,7 +55,43 @@ API key.
    the same `{ nodes, rootNodeIds }` shape and is what the import step will read.
 
 Furniture models are Pascal's own catalogue GLBs, referenced by their public catalogue URL (Pascal's asset CDN), exactly as
-the editor stores an item dropped from its catalogue; fetching them sends no plan data.
+the editor stores an item dropped from its catalogue; fetching them sends no plan data. The exceptions are our own
+models (next section), which go only to the local editor.
+
+## Own furniture models
+
+Products we picked get our own model instead of a stretched catalogue one: the same styled builders as the Blender
+renders (`scripts/blender/furniture.py`), exported once per library key to `assets/furniture/<key>.glb`:
+
+| Library key | Model | Size (w × h × d) |
+|---|---|---|
+| `sofa_fat_joe` | Loods 5 Fat Joe L-sofa, ochre tufted velvet, dark plinth (scatter cushions left out) | 1.69 × 0.685 × 3.19 m |
+| `armchair_luca` | Bronx71 Luca armless lounge chair, 3 channels, peach chenille | 0.91 × 0.74 × 1.07 m |
+| `dining_table_organic` | pebble top (`organic_outline`) on two oval pedestals, oak; **no chairs** (the Blender table adds them) | 2.40 × 0.75 × 1.10 m |
+
+```bash
+uv run python scripts/build_item_glbs.py                 # rebuild all (Blender --background, ~5 s; no render, no queue)
+uv run python scripts/build_item_glbs.py sofa_fat_joe    # just one
+```
+
+- The GLBs are **committed** (15–80 KB each, reproducible: the same builder gives the same bytes), so the export works
+  without Blender. Rebuild after changing a builder in `furniture.py`, and commit the new file. They are not render
+  inputs (renders build the furniture procedurally), so the render-skip stamp ignores them and
+  `scripts/blender/build_item_glbs.py`.
+- Model frame: origin = the item's footprint centre on the floor, rotation 0, glTF +y up, front +z (= Pascal's item
+  front); built at the library's default size.
+- Export (`OWN_GLBS` in `src/tirol/pascal.py`): when the file exists, the item becomes **one** `item` node with
+  `asset.src = "artifact://<sha256 of the file>"`, `source: "mine"`, `dimensions` = the GLB's bounding box (read from
+  its glTF JSON chunk), scale 1 (stretched by item / library size only if a variant resizes the item), at the item's
+  footprint centre and rotation, with the usual `metadata` (`tirol_id`, `tirol_type`, `footprint_mm`, `model`). The
+  L-sofa is then one item, not the two-sofa split. Without the file the catalogue mapping below is used.
+- The scene lists the files in `site.metadata.tirol_export.artifacts` (`[{sha256, path}]`). `--open` uploads each one
+  before the scene: `HEAD /api/artifacts/<sha256>`, and when missing `PUT` the raw bytes (content-addressed, no login;
+  a re-upload is harmless). A plain export (no `--open`) still writes the `artifact://` refs: **the model only appears
+  in an editor after `--open`** (loading `scene.json` by hand into an editor that never received the file shows a
+  missing model). A rebuilt GLB has a new sha256, so re-export (`--open`) after a rebuild.
+- `data:` URIs are refused by the scene schema (`AssetUrl` allows `artifact://<64 hex>`, `https://`, …), hence the
+  artifact store.
 
 ## Validation
 
@@ -111,6 +147,7 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 | run `features` | `cabinet-module` children | sink 800 (door + `sink`), hob 800 (drawers + `cooktop-induction`), dishwasher 600, oven / compact oven 600 (oven tower: drawers + `oven` + `microwave` + door), fridge / freezer 600 (`fridge-single`); the rest is ~600 drawer bases (base) or larder doors (tall) |
 | single units (`sink_unit`, `hob_unit`, `dishwasher`, `oven_column`, `fridge_tall`) | one-module run | |
 | furniture, sanitary | catalogue `item` scaled to our w × h × d | sofa → `sofa`, armchair → `livingroom-chair`, tables → `dining-table` / `coffee-table`, desk → `office-table`, wardrobe → `closet`, TV unit → `tv-stand`, toilet / basin / shower / bath / washing machine … |
+| `sofa_fat_joe`, `armchair_luca`, `dining_table_organic` | one `item` with our own model (`artifact://<sha256>`) | see [Own furniture models](#own-furniture-models) |
 | `sofa_l`, `sofa_chaise_l` (L) | two `sofa` items (main run + return leg) in one collection | together they cover the L footprint exactly |
 | built-in storage without a catalogue match (`bench_cabinet`, `coat_cabinet`, `hp_indoor_unit`, …) | one-module `cabinet` run | a parametric box you can resize |
 
@@ -129,7 +166,8 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
   2.25 m by hand. The ceiling nodes show where the ceiling is.
 - **Move the oven**: in the tall run (`K_tall_col` in optie_1) the oven tower is its own module; swap compartments
   between modules or drag the module along the run.
-- **Move the couch**: drag the sofa item(s); the L-sofa is two items grouped in a collection (`L_sofa`), move both.
+- **Move the couch**: drag the sofa item; the Fat Joe is one item (own model); a catalogue L-sofa (`sofa_l`) is two
+  items grouped in a collection, move both.
 
 ## Known gaps (spike)
 
@@ -137,7 +175,7 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
   hanging plants, the slatted screen, bike parking, scale figures. They are listed in `site.metadata.tirol_export.skipped`.
 - Door swing / hinge side is not mapped (Pascal defaults); our swing is in `metadata.swing`.
 - Catalogue models are scaled non-uniformly to our sizes, so arms / legs stretch; a round table is a scaled
-  rectangular table; the L-sofa is two straight sofas.
+  rectangular table; a catalogue L-sofa is two straight sofas (our own models avoid this for the picked products).
 - Freezer columns use `fridge-single` (Pascal has no freezer-only compartment); the compact combi-microwave is
   Pascal's `microwave` compartment.
 - Pascal may rebuild room zones / floors from the walls on load; the zone polygons are ours.
