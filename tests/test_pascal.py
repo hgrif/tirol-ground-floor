@@ -230,6 +230,8 @@ def test_items_and_runs_sit_on_their_footprint(exported):
                 continue
             if n["metadata"].get("run_part") or n["metadata"].get("back_mm"):  # split / back runs: own test
                 continue
+            if n.get("wallId"):  # wall-hosted (wall-local position): own test
+                continue
             assert to_plan([n["position"][0], n["position"][2]]) == pytest.approx((it.spec.x, it.spec.y), abs=0.1)
             rot = n["rotation"][1] if n["type"] == "item" else n["rotation"]
             assert rot == pytest.approx(yaw(it.spec.rotation))
@@ -468,6 +470,122 @@ def test_hanging_plant_is_visible_and_lifted(exported):
 
 def _skipped(scene: dict) -> list[dict]:
     return scene["nodes"]["site_tirol-104"]["metadata"]["tirol_export"]["skipped"]
+
+
+# ---------------------------------------------------------------- hosted items: ceiling (pendants), wall (art, TV)
+
+HOSTED = {"pendant_light", "wall_art", "tv_wall"}
+
+
+def _item_nodes(scene: dict, tirol_id: str) -> list[dict]:
+    return [n for n in scene["nodes"].values() if n["type"] == "item" and n["metadata"].get("tirol_id") == tirol_id]
+
+
+def test_hosted_items_are_exported_not_skipped(exported):
+    _, _, items, scene = exported
+    assert not HOSTED & {s["type"] for s in _skipped(scene)}
+    assert not HOSTED & set(pascal.SKIPPED)
+    for it in (i for i in items if i.lib.key in HOSTED):
+        (n,) = _item_nodes(scene, it.id)
+        assert n["metadata"]["tirol_type"] == it.lib.key
+
+
+def test_pendants_hang_from_the_ceiling_of_their_room(exported):
+    """A pendant is a catalogue ceiling lamp, child of the ceiling of the (smallest) room it is in, at its plan
+    position in the ceiling frame; top flush with the ceiling (y = -drop), bottom at the library z0."""
+    _, plan, items, scene = exported
+    nodes = scene["nodes"]
+    for it in (i for i in items if i.lib.key == "pendant_light"):
+        (n,) = _item_nodes(scene, it.id)
+        ceiling = nodes[n["parentId"]]
+        assert ceiling["type"] == "ceiling" and n["id"] in ceiling["children"]
+        assert n["asset"]["id"] == "ceiling-lamp" and n["asset"]["attachTo"] == "ceiling"
+        rooms = [r for r in plan.rooms if Polygon(r["polygon"]).covers(Point(it.spec.x, it.spec.y))]
+        room = min(rooms, key=lambda r: Polygon(r["polygon"]).area)
+        assert ceiling["id"] == f"ceiling_{slug(room['id'])}" and n["metadata"]["host"] == room["id"]
+        assert to_plan([n["position"][0], n["position"][2]]) == pytest.approx((it.spec.x, it.spec.y), abs=0.1)
+        drop = n["scale"][1] * n["asset"]["dimensions"][1]
+        assert n["position"][1] == pytest.approx(-drop, abs=1e-3)  # top on the ceiling
+        assert ceiling["height"] - drop == pytest.approx(it.z0 / 1000, abs=1e-3)  # bottom at z0
+        assert n["scale"][0] * n["asset"]["dimensions"][0] == pytest.approx(it.w / 1000, abs=1e-3)
+        assert n["rotation"] == [0, yaw(it.spec.rotation), 0]
+
+
+def _wall_frame(wall: dict, along: float, z: float) -> tuple[float, float]:
+    """Wall-local (along, z = towards the wall's left) -> plan mm."""
+    (sx, sz), (ex, ez) = wall["start"], wall["end"]
+    length = math.dist((sx, sz), (ex, ez))
+    tx, tz = (ex - sx) / length, (ez - sz) / length
+    return to_plan([sx + tx * along - tz * z, sz + tz * along + tx * z])
+
+
+def test_wall_items_hang_on_the_wall_face_behind_them(exported):
+    """Wall art (catalogue picture) and the wall TV (own flat-panel model, no foot) are children of the wall segment
+    behind them, on the face towards the room, bottom at z0, facing the item's front direction."""
+    _, _, items, scene = exported
+    nodes = scene["nodes"]
+    for it in (i for i in items if i.lib.key in ("wall_art", "tv_wall")):
+        (n,) = _item_nodes(scene, it.id)
+        wall = nodes[n["parentId"]]
+        assert wall["type"] == "wall" and n["id"] in wall["children"] and n["wallId"] == wall["id"]
+        assert n["asset"]["attachTo"] == "wall-side"
+        along, bottom, z = n["position"]
+        assert abs(z) == pytest.approx(wall["thickness"] / 2)
+        assert n["side"] == ("front" if z > 0 else "back")
+        assert n["rotation"][1] == pytest.approx(0 if z > 0 else math.pi)
+        assert n["wallT"] == pytest.approx(along / math.dist(wall["start"], wall["end"]), abs=1e-5)
+        assert bottom == pytest.approx(it.z0 / 1000)
+        # the back centre of the item lies on that face
+        back = it.local_to_world(0, it.d / 2)
+        assert _wall_frame(wall, along, z) == pytest.approx(back, abs=2)
+        # it faces where the item's front faces: the wall's normal on that side = the item's front direction
+        (sx, sz), (ex, ez) = wall["start"], wall["end"]
+        nx, nz = -(ez - sz), ex - sx  # left normal in Pascal [x, z]
+        sign = 1 if z > 0 else -1
+        front_plan = (math.sin(math.radians(it.spec.rotation)), -math.cos(math.radians(it.spec.rotation)))
+        front_pascal = (front_plan[0], -front_plan[1])
+        assert sign * (nx * front_pascal[0] + nz * front_pascal[1]) / math.hypot(nx, nz) > 0.99
+        if it.lib.key == "tv_wall":
+            assert n["asset"]["src"].startswith("artifact://") and n["asset"]["source"] == "mine"
+            arts = scene["nodes"]["site_tirol-104"]["metadata"]["tirol_export"]["artifacts"]
+            assert {
+                "sha256": n["asset"]["src"].removeprefix("artifact://"),
+                "path": "assets/furniture/tv_wall.glb",
+            } in arts
+        else:
+            assert n["asset"]["id"] == "picture"
+
+
+def test_hosted_items_in_the_variants():
+    """optie_2/3 have wall art and a wall TV, every exported variant has pendants: all exported, none skipped."""
+    for name in ("optie_2", "optie_3"):
+        plan, items = PLANS[name]
+        scene = build_scene(plan, items, name)
+        hosted = [n for n in scene["nodes"].values() if n["type"] == "item" and n["asset"].get("attachTo")]
+        assert {n["metadata"]["tirol_type"] for n in hosted} == HOSTED, name
+
+
+def test_wall_item_without_a_wall_in_reach_is_skipped():
+    plan, items = PLANS["optie_2"]
+    art = next(i for i in items if i.lib.key == "wall_art")
+    moved = SimpleNamespace(**{k: getattr(art, k) for k in ("id", "lib", "w", "h", "d", "z0")},
+                            spec=SimpleNamespace(**{**vars(art.spec), "x": 1500.0, "y": 2500.0}))  # fmt: skip
+    moved.local_to_world = lambda lx, ly: (1500.0 + lx, 2500.0 + ly)
+    scene = build_scene(plan, [moved], "t")
+    assert _item_nodes(scene, art.id) == []
+    (skip,) = [s for s in _skipped(scene) if s["id"] == art.id]
+    assert skip["type"] == "wall_art" and "no wall face" in skip["reason"]
+
+
+def test_tv_wall_glb_matches_its_generator():
+    from tirol.glb import MODELS
+
+    for rel, make in MODELS.items():
+        assert (ROOT / rel).read_bytes() == make(), f"{rel} is stale: run `uv run python -m tirol.glb`"
+    info = glb_info(ROOT / pascal.WALL_GLBS["tv_wall"]["path"])
+    lib = LIBRARY["tv_wall"]
+    assert info["dimensions"] == pytest.approx([lib.w / 1000, lib.h / 1000, lib.d / 1000])
+    assert info["min"][1] == 0 and info["min"][2] == 0  # bottom of its back at the origin (the wall face)
 
 
 # ---------------------------------------------------------------- structure
