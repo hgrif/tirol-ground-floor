@@ -7,7 +7,7 @@
         report.md               design checks (variants only)
         plan/                   2D, printable: plan.png, compare.png, plan.dxf, cad_plan.{pdf,png}, freecad_plan.svg
         model/                  3D files to open elsewhere: model.blend/.glb, model.FCStd/.step/.ifc, freecad_iso.svg
-        pascal/                 scene.json for the Pascal Editor; pushed.json, edited/ (--open/--pull), gitignored
+        pascal/                 scene.json for the Pascal Editor; pushed.json + pushed_scene.json, edited/ (--open/--pull), gitignored
         views/<style>/          rendered pictures; <style> = "neutral" (unstyled) or a model/styles/ profile
           top_ortho.png, birdseye.png, overview.png, eye/<camera>.png, angles/<view>.png, mood/<camera>*.png
         _work/                  intermediates (gitignored): passes/<style>/<camera>/{clay,depth,edges}.png, prompt.txt
@@ -102,6 +102,12 @@ class PlanOutputs:
     def pascal_push_state(self) -> Path:
         """Id + version of the scene last sent to the local editor (`tirol pascal --open`)."""
         return self.pascal_dir / "pushed.json"
+
+    @property
+    def pascal_pushed_scene(self) -> Path:
+        """The graph last sent to the editor (`--open`), or the last one applied (`--pull --apply`): the baseline a
+        pull is compared with (pascal_pull.py)."""
+        return self.pascal_dir / "pushed_scene.json"
 
     @property
     def pascal_edited_dir(self) -> Path:

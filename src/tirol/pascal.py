@@ -648,7 +648,10 @@ def add_slabs(scene: Scene, plan: Plan, floor_top_mm: float = 0.0) -> None:
                     "elevation": m(floor_top_mm),
                     "thickness": m(SLAB_THICKNESS),
                     "zoneIds": [nid("zone", r["id"])],
-                    "metadata": _meta(r["id"], "estimate", "slab thickness estimated; outline = room polygon"),
+                    # zone: which style floor material Blender gives this room (tirol.pascal_paint maps floor paint)
+                    "metadata": _meta(
+                        r["id"], "estimate", "slab thickness estimated; outline = room polygon", zone=r.get("zone")
+                    ),
                 },
                 scene.level_id,
             )
@@ -1539,23 +1542,27 @@ def export_variant(name: str, style: str = DEFAULT_STYLE) -> Path:
 
 
 def main(args: list[str]) -> None:
-    """`tirol pascal [<variant> ...] [--all] [--style=<name>] [--open [--no-browser] | --pull]`.
+    """`tirol pascal [<variant> ...] [--all] [--style=<name>] [--open [--no-browser] | --pull [--apply] [--no-fetch]]`.
 
     No names = the base plan; --all = base plan + every variant. --open sends each scene to the local editor (project
-    `tirol-<name>`) and opens it; --pull saves the editor's current graph without exporting (pascal_live.py).
-    --style picks the style profile for the wall / frame colours (default DEFAULT_STYLE).
+    `tirol-<name>`) and opens it; --pull saves the editor's current graph without exporting (pascal_live.py) and prints
+    the edits as `tirol op` commands (pascal_pull.py; a dry run); --apply runs them, --no-fetch diffs the graph saved
+    by the last pull instead of asking the editor. --style picks the style profile for the wall / frame colours
+    (default DEFAULT_STYLE).
     """
     from tirol.design.apply import list_variants
-    from tirol.pascal_live import PascalError, open_scene, pull
+    from tirol.pascal_live import PascalError, open_scene
     from tirol.plan import ROOT
 
     styles = [a.split("=", 1)[1] for a in args if a.startswith("--style=")]
     style = styles[-1] if styles else DEFAULT_STYLE
-    flags = {"--all", "--open", "--pull", "--no-browser"}
+    flags = {"--all", "--open", "--pull", "--no-browser", "--apply", "--no-fetch"}
     unknown = [a for a in args if a.startswith("-") and a not in flags and not a.startswith("--style=")]
-    if unknown or ("--open" in args and "--pull" in args):
+    pull_only = {"--apply", "--no-fetch"} & set(args)
+    if unknown or ("--open" in args and "--pull" in args) or (pull_only and "--pull" not in args):
         raise SystemExit(
-            f"usage: tirol pascal [<variant> ...] [--all] [--style=<name>] [--open [--no-browser] | --pull]  (got {args})"
+            "usage: tirol pascal [<variant> ...] [--all] [--style=<name>] "
+            f"[--open [--no-browser] | --pull [--apply] [--no-fetch]]  (got {args})"
         )
     names = [a for a in args if not a.startswith("-")]
     if "--all" in args:
@@ -1563,8 +1570,17 @@ def main(args: list[str]) -> None:
     names = names or ["current"]
     try:
         if "--pull" in args:
+            from tirol.pascal_pull import pull_ops
+
+            rc = 0
             for n in names:
-                pull(n)
+                try:
+                    rc |= pull_ops(n, do_apply="--apply" in args, fetch="--no-fetch" not in args)
+                except FileNotFoundError as e:
+                    print(f"pascal: {e}")
+                    rc |= 2
+            if rc:
+                raise SystemExit(rc)
             return
         paths = [export_base(style=style) if n == "current" else export_variant(n, style) for n in names]
         for n, p in zip(names, paths, strict=True):

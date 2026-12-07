@@ -163,6 +163,13 @@ def pascal_mix_args(args: list[str]) -> list[str]:
     """`tirol pascal --mix <variant> --<slot> <part> … [pascal flags]` -> pascal args naming the new mix."""
     args = [a for a in args if a != "--mix"]
     variant, choices, rest = parse_choices(args)
+    if "--pull" in rest:  # the mix already exists: re-writing its recipe would drop the tweaks a pull applied
+        from tirol.design.apply import load_recipe
+
+        name = mix_recipe(load_recipe(variant), choices).name
+        if not (outputs(name).root / "recipe.json").exists():
+            raise SystemExit(f"pascal --mix: no mix {name} yet; push it first with `--open`")
+        return [name, *rest]
     try:
         name = make_mix(variant, choices)
     except CompositionError as e:
