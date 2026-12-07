@@ -10,6 +10,7 @@ from shapely.geometry import Polygon
 
 from tirol.paths import DERIVED, outputs
 from tirol.plan import Plan, footprint, wall_solid
+from tirol.stair import stair_layout
 
 __all__ = ["DERIVED", "export_dxf", "export_geometry", "opening_boxes"]
 
@@ -100,6 +101,7 @@ def export_geometry(plan: Plan, out=_DEFAULT) -> dict:
                 "polygon": f["polygon"],
                 **({"z0": f["z0"]} if "z0" in f else {}),
                 **({"z1": f["z1"]} if "z1" in f else {}),
+                **({"stair": lay} if (lay := stair_layout(f, plan.raw.get("levels"))) else {}),
             }
             for f in plan.fixtures
         ],
