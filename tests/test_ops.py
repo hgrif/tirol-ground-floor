@@ -36,7 +36,7 @@ def test_place_picks_the_slot_by_zone_or_category():
     assert ws.dirty == {"living/sofa_play_zone"}
     assert _item(ws, "living/sofa_play_zone", "L_armchair_1")["type"] == "armchair"
     ws, _ = prepare(["place", "optie_2", "floor_lamp", "--x", "5600", "--y", "11200"])
-    assert ws.dirty == {"shed/sitting_nook_kitchen_zone"}  # inside the shed zone
+    assert ws.dirty == {"shed/sitting_nook"}  # inside the shed zone
 
 
 def test_resize_run_keeps_the_anchored_end():

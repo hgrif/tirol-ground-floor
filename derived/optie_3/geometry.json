@@ -386,54 +386,6 @@
    "status": "existing"
   },
   {
-   "id": "W_shed_pillar_s",
-   "polygon": [
-    [
-     5405.0,
-     8665.0
-    ],
-    [
-     5200.0,
-     8665.0
-    ],
-    [
-     5200.0,
-     8792.0
-    ],
-    [
-     5405.0,
-     8792.0
-    ]
-   ],
-   "height": 2350.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
-   "id": "W_shed_pillar_w",
-   "polygon": [
-    [
-     4350.0,
-     10835.0
-    ],
-    [
-     4200.0,
-     10835.0
-    ],
-    [
-     4200.0,
-     11035.0
-    ],
-    [
-     4350.0,
-     11035.0
-    ]
-   ],
-   "height": 2350.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
    "id": "W_shed_insul",
    "polygon": [
     [
@@ -478,6 +430,54 @@
     ]
    ],
    "height": 2120.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "W_shed_pillar_s",
+   "polygon": [
+    [
+     5200.0,
+     8665.0
+    ],
+    [
+     5200.0,
+     8792.0
+    ],
+    [
+     5405.0,
+     8792.0
+    ],
+    [
+     5405.0,
+     8665.0
+    ]
+   ],
+   "height": 2350.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "W_shed_pillar_w",
+   "polygon": [
+    [
+     4200.0,
+     10835.0
+    ],
+    [
+     4200.0,
+     11035.0
+    ],
+    [
+     4350.0,
+     11035.0
+    ],
+    [
+     4350.0,
+     10835.0
+    ]
+   ],
+   "height": 2350.0,
    "type": "partition",
    "status": "added"
   },

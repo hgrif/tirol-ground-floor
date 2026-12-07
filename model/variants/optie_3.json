@@ -6,7 +6,7 @@
  "source_sketch": "data/schetsen/optie_3.heic",
  "description": "Counter through the 1985 rear wall, storage as a second entrance (mudroom), extended hall, shed as sitting nook, sofa set back with ottoman. History and assumptions: docs/variant_history/optie_3.md.",
  "parts": {
-  "shed_structure": "two_pillars_across",
+  "shed_structure": "two_pillars",
   "shed": "chair_and_fridge_cabinet",
   "wc": "wall_hung_koof",
   "hall": "extended",

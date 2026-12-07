@@ -123,13 +123,16 @@ def evaluate(av, subject: str, before_findings: set | None = None) -> dict:
         near = sorted(best.values(), key=lambda n: n["margin"])
         # walls the body stands against carry the item with them: their uncertainty adds to the gaps elsewhere
         anchors = [n for n in near if n["zone"] == "body" and abs(n["margin"]) <= ANCHOR]
-        shift = max((n["u"] for n in anchors), default=0.0)
         for n in near:
             n["anchor"] = n in anchors
-            if not n["anchor"]:
+            if n["anchor"]:
+                continue
+            # an anchor positioned from the same base wall moves together with this wall: no extra uncertainty
+            extra = [a for a in anchors if a["measure"] != n["measure"]]
+            shift = max((a["u"] for a in extra), default=0.0)
+            if shift:
                 n["u"] = n["u"] + shift
-                if shift:
-                    n["conf"] += f" + ±{shift:.0f} via {max(anchors, key=lambda a: a['u'])['wall']}"
+                n["conf"] += f" + ±{shift:.0f} via {max(extra, key=lambda a: a['u'])['wall']}"
     wall_ids = {w["id"] for w in walls}
     uncertain = [n for n in near if not n["anchor"] and abs(n["margin"]) < n["u"]]
     hard_errors = [f for f in errors if f.check in HARD_CHECKS or f.check == "kitchen"]

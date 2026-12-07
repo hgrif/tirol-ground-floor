@@ -6,8 +6,8 @@
  "source_sketch": "data/schetsen/optie_2.jpg",
  "description": "Island perpendicular to the 1985 rear wall with the kitchen in the rear half of the house, extended hall, shed as sitting nook, play zone at the front window. History and assumptions: docs/variant_history/optie_2.md.",
  "parts": {
-  "shed_structure": "two_pillars_long_lining",
-  "shed": "sitting_nook_kitchen_zone",
+  "shed_structure": "two_pillars",
+  "shed": "sitting_nook",
   "wc": "wall_hung_koof",
   "hall": "extended",
   "storage": "longer_cabinet_fronts",

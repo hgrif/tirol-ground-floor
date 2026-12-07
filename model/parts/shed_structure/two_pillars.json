@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Old shed opened to the dining room: X_right and X_dining_kast removed (beam over, engineer), two end pillars (south one 205 thick along x 5200), 150 mm insulated lining from y 11035.",
+ "description": "Old shed opened to the dining room and kitchen: X_right and X_dining_kast removed (two intersecting steel beams along x 5200 and y 10835, engineer), two end pillars (south x 5200-5405 / y 8665-8792, west x 4200-4350 / y 10835-11035) and a 150 mm insulated lining from y 11035. Shared by optie_1-3 since 2026-12-07 (their three drawings had the same footprint).",
  "walls_remove": ["X_right", "X_dining_kast"],
  "walls_add": [
   {

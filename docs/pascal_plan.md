@@ -89,9 +89,10 @@ What differs from the brief below:
 - **Zones**: fixed zones only where the extent is the same in every option (`shed`, `shed_structure`, `wc`,
   `hall` = *exclusive*); `storage` has a zone but is not exclusive (optie_1 shrinks it for the kitchen);
   kitchen / dining / living / layout have none.
-- **Near-duplicates kept**, so nothing changes: the shed structure differs slightly per option (optie_2's lining
-  starts at y 10835, optie_3's pillars run across) and so do the nook fit-outs (chairs at x 5545 vs 5555).
-  Unifying them is an owner decision.
+- **Near-duplicates unified** (owner, 2026-12-07): the three shed structures had the same footprint, drawn three
+  ways — now one `shed_structure/two_pillars` for optie_1–3. optie_1 and optie_2 share `shed/sitting_nook` (chairs
+  10 mm off the lining at x 5545, lamp in the rear corner; the shed keeps the base id `R_kast`, zone living, so
+  optie_2's `R_pantry_o2` is gone and 2.9 m² moves from kitchen to living in its area totals).
 - The hall was already the same in optie_2 and optie_3 (both `W_entree_solid` / `G_hall`): one part
   `hall/extended`. `hall/original` and `wc/original` (empty = the base plan) were added for comparisons.
 - `shed/tall_cabinets` revives optie_1's pre-2026-12-06 larder run, refitted to today's lining.
