@@ -18,12 +18,14 @@ from __future__ import annotations
 
 import argparse
 import copy
+import itertools
 import json
 import math
 import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from shapely.geometry import LineString
 from shapely.geometry import Point as ShpPoint
 
 from tirol.design.apply import apply_variant, load_recipe, variant_path
@@ -46,6 +48,7 @@ KINDS = {"wall": ("walls_add", "walls_modify", "walls_remove"),
          "opening": ("openings_add", "openings_modify", "openings_remove"),
          "room": ("rooms_add", "rooms_modify", "rooms_remove"),
          "item": ("items", None, "items_remove")}  # fmt: skip
+MAX_PUSH = 150  # mm: a module the run layout has to push further than this from its offset does not fit there
 CATEGORY_SLOT = {"kitchen": "kitchen", "dining": "dining", "living": "living", "storage": "storage"}
 
 
@@ -250,6 +253,25 @@ def _check_features(e: dict) -> None:
         if f["offset"] - half < -1 or f["offset"] + half > w + 1:
             raise OpError(f"{e['id']}: {f['role']} at offset {f['offset']} (module {2 * half:.0f}) does not fit in "
                           f"the {w:.0f} run")  # fmt: skip
+    # the shared kitchen model (kitchen.layout_modules) pushes a module aside when it collides with its neighbour and
+    # stacks modules at the same offset (oven + compact oven, hob over oven); refuse only real displacements
+    from tirol.design.kitchen import kitchen_tier, layout_modules
+
+    tier = kitchen_tier(e["type"])
+    if not tier:
+        return
+    feats = [(f["role"], f["offset"], f.get("w")) for f in e.get("features", [])]
+    for mod in layout_modules(w, feats, tier):
+        if not mod["roles"]:
+            continue
+        asked = next(f for f in e.get("features", []) if f["role"] in mod["roles"])
+        want = max(_module_w(r, asked) for r in mod["roles"] if r not in ("hob",)) if set(mod["roles"]) - {"hob"} \
+            else _module_w("hob", asked)  # fmt: skip
+        moved = abs(mod["x0"] + mod["w"] / 2 - asked["offset"])
+        if moved > MAX_PUSH or mod["w"] < want - 1:
+            raise OpError(f"{e['id']}: no room for the {' + '.join(mod['roles'])} module at offset "
+                          f"{asked['offset']}: the run layout puts it at {mod['x0'] + mod['w'] / 2:.0f} "
+                          f"({mod['w']:.0f} wide); its neighbours are in the way")  # fmt: skip
 
 
 # ---------------------------------------------------------------- commands
@@ -407,11 +429,64 @@ def _edit_entry(ws: Workspace, kind: str, node_id: str, fallback: str) -> tuple[
     return fallback, e
 
 
+def _face_lines(w: dict) -> list[tuple[tuple[float, float], tuple[float, float]]]:
+    """Both faces of every segment of a wall: (point, unit direction)."""
+    out = []
+    pts = w["path"]
+    for (x1, y1), (x2, y2) in itertools.pairwise(pts):
+        L = math.hypot(x2 - x1, y2 - y1) or 1.0
+        ux, uy = (x2 - x1) / L, (y2 - y1) / L
+        nx, ny = (-uy, ux) if w["grow"] == "left" else (uy, -ux)
+        t = w["thickness"]
+        out += [((x1, y1), (ux, uy)), ((x1 + nx * t, y1 + ny * t), (ux, uy))]
+    return out
+
+
+def _slide(p, d, along, walls: list[dict]) -> tuple[list[float], str | None]:
+    """Move point `p` by `d`; if it sits on the face of a wall that crosses the moved wall (e.g. the slanted wall),
+    keep it on that face: the intersection of the moved wall's line with that face. Returns (point, wall id)."""
+    tx, ty = p[0] + d[0], p[1] + d[1]
+    best = None
+    for w in walls:
+        for (fx, fy), (ux, uy) in _face_lines(w):
+            cross = along[0] * uy - along[1] * ux
+            if abs(cross) < 0.1:  # parallel to the moved wall: not a crossing wall
+                continue
+            dist = abs((p[0] - fx) * uy - (p[1] - fy) * ux)  # distance to the infinite face line
+            seg_ok = w["thickness"] > 0
+            if dist < 5 and seg_ok and (best is None or dist < best[0]):
+                # line through (tx, ty) along `along` ∩ face line
+                s_ = ((fx - tx) * uy - (fy - ty) * ux) / cross
+                best = (dist, [tx + along[0] * s_, ty + along[1] * s_], w["id"])
+    if best is None:
+        return [_r(tx), _r(ty)], None
+    return [_r(best[1][0]), _r(best[1][1])], best[2]
+
+
+def _near_wall_end(p, w: dict, tol: float = 5) -> bool:
+    return any(math.hypot(p[0] - q[0], p[1] - q[1]) <= tol + w["thickness"] for q in (w["path"][0], w["path"][-1]))
+
+
 def op_move_wall(ws: Workspace, a) -> None:
     dx, dy = a.dx or 0.0, a.dy or 0.0
     av = apply_variant(ws.compose().variant)
     label, e, old = _wall_entry(ws, a.id, a.part)
-    e["path"] = [[_r(x + dx), _r(y + dy)] for x, y in e["path"]]
+    others = [w for w in av.plan.walls if w["id"] != a.id]
+    pts = old["path"]
+
+    def along_at(q) -> tuple[float, float]:  # direction of the moved wall's segment nearest to q
+        segs = list(itertools.pairwise(pts))
+        (x1, y1), (x2, y2) = min(segs, key=lambda s_: LineString(s_).distance(ShpPoint(q)))
+        L = math.hypot(x2 - x1, y2 - y1) or 1.0
+        return (x2 - x1) / L, (y2 - y1) / L
+
+    new_path = [[_r(x + dx), _r(y + dy)] for x, y in e["path"]]
+    for k in (0, len(new_path) - 1):  # wall ends on a crossing wall slide along it
+        q, hit = _slide(pts[k], (dx, dy), along_at(pts[k]), others)
+        if hit:
+            new_path[k] = q
+            ws.log.append(f"  end {k and 'last' or 'first'} slides along {hit} to {q}")
+    e["path"] = new_path
     ws.touch(label)
     ws.log.append(f"{a.id}: moved ({_r(dx)}, {_r(dy)}) in {label}")
     # openings in this wall keep their place along it
@@ -428,7 +503,10 @@ def op_move_wall(ws: Workspace, a) -> None:
     solid = wall_solid(old).buffer(5)
     for r in av.plan.rooms:
         poly = r["polygon"]
-        moved = [[_r(x + dx), _r(y + dy)] if solid.contains(ShpPoint(x, y)) else [x, y] for x, y in poly]
+        moved = [
+            _slide((x, y), (dx, dy), along_at((x, y)), others)[0] if solid.contains(ShpPoint(x, y)) else [x, y]
+            for x, y in poly
+        ]
         if moved == [list(p) for p in poly]:
             continue
         rl, re_ = _edit_entry(ws, "room", r["id"], label)
