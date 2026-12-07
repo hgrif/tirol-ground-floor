@@ -69,6 +69,49 @@ The agent's way in, and the target format for Pascal imports.
   returns *fits / does not fit / insufficient evidence* plus one next action. "Insufficient evidence" is driven by
   the `confidence` of the dimensions involved, e.g. "measure M23".
 
+### 2b. Mix and match: variants built from parts
+The owner wants to combine choices freely, e.g. "optie_2, but with cabinets in the old shed instead of the couch",
+or "try the three hallway versions on optie_3". Today each variant is one 750–1070 line delta file. Pieces that
+should be shared are copied by hand: `W_shed_insul`, `W_shed_pillar_s/w` and `W_wc_koof` appear word for word in
+optie_1–3, and the extended hall is written twice with different ids (`W_entree_o2`/`G_hall_end` in optie_2,
+`W_entree_solid`/`G_hall` in optie_3).
+
+- **Parts per slot**: `model/parts/<slot>/<part>.json`, using the same delta format as a variant (walls/openings/rooms
+  add/remove/modify, items) plus a one-line description. Slots (first cut): `shed_structure`, `shed`, `hall`,
+  `living`, `kitchen`, `dining`, `storage`, `wc`. Examples: `shed/sofa_nook`, `shed/tall_cabinets`,
+  `hall/original`, `hall/extended_glass`, `hall/extended_solid`.
+- **A variant is a recipe**: `"parts": {"shed": "sofa_nook", "hall": "extended_glass", …}` plus optional `tweaks`
+  (a normal delta applied last). `parts` is optional, so the current monolithic variants keep working during the
+  migration.
+- **Structure separate from fit-out**: walls, beams and pillars that need the structural engineer go in their own
+  slots (`shed_structure`), so a fit-out part can be swapped without touching the structure.
+- **Rules for combining**:
+  - Each slot has a zone polygon. A part's items and new walls must stay inside it, so parts in different slots
+    can't collide.
+  - A part may refer to base-plan ids. It may refer to another part's ids only through a declared
+    `requires: ["shed_structure:beams_two_pillars"]`. `conflicts` covers known bad pairs.
+  - Composition fails on duplicate ids and on unmet `requires`, with a message naming both parts.
+  - The design checks always run on the composed plan, so cross-zone problems (a hall that eats into the kitchen
+    aisle) still show up in `report.md`.
+- **Commands**:
+  - `tirol mix <variant> --<slot> <part> …` composes a throwaway `_mix_…` variant, runs the checks and renders
+    the 2D plan. `--save <name>` keeps it as a recipe.
+  - `tirol compare-slot <slot> --on <variant>` puts every part of one slot side by side in a `_compare/` sheet.
+  - `tirol pascal --mix … --open` pushes a mix to the local editor as its own project.
+- **Tie-in with ops and pull**:
+  - `tirol op` writes into the part that owns the node. A change to a shared part therefore reaches every variant
+    that uses it; `op fork-part <slot> <part> <new>` makes a copy instead.
+  - Pascal nodes carry `metadata.tirol_part` next to `tirol_id`, so phase 3 knows which file an edit belongs to.
+- **History out of the data**: the long dated "SUPERSEDED …" variant descriptions move to git history or a
+  changelog. A part keeps a short description, so the agent reads ~40 lines instead of ~1000 (see *Why*).
+- **Migration, one slot at a time**: shed + shed_structure first (shared by optie_1–3), then wc and hall, then
+  living, kitchen, dining and storage. After each step, `tirol check-derived` must show unchanged `geometry.json`
+  for every variant, so the refactor provably changes nothing. optie_4 stays paused, so migrate it last or leave
+  it monolithic.
+
+Done when optie_1–3 are recipes of parts, and `tirol mix optie_2 --shed tall_cabinets` and
+`tirol compare-slot hall --on optie_3` work.
+
 ### 3. Pull edits back (`tirol pascal <v> --pull --apply`)
 - Read `edited/latest.json` (already saved by `--pull`). Match nodes on `metadata.tirol_id` and compare with the
   pushed version (`pushed.json`).
@@ -116,7 +159,8 @@ The agent's way in, and the target format for Pascal imports.
 |---|---|---|---|
 | 1 | Export completeness (GLBs, slabs, bearing, then remaining items) | M | — |
 | 2 | `tirol op` + check skills | L | step B (done) |
-| 3 | Pull → ops | M | 2 |
+| 2b | Parts + recipes, `tirol mix`, `compare-slot` | M–L | best before 2's `op` writes land, so ops target parts from the start |
+| 3 | Pull → ops | M | 2 (and 2b for `tirol_part`) |
 | 4 | Finishes from Pascal | S–M | 3 |
 | 5 | `--shots` capture | S | 1 |
 

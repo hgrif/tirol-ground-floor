@@ -14,7 +14,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 4 | Structural engineer questions | ⬜ not started | — |
 | 5 | Style profile + furnishing + visualisation | ✅ Phase 1 & 2 done (`tirol_main` owner profile + real front/rear exteriors rendered across optie_1–4) | `src/tirol/style/`, `model/styles/tirol_main.json`, `data/inspiratie/`, `data/tuin/`, `docs/style_workflow.md`, `derived/_compare/tirol_main*.png` |
 | 3b | Hand editing in Sweet Home 3D (export → edit → import) | 🟡 export done 2026-12-06; import next | `docs/tools/sweet_home_3d.md`, `src/tirol/sh3d.py`, `uv run tirol sh3d` |
-| 3c | Hand editing in Pascal Editor (spike: export → edit kitchen runs / furniture → import) | 🟡 export spike done 2026-12-06 (schema-validated against `@pascal-app/core` 1.1.6); `--open`/`--pull` to the local editor 2026-12-06; own furniture GLBs (Fat Joe, Luca, organic table) as `artifact://` uploads 2026-12-07; import next | `docs/tools/pascal_editor.md`, `src/tirol/pascal.py`, `src/tirol/pascal_live.py`, `uv run tirol pascal <name> --open` |
+| 3c | Hand editing in Pascal Editor (spike: export → edit kitchen runs / furniture → import) | 🟡 export spike done 2026-12-06 (schema-validated against `@pascal-app/core` 1.1.6); `--open`/`--pull` to the local editor 2026-12-06; own furniture GLBs (Fat Joe, Luca, organic table) as `artifact://` uploads 2026-12-07; import next; mix-and-match parts planned (`docs/pascal_plan.md` §2b) | `docs/tools/pascal_editor.md`, `src/tirol/pascal.py`, `src/tirol/pascal_live.py`, `uv run tirol pascal <name> --open` |
 | 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | 🟡 CAD pipeline ready (`tirol cad` / `tirol render-all`) | `docs/tools/cad.md`, `src/tirol/cad/`, `scripts/cad/build_freecad.py` |
 
 ## 0. Foundation — done
@@ -97,6 +97,8 @@ Inputs: `data/uitbouw_documenten/` (5 sheets; plan of 104 + 106 incl. lichtstraa
   `_living` variants no longer exist. Old-sofa versions: in git before this commit.
 - Option II variant `optie_2`:
   Paused 2026-12-04; **active again 2026-12-06 (owner: "option 2 should not be paused")**: treat like optie_1 / optie_3.
+  2026-12-07 (owner: "use the hallway of option 3 for option 2"): optie_3's hall ported (W_entree_solid, G_hall + glass
+  hall door, open lower stair half, trapkast W_stair_kast_o3); living/kitchen line stays at y 5160, TV back to y 3000.
 - Build: variant format `model/variants/<name>.json` (changes vs base plan + furniture as data), furniture/fixture library with
   clearances, `uv run tirol check-variant` (walkways ≥ 80–90 cm, door swings, kitchen triangle, wet-room distance to the soil
   stack, load-bearing/pier warnings, underfloor-heating headroom), 2D + Blender renders per variant, `docs/design_workflow.md`.
@@ -181,6 +183,9 @@ milling for underfloor heating; permit check for any footprint change.
     organic pebble-shaped table for 8 (`dining_table_organic`, 240 x 110, footprint from `tirol.design.shapes`).
     optie_2: two Luca chairs (as optie_1); TV moved to y 3500 to face the sofa's backed run.
     2D plans updated; Blender builders added (neutral + styled), not yet rendered.
+  - 2026-12-07: Luca chair rebuilt as a shared model (`build_luca`: three plump chenille channels, neutral + styled +
+    Pascal GLB); neighbour 106's garden shed (`plan.json` `neighbours`, now in geometry.json) drawn behind the old shed in
+    perspective renders. Full neutral refresh still to run.
 
 ## 6. Hand-off — not started
 - Per chosen variant: dimensioned plan (PNG/PDF), DXF, optionally IFC (Bonsai/ifcopenshell), wall demolition/new-build plan,
