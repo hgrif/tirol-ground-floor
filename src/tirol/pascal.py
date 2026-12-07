@@ -847,6 +847,7 @@ ITEM_MAP = {
     "bookcase": "bookshelf", "shelving": "bookshelf", "wardrobe": "closet", "sideboard": "dresser",
     "rug": "rectangular-carpet", "rug_round": "round-carpet",
     "floor_lamp": "floor-lamp", "plant": "indoor-plant", "plant_floor": "indoor-plant",
+    "plant_hanging": "indoor-plant",  # shrunk and lifted by add_hanging_plant
     "desk": "office-table", "desk_160x80": "office-table", "desk_chair": "office-chair",
     "bed_double": "double-bed",
     "toilet_wall_hung": "toilet", "toilet_bowl_wall_hung": "toilet", "toilet_floor": "toilet",
@@ -865,10 +866,12 @@ BOX_CABINETS = {
     "tall_wall_cabinet": "wall",
     "ufh_manifold": "wall",
 }
+HANGING_POT_DROP = 350  # mm below the item's top: pot bottom of a hanging plant (bracket ~ item top)
+HANGING_PLANT_H = 600  # mm: catalogue plant scaled to this height
+CHAIR_RING_MM = 600  # explicit dining_chair items closer than table half-length + this suppress the generated chairs
 # left out, with the reason (listed in the scene's site metadata and in docs/tools/pascal_editor.md)
 SKIPPED = {
     "pendant_light": "ceiling-hung light: Pascal ceiling items need a ceiling host; not exported yet",
-    "plant_hanging": "wall-bracket plant: no catalogue match",
     "wall_art": "wall-hung art: Pascal wall items need a wall host; not exported yet",
     "slat_screen": "slatted screen on a counter: no Pascal equivalent",
     "bike_parking": "parking place, not an object",
@@ -904,6 +907,43 @@ def _item_node(item_id: str, tirol_id: str, name: str, cat_id: str, centre_mm, r
         "asset": asset,
         "metadata": meta,
     }
+
+
+def add_hanging_plant(scene: Scene, it, name: str) -> str:
+    """Wall-bracket plant as a small catalogue ``indoor-plant`` lifted to hang at the bracket. The library item spans
+    ``z0`` .. ``z0 + h`` (bracket at the top, foliage trailing down); the plant sits in its upper part: pot bottom at
+    ``z0 + h - HANGING_POT_DROP``, ``HANGING_PLANT_H`` tall, 0.8 x the footprint wide. ``position`` y is the base
+    elevation, ``scale`` shrinks the model; the footprint centre is the item centre (pot ~ 250 off the wall)."""
+    w, d = min(it.w, it.d) * 0.8, min(it.w, it.d) * 0.8
+    base = it.z0 + it.h - HANGING_POT_DROP
+    meta = _meta(it.id, "design", None, tirol_type=it.lib.key, footprint_mm={"w": it.w, "d": it.d, "h": it.h},
+                 pot_bottom_mm=base, hanging=True)  # fmt: skip
+    node = _item_node(nid("item", it.id), it.id, name, "indoor-plant", (it.spec.x, it.spec.y), it.spec.rotation,
+                      w, HANGING_PLANT_H, d, base, meta)  # fmt: skip
+    return scene.add(node, scene.level_id)
+
+
+def add_dining_chairs(scene: Scene, it, table_id: str, items) -> list[str]:
+    """Catalogue ``dining-chair`` items around a dining table, from ``tirol.design.seating`` (the Blender layout),
+    rotated with the table, facing it. Skipped when the variant already has explicit ``dining_chair`` items at this
+    table (centre within the table's chair ring). Returns the chair node ids."""
+    from tirol.design.seating import dining_chair_slots
+
+    slots = dining_chair_slots(it.lib.key, it.w, it.d)
+    ring = max(it.w, it.d) / 2 + CHAIR_RING_MM
+    if any(
+        o.lib.key == "dining_chair" and math.hypot(o.spec.x - it.spec.x, o.spec.y - it.spec.y) < ring for o in items
+    ):
+        return []
+    ids = []
+    for k, (lx, ly, rot, _accent) in enumerate(slots):
+        centre = it.local_to_world(lx * 1000, ly * 1000)
+        meta = _meta(it.id, "design", None, tirol_type="dining_chair", seat=k, table=it.id,
+                     footprint_mm={"w": 450, "d": 500, "h": 900})  # fmt: skip
+        node = _item_node(nid("item", it.id, f"chair{k + 1:02d}"), it.id, f"{it.spec.label or it.lib.name} chair {k + 1}",
+                          "dining-chair", centre, it.spec.rotation + rot, 450, 900, 500, 0, meta)  # fmt: skip
+        ids.append(scene.add(node, scene.level_id))
+    return ids
 
 
 def add_l_sofa(scene: Scene, it, name: str) -> list[str]:
@@ -1033,6 +1073,15 @@ def add_own_item(scene: Scene, it, name: str, rel: str, path: Path) -> str:
     return scene.add(node, scene.level_id)
 
 
+def add_catalogue_item(scene: Scene, it, name: str) -> str:
+    """One catalogue item scaled to the library item's w x h x d at its footprint centre."""
+    key = it.lib.key
+    meta = _meta(it.id, "design", None, tirol_type=key, footprint_mm={"w": it.w, "d": it.d, "h": it.h})
+    node = _item_node(nid("item", it.id), it.id, name, ITEM_MAP[key], (it.spec.x, it.spec.y),
+                      it.spec.rotation, it.w, it.h, it.d, it.z0, meta)  # fmt: skip
+    return scene.add(node, scene.level_id)
+
+
 def add_items(scene: Scene, items) -> tuple[list[dict], dict]:
     """Furniture, kitchen and sanitary items. Returns (skipped [{id, type, reason}], collections)."""
     from tirol.design.library import is_person
@@ -1052,8 +1101,16 @@ def add_items(scene: Scene, items) -> tuple[list[dict], dict]:
             add_cabinet_run(scene, it, tier, [(role, it.w / 2)], name)
         elif key in BOX_CABINETS:
             add_cabinet_run(scene, it, BOX_CABINETS[key], [], name)
-        elif own := own_glb(key):
-            add_own_item(scene, it, name, *own)
+        elif key == "plant_hanging":
+            add_hanging_plant(scene, it, name)
+        elif (own := own_glb(key)) or key.startswith("dining_table"):
+            table = add_own_item(scene, it, name, *own) if own else add_catalogue_item(scene, it, name)
+            chairs = add_dining_chairs(scene, it, table, items)
+            if chairs:
+                cid = nid("collection", it.id)
+                collections[cid] = {"id": cid, "name": _name(it.id, name), "nodeIds": [table, *chairs]}
+                for i in [table, *chairs]:
+                    scene.nodes[i]["collectionIds"] = [cid]
         elif key in ITEM_MAP and it.lib.l_leg:
             ids = add_l_sofa(scene, it, name)
             cid = nid("collection", it.id)
@@ -1061,10 +1118,7 @@ def add_items(scene: Scene, items) -> tuple[list[dict], dict]:
             for i in ids:
                 scene.nodes[i]["collectionIds"] = [cid]
         elif key in ITEM_MAP:
-            meta = _meta(it.id, "design", None, tirol_type=key, footprint_mm={"w": it.w, "d": it.d, "h": it.h})
-            node = _item_node(nid("item", it.id), it.id, name, ITEM_MAP[key], (it.spec.x, it.spec.y),
-                              it.spec.rotation, it.w, it.h, it.d, it.z0, meta)  # fmt: skip
-            scene.add(node, scene.level_id)
+            add_catalogue_item(scene, it, name)
         else:  # unknown library type: keep it visible as a parametric box
             add_cabinet_run(scene, it, "tall" if it.h > 1200 else "base", [], name)
     return skipped, collections
