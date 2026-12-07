@@ -1,0 +1,25 @@
+{
+ "kitchen_to_dining": {
+  "args": {
+   "camera": {
+    "position": [
+     1.4,
+     1.55,
+     -9.8
+    ],
+    "target": [
+     -2.1,
+     1.0,
+     -12.1
+    ],
+    "fov": 59.49,
+    "aspect": 1.5
+   },
+   "lighting": "day",
+   "maxPx": 1920
+  },
+  "seconds": 0.0,
+  "ok": false,
+  "text": "{\"error\":\"This Pascal server has no editor to render with: take sizes and counts from the tools.\",\"code\":\"view_unavailable\"}"
+ }
+}
