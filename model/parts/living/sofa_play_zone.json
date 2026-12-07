@@ -1,0 +1,101 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Low chaise sofa facing a wall-mounted TV on the hall wall, window seat cabinets + kids' play zone at the front window, rug, wall art, hanging plant.",
+ "items": [
+  {
+   "id": "L_tv",
+   "type": "tv_wall",
+   "x": 3000.0,
+   "y": 3000.0,
+   "rotation": 270,
+   "note": "Owner 2026-12-04: no TV cabinet, TV hung on the hall wall (flat bracket, screen centre ~1.17 m); floor under it free. Was a 1800 x 420 media unit. 2026-12-07 (owner 2026-12-07: use optie_3's hallway): the solid hall wall now ends at y 3950 (W_entree_solid + G_hall's stair segment, living face x 3030, y 1150-3950), so the screen moved y 3500 -> 3000 (y 2275-3725), the same position as optie_3 (225 mm clear of the inside corner at y 3950). Was y 3500 (2775-4225) on the full-length W_entree_o2."
+  },
+  {
+   "id": "H_living",
+   "type": "person_standing",
+   "x": 1700,
+   "y": 4500,
+   "rotation": 0,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing in the living room"
+  },
+  {
+   "id": "L_bench",
+   "type": "bench_cabinet",
+   "x": 1290.0,
+   "y": 260.0,
+   "rotation": 180,
+   "w": 2540,
+   "d": 500,
+   "note": "Owner 2026-12-04 (options II and III): low built-in cabinets with drawers that you can sit on, along the inside of the front facade under the window, x 20-2560 (W_left to W_wc_living), y 10-510 (500 deep), h 450 (seat height; window sill 900 stays clear). Deep drawers for toys with seat top + cushion. Edge of the kids' play zone in front of it.",
+   "label": "Low drawer cabinets / window seat"
+  },
+  {
+   "id": "L_play_mat",
+   "type": "rug",
+   "x": 1290.0,
+   "y": 1105.0,
+   "rotation": 0,
+   "w": 2200,
+   "d": 1150,
+   "label": "Kids' play zone",
+   "color": "#C9D7C3",
+   "note": "Owner 2026-12-04: play area for the kids in front of the low cabinet: soft play mat x 190-2390, y 530-1680, between the cabinet (y 510) and the foot of the chaise (y 1700); about 2.5 m2 of free floor."
+  },
+  {
+   "id": "H_child",
+   "type": "person_child",
+   "x": 1500,
+   "y": 800,
+   "rotation": 0,
+   "note": "Scale figure (ignored by the checks). Child in the play zone in front of the low cabinet."
+  },
+  {
+   "id": "L_sofa",
+   "type": "sofa_fat_joe",
+   "x": 860.0,
+   "y": 3300.0,
+   "rotation": 180,
+   "color": "#8A5A1C",
+   "note": "Owner 2026-12-06 (product pick, as optie_1/optie_3): Loods 5 'Fat Joe' corner sofa, chaise left (library sofa_fat_joe, 3200 x 1700 x 670, ochre/brown tufted velvet, photo data/inspiratie/couch.jpg). Rotation 180: backed run (3200) against W_left, x 10..1010, y 1700..4900, facing the TV wall; the chaise (1700 x 1000, no back rest) at the window end, x 10..1710, y 1700..2700, so the 1.24 m to the window bench is kept. The run reaches y 4900 (was 4300); the 1700 projection moved from the garden end to the window end, so the walk past the garden end is free from x 1010. Replaces the sofa_chaise_l. Previous: Owner 2026-12-04: wall side = chaise longue (open end towards the window), low relaxed back (~700), fabric close to the wall colour. Garden-end back unchanged (y 4300); the chaise stops at y 1700 -> 1.24 m free floor to the window bench (was 0.84). 2026-12-04 owner ('the L side should be not so long, you can't really walk past it'): return shortened 2000 -> 1700 (corner + one seat), so the walk past its free end is ~1.3 m."
+  },
+  {
+   "id": "L_rug",
+   "type": "rug",
+   "x": 1900.0,
+   "y": 3500.0,
+   "rotation": 0,
+   "w": 2000,
+   "d": 1600,
+   "note": "Living rug (2000 x 1600) under the chaise front, moved garden-wards (y 1700-3300) to leave the window zone for the play mat. 2026-12-06: moved to (1900, 3500), in front of the Fat Joe's backed run, clear of its chaise."
+  },
+  {
+   "id": "L_art_1",
+   "type": "wall_art",
+   "x": 20,
+   "y": 3450,
+   "rotation": 90,
+   "w": 1200,
+   "h": 800,
+   "note": "End wall above the chaise: breaks the long wall + wall-coloured sofa; bottom edge ~350 above the 700 back"
+  },
+  {
+   "id": "L_art_2",
+   "type": "wall_art",
+   "x": 20,
+   "y": 2300,
+   "rotation": 90,
+   "w": 500,
+   "h": 650,
+   "color": "#B5654A",
+   "note": "Smaller, offset frame: asymmetric pair so the wall does not read as one block"
+  },
+  {
+   "id": "L_plant",
+   "type": "plant_hanging",
+   "x": 250,
+   "y": 1430,
+   "rotation": 90,
+   "note": "Owner 2026-12-04: hanging plant from the end wall (bracket at ~2.15 m, pot ~250 off the wall) at the window end of the chaise, instead of the tall cabinet: vertical accent that breaks the low sofa / bench line. Bracket needs a plug fixing in the end wall. 2026-12-04: hangs above the play zone - keep the pot above ~1.6 m or move it if the trailing foliage is in reach of the kids."
+  }
+ ]
+}

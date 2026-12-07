@@ -1,0 +1,51 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "3600 x 900 island parallel to the 1985 rear wall (sink + hob, garden side) and a 3000 tall column of five units along the slanted wall.",
+ "requires": ["layout:glass_wall_kitchen_in_extension", "storage:shorter"],
+ "items": [
+  {
+   "id": "K_tall_col",
+   "type": "kitchen_run_tall",
+   "x": -2696.6,
+   "y": 8602.9,
+   "rotation": 99.43,
+   "w": 3000,
+   "features": [
+    {"role": "freezer", "offset": 300},
+    {"role": "fridge", "offset": 1500},
+    {"role": "oven", "offset": 2100},
+    {"role": "oven_compact", "offset": 2100}
+   ],
+   "note": "Sketch 'X X X X' = tall units against X_slant, starting at the (reduced) storage partition and running towards the garden (owner 2026-12-03). Owner 2026-12-04 (sketch pad 'Fill this gap: cabinets should touch the wall'): the column is slid along the slant until its front corner touches the partition face (y 7174), so there is no triangular gap; the street-end side panel is scribed to the 9.4 deg angle on site (the back corner runs ~100 mm into the partition line, hence 'encloses'). Owner 2026-12-04 (all options): large fridge + large freezer each in a tall unit (178 niche), dishwasher, two ovens (60 cm oven + 45 cm compact combi-microwave), induction hob, sink. Appliance logic (2026-12-06): extended from 4 to 5 x 600 (w 3000, street end unchanged, garden end now at y ~10130) to recover larder space lost with the shed run; units street to garden: (1) freezer (offset 300, unchanged: may be furthest away), (2) larder (was the stacked ovens), (3) fridge (offset 1500, unchanged: nearest unit to the sink and next to the kitchen entry through the end-wall opening), (4) 60 oven + 45 compact stacked at eye level (offset 2100, was larder: now directly across the 1232 aisle from the island's west end, which is its landing space, and out of the entry path from the end-wall opening), (5) larder (new).",
+   "encloses": ["X_berging_kitchen_new"]
+  },
+  {
+   "id": "K_island",
+   "type": "kitchen_island",
+   "x": 650.0,
+   "y": 9150.0,
+   "rotation": 180,
+   "w": 3600,
+   "d": 900,
+   "features": [{"role": "hob", "offset": 1300}, {"role": "sink", "offset": 2600}, {"role": "dishwasher", "offset": 3250}],
+   "note": "Parallel to the 1985 rear wall, shifted west to x -1150..2450 (cx 650, w 3600, d 900, y 8700..9600), keeping a 1232 mm aisle to K_tall_col (>= 1200) and 1220 mm working aisle to X_rear_dining. Reordered west-to-east (owner 2026-12-04): dishwasher (x -800) -> sink (x -150) -> 700 mm prep -> hob (x 1150) -> 1000 mm serving counter; brings work triangle from 9.67 m down to 7.79 m (within 7.9 m guidance, fridge-sink 2.61 m). No stools. Appliance logic (2026-12-06): order kept (owner): dishwasher directly next to the sink on the west side, towards the dining bay and the tall column; 700 prep between sink and hob; hob landing 700 / 1000 mm; the hob's cook zone (x 850..1450) is clear of the garden door pair O_dining_doors (x 1830..3300) and the through-route from O_rear_2 passes east of the island, not behind the hob."
+  },
+  {
+   "id": "V_pendant_island",
+   "type": "pendant_light",
+   "x": 650.0,
+   "y": 9150.0,
+   "rotation": 180,
+   "w": 1100,
+   "note": "Linear/paired pendant suspended above the kitchen island (centred at x 650)."
+  },
+  {
+   "id": "H_cook",
+   "type": "person_standing",
+   "x": 1150,
+   "y": 10050,
+   "rotation": 0,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Cooking at the island hob, facing it"
+  }
+ ]
+}

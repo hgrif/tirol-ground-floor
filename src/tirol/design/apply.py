@@ -24,7 +24,7 @@ from tirol.design.kitchen import expand as expand_kitchen
 from tirol.design.library import LibraryItem, get
 from tirol.design.model import ItemSpec, Variant
 from tirol.design.shapes import organic_outline
-from tirol.paths import is_reserved, outputs
+from tirol.paths import is_mix, is_reserved, outputs
 from tirol.plan import ROOT, Plan, room_polygon, wall_solid
 
 VARIANTS_DIR = ROOT / "model/variants"
@@ -87,6 +87,7 @@ class AppliedVariant:
     items: list[PlacedItem]
     removed_walls: list[dict] = field(default_factory=list)
     added_walls: list[dict] = field(default_factory=list)
+    modified_walls: list[dict] = field(default_factory=list)
     removed_openings: list[dict] = field(default_factory=list)
     added_openings: list[dict] = field(default_factory=list)
     modified_openings: list[dict] = field(default_factory=list)
@@ -103,19 +104,33 @@ def variant_path(name_or_path: str | Path) -> Path:
     p = Path(name_or_path)
     if p.suffix == ".json" and p.exists():
         return p
+    if is_mix(p.stem):  # throwaway mix from `tirol mix` (derived/_mix/<name>/recipe.json)
+        return outputs(p.stem).root / "recipe.json"
     return VARIANTS_DIR / f"{p.stem}.json"
 
 
-def load_variant(name_or_path: str | Path) -> Variant:
+def load_recipe(name_or_path: str | Path) -> Variant:
+    """The variant file as written (a recipe keeps its `parts` / `tweaks`); `load_variant` composes it."""
     path = variant_path(name_or_path)
     if not path.exists():
         raise FileNotFoundError(f"variant not found: {path}")
     v = Variant.model_validate_json(path.read_text())
-    if v.name != path.stem:
-        raise ValueError(f"variant name {v.name!r} must equal its file name {path.stem!r}")
-    if is_reserved(v.name):
+    expected = path.parent.name if path.name == "recipe.json" else path.stem
+    if v.name != expected:
+        raise ValueError(f"variant name {v.name!r} must equal its file name {expected!r}")
+    if is_reserved(v.name) and not is_mix(v.name):
         raise ValueError(f"variant name {v.name!r} is reserved (derived/{v.name}/ is not a variant folder)")
     return v
+
+
+def load_variant(name_or_path: str | Path) -> Variant:
+    """The flat variant: a recipe's parts + tweaks composed (`tirol.design.parts`), a monolithic file as is."""
+    from tirol.design.parts import compose
+
+    path = variant_path(name_or_path)
+    recipe = load_recipe(path)
+    root = ROOT if is_mix(recipe.name) else path.resolve().parents[2]
+    return compose(recipe, root=root).variant
 
 
 def list_variants() -> list[str]:
@@ -231,6 +246,16 @@ def apply_variant(variant: Variant, base: Plan | None = None) -> AppliedVariant:
 
     # walls
     av.removed_walls = _take(raw["walls"], variant.walls_remove, "wall")
+    walls_by_id = {w["id"]: w for w in raw["walls"]}
+    for m in variant.walls_modify:
+        if m.id not in walls_by_id:
+            raise KeyError(f"{variant.name}: cannot modify unknown wall {m.id}")
+        w = walls_by_id[m.id]
+        before = copy.deepcopy(w)
+        for k, val in m.model_dump(exclude_none=True, exclude={"id"}).items():
+            w[k] = [list(q) for q in val] if k == "path" else val
+        w["modified_by_variant"] = True
+        av.modified_walls.append({"before": before, "after": w})
     for w in variant.walls_add:
         d = w.model_dump()
         d["path"] = [list(p) for p in d["path"]]

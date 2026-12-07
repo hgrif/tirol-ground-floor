@@ -1,0 +1,43 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Old shed opened to the dining room: X_right and X_dining_kast removed (beam over, engineer), two end pillars (south one 205 thick along x 5200), 150 mm insulated lining from y 11035.",
+ "walls_remove": ["X_right", "X_dining_kast"],
+ "walls_add": [
+  {
+   "id": "W_shed_insul",
+   "name": "Internal insulation lining of the old shed (150 mm: 100 PIR + 32 battens + 18 MDF)",
+   "path": [[4200, 11035], [4200, 11662], [6240, 11662], [6240, 8642], [5405, 8642]],
+   "thickness": 150,
+   "grow": "right",
+   "height": 2120,
+   "type": "partition",
+   "load_bearing": false,
+   "confidence": "design",
+   "source": "Owner 2026-12-04 (sketch pad, all options): insulation across the shed's back wall (y 11657->11507), the east wall (x 6280->6130), the west wall of the rear leg (x 4260->4410, incl. the reveal where X_dining_kast stood) and the south wall (y 8627->8777). Build-up 100 PIR + 32 battens/service void + 18 MDF = 150. 2026-12-06: the rear-leg west lining starts at y 11035; y 10835-11035 is taken by the end pillar W_shed_pillar_w (same faces)."
+  },
+  {
+   "id": "W_shed_pillar_s",
+   "name": "Structural end pillar at the south (house) end of the removed X_right line, carrying the beam along x 5200",
+   "path": [[5200, 8665], [5200, 8792]],
+   "thickness": 205,
+   "grow": "right",
+   "height": 2350,
+   "type": "partition",
+   "load_bearing": true,
+   "confidence": "design",
+   "source": "Owner 2026-12-06: no corner pillar; one pillar at the outer (south) end of the removed X_right wall, x 5200-5405, y 8665 (face of the 1985 rear wall W_rear_orig) to 8792 (flush with the south face of the shed lining W_shed_insul, which starts at x 5405); west face on the house-wall line x 5200, so nothing protrudes into the room. Bears the steel beam along the old X_right line (together with W_rear_orig/W_party). Size and footing -> structural engineer."
+  },
+  {
+   "id": "W_shed_pillar_w",
+   "name": "Structural end pillar at the west end of the removed X_dining_kast line, carrying the beam along y 10835",
+   "path": [[4200, 10835], [4200, 11035]],
+   "thickness": 150,
+   "grow": "right",
+   "height": 2350,
+   "type": "partition",
+   "load_bearing": true,
+   "confidence": "design",
+   "source": "Owner 2026-12-06: no corner pillar; one pillar at the outer (west) end of the removed X_dining_kast wall, x 4200-4350 (inside the 150 rear-leg lining, inner face flush with the lining face x 4350), y 10835-11035 (front flush with the dining face y 10835). Bears the steel beam along the old X_dining_kast line. Size and footing -> structural engineer."
+  }
+ ]
+}

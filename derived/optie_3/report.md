@@ -16,8 +16,8 @@
 
 ## Clearance zones
 
-- **warning**: K_counter (kitchen_counter_through_wall): front clearance (1200 mm) 3% blocked by P_chair `K_counter, P_chair`
 - **warning**: S_shed_cab_rear (kitchen_run_tall): front clearance (900 mm) 13% blocked by P_chair `S_shed_cab_rear, P_chair`
+- **warning**: K_counter (kitchen_counter_through_wall): front clearance (1200 mm) 3% blocked by P_chair `K_counter, P_chair`
 
 ## Walkway widths
 
@@ -54,7 +54,7 @@
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_strip_passage (added) in possibly load-bearing (unknown) wall X_berging_kitchen_o3: lintel / structural engineer `O_strip_passage, X_berging_kitchen_o3`
 - **info**: K_counter (kitchen_counter_through_wall) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_counter (W_party, W_rear_orig, W_shed_pillar_s); K_slats (W_rear_orig); C_strip_w (X_slant); C_strip_e (W_left); S_desk (W_party); L_lounge (X_rear_kitchen); L_bench (W_front, W_left); L_sofa (W_left) `I_wc_fontein, W_front, K_counter, W_party, W_rear_orig, W_shed_pillar_s, K_slats, C_strip_w, X_slant, C_strip_e, W_left, S_desk, L_lounge, X_rear_kitchen, L_bench, L_sofa`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); C_strip_w (X_slant); C_strip_e (W_left); K_counter (W_party, W_rear_orig, W_shed_pillar_s); K_slats (W_rear_orig); L_lounge (X_rear_kitchen); S_desk (W_party); L_bench (W_front, W_left); L_sofa (W_left) `I_wc_fontein, W_front, C_strip_w, X_slant, C_strip_e, W_left, K_counter, W_party, W_rear_orig, W_shed_pillar_s, K_slats, L_lounge, X_rear_kitchen, S_desk, L_bench, L_sofa`
 
 ## Floor build-up / headroom
 

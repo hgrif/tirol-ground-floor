@@ -1,0 +1,65 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Storage partition moved towards the garden (y 7923) behind three wardrobe fronts facing the dining room; door from the house through the end wall (O_end_wall_storage).",
+ "walls_remove": ["X_berging_kitchen"],
+ "walls_add": [
+  {
+   "id": "X_berging_kitchen_o2",
+   "name": "Storage partition, moved towards the garden (cabinet fronts in line with the 1985 rear wall)",
+   "path": [[-2898.0, 7923], [-380, 7923]],
+   "thickness": 117,
+   "grow": "left",
+   "height": 2350,
+   "type": "partition",
+   "load_bearing": "unknown",
+   "source": "variant: owner, 2026-12-03 (sheet comment 7)"
+  }
+ ],
+ "openings_remove": ["O_berging_kitchen"],
+ "openings_add": [
+  {
+   "id": "O_end_wall_storage",
+   "wall": "W_left",
+   "kind": "door",
+   "y_range": [6500, 7400],
+   "height": 2300,
+   "swing": {"into": "left", "hinge": "end"},
+   "leaf": "closed",
+   "note": "NEW opening in the load-bearing concrete end wall from the kitchen side into the storage; standard 900 door (owner, 2026-12-03), leaf opens into the storage, hinges on the partition side; drawn as a closed interior door in 3D (owner, 2026-12-04). Structural engineer."
+  }
+ ],
+ "rooms_modify": [{"id": "R_storage", "zone": "storage", "polygon": [[-1993, 2466], [-380, 2466], [-380, 7923], [-2898.0, 7923]]}],
+ "items": [
+  {
+   "id": "S_cab_1",
+   "type": "wardrobe",
+   "x": -2541.62,
+   "y": 8350.0,
+   "rotation": 180,
+   "w": 952.8,
+   "h": 2350,
+   "note": "Cabinet wall facing the kitchen/dining (3 compartments), fronts in line with the garden face of the 1985 rear wall (owner). Owner 2026-12-04: widened towards the slanted wall X_slant so its front corner touches the wall face (x -3018 at y 8650) with end panel scribed to the 9.4 deg angle on site (back corner runs ~100 mm into the wall line, hence 'encloses'), and raised to full ceiling height h=2350 (custom/scribed ceiling-height joinery under the 2350 mm extension ceiling).",
+   "encloses": ["X_slant"]
+  },
+  {
+   "id": "S_cab_2",
+   "type": "wardrobe",
+   "x": -1644.2,
+   "y": 8350.0,
+   "rotation": 180,
+   "w": 842.1,
+   "h": 2350,
+   "note": "Cabinet wall facing the kitchen/dining (3 compartments), fronts in line with the garden face of the 1985 rear wall (owner). Raised to full ceiling height h=2350 (custom/scribed ceiling-height joinery under the 2350 mm extension ceiling, owner 2026-12-04)."
+  },
+  {
+   "id": "S_cab_3",
+   "type": "wardrobe",
+   "x": -802.1,
+   "y": 8350.0,
+   "rotation": 180,
+   "w": 842.1,
+   "h": 2350,
+   "note": "Cabinet wall facing the kitchen/dining (3 compartments), fronts in line with the garden face of the 1985 rear wall (owner). Raised to full ceiling height h=2350 (custom/scribed ceiling-height joinery under the 2350 mm extension ceiling, owner 2026-12-04)."
+  }
+ ]
+}

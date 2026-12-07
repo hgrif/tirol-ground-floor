@@ -1,0 +1,64 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Fat Joe corner sofa along the front, TV unit against the hall wall, an armchair, desk + chair by the party wall.",
+ "items": [
+  {
+   "id": "L_sofa",
+   "type": "sofa_fat_joe",
+   "x": 860.0,
+   "y": 1610.0,
+   "rotation": 180,
+   "color": "#8A5A1C",
+   "note": "Owner 2026-12-06 (product pick): Loods 5 'Fat Joe' corner sofa, chaise left (library sofa_fat_joe, 3200 x 1700 x 670, ochre/brown tufted velvet, photo data/inspiratie/couch.jpg). Rotation 180: backed run (3200) against W_left, x 10..1010, y 10..3210, facing the TV; the chaise (1700 x 1000, no back rest) under the front window, x 10..1710, y 10..1010 - chaise on the left as seen from the TV ('links'). Replaces the 2550 x 3250 sofa_l; frees ~850 along the front wall to W_wc_living. Previous: Owner 2026-12-04: L-shaped sofa (library sofa_l, legs 950 deep) extended to span the full front street wall between W_left (x 0) and W_wc_living (x 2573). Rotation 180: main run x 10..2560 (10 mm off W_left, 13 mm off W_wc_living), return leg y 10..3260 (10 mm off W_front)."
+  },
+  {
+   "id": "L_tv",
+   "type": "tv_unit",
+   "x": 2810.0,
+   "y": 2060.0,
+   "rotation": 270,
+   "note": "Owner 2026-12-04: TV unit (1800x420) against the closed-up hallway wall W_entree (x 2600..3020, y 1160..2960; 10 mm off W_entree at x 3030 and W_shaft at y 1150). Clears L_sofa and O_living_hall_new."
+  },
+  {
+   "id": "L_armchair",
+   "type": "armchair",
+   "x": 2700,
+   "y": 4500,
+   "rotation": 315,
+   "style_tag": "accent_primary",
+   "note": "Armchair angled towards the sofa as on the sketch."
+  },
+  {
+   "id": "S_desk",
+   "type": "desk",
+   "x": 4840.0,
+   "y": 6300,
+   "rotation": 270,
+   "note": "Desk against the party wall between the stair and the new glass wall (y 5600-7000, living side); chair = S_desk_chair."
+  },
+  {
+   "id": "S_desk_chair",
+   "type": "desk_chair",
+   "x": 4170.0,
+   "y": 6300,
+   "rotation": 90,
+   "note": "Owner 2026-12-04 (sketch pad 'This needs an actual chair'): a real swivel desk chair in the desk's front zone, facing the desk (party wall)."
+  },
+  {
+   "id": "H_living",
+   "type": "person_standing",
+   "x": 2000,
+   "y": 2600,
+   "rotation": 200,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing in the living room"
+  },
+  {
+   "id": "H_child",
+   "type": "person_child",
+   "x": 1300,
+   "y": 3700,
+   "rotation": 180,
+   "note": "Scale figure (for a sense of scale only; ignored by the checks). Child in the living room, facing the garden"
+  }
+ ]
+}
