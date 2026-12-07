@@ -50,9 +50,10 @@ Make the Pascal scene show what the variant contains, so what you edit is what y
 - [ ] Floor slabs per room, so floors show and can be painted; subagent at work.
 - [ ] Garden bearing in `plan.json` → Pascal north and Blender's sun default; subagent at work. Needs the owner to
   confirm the bearing if no drawing states it.
-- [ ] Still missing: dining chairs (part of the table item), pendants and wall art (need a ceiling or wall host), the
-  stair, the wall-mounted TV (renders on a foot). Approach: own GLBs where the catalogue has no fit; a hosted
-  item for pendants and wall art if the schema allows it.
+- [x] Pendants (catalogue ceiling lamp, child of the room's ceiling), wall art (catalogue picture, child of the wall
+  behind it) and the wall-mounted TV (own flat-panel GLB on the wall, no foot): hosted items, 2026-12-07; see
+  [tools/pascal_editor.md](tools/pascal_editor.md#wall-and-ceiling-items).
+- [x] Dining chairs around every dining table and the native Pascal stair (earlier commits, 2026-12-07).
 - [ ] Fix the "wall ends not joined" warnings: our walls are exported as centrelines and snapped, and four ends do
   not meet.
 

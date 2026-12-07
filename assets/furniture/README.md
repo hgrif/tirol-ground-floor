@@ -11,6 +11,8 @@ The HDRI is set in the style's `lighting.hdri`; it is visible to the camera and 
 `sofa_fat_joe.glb`, `armchair_luca.glb` and `dining_table_organic.glb` are **our own** models for the Pascal export
 only (not used by the renders): built from the styled builders in `scripts/blender/furniture.py` with
 `uv run python scripts/build_item_glbs.py` (see `docs/tools/pascal_editor.md`, "Own furniture models").
+`tv_wall.glb` (wall-mounted flat-panel TV, Pascal only) is written without Blender by `uv run python -m tirol.glb`
+(see `docs/tools/pascal_editor.md`, "Wall and ceiling items").
 
 
 By default, `scripts/blender/furniture.py` generates detailed procedural 3D meshes strictly sized to the mm

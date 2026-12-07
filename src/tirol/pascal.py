@@ -19,7 +19,10 @@ plan (``derived/<plan>/pascal/scene.json``), checked against the zod schemas of 
   item's ``features`` (sink, hob, dishwasher, oven, fridge, ...), so modules can be swapped, resized and raised;
 - furniture: catalogue ``item`` nodes (Pascal's own models) scaled to our width / height / depth; items with our own
   model (``OWN_GLBS``, assets/furniture/<key>.glb) reference it as ``artifact://<sha256>`` (uploaded by
-  ``pascal_live.push``); built-in storage without a catalogue match becomes a one-module cabinet run (a parametric box).
+  ``pascal_live.push``); built-in storage without a catalogue match becomes a one-module cabinet run (a parametric box);
+- hosted items: pendants hang from the ceiling of their room (catalogue ``ceiling-lamp``, child of the ``ceiling``),
+  wall art and the wall TV sit on the nearest wall face (catalogue ``picture`` / own flat-panel GLB, ``WALL_GLBS``,
+  child of the ``wall`` segment, wall-local position).
 
 Coordinates: Pascal is metres, y up, floor plane ``[x, z]``; a top view shows +x right and +z *down*. Plan mm
 ``(x, y)`` map to ``[x / 1000, -y / 1000]`` so the plan is not mirrored: street at the bottom, garden at the top, as
@@ -909,6 +912,19 @@ CATALOG = {
     "bathtub": ("Bathtub", "bathroom", [2.34, 0.79, 1.11], [0, 0, 0], None),
     "washing-machine": ("Washing Machine", "bathroom", [0.6, 0.86, 0.53], [0, 0, -0.0114], None),
     "fridge": ("Fridge", "kitchen", [0.7, 1.92, 0.72], [0, 0, -0.0507], None),
+    "ceiling-lamp": ("Ceiling Lamp", "furniture", [0.55, 0.86, 0.55], [0, 0.8545, 0], None),
+    "picture": ("Picture", "furniture", [1.47, 0.82, 0.06], [0, 0.41, 0], None),
+}
+# extra asset fields of hosted catalogue items, as in the catalogue: where they attach (`ceiling`: child of a ceiling,
+# top flush with it; `wall-side`: child of a wall, on one of its faces) and the ceiling lamp's light
+_LAMP_LIGHT = {
+    "controls": [{"kind": "toggle"}, {"kind": "slider", "label": "Intensity", "min": 0, "max": 100, "step": 1,
+                                       "unit": "%", "displayMode": "dial", "default": 100}],
+    "effects": [{"kind": "light", "color": "#ffffff", "intensityRange": [0, 2], "offset": [0, -0.3, 0]}],
+}  # fmt: skip
+CATALOG_EXTRA = {
+    "ceiling-lamp": {"attachTo": "ceiling", "interactive": _LAMP_LIGHT},
+    "picture": {"attachTo": "wall-side"},
 }
 # our library key -> Pascal catalogue id
 ITEM_MAP = {
@@ -920,7 +936,8 @@ ITEM_MAP = {
     "dining_table_organic": "dining-table",
     "dining_table_round": "dining-table", "dining_table_round_d140": "dining-table",
     "dining_chair": "dining-chair",
-    "tv_unit": "tv-stand", "tv_wall": "television",
+    "tv_unit": "tv-stand", "tv_wall": "television",  # wall-hung own model (WALL_GLBS); catalogue TV only as fallback
+    "pendant_light": "ceiling-lamp", "wall_art": "picture",  # hosted: add_ceiling_item / add_wall_item
     "bookcase": "bookshelf", "shelving": "bookshelf", "wardrobe": "closet", "sideboard": "dresser",
     "rug": "rectangular-carpet", "rug_round": "round-carpet",
     "floor_lamp": "floor-lamp", "plant": "indoor-plant", "plant_floor": "indoor-plant",
@@ -948,8 +965,6 @@ HANGING_PLANT_H = 600  # mm: catalogue plant scaled to this height
 CHAIR_RING_MM = 600  # explicit dining_chair items closer than table half-length + this suppress the generated chairs
 # left out, with the reason (listed in the scene's site metadata and in docs/tools/pascal_editor.md)
 SKIPPED = {
-    "pendant_light": "ceiling-hung light: Pascal ceiling items need a ceiling host; not exported yet",
-    "wall_art": "wall-hung art: Pascal wall items need a wall host; not exported yet",
     "slat_screen": "slatted screen on a counter: no Pascal equivalent",
     "bike_parking": "parking place, not an object",
 }
@@ -972,6 +987,7 @@ def _item_node(item_id: str, tirol_id: str, name: str, cat_id: str, centre_mm, r
     }
     if surface is not None:
         asset["surface"] = {"height": surface}
+    asset |= CATALOG_EXTRA.get(cat_id, {})
     scale = [round(w / 1000 / dims[0], 4), round(max(h, 10) / 1000 / dims[1], 4), round(d / 1000 / dims[2], 4)]
     return {
         "id": item_id,
@@ -1119,13 +1135,32 @@ def add_own_item(scene: Scene, it, name: str, rel: str, path: Path) -> str:
     """One item node with our own model: ``asset.src = artifact://<sha256>`` (``source: mine``), dimensions = the
     GLB's bbox, placed at the item's footprint centre with its rotation. The model is built at the library size, so
     the scale is 1 unless the variant resized the item (then stretched by item / library size per axis)."""
+    return scene.add(_own_item_node(scene, it, name, rel, path, OWN_GLBS[it.lib.key]), scene.level_id)
+
+
+def _own_item_node(scene: Scene, it, name: str, rel: str, path: Path, entry: dict) -> dict:
+    """Item node (level frame) with our own model ``rel`` as ``artifact://<sha256>``, registered for upload."""
     info = glb_info(path)
     lib = it.lib
     scale = [round(it.w / lib.w, 4), round(max(it.h, 10) / lib.h, 4), round(it.d / lib.d, 4)]
     scene.artifacts[info["sha256"]] = rel
     footprint = {"w": it.w, "d": it.d, "h": it.h} | ({"leg": min(lib.l_leg, it.w, it.d)} if lib.l_leg else {})
     meta = _meta(it.id, "design", None, tirol_type=lib.key, footprint_mm=footprint, model=rel)
-    node = {
+    asset = {
+        "id": f"tirol-{slug(lib.key)}",
+        "category": entry.get("category", "furniture"),
+        "name": entry["name"],
+        "thumbnail": "",
+        "src": f"artifact://{info['sha256']}",
+        "dimensions": info["dimensions"],
+        "offset": [0, 0, 0],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1],
+        "source": "mine",
+    }
+    if entry.get("attachTo"):
+        asset["attachTo"] = entry["attachTo"]
+    return {
         "id": nid("item", it.id),
         "type": "item",
         "name": _name(it.id, name),
@@ -1133,21 +1168,115 @@ def add_own_item(scene: Scene, it, name: str, rel: str, path: Path) -> str:
         "rotation": [0, yaw(it.spec.rotation), 0],
         "scale": scale,
         "children": [],
-        "asset": {
-            "id": f"tirol-{slug(lib.key)}",
-            "category": "furniture",
-            "name": OWN_GLBS[lib.key]["name"],
-            "thumbnail": "",
-            "src": f"artifact://{info['sha256']}",
-            "dimensions": info["dimensions"],
-            "offset": [0, 0, 0],
-            "rotation": [0, 0, 0],
-            "scale": [1, 1, 1],
-            "source": "mine",
-        },
+        "asset": asset,
         "metadata": meta,
     }
-    return scene.add(node, scene.level_id)
+
+
+# ---------------------------------------------------------------- furniture: hosted on a wall or a ceiling
+
+# library key -> our own wall-hung model (stdlib box GLB from tirol.glb, `uv run python -m tirol.glb`): origin at the
+# bottom centre of its back (= the wall face), front +z. Hung on the nearest wall face by add_wall_item.
+WALL_GLBS = {
+    "tv_wall": {"path": "assets/furniture/tv_wall.glb", "name": "TV, wall-mounted", "category": "appliance",
+                "attachTo": "wall-side"},
+}  # fmt: skip
+WALL_REACH = 300  # mm: a wall item's back must be within this of a wall face, else it is skipped
+WALL_SPAN_SLACK = 1000  # mm: penalty for a wall whose span the item's centre does not project onto (corners)
+
+
+def wall_host(scene: Scene, back_mm, centre_mm) -> tuple[dict, float, bool] | None:
+    """The exported wall segment whose body is nearest to a wall item's back (plan mm), within ``WALL_REACH``.
+    Returns (wall node, along = projection of the item centre in m from the wall start, front side?) or None.
+    Pascal's wall frame: local x from ``start`` to ``end``, local +z = the wall's left in [x, z] = its *front*."""
+    bx, bz = to_pascal(*back_mm)
+    cx, cz = to_pascal(*centre_mm)
+    best, best_key = None, None
+    for n in scene.nodes.values():
+        if n["type"] != "wall":
+            continue
+        (sx, sz), (ex, ez) = n["start"], n["end"]
+        length = math.dist((sx, sz), (ex, ez))
+        if length < 1e-6:
+            continue
+        gap = max(0.0, LineString([(sx, sz), (ex, ez)]).distance(Point(bx, bz)) - n["thickness"] / 2)
+        along = ((cx - sx) * (ex - sx) + (cz - sz) * (ez - sz)) / length
+        key = gap + (0 if 0 <= along <= length else WALL_SPAN_SLACK / 1000)
+        if gap * 1000 <= WALL_REACH and (best_key is None or key < best_key):
+            front = -(ez - sz) * (cx - sx) + (ex - sx) * (cz - sz) >= 0
+            best, best_key = (n, along, front), key
+    return best
+
+
+def own_wall_glb(key: str, root: Path | None = None) -> tuple[str, Path] | None:
+    """(repo-relative path, absolute path) of our own wall-hung model for a library key, or None."""
+    from tirol.plan import ROOT
+
+    entry = WALL_GLBS.get(key)
+    if not entry:
+        return None
+    path = (root or ROOT) / entry["path"]
+    return (entry["path"], path) if path.is_file() else None
+
+
+def hosted_attach(key: str) -> str | None:
+    """How a library item is hosted in Pascal: ``wall-side`` (own wall model or a wall catalogue item), ``ceiling``,
+    or None (stands on the floor)."""
+    if own_wall_glb(key):
+        return WALL_GLBS[key]["attachTo"]
+    return CATALOG_EXTRA.get(ITEM_MAP.get(key, ""), {}).get("attachTo")
+
+
+def add_wall_item(scene: Scene, it, node: dict) -> str | None:
+    """Hang an item node on the nearest wall face (Pascal ``attachTo: wall-side``): parent = the wall segment,
+    ``position`` wall-local [along, bottom = z0, face offset ±thickness / 2], turned to face the room on the side the
+    item centre is on (back face: rotation pi), centre kept on the segment and top under the wall's height (a wide
+    item may overhang the segment end where the wall continues as another segment). None if no wall in reach."""
+    host = wall_host(scene, it.local_to_world(0, it.d / 2), (it.spec.x, it.spec.y))
+    if host is None:
+        return None
+    wall, along, front = host
+    (sx, sz), (ex, ez) = wall["start"], wall["end"]
+    length = math.dist((sx, sz), (ex, ez))
+    h = it.h / 1000
+    along = min(max(along, 0.0), length)  # centre on the segment; it may overhang onto a collinear neighbour
+    bottom = min(max(it.z0 / 1000, 0.0), max(wall["height"] - h, 0.0))
+    t = wall["thickness"] / 2
+    node |= {
+        "position": [round(along, 4) + 0.0, round(bottom, 4) + 0.0, t if front else -t],
+        "rotation": [0, 0 if front else round(math.pi, 6), 0],
+        "side": "front" if front else "back",
+        "wallId": wall["id"],
+        "wallT": round(along / length, 6),
+    }
+    node["metadata"] |= {"host": wall["metadata"].get("tirol_id"), "host_side": node["side"]}
+    return scene.add(node, wall["id"])
+
+
+def ceiling_host(scene: Scene, centre_mm) -> dict | None:
+    """The exported ceiling (one per room) over a plan point; the smallest when rooms overlap."""
+    p = Point(*to_pascal(*centre_mm))
+    hits = [n for n in scene.nodes.values() if n["type"] == "ceiling" and Polygon(n["polygon"]).covers(p)]
+    return min(hits, key=lambda n: Polygon(n["polygon"]).area) if hits else None
+
+
+def add_ceiling_item(scene: Scene, it, name: str) -> str | None:
+    """A ceiling-hung item (pendant) as a catalogue item parented to the ceiling of the room it is in (Pascal
+    ``attachTo: ceiling``): plan position in the ceiling's frame (= level [x, z]), y relative to the ceiling. It hangs
+    with its top on the ceiling and its bottom at the library ``z0`` (cord + shade: the model is stretched to that
+    drop), footprint w x d. None if the point is under no room's ceiling."""
+    ceiling = ceiling_host(scene, (it.spec.x, it.spec.y))
+    if ceiling is None:
+        return None
+    ceiling_mm = ceiling["height"] * 1000
+    drop = max(ceiling_mm - it.z0, it.h)  # z0 above the ceiling: just the shade
+    key = it.lib.key
+    meta = _meta(it.id, "design", None, tirol_type=key, footprint_mm={"w": it.w, "d": it.d, "h": it.h},
+                 host=ceiling["metadata"].get("tirol_id"), drop_mm=round(drop))  # fmt: skip
+    node = _item_node(nid("item", it.id), it.id, name, ITEM_MAP[key], (it.spec.x, it.spec.y), it.spec.rotation,
+                      it.w, drop, it.d, 0, meta)  # fmt: skip
+    node["position"][1] = m(-drop)
+    return scene.add(node, ceiling["id"])
 
 
 def add_catalogue_item(scene: Scene, it, name: str) -> str:
@@ -1180,6 +1309,20 @@ def add_items(scene: Scene, items) -> tuple[list[dict], dict]:
             add_cabinet_run(scene, it, BOX_CABINETS[key], [], name)
         elif key == "plant_hanging":
             add_hanging_plant(scene, it, name)
+        elif (attach := hosted_attach(key)) == "ceiling":
+            if add_ceiling_item(scene, it, name) is None:
+                skipped.append({"id": it.id, "type": key, "reason": "ceiling-hung, but under no room's ceiling"})
+        elif attach == "wall-side":
+            if (own := own_wall_glb(key)) is not None:
+                node = _own_item_node(scene, it, name, *own, WALL_GLBS[key])
+            else:
+                node = _item_node(nid("item", it.id), it.id, name, ITEM_MAP[key], (it.spec.x, it.spec.y),
+                                  it.spec.rotation, it.w, it.h, it.d, it.z0,
+                                  _meta(it.id, "design", None, tirol_type=key,
+                                        footprint_mm={"w": it.w, "d": it.d, "h": it.h}))  # fmt: skip
+            if add_wall_item(scene, it, node) is None:
+                skipped.append({"id": it.id, "type": key,
+                                "reason": f"wall-hung, but no wall face within {WALL_REACH} mm of its back"})  # fmt: skip
         elif (own := own_glb(key)) or key.startswith("dining_table"):
             table = add_own_item(scene, it, name, *own) if own else add_catalogue_item(scene, it, name)
             chairs = add_dining_chairs(scene, it, table, items)
