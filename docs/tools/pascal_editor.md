@@ -164,6 +164,9 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 | `sofa_fat_joe`, `armchair_luca`, `dining_table_organic` | one `item` with our own model (`artifact://<sha256>`) | see [Own furniture models](#own-furniture-models) |
 | `dining_table_*` | the table (catalogue `dining-table` or own model) + one catalogue `dining-chair` per seat, all in one collection | seat positions and yaw come from `src/tirol/design/seating.py` (`dining_chair_slots`), the same helper the Blender builders use (styled and neutral): organic 3 + 3 + 1 + 1 = 8, `_4` 4, `_6` 6 (+2 ends when w >= 2.0), oval 8, round 4 (6 for D140); rotated with the table, facing it. Not generated when the variant has an explicit `dining_chair` item within the table's ring (half length + 0.6 m) |
 | `plant_hanging` | catalogue `indoor-plant` shrunk (0.8 x footprint wide, 0.6 m tall) and lifted: `position` y = `z0 + h - 0.35` m (pot bottom, just under the bracket) | no hanging model in the catalogue; the bracket and trailing strands are not shown (Blender has them) |
+| `pendant_light` | catalogue `ceiling-lamp` (`attachTo: ceiling`, with its light) as a **child of the room's `ceiling`** | see [Wall and ceiling items](#wall-and-ceiling-items): hangs from the ceiling of the (smallest) room its centre is in, top on the ceiling, bottom at the library `z0` (1.82 m) |
+| `wall_art` | catalogue `picture` (`attachTo: wall-side`) as a **child of the wall segment** behind it | on the face towards the room, bottom at `z0`; the variant's `color` is not mapped (Pascal's picture print) |
+| `tv_wall` | our own flat-panel model `assets/furniture/tv_wall.glb` (`attachTo: wall-side`) on the wall segment behind it | no foot (the catalogue `television` stands on one; it is only the fallback when the GLB is missing) |
 | `sofa_l`, `sofa_chaise_l` (L) | two `sofa` items (main run + return leg) in one collection | together they cover the L footprint exactly |
 | built-in storage without a catalogue match (`bench_cabinet`, `coat_cabinet`, `hp_indoor_unit`, …) | one-module `cabinet` run | a parametric box you can resize |
 
@@ -173,6 +176,35 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 - Ids are stable: `<type>_<slug of our id>` (`wall_w-front`, `wall_x-rear-kitchen-s2`, `cabinet_k-island`,
   `cabinet-module_k-island-m3`, `item_l-sofa-main`).
 - `site.metadata.tirol_export` records the plan name, the Pascal version and what was left out.
+
+## Wall and ceiling items
+
+Pascal 1.1.6 hosts an item on a wall or a ceiling through its asset's `attachTo` (`wall`, `wall-side`, `ceiling`;
+`@pascal-app/core` `schema/nodes/item.js`) and the node's **parent**: the item is a child of the wall or ceiling node
+and its `position` is in that host's frame (the same frames the core's `place_items` writes,
+`agent-operations/place-items.js`). The catalogue has `ceiling-lamp` (pendant, with a light effect), `recessed-light`,
+`picture`, `round-mirror`, `shelf` …; its only TV (`television`) stands on a foot.
+
+- **Ceiling** (`pendant_light`, `add_ceiling_item`): parent = `ceiling_<room>` of the room whose polygon holds the
+  item centre (the smallest when rooms overlap); `position` = [plan x, y, plan z] with x / z in level metres and y
+  relative to the ceiling plane. It hangs with its top on the ceiling, its bottom at the library `z0`, so the
+  catalogue lamp (0.55 × 0.86 × 0.55, cord + shade) is scaled to w × (ceiling − z0) × d: 0.53 m drop under the
+  2.35 m extension ceiling, 0.63 m under 2.45 m; `position` y = −drop. `metadata.host` = the room id,
+  `drop_mm` = the drop. A pendant under no room is skipped.
+- **Wall** (`wall_art`, `tv_wall`, `add_wall_item`): the host is the exported wall segment whose body is nearest to
+  the item's back centre (`WALL_REACH` 0.3 m; a wall the item centre does not project onto loses to one it does).
+  `position` = wall-local [along = projection of the item centre from the segment `start`, bottom = `z0`, face =
+  ±thickness / 2], plus `wallId`, `wallT` = along / length and `side`: the wall's local +z (its left from `start` to
+  `end`) is its `front`; an item on the other face gets `side: back` and rotation π, so it always faces the room it
+  stands in. The centre stays on the segment; a wide item may overhang the segment end where the wall continues
+  (the optie_3 TV spans `G_hall_s0` and the collinear `W_entree_solid`). `metadata.host` = the wall id,
+  `host_side` = the face. No wall within reach: skipped.
+- **TV** (`tv_wall`): our own model, because the catalogue TV has a foot and a wall-side catalogue item would keep
+  it. `src/tirol/glb.py` writes it with the standard library (no Blender): a charcoal body w × h × (d − 4 mm) and a
+  glossy black screen inset 8 mm on its front, origin at the bottom centre of the **back** (= the wall face), front
+  +z, at the library size 1.45 × 0.83 × 0.06 m. `uv run python -m tirol.glb` rewrites it; the file is committed and
+  a test checks it matches the generator. It is uploaded on `--open` like the other own models (`WALL_GLBS` in
+  `pascal.py`; listed in `tirol_export.artifacts`).
 
 ## Stair
 
@@ -224,8 +256,11 @@ values the styled Blender renders use; `site.metadata.tirol_export.style` record
 
 ## Known gaps (spike)
 
-- Not exported: the WC ceiling box (fixture `F_wc_ceiling_koof`), pendant lights and wall art (need a ceiling / wall host),
-  the slatted screen, bike parking, scale figures. They are listed in `site.metadata.tirol_export.skipped`.
+- Not exported: the WC ceiling box (fixture `F_wc_ceiling_koof`), the slatted screen, bike parking, scale figures.
+  They are listed in `site.metadata.tirol_export.skipped`. (Pendants, wall art and the wall TV are exported since
+  2026-12-07: [Wall and ceiling items](#wall-and-ceiling-items).)
+- A pendant over a long island is the round catalogue lamp stretched to the island pendant's width (no linear
+  pendant in the catalogue); the wall art shows Pascal's own picture, not our colour.
 - Door swing / hinge side is not mapped (Pascal defaults); our swing is in `metadata.swing`.
 - Catalogue models are scaled non-uniformly to our sizes, so arms / legs stretch; a round table is a scaled
   rectangular table; a catalogue L-sofa is two straight sofas (our own models avoid this for the picked products).
@@ -238,6 +273,11 @@ values the styled Blender renders use; `site.metadata.tirol_export.style` record
   with `--open`: the stored scene has its 10 slabs and `northRotation` 4.9218 (282°); floors render inside the rooms.
 - 2026-12-07: wall ends closed (`_close_loose_ends`) and pillars as columns. Pushed `current` (no "wall end isn't
   joined" warning) and `optie_1` (one warning: the hall stair stub's end against the stair, by design).
+- 2026-12-07: hosted items (pendants on ceilings, wall art and the wall TV on walls). `optie_1`–`optie_3` pass
+  `validate_scene.mjs` with no warnings; `optie_2` pushed to a scratch project (`tirol-zz-hosted-check`, so the
+  `tirol-optie-2` project was left alone): both pictures hang on the living-room side of `W_left` above the sofa, the
+  TV hangs flat on the living-room face of the entrance wall (no foot), the island pendant hangs from the kitchen
+  ceiling; no console errors.
 
 ## Import back (planned, step 2)
 
