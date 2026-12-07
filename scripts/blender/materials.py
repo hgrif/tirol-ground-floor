@@ -234,6 +234,36 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
         nt.links.new(mapping.outputs["Vector"], pile.inputs["Vector"])
         _add_bump(nt, bsdf, pile.outputs["Fac"], max(bump_s, 0.08), 0.002)
 
+    elif pattern == "chenille":
+        # Chenille: soft, matte, lightly sheened pile; mottled light/dark patches where the pile lies differently
+        # (photo data/inspiratie/fauteuil-shed.webp) and a fine slubby weft running horizontally
+        bsdf.inputs["Specular IOR Level"].default_value = 0.15
+        bsdf.inputs["Sheen Weight"].default_value = 0.55
+        bsdf.inputs["Sheen Roughness"].default_value = 0.5
+        bsdf.inputs["Sheen Tint"].default_value = (*(min(1.0, c * 1.35 + 0.04) for c in c1), 1.0)
+        mottle = nt.nodes.new("ShaderNodeTexNoise")
+        mottle.inputs["Scale"].default_value = 9.0 * scale
+        mottle.inputs["Detail"].default_value = 4.0
+        mottle.inputs["Roughness"].default_value = 0.6
+        mottle.inputs["Distortion"].default_value = 0.8
+        nt.links.new(mapping.outputs["Vector"], mottle.inputs["Vector"])
+        _, col_out = _mix_rgba(nt, mottle.outputs["Fac"], c2, tuple(min(1.0, c * 1.10) for c in c1))
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["To Min"].default_value = min(1.0, rough + 0.04)
+        mr.inputs["To Max"].default_value = max(0.05, rough - 0.06)
+        nt.links.new(mottle.outputs["Fac"], mr.inputs["Value"])
+        nt.links.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
+        weft = nt.nodes.new("ShaderNodeTexWave")  # yarn rows ~4 mm apart, wobbly (slub) via distortion
+        weft.wave_type = "BANDS"
+        weft.bands_direction = "Z"
+        weft.inputs["Scale"].default_value = 160.0 * scale
+        weft.inputs["Distortion"].default_value = 6.0
+        weft.inputs["Detail"].default_value = 2.0
+        weft.inputs["Detail Scale"].default_value = 3.0
+        nt.links.new(mapping.outputs["Vector"], weft.inputs["Vector"])
+        _add_bump(nt, bsdf, weft.outputs["Fac"], max(bump_s, 0.12), 0.002)
+
     elif pattern == "brushed_metal":
         mapping.inputs["Scale"].default_value = (1.0, 25.0, 1.0)
         noise = nt.nodes.new("ShaderNodeTexNoise")
