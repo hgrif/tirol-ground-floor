@@ -418,102 +418,6 @@
    "status": "existing"
   },
   {
-   "id": "X_berging_kitchen_new",
-   "polygon": [
-    [
-     -380.0,
-     7057.0
-    ],
-    [
-     -2754.4,
-     7057.0
-    ],
-    [
-     -2754.4,
-     7174.0
-    ],
-    [
-     -380.0,
-     7174.0
-    ]
-   ],
-   "height": 2350.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
-   "id": "G_living",
-   "polygon": [
-    [
-     0.0,
-     7174.0
-    ],
-    [
-     5200.0,
-     7174.0
-    ],
-    [
-     5200.0,
-     7074.0
-    ],
-    [
-     0.0,
-     7074.0
-    ]
-   ],
-   "height": 2450.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
-   "id": "W_wc_koof",
-   "polygon": [
-    [
-     2643.0,
-     0.0
-    ],
-    [
-     2643.0,
-     940.0
-    ],
-    [
-     2793.0,
-     940.0
-    ],
-    [
-     2793.0,
-     0.0
-    ]
-   ],
-   "height": 1200.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
-   "id": "X_hall_stair_stub",
-   "polygon": [
-    [
-     4200.0,
-     2825.0
-    ],
-    [
-     4280.0,
-     2825.0
-    ],
-    [
-     4280.0,
-     2755.0
-    ],
-    [
-     4200.0,
-     2755.0
-    ]
-   ],
-   "height": 2450.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
    "id": "W_shed_insul",
    "polygon": [
     [
@@ -606,6 +510,102 @@
     ]
    ],
    "height": 2350.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "W_wc_koof",
+   "polygon": [
+    [
+     2643.0,
+     0.0
+    ],
+    [
+     2643.0,
+     940.0
+    ],
+    [
+     2793.0,
+     940.0
+    ],
+    [
+     2793.0,
+     0.0
+    ]
+   ],
+   "height": 1200.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "X_hall_stair_stub",
+   "polygon": [
+    [
+     4200.0,
+     2825.0
+    ],
+    [
+     4280.0,
+     2825.0
+    ],
+    [
+     4280.0,
+     2755.0
+    ],
+    [
+     4200.0,
+     2755.0
+    ]
+   ],
+   "height": 2450.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "X_berging_kitchen_new",
+   "polygon": [
+    [
+     -380.0,
+     7057.0
+    ],
+    [
+     -2754.4,
+     7057.0
+    ],
+    [
+     -2754.4,
+     7174.0
+    ],
+    [
+     -380.0,
+     7174.0
+    ]
+   ],
+   "height": 2350.0,
+   "type": "partition",
+   "status": "added"
+  },
+  {
+   "id": "G_living",
+   "polygon": [
+    [
+     0.0,
+     7174.0
+    ],
+    [
+     5200.0,
+     7174.0
+    ],
+    [
+     5200.0,
+     7074.0
+    ],
+    [
+     0.0,
+     7074.0
+    ]
+   ],
+   "height": 2450.0,
    "type": "partition",
    "status": "added"
   }
@@ -1094,6 +1094,24 @@
    "leaf": "closed"
   },
   {
+   "id": "O_living_hall_new",
+   "kind": "door",
+   "center": [
+    3650.0,
+    2790.0
+   ],
+   "length": 880.0,
+   "depth": 110,
+   "angle_rad": 0.0,
+   "z0": 0,
+   "z1": 2300.0,
+   "swing": {
+    "into": "right",
+    "hinge": "end"
+   },
+   "leaf": "glass"
+  },
+  {
    "id": "O_berging_kitchen_new",
    "kind": "door",
    "center": [
@@ -1167,24 +1185,6 @@
    "angle_rad": 1.5708,
    "z0": 0,
    "z1": 2300.0
-  },
-  {
-   "id": "O_living_hall_new",
-   "kind": "door",
-   "center": [
-    3650.0,
-    2790.0
-   ],
-   "length": 880.0,
-   "depth": 110,
-   "angle_rad": 0.0,
-   "z0": 0,
-   "z1": 2300.0,
-   "swing": {
-    "into": "right",
-    "hinge": "end"
-   },
-   "leaf": "glass"
   }
  ],
  "fixtures": [
@@ -2379,6 +2379,113 @@
    "feature_offsets": []
   },
   {
+   "id": "P_chair_s",
+   "type": "armchair_luca",
+   "name": "Luca lounge chair (nook)",
+   "category": "living",
+   "polygon": [
+    [
+     5020.0,
+     8865.0
+    ],
+    [
+     6090.0,
+     8865.0
+    ],
+    [
+     6090.0,
+     9785.0
+    ],
+    [
+     5020.0,
+     9785.0
+    ]
+   ],
+   "center": [
+    5555.0,
+    9325.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 920,
+   "d": 1070,
+   "z0": 0,
+   "h": 740,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#E6B08C"
+  },
+  {
+   "id": "P_chair_n",
+   "type": "armchair_luca",
+   "name": "Luca lounge chair (nook)",
+   "category": "living",
+   "polygon": [
+    [
+     5020.0,
+     9785.0
+    ],
+    [
+     6090.0,
+     9785.0
+    ],
+    [
+     6090.0,
+     10705.0
+    ],
+    [
+     5020.0,
+     10705.0
+    ]
+   ],
+   "center": [
+    5555.0,
+    10245.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 920,
+   "d": 1070,
+   "z0": 0,
+   "h": 740,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#E6B08C"
+  },
+  {
+   "id": "P_floor_lamp",
+   "type": "floor_lamp",
+   "name": "Floor lamp",
+   "category": "living",
+   "polygon": [
+    [
+     5650.0,
+     10820.0
+    ],
+    [
+     6050.0,
+     10820.0
+    ],
+    [
+     6050.0,
+     11220.0
+    ],
+    [
+     5650.0,
+     11220.0
+    ]
+   ],
+   "center": [
+    5850.0,
+    11020.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 400,
+   "d": 400,
+   "z0": 0,
+   "h": 1650,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
    "id": "I_wc_toilet_new",
    "type": "toilet_bowl_wall_hung",
    "name": "Toilet bowl, wall-hung (on a koof / Duofix frame)",
@@ -2626,6 +2733,76 @@
     ],
     "back": []
    }
+  },
+  {
+   "id": "V_pendant_island",
+   "type": "pendant_light",
+   "name": "Pendant light (ceiling-hung)",
+   "category": "living",
+   "polygon": [
+    [
+     100.0,
+     9375.0
+    ],
+    [
+     100.0,
+     8925.0
+    ],
+    [
+     1200.0,
+     8925.0
+    ],
+    [
+     1200.0,
+     9375.0
+    ]
+   ],
+   "center": [
+    650.0,
+    9150.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 1100.0,
+   "d": 450,
+   "z0": 1820,
+   "h": 240,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "H_cook",
+   "type": "person_standing",
+   "name": "Person, standing (scale figure, 1.75 m)",
+   "category": "people",
+   "polygon": [
+    [
+     1400.0,
+     9900.0
+    ],
+    [
+     1400.0,
+     10200.0
+    ],
+    [
+     900.0,
+     10200.0
+    ],
+    [
+     900.0,
+     9900.0
+    ]
+   ],
+   "center": [
+    1150.0,
+    10050.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 500,
+   "d": 300,
+   "z0": 0,
+   "h": 1750,
+   "features": {},
+   "feature_offsets": []
   },
   {
    "id": "D_table",
@@ -2935,6 +3112,77 @@
    "feature_offsets": []
   },
   {
+   "id": "V_pendant_dining",
+   "type": "pendant_light",
+   "name": "Pendant light (ceiling-hung)",
+   "category": "living",
+   "polygon": [
+    [
+     -2005.0,
+     12675.0
+    ],
+    [
+     -2455.0,
+     12675.0
+    ],
+    [
+     -2455.0,
+     12125.0
+    ],
+    [
+     -2005.0,
+     12125.0
+    ]
+   ],
+   "center": [
+    -2230.0,
+    12400.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 550.0,
+   "d": 450,
+   "z0": 1820,
+   "h": 240,
+   "features": {},
+   "feature_offsets": [],
+   "style_tag": "accent_primary"
+  },
+  {
+   "id": "H_dining",
+   "type": "person_standing",
+   "name": "Person, standing (scale figure, 1.75 m)",
+   "category": "people",
+   "polygon": [
+    [
+     -1100.0,
+     11750.0
+    ],
+    [
+     -800.0,
+     11750.0
+    ],
+    [
+     -800.0,
+     12250.0
+    ],
+    [
+     -1100.0,
+     12250.0
+    ]
+   ],
+   "center": [
+    -950.0,
+    12000.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 500,
+   "d": 300,
+   "z0": 0,
+   "h": 1750,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
    "id": "L_sofa",
    "type": "sofa_fat_joe",
    "name": "Corner sofa Fat Joe, chaise left (tufted velvet)",
@@ -3121,112 +3369,6 @@
    "feature_offsets": []
   },
   {
-   "id": "V_pendant_dining",
-   "type": "pendant_light",
-   "name": "Pendant light (ceiling-hung)",
-   "category": "living",
-   "polygon": [
-    [
-     -2005.0,
-     12675.0
-    ],
-    [
-     -2455.0,
-     12675.0
-    ],
-    [
-     -2455.0,
-     12125.0
-    ],
-    [
-     -2005.0,
-     12125.0
-    ]
-   ],
-   "center": [
-    -2230.0,
-    12400.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 550.0,
-   "d": 450,
-   "z0": 1820,
-   "h": 240,
-   "features": {},
-   "feature_offsets": [],
-   "style_tag": "accent_primary"
-  },
-  {
-   "id": "V_pendant_island",
-   "type": "pendant_light",
-   "name": "Pendant light (ceiling-hung)",
-   "category": "living",
-   "polygon": [
-    [
-     100.0,
-     9375.0
-    ],
-    [
-     100.0,
-     8925.0
-    ],
-    [
-     1200.0,
-     8925.0
-    ],
-    [
-     1200.0,
-     9375.0
-    ]
-   ],
-   "center": [
-    650.0,
-    9150.0
-   ],
-   "rotation_deg": 180.0,
-   "w": 1100.0,
-   "d": 450,
-   "z0": 1820,
-   "h": 240,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "H_cook",
-   "type": "person_standing",
-   "name": "Person, standing (scale figure, 1.75 m)",
-   "category": "people",
-   "polygon": [
-    [
-     1400.0,
-     9900.0
-    ],
-    [
-     1400.0,
-     10200.0
-    ],
-    [
-     900.0,
-     10200.0
-    ],
-    [
-     900.0,
-     9900.0
-    ]
-   ],
-   "center": [
-    1150.0,
-    10050.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 500,
-   "d": 300,
-   "z0": 0,
-   "h": 1750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
    "id": "H_living",
    "type": "person_standing",
    "name": "Person, standing (scale figure, 1.75 m)",
@@ -3293,148 +3435,6 @@
    "d": 220,
    "z0": 0,
    "h": 1200,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "H_dining",
-   "type": "person_standing",
-   "name": "Person, standing (scale figure, 1.75 m)",
-   "category": "people",
-   "polygon": [
-    [
-     -1100.0,
-     11750.0
-    ],
-    [
-     -800.0,
-     11750.0
-    ],
-    [
-     -800.0,
-     12250.0
-    ],
-    [
-     -1100.0,
-     12250.0
-    ]
-   ],
-   "center": [
-    -950.0,
-    12000.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 500,
-   "d": 300,
-   "z0": 0,
-   "h": 1750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "P_chair_s",
-   "type": "armchair_luca",
-   "name": "Luca lounge chair (nook)",
-   "category": "living",
-   "polygon": [
-    [
-     5020.0,
-     8865.0
-    ],
-    [
-     6090.0,
-     8865.0
-    ],
-    [
-     6090.0,
-     9785.0
-    ],
-    [
-     5020.0,
-     9785.0
-    ]
-   ],
-   "center": [
-    5555.0,
-    9325.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 920,
-   "d": 1070,
-   "z0": 0,
-   "h": 740,
-   "features": {},
-   "feature_offsets": [],
-   "color": "#E6B08C"
-  },
-  {
-   "id": "P_chair_n",
-   "type": "armchair_luca",
-   "name": "Luca lounge chair (nook)",
-   "category": "living",
-   "polygon": [
-    [
-     5020.0,
-     9785.0
-    ],
-    [
-     6090.0,
-     9785.0
-    ],
-    [
-     6090.0,
-     10705.0
-    ],
-    [
-     5020.0,
-     10705.0
-    ]
-   ],
-   "center": [
-    5555.0,
-    10245.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 920,
-   "d": 1070,
-   "z0": 0,
-   "h": 740,
-   "features": {},
-   "feature_offsets": [],
-   "color": "#E6B08C"
-  },
-  {
-   "id": "P_floor_lamp",
-   "type": "floor_lamp",
-   "name": "Floor lamp",
-   "category": "living",
-   "polygon": [
-    [
-     5650.0,
-     10820.0
-    ],
-    [
-     6050.0,
-     10820.0
-    ],
-    [
-     6050.0,
-     11220.0
-    ],
-    [
-     5650.0,
-     11220.0
-    ]
-   ],
-   "center": [
-    5850.0,
-    11020.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 400,
-   "d": 400,
-   "z0": 0,
-   "h": 1650,
    "features": {},
    "feature_offsets": []
   }

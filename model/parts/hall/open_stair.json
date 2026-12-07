@@ -1,0 +1,32 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Original hall kept (W_entree), hall door moved towards the garden (O_living_hall_new), stair enclosure W_stair removed so the stair is open to the living room.",
+ "walls_remove": ["W_stair"],
+ "walls_add": [
+  {
+   "id": "X_hall_stair_stub",
+   "name": "Hall wall closing piece between W_entree's end and the stair stringer",
+   "path": [[4200, 2825], [4280, 2825]],
+   "thickness": 70,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "source": "variant: owner 2026-12-04 (sketch pad 'gap between the stairs and the hallway'). In the base plan W_stair (x 4200-4270) closes this corner; with W_stair removed, W_entree (ends x 4200) and the stair (F_stair from x 4280) left an 80 mm slot from the hall into the living room. Gypsum block, 70 as W_entree."
+  }
+ ],
+ "openings_remove": ["O_living_hall"],
+ "openings_add": [
+  {
+   "id": "O_living_hall_new",
+   "wall": "W_entree",
+   "kind": "door",
+   "x_range": [3210, 4090],
+   "height": 2300,
+   "swing": {"into": "right", "hinge": "end"},
+   "leaf": "glass",
+   "note": "Glass door between the hall and living room (owner 2026-12-04), moved to the hall's garden-side wall (W_entree segment y 2755-2825), widened to a standard 880 mm frame centred in x 3100..4200 (swing into the hall)."
+  }
+ ],
+ "rooms_modify": [{"id": "R_stair", "name_en": "Stair (open side, under-stair cupboard removed)"}]
+}

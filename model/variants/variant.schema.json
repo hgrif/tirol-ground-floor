@@ -97,6 +97,102 @@
    "title": "CameraSpec",
    "type": "object"
   },
+  "Delta": {
+   "additionalProperties": false,
+   "description": "The change lists shared by a variant, a part (`model/parts/<slot>/<part>.json`) and a recipe's `tweaks`.",
+   "properties": {
+    "walls_remove": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Walls Remove",
+     "type": "array"
+    },
+    "walls_modify": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/WallModify"
+     },
+     "title": "Walls Modify",
+     "type": "array"
+    },
+    "walls_add": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/WallSpec"
+     },
+     "title": "Walls Add",
+     "type": "array"
+    },
+    "openings_remove": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Openings Remove",
+     "type": "array"
+    },
+    "openings_add": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/OpeningSpec"
+     },
+     "title": "Openings Add",
+     "type": "array"
+    },
+    "openings_modify": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/OpeningModify"
+     },
+     "title": "Openings Modify",
+     "type": "array"
+    },
+    "rooms_remove": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Rooms Remove",
+     "type": "array"
+    },
+    "rooms_add": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/RoomSpec"
+     },
+     "title": "Rooms Add",
+     "type": "array"
+    },
+    "rooms_modify": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/RoomModify"
+     },
+     "title": "Rooms Modify",
+     "type": "array"
+    },
+    "items_remove": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Items Remove",
+     "type": "array"
+    },
+    "items": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/ItemSpec"
+     },
+     "title": "Items",
+     "type": "array"
+    }
+   },
+   "title": "Delta",
+   "type": "object"
+  },
   "Feature": {
    "additionalProperties": false,
    "description": "A point of use inside a resizable item (sink/hob/fridge in a kitchen run or island), measured as the\noffset (mm) of its centre from the item's local left end (local -x edge). ``depth`` (mm, default 0) moves it\nfrom the item's centre line towards its front, e.g. a hob on the 600 deep cook side of a 1200 deep island = 300.",
@@ -817,6 +913,111 @@
    "title": "Swing",
    "type": "object"
   },
+  "WallModify": {
+   "additionalProperties": false,
+   "description": "Change fields of an existing base-plan wall (by id), e.g. move it (`tirol op move-wall`). Only the given\nfields change.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Name"
+    },
+    "path": {
+     "anyOf": [
+      {
+       "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "minItems": 2,
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Path"
+    },
+    "thickness": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Thickness"
+    },
+    "grow": {
+     "anyOf": [
+      {
+       "enum": [
+        "left",
+        "right"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Grow"
+    },
+    "height": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Height"
+    },
+    "note": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Note"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "title": "WallModify",
+   "type": "object"
+  },
   "WallSpec": {
    "additionalProperties": false,
    "description": "A new wall, same shape as a plan.json wall: face path + thickness grown to one side.",
@@ -904,80 +1105,22 @@
   }
  },
  "additionalProperties": false,
+ "description": "A design option. Either monolithic (its own change lists) or a **recipe**: `parts` picks one part per slot\nand `tweaks` is a normal delta applied last. `load_variant` composes a recipe into the flat form.",
  "properties": {
-  "$schema": {
-   "anyOf": [
-    {
-     "type": "string"
-    },
-    {
-     "type": "null"
-    }
-   ],
-   "default": null,
-   "title": "$Schema"
-  },
-  "name": {
-   "title": "Name",
-   "type": "string"
-  },
-  "title": {
-   "title": "Title",
-   "type": "string"
-  },
-  "status": {
-   "enum": [
-    "example",
-    "owner_sketch",
-    "draft"
-   ],
-   "title": "Status",
-   "type": "string"
-  },
-  "description": {
-   "default": "",
-   "title": "Description",
-   "type": "string"
-  },
-  "base": {
-   "default": "model/plan.json",
-   "title": "Base",
-   "type": "string"
-  },
-  "source_sketch": {
-   "anyOf": [
-    {
-     "type": "string"
-    },
-    {
-     "type": "null"
-    }
-   ],
-   "default": null,
-   "title": "Source Sketch"
-  },
-  "assumptions": {
-   "default": [],
-   "items": {
-    "type": "string"
-   },
-   "title": "Assumptions",
-   "type": "array"
-  },
-  "structural_notes": {
-   "default": [],
-   "items": {
-    "type": "string"
-   },
-   "title": "Structural Notes",
-   "type": "array"
-  },
   "walls_remove": {
    "default": [],
    "items": {
     "type": "string"
    },
    "title": "Walls Remove",
+   "type": "array"
+  },
+  "walls_modify": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/WallModify"
+   },
+   "title": "Walls Modify",
    "type": "array"
   },
   "walls_add": {
@@ -1051,6 +1194,92 @@
    },
    "title": "Items",
    "type": "array"
+  },
+  "$schema": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "$Schema"
+  },
+  "name": {
+   "title": "Name",
+   "type": "string"
+  },
+  "title": {
+   "title": "Title",
+   "type": "string"
+  },
+  "status": {
+   "enum": [
+    "example",
+    "owner_sketch",
+    "draft"
+   ],
+   "title": "Status",
+   "type": "string"
+  },
+  "description": {
+   "default": "",
+   "title": "Description",
+   "type": "string"
+  },
+  "base": {
+   "default": "model/plan.json",
+   "title": "Base",
+   "type": "string"
+  },
+  "source_sketch": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Source Sketch"
+  },
+  "assumptions": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Assumptions",
+   "type": "array"
+  },
+  "structural_notes": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Structural Notes",
+   "type": "array"
+  },
+  "parts": {
+   "additionalProperties": {
+    "type": "string"
+   },
+   "default": {},
+   "title": "Parts",
+   "type": "object"
+  },
+  "tweaks": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Delta"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
   },
   "floor_buildup": {
    "$ref": "#/$defs/FloorBuildup",

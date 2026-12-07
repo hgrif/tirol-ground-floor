@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
 Zone = Literal[
     "living",
@@ -61,6 +61,19 @@ class WallSpec(_Strict):
     load_bearing: bool | str = False
     confidence: str = "design"
     source: str = "variant"
+
+
+class WallModify(_Strict):
+    """Change fields of an existing base-plan wall (by id), e.g. move it (`tirol op move-wall`). Only the given
+    fields change."""
+
+    id: str
+    name: str | None = None
+    path: list[Point] | None = Field(default=None, min_length=2)
+    thickness: float | None = None
+    grow: Literal["left", "right"] | None = None
+    height: float | None = None
+    note: str | None = None
 
 
 class Swing(_Strict):
@@ -201,18 +214,11 @@ class CameraSpec(_Strict):
     orientation: Literal["landscape", "portrait"] | None = None
 
 
-class Variant(_Strict):
-    schema_ref: str | None = Field(default=None, alias="$schema")  # editor hint, e.g. "variant.schema.json"
-    name: str
-    title: str
-    status: VariantStatus
-    description: str = ""
-    base: str = "model/plan.json"
-    source_sketch: str | None = None  # e.g. data/schetsen/2027-01-sketch-1.jpg
-    assumptions: list[str] = []
-    structural_notes: list[str] = []
+class Delta(_Strict):
+    """The change lists shared by a variant, a part (`model/parts/<slot>/<part>.json`) and a recipe's `tweaks`."""
 
     walls_remove: list[str] = []
+    walls_modify: list[WallModify] = []
     walls_add: list[WallSpec] = []
     openings_remove: list[str] = []
     openings_add: list[OpeningSpec] = []
@@ -222,16 +228,58 @@ class Variant(_Strict):
     rooms_modify: list[RoomModify] = []
     items_remove: list[str] = []  # ids of base-plan items (plan.json "items", e.g. the existing WC) to drop
     items: list[ItemSpec] = []
+
+    def is_empty(self) -> bool:
+        return not any(getattr(self, k) for k in DELTA_FIELDS)
+
+
+class Part(Delta):
+    """One choice for one slot (docs/pascal_plan.md §2b). Same change lists as a variant, plus how it combines."""
+
+    schema_ref: str | None = Field(default=None, alias="$schema")
+    description: str = ""  # one or two lines: what this choice is (history goes to git, not here)
+    requires: list[str] = []  # "slot:part" that must be in the same recipe (the only way to refer to its ids)
+    conflicts: list[str] = []  # "slot:part" known not to work with this part
+    structural_notes: list[str] = []
+
+
+class Variant(Delta):
+    """A design option. Either monolithic (its own change lists) or a **recipe**: `parts` picks one part per slot
+    and `tweaks` is a normal delta applied last. `load_variant` composes a recipe into the flat form."""
+
+    schema_ref: str | None = Field(default=None, alias="$schema")  # editor hint, e.g. "variant.schema.json"
+    name: str
+    title: str
+    status: VariantStatus
+    description: str = ""
+    base: str = "model/plan.json"
+    source_sketch: str | None = None  # e.g. data/schetsen/2027-01-sketch-1.jpg
+    assumptions: list[str] = []
+    structural_notes: list[str] = []
+    parts: dict[str, str] = {}  # slot -> part name (model/parts/<slot>/<part>.json)
+    tweaks: Delta | None = None
+    # set by `parts.compose`: (kind, id) -> "slot/part" | "tweaks" that owns the node (not serialised)
+    _part_owner: dict[tuple[str, str], str] = PrivateAttr(default_factory=dict)
+
     floor_buildup: FloorBuildup = FloorBuildup()
     camera: CameraSpec | None = None
     cameras: dict[str, CameraSpec] = {}  # optional named eye-level cameras for multi-view Blender renders
 
     @model_validator(mode="after")
     def _status_label(self) -> Variant:
+        if self.parts and not self.is_empty():
+            raise ValueError("a recipe (with `parts`) keeps its own changes in `tweaks`, not in the top-level lists")
         if self.status == "example" and "example" not in self.title.lower():
             raise ValueError("example variants must say 'EXAMPLE' in their title (they are not the owner's design)")
         return self
 
 
+DELTA_FIELDS: tuple[str, ...] = tuple(Delta.model_fields)
+
+
 def json_schema() -> dict:
     return Variant.model_json_schema()
+
+
+def part_json_schema() -> dict:
+    return Part.model_json_schema()
