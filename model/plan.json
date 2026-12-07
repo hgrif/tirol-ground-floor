@@ -383,6 +383,12 @@
   "ridge": 9410,
   "source": "original_drawing (page 15, longitudinal section type B: peil 0, +270, +540, +805, +941 cm)"
  },
+ "site": {
+  "garden_azimuth_deg": 78,
+  "confidence": "original_drawing",
+  "source": "original_drawing (page 7, site plan 'Complex II sch. 1:1000' with north arrow, data/converted/originele_bouw_documenten/20260901_083728.jpg): block D runs N-S with the street on the west and the gardens to the east; the house axis (front -> garden) is ~12-13 deg left of image-east and the N arrow ~1 deg off image-up, so +y bears ~78 deg (ENE), +/-3 deg (photographed page). Cross-check: Energielabel p3/p5 (data/converted/context/Energielabel Tirol 104.md) has the large windowless facade (end wall, -x) 'Noord', front windows + doors 'West', garden windows 'Oost'/'Zuidoost', no 'Zuid' facade (party wall), i.e. house D1 with the end wall to the north.",
+  "note": "garden_azimuth_deg = compass bearing (clockwise from true north) of plan +y, the direction you look from the house into the garden. Then +x (party wall) bears azimuth + 90, the street (-y) azimuth + 180. Verify with a compass/map on site (M-checklist in docs/measurements.md)."
+ },
  "walls": [
   {
    "id": "W_front",

@@ -48,6 +48,17 @@ def validate(plan: Plan, check_1985: bool = True) -> list[str]:
         if "y_range" in o and not (miny - 1 <= o["y_range"][0] < o["y_range"][1] <= maxy + 1):
             issues.append(f"opening {o['id']}: y_range {o['y_range']} outside wall span {miny:.0f}..{maxy:.0f}")
 
+    site = plan.raw.get("site")
+    if site is not None:
+        az = site.get("garden_azimuth_deg")
+        if isinstance(az, bool) or not isinstance(az, (int, float)) or not 0 <= az < 360:
+            issues.append(f"site.garden_azimuth_deg {az!r}: expected a compass bearing, 0 <= deg < 360")
+        known = (plan.raw.get("meta") or {}).get("confidence_levels") or {}
+        if known and site.get("confidence") not in known:
+            issues.append(f"site.confidence {site.get('confidence')!r} is not one of meta.confidence_levels")
+        if not site.get("source"):
+            issues.append("site.garden_azimuth_deg has no source")
+
     # Cross-check against the 1985 drawing: inner width 5200, inner depth 8400.
     living_room = next((r for r in plan.rooms if r["id"] == "R_living"), None)
     if living_room is None or not check_1985:

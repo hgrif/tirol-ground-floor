@@ -1621,7 +1621,12 @@ def _setup_styled_lighting(cols, geo: dict, style: dict, lighting_override: str 
     s = bpy.context.scene
     lcfg = style.get("lighting") or {}
     preset = lighting_override or lcfg.get("preset", "afternoon")
-    garden_az = float(lcfg.get("garden_azimuth_deg", 90.0))  # compass bearing of +y
+    # compass bearing of +y (the garden): the plan's own (plan.json site -> geometry.json site), unless the style
+    # overrides it; 90 (east) only for an old geometry.json without a site block
+    garden_az = lcfg.get("garden_azimuth_deg")
+    if garden_az is None:
+        garden_az = (geo.get("site") or {}).get("garden_azimuth_deg", 90.0)
+    garden_az = float(garden_az)
     boost = float(lcfg.get("interior_boost", 1.0))
     sun_energy = float(lcfg.get("sun_energy", 3.2))
 

@@ -11,6 +11,13 @@ Regenerate tables/plots with `uv run tirol all` → `derived/current/plan/plan.p
   (front-left corner of the living room).
 - +x → right, towards the party wall/neighbour. +y → rear garden.
 - The extension (≈1995) sits at negative x (left, on the slanted plot boundary) and at y > 8650 (rear).
+- **True north** (`plan.json` → `site.garden_azimuth_deg`, `original_drawing`): +y (into the garden) bears **≈78°
+  (ENE)**, compass degrees clockwise from north; so +x (party wall) ≈168° (SSE), the street (−y) ≈258° (WSW) and the
+  end wall (−x) faces ≈348° (N). Scaled (±3°) from the north arrow and block D on the 1985 site plan
+  "Complex II sch. 1:1000" (brochure p.7, `data/converted/originele_bouw_documenten/20260901_083728.jpg`); the
+  energy label agrees (windowless end facade "Noord", front "West", garden glazing "Oost"/"Zuidoost", no "Zuid"
+  facade = the party wall). Used for daylight: Blender sun (`geometry.json` `site`, a style may override) and the
+  Pascal export (`site.northRotation` = (360 − bearing) mod 360, clockwise from plan up).
 
 ## 1. Original house (1985, Woningtype B) — from the 1:50 drawing (page 16)
 
@@ -138,5 +145,8 @@ below `funda_indicative` for positions and is used where Funda has nothing.
   `confidence: measured_on_site`, records the IDs in `measured_by` / `source` / `meta.measurement_log`, and re-validates.
   Mapping ID → fields: [`docs/measurement_mapping.md`](measurement_mapping.md). Regenerate tables/sheets/mapping after
   changing plan.json or the registry: `uv run tirol measure-docs`.
+- **Garden bearing (optional check):** `site.garden_azimuth_deg` = 78° is scaled from a photo of the 1:1000 site plan
+  (±3°). If wanted, check with a phone compass along the party wall (looking into the garden, +y) or on a map, and
+  update `site` in `plan.json` (`confidence: measured_on_site`).
 - **Tracking open questions and answers:** [`validation_todo.md`](validation_todo.md) is the single tracker (Q&A log,
   open questions, which measurements are done). Tick items there after applying readings.

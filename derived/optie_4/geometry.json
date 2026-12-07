@@ -2971,6 +2971,10 @@
   "ground_floor_finish": 0,
   "first_floor_finish": 2700
  },
+ "site": {
+  "garden_azimuth_deg": 78.0,
+  "confidence": "original_drawing"
+ },
  "removed_walls": [
   {
    "id": "X_berging_kitchen",
