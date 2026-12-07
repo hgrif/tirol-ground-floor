@@ -390,7 +390,7 @@
    "polygon": [
     [
      4200.0,
-     10835.0
+     11035.0
     ],
     [
      4200.0,
@@ -426,7 +426,7 @@
     ],
     [
      4350.0,
-     10835.0
+     11035.0
     ]
    ],
    "height": 2120.0,
@@ -756,8 +756,8 @@
    "zone": "storage"
   },
   {
-   "id": "R_pantry_o2",
-   "name": "Sitting nook (old shed)",
+   "id": "R_kast",
+   "name": "Sitting nook (insulated old shed)",
    "polygon": [
     [
      5200.0,
@@ -784,8 +784,8 @@
      10835.0
     ]
    ],
-   "ceiling_height": 2130.0,
-   "zone": "kitchen"
+   "ceiling_height": 2130,
+   "zone": "living"
   },
   {
    "id": "R_living_o2",
@@ -2400,7 +2400,7 @@
    "color": "#E6B08C"
   },
   {
-   "id": "P_lamp",
+   "id": "P_floor_lamp",
    "type": "floor_lamp",
    "name": "Floor lamp",
    "category": "living",

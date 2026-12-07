@@ -16,7 +16,7 @@
 
 ## Walkway widths
 
-- **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living_o2`
+- **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_kast, R_living_o2`
 - **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run_sink, K_island`
 - **info**: front door -> garden door O_dining_doors: narrowest free width 1120 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
 - **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
@@ -54,15 +54,15 @@
 
 ## Floor build-up / headroom
 
-- **warning**: R_pantry_o2: clear height 2130 mm after +0 mm floor (< 2300 in a living space) `R_pantry_o2`
+- **warning**: R_kast: clear height 2130 mm after +0 mm floor (< 2300 in a living space) `R_kast`
 - **info**: underfloor heating: system 'milled', +0 mm on the current floor. Milled-in UFH (pipes milled into the existing screed) keeps all floor levels, thresholds and the first riser unchanged.
 - **info**: the level difference between house (ceiling 2.45 m) and extension (2.35 m) must be measured on site (floor levels, not only ceilings) before choosing the build-up.
 - **info**: Bouwbesluit/Bbl clear height for new habitable space is 2600 mm, but for renovating an existing building the 'rechtens verkregen niveau' applies (the existing 2.45 / 2.35 m may stay, not get worse without reason).
 
 ## Metrics
 
-- Room area: 90.0 m2 (dining 33.0, hall 5.9, kitchen 19.8, living 16.5, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
-- Counts: items 23, walls_removed 5, walls_added 8, openings_removed 4, openings_added 3, openings_modified 0, rooms_removed 3, rooms_added 4
+- Room area: 90.0 m2 (dining 33.0, hall 5.9, kitchen 16.9, living 19.5, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
+- Counts: items 23, walls_removed 5, walls_added 8, openings_removed 4, openings_added 3, openings_modified 0, rooms_removed 2, rooms_added 3
 - Counter length: 5220 mm
 - Work triangle: sink-hob 1820 mm, hob-fridge 2539 mm, fridge-sink 1800 mm, sum 6159 mm
 
@@ -88,4 +88,4 @@ Soil stack (W_shaft centre) at (2836.5, 1080.0)
 |---|---|---|---:|---:|
 | R_toilet | wc | 940 x 1120 | 1.05 | 630 |
 
-- Clear height after floor build-up: R_hall 2450, R_toilet 2450, R_meterkast 2450, R_stair 2450, R_storage 2350, R_pantry_o2 2130, R_living_o2 2450, R_kitchen_o2 2450, R_dining_o2 2350
+- Clear height after floor build-up: R_hall 2450, R_toilet 2450, R_meterkast 2450, R_stair 2450, R_storage 2350, R_kast 2130, R_living_o2 2450, R_kitchen_o2 2450, R_dining_o2 2350
