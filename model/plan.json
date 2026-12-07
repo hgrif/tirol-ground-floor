@@ -1523,7 +1523,9 @@
    },
    "source": "site: M08 2026-12-03, M22 2026-12-04, M24 2026-12-04, M25 2026-12-04",
    "confidence_before_site": "funda_indicative",
-   "risers": 13
+   "risers": 13,
+   "turn": "left",
+   "turn_steps": 5
   },
   {
    "id": "F_wc_ceiling_koof",

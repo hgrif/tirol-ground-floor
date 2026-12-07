@@ -152,6 +152,7 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 | opening `opening` (passage) | `door` with `openingKind: 'opening'` | frameless hole, no leaf |
 | opening `window` | `window` (`fixed`), centre height = sill + h/2 | glazing to the floor = sill 0 |
 | room | `zone` (polygon, name, `ceilingHeight`, `spaceRole: room`) + `ceiling` at the room's height | 2.45 house, 2.35 extension, 2.12/2.13 rear cupboard |
+| fixture `F_stair` (risers, `turn`, `turn_steps`) | native `stair` (+ `stair-segment` children): straight flight + square winder | see [Stair](#stair) |
 | room floor | `slab` (`slab_<room>`, `zoneIds` = its zone), top `elevation` 0 = finished floor (+ the variant's `floor_buildup.added_height_mm`), `thickness` 0.25 (estimate: system floor + screed) | one per room; overlapping rooms (stair in the living room) are cut, smallest room first, so each spot has one slab top (no z-fighting). Gives a real floor surface to paint |
 | `kitchen_run`, `kitchen_island`, `kitchen_peninsula`, `kitchen_counter_through_wall` | `cabinet` run, `runTier: base`, worktop | islands: 600 modules at the front + worktop overhang behind (`countertopBackOverhang`), finished back/ends |
 | `kitchen_run_tall` | `cabinet` run, `runTier: tall` | carcass = h − 100 plinth |
@@ -172,6 +173,24 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
   `cabinet-module_k-island-m3`, `item_l-sofa-main`).
 - `site.metadata.tirol_export` records the plan name, the Pascal version and what was left out.
 
+## Stair
+
+Pascal 1.1.6 has a native `stair` node (straight / curved / spiral, `stair-segment` children with an optional `winder`
+quarter turn), so `F_stair` is exported as one, from the same layout Blender builds (`src/tirol/stair.py`,
+`stair_layout`; Blender reads it from `geometry.json` → `fixtures[].stair`). Data in `model/plan.json` → `F_stair`:
+`polygon` (footprint box 920 × 2255, rises towards the rear), `risers` 13 (M22), `turn` `left`, `turn_steps` 5 (M22: "turns
+left with the last 5 steps"); storey = `levels.first_floor_finish` (2700), so every riser = 2700 / 13 = 207.7 mm.
+
+- Straight flight = 8 steps over the box length minus the width (going 167 mm), then a `width × width` winder at the rear
+  with 5 treads fanned from the turn-side corner (`innerGap` 0, walking line at half width, equal going). The last tread
+  is level with the first floor; the flight exits through the living-room side (plan −x).
+- The `stair` node sits at the front-edge centre (`position` = [4.74, 0, −2.825]), `rotation` π so local +z (travel) is
+  plan +y; `totalRise` 2.7. Pascal's `left` winder turns towards local −x = plan +x here, so the physical left turn is
+  exported as `turn: right`. The footprints match Pascal's own `stairSegmentFootprints` / `resolveStairWinder` to the mm
+  (checked in Node, 2026-12-07). Every variant carries the fixture, so all plans export it.
+- Blender (`build_stair` in `scripts/blender/build_model.py`): a tread slab + a riser plate per step from the same
+  polygons and elevations; the stairwell lining leaves the turn side open and puts the first-floor landing there.
+
 ## Doing the three edits
 
 - **Raise kitchen cabinets to the ceiling**: select a module (or the run) and raise *Carcass height* (max 2.40 m), or
@@ -185,7 +204,7 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 
 ## Known gaps (spike)
 
-- Not exported: the stair and the WC ceiling box (fixtures), pendant lights and wall art (need a ceiling / wall host),
+- Not exported: the WC ceiling box (fixture `F_wc_ceiling_koof`), pendant lights and wall art (need a ceiling / wall host),
   the slatted screen, bike parking, scale figures. They are listed in `site.metadata.tirol_export.skipped`.
 - Door swing / hinge side is not mapped (Pascal defaults); our swing is in `metadata.swing`.
 - Catalogue models are scaled non-uniformly to our sizes, so arms / legs stretch; a round table is a scaled
