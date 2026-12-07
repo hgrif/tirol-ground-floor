@@ -82,7 +82,8 @@ class OpeningSpec(_Strict):
     sill: float = 0
     swing: Swing | None = None
     # "closed": solid interior door leaf + frame + lever handles;
-    # "glass": glass door leaf in slim frame + vertical pull handles (even in a solid wall);
+    # "glass": glass door leaf in slim frame + vertical pull handles (even in a solid wall); on door_pair /
+    #          sliding_door: glazed garden doors (Blender + Pascal glaze every opening with leaf "glass");
     # "cabinet": flush full-height cabinet-style door panel matching adjacent wardrobe fronts
     leaf: Literal["closed", "glass", "cabinet"] | None = None
     confidence: str = "design"

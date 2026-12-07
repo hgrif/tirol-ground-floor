@@ -246,7 +246,8 @@
     "into": "right",
     "hinge": "end"
    },
-   "note": "Glass door from the extended hall into the kitchen (owner); 930 frame centred in the 1100 hall width, opens into the hall."
+   "note": "Glass door from the extended hall into the kitchen (owner); 930 frame centred in the 1100 hall width, opens into the hall.",
+   "leaf": "glass"
   }
  ],
  "openings_modify": [
