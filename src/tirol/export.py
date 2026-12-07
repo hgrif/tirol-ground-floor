@@ -116,6 +116,8 @@ def export_geometry(plan: Plan, out=_DEFAULT) -> dict:
     levels = plan.raw.get("levels") or {}
     if "first_floor_finish" in levels:  # floor-to-floor height: the stair must reach the first floor
         geo["levels"] = {k: levels[k] for k in ("ground_floor_finish", "first_floor_finish") if k in levels}
+    # compass bearing of +y (the garden) for daylight; Blender's sun uses it unless a style sets one
+    geo["site"] = {"garden_azimuth_deg": plan.garden_azimuth_deg, "confidence": plan.site.get("confidence", "estimate")}
     if out is _DEFAULT:
         out = outputs().geometry
     if out is not None:

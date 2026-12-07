@@ -32,13 +32,14 @@ from tirol.pascal import (
     glb_info,
     layout_modules,
     local_to_pascal,
+    north_rotation,
     opening_segment,
     to_pascal,
     wall_lines,
     write_scene,
     yaw,
 )
-from tirol.plan import ROOT, Plan, wall_solid
+from tirol.plan import ROOT, Plan, room_polygon, wall_solid
 
 VARIANTS = [n for n in list_variants() if n != "optie_4"]  # optie_4 is paused (not exported)
 
@@ -392,6 +393,41 @@ def test_scene_structure(exported):
             assert n["metadata"]["tirol_id"]
     meta = nodes["site_tirol-104"]["metadata"]["tirol_export"]
     assert meta["plan"] == name and meta["pascal_core_version"] == PASCAL_CORE_VERSION
+
+
+def _slab_polygon(n: dict) -> Polygon:
+    return Polygon([to_plan(p) for p in n["polygon"]], [[to_plan(p) for p in h] for h in n["holes"]])
+
+
+def test_floor_slabs_cover_every_room_once(exported):
+    """One floor slab per room (cut where rooms overlap): together they cover the rooms, without double tops."""
+    _, plan, _, scene = exported
+    slabs = [n for n in scene["nodes"].values() if n["type"] == "slab"]
+    zones = {n["id"] for n in scene["nodes"].values() if n["type"] == "zone"}
+    assert {z for s in slabs for z in s["zoneIds"]} == zones
+    polys = [_slab_polygon(s) for s in slabs]
+    assert all(p.is_valid for p in polys)
+    for a, b in itertools.combinations(polys, 2):
+        assert a.intersection(b).area < 1e4  # < 0.01 m2
+    rooms = unary_union([room_polygon(r) for r in plan.rooms])
+    assert unary_union(polys).symmetric_difference(rooms).area < 5e4  # < 0.05 m2 (simplify / sliver tolerance)
+    for s in slabs:
+        assert s["parentId"] == "level_ground" and s["elevation"] >= 0 and s["thickness"] > 0
+
+
+@pytest.mark.parametrize(("garden", "north_deg"), [(0, 0), (90, 270), (180, 180), (270, 90), (78, 282)])
+def test_north_rotation_is_clockwise_from_plan_up(garden, north_deg):
+    """Pascal northRotation = true north, clockwise from plan up (= plan +y, the garden)."""
+    assert math.degrees(north_rotation(garden)) == pytest.approx(north_deg)
+    # rotating the garden direction (plan up, bearing `garden`) clockwise by north_deg lands on north (bearing 0)
+    assert (garden + north_deg) % 360 == 0
+
+
+def test_site_carries_the_plan_bearing(exported):
+    _, plan, _, scene = exported
+    site = scene["nodes"]["site_tirol-104"]
+    assert site["northRotation"] == north_rotation(plan.garden_azimuth_deg)
+    assert site["metadata"]["tirol_export"]["garden_azimuth_deg"] == plan.garden_azimuth_deg
 
 
 def test_cabinet_runs_follow_pascal_rules(exported):

@@ -280,7 +280,6 @@
   }
  },
  "lighting": {
-  "garden_azimuth_deg": 90.0,
   "latitude_deg": 52.06,
   "preset": "afternoon",
   "interior_kelvin": 2700,
