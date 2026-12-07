@@ -1,7 +1,7 @@
 # Commands
 
-Run from the repo root. You edit `model/plan.json` (the current house) or `model/variants/<name>.json` (a design
-option); everything else is generated into `derived/`. Only [uv](https://docs.astral.sh/uv/) is needed for the basics
+Run from the repo root. You edit `model/plan.json` (the current house) or a design option: `model/variants/<name>.json` (a recipe)
+and the parts it picks in `model/parts/` (best through `tirol op`, [tools/ops.md](tools/ops.md)); everything else is generated into `derived/`. Only [uv](https://docs.astral.sh/uv/) is needed for the basics
 (`brew install uv`).
 
 ## The four you actually use
@@ -30,6 +30,11 @@ All flags: [tools/blender.md](tools/blender.md).
 | I want to… | Command | More |
 |---|---|---|
 | Check a variant without plan pictures | `uv run tirol check-variant <name>` | [design_workflow.md](design_workflow.md) |
+| See a variant as a table (with the owning part) | `uv run tirol op show <name>` | [tools/ops.md](tools/ops.md) |
+| Edit a variant by command (move, place, resize, walls, paint) | `uv run tirol op <command> <name> …` | [tools/ops.md](tools/ops.md) |
+| Does it fit? (fits / does not fit / insufficient evidence) | `uv run tirol fit <op command …>` | [tools/ops.md](tools/ops.md#tirol-fit-does-it-fit) |
+| Swap one part of an option (e.g. the shed) | `uv run tirol mix optie_2 --shed tall_cabinets` | [tools/ops.md](tools/ops.md) |
+| Every version of one slot side by side | `uv run tirol compare-slot hall --on optie_3` | [tools/ops.md](tools/ops.md) |
 | Refresh all variants | `uv run tirol variant-all` | |
 | Preview measurements before applying | `uv run tirol apply-measurements --dry-run` | [measurements.md](measurements.md) |
 | Print measurement sheets | `uv run tirol measure-docs` | [measurement_plan.md](measurement_plan.md) |

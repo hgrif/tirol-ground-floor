@@ -35,6 +35,12 @@ variant.
 
 ## 3. Build the variant (step by step)
 
+> optie_1–3 are **recipes of parts** (`model/parts/<slot>/<part>.json`, [tools/ops.md](tools/ops.md)). To change one,
+> use `uv run tirol op …` (it edits the right part file and re-runs the checks) or swap a slot with `tirol mix`. A new
+> option is usually `tirol op fork <variant> <new>` plus a few new parts. The steps below describe the change lists
+> themselves; they are the same inside a part.
+
+
 1. Copy the closest existing variant (or the minimal template below) to `model/variants/<name>.json`; `name` must equal
    the file name.
 2. Set `status: "owner_sketch"` (or `"draft"` for your own exploration) and `source_sketch:
@@ -58,7 +64,7 @@ variant.
 8. `uv run tirol render-variant <name>` → `derived/<name>/plan/plan.png`, `report.md`,
    `geometry.json`. Look at the PNG.
 9. 3D: `uv run python scripts/blender/run.py --variant <name>` (renders into `derived/<name>/`).
-10. Iterate; record open questions and owner decisions in `assumptions`, structural items in `structural_notes`.
+10. Iterate; record open questions and owner decisions in `docs/variant_history/<name>.md` (or `assumptions` of a monolithic variant), structural items in `structural_notes`.
 11. `uv run pytest -q tests/test_variants.py` (every file in `model/variants/` must load and apply).
 
 ### Minimal template

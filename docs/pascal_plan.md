@@ -1,6 +1,6 @@
 # Plan: moving day-to-day design work into Pascal
 
-Status: proposal, 2026-12-07. Background:
+Status: phases 1, 2 and 2b done (2026-12-07); phase 3 (pull → ops) next. Background:
 - [research/pascal_vs_blender/README.md](research/pascal_vs_blender/README.md) (side-by-side test of `optie_2`);
 - [tools/pascal_editor.md](tools/pascal_editor.md) (current export and push);
 - the architecture review of 2026-12-07 (step B is done: one shared kitchen model in `src/tirol/design/kitchen.py`).
@@ -58,8 +58,17 @@ Done when a pushed variant shows everything in its `report.md` item list, with n
 `tests/test_pascal_completeness.py` guards this for current + optie_1–3. Still left out on purpose: the WC ceiling
 koof box (`F_wc_ceiling_koof`), the slatted screen (optie_3), bike parking and the scale figures.
 
-### 2. Edit commands (`tirol op`)
-The agent's way in, and the target format for Pascal imports.
+### 2. Edit commands (`tirol op`) (done 2026-12-07)
+The agent's way in, and the target format for Pascal imports. Reference: [tools/ops.md](tools/ops.md).
+
+Built: `src/tirol/design/ops.py` with every command below (+ `--remove`/`--by` on `move-appliance`, `fork-part`),
+`walls_modify` in the variant format, `tirol fit` (`src/tirol/design/fit.py`) and the three skills.
+Decisions: a base-plan node goes to the recipe's `tweaks` unless `--part` names a slot; wall ends / room corners on a
+crossing wall (the slanted `X_slant`) slide along it; appliance rules follow `kitchen.layout_modules` (stacking
+allowed, a push of more than 150 mm refused); a wall a cabinet stands against adds its uncertainty to the other gaps.
+Tests: `tests/test_ops.py`.
+
+The original brief:
 - `ops.py`: `move-item`, `place`, `remove-item`, `add-appliance` / `move-appliance` / `resize-run`, `move-wall`
   (also updates the openings and rooms that refer to the wall; needs `walls_modify` in the variant model),
   `add-wall`, `add-opening` / `move-opening`, `paint` (finishes into the variant's style), `show` (a compact table),
@@ -69,7 +78,26 @@ The agent's way in, and the target format for Pascal imports.
   returns *fits / does not fit / insufficient evidence* plus one next action. "Insufficient evidence" is driven by
   the `confidence` of the dimensions involved, e.g. "measure M23".
 
-### 2b. Mix and match: variants built from parts
+### 2b. Mix and match: variants built from parts (done 2026-12-07)
+Reference: [tools/ops.md](tools/ops.md). optie_1–3 are recipes (~40 lines each); optie_4 stays monolithic (paused).
+The composed geometry is semantically unchanged (only list order and free text moved; the check reports differ only
+in the order of names inside two summary lines). Tests: `tests/test_parts.py`.
+
+What differs from the brief below:
+- **Slots**: `layout` (main-floor room split, glass walls; structural) was added, because the rooms decide where
+  living, kitchen and dining are and must stay consistent; kitchen parts `require` their layout.
+- **Zones**: fixed zones only where the extent is the same in every option (`shed`, `shed_structure`, `wc`,
+  `hall` = *exclusive*); `storage` has a zone but is not exclusive (optie_1 shrinks it for the kitchen);
+  kitchen / dining / living / layout have none.
+- **Near-duplicates kept**, so nothing changes: the shed structure differs slightly per option (optie_2's lining
+  starts at y 10835, optie_3's pillars run across) and so do the nook fit-outs (chairs at x 5545 vs 5555).
+  Unifying them is an owner decision.
+- The hall was already the same in optie_2 and optie_3 (both `W_entree_solid` / `G_hall`): one part
+  `hall/extended`. `hall/original` and `wc/original` (empty = the base plan) were added for comparisons.
+- `shed/tall_cabinets` revives optie_1's pre-2026-12-06 larder run, refitted to today's lining.
+- History: the full descriptions + assumptions moved verbatim to `docs/variant_history/<name>.md`.
+
+The original brief:
 The owner wants to combine choices freely, e.g. "optie_2, but with cabinets in the old shed instead of the couch",
 or "try the three hallway versions on optie_3". Today each variant is one 750–1070 line delta file. Pieces that
 should be shared are copied by hand: `W_shed_insul`, `W_shed_pillar_s/w` and `W_wc_koof` appear word for word in
@@ -158,8 +186,8 @@ Done when optie_1–3 are recipes of parts, and `tirol mix optie_2 --shed tall_c
 | # | Work | Size | Depends on |
 |---|---|---|---|
 | 1 | Export completeness (GLBs, slabs, bearing, then remaining items) | M | — |
-| 2 | `tirol op` + check skills | L | step B (done) |
-| 2b | Parts + recipes, `tirol mix`, `compare-slot` | M–L | best before 2's `op` writes land, so ops target parts from the start |
+| 2 | `tirol op` + check skills (done) | L | step B (done) |
+| 2b | Parts + recipes, `tirol mix`, `compare-slot` (done) | M–L | best before 2's `op` writes land, so ops target parts from the start |
 | 3 | Pull → ops | M | 2 (and 2b for `tirol_part`) |
 | 4 | Finishes from Pascal | S–M | 3 |
 | 5 | `--shots` capture | S | 1 |
