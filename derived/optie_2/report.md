@@ -1,10 +1,10 @@
 # check-variant optie_2: OK
 
-**0 errors, 11 warnings, 23 info**
+**0 errors, 10 warnings, 23 info**
 
 ## Geometry validity
 
-- **info**: openings removed with their wall: ['O_living_hall', 'O_kast_door']
+- **info**: openings removed with their wall: ['O_living_hall', 'O_stair_kast', 'O_kast_door']
 
 ## Items in rooms
 
@@ -16,16 +16,12 @@
 
 ## Walkway widths
 
-- **info**: front door -> living: narrowest free width 1090 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living_o2`
-- **info**: front door -> kitchen work zone: narrowest free width 1090 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run_sink, K_island`
-- **info**: front door -> garden door O_dining_doors: narrowest free width 1090 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
-- **info**: front door -> garden door O_kitchen_doors: narrowest free width 1090 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
+- **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living_o2`
+- **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run_sink, K_island`
+- **info**: front door -> garden door O_dining_doors: narrowest free width 1120 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
+- **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
 - **info**: front door -> door O_toilet (wc/bathroom): narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_toilet`
-
-## Door swings
-
-- **warning**: door swings of O_stair_kast and O_hall_glass_door collide `O_stair_kast, O_hall_glass_door`
 
 ## Kitchen
 
@@ -65,17 +61,17 @@
 
 ## Metrics
 
-- Room area: 89.7 m2 (dining 33.0, hall 7.0, kitchen 19.8, living 15.1, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
-- Counts: items 23, walls_removed 4, walls_added 7, openings_removed 3, openings_added 2, openings_modified 1, rooms_removed 3, rooms_added 4
+- Room area: 90.0 m2 (dining 33.0, hall 5.9, kitchen 19.8, living 16.5, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
+- Counts: items 23, walls_removed 5, walls_added 8, openings_removed 4, openings_added 3, openings_modified 0, rooms_removed 3, rooms_added 4
 - Counter length: 5220 mm
 - Work triangle: sink-hob 1820 mm, hob-fridge 2539 mm, fridge-sink 1800 mm, sum 6159 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
-| living | 1090 |
-| kitchen work zone | 1090 |
-| garden door O_dining_doors | 1090 |
-| garden door O_kitchen_doors | 1090 |
+| living | 1210 |
+| kitchen work zone | 1210 |
+| garden door O_dining_doors | 1120 |
+| garden door O_kitchen_doors | 1210 |
 | stair foot F_stair | 1210 |
 | door O_toilet (wc/bathroom) | 1210 |
 
