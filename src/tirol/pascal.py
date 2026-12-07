@@ -648,7 +648,10 @@ def add_slabs(scene: Scene, plan: Plan, floor_top_mm: float = 0.0) -> None:
                     "elevation": m(floor_top_mm),
                     "thickness": m(SLAB_THICKNESS),
                     "zoneIds": [nid("zone", r["id"])],
-                    "metadata": _meta(r["id"], "estimate", "slab thickness estimated; outline = room polygon"),
+                    # zone: which style floor material Blender gives this room (tirol.pascal_paint maps floor paint)
+                    "metadata": _meta(
+                        r["id"], "estimate", "slab thickness estimated; outline = room polygon", zone=r.get("zone")
+                    ),
                 },
                 scene.level_id,
             )
