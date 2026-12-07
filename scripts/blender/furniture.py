@@ -658,15 +658,59 @@ def build_fat_joe(f: StyledItemFrame, leg: float, fab, plinth_mat, throws=None) 
         f.box(xs - 0.10, yc - 0.45, seat_h, 0.15, 0.44, 0.38, throws[1], bevel=0.06, extra_rot=(0.0, -0.15, 0.0))
 
 
-def _armchair_luca_styled(f: StyledItemFrame, fab, mats: dict) -> None:
-    """Armless lounge chair with 3 vertical channels (library armchair_luca): seat channels + rounded back channels."""
+LUCA_COLOUR = "#E6B08C"  # peach chenille (the variants' finish colour; photo data/inspiratie/fauteuil-shed.webp)
+
+
+def chenille_material(hex_color: str | None = None) -> bpy.types.Material:
+    """Shared chenille upholstery material for a finish colour (sRGB hex; default the Luca's caramel-peach)."""
+    from materials import build_pbr_material
+
+    hex_color = hex_color or LUCA_COLOUR
+    key = f"chenille_{hex_color.lstrip('#').lower()}"
+    return bpy.data.materials.get(key) or build_pbr_material(
+        key, {"color": hex_color, "pattern": "chenille", "roughness": 0.9}
+    )
+
+
+def _lean_front(ob: bpy.types.Object, lean: float) -> None:
+    """Lean the front (-y) face of a pillow back by up to `lean` (m) at its top; its rear face and foot stay put."""
+    me = ob.data
+    zs = [v.co.z for v in me.vertices]
+    ys = [v.co.y for v in me.vertices]
+    z0, z1, y0, y1 = min(zs), max(zs), min(ys), max(ys)
+    for v in me.vertices:
+        tz = (v.co.z - z0) / (z1 - z0)
+        ty = (y1 - v.co.y) / (y1 - y0)  # 1 at the front face, 0 at the rear face
+        v.co.y += lean * tz**1.3 * ty
+    me.update()
+
+
+def build_luca(f: StyledItemFrame, fab, plinth_mat) -> None:
+    """Bronx71 'Luca' armless lounge chair (library armchair_luca), shared by the neutral, styled and GLB builds.
+
+    As in the photo (data/inspiratie/fauteuil-shed.webp): no legs, a dark plinth recessed under a body of three
+    plump vertical channels that run as rolls up the back and as rounded tubes along the seat to a bulging front,
+    pressed together into deep creases. Seat 0.42 high and 0.65 deep (listed); the back rises to the item height
+    (0.74; the listing's 'back 38 above the seat' would make 0.80, the overall height wins), its front face leaning
+    back. Two side by side read as one 6-channel couch. Every piece stays inside the item box."""
     w, d, h = f.w, f.d, f.h
-    back, seat_h = 0.30, 0.42
-    f.box(0, 0.0, 0.0, w - 0.08, d - 0.10, 0.04, mats["metal_hardware"])  # recessed plinth
+    plinth, seat_h, seat_d = 0.03, 0.42, min(0.65, d - 0.25)
+    y_front, y_rear = -d / 2, d / 2
+    y_back = y_front + seat_d  # where the seat meets the back rest
+    lean = min(0.16, (y_rear - y_back) * 0.4)
+    ins = 0.14  # dark base recessed well under the body: only a shadow line shows (photo)
+    f.box(0, 0, 0.0, w - 2 * ins, d - 2 * ins, plinth, plinth_mat)
+    o = 0.03  # neighbouring channels overlap by ~2 x o: only their rounded tops show, as a pinched crease
     for k in range(3):
-        cx = -w / 3 + k * w / 3
-        f.box(cx, -back / 2, 0.04, w / 3 - 0.012, d - back, seat_h - 0.04, fab, bevel=0.08)
-        f.box(cx, d / 2 - back / 2, 0.04, w / 3 - 0.012, back, h - 0.04, fab, bevel=0.10)
+        cx0, cx1 = -w / 2 + k * w / 3, -w / 2 + (k + 1) * w / 3
+        x0, x1 = max(-w / 2, cx0 - o), min(w / 2, cx1 + o)
+        # seat channel: tucked 0.10 under the back, bulging front, crowned top; the body sits just off the floor
+        f.pillow(x0, x1, y_front, y_back + 0.10, plinth / 2, seat_h, fab, 0.075,
+                 (0.012, 0.012, 0.0, 0.035, 0.025, 0.0), n=12)  # fmt: skip
+        # back channel: a full-height roll behind the seat, its front leaning back towards the top
+        back = f.pillow(x0, x1, y_back - 0.02, y_rear, plinth / 2, h, fab, 0.12,
+                        (0.012, 0.012, 0.0, 0.03, 0.035, 0.0), n=12)  # fmt: skip
+        _lean_front(back, lean)
 
 
 def _organic_table_top(f: StyledItemFrame, z0: float, z1: float, mat) -> None:
@@ -911,7 +955,8 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
                       throws=(mats["accent_primary"], mats["accent_secondary"]))  # fmt: skip
 
     elif t == "armchair_luca":
-        _armchair_luca_styled(f, accent_mat or mats["sofa_fabric"], mats)
+        fab = mats[tag] if tag and tag in mats else chenille_material(it.get("color"))
+        build_luca(f, fab, mats["metal_hardware"])
 
     elif t == "dining_table_organic":  # pebble top, two pedestals, 3 + 3 chairs along the sides + 1 at each end
         wood = accent_mat or mats["dining_wood"]

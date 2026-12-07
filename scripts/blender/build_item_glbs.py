@@ -65,9 +65,8 @@ def build_sofa_fat_joe(coll) -> None:
 
 def build_armchair_luca(coll) -> None:
     """Bronx71 Luca: armless, 3 channels, peach chenille (photo data/inspiratie/fauteuil-shed.webp)."""
-    fab = mat("chenille_peach", "#E2A88C", 0.92, sheen=0.6, sheen_tint="#F3D2C0")
-    mats = {"metal_hardware": mat("plinth_dark", "#1E1A16", 0.6)}
-    furniture._armchair_luca_styled(frame("armchair_luca", 920, 1070, 740, coll), fab, mats)
+    fab = mat("chenille_peach", "#E6B08C", 0.92, sheen=0.55, sheen_tint="#F3D2C0")  # the variants' finish colour
+    furniture.build_luca(frame("armchair_luca", 920, 1070, 740, coll), fab, mat("plinth_dark", "#1E1A16", 0.6))
 
 
 def build_dining_table_organic(coll) -> None:

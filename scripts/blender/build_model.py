@@ -1159,10 +1159,10 @@ def build_item(it: dict, coll) -> None:
         )
     elif t in ("sofa_l", "sofa_chaise_l") or it.get("l_leg"):
         _sofa_l(f, it.get("l_leg", 950) * MM, fabric, chaise=t == "sofa_chaise_l")
-    elif t == "armchair_luca":  # armless, channel-tufted: seat block + 3 back channels
-        f.box(0, -0.10, 0.0, w, d - 0.20, 0.42, fabric)
-        for k in range(3):
-            f.box(-w / 3 + k * w / 3, d / 2 - 0.12, 0.0, w / 3 - 0.01, 0.24, h, fabric)
+    elif t == "armchair_luca":  # owner's product pick: 3-channel chenille lounge chair, same builder as styled mode
+        styled_furniture.build_luca(
+            styled_furniture.StyledItemFrame(it, coll), styled_furniture.chenille_material(it.get("color")), dark
+        )
     elif t == "dining_table_organic":  # pebble top from the footprint, two pedestals, 3 + 3 + 2 chairs
         top = prism(f"{it['id']}_top", it["polygon"], h - 0.04, h, f.coll, wood)
         top["item_id"] = it["id"]
