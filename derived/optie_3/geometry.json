@@ -2038,7 +2038,51 @@
      "role": "hob",
      "offset": 2275.0
     }
-   ]
+   ],
+   "kitchen": {
+    "tier": "base",
+    "freestanding": true,
+    "front_depth": 600.0,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 390.0,
+      "roles": []
+     },
+     {
+      "x0": 390.0,
+      "w": 800,
+      "roles": [
+       "sink"
+      ]
+     },
+     {
+      "x0": 1190.0,
+      "w": 685.0,
+      "roles": [
+       "dishwasher"
+      ]
+     },
+     {
+      "x0": 1875.0,
+      "w": 800,
+      "roles": [
+       "hob"
+      ]
+     },
+     {
+      "x0": 2675.0,
+      "w": 462.5,
+      "roles": []
+     },
+     {
+      "x0": 3137.5,
+      "w": 462.5,
+      "roles": []
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "K_slats",
@@ -2154,7 +2198,27 @@
      "role": "fridge",
      "offset": 300.0
     }
-   ]
+   ],
+   "kitchen": {
+    "tier": "tall",
+    "freestanding": false,
+    "front_depth": 600.0,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 600,
+      "roles": [
+       "fridge"
+      ]
+     },
+     {
+      "x0": 600.0,
+      "w": 150.0,
+      "roles": []
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "K_stool_1",
@@ -2320,7 +2384,30 @@
      "role": "freezer",
      "offset": 900.0
     }
-   ]
+   ],
+   "kitchen": {
+    "tier": "tall",
+    "freestanding": false,
+    "front_depth": 600.0,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 600,
+      "roles": [
+       "oven",
+       "oven_compact"
+      ]
+     },
+     {
+      "x0": 600.0,
+      "w": 600,
+      "roles": [
+       "freezer"
+      ]
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "L_tv",

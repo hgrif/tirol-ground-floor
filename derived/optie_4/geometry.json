@@ -1872,7 +1872,37 @@
      "role": "fridge",
      "offset": 1500.0
     }
-   ]
+   ],
+   "kitchen": {
+    "tier": "tall",
+    "freestanding": false,
+    "front_depth": 620,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 600,
+      "roles": [
+       "oven",
+       "oven_compact"
+      ]
+     },
+     {
+      "x0": 600.0,
+      "w": 600,
+      "roles": [
+       "freezer"
+      ]
+     },
+     {
+      "x0": 1200.0,
+      "w": 600,
+      "roles": [
+       "fridge"
+      ]
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "K_run",
@@ -1933,7 +1963,46 @@
      "role": "dishwasher",
      "offset": 3050.0
     }
-   ]
+   ],
+   "kitchen": {
+    "tier": "base",
+    "freestanding": false,
+    "front_depth": 620,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 550.0,
+      "roles": []
+     },
+     {
+      "x0": 550.0,
+      "w": 800,
+      "roles": [
+       "hob"
+      ]
+     },
+     {
+      "x0": 1350.0,
+      "w": 600.0,
+      "roles": []
+     },
+     {
+      "x0": 1950.0,
+      "w": 800,
+      "roles": [
+       "sink"
+      ]
+     },
+     {
+      "x0": 2750.0,
+      "w": 650.0,
+      "roles": [
+       "dishwasher"
+      ]
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "K_wall_cab",
@@ -1968,7 +2037,45 @@
    "z0": 1450,
    "h": 800,
    "features": {},
-   "feature_offsets": []
+   "feature_offsets": [],
+   "kitchen": {
+    "tier": "wall",
+    "freestanding": false,
+    "front_depth": 370,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 566.7,
+      "roles": []
+     },
+     {
+      "x0": 566.7,
+      "w": 566.7,
+      "roles": []
+     },
+     {
+      "x0": 1133.3,
+      "w": 566.7,
+      "roles": []
+     },
+     {
+      "x0": 1700.0,
+      "w": 566.7,
+      "roles": []
+     },
+     {
+      "x0": 2266.7,
+      "w": 566.7,
+      "roles": []
+     },
+     {
+      "x0": 2833.3,
+      "w": 566.7,
+      "roles": []
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "K_island",
@@ -2003,7 +2110,30 @@
    "z0": 0,
    "h": 900,
    "features": {},
-   "feature_offsets": []
+   "feature_offsets": [],
+   "kitchen": {
+    "tier": "base",
+    "freestanding": true,
+    "front_depth": 600.0,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 506.7,
+      "roles": []
+     },
+     {
+      "x0": 506.7,
+      "w": 506.7,
+      "roles": []
+     },
+     {
+      "x0": 1013.3,
+      "w": 506.7,
+      "roles": []
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "D_table",
@@ -2748,7 +2878,35 @@
    "z0": 0,
    "h": 2000.0,
    "features": {},
-   "feature_offsets": []
+   "feature_offsets": [],
+   "kitchen": {
+    "tier": "tall",
+    "freestanding": false,
+    "front_depth": 620,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 600.0,
+      "roles": []
+     },
+     {
+      "x0": 600.0,
+      "w": 600.0,
+      "roles": []
+     },
+     {
+      "x0": 1200.0,
+      "w": 600.0,
+      "roles": []
+     },
+     {
+      "x0": 1800.0,
+      "w": 600.0,
+      "roles": []
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "P_cab_rear",
@@ -2783,7 +2941,30 @@
    "z0": 0,
    "h": 2000.0,
    "features": {},
-   "feature_offsets": []
+   "feature_offsets": [],
+   "kitchen": {
+    "tier": "tall",
+    "freestanding": false,
+    "front_depth": 620,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 680.0,
+      "roles": []
+     },
+     {
+      "x0": 680.0,
+      "w": 680.0,
+      "roles": []
+     },
+     {
+      "x0": 1360.0,
+      "w": 680.0,
+      "roles": []
+     }
+    ],
+    "back": []
+   }
   }
  ],
  "levels": {

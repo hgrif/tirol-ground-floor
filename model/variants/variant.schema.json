@@ -123,6 +123,18 @@
      "default": 0,
      "title": "Depth",
      "type": "number"
+    },
+    "w": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "W"
     }
    },
    "required": [

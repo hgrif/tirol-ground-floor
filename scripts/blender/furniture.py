@@ -336,50 +336,13 @@ def _add_kitchen_features(f: StyledItemFrame, mats: dict, y_top: float, ly_cente
                     )
 
 
-_TALL_APPLIANCE_ROLES = frozenset({"oven", "oven_compact", "fridge", "freezer"})
-
-
-def _tall_cabinet_seam_offsets(span: float, features: list[dict] | None = None) -> list[float]:
-    """Return vertical seam offsets (m from local left edge) for a tall cabinet run.
-
-    Appliances (oven/oven_compact/fridge/freezer) claim standard 600 mm columns centred on their
-    feature offset; any leftover gaps are subdivided evenly around ~600 mm doors. Falls back to
-    equal ~600 mm modules when no tall appliance features are present.
-    """
-    col_w = 0.60
-    cols: list[tuple[float, float]] = []
-    for feat in features or ():
-        if feat.get("role") in _TALL_APPLIANCE_ROLES:
-            c = float(feat["offset"]) * MM
-            cols.append((max(0.0, c - col_w / 2), min(span, c + col_w / 2)))
-    if not cols:
-        n_mod = max(1, round(span / col_w))
-        return [span * k / n_mod for k in range(1, n_mod)]
-    cols.sort()
-    # Merge stacked appliances sharing the same column while keeping adjacent 600 mm columns distinct
-    merged: list[tuple[float, float]] = []
-    for a, b in cols:
-        if merged and a < merged[-1][1] - 0.05:
-            merged[-1] = (merged[-1][0], max(merged[-1][1], b))
-        else:
-            merged.append((a, b))
-    raw_seams: list[float] = []
-    cursor = 0.0
-    for a, b in [*merged, (span, span)]:
-        gap = a - cursor
-        if gap > 0.02:
-            n_sub = max(1, round(gap / col_w))
-            for k in range(1, n_sub):
-                raw_seams.append(cursor + gap * k / n_sub)
-        for edge in (a, b):
-            if 0.02 < edge < span - 0.02:
-                raw_seams.append(edge)
-        cursor = max(cursor, b)
-    seams: list[float] = []
-    for s in sorted(raw_seams):
-        if not seams or s - seams[-1] > 0.02:
-            seams.append(s)
-    return seams
+def _module_seams(it: dict) -> list[float] | None:
+    """Door seams (m from the item's local left edge) between the cabinet modules that ``tirol.design.kitchen``
+    laid out for this item (geometry.json ``kitchen.modules``). ``None`` for items without a kitchen layout."""
+    mods = (it.get("kitchen") or {}).get("modules")
+    if not mods:
+        return None
+    return [float(m["x0"]) * MM for m in mods[1:]]
 
 
 def _add_cabinet_seams(
@@ -389,16 +352,16 @@ def _add_cabinet_seams(
     h: float,
     mats: dict,
     w_span: float | None = None,
-    features: list[dict] | None = None,
 ) -> None:
-    span = w_span or f.w
-    seams = (
-        _tall_cabinet_seam_offsets(span, features)
-        if features
-        else [span * k / max(1, round(span / 0.60)) for k in range(1, max(1, round(span / 0.60)))]
-    )
+    seams = _module_seams(f.it)
+    if seams is not None:
+        x_left = -f.w / 2
+    else:  # no kitchen layout (e.g. a wardrobe-like box): equal ~600 mm doors over the span
+        span = w_span or f.w
+        n = max(1, round(span / 0.60))
+        seams, x_left = [span * k / n for k in range(1, n)], -span / 2
     for s in seams:
-        f.box(-span / 2 + s, ly_face, z0, 0.005, 0.008, h, mats["metal_hardware"])
+        f.box(x_left + s, ly_face, z0, 0.005, 0.008, h, mats["metal_hardware"])
 
 
 def _add_oven_unit(f: StyledItemFrame, lx: float, z0: float, ov_h: float, mats: dict) -> None:
@@ -422,22 +385,30 @@ def _add_oven_unit(f: StyledItemFrame, lx: float, z0: float, ov_h: float, mats: 
         f.box(lx + sx * (bar_w / 2 - 0.035), y_front - 0.022, hz + 0.002, 0.012, 0.020, 0.010, trim_mat)
 
 
+def _back_seams(it: dict, b: dict, bw: float) -> list[float]:
+    """Seams (m from the stretch's ``end``: the back row faces the other way) of a back row, from ``kitchen.back``."""
+    for kb in (it.get("kitchen") or {}).get("back", []):
+        if abs(float(kb["start"]) - float(b["start"])) < 1 and abs(float(kb["end"]) - float(b["end"])) < 1:
+            return [float(m["x0"]) * MM for m in kb["modules"][1:]]
+    n = max(1, round(bw / 0.60))
+    return [bw * k / n for k in range(1, n)]
+
+
+def _oven_columns(it: dict) -> list[tuple[float, set[str]]]:
+    """(centre m from the local left edge, oven roles) per cabinet module that holds an oven."""
+    cols: list[tuple[float, set[str]]] = []
+    for m in (it.get("kitchen") or {}).get("modules", []):
+        roles = {r for r in m["roles"] if r in ("oven", "oven_compact")}
+        if roles:
+            cols.append(((float(m["x0"]) + float(m["w"]) / 2) * MM, roles))
+    return cols
+
+
 def _add_built_in_ovens(f: StyledItemFrame, mats: dict, plinth: float, under_counter: float | None = None) -> None:
     """Place built-in oven and/or stacked compact combi-microwave per column, with horizontal niche seams.
 
     ``under_counter`` = worktop underside (m): base-unit ovens (island/run) sit just under it, side by side."""
-    cols: list[tuple[float, set[str]]] = []
-    for feat in f.it.get("feature_offsets", []):
-        role = feat.get("role")
-        if role not in ("oven", "oven_compact"):
-            continue
-        off = float(feat["offset"]) * MM
-        for c_off, roles in cols:
-            if abs(off - c_off) < 0.05:
-                roles.add(role)
-                break
-        else:
-            cols.append((off, {role}))
+    cols = _oven_columns(f.it)
     for off, roles in cols:
         lx = -f.w / 2 + off
         has_main = "oven" in roles
@@ -780,7 +751,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         fy = -d / 2 + front_d / 2
         f.box(0, fy + 0.04, 0.0, w - 0.08, front_d - 0.08, plinth, mats["metal_hardware"])
         f.box(0, fy, plinth, w - 0.02, front_d, carc_h, front_mat, bevel=0.008)
-        _add_cabinet_seams(f, -d / 2 - 0.001, plinth, carc_h, mats, w_span=w - 0.02, features=it.get("feature_offsets"))
+        _add_cabinet_seams(f, -d / 2 - 0.001, plinth, carc_h, mats, w_span=w - 0.02)
         _add_built_in_ovens(f, mats, plinth, under_counter=h - top)
         y_back0 = -d / 2 + front_d  # back face of the front row
         for b in backs:
@@ -794,9 +765,8 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
             by = y_back0 + bo + bd / 2
             f.box(lx, by - 0.04, 0.0, bw - 0.02, bd - 0.08, plinth, mats["metal_hardware"])
             f.box(lx, by, plinth, bw - 0.004, bd, carc_h, front_mat, bevel=0.006)
-            n_mod = max(1, round(bw / 0.60))
-            for k in range(1, n_mod):  # door seams on the back face
-                f.box(lx - bw / 2 + bw * k / n_mod, y_back0 + bo + bd + 0.001, plinth, 0.005, 0.008, carc_h,
+            for sx in _back_seams(it, b, bw):  # door seams on the back face
+                f.box(lx + bw / 2 - sx, y_back0 + bo + bd + 0.001, plinth, 0.005, 0.008, carc_h,
                       mats["metal_hardware"])  # fmt: skip
         f.box(0, 0, h - top, w, d, top, mats["kitchen_island_worktop"], bevel=0.008)
         _add_kitchen_features(f, mats, h)
@@ -818,7 +788,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         front_mat = accent_mat or mats["kitchen_fronts"]
         f.box(0, 0.03, 0.0, w - 0.02, d - 0.08, plinth, mats["metal_hardware"])
         f.box(0, 0, plinth, w, d, h - plinth, front_mat, bevel=0.006)
-        _add_cabinet_seams(f, -d / 2 - 0.001, plinth, h - plinth, mats, features=it.get("feature_offsets"))
+        _add_cabinet_seams(f, -d / 2 - 0.001, plinth, h - plinth, mats)
         _add_built_in_ovens(f, mats, plinth)
 
     elif t == "wall_cabinets":

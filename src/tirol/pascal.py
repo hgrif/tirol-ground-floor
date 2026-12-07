@@ -35,6 +35,16 @@ from pathlib import Path
 
 from shapely.geometry import LineString, Polygon
 
+from tirol.design.kitchen import (
+    FREESTANDING_RUNS,
+    RUN_TIERS,
+    SINGLE_UNITS,
+    expand,
+    kitchen_tier,
+    layout_modules,
+    module_label,
+    roles_for,
+)
 from tirol.paths import outputs
 from tirol.plan import Plan
 from tirol.sh3d import centreline
@@ -342,80 +352,11 @@ def add_rooms(scene: Scene, plan: Plan) -> None:
 
 PLINTH = 100  # mm, Pascal's default plinth
 COUNTERTOP = 20  # mm, Pascal's default worktop thickness
-BASE_DEPTH = 600  # mm, module depth of islands / peninsulas (the rest is worktop overhang at the back)
 MAX_RUN_WIDTH = 3000  # mm: Pascal cabinet.width max (schema/nodes/cabinet.js @ core 1.1.6)
 MAX_BACK_OVERHANG = 450  # mm: Pascal cabinet.countertopBackOverhang max
-FILLER_MIN = 150  # mm: a smaller leftover gap widens its neighbour instead of becoming a module
-
-# role -> (module width mm, module label); widths follow our library (IKEA METOD 60 / 80)
-BASE_ROLES = {
-    "sink": (800, "Sink"),
-    "hob": (800, "Induction hob"),
-    "dishwasher": (600, "Dishwasher"),
-    "oven": (600, "Oven"),  # built-under oven (e.g. under the hob of an island)
-    "oven_compact": (600, "Compact oven"),
-}
-TALL_ROLES = {
-    "fridge": (600, "Fridge"),
-    "freezer": (600, "Freezer"),
-    "oven": (600, "Oven"),
-    "oven_compact": (600, "Compact oven"),
-}
-# single-unit library items -> (tier, role)
-SINGLE_UNITS = {
-    "sink_unit": ("base", "sink"),
-    "hob_unit": ("base", "hob"),
-    "dishwasher": ("base", "dishwasher"),
-    "oven_column": ("tall", "oven"),
-    "fridge_tall": ("tall", "fridge"),
-}
-RUN_TIERS = {
-    "kitchen_run": "base",
-    "kitchen_island": "base",
-    "kitchen_peninsula": "base",
-    "kitchen_counter_through_wall": "base",
-    "kitchen_run_tall": "tall",
-    "wall_cabinets": "wall",
-}
-FREESTANDING_RUNS = {"kitchen_island", "kitchen_peninsula", "kitchen_counter_through_wall"}
-
-
-def layout_modules(width: float, features: list[tuple[str, float]], tier: str) -> list[dict]:
-    """Split a run of ``width`` mm into modules: one per feature group (roles at the same offset share a module),
-    centred on its offset where it fits, and 600-ish filler modules in between. Returns ``{x0, w, roles}`` in mm
-    from the run's local left end."""
-    roles_table = TALL_ROLES if tier == "tall" else BASE_ROLES
-    groups: dict[float, list[str]] = {}
-    for role, off in sorted(features, key=lambda f: f[1]):
-        if role in roles_table:
-            groups.setdefault(off, []).append(role)
-    placed, end = [], 0.0
-    for off, roles in sorted(groups.items()):
-        ovens = [r for r in roles if r in ("oven", "oven_compact")]
-        # a hob over a built-under oven sits on the oven's 600 unit (the hob glass may span the neighbours)
-        w = max(roles_table[r][0] for r in (ovens or roles))
-        x0 = min(max(off - w / 2, end, 0.0), width - w)
-        if x0 < end - 1e-6:  # no room left: squeeze into what remains
-            x0, w = end, width - end
-        if w <= 0:
-            continue
-        placed.append({"x0": x0, "w": w, "roles": roles})
-        end = x0 + w
-    out, cursor = [], 0.0
-    for mod in [*placed, {"x0": width, "w": 0.0, "roles": None}]:
-        gap = mod["x0"] - cursor
-        if gap >= FILLER_MIN:
-            n = max(1, round(gap / 600))
-            out += [{"x0": cursor + k * gap / n, "w": gap / n, "roles": []} for k in range(n)]
-        elif gap > 1e-6:  # sliver: widen the previous module, or the next one at the start of the run
-            if out:
-                out[-1]["w"] += gap
-            elif mod["roles"] is not None:
-                mod["x0"], mod["w"] = cursor, mod["w"] + gap
-        if mod["roles"] is not None:
-            out.append(mod)
-        cursor = mod["x0"] + mod["w"]
-    return out
+# module layout, appliance widths and kitchen item kinds: one shared model (tirol.design.kitchen)
+BASE_ROLES = roles_for("base")
+TALL_ROLES = roles_for("tall")
 
 
 def _stack(module_id: str, tier: str, roles: list[str], carcass: float) -> list[dict]:
@@ -461,11 +402,7 @@ def _stack(module_id: str, tier: str, roles: list[str], carcass: float) -> list[
     return [c(0, "drawer", drawerCount=3)]
 
 
-def _module_label(tier: str, roles: list[str]) -> str:
-    table = TALL_ROLES if tier == "tall" else BASE_ROLES
-    if roles:
-        return " + ".join(table[r][1] for r in roles)
-    return {"base": "Drawer base", "tall": "Tall larder", "wall": "Wall cabinet"}[tier]
+_module_label = module_label
 
 
 def _split_runs(modules: list[dict], width: float) -> list[tuple[float, float, list[dict]]]:
@@ -599,13 +536,10 @@ def add_cabinet_run(
     MAX_RUN_WIDTH. A two-sided island (``back_cabinets``) gets back-facing runs too, each with its own worktop
     (Pascal caps the worktop's back overhang at MAX_BACK_OVERHANG)."""
     w, d, h, z0 = it.w, it.d, it.h, it.z0
-    backs = list(getattr(it.spec, "back_cabinets", None) or []) if freestanding else []
-    if backs:  # cupboards on both long sides: the front row is what the back rows leave of the depth
-        depth = max(300.0, d - max(b.depth + b.offset for b in backs))
-        back_overhang = 0.0
-    else:
-        depth = BASE_DEPTH if freestanding and d > BASE_DEPTH else d
-        back_overhang = min(MAX_BACK_OVERHANG, d - depth) if freestanding else 0
+    kit = expand(it) if kitchen_tier(it.lib.key) else None
+    backs = kit["back"] if kit else []
+    depth = kit["front_depth"] if kit else d
+    back_overhang = 0.0 if backs or not freestanding else min(MAX_BACK_OVERHANG, d - depth)
     z_shift = (d - depth) / 2  # modules sit at the front of a deeper island footprint; the worktop overhangs behind
     if tier == "base":
         carcass = h - PLINTH - COUNTERTOP
@@ -621,23 +555,23 @@ def add_cabinet_run(
         "features": [{"role": r, "offset": o} for r, o in features],
     }
     run_id = _emit_runs(
-        scene, it, key="", label=label, tier=tier, modules=layout_modules(w, features, tier), width=w,
+        scene, it, key="", label=label, tier=tier,
+        modules=kit["modules"] if kit else layout_modules(w, features, tier), width=w,
         lx0=-w / 2, ly=0.0, rotation=it.spec.rotation, depth=depth, carcass=carcass, countertop=tier == "base",
         back_overhang=back_overhang, z_shift=z_shift, freestanding=freestanding, meta=meta,
     )  # fmt: skip
     y_back0 = -d / 2 + depth  # item-local y of the front row's back face (front = -y)
     for j, b in enumerate(backs):
-        bw, bd = b.end - b.start, b.depth
-        if bw <= 50 or bd <= 50:
-            continue
-        knee = min(MAX_BACK_OVERHANG, max(0.0, d / 2 - (y_back0 + b.offset + bd)))  # open worktop beyond the back units
+        bw, bd = b["end"] - b["start"], b["depth"]
+        knee = min(MAX_BACK_OVERHANG, max(0.0, d / 2 - (y_back0 + b["offset"] + bd)))  # open worktop beyond
         _emit_runs(
             scene, it, key=f"back{j}", label=f"{label} back {j + 1}", tier="base",
-            modules=layout_modules(bw, [], "base"), width=bw,
-            lx0=b.end - w / 2,  # the back run faces the other way: its local left end is the stretch's end
-            ly=y_back0 + b.offset + bd / 2, rotation=it.spec.rotation + 180, depth=bd, carcass=carcass, countertop=True,
-            back_overhang=knee, z_shift=0.0, freestanding=True,
-            meta={"tirol_type": it.lib.key, "back_mm": {"start": b.start, "end": b.end, "depth": bd, "offset": b.offset}},
+            modules=b["modules"], width=bw,
+            lx0=b["end"] - w / 2,  # the back run faces the other way: its local left end is the stretch's end
+            ly=y_back0 + b["offset"] + bd / 2, rotation=it.spec.rotation + 180, depth=bd, carcass=carcass,
+            countertop=True, back_overhang=knee, z_shift=0.0, freestanding=True,
+            meta={"tirol_type": it.lib.key,
+                  "back_mm": {"start": b["start"], "end": b["end"], "depth": bd, "offset": b["offset"]}},
         )  # fmt: skip
     return run_id
 

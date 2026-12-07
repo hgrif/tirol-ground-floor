@@ -1949,7 +1949,29 @@
      "role": "fridge",
      "offset": 900.0
     }
-   ]
+   ],
+   "kitchen": {
+    "tier": "tall",
+    "freestanding": false,
+    "front_depth": 620,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 600,
+      "roles": [
+       "freezer"
+      ]
+     },
+     {
+      "x0": 600.0,
+      "w": 600,
+      "roles": [
+       "fridge"
+      ]
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "K_run_sink",
@@ -2002,7 +2024,39 @@
      "role": "dishwasher",
      "offset": 520.0
     }
-   ]
+   ],
+   "kitchen": {
+    "tier": "base",
+    "freestanding": false,
+    "front_depth": 620,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 220.0,
+      "roles": []
+     },
+     {
+      "x0": 220.0,
+      "w": 600,
+      "roles": [
+       "dishwasher"
+      ]
+     },
+     {
+      "x0": 820.0,
+      "w": 800,
+      "roles": [
+       "sink"
+      ]
+     },
+     {
+      "x0": 1620.0,
+      "w": 400.0,
+      "roles": []
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "K_wall_cab",
@@ -2037,7 +2091,30 @@
    "z0": 1450,
    "h": 800,
    "features": {},
-   "feature_offsets": []
+   "feature_offsets": [],
+   "kitchen": {
+    "tier": "wall",
+    "freestanding": false,
+    "front_depth": 370,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 673.3,
+      "roles": []
+     },
+     {
+      "x0": 673.3,
+      "w": 673.3,
+      "roles": []
+     },
+     {
+      "x0": 1346.7,
+      "w": 673.3,
+      "roles": []
+     }
+    ],
+    "back": []
+   }
   },
   {
    "id": "K_island",
@@ -2102,6 +2179,104 @@
      "depth": 300.0
     }
    ],
+   "kitchen": {
+    "tier": "base",
+    "freestanding": true,
+    "front_depth": 600.0,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 320.0,
+      "roles": []
+     },
+     {
+      "x0": 320.0,
+      "w": 600,
+      "roles": [
+       "hob",
+       "oven"
+      ]
+     },
+     {
+      "x0": 920.0,
+      "w": 600,
+      "roles": [
+       "oven_compact"
+      ]
+     },
+     {
+      "x0": 1520.0,
+      "w": 560.0,
+      "roles": []
+     },
+     {
+      "x0": 2080.0,
+      "w": 560.0,
+      "roles": []
+     },
+     {
+      "x0": 2640.0,
+      "w": 560.0,
+      "roles": []
+     }
+    ],
+    "back": [
+     {
+      "start": 0.0,
+      "end": 1780.0,
+      "depth": 600.0,
+      "offset": 0,
+      "modules": [
+       {
+        "x0": 0.0,
+        "w": 593.3,
+        "roles": []
+       },
+       {
+        "x0": 593.3,
+        "w": 593.3,
+        "roles": []
+       },
+       {
+        "x0": 1186.7,
+        "w": 593.3,
+        "roles": []
+       }
+      ]
+     },
+     {
+      "start": 1780.0,
+      "end": 2045.0,
+      "depth": 440.0,
+      "offset": 160.0,
+      "modules": [
+       {
+        "x0": 0.0,
+        "w": 265.0,
+        "roles": []
+       }
+      ]
+     },
+     {
+      "start": 2045.0,
+      "end": 3200.0,
+      "depth": 600.0,
+      "offset": 0,
+      "modules": [
+       {
+        "x0": 0.0,
+        "w": 577.5,
+        "roles": []
+       },
+       {
+        "x0": 577.5,
+        "w": 577.5,
+        "roles": []
+       }
+      ]
+     }
+    ]
+   },
    "back_cabinets": [
     {
      "start": 0.0,

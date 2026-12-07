@@ -24,6 +24,7 @@ from shapely.ops import polylabel, unary_union
 
 from tirol.design.apply import AppliedVariant, PlacedItem, soil_stack_point
 from tirol.design.checks import Finding, Report
+from tirol.design.kitchen import expand as expand_kitchen
 from tirol.design.library import is_person
 from tirol.export import opening_boxes
 from tirol.paths import outputs
@@ -296,6 +297,7 @@ def _draw_items(ax, items: list[PlacedItem], mmpt: float) -> None:
         s = min(140.0, 0.2 * it.w, 0.4 * it.d)
         tri = [(mx + px * s, my + py * s), (mx - px * s, my - py * s), (mx + fx * s * 1.1, my + fy * s * 1.1)]
         ax.add_patch(MplPolygon(tri, closed=True, fc="#1f2937", ec="none", zorder=9))
+        _draw_kitchen_modules(ax, it)
         # feature points of runs (sink / hob / ...)
         for role, (x, y) in it.feature_points().items():
             if it.spec.features:
@@ -322,6 +324,27 @@ def _draw_items(ax, items: list[PlacedItem], mmpt: float) -> None:
             txt = f"{name}\n{dims}"
         ax.text(lx, ly, txt, fontsize=fs, ha="center", va="center", rotation=_upright(rot), zorder=10,
                 color="#111827", linespacing=1.1, rotation_mode="anchor")  # fmt: skip
+
+
+def _draw_kitchen_modules(ax, it: PlacedItem) -> None:
+    """Cabinet module seams (thin lines across the front row) and back-row outlines, from the shared layout."""
+    k = expand_kitchen(it)
+    if not k or k["tier"] == "wall":
+        return
+    y0, y1 = -it.d / 2, -it.d / 2 + k["front_depth"]
+    for m in k["modules"][1:]:
+        x = m["x0"] - it.w / 2
+        (ax0, ay0), (ax1, ay1) = it.local_to_world(x, y0), it.local_to_world(x, y1)
+        ax.plot([ax0, ax1], [ay0, ay1], color="#1f2937", lw=0.35, zorder=9)
+    for b in k["back"]:
+        by0 = y1 + b["offset"]
+        corners = [(b["start"], by0), (b["end"], by0), (b["end"], by0 + b["depth"]), (b["start"], by0 + b["depth"])]
+        pts = [it.local_to_world(x - it.w / 2, y) for x, y in corners]
+        ax.add_patch(MplPolygon(pts, closed=True, fc="none", ec="#1f2937", lw=0.45, zorder=9))
+        for m in b["modules"][1:]:  # back rows are laid out from their end (they face the other way)
+            x = b["end"] - m["x0"] - it.w / 2
+            (ax0, ay0), (ax1, ay1) = it.local_to_world(x, by0), it.local_to_world(x, by0 + b["depth"])
+            ax.plot([ax0, ax1], [ay0, ay1], color="#1f2937", lw=0.35, zorder=9)
 
 
 def _draw_triangle(ax, items: list[PlacedItem]) -> list[float] | None:

@@ -141,6 +141,7 @@ class Feature(_Strict):
     role: Literal["sink", "hob", "fridge", "freezer", "oven", "oven_compact", "dishwasher", "tap"]
     offset: float
     depth: float = 0
+    w: float | None = None  # module width override (mm), e.g. a 700 fridge column; default from kitchen.APPLIANCES
 
 
 class BackCabinet(_Strict):

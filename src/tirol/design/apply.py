@@ -20,6 +20,7 @@ from shapely import affinity
 from shapely.geometry import Point as ShpPoint
 from shapely.geometry import Polygon, box
 
+from tirol.design.kitchen import expand as expand_kitchen
 from tirol.design.library import LibraryItem, get
 from tirol.design.model import ItemSpec, Variant
 from tirol.design.shapes import organic_outline
@@ -196,9 +197,15 @@ def items_geometry(items: list[PlacedItem]) -> list[dict]:
             "h": it.h,
             "features": {k: [round(x, 1), round(y, 1)] for k, (x, y) in it.feature_points().items()},
             "feature_offsets": [
-                {"role": f.role, "offset": f.offset, **({"depth": f.depth} if f.depth else {})}
+                {
+                    "role": f.role,
+                    "offset": f.offset,
+                    **({"depth": f.depth} if f.depth else {}),
+                    **({"w": f.w} if f.w else {}),
+                }
                 for f in it.spec.features
             ],
+            **({"kitchen": k} if (k := expand_kitchen(it)) else {}),
             **({"back_cabinets": [b.model_dump() for b in it.spec.back_cabinets]} if it.spec.back_cabinets else {}),
             **({"style_tag": it.spec.style_tag} if it.spec.style_tag else {}),
             **({"color": it.spec.color} if it.spec.color else {}),

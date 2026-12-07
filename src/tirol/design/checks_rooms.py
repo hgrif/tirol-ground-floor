@@ -22,22 +22,23 @@ from tirol.design.checks_common import (
     load_bearing_state,
     pt,
 )
+from tirol.design.kitchen import rule
 from tirol.plan import wall_solid
 
-# kitchen (NKBA-style guidance, see tirol.design.library)
-LEG_MIN, LEG_MAX = 1200.0, 2700.0
-SUM_MIN, SUM_MAX = 4000.0, 7900.0
-COUNTER_MIN = 2400.0
-HOB_W, SINK_W = 600.0, 600.0  # assumed appliance widths for landing / prep-space measurements
-HOB_LANDING = 300.0
-SINK_HOB_GAP = 600.0
-ISLAND_WARN, ISLAND_ERROR = 1200.0, 900.0
+# kitchen: values (with sources) live in tirol.design.kitchen.RULES
+LEG_MIN, LEG_MAX = rule("triangle_leg_min"), rule("triangle_leg_max")
+SUM_MIN, SUM_MAX = rule("triangle_sum_min"), rule("triangle_sum_max")
+COUNTER_MIN = rule("counter_min")
+HOB_W, SINK_W = rule("assumed_hob_w"), rule("assumed_sink_w")  # for landing / prep-space measurements
+HOB_LANDING = rule("hob_landing")
+SINK_HOB_GAP = rule("sink_hob_gap")
+ISLAND_WARN, ISLAND_ERROR = rule("island_warn"), rule("island_error")
 ISLAND_KEYS = ("kitchen_island", "kitchen_peninsula")
 # owner's appliance programme for every option (2026-12-04): large fridge + large freezer, each in a tall unit;
 # dishwasher; two ovens (one full-size, one compact combi-microwave); electric (induction) hob; sink with tap
 KITCHEN_PROGRAM = ("sink", "hob", "dishwasher", "fridge", "freezer", "oven", "oven_compact")
 TALL_ROLES = ("fridge", "freezer")
-TALL_MIN_H = 1800.0  # a 178 cm integrated niche + plinth needs a column of ~1.9-2.0 m
+TALL_MIN_H = rule("tall_min_h")  # a 178 cm integrated niche + plinth needs a column of ~1.9-2.0 m
 
 # sanitary (Bouwbesluit 2012 / Bbl; NEN 1814 / Woonkeur practice)
 WC_MIN = (850.0, 1200.0)

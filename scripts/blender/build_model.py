@@ -1125,10 +1125,11 @@ def build_item(it: dict, coll) -> None:
         backs = it["back_cabinets"]
         front_d = max(0.30, d - max(float(b["depth"]) + float(b.get("offset", 0)) for b in backs) * MM)
         f.box(0, -d / 2 + front_d / 2 + 0.01, 0.0, w, front_d - 0.02, h - top, body)  # cook-side row
-        for feat in it.get("feature_offsets", []):  # dark oven fronts under the worktop
-            if feat.get("role") in ("oven", "oven_compact"):
-                ov_h = 0.595 if feat["role"] == "oven" else 0.455
-                lx = -w / 2 + float(feat["offset"]) * MM
+        for mod in (it.get("kitchen") or {}).get("modules", []):  # dark oven fronts under the worktop
+            ovens = [r for r in mod["roles"] if r in ("oven", "oven_compact")]
+            if ovens:
+                ov_h = 0.595 if "oven" in ovens else 0.455
+                lx = -w / 2 + (float(mod["x0"]) + float(mod["w"]) / 2) * MM
                 f.box(lx, -d / 2 - 0.004, h - top - 0.02 - ov_h, 0.58, 0.01, ov_h, dark)
         for b in backs:  # back-side rows per stretch; the rest of the back is open overhang
             x0, x1, bd = float(b["start"]) * MM, float(b["end"]) * MM, float(b["depth"]) * MM
