@@ -1,6 +1,6 @@
 # Plan: moving day-to-day design work into Pascal
 
-Status: phases 1, 2, 2b and 3 done (2026-12-07); phase 4 (finishes from Pascal) next. Background:
+Status: phases 1, 2, 2b, 3 and 4 done (2026-12-07); phase 5 (pictures from Pascal) next. Background:
 - [research/pascal_vs_blender/README.md](research/pascal_vs_blender/README.md) (side-by-side test of `optie_2`);
 - [tools/pascal_editor.md](tools/pascal_editor.md) (current export and push);
 - the architecture review of 2026-12-07 (step B is done: one shared kitchen model in `src/tirol/design/kitchen.py`).
@@ -183,11 +183,36 @@ The original brief:
 - Test: push, then pull with no edits, gives an empty op list. Moving one cabinet and one wall gives exactly
   those ops.
 
-### 4. Finishes from Pascal
-- Pull the paint per surface (walls inside and outside, floors, cabinet fronts, item parts) into
-  `model/styles/<style>.json` or the variant's item `color`.
-- Blender's styled renders then reproduce what the owner painted.
-- Limits found: painting needs a named wall face for 12 of 34 walls, and cabinet fronts paint per module.
+### 4. Finishes from Pascal (done 2026-12-07)
+Reference: [tools/pascal_editor.md](tools/pascal_editor.md#painting-finishes-back-into-the-variant--style).
+Built: `src/tirol/pascal_paint.py` — `paint_ops(pushed, edited, variant) -> (op argv lists, notes)`, which phase 3
+calls, so paint comes back through the same `tirol pascal <v> --pull [--apply]` as the geometry (dry run by default; the `--paint` flag of the first cut was folded into it at the merge). Tests: `tests/test_pascal_paint.py`.
+
+Decisions:
+- **Uniform → style, local → item.** A paint that covers *every* surface of one style material in one colour becomes
+  `paint <v> <material> <hex> --style <style>`: interior wall faces → `walls`, floor slabs (not the storage /
+  technical / utility rooms, which Blender floors with its fixed `terrace`) → `floor`, ceilings → `ceiling`, door /
+  window frames, casings, sills, leaves → `window_frames`, the stair → `stair`. Cabinets (every module front of a
+  run, island or box cabinet) and furniture items become the item's `color` with `--part <slot>` of the owning part
+  (base items go to the tweaks), which Blender's styled build already prefers over the style material.
+- **No format change.** Per-wall, per-room, per-module and exterior-face finishes have no target that Blender draws
+  (one wall material, one floor material, one front colour per item, no facade material); they are printed as notes,
+  never silently dropped. Worktop / carcass / plinth, generated dining chairs, two colours on one item and paint
+  reset to the default are notes too.
+- **Values**: plain hex, `library:<id>` (mapped to its preview colour; `src/tirol/pascal_materials.json`, 138
+  materials of Pascal 1.1.6, `scripts/pascal_material_library.py`; textured ones flagged) and `scene:<id>` (exact-hex
+  paint, the graph's `materials`). A zone's `floor.finish` counts as its slabs' paint.
+- **Baseline**: `pushed.json` keeps only id + version, so the comparison base is `scene.json` (what `--open` sent;
+  `baseline()` takes a `graph` from `pushed.json` if phase 3 starts storing one). Only paint fields are compared.
+- Exporter: slabs carry `metadata.zone`, so a floor paint knows `floor` vs `terrace`.
+
+Limits, investigated:
+- "Named wall face for 12 of 34 walls" is the MCP `paint role:"interior"` refusing (`side_unknown`) walls whose face is
+  only partly inside a room; the brush paints a face directly and the pull reads `slots.a` / `slots.b`, so hand
+  painting is not limited. Not fixable in the export (it depends on Pascal's room coverage); scripts must name `a` /
+  `b`, which the export's `frontSide` / `backSide` + interior `slots` make clear.
+- Cabinet fronts paint per module (a run's `front` only paints end / back panels): the pull maps a run only when all
+  its modules carry one front colour.
 
 ### 5. Pictures from Pascal
 - Keep the browser camera capture (`docs/research/pascal_vs_blender/scripts/`) as an optional
@@ -216,8 +241,8 @@ The original brief:
 | 1 | Export completeness (GLBs, slabs, bearing, then remaining items) | M | — |
 | 2 | `tirol op` + check skills (done) | L | step B (done) |
 | 2b | Parts + recipes, `tirol mix`, `compare-slot` (done) | M–L | best before 2's `op` writes land, so ops target parts from the start |
-| 3 | Pull → ops | M | 2 (and 2b for `tirol_part`) |
-| 4 | Finishes from Pascal | S–M | 3 |
+| 3 | Pull → ops (done) | M | 2 (and 2b for `tirol_part`) |
+| 4 | Finishes from Pascal (done) | S–M | 3 |
 | 5 | `--shots` capture | S | 1 |
 
 Merge each phase to `main` when its checks pass. The full neutral Blender refresh happens once, on `main`, and only
