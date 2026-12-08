@@ -416,6 +416,12 @@ def test_dining_tables_get_chairs_facing_the_table(exported):
     nodes = scene["nodes"]
     for it in (i for i in items if i.lib.key.startswith("dining_table")):
         chairs = [n for n in nodes.values() if n["metadata"].get("table") == it.id]
+        ring = max(it.w, it.d) / 2 + pascal.CHAIR_RING_MM
+        if any(
+            o.lib.key == "dining_chair" and math.hypot(o.spec.x - it.spec.x, o.spec.y - it.spec.y) < ring for o in items
+        ):  # explicit dining_chair items at this table (optie_3 since 2026-12-08) replace the generated ones
+            assert chairs == [], it.id
+            continue
         assert len(chairs) == _seat_count(it) > 0, it.id
         coll = scene["collections"][f"collection_{slug(it.id)}"]
         table = [n for n in nodes.values() if n["metadata"].get("tirol_id") == it.id and "seat" not in n["metadata"]]
@@ -555,12 +561,13 @@ def test_wall_items_hang_on_the_wall_face_behind_them(exported):
 
 
 def test_hosted_items_in_the_variants():
-    """optie_2/3 have wall art and a wall TV, every exported variant has pendants: all exported, none skipped."""
-    for name in ("optie_2", "optie_3"):
+    """optie_2/3 have wall art and a wall TV, optie_2 has pendants (optie_3 has no lamps since 2026-12-08): all
+    exported, none skipped."""
+    for name, expected in (("optie_2", HOSTED), ("optie_3", HOSTED - {"pendant_light"})):
         plan, items = PLANS[name]
         scene = build_scene(plan, items, name)
         hosted = [n for n in scene["nodes"].values() if n["type"] == "item" and n["asset"].get("attachTo")]
-        assert {n["metadata"]["tirol_type"] for n in hosted} == HOSTED, name
+        assert {n["metadata"]["tirol_type"] for n in hosted} == expected, name
 
 
 def test_wall_item_without_a_wall_in_reach_is_skipped():

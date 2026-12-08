@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Storage as a side entrance / mudroom: partition at y 7923 with a passage and a cabinet-front door, larder + oven/freezer columns in the cabinet strip.",
+ "description": "Storage as a side entrance / mudroom: partition at y 7923 (solid), storage door moved into the end wall W_left so it opens into the living room; two armchairs on the garden side where the cabinet strip was (owner 2026-12-08).",
  "walls_remove": ["X_berging_kitchen"],
  "walls_add": [
   {
@@ -13,76 +13,50 @@
    "type": "partition",
    "load_bearing": "unknown",
    "source": "variant: owner 2026-12-04 (sketch pad 'These cabinets should align with the wall'); same move as optie_2's X_berging_kitchen_o2 (kitchen face y 8040)"
-  },
-  {
-   "id": "C_strip_door_wall",
-   "name": "Cabinet-strip door panel (storage door in the cabinet front plane)",
-   "path": [[-2386, 8665], [-1581, 8665]],
-   "thickness": 20,
-   "grow": "right",
-   "height": 2350,
-   "type": "partition",
-   "load_bearing": false,
-   "source": "variant: owner 2026-12-03/2026-12-04 (storage door is part of the cabinet strip, in its kitchen-facing front, flush with the 1985 rear wall's garden face y 8650); 2026-12-06 shifted 81 mm west (x -2386..-1581) so the freezer fits beside the ovens in C_strip_e"
-  }
- ],
- "openings_add": [
-  {
-   "id": "O_strip_passage",
-   "wall": "X_berging_kitchen_o3",
-   "kind": "opening",
-   "x_range": [-2381, -1586],
-   "height": 2300,
-   "note": "Frameless passage in the moved storage partition behind the cabinet-strip door (same x as the old storage doorway O_berging_kitchen); 600 deep reveal through the cabinet strip to the door O_strip_door. 2026-12-06: shifted 81 mm west with the storage door (freezer beside the ovens in C_strip_e)."
-  },
-  {
-   "id": "O_strip_door",
-   "wall": "C_strip_door_wall",
-   "kind": "door",
-   "x_range": [-2386, -1581],
-   "height": 2350,
-   "leaf": "cabinet",
-   "swing": {"into": "left", "hinge": "start"},
-   "note": "Full-height (2350 mm) closed flush storage door integrated in the cabinet strip in the same style as the adjacent ceiling-height wardrobe cabinets C_strip_w and C_strip_e (owner 2026-12-03/2026-12-04), sitting in the cabinet front plane (y 8650) flush with the cabinet fronts. Hinged on its slanted-wall side, opens into the dining/kitchen towards the garden (owner 2026-12-04 sketch: 'opens like this'). 2026-12-06: shifted 81 mm west (x -2386..-1581, width unchanged) so C_strip_e takes the freezer beside the ovens."
   }
  ],
  "rooms_modify": [
   {
    "id": "R_storage",
-   "name_en": "Side entrance / mudroom (storage, empty)",
+   "name_en": "Storage / mudroom (door to the living room)",
    "zone": "hall",
-   "polygon": [[-1993, 2466], [-380, 2466], [-380, 7923], [-2898, 7923]]
+   "polygon": [[-1993, 2466], [-380, 2466], [-380, 7923], [-2898, 7923]],
+   "note": "Owner 2026-12-08: the cabinet strip and its door are gone; the storage is reached from the street door O_berging_front and from the living room through the new door O_storage_living in W_left. The partition X_berging_kitchen_o3 (y 7923) is solid now."
   }
  ],
  "items": [
   {
-   "id": "C_strip_w",
-   "type": "wardrobe",
-   "x": -2647.5,
-   "y": 8350.0,
+   "id": "C_chair_w",
+   "type": "armchair_luca",
+   "x": -2250,
+   "y": 8585,
    "rotation": 180,
-   "w": 523.0,
-   "h": 2350,
-   "note": "Cabinet strip, part 1: from the slanted wall to the storage door (x -2909..-2386); front flush with the garden face of the 1985 rear wall (y 8650), facing the dining/kitchen (owner 2026-12-04 'these cabinets should align with the wall'). Full extension ceiling height (2350, custom/scribed). 2026-12-06 (owner: 'freezer can go next to the oven'): plain larder / cabinet storage again (shelves or pull-outs), 523 wide (was 604 with the freezer column; the storage door shifted 81 mm west so the freezer fits beside the ovens in C_strip_e). Back corner 10 mm off X_slant at y 8050 (the filler along the slant is scribed on site). Library type wardrobe (ceiling-height storage carcass; kitchen_run_tall has a 600 minimum).",
-   "d": 600.0,
-   "label": "Larder cabinet (cabinet strip)"
+   "label": "Luca lounge chair (west)",
+   "color": "#E6B08C",
+   "note": "Owner 2026-12-08: the cabinet strip on the garden side of the storage (C_strip_w, C_strip_e + the flush storage door) is removed; two armchairs stand where it was, backs 10 mm off the storage partition X_berging_kitchen_o3 (garden face y 8040), facing the dining room/garden. Library armchair_luca (the owner's Bronx71 Luca pick, 920 x 1070, freed from the shed): x -2710..-1790, y 8050-9120; 330 gap to the east chair for a side table; >= 100 to the slanted wall."
   },
   {
-   "id": "C_strip_e",
-   "type": "kitchen_run_tall",
-   "x": -981.0,
-   "y": 8350.0,
+   "id": "C_chair_e",
+   "type": "armchair_luca",
+   "x": -1000,
+   "y": 8585,
    "rotation": 180,
-   "w": 1200.0,
-   "h": 2350,
-   "note": "Cabinet strip, part 2: from the storage door to the end wall W_left (x -1581..-381), front flush with the 1985 rear wall's garden face (y 8650), facing the dining/kitchen; ceiling height 2350 (custom/scribed). Appliance logic 2026-12-06 (owner: 'freezer can go next to the oven'): two 600 tall columns side by side: east (x -981..-381, against the end wall, nearest the counter and the O_rear_1 walkway) the 60 oven + 45 compact combi-microwave stacked at eye level with a pull-out landing shelf at ~900 directly under them; west (x -1581..-981) the integrated freezer column, door hinged on its west side so the open leaf swings away from the oven fronts and stays clear of the storage door O_strip_door (hinge x -2386, 805 away). Was 1119 wide (oven column + 519 larder, freezer in C_strip_w). With C_strip_w and the flush storage door it still reads as one ceiling-height cabinet wall.",
-   "d": 600.0,
-   "features": [
-    {"role": "oven", "offset": 300.0},
-    {"role": "oven_compact", "offset": 300.0},
-    {"role": "freezer", "offset": 900.0}
-   ],
-   "label": "Oven column + freezer column (cabinet strip)"
+   "label": "Luca lounge chair (east)",
+   "color": "#E6B08C",
+   "note": "Owner 2026-12-08: second armchair where the cabinet strip was: x -1460..-540, y 8050-9120, 160 to the end wall W_left, facing the dining room/garden."
+  }
+ ],
+ "openings_add": [
+  {
+   "id": "O_storage_living",
+   "wall": "W_left",
+   "kind": "door",
+   "y_range": [5800, 6730],
+   "height": 2300,
+   "sill": 0,
+   "leaf": "closed",
+   "swing": {"into": "right", "hinge": "end"},
+   "note": "Owner 2026-12-08: the storage door moves from the cabinet strip (O_strip_door, removed with O_strip_passage and C_strip_door_wall) to a NEW opening in the end wall W_left (load-bearing exterior cavity wall) between the storage and the living room, y 5800-6730 (930 frame), opening into the living room, hinged on its garden-side jamb so the open leaf lies along W_left towards the kitchen strip (y 6730-7660), clear of the sofa and the play mat. Position chosen on the free stretch of W_left past the sofa (y <= 4310) and the play mat (y <= 5560). New opening + lintel in the end wall -> structural engineer."
   }
  ]
 }
