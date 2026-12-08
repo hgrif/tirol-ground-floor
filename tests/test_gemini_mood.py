@@ -152,7 +152,7 @@ def test_plan_job_defaults_to_fresh_prompt_with_binding_floor_and_sample():
     assert job.prompt_source.startswith("build_mood_prompt")
     assert "FLOOR (binding)" in job.prompt and "NOT herringbone" in job.prompt
     assert [name for name, _ in job.samples] == ["floor"]
-    assert job.samples[0][1].name == "floor_versailles_oak_600.jpg"
+    assert job.samples[0][1].name == "floor_kubus_oak_140.jpg"
     text = gemini.full_instruction(job)
     assert "floor material sample" in text
     assert job.images[0] == job.base_render and len(job.images) == job.n_images
