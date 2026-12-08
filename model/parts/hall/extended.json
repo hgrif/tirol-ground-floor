@@ -68,5 +68,6 @@
    "polygon": [[3983, 0], [5200, 0], [5200, 2825], [4280, 2825], [4280, 3880], [3100, 3880], [3100, 1435], [3983, 1435]]
   },
   {"id": "R_stair", "name_en": "Stair (lower half open to the hall, trapkast under the upper half)"}
- ]
+ ],
+ "walls_paint": [{"wall": "G_hall", "side": "left", "color": "#737E4B", "note": "starter accent (tirol_main olive moss), TV wall"}]
 }

@@ -263,6 +263,13 @@ def apply_variant(variant: Variant, base: Plan | None = None) -> AppliedVariant:
         raw["walls"].append(d)
         av.added_walls.append(d)
 
+    # accent paint on single wall faces (geometry.json carries the face line: tirol.export)
+    walls_by_id = {w["id"]: w for w in raw["walls"]}
+    for wp in variant.walls_paint:
+        if wp.wall not in walls_by_id:
+            raise KeyError(f"{variant.name}: cannot paint unknown (or removed) wall {wp.wall}")
+        walls_by_id[wp.wall].setdefault("paint", {})[wp.side] = wp.color.upper()
+
     # openings: removing a wall removes its openings
     gone = {w["id"] for w in av.removed_walls}
     orphan = [o["id"] for o in raw["openings"] if o["wall"] in gone and o["id"] not in variant.openings_remove]

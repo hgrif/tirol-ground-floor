@@ -15,6 +15,7 @@ Where a paint goes (what Blender's styled renders read):
 | Pascal surface | target |
 |---|---|
 | every interior wall face, one colour | style material `walls` (`paint <v> walls <hex> --style <s>`) |
+| every segment of one wall face, one colour (not the plaster) | accent `paint-wall <v> <wall> <hex> --side <s>` |
 | every floor slab Blender floors with `floor` (not the storage / technical / utility rooms), one colour | style `floor` |
 | every ceiling, one colour | style `ceiling` |
 | every door / window frame, casing, sill, door leaf, one colour | style `window_frames` |
@@ -22,9 +23,8 @@ Where a paint goes (what Blender's styled renders read):
 | all module fronts of one cabinet run / island / box cabinet, one colour | that item's `color` (`--part <slot>`) |
 | an item's surfaces, one colour | that item's `color` (`--part <slot>`) |
 
-Anything else is a note, never a silent drop: one wall face or one room only (the variant format has no per-wall or
-per-room finish: Blender paints every wall with `walls` and every floor with `floor`), exterior faces (no facade
-material), a single cabinet module's front, worktops / carcass / plinth, generated dining chairs, two colours on
+Anything else is a note, never a silent drop: part of a wall face (an accent covers every segment of the face), one
+room only (the variant format has no per-room finish: Blender paints every floor with `floor`), a single cabinet module's front, worktops / carcass / plinth, generated dining chairs, two colours on
 one item, textured library materials (mapped to their preview colour, flagged), unknown values, unpainted resets.
 """
 
@@ -184,9 +184,13 @@ def _style_class(node: dict, slot: str) -> str | None:
 
 
 def _population(pushed: dict, cls: str) -> list[tuple[str, str]]:
-    """Every (node id, slot) of the pushed scene that Blender draws with style material `cls`."""
+    """Every (node id, slot) of the pushed scene that Blender draws with style material `cls` (wall faces with an
+    accent colour, `walls_paint`, are not plaster)."""
     out = []
     for n in _nodes(pushed).values():
+        if n.get("type") == "wall" and cls == "walls":
+            out += [(n["id"], s) for s in WALL_FACES if _style_class(n, s) == cls and not _accent(n, s)]
+            continue
         if not (n.get("metadata") or {}).get("tirol_id"):
             continue
         t = n.get("type")
@@ -200,6 +204,44 @@ def _population(pushed: dict, cls: str) -> list[tuple[str, str]]:
             continue  # the stair: one node, painting any part of it is the whole stair (see paint_ops)
         out += [(n["id"], s) for s in slots if _style_class(n, s) == cls]
     return out
+
+
+def _accent(node: dict, face: str) -> bool:
+    """A pushed wall face that carries an accent colour (the export writes `metadata.accent` = {face: hex})."""
+    return face in ((node.get("metadata") or {}).get("accent") or {})
+
+
+FACE_SIDE = {"a": "right", "b": "left"}  # tirol.pascal.PLAN_SIDE_FACE, reversed
+
+
+def _wall_face_ops(ps: list[Paint], pushed: dict, variant: str, style: str) -> tuple[list[list[str]], list[str]]:
+    """Paint on single wall faces -> `paint-wall` ops: every segment of one wall's face in one colour (the plaster
+    colour removes an accent)."""
+    ops, notes = [], []
+    plaster = (_style_colour(style, "walls") or "").upper()
+    by_face: dict[tuple[str, str], list[Paint]] = defaultdict(list)
+    for p in ps:
+        by_face[(p.tid, p.slot)].append(p)
+    segs: dict[str, list[dict]] = defaultdict(list)
+    for n in _nodes(pushed).values():
+        if n.get("type") == "wall" and (n.get("metadata") or {}).get("tirol_id"):
+            segs[n["metadata"]["tirol_id"]].append(n)
+    for (wid, face), group in sorted(by_face.items()):
+        side = FACE_SIDE[face]
+        colours = sorted({p.hex for p in group})
+        painted = {p.node["id"] for p in group}
+        missing = [n for n in segs[wid] if n["id"] not in painted]
+        if len(colours) > 1 or missing:
+            notes.append(f"{wid} {side} face: {', '.join(colours)} on {len(painted)} of {len(segs[wid])} segments: "
+                         f"an accent covers the whole face; paint every segment one colour. Not applied")  # fmt: skip
+            continue
+        was_accent = any(_accent(p.node, face) for p in group)
+        if colours[0] == plaster:
+            if was_accent:
+                ops.append(["paint-wall", variant, wid, "none", "--side", side])
+            continue
+        ops.append(["paint-wall", variant, wid, colours[0], "--side", side])
+    return ops, notes
 
 
 def _where(ps: list[Paint], limit: int = 8) -> str:
@@ -260,8 +302,12 @@ def paint_ops(pushed: dict, edited: dict, variant: str) -> tuple[list[list[str]]
     # 1. style materials: a change that covers every surface of that material, in one colour
     by_class: dict[str, list[Paint]] = defaultdict(list)
     rest: list[Paint] = []
+    faces: list[Paint] = []  # single wall faces -> accent paint (`paint-wall`)
     for p in paints:
         cls = _style_class(p.node, p.slot)
+        if p.node.get("type") == "wall" and p.slot in WALL_FACES and (cls is None or _accent(p.node, p.slot)):
+            faces.append(p)
+            continue
         (by_class[cls] if cls else rest).append(p)
     for cls, ps in sorted(by_class.items()):
         colours = sorted({p.hex for p in ps})
@@ -271,6 +317,9 @@ def paint_ops(pushed: dict, edited: dict, variant: str) -> tuple[list[list[str]]
             if colours[0] != _style_colour(style, cls):
                 ops.append(["paint", variant, cls, colours[0], "--style", style])
             continue
+        if cls == "walls":
+            faces += ps
+            continue
         for c in colours:
             some = [p for p in ps if p.hex == c]
             notes.append(
@@ -278,6 +327,10 @@ def paint_ops(pushed: dict, edited: dict, variant: str) -> tuple[list[list[str]]
                 f"surfaces): the variant format has no per-wall / per-room finish (Blender draws every one with "
                 f"style `{cls}`); paint all of them one colour to change `{cls}` in style {style}. Not applied"
             )
+
+    face_ops, face_notes = _wall_face_ops(faces, pushed, variant, style)
+    ops += face_ops
+    notes += face_notes
 
     # 2. items: one colour per item (cabinet runs: every module front)
     items: dict[str, list[Paint]] = defaultdict(list)
@@ -288,9 +341,6 @@ def paint_ops(pushed: dict, edited: dict, variant: str) -> tuple[list[list[str]]
                          f"`dining_chairs` / `accent_primary`. Not applied")  # fmt: skip
         elif t in ITEM_TYPES:
             items[p.tid].append(p)
-        elif t == "wall" and p.slot in WALL_FACES:
-            notes.append(f"{p.label} face {p.slot} (exterior) {p.hex}: no facade material in the style "
-                         f"(Blender's walls are one material). Not applied")  # fmt: skip
         elif t == "slab" and p.slot == "surface":
             notes.append(f"{p.label} floor {p.hex}: a {p.meta.get('zone')} room, drawn with Blender's fixed "
                          f"`terrace` floor (not a style material). Not applied")  # fmt: skip

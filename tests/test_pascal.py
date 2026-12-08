@@ -690,7 +690,9 @@ def test_walls_and_frames_are_painted_from_the_style(exported):
     for w in (n for n in nodes if n["type"] == "wall"):
         sides = {"a": w["frontSide"], "b": w["backSide"]}
         assert "interior" in sides.values(), w["id"]  # every wall borders the house on at least one side
-        assert w.get("slots", {}) == {face: f.wall for face, s in sides.items() if s == "interior"}, w["id"]
+        accent = w["metadata"].get("accent") or {}  # variant walls_paint faces carry their own colour
+        want = {face: f.wall for face, s in sides.items() if s == "interior"} | accent
+        assert w.get("slots", {}) == want, w["id"]
     for o in (n for n in nodes if n["type"] in ("door", "window") and n.get("openingKind") != "opening"):
         assert o["slots"]["frame"] == o["slots"]["casing-a"] == o["slots"]["casing-b"] == f.joinery, o["id"]
     assert scene["nodes"]["site_tirol-104"]["metadata"]["tirol_export"]["style"]["name"] == f.style
