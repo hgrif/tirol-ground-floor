@@ -22,7 +22,7 @@ from shapely.ops import unary_union
 from tirol import pascal, pascal_validate
 from tirol.design.apply import apply_variant, base_items, list_variants, load_variant
 from tirol.design.library import LIBRARY
-from tirol.design.seating import dining_chair_slots
+from tirol.design.seating import dining_chair_slots, has_own_chairs
 from tirol.export import opening_boxes
 from tirol.pascal import (
     OWN_GLBS,
@@ -387,6 +387,8 @@ def test_own_glb_item_replaces_the_catalogue_model():
     arts = nodes["site_tirol-104"]["metadata"]["tirol_export"]["artifacts"]
     by_path = {a["path"]: a["sha256"] for a in arts}
     used = {i.spec.type for i in av.items}
+    if any(t.startswith("dining_table") for t in used):  # its chairs (generated or explicit) are the Cubu model
+        used.add("dining_chair")
     assert set(by_path) == {g["path"] for k, g in OWN_GLBS.items() if k in used}
     sofa = [n for n in nodes.values() if n["metadata"].get("tirol_id") == "L_sofa"]
     assert len(sofa) == 1 and "collection_l-sofa" not in scene.get("collections", {})  # not the two-sofa split
@@ -417,9 +419,8 @@ def test_dining_tables_get_chairs_facing_the_table(exported):
     nodes = scene["nodes"]
     for it in (i for i in items if i.lib.key.startswith("dining_table")):
         chairs = [n for n in nodes.values() if n["metadata"].get("table") == it.id]
-        ring = max(it.w, it.d) / 2 + pascal.CHAIR_RING_MM
-        if any(o.lib.key == "dining_chair" and math.hypot(o.spec.x - it.spec.x, o.spec.y - it.spec.y) < ring
-               for o in items):  # fmt: skip
+        own = [(o.spec.x, o.spec.y) for o in items if o.lib.key == "dining_chair"]
+        if has_own_chairs((it.spec.x, it.spec.y), it.w, it.d, own):
             assert chairs == [], it.id  # explicit dining_chair items (e.g. optie_1) replace the generated ones
             continue
         assert len(chairs) == _seat_count(it) > 0, it.id
@@ -427,7 +428,7 @@ def test_dining_tables_get_chairs_facing_the_table(exported):
         table = [n for n in nodes.values() if n["metadata"].get("tirol_id") == it.id and "seat" not in n["metadata"]]
         assert set(coll["nodeIds"]) == {n["id"] for n in chairs + table}
         for n in chairs:
-            assert n["asset"]["id"] == "dining-chair" and n["collectionIds"] == [coll["id"]]
+            assert n["asset"]["id"] in ("dining-chair", "tirol-dining-chair") and n["collectionIds"] == [coll["id"]]
             cx, cy = to_plan([n["position"][0], n["position"][2]])
             # Pascal item front = local +z; yaw r -> front direction (sin r, cos r) in [x, z] = plan (sin r, -cos r)
             r = n["rotation"][1]
@@ -456,6 +457,29 @@ def test_explicit_chairs_at_the_table_suppress_generated_ones():
     far = SimpleNamespace(lib=LIBRARY["dining_chair"], spec=SimpleNamespace(x=table.spec.x + 9000, y=table.spec.y))
     assert pascal.add_dining_chairs(scene, table, "t", [table, near]) == []
     assert len(pascal.add_dining_chairs(scene, table, "t", [table, far])) == 8
+
+
+def test_has_own_chairs_ring():
+    """The shared rule (Pascal export + both Blender paths, furniture.mark_own_chairs): a dining_chair within
+    max(w, d) / 2 + 600 of the table centre seats the table itself, so it gets no automatic chairs."""
+    assert has_own_chairs((0, 0), 2400, 1100, [(1700, 0)])  # 1200 + 600 = 1800 ring
+    assert has_own_chairs((0, 0), 2400, 1100, [(9000, 0), (0, -800)])
+    assert not has_own_chairs((0, 0), 2400, 1100, [(1900, 0)])
+    assert not has_own_chairs((0, 0), 2400, 1100, [])
+
+
+def test_generated_chairs_use_the_cubu_model():
+    """Without explicit chairs a table's generated chairs are our own Cubu model (OWN_GLBS["dining_chair"])."""
+    av = apply_variant(load_variant("optie_1"))
+    table = next(i for i in av.items if i.lib.key == "dining_table_organic")
+    scene = pascal.Scene({"level_x": {"id": "level_x"}}, "level_x")
+    ids = pascal.add_dining_chairs(scene, table, "t", [table])
+    info = glb_info(ROOT / OWN_GLBS["dining_chair"]["path"])
+    assert len(ids) == 8
+    for i in ids:
+        n = scene.nodes[i]
+        assert n["asset"]["src"] == f"artifact://{info['sha256']}" and n["asset"]["source"] == "mine"
+        assert n["metadata"]["tirol_type"] == "dining_chair" and n["metadata"]["table"] == table.id
 
 
 def test_hanging_plant_is_visible_and_lifted(exported):

@@ -137,13 +137,13 @@
    "rotation_deg": 0.0
   },
   "walls": {
-   "color": "#E8E3DA",
-   "secondary_color": "#DDD6CA",
+   "color": "#E3D5BF",
+   "secondary_color": "#D8C8AF",
    "roughness": 0.88,
    "pattern": "limewash",
    "scale": 2.2,
    "bump_strength": 0.05,
-   "note": "Matte warm putty-chalk limewash / mineral plaster"
+   "note": "Owner 2026-12-08: all walls warm beige (#E3D5BF, a sand-beige between the putty plaster #E3DFD8 and the sand floor tone #CBBEAE); matte limewash / mineral plaster. Accent faces (variant walls_paint) keep their own colour."
   },
   "ceiling": {
    "color": "#F5F2EC",
@@ -214,20 +214,22 @@
    "note": "Warm oiled honey European oak dining table & desks"
   },
   "dining_chairs": {
-   "color": "#4A3A2E",
-   "secondary_color": "#C26450",
-   "roughness": 0.58,
+   "color": "#B4703A",
+   "secondary_color": "#A66A36",
+   "roughness": 0.5,
    "pattern": "solid",
-   "note": "Playful mix-and-match dining chairs in warm walnut, terracotta-red, olive, and slate blue"
+   "note": "Owner 2026-12-08: every dining chair is the Mondo Collection 'Cubu' (polished nickel tube frame, cognac leather seat + rolled back cushion), photo data/inspiratie/tirol-meubels/cubu_chair_mondo.jpg; colour = pixel median of the lit leather (back #BB7435, seat #A66A36)."
   },
   "rug": {
-   "color": "#E2D4C0",
-   "secondary_color": "#C26450",
-   "roughness": 0.96,
-   "pattern": "boucle",
-   "scale": 2.5,
-   "bump_strength": 0.18,
-   "note": "Plush high-pile colourful patterned wool rug anchoring the living area"
+   "color": "#B86886",
+   "secondary_color": "#8F4A66",
+   "roughness": 0.97,
+   "pattern": "image_tile",
+   "texture": "assets/textures/rug_shag_pink.jpg",
+   "tile_size_mm": 450,
+   "mapping": "object",
+   "bump_strength": 0.2,
+   "note": "Owner 2026-12-08: all rugs = the high-pile orchid-pink wool shag of data/inspiratie/tirol-meubels/rug_pattern_pinterest.jpg; seamless tile cut from the photo's foreground pile by scripts/make_rug_texture.py (~450 mm repeat), tiled in each rug's own frame (round rugs clip it to the circle). Colour = pixel median of the pile (#B86886)."
   },
   "stair": {
    "color": "#4F2A43",
@@ -291,11 +293,6 @@
   "note": "Natural sunlit Dutch daylight streaming from the wooded rear garden (+y) and front tree-lined street (-y)."
  },
  "furniture_assets": {
-  "dining_chair": {
-   "glb": "assets/furniture/dining_chair_02.glb",
-   "fit_mode": "fit_aspect",
-   "note": "Poly Haven dining_chair_02 (CC0)"
-  },
   "bar_stool": {
    "glb": "assets/furniture/metal_stool_01.glb",
    "fit_mode": "fit_aspect",
@@ -391,6 +388,6 @@
    ]
   }
  ],
- "ai_prompt_style": "Warm Dutch eclectic-modern architectural interior inspired by the owner's Tirol Pinterest boards: a sleek all-brushed-stainless-steel (RVS) kitchen island with integrated sink, warm khaki / sand-olive matte handleless kitchen cabinetry with honed warm travertine-veined worktop and brushed stainless steel (RVS) Quooker tap, natural light oak Versailles parquet floor in 60 x 60 cm panels running continuously across living room and extension, warm chalk-putty limewash plaster walls, plush dusty-rose / old-pink crushed velvet modular family sofa, colourful high-pile woven rug, mix-and-match playful dining chairs (warm wood, coral, olive, slate blue), colourful framed gallery wall art, warm ochre/mustard ceramics and desk-nook accents, sculptural warm-glow pendant lamps, and lush indoor plants. Real editorial Dutch residential photography (vtwonen / Eigen Huis & Interieur), warm dappled natural daylight, crisp 24mm tilt-shift verticals, lived-in yet uncluttered warmth.",
+ "ai_prompt_style": "Warm Dutch eclectic-modern architectural interior inspired by the owner's Tirol Pinterest boards: a sleek all-brushed-stainless-steel (RVS) kitchen island with integrated sink, warm khaki / sand-olive matte handleless kitchen cabinetry with honed warm travertine-veined worktop and brushed stainless steel (RVS) Quooker tap, natural light oak Versailles parquet floor in 60 x 60 cm panels running continuously across living room and extension, warm beige limewash plaster walls, plush dusty-rose / old-pink crushed velvet modular family sofa, high-pile orchid-pink wool shag rug, polished-nickel tubular dining chairs with cognac leather seats and rolled back cushions, colourful framed gallery wall art, warm ochre/mustard ceramics and desk-nook accents, sculptural warm-glow pendant lamps, and lush indoor plants. Real editorial Dutch residential photography (vtwonen / Eigen Huis & Interieur), warm dappled natural daylight, crisp 24mm tilt-shift verticals, lived-in yet uncluttered warmth.",
  "ai_prompt_negative": "herringbone or chevron parquet, long-plank or strip floorboards, furniture or objects that are not in the base render, new windows or doors in plain plastered walls, changed wall layout, missing structural pier when present in Blender render, altered window or door positions, extra rooms, generic suburban wooden backyard fence or brick rowhouses behind the back garden, sterile cold grey minimalism, all-beige hotel look, fisheye distortion, text overlays, watermarks"
 }

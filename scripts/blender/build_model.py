@@ -28,7 +28,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Euler, Vector
+from mathutils import Euler, Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -42,14 +42,7 @@ import materials as styled_materials
 MM = 0.001  # mm -> m
 SLAT_W, SLAT_PITCH = 30, 130  # slat_screen fins (mm): owner 2026-12-04 "open it up"
 
-WALL_COLOURS = {  # by wall "type" in geometry.json; original house = cool greys, extension = warm
-    "exterior_cavity": (0.62, 0.64, 0.68),
-    "party_wall": (0.45, 0.47, 0.52),
-    "former_exterior": (0.70, 0.66, 0.60),
-    "partition": (0.88, 0.88, 0.86),
-    "solid_block": (0.55, 0.55, 0.55),
-    "exterior_extension": (0.78, 0.60, 0.46),
-}
+WALL_BEIGE = "#E3D5BF"  # sRGB: neutral-mode wall faces (owner 2026-12-08: walls beige, = tirol_main materials.walls)
 ROOM_COLOURS = [  # pale, distinct
     (0.98, 0.93, 0.80),
     (0.84, 0.92, 0.98),
@@ -88,7 +81,6 @@ ITEM_COLOURS = {  # variant items by library `category`
     "bedroom": (0.56, 0.50, 0.70),
     "study": (0.50, 0.62, 0.72),
 }
-ADDED_WALL_COLOUR = (0.45, 0.78, 0.48)  # walls added by a variant
 REMOVED_WALL_COLOUR = (0.90, 0.15, 0.12)  # ghost of walls removed by a variant
 REMOVED_WALL_H = 0.30  # m, low ghost prism so it never hides the interior
 CUTAWAY_Z = 2.25  # m, wall height in the cut-away renders: above 2.2 m tall units, below the 2.35 m ceilings
@@ -795,17 +787,12 @@ def build(geo: dict, style: dict | None = None) -> dict:
     smats = styled_materials.build_style_palette(style) if styled else {}
 
     # walls
-    wall_mats = {t: material(f"wall_{t}", rgb) for t, rgb in WALL_COLOURS.items()}
+    # neutral: every wall face beige (owner 2026-12-08), whatever its type or status (was grey per type, green added)
+    wall_beige = material("wall_beige", styled_materials.hex_to_linear(WALL_BEIGE), roughness=0.88)
+    wall_mats = {"partition": wall_beige}
     walls = []
     for w in geo["walls"]:
-        if styled:
-            mat = smats["walls"]
-        else:
-            mat = wall_mats.get(w["type"]) or wall_mats.setdefault(w["type"], material(f"wall_{w['type']}", (0.7,) * 3))
-            if w.get("status") == "added":  # variant: new wall
-                mat = wall_mats.get("_added") or wall_mats.setdefault(
-                    "_added", material("wall_added", ADDED_WALL_COLOUR)
-                )
+        mat = smats["walls"] if styled else wall_beige
         # full-height walls run up through the ceiling slab, so no light slot opens between two rooms' ceilings
         top = w["height"] * MM + (CEILING_T if w["height"] >= 2000 else 0.0)
         ob = prism(w["id"], w["polygon"], 0.0, top, cols["Walls"], mat)
@@ -1033,6 +1020,7 @@ def build(geo: dict, style: dict | None = None) -> dict:
     if geo.get("items"):
         cols["Items"] = collection("Items")
         cols["ScaleFigures"] = collection("ScaleFigures")
+        styled_furniture.mark_own_chairs(geo["items"])  # tables seated by explicit dining_chair items: no auto chairs
         if styled:
             for it in geo["items"]:
                 target_coll = cols["ScaleFigures"] if str(it.get("type", "")).startswith("person_") else cols["Items"]
@@ -1105,15 +1093,15 @@ class ItemFrame:
         return ob
 
 
-def _chairs(f: ItemFrame, mat) -> None:
+def _chairs(f: ItemFrame, mat=None) -> None:
     """Chairs around a dining table from the shared layout (tirol.design.seating, same as the styled render and
-    the Pascal export): seat + back rest (back away from the table at the slot's yaw)."""
-    cw = 0.42
-    for lx, ly, yaw, _accent in styled_furniture.dining_chair_slots(f.it["type"], f.w / MM, f.d / MM):
-        f.box(lx, ly, 0.0, cw, cw, 0.45, mat, yaw_deg=yaw)  # seat
-        a = math.radians(yaw)
-        off = cw / 2 - 0.03  # back rest at the chair's local +y
-        f.box(lx - off * math.sin(a), ly + off * math.cos(a), 0.45, cw, 0.05, 0.42, mat, yaw_deg=yaw)
+    the Pascal export): the owner's Mondo 'Cubu' (same builder as the styled mode), back away from the table at the
+    slot's yaw. None when the plan seats the table with its own dining_chair items (`own_chairs`)."""
+    del mat
+    sf = styled_furniture.StyledItemFrame(f.it, f.coll)
+    leather, chrome = styled_furniture.leather_material(), styled_furniture.chrome_material()
+    for lx, ly, yaw, _accent in styled_furniture.table_chair_slots(f.it, f.w / MM, f.d / MM):
+        styled_furniture.cubu_at(sf, lx, ly, yaw, leather, chrome)
 
 
 def _sofa_l(f: ItemFrame, leg: float, fabric, chaise: bool = False, main_back: bool = True) -> None:
@@ -1277,9 +1265,17 @@ def build_item(it: dict, coll) -> None:
             _chairs(f, item_mat("_chair", (0.30, 0.30, 0.32), roughness=0.7))
     elif t == "desk_chair":
         _desk_chair(f, dark, item_mat("_chrome", (0.75, 0.75, 0.78), roughness=0.15))
-    elif t == "dining_chair":
-        f.box(0, 0, 0.0, w, d, 0.45, wood)
-        f.box(0, d / 2 - 0.03, 0.45, w, 0.05, h - 0.45, wood)
+    elif t == "dining_chair":  # the owner's Mondo 'Cubu', same builder as the styled mode
+        styled_furniture.build_cubu(
+            styled_furniture.StyledItemFrame(it, coll),
+            styled_furniture.leather_material(it.get("color")),
+            styled_furniture.chrome_material(),
+        )
+    elif t == "armchair_plump":  # Nous Living Plump in bronze, same builder as the styled mode
+        styled_furniture.build_plump(
+            styled_furniture.StyledItemFrame(it, coll),
+            styled_furniture.velvet_material(it.get("color") or styled_furniture.PLUMP_COLOUR),
+        )
     elif t == "bench":
         f.box(0, 0, 0.0, w, d, h, wood)
     elif t == "bench_cabinet":
@@ -1525,17 +1521,19 @@ def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=Non
 
     Each step is a folded plate: a tread slab ({id}_stepNN, top at the step's elevation, 40 mm thick, over the step's
     plan polygon) and a riser/stootbord ({id}_riserNN, 40 mm, under the tread's front edge down to the previous step).
-    The last tread is level with the first floor. `panel_*` and `floor_to_floor` are kept for call-site compatibility;
-    returns `[]`.
+    The last tread is level with the first floor. Only the walking faces carry the stair paint `mat` (tread tops,
+    nosings, riser fronts); the underside, the backs of the risers and the open side edges (towards the living
+    room) get `panel_mat`, the wall finish (owner 2026-12-08: beige). `panel_coll` and `floor_to_floor` are kept for
+    call-site compatibility; returns `[]`.
     """
-    del panel_coll, panel_mat, floor_to_floor
+    del panel_coll, floor_to_floor
     lay = f["stair"]
     rise = lay["rise"] * MM
     t_mm = STAIR_TREAD_T / MM
     for k, st in enumerate(lay["steps"], 1):
         z1 = st["elevation"] * MM
-        ob = prism(f"{f['id']}_step{k:02d}", st["polygon"], z1 - STAIR_TREAD_T, z1, coll, mat)
-        ob["kind"] = f["kind"]
+        tread = prism(f"{f['id']}_step{k:02d}", st["polygon"], z1 - STAIR_TREAD_T, z1, coll, mat)
+        tread["kind"] = f["kind"]
         (px, py), (qx, qy) = st["front"]
         poly = st["polygon"]
         cx = sum(p[0] for p in poly) / len(poly)
@@ -1545,6 +1543,8 @@ def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=Non
             nx, ny = -nx, -ny
         ln = math.hypot(nx, ny)
         nx, ny = nx / ln * t_mm, ny / ln * t_mm
+        if panel_mat is not None:
+            _paint_stair_back_faces(tread, (nx, ny), panel_mat)
         ob = prism(
             f"{f['id']}_riser{k:02d}",
             [[px, py], [qx, qy], [qx + nx, qy + ny], [px + nx, py + ny]],
@@ -1554,7 +1554,28 @@ def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=Non
             mat,
         )
         ob["kind"] = f["kind"]
+        if panel_mat is not None:
+            _paint_stair_back_faces(ob, (nx, ny), panel_mat)
     return []
+
+
+def _paint_stair_back_faces(ob: bpy.types.Object, inward, back_mat) -> None:
+    """Give every face of a tread / riser plate `back_mat` except its top and the face looking down the flight
+    (towards the walker: the nosing / riser front), i.e. the underside, the rear and the open side edges."""
+    me = ob.data
+    if back_mat.name not in me.materials:
+        me.materials.append(back_mat)
+    idx = list(me.materials).index(back_mat)
+    ln = math.hypot(*inward) or 1.0
+    fx, fy = -inward[0] / ln, -inward[1] / ln  # down the flight (outward normal of the front face)
+    centre = sum((v.co for v in me.vertices), Vector()) / max(1, len(me.vertices))
+    for poly in me.polygons:
+        n = poly.normal.copy()
+        if n.dot(poly.center - centre) < 0:  # outward
+            n = -n
+        if n.z > 0.5 or n.x * fx + n.y * fy > 0.7:
+            continue
+        poly.material_index = idx
 
 
 def lay_w(f: dict) -> float:
@@ -2365,31 +2386,34 @@ GLB_UV = "WorldXY"
 def _world_xy_uvs_for_export() -> list[tuple]:
     """Image tiles (materials._image_tile) are mapped by world position, which glTF cannot express (the exporter
     writes texCoord -1 and viewers sample one texel). For the export only: give each mesh using such a material a UV
-    map = world XY in metres and feed the tile mapping from it instead. Returns what restore_export_uvs() undoes."""
-    swaps, mats = [], set()
+    map = world XY in metres (object XY for `mapping: object` tiles, rugs) and feed the tile mapping from it instead. Returns what restore_export_uvs() undoes."""
+    swaps, mats = [], {}  # material name -> "world" (Position) | "object" (TexCoord Object: rugs)
     for m in bpy.data.materials:
         if not (m.use_nodes and m.node_tree):
             continue
         nt = m.node_tree
         for link in list(nt.links):
-            if link.from_node.bl_idname == "ShaderNodeNewGeometry" and link.from_socket.name == "Position":
+            world = link.from_node.bl_idname == "ShaderNodeNewGeometry" and link.from_socket.name == "Position"
+            local = link.from_node.bl_idname == "ShaderNodeTexCoord" and link.from_socket.name == "Object"
+            if world or local:
                 uvn = nt.nodes.new("ShaderNodeUVMap")
                 uvn.uv_map = GLB_UV
                 to_socket, from_socket = link.to_socket, link.from_socket
                 nt.links.remove(link)
                 nt.links.new(uvn.outputs["UV"], to_socket)
                 swaps.append((nt, uvn, from_socket, to_socket))
-                mats.add(m.name)
+                mats[m.name] = "world" if world else "object"
     added = []
     for ob in bpy.data.objects:
-        if ob.type != "MESH" or not any(s.material and s.material.name in mats for s in ob.material_slots):
+        modes = {mats[s.material.name] for s in ob.material_slots if s.material and s.material.name in mats}
+        if ob.type != "MESH" or not modes:
             continue
         me = ob.data
         if GLB_UV in me.uv_layers:
             continue
         prev = me.uv_layers.active
         uv = me.uv_layers.new(name=GLB_UV)
-        mw = ob.matrix_world
+        mw = ob.matrix_world if "world" in modes else Matrix.Identity(4)
         for loop in me.loops:
             co = mw @ me.vertices[loop.vertex_index].co
             uv.data[loop.index].uv = (co.x, co.y)

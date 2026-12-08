@@ -281,20 +281,26 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
 
 def _image_tile(nt, bsdf, spec: dict, rough: float, bump_s: float) -> None:
     """Repeat a tile image at its real size in world XY (`tile_size_mm` wide, `tile_size_y_mm` high, default square),
-    so tiles run on through all rooms; `rotation_deg` turns the tile grid about world Z."""
+    so tiles run on through all rooms; `rotation_deg` turns the tile grid about world Z. `mapping: object` tiles it in
+    each object's local XY instead (from the object origin, turning with the object; the mesh must be real-size)."""
     path = Path(spec["texture"])
     path = path if path.is_absolute() else ROOT / path
     if not path.is_file():
         print(f"[materials] WARNING texture missing, falling back to solid colour: {path}")
         return
-    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    if spec.get("mapping") == "object":  # tiled in the object's own frame (rugs: real-size meshes, scale 1)
+        coord = nt.nodes.new("ShaderNodeTexCoord")
+        src_sock = coord.outputs["Object"]
+    else:
+        src_sock = nt.nodes.new("ShaderNodeNewGeometry").outputs["Position"]
     sx = 1000.0 / float(spec["tile_size_mm"])  # world metres -> tile repeats
     sy = 1000.0 / float(spec.get("tile_size_y_mm") or spec["tile_size_mm"])
     # POINT mapping scales before it rotates, so rotate first in its own node: a non-square tile then turns rigidly
-    # (-angle turns the pattern by +angle). The first node keeps the Position link (GLB export swaps it for a UV map).
+    # (-angle turns the pattern by +angle). The first node keeps the Position / Object link (GLB export swaps it for a
+    # UV map).
     rot = nt.nodes.new("ShaderNodeMapping")
     rot.inputs["Rotation"].default_value = (0.0, 0.0, -math.radians(float(spec.get("rotation_deg", 0.0))))
-    nt.links.new(geo.outputs["Position"], rot.inputs["Vector"])
+    nt.links.new(src_sock, rot.inputs["Vector"])
     mapping = nt.nodes.new("ShaderNodeMapping")
     mapping.inputs["Scale"].default_value = (sx, sy, sx)
     nt.links.new(rot.outputs["Vector"], mapping.inputs["Vector"])

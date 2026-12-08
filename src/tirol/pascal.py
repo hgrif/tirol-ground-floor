@@ -1017,6 +1017,7 @@ ITEM_MAP = {
     "sofa_2": "sofa", "sofa_3": "sofa", "sofa_1_5": "sofa", "sofa_corner": "sofa",
     "sofa_l": "sofa", "sofa_chaise_l": "sofa", "sofa_fat_joe": "sofa",  # L: two sofas (add_l_sofa) unless OWN_GLBS
     "armchair": "livingroom-chair", "armchair_luca": "livingroom-chair", "armchair_evani": "livingroom-chair",
+    "armchair_plump": "livingroom-chair",
     "ottoman": "stool", "bar_stool": "stool",
     "coffee_table": "coffee-table",
     "dining_table_4": "dining-table", "dining_table_6": "dining-table", "dining_table_oval": "dining-table",
@@ -1050,7 +1051,6 @@ BOX_CABINETS = {
 }
 HANGING_POT_DROP = 350  # mm below the item's top: pot bottom of a hanging plant (bracket ~ item top)
 HANGING_PLANT_H = 600  # mm: catalogue plant scaled to this height
-CHAIR_RING_MM = 600  # explicit dining_chair items closer than table half-length + this suppress the generated chairs
 # left out, with the reason (listed in the scene's site metadata and in docs/tools/pascal_editor.md)
 SKIPPED = {
     "slat_screen": "slatted screen on a counter: no Pascal equivalent",
@@ -1107,22 +1107,30 @@ def add_hanging_plant(scene: Scene, it, name: str) -> str:
 def add_dining_chairs(scene: Scene, it, table_id: str, items) -> list[str]:
     """Catalogue ``dining-chair`` items around a dining table, from ``tirol.design.seating`` (the Blender layout),
     rotated with the table, facing it. Skipped when the variant already has explicit ``dining_chair`` items at this
-    table (centre within the table's chair ring). Returns the chair node ids."""
-    from tirol.design.seating import dining_chair_slots
+    table (centre within the table's chair ring, ``tirol.design.seating.has_own_chairs``). Each chair is our own
+    dining-chair model (``OWN_GLBS["dining_chair"]``, the Cubu) when built, else the catalogue one at the library size.
+    Returns the chair node ids."""
+    from tirol.design.library import LIBRARY
+    from tirol.design.seating import dining_chair_slots, has_own_chairs
 
     slots = dining_chair_slots(it.lib.key, it.w, it.d)
-    ring = max(it.w, it.d) / 2 + CHAIR_RING_MM
-    if any(
-        o.lib.key == "dining_chair" and math.hypot(o.spec.x - it.spec.x, o.spec.y - it.spec.y) < ring for o in items
-    ):
+    chairs = [(o.spec.x, o.spec.y) for o in items if o.lib.key == "dining_chair"]
+    if has_own_chairs((it.spec.x, it.spec.y), it.w, it.d, chairs):
         return []
+    lib = LIBRARY["dining_chair"]
+    own = own_glb("dining_chair")
     ids = []
     for k, (lx, ly, rot, _accent) in enumerate(slots):
         centre = it.local_to_world(lx * 1000, ly * 1000)
         meta = _meta(it.id, "design", None, tirol_type="dining_chair", seat=k, table=it.id,
-                     footprint_mm={"w": 450, "d": 500, "h": 900}, **({"accent": True} if _accent else {}))  # fmt: skip
-        node = _item_node(nid("item", it.id, f"chair{k + 1:02d}"), it.id, f"{it.spec.label or it.lib.name} chair {k + 1}",
-                          "dining-chair", centre, it.spec.rotation + rot, 450, 900, 500, 0, meta)  # fmt: skip
+                     footprint_mm={"w": lib.w, "d": lib.d, "h": lib.h}, **({"accent": True} if _accent else {}))  # fmt: skip
+        node_id, name = nid("item", it.id, f"chair{k + 1:02d}"), f"{it.spec.label or it.lib.name} chair {k + 1}"
+        if own:
+            node = _own_model_node(scene, node_id, _name(it.id, name), "dining_chair", *own, centre,
+                                   it.spec.rotation + rot, it.z0, [1, 1, 1], meta | {"model": own[0]})  # fmt: skip
+        else:
+            node = _item_node(node_id, it.id, name, "dining-chair", centre, it.spec.rotation + rot,
+                              lib.w, lib.h, lib.d, 0, meta)  # fmt: skip
         ids.append(scene.add(node, scene.level_id))
     return ids
 
@@ -1153,6 +1161,11 @@ OWN_GLBS = {
     "sofa_fat_joe": {"path": "assets/furniture/sofa_fat_joe.glb", "name": "Sofa Fat Joe (Loods 5)"},
     "armchair_luca": {"path": "assets/furniture/armchair_luca.glb", "name": "Lounge chair Luca (Bronx71)"},
     "armchair_evani": {"path": "assets/furniture/armchair_evani.glb", "name": "Lounge chair Evani (Sklum)"},
+    "armchair_plump": {
+        "path": "assets/furniture/armchair_plump.glb",
+        "name": "Lounge chair Plump, bronze (Nous Living)",
+    },
+    "dining_chair": {"path": "assets/furniture/dining_chair_cubu.glb", "name": "Dining chair Cubu (Mondo Collection)"},
     "dining_table_organic": {"path": "assets/furniture/dining_table_organic.glb", "name": "Organic dining table"},
 }
 _GLB_MAGIC, _CHUNK_JSON = 0x46546C67, 0x4E4F534A  # b"glTF", b"JSON"
@@ -1229,14 +1242,22 @@ def add_own_item(scene: Scene, it, name: str, rel: str, path: Path) -> str:
 
 def _own_item_node(scene: Scene, it, name: str, rel: str, path: Path, entry: dict) -> dict:
     """Item node (level frame) with our own model ``rel`` as ``artifact://<sha256>``, registered for upload."""
-    info = glb_info(path)
     lib = it.lib
     scale = [round(it.w / lib.w, 4), round(max(it.h, 10) / lib.h, 4), round(it.d / lib.d, 4)]
-    scene.artifacts[info["sha256"]] = rel
     footprint = {"w": it.w, "d": it.d, "h": it.h} | ({"leg": min(lib.l_leg, it.w, it.d)} if lib.l_leg else {})
     meta = _meta(it.id, "design", None, tirol_type=lib.key, footprint_mm=footprint, model=rel)
+    return _own_model_node(scene, nid("item", it.id), _name(it.id, name), lib.key, rel, path,
+                           (it.spec.x, it.spec.y), it.spec.rotation, it.z0, scale, meta, entry)  # fmt: skip
+
+
+def _own_model_node(scene: Scene, node_id: str, name: str, key: str, rel: str, path: Path, centre_mm, rot_deg: float,
+                    z0: float, scale, meta: dict, entry: dict | None = None) -> dict:  # fmt: skip
+    """Item node with our own model ``rel`` (library ``key``) as ``artifact://<sha256>``, registered for upload."""
+    entry = entry or OWN_GLBS[key]
+    info = glb_info(path)
+    scene.artifacts[info["sha256"]] = rel
     asset = {
-        "id": f"tirol-{slug(lib.key)}",
+        "id": f"tirol-{slug(key)}",
         "category": entry.get("category", "furniture"),
         "name": entry["name"],
         "thumbnail": "",
@@ -1250,11 +1271,11 @@ def _own_item_node(scene: Scene, it, name: str, rel: str, path: Path, entry: dic
     if entry.get("attachTo"):
         asset["attachTo"] = entry["attachTo"]
     return {
-        "id": nid("item", it.id),
+        "id": node_id,
         "type": "item",
-        "name": _name(it.id, name),
-        "position": [m(it.spec.x), m(it.z0), m(-it.spec.y)],
-        "rotation": [0, yaw(it.spec.rotation), 0],
+        "name": name,
+        "position": [m(centre_mm[0]), m(z0), m(-centre_mm[1])],
+        "rotation": [0, yaw(rot_deg), 0],
         "scale": scale,
         "children": [],
         "asset": asset,

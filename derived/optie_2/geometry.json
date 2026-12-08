@@ -2367,39 +2367,39 @@
   },
   {
    "id": "P_chair_s",
-   "type": "armchair_luca",
-   "name": "Luca lounge chair (nook)",
+   "type": "armchair_plump",
+   "name": "Plump armchair, bronze (nook)",
    "category": "living",
    "polygon": [
     [
-     5010.0,
-     10440.0
+     5180.0,
+     10450.0
     ],
     [
      6080.0,
-     10440.0
+     10450.0
     ],
     [
      6080.0,
-     11360.0
+     11350.0
     ],
     [
-     5010.0,
-     11360.0
+     5180.0,
+     11350.0
     ]
    ],
    "center": [
-    5545.0,
+    5630.0,
     10900.0
    ],
    "rotation_deg": 270.0,
-   "w": 920,
-   "d": 1070,
+   "w": 900,
+   "d": 900,
    "z0": 0,
-   "h": 740,
+   "h": 800,
    "features": {},
    "feature_offsets": [],
-   "color": "#E6B08C"
+   "color": "#7A532E"
   },
   {
    "id": "K_shed_run",
@@ -3369,24 +3369,24 @@
   {
    "id": "D_chair_1",
    "type": "dining_chair",
-   "name": "Dining chair",
+   "name": "Dining chair Cubu (nickel tube, cognac leather)",
    "category": "dining",
    "polygon": [
     [
-     -2287.1,
-     11025.8
+     -2233.7,
+     11039.7
     ],
     [
-     -2780.4,
-     10944.1
+     -2835.5,
+     10940.1
     ],
     [
-     -2706.9,
-     10500.2
+     -2760.3,
+     10486.3
     ],
     [
-     -2213.6,
-     10581.9
+     -2158.5,
+     10585.9
     ]
    ],
    "center": [
@@ -3394,34 +3394,34 @@
     10763.0
    ],
    "rotation_deg": 99.4,
-   "w": 450,
-   "d": 500,
+   "w": 460,
+   "d": 610,
    "z0": 0,
-   "h": 900,
+   "h": 770,
    "features": {},
    "feature_offsets": []
   },
   {
    "id": "D_chair_2",
    "type": "dining_chair",
-   "name": "Dining chair",
+   "name": "Dining chair Cubu (nickel tube, cognac leather)",
    "category": "dining",
    "polygon": [
     [
-     -2459.1,
-     11726.8
+     -2405.7,
+     11740.7
     ],
     [
-     -2952.4,
-     11645.1
+     -3007.5,
+     11641.1
     ],
     [
-     -2878.9,
-     11201.2
+     -2932.3,
+     11187.3
     ],
     [
-     -2385.6,
-     11282.9
+     -2330.5,
+     11286.9
     ]
    ],
    "center": [
@@ -3429,34 +3429,34 @@
     11464.0
    ],
    "rotation_deg": 99.4,
-   "w": 450,
-   "d": 500,
+   "w": 460,
+   "d": 610,
    "z0": 0,
-   "h": 900,
+   "h": 770,
    "features": {},
    "feature_offsets": []
   },
   {
    "id": "D_chair_3",
    "type": "dining_chair",
-   "name": "Dining chair",
+   "name": "Dining chair Cubu (nickel tube, cognac leather)",
    "category": "dining",
    "polygon": [
     [
-     -2587.1,
-     12435.8
+     -2533.7,
+     12449.7
     ],
     [
-     -3080.4,
-     12354.1
+     -3135.5,
+     12350.1
     ],
     [
-     -3006.9,
-     11910.2
+     -3060.3,
+     11896.3
     ],
     [
-     -2513.6,
-     11991.9
+     -2458.5,
+     11995.9
     ]
    ],
    "center": [
@@ -3464,34 +3464,34 @@
     12173.0
    ],
    "rotation_deg": 99.4,
-   "w": 450,
-   "d": 500,
+   "w": 460,
+   "d": 610,
    "z0": 0,
-   "h": 900,
+   "h": 770,
    "features": {},
    "feature_offsets": []
   },
   {
    "id": "D_chair_4",
    "type": "dining_chair",
-   "name": "Dining chair",
+   "name": "Dining chair Cubu (nickel tube, cognac leather)",
    "category": "dining",
    "polygon": [
     [
-     -1152.9,
-     10758.2
+     -1206.3,
+     10744.3
     ],
     [
-     -659.6,
-     10839.9
+     -604.5,
+     10843.9
     ],
     [
-     -733.1,
-     11283.8
+     -679.7,
+     11297.7
     ],
     [
-     -1226.4,
-     11202.1
+     -1281.5,
+     11198.1
     ]
    ],
    "center": [
@@ -3499,34 +3499,34 @@
     11021.0
    ],
    "rotation_deg": 279.4,
-   "w": 450,
-   "d": 500,
+   "w": 460,
+   "d": 610,
    "z0": 0,
-   "h": 900,
+   "h": 770,
    "features": {},
    "feature_offsets": []
   },
   {
    "id": "D_chair_5",
    "type": "dining_chair",
-   "name": "Dining chair",
+   "name": "Dining chair Cubu (nickel tube, cognac leather)",
    "category": "dining",
    "polygon": [
     [
-     -1230.9,
-     11475.2
+     -1284.3,
+     11461.3
     ],
     [
-     -737.6,
-     11556.9
+     -682.5,
+     11560.9
     ],
     [
-     -811.1,
-     12000.8
+     -757.7,
+     12014.7
     ],
     [
-     -1304.4,
-     11919.1
+     -1359.5,
+     11915.1
     ]
    ],
    "center": [
@@ -3534,34 +3534,34 @@
     11738.0
    ],
    "rotation_deg": 279.4,
-   "w": 450,
-   "d": 500,
+   "w": 460,
+   "d": 610,
    "z0": 0,
-   "h": 900,
+   "h": 770,
    "features": {},
    "feature_offsets": []
   },
   {
    "id": "D_chair_6",
    "type": "dining_chair",
-   "name": "Dining chair",
+   "name": "Dining chair Cubu (nickel tube, cognac leather)",
    "category": "dining",
    "polygon": [
     [
-     -1353.9,
-     12184.2
+     -1407.3,
+     12170.3
     ],
     [
-     -860.6,
-     12265.9
+     -805.5,
+     12269.9
     ],
     [
-     -934.1,
-     12709.8
+     -880.7,
+     12723.7
     ],
     [
-     -1427.4,
-     12628.1
+     -1482.5,
+     12624.1
     ]
    ],
    "center": [
@@ -3569,34 +3569,34 @@
     12447.0
    ],
    "rotation_deg": 279.4,
-   "w": 450,
-   "d": 500,
+   "w": 460,
+   "d": 610,
    "z0": 0,
-   "h": 900,
+   "h": 770,
    "features": {},
    "feature_offsets": []
   },
   {
    "id": "D_chair_7",
    "type": "dining_chair",
-   "name": "Dining chair",
+   "name": "Dining chair Cubu (nickel tube, cognac leather)",
    "category": "dining",
    "polygon": [
     [
-     -1831.2,
-     12860.1
+     -1817.3,
+     12806.7
     ],
     [
-     -1912.9,
-     13353.4
+     -1916.9,
+     13408.5
     ],
     [
-     -2356.8,
-     13279.9
+     -2370.7,
+     13333.3
     ],
     [
-     -2275.1,
-     12786.6
+     -2271.1,
+     12731.5
     ]
    ],
    "center": [
@@ -3604,34 +3604,34 @@
     13070.0
    ],
    "rotation_deg": 9.4,
-   "w": 450,
-   "d": 500,
+   "w": 460,
+   "d": 610,
    "z0": 0,
-   "h": 900,
+   "h": 770,
    "features": {},
    "feature_offsets": []
   },
   {
    "id": "D_chair_8",
    "type": "dining_chair",
-   "name": "Dining chair",
+   "name": "Dining chair Cubu (nickel tube, cognac leather)",
    "category": "dining",
    "polygon": [
     [
-     -1868.8,
-     10339.9
+     -1882.7,
+     10393.3
     ],
     [
-     -1787.1,
-     9846.6
+     -1783.1,
+     9791.5
     ],
     [
-     -1343.2,
-     9920.1
+     -1329.3,
+     9866.7
     ],
     [
-     -1424.9,
-     10413.4
+     -1428.9,
+     10468.5
     ]
    ],
    "center": [
@@ -3639,10 +3639,10 @@
     10130.0
    ],
    "rotation_deg": 189.4,
-   "w": 450,
-   "d": 500,
+   "w": 460,
+   "d": 610,
    "z0": 0,
-   "h": 900,
+   "h": 770,
    "features": {},
    "feature_offsets": []
   },

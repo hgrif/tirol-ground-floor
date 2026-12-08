@@ -371,6 +371,15 @@
      "title": "Rotation Deg",
      "type": "number"
     },
+    "mapping": {
+     "default": "world",
+     "enum": [
+      "world",
+      "object"
+     ],
+     "title": "Mapping",
+     "type": "string"
+    },
     "note": {
      "default": "",
      "title": "Note",

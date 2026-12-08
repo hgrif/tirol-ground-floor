@@ -197,11 +197,6 @@
   "hdri_strength": 1.0
  },
  "furniture_assets": {
-  "dining_chair": {
-   "glb": "assets/furniture/dining_chair_02.glb",
-   "fit_mode": "fit_aspect",
-   "note": "Poly Haven dining_chair_02 (CC0); also used for the chairs around dining tables"
-  },
   "bar_stool": {
    "glb": "assets/furniture/metal_stool_01.glb",
    "fit_mode": "fit_aspect",

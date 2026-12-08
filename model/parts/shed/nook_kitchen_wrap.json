@@ -25,13 +25,13 @@
   },
   {
    "id": "P_chair_s",
-   "type": "armchair_luca",
-   "label": "Luca lounge chair (nook)",
-   "x": 5545,
+   "type": "armchair_plump",
+   "label": "Plump armchair, bronze (nook)",
+   "x": 5630,
    "y": 10900,
    "rotation": 270,
-   "color": "#E6B08C",
-   "note": "Owner 2026-12-08: Moved from the main leg (x 4916-5986, y 9563-10483, now inside K_shed_run's 900 front zone) to the shed's rear corner: x 5010-6080 / y 10440-11360, back 10 mm off the east lining, facing west into the rear leg / dining strip, 1030 mm clear of K_shed_run's front. Earlier: back 10 mm off the east lining (x 6090) in the main leg."
+   "color": "#7A532E",
+   "note": "Owner 2026-12-08: Nous Living Plump in bronze (900 x 900) replaces the Luca; back 10 mm off the east lining. Moved from the main leg (x 4916-5986, y 9563-10483, now inside K_shed_run's 900 front zone) to the shed's rear corner: x 5010-6080 / y 10440-11360, back 10 mm off the east lining, facing west into the rear leg / dining strip, 1030 mm clear of K_shed_run's front. Earlier: back 10 mm off the east lining (x 6090) in the main leg."
   },
   {
    "id": "K_shed_run",
