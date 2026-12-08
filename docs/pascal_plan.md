@@ -234,6 +234,9 @@ Decisions:
 - **Viewer settings pinned** in the capture browser's own localStorage before load (`viewer-preferences`: midday,
   fair, quality high; walls cut away for the bird's-eye, full height for eye views; "Follow Pascal" off). This makes the
   Sky reproducible except for the date, which the editor takes from the clock.
+- **Cut-away walls drop their items** (2026-12-08): Pascal lowers a cut wall but not the pictures / TV on it, so in the
+  bird's-eye they floated; the capture hides items below walls with `userData.wallHidden`, and their copies in Pascal's `item-batch`
+  BatchedMeshes (counts in `shots.json`).
 - **Guards**: refuses a Pascal version other than `CLI_VERSION`; clear error when the r3f state is missing (it is
   polled for up to 15 s, since *Preview* remounts the canvas); the tab URL is checked before and after every view.
 - **Output** sits next to the Blender views (committed like them, not gitignored).
