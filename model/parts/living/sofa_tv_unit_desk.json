@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Fat Joe corner sofa along the front, TV unit against the hall wall, an armchair, desk + chair by the party wall.",
+ "description": "Fat Joe corner sofa along the front, TV unit against the hall wall, an armchair, kids' play corner (toy cabinet, rug, kids' chair) by the party wall.",
  "items": [
   {
    "id": "L_sofa",
@@ -22,27 +22,11 @@
   {
    "id": "L_armchair",
    "type": "armchair",
-   "x": 2700,
-   "y": 4500,
+   "x": 2000,
+   "y": 3900,
    "rotation": 315,
    "style_tag": "accent_primary",
-   "note": "Armchair angled towards the sofa as on the sketch."
-  },
-  {
-   "id": "S_desk",
-   "type": "desk",
-   "x": 4840.0,
-   "y": 6300,
-   "rotation": 270,
-   "note": "Desk against the party wall between the stair and the new glass wall (y 5600-7000, living side); chair = S_desk_chair."
-  },
-  {
-   "id": "S_desk_chair",
-   "type": "desk_chair",
-   "x": 4170.0,
-   "y": 6300,
-   "rotation": 90,
-   "note": "Owner 2026-12-04 (sketch pad 'This needs an actual chair'): a real swivel desk chair in the desk's front zone, facing the desk (party wall)."
+   "note": "Owner 2026-12-08: moved closer to the sofa, (2700, 4500) -> (2000, 3900), same 315 angle facing the sofa/TV; clears the TV front zone, the hall glass door O_hall_glass_door and the stair-cupboard door swing. Previous: Armchair angled towards the sofa as on the sketch."
   },
   {
    "id": "H_living",
@@ -59,6 +43,36 @@
    "y": 3700,
    "rotation": 180,
    "note": "Scale figure (for a sense of scale only; ignored by the checks). Child in the living room, facing the garden"
+  },
+  {
+   "id": "L_play_cabinet",
+   "type": "coat_cabinet",
+   "x": 4980,
+   "y": 5480,
+   "rotation": 270,
+   "w": 600,
+   "d": 420,
+   "label": "Tall toy cabinet",
+   "note": "Owner 2026-12-08: kids' play corner replaces the desk + desk chair by the party wall. Tall toy cabinet (library coat_cabinet resized to 600 wide x 420 deep x 2000 high) against W_party (x 4770..5190) in the corner with the stair-cupboard wall (y 5180..5780); 700 front clearance free."
+  },
+  {
+   "id": "L_play_rug",
+   "type": "rug",
+   "x": 4380,
+   "y": 6400,
+   "rotation": 0,
+   "w": 1600,
+   "d": 1200,
+   "label": "Play rug",
+   "note": "Owner 2026-12-08: play rug of the kids' play corner, 1600 x 1200 (x 3580..5180, y 5800..7000), north of the toy cabinet's front zone, 74 mm short of the glass wall G_living; clear of the glass door O_glass_door (x 2135..3065)."
+  },
+  {
+   "id": "L_kids_chair",
+   "type": "kids_chair",
+   "x": 4900,
+   "y": 6500,
+   "rotation": 270,
+   "note": "Owner 2026-12-08: kids' chair (library kids_chair 350 x 350, seat ~300) on the play rug by the party wall, facing the room."
   }
  ]
 }
