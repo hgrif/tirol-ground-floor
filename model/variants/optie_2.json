@@ -1,13 +1,13 @@
 {
  "$schema": "variant.schema.json",
  "name": "optie_2",
- "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run, insulated shed as a sitting nook, extended hall, low chaise sofa facing a wall-mounted TV, kids play zone at the window",
+ "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run wrapping into the old shed, extended hall, U-sofa at the front window, play zone in front of it",
  "status": "owner_sketch",
  "source_sketch": "data/schetsen/optie_2.jpg",
- "description": "Island perpendicular to the 1985 rear wall with the kitchen in the rear half of the house, extended hall, shed as sitting nook, play zone at the front window. History and assumptions: docs/variant_history/optie_2.md.",
+ "description": "Island perpendicular to the 1985 rear wall with the kitchen in the rear half of the house; the run wraps around the corner into the old shed; extended hall; U-shaped sofa with its back 0.5 m from the front window. History and assumptions: docs/variant_history/optie_2.md.",
  "parts": {
   "shed_structure": "two_pillars",
-  "shed": "sitting_nook",
+  "shed": "nook_kitchen_wrap",
   "wc": "wall_hung_koof",
   "hall": "extended",
   "storage": "longer_cabinet_fronts",

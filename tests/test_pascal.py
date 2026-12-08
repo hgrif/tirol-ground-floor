@@ -561,12 +561,13 @@ def test_wall_items_hang_on_the_wall_face_behind_them(exported):
 
 
 def test_hosted_items_in_the_variants():
-    """optie_2/3 have wall art and a wall TV, every exported variant has pendants: all exported, none skipped."""
-    for name in ("optie_2", "optie_3"):
+    """optie_2/3 have wall art and a wall TV, optie_3 has pendants (optie_2 has no lamps since 2026-12-08): all
+    exported, none skipped."""
+    for name, expected in (("optie_2", HOSTED - {"pendant_light"}), ("optie_3", HOSTED)):
         plan, items = PLANS[name]
         scene = build_scene(plan, items, name)
         hosted = [n for n in scene["nodes"].values() if n["type"] == "item" and n["asset"].get("attachTo")]
-        assert {n["metadata"]["tirol_type"] for n in hosted} == HOSTED, name
+        assert {n["metadata"]["tirol_type"] for n in hosted} == expected, name
 
 
 def test_wall_item_without_a_wall_in_reach_is_skipped():

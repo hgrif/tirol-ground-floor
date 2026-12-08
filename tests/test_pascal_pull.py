@@ -63,10 +63,10 @@ def test_move_one_run_and_one_wall(optie_2):
 
 def test_rotation_and_base_item(optie_2):
     e = copy.deepcopy(optie_2)
-    e["nodes"]["item_l-sofa"]["rotation"][1] += math.pi / 2
+    e["nodes"]["item_l-sofa-u-right"]["rotation"][1] += math.pi / 2
     e["nodes"]["item_i-wc-fontein"]["position"][0] += 0.03
     d = diff(optie_2, e, "optie_2")
-    assert ["move-item", "optie_2", "L_sofa", "--drot", "90", "--part", "living"] in cmds(d)
+    assert ["move-item", "optie_2", "L_sofa_u_right", "--drot", "90", "--part", "living"] in cmds(d)
     # a base-plan item carries no tirol_part: the op puts it in the recipe's tweaks (no --part)
     assert ["move-item", "optie_2", "I_wc_fontein", "--dx", "30"] in cmds(d)
 
@@ -97,13 +97,13 @@ def test_delete_cabinet_run(optie_2):
 
 def test_new_catalogue_item_is_placed_for_review(optie_2):
     e = copy.deepcopy(optie_2)
-    new = copy.deepcopy(e["nodes"]["item_p-floor-lamp"])
+    new = copy.deepcopy(e["nodes"]["item_d-chair-1"])
     new["id"], new["metadata"], new["position"] = "item_xyz", {}, [2.0, 0, -3.0]
     e["nodes"]["item_xyz"] = new
     d = diff(optie_2, e, "optie_2")
     assert len(d.ops) == 1
     argv = d.ops[0].argv
-    assert argv[:7] == ["place", "optie_2", "floor_lamp", "--x", "2000", "--y", "3000"]
+    assert argv[:7] == ["place", "optie_2", "dining_chair", "--x", "2000", "--y", "3000"]
     assert d.ops[0].review
 
 

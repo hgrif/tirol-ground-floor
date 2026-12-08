@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Organic 8-seat table centred in the dining bay (x -1850), pendant above.",
+ "description": "Organic 8-seat table (2400 x 1100) centred in the dining bay (x -1850) with 8 dining chairs (3 per long side + 1 at each end); no pendant (owner 2026-12-08).",
  "items": [
   {
    "id": "D_table",
@@ -13,22 +13,76 @@
    "d": 1100
   },
   {
-   "id": "V_pendant_dining",
-   "type": "pendant_light",
-   "x": -1850.0,
-   "y": 11600.0,
-   "rotation": 99.43,
-   "w": 600,
-   "style_tag": "accent_primary",
-   "note": "Sculptural pendant suspended above the 8-seat dining table."
-  },
-  {
    "id": "H_dining",
    "type": "person_standing",
    "x": -950,
    "y": 12100,
    "rotation": 270,
    "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing beside the dining table"
+  },
+  {
+   "id": "D_chair_1",
+   "type": "dining_chair",
+   "x": -2497,
+   "y": 10763,
+   "rotation": 99.4,
+   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+  },
+  {
+   "id": "D_chair_2",
+   "type": "dining_chair",
+   "x": -2669,
+   "y": 11464,
+   "rotation": 99.4,
+   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+  },
+  {
+   "id": "D_chair_3",
+   "type": "dining_chair",
+   "x": -2797,
+   "y": 12173,
+   "rotation": 99.4,
+   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+  },
+  {
+   "id": "D_chair_4",
+   "type": "dining_chair",
+   "x": -943,
+   "y": 11021,
+   "rotation": 279.4,
+   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+  },
+  {
+   "id": "D_chair_5",
+   "type": "dining_chair",
+   "x": -1021,
+   "y": 11738,
+   "rotation": 279.4,
+   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+  },
+  {
+   "id": "D_chair_6",
+   "type": "dining_chair",
+   "x": -1144,
+   "y": 12447,
+   "rotation": 279.4,
+   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+  },
+  {
+   "id": "D_chair_7",
+   "type": "dining_chair",
+   "x": -2094,
+   "y": 13070,
+   "rotation": 9.4,
+   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+  },
+  {
+   "id": "D_chair_8",
+   "type": "dining_chair",
+   "x": -1606,
+   "y": 10130,
+   "rotation": 189.4,
+   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
   }
  ]
 }

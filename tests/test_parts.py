@@ -44,10 +44,12 @@ def _loader_with(slot, part, data):
 
 
 def test_duplicate_ids_name_both_parts():
-    data = json.loads(dump_json(load_part("shed", "sitting_nook").model_dump(exclude_unset=True)))
+    data = json.loads(dump_json(load_part("shed", "nook_kitchen_wrap").model_dump(exclude_unset=True)))
     data["items_remove"] = ["I_wc_toilet"]  # already removed by wc/wall_hung_koof
-    with pytest.raises(CompositionError, match=r"I_wc_toilet is used by both shed/sitting_nook and wc/wall_hung_koof"):
-        compose(load_recipe("optie_2"), part_loader=_loader_with("shed", "sitting_nook", data))
+    with pytest.raises(
+        CompositionError, match=r"I_wc_toilet is used by both shed/nook_kitchen_wrap and wc/wall_hung_koof"
+    ):
+        compose(load_recipe("optie_2"), part_loader=_loader_with("shed", "nook_kitchen_wrap", data))
 
 
 def test_requires_and_cross_part_references():
