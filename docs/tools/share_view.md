@@ -34,3 +34,17 @@ Test locally with that policy: `python3 <scratch>/csp_server.py site_share` styl
   frame), so the page decodes them with `createImageBitmap(Blob)` (15 s timeout per texture, then it is skipped).
   Other plans are preloaded one at a time on large screens only. Load errors are shown on the page (no dev tools on a
   phone). Playwright's Firefox does not start on this macOS, so Firefox is only checked on the device itself.
+
+## Is the published page behind? (staleness check)
+
+```bash
+uv run tirol share-view-status        # per plan: current | stale | unpublished | no model; exit 1 when behind
+```
+
+The page only changes when a Blender model (`derived/<plan>/model/model.glb`) changes, so after every Blender run
+`scripts/blender/run.py` prints a `[share view] … is behind for …` line when that happened. The publish record is
+the committed `docs/tools/share_view_published.json` (artifact version + sha256 of each source GLB).
+
+To refresh: `uv run python scripts/build_share_view.py` (also writes `site_share/source.json`), republish the changed
+files to the artifact (slug above; it is **public**, so pass `shared_live: "public"`), then record it:
+`uv run tirol share-view-status --mark-published <new artifact version>` and commit the stamp.
