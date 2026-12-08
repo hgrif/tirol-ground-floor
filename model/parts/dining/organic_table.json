@@ -1,25 +1,16 @@
 {
  "$schema": "../part.schema.json",
- "description": "Organic 8-seat table in the rear-left bay, parallel to the slanted wall, pendant above.",
+ "description": "Organic 8-seat table (2500 x 1100) in the rear-left bay, parallel to the slanted wall, with 8 Cubu dining chairs (3 per long side + 1 at each end).",
  "items": [
   {
    "id": "D_table",
    "type": "dining_table_organic",
-   "x": -1930,
-   "y": 12100,
+   "x": -2030,
+   "y": 12200,
    "rotation": 99.43,
-   "note": "Owner 2026-12-08: moved 300 east (+x) and 300 south (-y), (-2230, 12400) -> (-1930, 12100), rotation kept; chair zones still clear of X_slant, X_rear_kitchen and the glazing (tirol fit: no wall within 300). Previous: Owner 2026-12-06 (product pick): Organic (pebble-shaped) dining table for 8 (library dining_table_organic, 2400 x 1100: 3 per long side + 1 at each end), long axis parallel to the slanted wall X_slant (rotation 99.43). Previous: Oval 6-seat table on the sketch, long side parallel to the slanted wall X_slant (rotation 99.43 = wall direction; owner 2026-12-03), in the rear-left bay; library rectangle 1800x900 with chair zones.",
-   "w": 2400
-  },
-  {
-   "id": "V_pendant_dining",
-   "type": "pendant_light",
-   "x": -1930,
-   "y": 12100,
-   "rotation": 90,
-   "w": 550,
-   "style_tag": "accent_primary",
-   "note": "Owner 2026-12-08: moved with the table to (-1930, 12100), centred over it. Previous: Sculptural pendant suspended above the dining table."
+   "note": "Owner 2026-12-08: seats 8 with 8 dining chairs (Mondo Cubu, ~520 x 560): top enlarged 2400 -> 2500 x 1100 and moved to (-2030, 12200) (was -1930, 12100) to keep the 750/600 chair zones clear of X_rear_kitchen and X_slant (tirol fit: fits, margins 234 / 255 mm). Pendant above removed (owner: no lamps). Owner 2026-12-08: moved 300 east (+x) and 300 south (-y), (-2230, 12400) -> (-1930, 12100), rotation kept; chair zones still clear of X_slant, X_rear_kitchen and the glazing (tirol fit: no wall within 300). Previous: Owner 2026-12-06 (product pick): Organic (pebble-shaped) dining table for 8 (library dining_table_organic, 2400 x 1100: 3 per long side + 1 at each end), long axis parallel to the slanted wall X_slant (rotation 99.43). Previous: Oval 6-seat table on the sketch, long side parallel to the slanted wall X_slant (rotation 99.43 = wall direction; owner 2026-12-03), in the rear-left bay; library rectangle 1800x900 with chair zones.",
+   "w": 2500,
+   "d": 1100
   },
   {
    "id": "H_dining",
@@ -28,6 +19,78 @@
    "y": 11700,
    "rotation": 270,
    "note": "Owner 2026-12-08: moved with the table (+300, -300). Previous: Scale figure (for a sense of scale only; ignored by the checks). Standing beside the dining table"
+  },
+  {
+   "id": "D_chair_1",
+   "type": "dining_chair",
+   "x": -2683,
+   "y": 11300,
+   "rotation": 99.4,
+   "label": "Cubu chair",
+   "note": "Owner 2026-12-08: dining chair 1/8 (long side by X_slant, kitchen end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+  },
+  {
+   "id": "D_chair_2",
+   "type": "dining_chair",
+   "x": -1101,
+   "y": 11562,
+   "rotation": 279.4,
+   "label": "Cubu chair",
+   "note": "Owner 2026-12-08: dining chair 2/8 (long side towards the garden glazing, kitchen end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+  },
+  {
+   "id": "D_chair_3",
+   "type": "dining_chair",
+   "x": -2867,
+   "y": 12061,
+   "rotation": 99.4,
+   "label": "Cubu chair",
+   "note": "Owner 2026-12-08: dining chair 3/8 (long side by X_slant, middle), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+  },
+  {
+   "id": "D_chair_4",
+   "type": "dining_chair",
+   "x": -1183,
+   "y": 12341,
+   "rotation": 279.4,
+   "label": "Cubu chair",
+   "note": "Owner 2026-12-08: dining chair 4/8 (long side towards the garden glazing, middle), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+  },
+  {
+   "id": "D_chair_5",
+   "type": "dining_chair",
+   "x": -3003,
+   "y": 12830,
+   "rotation": 99.4,
+   "label": "Cubu chair",
+   "note": "Owner 2026-12-08: dining chair 5/8 (long side by X_slant, garden end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+  },
+  {
+   "id": "D_chair_6",
+   "type": "dining_chair",
+   "x": -1318,
+   "y": 13110,
+   "rotation": 279.4,
+   "label": "Cubu chair",
+   "note": "Owner 2026-12-08: dining chair 6/8 (long side towards the garden glazing, garden end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+  },
+  {
+   "id": "D_chair_7",
+   "type": "dining_chair",
+   "x": -2286,
+   "y": 13739,
+   "rotation": 9.4,
+   "label": "Cubu chair",
+   "note": "Owner 2026-12-08: dining chair 7/8 (head, garden end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+  },
+  {
+   "id": "D_chair_8",
+   "type": "dining_chair",
+   "x": -1774,
+   "y": 10661,
+   "rotation": 189.4,
+   "label": "Cubu chair",
+   "note": "Owner 2026-12-08: dining chair 8/8 (head, kitchen end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
   }
  ]
 }
