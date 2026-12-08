@@ -24,6 +24,9 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+shots = [
+    "playwright>=1.65.3",
+]
 
 [build-system]
 requires = ["hatchling"]

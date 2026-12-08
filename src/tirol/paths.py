@@ -10,6 +10,8 @@
         pascal/                 scene.json for the Pascal Editor; pushed.json + pushed_scene.json, edited/ (--open/--pull), gitignored
         views/<style>/          rendered pictures; <style> = "neutral" (unstyled) or a model/styles/ profile
           top_ortho.png, birdseye.png, overview.png, eye/<camera>.png, angles/<view>.png, mood/<camera>*.png
+        views/pascal/           pictures from the local Pascal editor at the same cameras (`tirol pascal --shots`):
+          birdseye.png, eye_level.png, eye/<camera>.png, shots.json
         _work/                  intermediates (gitignored): passes/<style>/<camera>/{clay,depth,edges}.png, prompt.txt
       _compare/                 sheets comparing all options: <style>.png, <style>_mood.png; slot_<slot>_on_<variant>.png
       _mix/<_mix_name>/         throwaway mix-and-match variants (`tirol mix`): recipe.json, report.md, plan/ (gitignored)
@@ -26,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DERIVED = ROOT / "derived"
 BASE_NAME = "current"
 NEUTRAL_STYLE = "neutral"
+PASCAL_SHOTS = "pascal"  # views/pascal/: pictures from the local Pascal editor, not a style profile
 COMPARE_DIR = DERIVED / "_compare"
 
 
@@ -121,6 +124,16 @@ class PlanOutputs:
 
     def view_dir(self, style: str | None = None) -> Path:
         return self.views_dir / (style or NEUTRAL_STYLE)
+
+    @property
+    def pascal_shots_dir(self) -> Path:
+        """Pictures captured from the local Pascal editor at the Blender cameras (`tirol pascal <v> --shots`)."""
+        return self.views_dir / PASCAL_SHOTS
+
+    @property
+    def pascal_shots_meta(self) -> Path:
+        """Camera args, Pascal version, scene version and time of each `--shots` picture."""
+        return self.pascal_shots_dir / "shots.json"
 
     # intermediates
     @property

@@ -44,6 +44,7 @@ All flags: [tools/blender.md](tools/blender.md).
 | Open in Sweet Home 3D | `uv run tirol sh3d <name>` | [tools/sweet_home_3d.md](tools/sweet_home_3d.md) |
 | Open in Pascal Editor | `uv run tirol pascal <name> --open` | [tools/pascal_editor.md](tools/pascal_editor.md) |
 | Pull Pascal edits back as `tirol op` commands, paint included (dry run; `--apply` writes) | `uv run tirol pascal <name> --pull [--apply]` | [tools/pascal_editor.md](tools/pascal_editor.md#import-back---pull---apply-done-2026-12-07) |
+| Pictures from the local Pascal editor at the Blender cameras (~2 s a view; `--open` pushes first) | `uv run --group shots tirol pascal <name> --shots [--only a,b]` | [tools/pascal_editor.md](tools/pascal_editor.md#pictures---shots) |
 | Draw on a plan in the browser | `uv run python scripts/build_sketch_pad.py` | [tools/sketch_pad.md](tools/sketch_pad.md) |
 | Rebuild our own furniture models for Pascal (Blender, no render) | `uv run python scripts/build_item_glbs.py [key ...]` | [tools/pascal_editor.md](tools/pascal_editor.md#own-furniture-models) |
 | Download furniture models | `uv run python scripts/fetch_assets.py` | |
@@ -56,4 +57,5 @@ derived/<variant>/     one folder per design option
   plan/plan.png          2D plan (start here)
   report.md              design checks (variants)
   views/neutral/         3D pictures
+  views/pascal/          pictures from the local Pascal editor (`tirol pascal <name> --shots`)
 ```
