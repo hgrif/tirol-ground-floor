@@ -1,55 +1,14 @@
 {
  "$schema": "../part.schema.json",
- "description": "Main floor: living in the house behind a glass wall G_living (y 7174), kitchen in the extension bay, dining in the rear-left bay.",
- "walls_add": [
-  {
-   "id": "G_living",
-   "name": "Glass wall closing off the living room (fixed glass + centre door)",
-   "path": [[0, 7174], [5200, 7174]],
-   "thickness": 100,
-   "grow": "right",
-   "height": 2450,
-   "type": "partition",
-   "load_bearing": false,
-   "source": "variant: owner 2026-12-03 (sketch dash-dot line B)"
-  }
- ],
+ "description": "Main floor: open plan (owner 2026-12-08: glass wall G_living removed) - living in the house, kitchen strip up to the 1985 rear wall and the kitchen in the extension bay, dining in the rear-left bay.",
  "openings_add": [
-  {
-   "id": "O_glass_l",
-   "wall": "G_living",
-   "kind": "window",
-   "x_range": [0, 2135],
-   "height": 2400,
-   "sill": 0,
-   "note": "Fixed glass, end-wall side."
-  },
-  {
-   "id": "O_glass_door",
-   "wall": "G_living",
-   "kind": "door",
-   "x_range": [2135, 3065],
-   "height": 2300,
-   "swing": {"into": "right", "hinge": "start"},
-   "note": "Glass door in the middle, as on the sketch (930 frame).",
-   "leaf": "glass"
-  },
-  {
-   "id": "O_glass_r",
-   "wall": "G_living",
-   "kind": "window",
-   "x_range": [3065, 5200],
-   "height": 2400,
-   "sill": 0,
-   "note": "Fixed glass, party-wall side."
-  },
   {
    "id": "O_endwall_corner",
    "wall": "W_left",
    "kind": "opening",
    "y_range": [7174, 8400],
    "height": 2300,
-   "note": "New opening in the end wall between the glass-wall line and the corner column (owner 2026-12-03: '13 wider, pier a thinner column'): 1226 clear, y 7174-8400. The remaining pier is only the corner block where the end wall meets the 1985 rear wall (371 x 250, y 8400-8650), i.e. a column. Beam over the opening + column: structural engineer."
+   "note": "New opening in the end wall between y 7174 (the former glass-wall line) and the corner column (owner 2026-12-03: '13 wider, pier a thinner column'): 1226 clear, y 7174-8400. The remaining pier is only the corner block where the end wall meets the 1985 rear wall (371 x 250, y 8400-8650), i.e. a column. Beam over the opening + column: structural engineer. Kept after the glass wall G_living was removed (2026-12-08): it links the open kitchen strip to the kitchen bay."
   }
  ],
  "rooms_remove": ["R_kitchen_dining"],
@@ -63,7 +22,7 @@
   },
   {
    "id": "R_kitchen_strip",
-   "name_en": "Kitchen side of the glass wall (strip in the house up to the 1985 rear wall)",
+   "name_en": "Kitchen strip in the house (open to the living room, up to the 1985 rear wall)",
    "zone": "kitchen",
    "polygon": [[0, 7174], [5200, 7174], [5200, 8400], [0, 8400]],
    "ceiling_height": 2450
@@ -89,10 +48,10 @@
     [4210, 3950],
     [4210, 5160],
     [5200, 5160],
-    [5200, 7074],
-    [0, 7074]
+    [5200, 7174],
+    [0, 7174]
    ],
-   "note": "Ends at the new glass wall G_living (y 7074-7174). 2026-12-08 (owner: hallway as optie_2/3): optie_1 now uses the extended hall part, so the living room follows the hall's glass wall G_hall and the stair-cupboard wall (x 3030-4210, y 3950-5160), as R_living in optie_2/3."
+   "note": "Open to the kitchen strip at y 7174 (owner 2026-12-08: glass wall G_living removed; zone boundary only, no wall). 2026-12-08 (owner: hallway as optie_2/3): optie_1 uses the extended hall part, so the living room follows the hall's glass wall G_hall and the stair-cupboard wall (x 3030-4210, y 3950-5160), as R_living in optie_2/3."
   }
  ]
 }

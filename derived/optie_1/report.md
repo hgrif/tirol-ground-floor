@@ -20,9 +20,9 @@
 ## Walkway widths
 
 - **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living, R_kast`
-- **info**: front door -> kitchen work zone: narrowest free width 920 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_counter`
-- **info**: front door -> garden door O_dining_doors: narrowest free width 920 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
-- **info**: front door -> garden door O_kitchen_doors: narrowest free width 920 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
+- **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_counter`
+- **info**: front door -> garden door O_dining_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
+- **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
 - **info**: front door -> door O_toilet (wc/bathroom): narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_toilet`
 
@@ -63,17 +63,17 @@
 
 ## Metrics
 
-- Room area: 89.5 m2 (dining 13.1, hall 5.9, kitchen 28.4, living 29.5, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
-- Counts: items 17, walls_removed 5, walls_added 9, openings_removed 4, openings_added 7, openings_modified 0, rooms_removed 1, rooms_added 3
+- Room area: 90.0 m2 (dining 13.1, hall 5.9, kitchen 28.4, living 30.0, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
+- Counts: items 22, walls_removed 5, walls_added 8, openings_removed 4, openings_added 4, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 4440 mm
 - Work triangle: sink-hob 1300 mm, hob-fridge 3848 mm, fridge-sink 2548 mm, sum 7696 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
 | living | 1210 |
-| kitchen work zone | 920 |
-| garden door O_dining_doors | 920 |
-| garden door O_kitchen_doors | 920 |
+| kitchen work zone | 1210 |
+| garden door O_dining_doors | 1210 |
+| garden door O_kitchen_doors | 1210 |
 | stair foot F_stair | 1210 |
 | door O_toilet (wc/bathroom) | 1210 |
 

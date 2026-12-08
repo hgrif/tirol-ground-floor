@@ -417,6 +417,11 @@ def test_dining_tables_get_chairs_facing_the_table(exported):
     nodes = scene["nodes"]
     for it in (i for i in items if i.lib.key.startswith("dining_table")):
         chairs = [n for n in nodes.values() if n["metadata"].get("table") == it.id]
+        ring = max(it.w, it.d) / 2 + pascal.CHAIR_RING_MM
+        if any(o.lib.key == "dining_chair" and math.hypot(o.spec.x - it.spec.x, o.spec.y - it.spec.y) < ring
+               for o in items):  # fmt: skip
+            assert chairs == [], it.id  # explicit dining_chair items (e.g. optie_1) replace the generated ones
+            continue
         assert len(chairs) == _seat_count(it) > 0, it.id
         coll = scene["collections"][f"collection_{slug(it.id)}"]
         table = [n for n in nodes.values() if n["metadata"].get("tirol_id") == it.id and "seat" not in n["metadata"]]
@@ -664,7 +669,7 @@ def test_cabinet_runs_follow_pascal_rules(exported):
 # the openings that must be glass doors per plan: garden doors in the extension rear glazing + the hall door
 GLASS_DOORS = {
     "current": {"O_dining_doors", "O_kitchen_doors"},
-    "optie_1": {"O_dining_doors", "O_kitchen_doors", "O_glass_door", "O_hall_glass_door"},
+    "optie_1": {"O_dining_doors", "O_kitchen_doors", "O_hall_glass_door"},  # glass wall G_living removed 2026-12-08
     "optie_2": {"O_dining_doors", "O_kitchen_doors", "O_hall_glass_door"},
     "optie_3": {"O_dining_doors", "O_kitchen_doors", "O_hall_glass_door"},
     "optie_4": {"O_dining_doors", "O_kitchen_doors", "O_living_hall"},
