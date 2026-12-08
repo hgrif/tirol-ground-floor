@@ -4,7 +4,7 @@
 
 ## Geometry validity
 
-- **info**: openings removed with their wall: ['O_living_hall', 'O_stair_kast', 'O_berging_kitchen', 'O_kast_door']
+- **info**: openings removed with their wall: ['O_berging_kitchen', 'O_kast_door']
 
 ## Items in rooms
 
@@ -64,8 +64,8 @@
 
 ## Metrics
 
-- Room area: 90.0 m2 (dining 23.1, hall 17.2, kitchen 20.1, living 26.1, stair 2.1, technical 0.3, wc 1.1)
-- Counts: items 31, walls_removed 5, walls_added 8, openings_removed 4, openings_added 3, openings_modified 0, rooms_removed 1, rooms_added 3
+- Room area: 90.0 m2 (dining 23.1, hall 16.5, kitchen 20.1, living 26.8, stair 2.1, technical 0.3, wc 1.1)
+- Counts: items 31, walls_removed 3, walls_added 5, openings_removed 3, openings_added 2, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3600 mm
 - Work triangle: sink-hob 1485 mm, hob-fridge 2749 mm, fridge-sink 1444 mm, sum 5678 mm
 

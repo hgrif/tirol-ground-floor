@@ -2,7 +2,7 @@
 
 Lighting & electrical plan, option III: first draft (draft)
 
-Checks: 0 errors · 4 warnings · 3 info
+Checks: 0 errors · 5 warnings · 3 info
 
 ## Notes
 
@@ -17,11 +17,11 @@ Checks: 0 errors · 4 warnings · 3 info
 
 | room | zone | m² | lm | lm/m² | target | ~lux |
 |---|---|--:|--:|--:|--:|--:|
-| R_living Living room | living | 26.1 | 4750 | 182 | 150 | 73 |
-| R_hall Hall (extended alongside the stair) | hall | 5.9 | 1200 | 203 | 100 | 81 |
+| R_living Living room | living | 26.8 | 4750 | 177 | 150 | 71 |
+| R_hall Hall (1985: cross partition at y 3265) | hall | 5.2 | 1200 | 231 | 100 | 93 |
 | R_toilet WC | wc | 1.1 | 600 | 570 | 150 | 228 |
 | R_meterkast Meter cupboard | technical | 0.3 | 300 | 1039 | 50 | 416 |
-| R_stair Stair (lower half open to the hall, trapkast under the upper half) | stair | 2.1 | 400 | 193 | 100 | 77 |
+| R_stair Stair + under-stair cupboard | stair | 2.1 | 400 | 193 | 100 | 77 |
 | R_storage Storage / mudroom (door to the living room) | hall | 11.3 | 1500 | 133 | 100 | 53 |
 | R_kast Old shed (insulated, cabinet alcove) | kitchen | 3.0 | 400 | 134 | 150 | 53 |
 | R_kitchen Kitchen (extension strip, counter on the 1985 rear-wall line) | kitchen | 9.9 | 5140 | 521 | 300 | 208 |
@@ -73,7 +73,8 @@ Checks: 0 errors · 4 warnings · 3 info
 1. **warning** [lighting_ceiling] LF_kit_pendant (Pendant (hanglamp)) hangs under the lichtstraat: no ceiling to fix it to and no cable route through the translucent roof. Move it, or hang it from the lightwell edge / a beam.
 2. **info** [lighting_ceiling] 7 fittings on the concrete slab (LF_liv_track, LF_strip_1, LF_strip_2, LF_strip_3, LF_hall, LF_wc, LF_mk): feed each from an existing ceiling point or a surface cable duct, no new chases in the slab.
 3. **info** [lighting_task_light] K_counter: 4990 lm of task light within 400 mm of the worktop (1080 needed for 3.6 m)
-4. **warning** [lighting_switches] SW_dining_strip: not on a wall (> 200 mm from any wall face)
-5. **warning** [lighting_appliances] K_shed_tall: oven has no socket on a dedicated circuit nearby
-6. **warning** [lighting_appliances] K_shed_tall: oven_compact has no socket on a dedicated circuit nearby
-7. **info** [lighting_appliances] S_shed_cab_rear: freezer has no socket marked for it nearby
+4. **warning** [lighting_switches] SW_hall_glass: not on a wall (> 200 mm from any wall face)
+5. **warning** [lighting_switches] SW_dining_strip: not on a wall (> 200 mm from any wall face)
+6. **warning** [lighting_appliances] K_shed_tall: oven has no socket on a dedicated circuit nearby
+7. **warning** [lighting_appliances] K_shed_tall: oven_compact has no socket on a dedicated circuit nearby
+8. **info** [lighting_appliances] S_shed_cab_rear: freezer has no socket marked for it nearby

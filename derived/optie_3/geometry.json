@@ -98,6 +98,38 @@
    "status": "existing"
   },
   {
+   "id": "W_entree",
+   "polygon": [
+    [
+     3030.0,
+     1150.0
+    ],
+    [
+     3030.0,
+     3335.0
+    ],
+    [
+     4200.0,
+     3335.0
+    ],
+    [
+     4200.0,
+     3265.0
+    ],
+    [
+     3100.0,
+     3265.0
+    ],
+    [
+     3100.0,
+     1150.0
+    ]
+   ],
+   "height": 2450,
+   "type": "partition",
+   "status": "existing"
+  },
+  {
    "id": "W_toilet",
    "polygon": [
     [
@@ -175,6 +207,38 @@
     [
      3983.0,
      1010.0
+    ]
+   ],
+   "height": 2450,
+   "type": "partition",
+   "status": "existing"
+  },
+  {
+   "id": "W_stair",
+   "polygon": [
+    [
+     4200.0,
+     3335.0
+    ],
+    [
+     4200.0,
+     5160.0
+    ],
+    [
+     5200.0,
+     5160.0
+    ],
+    [
+     5200.0,
+     5090.0
+    ],
+    [
+     4270.0,
+     5090.0
+    ],
+    [
+     4270.0,
+     3335.0
     ]
    ],
    "height": 2450,
@@ -526,114 +590,6 @@
    "status": "added"
   },
   {
-   "id": "W_entree_solid",
-   "polygon": [
-    [
-     3030.0,
-     1150.0
-    ],
-    [
-     3030.0,
-     2825.0
-    ],
-    [
-     3100.0,
-     2825.0
-    ],
-    [
-     3100.0,
-     1150.0
-    ]
-   ],
-   "height": 2450.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
-   "id": "G_hall",
-   "polygon": [
-    [
-     3030.0,
-     2825.0
-    ],
-    [
-     3030.0,
-     3950.0
-    ],
-    [
-     4210.0,
-     3950.0
-    ],
-    [
-     4210.0,
-     3880.0
-    ],
-    [
-     3100.0,
-     3880.0
-    ],
-    [
-     3100.0,
-     2825.0
-    ]
-   ],
-   "height": 2450.0,
-   "type": "partition",
-   "paint": [
-    {
-     "side": "left",
-     "color": "#737E4B",
-     "face": [
-      [
-       3030.0,
-       2825.0
-      ],
-      [
-       3030.0,
-       3950.0
-      ],
-      [
-       4210.0,
-       3950.0
-      ]
-     ]
-    }
-   ],
-   "status": "added"
-  },
-  {
-   "id": "W_stair_kast_o3",
-   "polygon": [
-    [
-     4210.0,
-     3950.0
-    ],
-    [
-     4210.0,
-     5160.0
-    ],
-    [
-     5200.0,
-     5160.0
-    ],
-    [
-     5200.0,
-     5090.0
-    ],
-    [
-     4280.0,
-     5090.0
-    ],
-    [
-     4280.0,
-     3950.0
-    ]
-   ],
-   "height": 2450.0,
-   "type": "partition",
-   "status": "added"
-  },
-  {
    "id": "X_berging_kitchen_o3",
    "polygon": [
     [
@@ -681,14 +637,14 @@
     ],
     [
      3030.0,
-     3950.0
+     3335.0
     ],
     [
-     4210.0,
-     3950.0
+     4200.0,
+     3335.0
     ],
     [
-     4210.0,
+     4200.0,
      5160.0
     ],
     [
@@ -709,7 +665,7 @@
   },
   {
    "id": "R_hall",
-   "name": "Hall (extended alongside the stair)",
+   "name": "Hall (1985: cross partition at y 3265)",
    "polygon": [
     [
      3983.0,
@@ -729,11 +685,11 @@
     ],
     [
      4280.0,
-     3880.0
+     3265.0
     ],
     [
      3100.0,
-     3880.0
+     3265.0
     ],
     [
      3100.0,
@@ -797,7 +753,7 @@
   },
   {
    "id": "R_stair",
-   "name": "Stair (lower half open to the hall, trapkast under the upper half)",
+   "name": "Stair + under-stair cupboard",
    "polygon": [
     [
      4280,
@@ -1039,6 +995,19 @@
    "z1": 2300
   },
   {
+   "id": "O_stair_kast",
+   "kind": "door",
+   "center": [
+    4235.0,
+    4635.0
+   ],
+   "length": 790,
+   "depth": 110,
+   "angle_rad": 1.5708,
+   "z0": 0,
+   "z1": 2100
+  },
+  {
    "id": "O_berging_front",
    "kind": "door",
    "center": [
@@ -1150,40 +1119,21 @@
    "leaf": "closed"
   },
   {
-   "id": "O_hall_glass_door",
+   "id": "O_living_hall_1985",
    "kind": "door",
    "center": [
-    3635.0,
-    3915.0
+    3530.0,
+    3300.0
    ],
-   "length": 930.0,
-   "depth": 110.0,
+   "length": 780.0,
+   "depth": 110,
    "angle_rad": 0.0,
-   "z0": 0,
-   "z1": 2300.0,
-   "swing": {
-    "into": "right",
-    "hinge": "start"
-   },
-   "leaf": "glass"
-  },
-  {
-   "id": "O_stair_kast_o3",
-   "kind": "door",
-   "center": [
-    4245.0,
-    4635.0
-   ],
-   "length": 790.0,
-   "depth": 110.0,
-   "angle_rad": 1.5708,
    "z0": 0.0,
    "z1": 2100.0,
    "swing": {
     "into": "left",
     "hinge": "end"
-   },
-   "leaf": "closed"
+   }
   },
   {
    "id": "O_storage_living",
@@ -4062,68 +4012,6 @@
   "confidence": "original_drawing"
  },
  "removed_walls": [
-  {
-   "id": "W_entree",
-   "polygon": [
-    [
-     3030.0,
-     1150.0
-    ],
-    [
-     3030.0,
-     2825.0
-    ],
-    [
-     4200.0,
-     2825.0
-    ],
-    [
-     4200.0,
-     2755.0
-    ],
-    [
-     3100.0,
-     2755.0
-    ],
-    [
-     3100.0,
-     1150.0
-    ]
-   ],
-   "height": 2450,
-   "type": "partition"
-  },
-  {
-   "id": "W_stair",
-   "polygon": [
-    [
-     4200.0,
-     2825.0
-    ],
-    [
-     4200.0,
-     5160.0
-    ],
-    [
-     5200.0,
-     5160.0
-    ],
-    [
-     5200.0,
-     5090.0
-    ],
-    [
-     4270.0,
-     5090.0
-    ],
-    [
-     4270.0,
-     2825.0
-    ]
-   ],
-   "height": 2450,
-   "type": "partition"
-  },
   {
    "id": "X_berging_kitchen",
    "polygon": [
