@@ -152,6 +152,11 @@ milling for underfloor heating; permit check for any footprint change.
     parquet floor (new `image_tile` pattern: real-size tile texture `assets/textures/floor_versailles_oak_600.jpg`),
     khaki-sand cabinet fronts and dusty-rose velvet sofa (colours pixel-measured from the two `tirol-woonkamer` pins).
     Styled renders not yet refreshed.
+  - Floor changed (owner, 2026-12-08, `tirol_main`, all options): natural oak "kubus" (tumbling-blocks) parquet,
+    Dutz Floors Kubusvloer, rhombus side ~140 mm (owner, indicative), cube edges along the front-to-garden axis.
+    Seamless tile `assets/textures/floor_kubus_oak_140.jpg` built from the real rhombi of
+    `data/inspiratie/floor_cubic.png` by `scripts/make_kubus_floor_texture.py`; `image_tile` now takes a
+    non-square repeat (`tile_size_y_mm`). Plan view + bird's-eye re-rendered for optie_1–3; eye-level not yet.
 - Done (Phase 2, 2026-12-04):
   - Extracted pixel-verified CIE Lab palettes across all 6 Pinterest inspiration boards in `data/inspiratie/` (196 pins:
     `tirol-keuken`, `tirol-woonkamer`, `tirol-hal`, `tirol-speelruimte`, `tirol-tuin`, `tirol-wc-beneden` + combined

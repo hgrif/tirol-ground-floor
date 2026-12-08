@@ -353,6 +353,19 @@
      "default": null,
      "title": "Tile Size Mm"
     },
+    "tile_size_y_mm": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0.0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Tile Size Y Mm"
+    },
     "rotation_deg": {
      "default": 0.0,
      "title": "Rotation Deg",
