@@ -25,14 +25,14 @@ def test_paused_option_stays_monolithic():
 
 def test_shared_parts_are_shared():
     assert {load_recipe(n).parts["wc"] for n in RECIPES} == {"wall_hung_koof"}
-    assert load_recipe("optie_2").parts["hall"] == load_recipe("optie_3").parts["hall"] == "extended"
+    assert {load_recipe(n).parts["hall"] for n in ("optie_1", "optie_2", "optie_3")} == {"original_1985"}  # 2026-12-08
 
 
 def test_owner_map_names_the_part():
     comp = compose(load_recipe("optie_2"))
     assert comp.owner[("item", "K_island")] == "kitchen/island_perpendicular"
     assert comp.owner[("wall", "W_shed_insul")] == "shed_structure/two_pillars"
-    assert comp.owner[("wall", "W_entree")] == "hall/extended"  # removed by it
+    assert comp.owner[("wall", "W_entree")] == "hall/original_1985"  # moved by it
     assert load_variant("optie_2")._part_owner == comp.owner
 
 
@@ -63,8 +63,8 @@ def test_requires_and_cross_part_references():
 
 def test_conflicts():
     data = load_part("shed", "tall_cabinets").model_dump(exclude_unset=True, by_alias=True)
-    data["conflicts"] = ["hall:extended"]
-    with pytest.raises(CompositionError, match="conflicts with hall:extended"):
+    data["conflicts"] = ["hall:original_1985"]
+    with pytest.raises(CompositionError, match="conflicts with hall:original_1985"):
         compose(mix_recipe(load_recipe("optie_2"), {"shed": "tall_cabinets"}),
                 part_loader=_loader_with("shed", "tall_cabinets", data))  # fmt: skip
 

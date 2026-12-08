@@ -7,7 +7,7 @@
    "id": "R_living_o2",
    "name_en": "Living (front of the house)",
    "zone": "living",
-   "polygon": [[0, 0], [2573, 0], [2573, 1150], [3030, 1150], [3030, 3950], [4210, 3950], [4210, 5160], [0, 5160]],
+   "polygon": [[0, 0], [2573, 0], [2573, 1150], [3030, 1150], [3030, 3335], [4200, 3335], [4200, 5160], [0, 5160]],
    "note": "Boundary to the kitchen at the stair wall line (y 5160), the dotted line on the sketch. 2026-12-07 (owner 2026-12-07: use optie_3's hallway): includes the pocket x 3030-4210 / y 3950-5160 between the shortened hall (ends y 3950) and the trapkast wall, as optie_3's R_living."
   },
   {
