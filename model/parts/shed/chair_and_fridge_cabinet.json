@@ -16,8 +16,8 @@
    "id": "P_chair",
    "type": "armchair_luca",
    "label": "Luca lounge chair (nook)",
-   "x": 5545.0,
-   "y": 10043.0,
+   "x": 5451,
+   "y": 10023,
    "rotation": 270,
    "room": "R_kast",
    "color": "#E6B08C",
@@ -36,6 +36,7 @@
    "label": "Recessed fridge cabinet (blue)",
    "features": [{"role": "fridge", "offset": 300.0}],
    "note": "Standard shed of all options (optie_2): blue 750 x 600 cabinet recessed into the rear leg where X_dining_kast stood, front flush with the inner face of X_rear_dining (y 10835), x 4420-5170, y 10835-11435, 77 mm dead space to the lining (y 11512). Appliance logic 2026-12-06: holds the integrated fridge column (west, x 4420-5020) + 150 pull-out (was the freezer; the fridge's old slot in the green run became the sitting nook). It is the only tall slot left in the shed and the closest tall slot to the sink: fridge front -> sink front ~1.6 m straight across the aisle, next to the garden doors. Fridge door hinged on its west side so the open leaf stays out of the sofa's legroom (x >= 4770). Full 2120 mm shed ceiling height (custom/scribed ceiling-height joinery; overhead beam in the 230 mm step between the 2350 and 2120 ceilings, beam depth to confirm with the structural engineer). 2026-12-06: W_shed_pillar_w (x 4200-4350) stands 70 mm west of the cabinet, inside the lining; the corner east of it is free (no pillar)."
-  }
+  },
+  {"id": "P_floor_lamp", "type": "floor_lamp", "x": 5786, "y": 8992, "rotation": 270}
  ]
 }
