@@ -1,7 +1,7 @@
 """Bundle the Blender-built ground-floor GLBs into a read-only 3D "share view" folder.
 
 Reads derived/<plan>/model/model.glb (gitignored, built by scripts/blender/run.py), compresses each with
-gltf-transform (meshopt + webp textures <= 1024) and writes <out>/{index.html, plans.json, models/<plan>.json}.
+gltf-transform (quantized geometry + webp textures <= 1024; no meshopt/draco, whose WebAssembly decoders the host CSP blocks) and writes <out>/{index.html, plans.json, models/<plan>.json}.
 Each model is stored as glTF JSON with its binary buffer embedded as a base64 data URI, because the artifact host
 does not serve .glb files (it serves .json); GLTFLoader.parse reads either form.
 Publish <out>/ as an artifact (docs/tools/share_view.md). Nothing is published or rendered here.
@@ -37,7 +37,7 @@ def _compress(npx: str | None, src: Path, dst: Path) -> bool:
     if not npx:
         return False
     cmd = [npx, "--yes", GLTF_TRANSFORM, "optimize", str(src), str(dst)]
-    cmd += ["--compress", "meshopt", "--texture-compress", "webp", "--texture-size", "1024"]
+    cmd += ["--compress", "quantize", "--texture-compress", "webp", "--texture-size", "1024"]
     r = subprocess.run(cmd, check=False, capture_output=True, text=True)
     if r.returncode != 0:
         print(f"  gltf-transform failed for {src.name}: {r.stderr.strip().splitlines()[-1:]}", file=sys.stderr)
@@ -45,7 +45,7 @@ def _compress(npx: str | None, src: Path, dst: Path) -> bool:
 
 
 def _glb_to_embedded_json(glb: Path, dst: Path) -> None:
-    """GLB -> glTF JSON with the BIN chunk as a data URI on buffers[0] (bufferViews, images, meshopt untouched)."""
+    """GLB -> glTF JSON with the BIN chunk as a data URI on buffers[0] (bufferViews and images untouched)."""
     data = glb.read_bytes()
     if data[:4] != b"glTF":
         raise ValueError(f"{glb} is not a GLB")
@@ -102,7 +102,7 @@ def main() -> int:
                 "title": _title(a.src, plan),
                 "file": f"models/{plan}.json",
                 "bytes": after,
-                "meshopt": ok,
+                "compressed": ok,
             }
         )
     if not manifest:
