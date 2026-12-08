@@ -14,6 +14,7 @@ uv run tirol pascal --all --style=tirol_main   # wall / frame colours from anoth
 uv run tirol pascal optie_1 --open  # export + push into the local editor + open it in the browser
 uv run tirol pascal optie_1 --pull  # save the editor's graph (your edits) + print them as `tirol op` commands, paint included (dry run)
 uv run tirol pascal optie_1 --pull --apply   # ... and apply them (owning part / style, checks, report), then git diff --stat
+uv run --group shots tirol pascal optie_1 --shots   # pictures at the Blender cameras -> views/pascal/ (see Pictures)
 ```
 
 **One command to open a plan: `--open`.** It exports, starts the local editor if it isn't running (`pascal start`),
@@ -373,3 +374,56 @@ other Pascal-only field. Fields the editor adds that were not in the push are ig
 `tirol op`; a rejected op is printed for running by hand, the others still apply. Afterwards the edited graph becomes
 the baseline, so pulling again does not apply the same edits twice; `--open` then pushes the updated variant back.
 Review `git diff --stat model/` (printed) and `report.md` before committing.
+
+## Pictures (`--shots`)
+
+Pictures from the local editor at the **same cameras Blender renders**, in about 2–3 s per view, no render queue:
+
+```bash
+uv run --group shots tirol pascal optie_2 --shots                 # what the editor's project tirol-optie-2 holds now
+uv run --group shots tirol pascal optie_2 --open --shots          # export + push first (no system browser), then shoot
+uv run --group shots tirol pascal optie_2 --shots --only eye_level,kitchen_to_dining,birdseye
+uv run --group shots tirol pascal --mix optie_2 --shed tall_cabinets --open --shots   # a mix, as its own project
+```
+
+Output mirrors `views/neutral/`: `derived/<name>/views/pascal/birdseye.png`, `eye_level.png`, `eye/<camera>.png`, and
+`shots.json` (per shot: plan-mm camera, lens, Pascal position / target, vertical fov, canvas size, wall mode, seconds;
+plus the scene id and version, the version last pushed from here, the Pascal CLI version, browser and the pinned viewer
+preferences). Re-running with `--only` updates only those shots in `shots.json`.
+
+- **Setup**: Playwright lives in the optional `shots` dependency group (`uv run --group shots …`). It drives the
+  installed **Google Chrome** (`channel="chrome"`, no browser download); without Chrome it falls back to Playwright's
+  own Chromium (`uv run --group shots playwright install chromium`). `TIROL_SHOTS_BROWSER=msedge|chromium` picks
+  another one.
+- **Headless works**: headless Chrome gets WebGPU from the editor (checked on 1.1.6, macOS). `TIROL_SHOTS_HEADED=1`
+  shows the window, for debugging.
+- **Push or not**: `--shots` alone does not export or push; it shoots the project as the editor holds it, so it shows
+  unpulled hand edits too, and prints a note when the stored version differs from the one last pushed from this
+  checkout (`edited_since_push` in `shots.json`). Add `--open` to shoot the variant as committed (that overwrites the
+  project, after backing up its edits, like any `--open`).
+- **Cameras** (`cameras_for`): a variant gets `birdseye` (from the footprint: `(cx − 8, miny − 8, 14)` m →
+  `(cx, cy − 0.3, 0)`, lens 38), `eye_level` (the variant's `camera`, else Blender's `DEFAULT_EYE_LEVEL`) and
+  `eye/<name>` for its `cameras` plus Blender's `DEFAULT_NAMED_CAMERAS` (`dining_to_shed`); the base plan gets
+  `living_to_garden`, `birdseye_cutaway` and `eye/dining_to_shed`. The two camera tables are read from
+  `scripts/blender/build_model.py` itself (with `ast`; it imports `bpy`), and a test pins the bird's-eye formula to its
+  source, so the two cannot drift silently.
+- **Frame**: eye views 1440 × 960 (3:2, Blender's 960 × 640), the bird's-eye 1440 × 1080 (4:3), portrait cameras
+  (`orientation: portrait`) 960 × 1440. Plan mm (x, y, z up) → Pascal m `[x, z, −y]`; the Blender lens (36 mm sensor,
+  fitted to the longer side) → the vertical fov of the actual canvas.
+- **Viewer settings are pinned** in the capture browser's own profile (localStorage `viewer-preferences`, written
+  before the editor loads): midday, *fair* weather, shadows and textures on, quality *high*, walls **cut away** for the
+  bird's-eye (as Blender's) and **full height** for the eye views (one page load per wall mode); "Follow Pascal" is
+  turned off, so another MCP session cannot switch the tab to its own project. The sun still follows **today's date**
+  (Pascal has no date setting), so light differs by season. Your own browser's settings are not touched.
+- **How** (`src/tirol/pascal_shots.py` + `pascal_shots.js`): open `http://pascal.localhost:<port>/scene/tirol-<name>`,
+  click *Preview*, find the react-three-fiber state by walking the React fiber tree, set `camera.fov` and
+  `controls.setLookAt(...)` (camera-controls), hide the overlays with CSS, wait 2 s (3 s after a resize), read
+  `canvas.toDataURL()` and pass the PNG straight back through Playwright. The tab's URL is checked before and after
+  every view (another session could have switched it).
+- **Fragile by design**: it reaches into Pascal internals. It refuses to run when the running editor is not
+  `pascal_live.CLI_VERSION` (1.1.6) and fails with a clear message when the r3f camera state is not found. Smoke test:
+  `TIROL_PASCAL_LIVE=1 uv run --group shots pytest tests/test_pascal_shots.py` captures one view (needs the editor and a
+  `tirol-optie-2` project); the other tests (conversion, fov, camera list) always run.
+- Not a replacement for Blender: no bounce light, Pascal's catalogue stand-ins, missing items (see
+  [Known gaps](#known-gaps-spike)). The local MCP `view_scene` returns `view_unavailable` in 1.1.6; revisit when it gets
+  a local renderer ([research](../research/pascal_vs_blender/README.md)).

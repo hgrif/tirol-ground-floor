@@ -97,7 +97,7 @@ def test_delete_cabinet_run(optie_2):
 
 def test_new_catalogue_item_is_placed_for_review(optie_2):
     e = copy.deepcopy(optie_2)
-    new = copy.deepcopy(e["nodes"]["item_p-lamp"])
+    new = copy.deepcopy(e["nodes"]["item_p-floor-lamp"])
     new["id"], new["metadata"], new["position"] = "item_xyz", {}, [2.0, 0, -3.0]
     e["nodes"]["item_xyz"] = new
     d = diff(optie_2, e, "optie_2")
