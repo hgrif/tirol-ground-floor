@@ -1,10 +1,12 @@
-"""Printable A4 measurement sheets (PDF + PNG per page), generated from plan.json and the measurement registry.
+"""Printable A4 measurement sheets in Dutch (PDF + PNG per page), generated from plan.json and the registry.
 
-``uv run tirol measure-docs`` → ``docs/measurement_sheets/``. Page 1 = overview + instructions, then one page per
-zone (continued on extra pages when the table is long): the plan zoomed to the zone with numbered arrows
-(red = priority A, blue = B, green ✓ = already measured, dashed = diagonal/check, dot = height/thickness/count at
-that spot) and a table with the model value, any reading/note already recorded in ``model/measurements.csv``, and
-empty boxes for the remaining readings.
+``uv run tirol measure-docs`` → ``docs/measurement_sheets/``. Page 1 = overview + conventions (incl. the *sparing MET
+kozijn* sketch), then per zone one or more pages. **Every page has its own map**, zoomed to exactly the readings in
+its table (red = priority A, blue = B, green ✓ = already measured, dashed = diagonal/check, dot = height/thickness/
+count at that spot). Labels are placed by a small collision-avoiding placer (``LabelPlacer``) so they don't stack;
+a label pushed off its arrow gets a thin leader line. Walls, rooms and the kitchen corners A/P0…P5 are named on
+the map. The table shows the Dutch instruction (``tirol.measurements_nl``), the model value, any reading/note already
+in ``model/measurements.csv`` and empty boxes for the rest.
 """
 
 from __future__ import annotations
@@ -21,12 +23,29 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
+from matplotlib.patches import FancyArrowPatch, Rectangle
 from matplotlib.patches import Polygon as MplPolygon
-from matplotlib.patches import Rectangle
+from shapely.geometry import LineString, Polygon, box
 
 from tirol.apply_measurements import CSV_PATH
 from tirol.export import opening_boxes
-from tirol.measurements import ZONE_VIEW, ZONES, expected_all, readings_in_order
+from tirol.fields import get
+from tirol.measurements import ZONE_VIEW, ZONES, expected_all, kitchen_anchor, readings_in_order
+from tirol.measurements_nl import (
+    CONVENTIES,
+    DIKTE,
+    HERCONTROLE,
+    HOOGTE,
+    OPTEL,
+    PLAFOND,
+    ROOM_NL,
+    SPARING,
+    TIP,
+    WALL_NL,
+    WAT,
+    ZIJKANT,
+    ZONES_NL,
+)
 from tirol.plan import ROOT, Plan, room_polygon, wall_solid
 
 OUT_DIR = ROOT / "docs/measurement_sheets"
@@ -38,8 +57,22 @@ FILL_DONE = "#ecfdf5"
 COL_NOTE = "#d97706"
 COL_NOTE_DARK = "#78350f"
 FILL_NOTE = "#fffbeb"
-RECHECK_WORDS = ("re-check", "re-measure", "unsure", "not applied", "not measured")
-TOP_FIRST, TOP_CONT, BOTTOM = 0.475, 0.93, 0.045
+COL_SKIP = "#9ca3af"
+RECHECK_WORDS = ("re-check", "re-measure", "unsure", "not applied", "not measured", "hercontrole")
+SKIP_WORDS = ("not needed", "vervalt")
+MAP_BOX = (0.05, 0.525, 0.9, 0.415)  # left, bottom, width, height (figure fraction)
+TOP_FIRST, BOTTOM = 0.505, 0.04
+WRAP_WAT, WRAP_TIP, WRAP_NOTE = 80, 100, 38
+
+# Long shared tips → short form in the table (the long form is on the overview page and in measurement_plan.md).
+TIP_SHORT = {
+    SPARING: "MET kozijn: van muur tot muur (dagmaat mag in notitie).",
+    ZIJKANT: "Tot buitenkant kozijn, waar het tegen de muur zit (MET kozijn).",
+    HOOGTE: "Vloer tot bovenkant kozijn (buitenkant), incl. bovenlicht.",
+    DIKTE: "In de opening; lat plat tegen beide muurvlakken, meten tussen de latten.",
+    PLAFOND: "Midden in de ruimte, rolmaat verticaal; noteer vloerbedekking.",
+    OPTEL: "Optellend: één keer aanhaken, alles aflezen.",
+}
 
 
 @dataclass(frozen=True)
@@ -53,9 +86,14 @@ class Recorded:
         return self.value is not None
 
     @property
+    def skipped(self) -> bool:
+        low = self.note.lower()
+        return not self.is_measured and any(w in low for w in SKIP_WORDS)
+
+    @property
     def needs_attention(self) -> bool:
         low = self.note.lower()
-        return bool(self.note) and (not self.is_measured or any(w in low for w in RECHECK_WORDS))
+        return bool(self.note) and not self.skipped and (not self.is_measured or any(w in low for w in RECHECK_WORDS))
 
 
 def read_recorded(csv_path: Path | None = CSV_PATH) -> dict[str, Recorded]:
@@ -74,28 +112,25 @@ def read_recorded(csv_path: Path | None = CSV_PATH) -> dict[str, Recorded]:
             if not raw_val and not note:
                 continue
             out[rid] = Recorded(float(raw_val) if raw_val else None, date, note)
+    for rid, msg in HERCONTROLE.items():
+        rec = out.get(rid)
+        if rec is not None and rec.is_measured and "hercontrole" not in rec.note.lower():
+            out[rid] = Recorded(rec.value, rec.measured_on, f"{rec.note} {msg}".strip())
     return out
 
 
-INSTRUCTIONS = [
-    "Tools: 5 m + 8/10 m steel tape, pencil, spirit level or straight edge (≥1 m), 2 people, phone for photos.",
-    "Read every value in mm. Measure at ~1 m height unless stated; keep the tape level and square to the wall (swing it",
-    "slightly and take the SHORTEST reading). Faces = finished plaster/tile faces; ignore skirting boards and frames.",
-    "Openings = wall (masonry) opening between the reveals. 'Cumulative' = hook the tape once, read every mark.",
-    "Diagonals (dashed) are checks: they show non-square rooms and catch misreads. Write the value even if it 'looks wrong'.",
-    "Enter readings in model/measurements.csv (value_mm + date), then: uv run tirol apply-measurements --dry-run.",
-]
+def tip_short(rid: str) -> str:
+    tip = TIP.get(rid, "")
+    for long, short in TIP_SHORT.items():
+        tip = tip.replace(long, short)
+    return tip
 
 
-def draw_plan(ax, raw: dict, label_rooms: bool = True) -> None:
+# ------------------------------------------------------------------------------------------------- plan drawing
+def draw_plan(ax, raw: dict, label_rooms: bool = True, placer: LabelPlacer | None = None) -> None:
     plan = Plan(raw)
     for r in plan.rooms:
         ax.add_patch(MplPolygon(r["polygon"], closed=True, fc="#f6f3ee", ec="none", zorder=0))
-        if label_rooms:
-            c = room_polygon(r).representative_point()
-            ax.text(
-                c.x, c.y, r["name_en"], ha="center", va="center", fontsize=6, color="#9ca3af", zorder=1, clip_on=True
-            )
     for f in plan.fixtures:
         if f.get("z0", 0) >= 1500:
             ax.add_patch(MplPolygon(f["polygon"], closed=True, fc="none", ec="#9ca3af", lw=0.6, ls="--", zorder=1))
@@ -111,112 +146,426 @@ def draw_plan(ax, raw: dict, label_rooms: bool = True) -> None:
         pts = [(cx + ca * u - sa * v, cy + sa * u + ca * v) for u, v in [(-hl, -hd), (hl, -hd), (hl, hd), (-hl, hd)]]
         colour = "#dbeafe" if b["kind"] == "window" else "#fef3c7"
         ax.add_patch(MplPolygon(pts, closed=True, fc=colour, ec="#6b7280", lw=0.3, zorder=3))
+    if not label_rooms:
+        return
+    for r in plan.rooms:
+        c = room_polygon(r).representative_point()
+        name = ROOM_NL.get(r["id"], r.get("name_en", ""))
+        if placer is None:
+            ax.text(c.x, c.y, name, ha="center", va="center", fontsize=6, color="#9ca3af", zorder=1, clip_on=True)
+        else:
+            placer.text_fixed(c.x, c.y, name, fontsize=6.5, color="#a8a29e", style="italic", zorder=1)
 
 
-def _label(ax, x, y, text, colour, fs=6.5, fc="white"):
-    ax.text(
-        x,
-        y,
-        text,
-        ha="center",
-        va="center",
-        fontsize=fs,
-        color=colour,
-        weight="bold",
-        zorder=6,
-        bbox={"boxstyle": "round,pad=0.15", "fc": fc, "ec": colour, "lw": 0.5},
-    )
+def _opening_polys(raw: dict):
+    out = []
+    for b in opening_boxes(Plan(raw)):
+        ca, sa = math.cos(b["angle_rad"]), math.sin(b["angle_rad"])
+        hl, hd = b["length"] / 2, b["depth"] / 2
+        cx, cy = b["center"]
+        out.append(
+            Polygon(
+                [(cx + ca * u - sa * v, cy + sa * u + ca * v) for u, v in [(-hl, -hd), (hl, -hd), (hl, hd), (-hl, hd)]]
+            )
+        )
+    return out
 
 
-def draw_markers(ax, raw: dict, items, recorded: dict[str, Recorded] | None = None) -> None:
+def label_walls(ax, raw: dict, view, placer: LabelPlacer) -> None:
+    """Name the main walls (Dutch): white text on the wall body, on a stretch without openings, fully inside the view.
+    Walls too thin to carry readable text are skipped."""
+    x0, x1, y0, y1 = view
+    vbox = box(x0, y0, x1, y1).buffer(-80)
+    px_per_mm = placer.px_per_mm()
+    holes = _opening_polys(raw)
+    seen = set()
+    for w in raw["walls"]:
+        name = WALL_NL.get(w["id"])
+        t = w.get("thickness", 0)
+        if not name or name in seen or t * px_per_mm < 8.5:
+            continue
+        fs = min(6.0, max(4.8, t * px_per_mm * 0.6))
+        tw, _th = placer._size(name, fontsize=fs)
+        span = tw / px_per_mm + 150  # label length along the wall (mm) incl. margin
+        done = False
+        for a, b in sorted(zip(w["path"], w["path"][1:], strict=False), key=lambda ab: -math.dist(ab[0], ab[1])):
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            n = math.hypot(dx, dy)
+            if n < span:
+                continue
+            ux, uy = dx / n, dy / n
+            nx, ny = (-uy, ux) if w.get("grow", "left") == "left" else (uy, -ux)
+            for f in (0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9):
+                s0 = f * n - span / 2
+                if s0 < 0 or s0 + span > n:
+                    continue
+                pa = (a[0] + ux * s0 + nx * t / 2, a[1] + uy * s0 + ny * t / 2)
+                pb = (pa[0] + ux * span, pa[1] + uy * span)
+                piece = LineString([pa, pb])
+                if not vbox.contains(piece) or any(piece.intersects(h) for h in holes):
+                    continue
+                ang = math.degrees(math.atan2(dy, dx))
+                if ang > 90:
+                    ang -= 180
+                elif ang <= -90:
+                    ang += 180
+                cx, cy = (pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2
+                txt = ax.text(
+                    cx,
+                    cy,
+                    name,
+                    ha="center",
+                    va="center",
+                    rotation=ang,
+                    rotation_mode="anchor",
+                    fontsize=fs,
+                    color="white",
+                    zorder=4,
+                    clip_on=True,
+                )
+                bb = txt.get_window_extent(placer.renderer)
+                placer.boxes.append((bb.x0, bb.y0, bb.x1, bb.y1))  # measurement labels keep off the wall names
+                seen.add(name)
+                done = True
+                break
+            if done:
+                break
+
+
+def kitchen_points(raw: dict) -> dict[str, tuple[float, float]]:
+    pts = {"A": kitchen_anchor(raw)}
+    for i, p in enumerate(get(raw, "X_rear_kitchen:path")):
+        if i <= 5:
+            pts[f"P{i}"] = tuple(p)
+    return pts
+
+
+# ------------------------------------------------------------------------------------------------- label placer
+class LabelPlacer:
+    """Greedy label placement in display space: try candidate spots in order, skip any that overlap an already placed
+    label (or leave the axes), prefer spots that cross no other arrow."""
+
+    def __init__(self, ax):
+        self.ax = ax
+        self.fig = ax.figure
+        self.renderer = self.fig.canvas.get_renderer()
+        self.boxes: list[tuple[float, float, float, float]] = []
+        self.segments: list[tuple[tuple[float, float], tuple[float, float], str]] = []
+        ab = ax.get_window_extent(self.renderer)
+        self.bounds = (ab.x0, ab.y0, ab.x1, ab.y1)
+
+    def px_per_mm(self) -> float:
+        (xa, _), (xb, _) = self.ax.transData.transform([(0, 0), (1000, 0)])
+        return (xb - xa) / 1000
+
+    def _disp(self, p):
+        return tuple(self.ax.transData.transform(p))
+
+    def _data(self, p):
+        return tuple(self.ax.transData.inverted().transform(p))
+
+    def add_segment(self, p1, p2, key: str) -> None:
+        self.segments.append((self._disp(p1), self._disp(p2), key))
+
+    def add_box_at(self, p, w=6, h=6) -> None:
+        x, y = self._disp(p)
+        self.boxes.append((x - w / 2, y - h / 2, x + w / 2, y + h / 2))
+
+    def _size(self, text, **kw) -> tuple[float, float]:
+        t = self.ax.text(0, 0, text, **kw)
+        bb = t.get_window_extent(self.renderer)
+        t.remove()
+        return bb.width, bb.height
+
+    @staticmethod
+    def _overlap(a, b, m=1.5) -> float:
+        w = min(a[2], b[2]) - max(a[0], b[0]) + m
+        h = min(a[3], b[3]) - max(a[1], b[1]) + m
+        return w * h if w > 0 and h > 0 else 0.0
+
+    def _crossings(self, bx, key) -> int:
+        n = 0
+        rect = box(*bx)
+        for p1, p2, k in self.segments:
+            if k != key and LineString([p1, p2]).intersects(rect):
+                n += 1
+        return n
+
+    def _choose(self, cands_disp, w, h, key):
+        best, best_score = None, None
+        x0, y0, x1, y1 = self.bounds
+        for rank, (cx, cy) in enumerate(cands_disp):
+            bx = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+            if bx[0] < x0 + 1 or bx[2] > x1 - 1 or bx[1] < y0 + 1 or bx[3] > y1 - 1:
+                continue
+            ov = sum(self._overlap(bx, o) for o in self.boxes)
+            score = ov * 100 + self._crossings(bx, key) * 6 + rank
+            if best_score is None or score < best_score:
+                best, best_score = bx, score
+            if ov == 0 and score == rank:
+                break
+        if best is None:  # everything off-axes: take the first candidate
+            cx, cy = cands_disp[0]
+            best = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+        self.boxes.append(best)
+        return ((best[0] + best[2]) / 2, (best[1] + best[3]) / 2)
+
+    def text_fixed(self, x, y, text, **kw):
+        """Low-priority text (room names): nudged around its spot, registered so later labels avoid it."""
+        w, h = self._size(text, fontsize=kw.get("fontsize", 6), style=kw.get("style", "normal"))
+        cx, cy = self._disp((x, y))
+        offs = [(0, 0), (0, h * 1.6), (0, -h * 1.6), (w * 0.6, 0), (-w * 0.6, 0), (0, h * 3.2), (0, -h * 3.2)]
+        px, py = self._choose([(cx + dx, cy + dy) for dx, dy in offs], w + 2, h + 2, "")
+        dx, dy = self._data((px, py))
+        self.ax.text(dx, dy, text, ha="center", va="center", clip_on=True, **kw)
+
+    def label_on_line(self, p1, p2, f0, text, colour, fc, key, fs=6.5):
+        w, h = self._size(text, fontsize=fs, weight="bold")
+        w, h = w + 5, h + 4
+        d1, d2 = self._disp(p1), self._disp(p2)
+        vx, vy = d2[0] - d1[0], d2[1] - d1[1]
+        n = math.hypot(vx, vy) or 1.0
+        nx, ny = -vy / n, vx / n
+        fracs = [f0, 0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9]
+        cands, anchors = [], []
+        for f in fracs:
+            on = (d1[0] + vx * f, d1[1] + vy * f)
+            cands.append(on)
+            anchors.append(on)
+        for step in (1, 2, 3):
+            off = (abs(nx) * w + abs(ny) * h) / 2 + 4 + (step - 1) * (h + 2)
+            for f in fracs:
+                on = (d1[0] + vx * f, d1[1] + vy * f)
+                for s in (1, -1):
+                    cands.append((on[0] + s * nx * off, on[1] + s * ny * off))
+                    anchors.append(on)
+        cx, cy = self._choose(cands, w, h, key)
+        idx = cands.index(min(cands, key=lambda c: (c[0] - cx) ** 2 + (c[1] - cy) ** 2))
+        self._draw_label(cx, cy, anchors[idx], text, colour, fc, fs)
+
+    def label_at_point(self, p, text, colour, fc, key, fs=6.5):
+        w, h = self._size(text, fontsize=fs, weight="bold")
+        w, h = w + 5, h + 4
+        x, y = self._disp(p)
+        offs = []
+        for r in (1, 1.8, 2.8):
+            offs += [
+                (0, r * (h / 2 + 5)),
+                (0, -r * (h / 2 + 5)),
+                (r * (w / 2 + 5), 0),
+                (-r * (w / 2 + 5), 0),
+                (r * (w / 2 + 4), r * (h / 2 + 4)),
+                (-r * (w / 2 + 4), r * (h / 2 + 4)),
+                (r * (w / 2 + 4), -r * (h / 2 + 4)),
+                (-r * (w / 2 + 4), -r * (h / 2 + 4)),
+            ]
+        cx, cy = self._choose([(x + dx, y + dy) for dx, dy in offs], w, h, key)
+        self._draw_label(cx, cy, (x, y), text, colour, fc, fs, always_leader=True)
+
+    def _draw_label(self, cx, cy, anchor, text, colour, fc, fs, always_leader=False):
+        dx, dy = self._data((cx, cy))
+        if always_leader or math.hypot(cx - anchor[0], cy - anchor[1]) > 3:
+            ax_, ay_ = self._data(anchor)
+            self.ax.add_patch(
+                FancyArrowPatch((dx, dy), (ax_, ay_), arrowstyle="-", lw=0.4, color=colour, zorder=5, shrinkA=4)
+            )
+        self.ax.text(
+            dx,
+            dy,
+            text,
+            ha="center",
+            va="center",
+            fontsize=fs,
+            color=colour,
+            weight="bold",
+            zorder=7,
+            bbox={"boxstyle": "round,pad=0.15", "fc": fc, "ec": colour, "lw": 0.5},
+        )
+
+
+# ------------------------------------------------------------------------------------------------- markers
+def _state(rid, rec_map):
+    rec = rec_map.get(rid)
+    if rec and rec.is_measured:
+        return "done"
+    if rec and rec.skipped:
+        return "skip"
+    return "open"
+
+
+def page_extent(raw: dict, items, zone: str, aspect: float, pad: float = 650, min_size: float = 2600):
+    """Bounding box of the page's markers (+ padding), widened to the map box's aspect (width / height)."""
+    xs, ys = [], []
+    for rd, _ in items:
+        for prim in rd.marker(raw):
+            for p in prim[1:3] if prim[0] in ("dim", "diag") else prim[1:2]:
+                xs.append(p[0])
+                ys.append(p[1])
+    if not xs:
+        x0, x1, y0, y1 = ZONE_VIEW[zone]
+    else:
+        x0, x1, y0, y1 = min(xs) - pad, max(xs) + pad, min(ys) - pad, max(ys) + pad
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    w, h = max(x1 - x0, min_size), max(y1 - y0, min_size)
+    if w / h < aspect:
+        w = h * aspect
+    else:
+        h = w / aspect
+    return cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
+
+
+def draw_markers(ax, raw: dict, items, recorded: dict[str, Recorded] | None = None, placer=None) -> None:
     rec_map = recorded or {}
-    dots = defaultdict(list)
+    placer = placer or LabelPlacer(ax)
+    lines, dots = [], defaultdict(list)
     for rd, spec in items:
-        rec = rec_map.get(rd.id)
-        done = bool(rec and rec.is_measured)
-        colour = COL_DONE if done else COL[spec.priority]
-        fc = FILL_DONE if done else "white"
+        state = _state(rd.id, rec_map)
+        if state == "skip":
+            continue
         for prim in rd.marker(raw):
             if prim[0] in ("dim", "diag"):
-                (x1, y1), (x2, y2) = prim[1], prim[2]
-                style = "--" if prim[0] == "diag" else "-"
-                ax.annotate(
-                    "",
-                    (x2, y2),
-                    (x1, y1),
-                    zorder=5,
-                    arrowprops={
-                        "arrowstyle": "<->",
-                        "lw": 0.8,
-                        "color": colour,
-                        "ls": style,
-                        "shrinkA": 0,
-                        "shrinkB": 0,
-                    },
-                )
-                f = prim[3] if len(prim) > 3 else (0.5 if prim[0] == "dim" else 0.62)
-                lbl = f"{rd.id} ✓" if done else rd.id
-                _label(ax, x1 + (x2 - x1) * f, y1 + (y2 - y1) * f, lbl, colour, fc=fc)
+                lines.append((rd, spec, state, prim))
             else:
-                (x, y) = prim[1]
-                dots[(round(x, -1), round(y, -1))].append((rd.id, COL[spec.priority], done))
+                dots[(round(prim[1][0], -1), round(prim[1][1], -1))].append((rd, spec, state))
+
+    for rd, spec, state, prim in lines:
+        colour = COL_DONE if state == "done" else COL[spec.priority]
+        (x1, y1), (x2, y2) = prim[1], prim[2]
+        ax.annotate(
+            "",
+            (x2, y2),
+            (x1, y1),
+            zorder=5,
+            arrowprops={
+                "arrowstyle": "<|-|>",
+                "mutation_scale": 6,
+                "lw": 0.6 if state == "done" else 0.9,
+                "color": colour,
+                "ls": "--" if prim[0] == "diag" else "-",
+                "shrinkA": 0,
+                "shrinkB": 0,
+            },
+        )
+        placer.add_segment(prim[1], prim[2], rd.id)
     for (x, y), lst in dots.items():
-        all_done = all(d for _, _, d in lst)
-        dot_colour = COL_DONE if all_done else next(c for _, c, d in lst if not d)
-        dot_fc = FILL_DONE if all_done else "white"
-        ax.plot([x], [y], "o", ms=3, color=dot_colour, zorder=5)
-        ids = [i for i, _, _ in lst]
+        placer.add_box_at((x, y))
+
+    # labels: open A first, then open B, then dots, then done — the important ones get the best spots
+    def order(entry):
+        _rd, spec, state, _ = entry
+        return (state == "done", spec.priority)
+
+    for rd, spec, state, prim in sorted(lines, key=order):
+        colour = COL_DONE if state == "done" else COL[spec.priority]
+        fc = FILL_DONE if state == "done" else "white"
+        f = prim[3] if len(prim) > 3 else (0.5 if prim[0] == "dim" else 0.62)
+        lbl = f"{rd.id} ✓" if state == "done" else rd.id
+        placer.label_on_line(prim[1], prim[2], f, lbl, colour, fc, rd.id, fs=5.8 if state == "done" else 6.5)
+
+    for (x, y), lst in sorted(dots.items(), key=lambda kv: all(s == "done" for _, _, s in kv[1])):
+        all_done = all(s == "done" for _, _, s in lst)
+        dot_colour = COL_DONE if all_done else next(COL[sp.priority] for _, sp, s in lst if s != "done")
+        ax.plot([x], [y], "o", ms=3, color=dot_colour, zorder=6)
+        ids = [rd.id for rd, _, _ in lst]
         text = f"{ids[0]}–{ids[-1]}" if len(ids) > 2 else " ".join(ids)
         if all_done:
             text += " ✓"
-        _label(ax, x, y + 170, text, dot_colour, fc=dot_fc)
+        placer.label_at_point((x, y), text, dot_colour, FILL_DONE if all_done else "white", ids[0])
 
 
+def draw_kitchen_points(ax, raw, placer: LabelPlacer, view) -> None:
+    x0, x1, y0, y1 = view
+    for name, (x, y) in kitchen_points(raw).items():
+        if not (x0 <= x <= x1 and y0 <= y <= y1):
+            continue
+        ax.plot([x], [y], marker="X", ms=5, color="#111827", zorder=8)
+        placer.label_at_point((x, y), name, "#111827", "#fde68a", "pt" + name, fs=7)
+
+
+def draw_orientation(ax, view) -> None:
+    x0, x1, y0, y1 = view
+    kw = {"fontsize": 6.5, "color": "#6b7280", "weight": "bold", "zorder": 9}
+    ax.text(0.01, 0.99, "↑ tuin", transform=ax.transAxes, ha="left", va="top", **kw)
+    ax.text(0.01, 0.01, "↓ straat", transform=ax.transAxes, ha="left", va="bottom", **kw)
+    # 1 m scale bar, bottom right
+    L = 1000
+    bx1 = x1 - (x1 - x0) * 0.03
+    by = y0 + (y1 - y0) * 0.03
+    ax.plot([bx1 - L, bx1], [by, by], color="#111827", lw=1.5, zorder=9, solid_capstyle="butt")
+    ax.text(bx1 - L / 2, by + (y1 - y0) * 0.008, "1 m", ha="center", va="bottom", fontsize=6, zorder=9)
+
+
+# ------------------------------------------------------------------------------------------------- table
 def _fmt(v, unit):
     if v is None:
         return "—"
-    return f"{v:.0f}" if unit == "mm" else f"{v:.0f} {unit}"
+    return f"{v:.0f}" if unit == "mm" else f"{v:.0f} {'st.' if unit == 'count' else unit}"
+
+
+def _wat_lines(rd):
+    unit = "" if rd.unit == "mm" else " [aantal]" if rd.unit == "count" else f" [{rd.unit}]"
+    return textwrap.wrap(WAT.get(rd.id, rd.what) + unit, WRAP_WAT)
+
+
+def _tip_lines(rd):
+    tip = tip_short(rd.id)
+    return textwrap.wrap(tip, WRAP_TIP) if tip else []
+
+
+def _note_lines(rec: Recorded | None):
+    if not rec or not rec.note:
+        return []
+    return textwrap.wrap(rec.note, WRAP_NOTE)
+
+
+def _row_h(rd, rec: Recorded | None = None):
+    h_what = 0.0105 * len(_wat_lines(rd)) + 0.0088 * len(_tip_lines(rd)) + 0.005
+    h_what = max(h_what, 0.023)
+    n_note = len(_note_lines(rec))
+    h_note = (0.0078 * n_note + 0.0085) if n_note else 0.0
+    return max(h_what, h_note)
+
+
+def _box(fig, x, y, w, h, **kw):
+    fig.add_artist(Rectangle((x, y - h + 0.002), w, h - 0.004, transform=fig.transFigure, **kw))
 
 
 def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = None):
-    """Rows of: ID | P | what (wrapped) | model | measured box | note box."""
+    """Rows of: ID | P | wat (+ tip) | model | gemeten box | notitie box."""
     rec_map = recorded or {}
     x_id, x_p, x_what, x_mod, x_box, x_note = 0.05, 0.098, 0.12, 0.615, 0.695, 0.795
     w_box, w_note = 0.09, 0.165
     y = top
-    fig.text(x_id, y, "ID", fontsize=7, weight="bold")
-    fig.text(x_p, y, "P", fontsize=7, weight="bold")
-    fig.text(x_what, y, "What (from → to)", fontsize=7, weight="bold")
-    fig.text(x_mod, y, "model", fontsize=7, weight="bold")
-    fig.text(x_box, y, "measured", fontsize=7, weight="bold")
-    fig.text(x_note, y, "note / ✓", fontsize=7, weight="bold")
+    for x, t in [(x_id, "ID"), (x_p, "P"), (x_what, "Wat meten (van → tot)"), (x_mod, "model"), (x_box, "gemeten")]:
+        fig.text(x, y, t, fontsize=7, weight="bold")
+    fig.text(x_note, y, "notitie / ✓", fontsize=7, weight="bold")
     y -= 0.012
     for rd, spec in rows:
         rec = rec_map.get(rd.id)
-        done = bool(rec and rec.is_measured)
-        lines = _lines(rd)
-        note_lines = _note_lines(rec)
+        state = _state(rd.id, rec_map)
         h = _row_h(rd, rec)
-        fig.text(x_id, y - 0.009, rd.id, fontsize=7, weight="bold", color=COL_DONE if done else COL[spec.priority])
+        id_col = {"done": COL_DONE, "skip": COL_SKIP}.get(state, COL[spec.priority])
+        fig.text(x_id, y - 0.009, rd.id, fontsize=7, weight="bold", color=id_col)
         fig.text(x_p, y - 0.009, spec.priority, fontsize=7, color=COL[spec.priority])
-        for k, ln in enumerate(lines):
-            fig.text(x_what, y - 0.009 - 0.0105 * k, ln, fontsize=6.2, color="#4b5563" if done else "#111827")
+        wat = _wat_lines(rd)
+        txt_col = {"done": "#4b5563", "skip": COL_SKIP}.get(state, "#111827")
+        for k, ln in enumerate(wat):
+            fig.text(x_what, y - 0.009 - 0.0105 * k, ln, fontsize=6.3, color=txt_col)
+        for k, ln in enumerate(_tip_lines(rd)):
+            fig.text(
+                x_what,
+                y - 0.009 - 0.0105 * len(wat) - 0.0088 * k + 0.001,
+                ln,
+                fontsize=5.1,
+                style="italic",
+                color="#6b7280",
+            )
         fig.text(x_mod, y - 0.009, _fmt(exp[rd.id], rd.unit), fontsize=7)
         fig.text(x_mod, y - 0.009 - 0.0105, conf.get(spec.model_element(), ""), fontsize=4.5, color="#6b7280")
 
-        # measured box
-        if done and rec is not None:
-            fig.add_artist(
-                Rectangle(
-                    (x_box, y - h + 0.002),
-                    w_box,
-                    h - 0.004,
-                    transform=fig.transFigure,
-                    fc=FILL_DONE,
-                    ec=COL_DONE,
-                    lw=0.7,
-                )
-            )
+        # gemeten box
+        if state == "done" and rec is not None:
+            _box(fig, x_box, y, w_box, h, fc=FILL_DONE, ec=COL_DONE, lw=0.7)
             fig.text(
                 x_box + 0.005,
                 y - 0.0048,
@@ -228,32 +577,25 @@ def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = Non
             )
             sub = f"✓ {rec.measured_on}" if rec.measured_on else "✓"
             fig.text(x_box + 0.005, y - 0.015, sub, fontsize=4.7, va="top", color=COL_DONE)
+        elif state == "skip":
+            _box(fig, x_box, y, w_box, h, fc="#f3f4f6", ec=COL_SKIP, lw=0.5)
+            fig.text(x_box + w_box / 2, y - h / 2, "vervalt", ha="center", va="center", fontsize=6, color=COL_SKIP)
         else:
-            fig.add_artist(
-                Rectangle(
-                    (x_box, y - h + 0.002),
-                    w_box,
-                    h - 0.004,
-                    transform=fig.transFigure,
-                    fill=False,
-                    lw=0.6,
-                    ec="#374151",
-                )
-            )
+            _box(fig, x_box, y, w_box, h, fill=False, lw=0.6, ec="#374151")
 
-        # note / ✓ box
+        # notitie box
+        note_lines = _note_lines(rec)
         if rec and note_lines:
             amber = rec.needs_attention
-            fig.add_artist(
-                Rectangle(
-                    (x_note, y - h + 0.002),
-                    w_note,
-                    h - 0.004,
-                    transform=fig.transFigure,
-                    fc=FILL_NOTE if amber else FILL_DONE,
-                    ec=COL_NOTE if amber else COL_DONE,
-                    lw=0.7,
-                )
+            _box(
+                fig,
+                x_note,
+                y,
+                w_note,
+                h,
+                fc=FILL_NOTE if amber else ("#f3f4f6" if state == "skip" else FILL_DONE),
+                ec=COL_NOTE if amber else (COL_SKIP if state == "skip" else COL_DONE),
+                lw=0.7,
             )
             for k, ln in enumerate(note_lines):
                 fig.text(
@@ -262,20 +604,10 @@ def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = Non
                     ln,
                     fontsize=4.7,
                     va="top",
-                    color=COL_NOTE_DARK if amber else COL_DONE_DARK,
+                    color=COL_NOTE_DARK if amber else ("#4b5563" if state == "skip" else COL_DONE_DARK),
                 )
-        elif done:
-            fig.add_artist(
-                Rectangle(
-                    (x_note, y - h + 0.002),
-                    w_note,
-                    h - 0.004,
-                    transform=fig.transFigure,
-                    fc=FILL_DONE,
-                    ec=COL_DONE,
-                    lw=0.7,
-                )
-            )
+        elif state == "done":
+            _box(fig, x_note, y, w_note, h, fc=FILL_DONE, ec=COL_DONE, lw=0.7)
             fig.text(
                 x_note + w_note / 2,
                 y - h / 2,
@@ -287,51 +619,69 @@ def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = Non
                 color=COL_DONE,
             )
         else:
-            fig.add_artist(
-                Rectangle(
-                    (x_note, y - h + 0.002),
-                    w_note,
-                    h - 0.004,
-                    transform=fig.transFigure,
-                    fill=False,
-                    lw=0.6,
-                    ec="#374151",
-                )
-            )
+            _box(fig, x_note, y, w_note, h, fill=False, lw=0.6, ec="#374151")
 
         fig.add_artist(plt.Line2D([0.05, 0.96], [y - h, y - h], transform=fig.transFigure, lw=0.2, color="#d1d5db"))
         y -= h
     return y
 
 
-def _lines(rd):
-    return textwrap.wrap(rd.what + ("" if rd.unit == "mm" else f" [{rd.unit}]"), 84)
+# Readings that are measured in one go (one tape hook, one hatch, one terrace tile) stay on the same page.
+KEEP_TOGETHER = [
+    ("M17", "M20"),
+    ("M30", "M33"),
+    ("M36", "M37"),
+    ("M48", "M50"),
+    ("M57", "M60"),
+    ("M65", "M68"),
+    ("M113", "M114"),
+    ("M77", "M87"),
+]
 
 
-def _note_lines(rec: Recorded | None):
-    if not rec or not rec.note:
-        return []
-    return textwrap.wrap(rec.note, 38)
+def _blocks(items):
+    ranges = {}
+    for a, b in KEEP_TOGETHER:
+        for n in range(int(a[1:]), int(b[1:]) + 1):
+            ranges[f"M{n}"] = a
+    blocks = []
+    for it in items:
+        key = ranges.get(it[0].id)
+        if blocks and key is not None and ranges.get(blocks[-1][-1][0].id) == key:
+            blocks[-1].append(it)
+        else:
+            blocks.append([it])
+    return blocks
 
 
-def _row_h(rd, rec: Recorded | None = None):
-    h_what = 0.0105 * max(len(_lines(rd)), 2) + 0.004
-    n_note = len(_note_lines(rec))
-    h_note = (0.0078 * n_note + 0.0085) if n_note else 0.0
-    return max(h_what, h_note)
+def _greedy(blocks, heights, cap):
+    chunks, cur, avail = [], [], cap
+    for blk, h in zip(blocks, heights, strict=True):
+        if cur and h > avail:
+            chunks.append(cur)
+            cur, avail = [], cap
+        cur.extend(blk)
+        avail -= h
+    return chunks + [cur]
 
 
 def _paginate(items, recorded: dict[str, Recorded] | None = None):
+    """Split a zone's rows over pages: keep measuring groups together, and balance the pages so the last one is not
+    a near-empty orphan."""
     rec_map = recorded or {}
-    chunks, cur, avail = [], [], TOP_FIRST - 0.012 - BOTTOM
-    for it in items:
-        h = _row_h(it[0], rec_map.get(it[0].id))
-        if cur and h > avail:
-            chunks.append(cur)
-            cur, avail = [], TOP_CONT - 0.012 - BOTTOM
-        cur.append(it)
-        avail -= h
-    return chunks + [cur]
+    blocks = _blocks(items)
+    heights = [sum(_row_h(rd, rec_map.get(rd.id)) for rd, _ in blk) for blk in blocks]
+    cap = TOP_FIRST - 0.012 - BOTTOM
+    chunks = _greedy(blocks, heights, cap)
+    n = len(chunks)
+    if n > 1:
+        target = sum(heights) / n
+        while target < cap:
+            balanced = _greedy(blocks, heights, target)
+            if len(balanced) == n:
+                return balanced
+            target += 0.005
+    return chunks
 
 
 def _conf_map(raw):
@@ -342,6 +692,141 @@ def _conf_map(raw):
     return out
 
 
+# ------------------------------------------------------------------------------------------------- pages
+def _door_sketch(fig, rect) -> None:
+    """Plan-view sketch of a door opening: what 'sparing MET kozijn', 'dagmaat' and 'zijkant sparing' mean."""
+    ax = fig.add_axes(rect)
+    ax.set_xlim(-200, 1500)
+    ax.set_ylim(-420, 470)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    wall = "#6b7280"
+    ax.add_patch(Rectangle((-200, 0), 400, 200, fc=wall, ec="none"))  # wall left of the opening
+    ax.add_patch(Rectangle((1100, 0), 400, 200, fc=wall, ec="none"))  # wall right of the opening
+    for x in (200, 1030):  # frame jambs (kozijnstijlen) inside the opening
+        ax.add_patch(Rectangle((x, 30), 70, 140, fc="#d4a373", ec="#7c4a1e", lw=0.6))
+    ax.text(235, 100, "kozijn", rotation=90, ha="center", va="center", fontsize=5.5, color="#3f2a14")
+    ax.text(1065, 100, "kozijn", rotation=90, ha="center", va="center", fontsize=5.5, color="#3f2a14")
+    ax.text(0, 100, "muur", ha="center", va="center", fontsize=6, color="white")
+    ax.text(1300, 100, "muur", ha="center", va="center", fontsize=6, color="white")
+
+    def arrow(xa, xb, y, colour, ls, text):
+        ax.annotate(
+            "",
+            (xb, y),
+            (xa, y),
+            arrowprops={"arrowstyle": "<|-|>", "mutation_scale": 7, "color": colour, "ls": ls, "lw": 1},
+        )
+        ax.text((xa + xb) / 2, y + 30, text, ha="center", va="bottom", fontsize=6.5, color=colour, weight="bold")
+
+    arrow(200, 1100, 300, COL["A"], "-", "SPARING = MET kozijn (dit meten)")
+    arrow(270, 1030, -120, "#6b7280", "--", "dagmaat = zonder kozijn (mag in notitie)")
+    ax.annotate(
+        "",
+        (200, -330),
+        (-200, -330),
+        arrowprops={"arrowstyle": "<|-|>", "mutation_scale": 7, "color": COL["B"], "lw": 1},
+    )
+    ax.text(0, -300, "'tot zijkant sparing'", ha="center", va="bottom", fontsize=6, color=COL["B"], weight="bold")
+    for x in (200, 1100):
+        ax.plot([x, x], [0, 330], color=COL["A"], lw=0.4, ls=":")
+    ax.plot([200, 200], [-330, 0], color=COL["B"], lw=0.4, ls=":")
+
+
+def _overview(raw, by_zone, rec_map):
+    fig = plt.figure(figsize=A4)
+    total_all = sum(len(v) for v in by_zone.values())
+    total_done = sum(1 for v in by_zone.values() for rd, _ in v if _state(rd.id, rec_map) == "done")
+    open_a = sum(1 for v in by_zone.values() for rd, s in v if s.priority == "A" and _state(rd.id, rec_map) == "open")
+    fig.text(0.05, 0.965, "Tirol 104 — inmeten begane grond: overzicht", fontsize=13, weight="bold")
+    fig.text(
+        0.05,
+        0.946,
+        f"Loop de zones in volgorde Z1 → Z6.  {total_done}/{total_all} gemeten ✓  ·  nog {open_a} rode (A) metingen open.",
+        fontsize=8,
+    )
+    ax = fig.add_axes([0.05, 0.43, 0.9, 0.505])
+    ax.set_aspect("equal")
+    ax.set_xlim(-5000, 7000)
+    ax.set_ylim(-1200, 15200)
+    ax.axis("off")
+    draw_plan(ax, raw, label_rooms=False)
+    plan = Plan(raw)
+    for r in plan.rooms:
+        c = room_polygon(r).representative_point()
+        ax.text(
+            c.x, c.y - 350, ROOM_NL.get(r["id"], ""), ha="center", va="center", fontsize=6, color="#78716c", zorder=8
+        )
+    for z, (x0, x1, y0, y1) in ZONE_VIEW.items():
+        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ec="#059669", lw=0.8, ls="--", zorder=7))
+    # zone tags at the zone's centre of its own readings (zone boxes overlap; tags must not)
+    for z in ZONE_VIEW:
+        x0, x1, y0, y1 = ZONE_VIEW[z]
+        ax.text(
+            (x0 + x1) / 2,
+            (y0 + y1) / 2 + 250,
+            z,
+            fontsize=12,
+            weight="bold",
+            color="#059669",
+            ha="center",
+            va="center",
+            zorder=9,
+            bbox={"boxstyle": "round,pad=0.2", "fc": "white", "ec": "#059669", "lw": 0.8},
+        )
+    ax.text(-4800, 15000, "↑ tuin", fontsize=8, color="#6b7280", weight="bold", va="top")
+    ax.text(-4800, -1100, "↓ straat", fontsize=8, color="#6b7280", weight="bold", va="bottom")
+
+    y = 0.415
+    fig.text(0.05, y, "Zone", fontsize=7.5, weight="bold")
+    fig.text(0.47, y, "metingen", fontsize=7.5, weight="bold")
+    fig.text(0.56, y, "gemeten", fontsize=7.5, weight="bold")
+    fig.text(0.65, y, "open A (rood)", fontsize=7.5, weight="bold", color=COL["A"])
+    fig.text(0.77, y, "open B (blauw)", fontsize=7.5, weight="bold", color=COL["B"])
+    y -= 0.014
+    for z in ZONES:
+        items = by_zone[z]
+        st = [(_state(rd.id, rec_map), s.priority) for rd, s in items]
+        nd = sum(1 for s, _ in st if s == "done")
+        fig.text(0.05, y, f"{z}  {ZONES_NL[z]}", fontsize=7.5)
+        fig.text(0.47, y, f"{len(items)}", fontsize=7.5)
+        fig.text(0.56, y, f"{nd}", fontsize=7.5, color=COL_DONE_DARK)
+        fig.text(0.65, y, f"{sum(1 for s, p in st if s == 'open' and p == 'A')}", fontsize=7.5, color=COL["A"])
+        fig.text(0.77, y, f"{sum(1 for s, p in st if s == 'open' and p == 'B')}", fontsize=7.5, color=COL["B"])
+        y -= 0.0125
+    y -= 0.008
+    fig.text(0.05, y, "Zo meten we (geldt voor alle bladen)", fontsize=8.5, weight="bold")
+    y -= 0.014
+    for line in CONVENTIES:
+        for k, ln in enumerate(textwrap.wrap(line, 72)):
+            fig.text(0.05 if k == 0 else 0.062, y, ("• " if k == 0 else "") + ln, fontsize=6.8)
+            y -= 0.0115
+    _door_sketch(fig, [0.55, 0.07, 0.4, 0.24])
+    fig.text(
+        0.05,
+        0.035,
+        "Mee: rolmaat 5 m + 8/10 m, potlood, waterpas of rechte lat (≥ 1 m), schilderstape, telefoon voor foto's, 2 personen.",
+        fontsize=6.8,
+    )
+    fig.text(
+        0.05,
+        0.018,
+        "Gemaakt met `uv run tirol measure-docs` uit model/plan.json + model/measurements.csv — uitleg in docs/measurement_plan.md",
+        fontsize=5.8,
+        color="#6b7280",
+    )
+    return fig
+
+
+LEGEND = [
+    "Rood = A (vorm), blauw = B (details), groen ✓ = al gemeten, oranje notitie = hercontrole, grijs = vervalt.",
+    (
+        "Stippellijn = diagonaal (controle); stip = hoogte/dikte/aantal op die plek; ✕ = meetpunt A/P0…P5; "
+        "links/rechts = gezien vanaf de straat."
+    ),
+]
+
+
 def build_pages(raw: dict, recorded: dict[str, Recorded] | None = None):
     rec_map = recorded if recorded is not None else read_recorded()
     exp = expected_all(raw)
@@ -349,85 +834,50 @@ def build_pages(raw: dict, recorded: dict[str, Recorded] | None = None):
     by_zone = defaultdict(list)
     for rd, spec in readings_in_order():
         by_zone[rd.zone].append((rd, spec))
-    total_all = sum(len(v) for v in by_zone.values())
-    total_done = sum(1 for v in by_zone.values() for rd, _ in v if rd.id in rec_map and rec_map[rd.id].is_measured)
-    pages = []
+    pages = [("overview", _overview(raw, by_zone, rec_map))]
 
-    # overview
-    fig = plt.figure(figsize=A4)
-    fig.text(0.05, 0.965, "Tirol 104 — ground-floor site measurement: overview", fontsize=13, weight="bold")
-    progress = f"  ·  {total_done}/{total_all} measured ✓" if total_done else ""
-    fig.text(
-        0.05,
-        0.945,
-        f"Walk the zones in order Z1 → Z6. Red = priority A (geometry), blue = B (details), green ✓ = measured.{progress}",
-        fontsize=8,
-    )
-    ax = fig.add_axes([0.05, 0.25, 0.9, 0.68])
-    draw_plan(ax, raw)
-    for z, (x0, x1, y0, y1) in ZONE_VIEW.items():
-        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ec="#059669", lw=1, ls="--", zorder=7))
-        ax.text(x0 + 100, y1 - 150, z, fontsize=10, weight="bold", color="#059669", va="top", zorder=7)
-    ax.set_aspect("equal")
-    ax.set_xlim(-5000, 7000)
-    ax.set_ylim(-1200, 15200)
-    ax.axis("off")
-    y = 0.225
-    for z, title in ZONES.items():
-        na = sum(1 for _, s in by_zone[z] if s.priority == "A")
-        nd = sum(1 for rd, _ in by_zone[z] if rd.id in rec_map and rec_map[rd.id].is_measured)
-        done_txt = f"  —  {nd}/{len(by_zone[z])} measured ✓" if nd else ""
-        fig.text(
-            0.07,
-            y,
-            f"{z}  {title}  —  {len(by_zone[z])} readings ({na} A){done_txt}",
-            fontsize=8,
-            color=COL_DONE_DARK if nd == len(by_zone[z]) and nd else "#111827",
-        )
-        y -= 0.014
-    y -= 0.008
-    for line in INSTRUCTIONS:
-        fig.text(0.05, y, line, fontsize=7.2)
-        y -= 0.013
-    fig.text(
-        0.05,
-        0.02,
-        "Generated by `uv run tirol measure-docs` from model/plan.json + model/measurements.csv — details in docs/measurement_plan.md",
-        fontsize=6,
-        color="#6b7280",
-    )
-    pages.append(("overview", fig))
-
-    for z, title in ZONES.items():
-        items = by_zone[z]
-        chunks = _paginate(items, rec_map)
+    for z in ZONES:
+        chunks = _paginate(by_zone[z], rec_map)
         for k, chunk in enumerate(chunks):
             fig = plt.figure(figsize=A4)
-            suffix = "" if k == 0 else f" (continued {k + 1}/{len(chunks)})"
-            fig.text(0.05, 0.968, f"{z} — {title}{suffix}", fontsize=12, weight="bold")
-            fig.text(0.05, 0.952, "Date: ____________   Measured by: ________________   Tape: ________", fontsize=8)
-            if k == 0:
-                ax = fig.add_axes([0.05, 0.50, 0.9, 0.44])
-                draw_plan(ax, raw)
-                draw_markers(ax, raw, items, rec_map)
-                x0, x1, y0, y1 = ZONE_VIEW[z]
-                ax.set_xlim(x0, x1)
-                ax.set_ylim(y0, y1)
-                ax.set_aspect("equal", adjustable="box")
-                ax.tick_params(labelsize=5)
-                ax.grid(True, lw=0.2, color="#e5e7eb")
-                top = TOP_FIRST
-            else:
-                top = TOP_CONT
-            _table(fig, chunk, top, exp, conf, rec_map)
+            n_open = sum(1 for rd, _ in chunk if _state(rd.id, rec_map) == "open")
+            part = f"  (blad {k + 1}/{len(chunks)})" if len(chunks) > 1 else ""
+            fig.text(0.05, 0.968, f"{z} — {ZONES_NL[z]}{part}", fontsize=12, weight="bold")
             fig.text(
                 0.05,
-                0.02,
-                "Red = A, blue = B, green ✓ = measured (model/measurements.csv), amber = note/re-check; "
-                "dashed = diagonal; dot = height/thickness/count.",
-                fontsize=6,
-                color="#6b7280",
+                0.952,
+                f"{chunk[0][0].id}–{chunk[-1][0].id}  ·  nog {n_open} open  ·  "
+                "Datum: ____________   Gemeten door: ______________",
+                fontsize=8,
             )
+            ax = fig.add_axes(MAP_BOX)
+            aspect = (MAP_BOX[2] * A4[0]) / (MAP_BOX[3] * A4[1])
+            view = page_extent(raw, chunk, z, aspect)
+            ax.set_xlim(view[0], view[1])
+            ax.set_ylim(view[2], view[3])
+            ax.set_aspect("equal", adjustable="box")
+            ax.set_xticks([])
+            ax.set_yticks([])
+            for s in ax.spines.values():
+                s.set_color("#d1d5db")
+            placer = LabelPlacer(ax)
+            draw_plan(ax, raw, placer=None, label_rooms=False)
+            label_walls(ax, raw, view, placer)
+            draw_markers(ax, raw, chunk, rec_map, placer)
+            ids = {rd.id for rd, _ in chunk}
+            if z == "Z5" or ids & {"M56", "M52", "M53"}:
+                draw_kitchen_points(ax, raw, placer, view)
+            # room names last, in the space that is left
+            for r in Plan(raw).rooms:
+                c = room_polygon(r).representative_point()
+                if view[0] <= c.x <= view[1] and view[2] <= c.y <= view[3]:
+                    placer.text_fixed(
+                        c.x, c.y, ROOM_NL.get(r["id"], ""), fontsize=7, color="#a8a29e", style="italic", zorder=1
+                    )
+            draw_orientation(ax, view)
+            _table(fig, chunk, TOP_FIRST, exp, conf, rec_map)
+            for j, ln in enumerate(LEGEND):
+                fig.text(0.05, 0.026 - 0.011 * j, ln, fontsize=5.8, color="#6b7280")
             pages.append((z if k == 0 else f"{z}_{k + 1}", fig))
     return pages
 
@@ -440,6 +890,8 @@ def build_sheets(
     raw = raw or Plan.load().raw
     recorded = read_recorded(csv_path)
     out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("sheet_*.png"):  # page count changes with the pagination: no stale pages
+        old.unlink()
     pages = build_pages(raw, recorded=recorded)
     written = []
     with PdfPages(out_dir / "measurement_sheets.pdf") as pdf:

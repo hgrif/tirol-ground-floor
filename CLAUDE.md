@@ -5,6 +5,8 @@ Redesigning the ground floor (begane grond) of Tirol 104, Utrecht: a 1985 end-of
 slanted plot boundary. The renovation (incl. underfloor heating, heat pump) is planned for spring 2027.
 
 **Language: English** for all docs, code, comments and chat, even if the user opens in Dutch (sources are Dutch; quote Dutch terms where useful).
+**Exception:** on-site measurement instructions are **Dutch** (owner's request, less ambiguity): the A4 sheets, the
+zone-table wording and §1–3 of `docs/measurement_plan.md` (text in `src/tirol/measurements_nl.py`).
 
 ## Roadmap
 Steps, status and open branches: `docs/roadmap.md` — keep it updated when a step changes.
