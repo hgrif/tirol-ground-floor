@@ -22,7 +22,7 @@ by `metadata.tirol_id`, in plan mm. Differences under ``TOL_MM`` / ``TOL_DEG`` a
 
 Everything else (freehand walls, wall ends dragged alone, resized furniture, rooms / slabs, Pascal-only fields, ...)
 is listed as *unmapped* and never applied. Paint (materials / colours) is not compared here: phase 4
-(`tirol.pascal_paint.paint_ops`, when present) adds those ops, so the two never double-report.
+(`tirol.pascal_paint.paint_ops`) adds those ops, so the two never double-report.
 """
 
 from __future__ import annotations
@@ -651,15 +651,11 @@ def diff(pushed: dict, edited: dict, variant: str, paint: bool = True) -> PullDi
     """The op list that turns the pushed graph into the edited one, plus the edits that have no op."""
     out = _Differ(pushed, edited, variant).run()
     if paint:
-        # ---- phase 4 hook: paint / material / colour ops come from tirol.pascal_paint (built separately) ----
-        try:
-            from tirol.pascal_paint import paint_ops  # type: ignore[import-not-found]
-        except ImportError:
-            paint_ops = None
-        if paint_ops is not None:
-            ops, notes = paint_ops(pushed, edited, variant)
-            out.ops += [Op(list(o), "paint edited in Pascal") for o in ops]
-            out.unmapped += list(notes)
+        from tirol.pascal_paint import paint_ops  # paint / material / colour ops (phase 4)
+
+        ops, notes = paint_ops(pushed, edited, variant)
+        out.ops += [Op(list(o), "paint edited in Pascal") for o in ops]
+        out.unmapped += list(notes)
     return out
 
 

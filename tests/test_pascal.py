@@ -10,10 +10,7 @@ import hashlib
 import itertools
 import json
 import math
-import os
-import shutil
 import struct
-import subprocess
 from types import SimpleNamespace
 
 import numpy as np
@@ -22,7 +19,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-from tirol import pascal
+from tirol import pascal, pascal_validate
 from tirol.design.apply import apply_variant, base_items, list_variants, load_variant
 from tirol.design.library import LIBRARY
 from tirol.design.seating import dining_chair_slots
@@ -747,18 +744,10 @@ def test_export_is_deterministic(tmp_path):
 
 # ---------------------------------------------------------------- Pascal's own schemas (optional)
 
-CORE_DIR = os.environ.get("PASCAL_CORE_DIR")
 
-
-@pytest.mark.skipif(not (CORE_DIR and shutil.which("node")), reason="PASCAL_CORE_DIR / node not available")
+@pytest.mark.skipif(pascal_validate.skip_reason() is not None, reason="node / @pascal-app/core not available")
 def test_nodes_validate_against_pascal_core(tmp_path):
-    files = []
-    for name, (plan, items) in PLANS.items():
-        files.append(str(write_scene(plan, items, name, tmp_path / f"{name}.json")))
-    res = subprocess.run(
-        ["node", str(ROOT / "scripts/pascal/validate_scene.mjs"), *files],
-        capture_output=True, text=True, env={**os.environ, "PASCAL_CORE_DIR": CORE_DIR}, check=False,
-    )  # fmt: skip
-    report = json.loads(res.stdout)
-    bad = {f: (r["nodeIssues"], r["loadBuild"]["errors"]) for f, r in report["files"].items() if not r["ok"]}
-    assert res.returncode == 0 and not bad, bad
+    files = [write_scene(plan, items, name, tmp_path / f"{name}.json") for name, (plan, items) in PLANS.items()]
+    report = pascal_validate.validate_files(files, pascal_validate.core_dir())
+    assert report["pascalCoreVersion"] == PASCAL_CORE_VERSION
+    assert not pascal_validate.scene_problems(report)

@@ -105,8 +105,12 @@ mkdir -p "$TMPDIR/pascal-validate" && cd "$TMPDIR/pascal-validate" && npm init -
 cd -   # back in the repo
 PASCAL_CORE_DIR="$TMPDIR/pascal-validate/node_modules/@pascal-app/core" \
   node scripts/pascal/validate_scene.mjs derived/current/pascal/scene.json derived/optie_1/pascal/scene.json
-PASCAL_CORE_DIR=... uv run pytest -q tests/test_pascal.py   # also runs the Node check (skipped without the env var)
+uv run tirol ci          # step "pascal schema": exports current + active variants to a temp dir and validates them
 ```
+
+`tirol ci` (step `pascal schema`, `src/tirol/pascal_validate.py`) and `tests/test_pascal.py` find the core through
+`PASCAL_CORE_DIR`, else the `$TMPDIR/pascal-validate` folder above. Without Node or the core the step prints
+`SKIPPED: …` with the install command (it does not fail); a core at another version than `PASCAL_CORE_VERSION` fails.
 
 The script parses every node with `AnyNode`, flags fields the schema would silently drop (typos), and runs
 `validateBuildJson` — the pre-flight of the editor's Load Build dialog (envelope, parent/child links, openings inside
