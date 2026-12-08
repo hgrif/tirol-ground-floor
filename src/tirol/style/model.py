@@ -80,6 +80,9 @@ class MaterialSpec(_Strict):
     # image_tile: real-world height (y) of a non-square tile (e.g. a hexagonal/kubus repeat); None = square
     tile_size_y_mm: float | None = Field(default=None, gt=0.0)
     rotation_deg: float = 0.0  # image_tile: rotate the tile grid about Z (45 = laid diagonally to the house grid)
+    # image_tile: "world" = one grid through all rooms (floors); "object" = tiled in each object's own frame from its
+    # centre, so it turns with the item and a round item shows the image clipped to its outline (rugs)
+    mapping: Literal["world", "object"] = "world"
     note: str = ""
     # Layer-2 AI mood: binding wording for this material; with `texture` the image is attached as a sample
     ai_prompt: str | None = None
