@@ -4,7 +4,7 @@
  "title": "Owner sketch option III — through-wall counter, shed as recessed appliance cabinets, storage door to the living room, chaise sofa by the front window, 8-seat organic table",
  "status": "owner_sketch",
  "source_sketch": "data/schetsen/optie_3.heic",
- "description": "Counter through the 1985 rear wall (open, no slats) with two tall cabinets on the party wall, storage entered from the living room through a new door in the end wall (engineer), two lounge chairs where the cabinet strip was, extended hall, shed with recessed fridge/oven/freezer cabinets, sofa by the front window, 8 chairs at the dining table, no lamps. History and assumptions: docs/variant_history/optie_3.md.",
+ "description": "Counter through the 1985 rear wall (open, no slats) with two tall cabinets on the party wall, storage entered from the living room through a new door in the end wall (engineer), two lounge chairs where the cabinet strip was, hall as on the 1985 drawing, shed with recessed fridge/oven/freezer cabinets, sofa by the front window, 8 chairs at the dining table, no lamps. History and assumptions: docs/variant_history/optie_3.md.",
  "parts": {
   "shed_structure": "two_pillars",
   "shed": "recessed_appliance_cabinets",
