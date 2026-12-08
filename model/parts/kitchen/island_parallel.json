@@ -1,10 +1,7 @@
 {
  "$schema": "../part.schema.json",
  "description": "4440 x 1185 counter along the 1985 rear wall, wrapping both piers (appliances on the garden side, low cupboards closing the house side) and a 3000 tall column of five units along the slanted wall.",
- "requires": [
-  "layout:glass_wall_kitchen_in_extension",
-  "storage:shorter"
- ],
+ "requires": ["layout:glass_wall_kitchen_in_extension", "storage:shorter"],
  "items": [
   {
    "id": "K_tall_col",
@@ -14,27 +11,13 @@
    "rotation": 99.43,
    "w": 3000,
    "features": [
-    {
-     "role": "freezer",
-     "offset": 300
-    },
-    {
-     "role": "fridge",
-     "offset": 1500
-    },
-    {
-     "role": "oven",
-     "offset": 2100
-    },
-    {
-     "role": "oven_compact",
-     "offset": 2100
-    }
+    {"role": "freezer", "offset": 300},
+    {"role": "fridge", "offset": 1500},
+    {"role": "oven", "offset": 2100},
+    {"role": "oven_compact", "offset": 2100}
    ],
    "note": "Sketch 'X X X X' = tall units against X_slant, starting at the (reduced) storage partition and running towards the garden (owner 2026-12-03). Owner 2026-12-04 (sketch pad 'Fill this gap: cabinets should touch the wall'): the column is slid along the slant until its front corner touches the partition face (y 7174), so there is no triangular gap; the street-end side panel is scribed to the 9.4 deg angle on site (the back corner runs ~100 mm into the partition line, hence 'encloses'). Owner 2026-12-04 (all options): large fridge + large freezer each in a tall unit (178 niche), dishwasher, two ovens (60 cm oven + 45 cm compact combi-microwave), induction hob, sink. Appliance logic (2026-12-06): extended from 4 to 5 x 600 (w 3000, street end unchanged, garden end now at y ~10130) to recover larder space lost with the shed run; units street to garden: (1) freezer (offset 300, unchanged: may be furthest away), (2) larder (was the stacked ovens), (3) fridge (offset 1500, unchanged: nearest unit to the sink and next to the kitchen entry through the end-wall opening), (4) 60 oven + 45 compact stacked at eye level (offset 2100, was larder: now directly across the 1232 aisle from the island's west end, which is its landing space, and out of the entry path from the end-wall opening), (5) larder (new).",
-   "encloses": [
-    "X_berging_kitchen_new"
-   ]
+   "encloses": ["X_berging_kitchen_new"]
   },
   {
    "id": "K_counter",
@@ -45,60 +28,15 @@
    "w": 4440.0,
    "d": 1185.0,
    "room": "R_kitchen",
-   "encloses": [
-    "W_rear_orig",
-    "W_left"
-   ],
-   "features": [
-    {
-     "role": "hob",
-     "offset": 2140.0
-    },
-    {
-     "role": "sink",
-     "offset": 3440.0
-    },
-    {
-     "role": "dishwasher",
-     "offset": 4090.0
-    }
-   ],
+   "encloses": ["W_rear_orig", "W_left"],
+   "features": [{"role": "hob", "offset": 2140.0}, {"role": "sink", "offset": 3440.0}, {"role": "dishwasher", "offset": 4090.0}],
    "back_cabinets": [
-    {
-     "start": 60.0,
-     "end": 690.0,
-     "depth": 300.0,
-     "offset": 265.0
-    },
-    {
-     "start": 690.0,
-     "end": 3070.0,
-     "depth": 565.0,
-     "offset": 0.0
-    },
-    {
-     "start": 3070.0,
-     "end": 3670.0,
-     "depth": 300.0,
-     "offset": 265.0
-    },
-    {
-     "start": 3670.0,
-     "end": 4440.0,
-     "depth": 565.0,
-     "offset": 0.0
-    }
+    {"start": 60.0, "end": 690.0, "depth": 300.0, "offset": 265.0},
+    {"start": 690.0, "end": 3070.0, "depth": 565.0, "offset": 0.0},
+    {"start": 3070.0, "end": 3670.0, "depth": 300.0, "offset": 265.0},
+    {"start": 3670.0, "end": 4440.0, "depth": 565.0, "offset": 0.0}
    ],
-   "note": "Owner 2026-12-08: 'countertop from pier to pier, including the outside of the piers'; the street side closed with small/low base cabinets, no overhang and no bar stools (replaces the free-standing 3600 x 900 island K_island at x -1150..2450, y 8700..9600). One custom worktop along the 1985 rear-wall line, x -1150..3290 (w 4440), y 8100..9285 (d 1185): from the old island's west end (outside the west pier = the W_left corner column x -380..0 plus the W_rear_orig stub x 0..220) across O_rear_1 (x 220..2600) to 60 mm past the east face of the centre pier (x 2600..3230). Both piers sit inside the counter. GARDEN SIDE (working side, y 8665..9285): one 600 (+20 front) row of base units standing against the wall's garden face, 1550 working aisle to X_rear_dining, ~1150-1230 to the tall column K_tall_col. WALL BAND (y 8400..8665): filled with the house-side cupboards where it is open (O_rear_1, and west of the corner column); the piers are only enclosed. HOUSE SIDE (y 8100..8400, 300 deep, flush fronts, worktop flush, no overhang): back_cabinets (offsets from the east end x 3290): 300 deep units with a 265 offset in front of the centre pier (x 2600..3230) and of the west pier (x -380..220); 565 deep units (300 + the filled wall band) in O_rear_1 (x 220..2600) and west of the corner column (x -1150..-380); the 60 mm east return (x 3230..3290) is an end panel. This leaves 926 mm in the kitchen strip (to the glass wall G_living, y 7174) and 926 mm clear of the end-wall opening O_endwall_corner (y 7174..8100); O_rear_2 (x 3230..4830) stays the open passage between the house strip and the kitchen. Appliances (garden side, order kept from 2026-12-04/06, west to east): dishwasher x -800 (next to the sink, towards the tall column and dining bay), sink x -150, ~600 prep, induction hob x 1150 (cook zone x 850..1450, in front of O_rear_1, out of the O_rear_2 through-route), then ~1840 landing/serving counter to the east end over the pier. Hob landing >= 600 west / 1840 east. Work triangle sink-hob 1300, fridge-sink 2548, hob-fridge 3848 (over 2700: unavoidable on a straight counter with the fridge in the tall column across the aisle; same as the old island's 3885). The sink and dishwasher drain to the soil stack in W_shaft is long (~8.2 m straight, ~10.6 m orthogonal, 106-212 mm fall): route via the crawl space to be checked on site. STRUCTURAL: the counter only ENCLOSES the piers (W_rear_orig centre pier, W_rear_orig west stub, W_left corner column): worktop scribed around them, carcasses free-standing, no chasing, cutting or fixings into the piers or lintels; anything else -> structural engineer."
-  },
-  {
-   "id": "V_pendant_counter",
-   "type": "pendant_light",
-   "x": 1070.0,
-   "y": 8975.0,
-   "rotation": 180,
-   "w": 1100,
-   "note": "Linear/paired pendant centred along the counter (x 1070 = centre of x -1150..3290), hung over the garden-side working worktop (y 8975) rather than over the wall band, where the O_rear_1 lintel (head 2300) sits (owner 2026-12-08: keep the pendant centred over the counter)."
+   "note": "Owner 2026-12-08: 'countertop from pier to pier, including the outside of the piers'; the street side closed with small/low base cabinets, no overhang and no bar stools (replaces the free-standing 3600 x 900 island K_island at x -1150..2450, y 8700..9600). One custom worktop along the 1985 rear-wall line, x -1150..3290 (w 4440), y 8100..9285 (d 1185): from the old island's west end (outside the west pier = the W_left corner column x -380..0 plus the W_rear_orig stub x 0..220) across O_rear_1 (x 220..2600) to 60 mm past the east face of the centre pier (x 2600..3230). Both piers sit inside the counter. GARDEN SIDE (working side, y 8665..9285): one 600 (+20 front) row of base units standing against the wall's garden face, 1550 working aisle to X_rear_dining, ~1150-1230 to the tall column K_tall_col. WALL BAND (y 8400..8665): filled with the house-side cupboards where it is open (O_rear_1, and west of the corner column); the piers are only enclosed. HOUSE SIDE (y 8100..8400, 300 deep, flush fronts, worktop flush, no overhang): back_cabinets (offsets from the east end x 3290): 300 deep units with a 265 offset in front of the centre pier (x 2600..3230) and of the west pier (x -380..220); 565 deep units (300 + the filled wall band) in O_rear_1 (x 220..2600) and west of the corner column (x -1150..-380); the 60 mm east return (x 3230..3290) is an end panel. This leaves 926 mm in the kitchen strip (to y 7174, the former glass-wall line; open to the living room since 2026-12-08) and 926 mm clear of the end-wall opening O_endwall_corner (y 7174..8100); O_rear_2 (x 3230..4830) stays the open passage between the house strip and the kitchen. Appliances (garden side, order kept from 2026-12-04/06, west to east): dishwasher x -800 (next to the sink, towards the tall column and dining bay), sink x -150, ~600 prep, induction hob x 1150 (cook zone x 850..1450, in front of O_rear_1, out of the O_rear_2 through-route), then ~1840 landing/serving counter to the east end over the pier. Hob landing >= 600 west / 1840 east. Work triangle sink-hob 1300, fridge-sink 2548, hob-fridge 3848 (over 2700: unavoidable on a straight counter with the fridge in the tall column across the aisle; same as the old island's 3885). The sink and dishwasher drain to the soil stack in W_shaft is long (~8.2 m straight, ~10.6 m orthogonal, 106-212 mm fall): route via the crawl space to be checked on site. STRUCTURAL: the counter only ENCLOSES the piers (W_rear_orig centre pier, W_rear_orig west stub, W_left corner column): worktop scribed around them, carcasses free-standing, no chasing, cutting or fixings into the piers or lintels; anything else -> structural engineer."
   },
   {
    "id": "H_cook",

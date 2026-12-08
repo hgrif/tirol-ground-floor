@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Old shed as storage wall + reading corner (owner 2026-12-08; fork of shed/sitting_nook): floor-to-ceiling cabinets 600 deep along the shed's whole north (garden-side) lining, x 4350-6090, and one Luca lounge chair at 45 degrees in the south (street-side) corner looking diagonally towards the garden, floor lamp in the corner behind it; room zone living. Used only by optie_1.",
+ "description": "Old shed as storage wall + reading corner (owner 2026-12-08; fork of shed/sitting_nook): floor-to-ceiling cabinets 600 deep along the shed's whole north (garden-side) lining, x 4350-6090, and one Luca lounge chair at 45 degrees in the south (street-side) corner looking diagonally towards the garden; room zone living. Used only by optie_1.",
  "requires": ["shed_structure"],
  "rooms_modify": [
   {
@@ -46,15 +46,7 @@
    "y": 9642,
    "rotation": 225,
    "color": "#D8CBB6",
-   "note": "2026-12-08: Sklum Evani (850 x 940) replaces the Luca as in all options (merge of evani-shed); centre shifted 65 mm towards its front (5240, 9642) so the back stays across the corner. Owner 2026-12-08: moved from the east lining (5451, 10023, rot 270) to the south (street) end, rotated 45 degrees (rot 225) so it looks diagonally north-west to the garden (+y) and the garden doors. Back set across the south-east corner, leaving a triangle for the floor lamp behind it (back corners ~90 mm off the east lining x 6090 and the south lining y 8792); rotated footprint x ~4580-5990, y ~8890-10300. The main leg is only 890 wide, so a 920 x 1070 chair at 45 degrees (1407 diagonal) projects ~620 past the house-wall line x 5200 into the open kitchen floor (nothing there: island ends at x 2450). Walkway from the kitchen side: along its front (450 legroom, north-west) and past its north corner to the cabinets. Its north corner (x ~5240, y ~10300) enters the north cabinets' 900 front zone (y 10012-10912) at the zone's west edge; 610 left to the cabinet fronts there, >= 800 over most of the width - accepted."
-  },
-  {
-   "id": "P_floor_lamp",
-   "type": "floor_lamp",
-   "x": 5880,
-   "y": 9002,
-   "rotation": 270,
-   "note": "Owner 2026-12-08: in the south-east corner behind the 45-degree chair (10 mm off both linings, ~20 mm clear of the chair back), shining over the chair's shoulder."
+   "note": "2026-12-08: Sklum Evani (850 x 940) replaces the Luca as in all options (merge of evani-shed); centre shifted 65 mm towards its front (5240, 9642) so the back stays across the corner. Owner 2026-12-08: moved from the east lining (5451, 10023, rot 270) to the south (street) end, rotated 45 degrees (rot 225) so it looks diagonally north-west to the garden (+y) and the garden doors. Back set across the south-east corner, leaving a triangle behind it (floor lamp removed 2026-12-08) (back corners ~90 mm off the east lining x 6090 and the south lining y 8792); rotated footprint x ~4580-5990, y ~8890-10300. The main leg is only 890 wide, so a 920 x 1070 chair at 45 degrees (1407 diagonal) projects ~620 past the house-wall line x 5200 into the open kitchen floor (nothing there: island ends at x 2450). Walkway from the kitchen side: along its front (450 legroom, north-west) and past its north corner to the cabinets. Its north corner (x ~5240, y ~10300) enters the north cabinets' 900 front zone (y 10012-10912) at the zone's west edge; 610 left to the cabinet fronts there, >= 800 over most of the width - accepted."
   }
  ]
 }
