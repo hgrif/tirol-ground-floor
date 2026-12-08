@@ -20,10 +20,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from tirol.share_view.status import PLANS, sha256
+
 PAGE = ROOT / "src" / "tirol" / "share_view" / "index.html"
 GLTF_TRANSFORM = "@gltf-transform/cli@4.5.1"  # pinned
-# optie_4 is paused (CLAUDE.md), so it is not shared.
-PLANS = [("current", "Current"), ("optie_1", "Option 1"), ("optie_2", "Option 2"), ("optie_3", "Option 3")]
 
 
 def _title(root: Path, plan: str) -> str:
@@ -81,11 +82,13 @@ def main() -> int:
     models = a.out / "models"
     models.mkdir(parents=True, exist_ok=True)
     manifest = []
+    sources = {}
     for plan, label in PLANS:
         src = a.src / "derived" / plan / "model" / "model.glb"
         if not src.exists():
             print(f"skip {plan}: {src} missing (build it with scripts/blender/run.py)", file=sys.stderr)
             continue
+        sources[plan] = sha256(src)
         tmp = models / f"{plan}.glb"
         ok = _compress(npx, src, tmp)
         if not ok:
@@ -108,6 +111,8 @@ def main() -> int:
     if not manifest:
         print("no models found; nothing built", file=sys.stderr)
         return 1
+    # source hashes of this bundle; after publishing: `tirol share-view-status --mark-published <version>`
+    (a.out / "source.json").write_text(json.dumps(sources, indent=1) + "\n")
     (a.out / "plans.json").write_text(json.dumps({"plans": manifest}, indent=1))
     shutil.copyfile(PAGE, a.out / "index.html")
     print(f"wrote {a.out} ({len(manifest)} plans)")

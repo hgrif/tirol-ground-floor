@@ -63,6 +63,7 @@ uv run tirol cad [--variant <name> | --all-variants | --all]        # LibreCAD 2
 uv run tirol render-all [--variant <name> | --all-variants | --all] # Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
 uv run python scripts/build_sketch_pad.py                           # sketch-pad artifact bundle: draw over any plan (docs/tools/sketch_pad.md)
 uv run python scripts/build_share_view.py                          # site_share/: read-only 3D viewer + compressed GLBs of current/optie_1–3 (docs/tools/share_view.md)
+uv run tirol share-view-status            # is the published 3D viewer behind the Blender models? (--mark-published <v> after a publish)
 uv run tirol pascal [<variant> ... | --all] [--open | --pull]      # Pascal Editor scene JSON; --open = push + open in the local editor (docs/tools/pascal_editor.md)
 uv run tirol pascal <variant> --pull [--apply]                    # editor edits -> `tirol op` commands (dry run); --apply runs them
 uv run --group shots tirol pascal <variant> [--open] --shots [--only a,b]   # Playwright pictures from the local editor -> views/pascal/
@@ -91,6 +92,11 @@ Sketch → variant workflow: `docs/design_workflow.md` (read intent from sketche
   `measured_on_site`, `measured_by`, log). Hand edits: set `confidence: measured_on_site` and note the date.
 - Structural changes (end wall, party wall, pier in the 1985 rear wall, lintels) need a structural engineer.
 - Original photos have EXIF orientation: use `magick … -auto-orient` when cropping.
+- **Render rule (owner, 2026-12-08):** after a change to a plan/variant, **always** render its plan view and bird's-eye
+  in Blender, without asking: `uv run python scripts/blender/run.py --variant <name> --only top_ortho,birdseye --angles 0`
+  (base plan: `scripts/blender/run.py --only top_ortho,birdseye --angles 0`), in the background, only for the plans
+  whose inputs changed (unchanged inputs are skipped anyway). **Every other render asks first**: eye-level cameras, angles,
+  full refreshes, other variants, CAD, styled and AI mood renders.
 - Render limits: Blender defaults to `960×640`; do not run CAD (`tirol cad`/LibreCAD/FreeCAD) unless asked (confirm first even on a full rerun); do not run stylized Layer-1 (`--style`) or Layer-2 AI mood renders unless asked (if `tirol style-status` shows > 24 h old, still confirm with the user first).
 - **Renders are shared and queued** (Claude, Antigravity and every worktree): `scripts/blender/run.py` waits for a
   machine-wide render slot (`TIROL_RENDER_SLOTS`, default 1) and skips a job whose inputs match the
@@ -99,7 +105,8 @@ Sketch → variant workflow: `docs/design_workflow.md` (read intent from sketche
     render in Blender what the change needs: one variant, `--only <cam,…>`, `--angles 0`; `--engine workbench` for
     pure layout checks.
   - Don't re-render all variants/cameras from a worktree "to be safe"; the full neutral refresh runs once, on `main`
-    after the merge (unchanged inputs are skipped anyway), and only when the user asked for renders.
+    after the merge (unchanged inputs are skipped anyway), and only when the user asked for renders (the plan view +
+    bird's-eye of changed plans are the standing exception above).
   - Run Blender in the background (it may sit in the queue; `[queue] … held by …` names the other job) and do other
     work meanwhile; never start a second render to "speed it up". Never delete the slot files in `.git/tirol-render/`.
 - Do implementation work in git worktrees (not directly on `main` in the main checkout) and merge back when done.
