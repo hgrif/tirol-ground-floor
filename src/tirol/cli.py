@@ -8,6 +8,7 @@ Variants:      variants                      list model/variants/*.json
                check-variant <name>          apply + validate + design checks -> report (exit 1 on errors)
                render-variant <name>         check + geometry.json + plan/{plan.png,plan.dxf} (derived/<name>/)
                variant-all                   render-variant for every variant
+               lighting <name> | --all       lighting & electrical plan: checks + derived/<name>/lighting/
                variant-schema                write model/variants/variant.schema.json + model/parts/part.schema.json
 Styles:        styles                        list model/styles/*.json
                style-palette <dir> [--name N] extract Lab pixel palette + moodboard PNG from inspiration images
@@ -154,6 +155,10 @@ def main() -> None:
 
         mix_main(cmd, args[1:])
         return
+    if cmd == "lighting":
+        from tirol.lighting import main as lighting_main
+
+        raise SystemExit(lighting_main(args[1:]))
     if cmd in ("op", "fit"):
         from tirol.design.ops import main as ops_main
 
