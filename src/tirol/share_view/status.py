@@ -1,6 +1,6 @@
 """Is the published share view (claude.ai 3D viewer, docs/tools/share_view.md) behind the local Blender models?
 
-The page shows compressed copies of derived/<plan>/model/model.glb. `scripts/build_share_view.py` records the sha256 of
+The page shows compressed copies of derived/<plan>/model/model_<STYLE>.glb (the styled Blender model, owner 2026-12-08). `scripts/build_share_view.py` records the sha256 of
 each source GLB in site_share/source.json; after a publish, `tirol share-view-status --mark-published <version>` copies
 that into the committed stamp docs/tools/share_view_published.json. The status compares the stamp with the GLBs on
 disk now: a plan is stale when its Blender model changed since the publish.
@@ -18,11 +18,13 @@ STAMP = ROOT / "docs" / "tools" / "share_view_published.json"
 SLUG = "75c77520-d74c-4d16-abb3-5a8bd6695d71"
 URL = "https://claude.ai/artifact/FYYaQnCS8GEmXN89xSNGCY"
 # optie_4 is paused (CLAUDE.md), so it is not shared.
+# Style profile of the shared models: built with `scripts/blender/run.py [--variant <v>] --style tirol_main --glb --no-render`.
+STYLE = "tirol_main"
 PLANS = [("current", "Current"), ("optie_1", "Option 1"), ("optie_2", "Option 2"), ("optie_3", "Option 3")]
 
 
 def source_glb(root: Path, plan: str) -> Path:
-    return root / "derived" / plan / "model" / "model.glb"
+    return root / "derived" / plan / "model" / f"model_{STYLE}.glb"
 
 
 def sha256(path: Path) -> str:
@@ -97,7 +99,10 @@ def main(args: list[str]) -> int:
         print(f"  {plan:<10} {state}")
     stale = [p for p, s in rows if s in ("stale", "unpublished")]
     if stale:
-        print("rebuild + republish: uv run python scripts/build_share_view.py, then ask Claude to publish site_share/")
+        print(
+            f"rebuild: scripts/blender/run.py [--variant <v>] --style {STYLE} --glb --no-render, then "
+            "uv run python scripts/build_share_view.py and ask Claude to publish site_share/"
+        )
         return 1
     print("up to date")
     return 0
