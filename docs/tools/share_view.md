@@ -8,14 +8,17 @@ A calm, read-only 3D page for a builder or partner: tabs for Current and Option 
 
 - Page source: `src/tirol/share_view/index.html` (three.js 0.170.0 from jsdelivr via an importmap; no WebAssembly decoders; fetches
   only its own `plans.json` and `models/*.json`, so it fits the artifact host's CSP).
-- Input: `derived/<plan>/model/model.glb` (gitignored; built by `scripts/blender/run.py`). The script never renders.
+- Input: `derived/<plan>/model/model_tirol_main.glb`, the **tirol_main**-styled model (owner 2026-12-08; `STYLE` in
+  `src/tirol/share_view/status.py`), gitignored. Styled Blender runs skip the GLB unless `--glb` is passed, so build them
+  with `uv run python scripts/blender/run.py [--variant <v>] --style tirol_main --glb --no-render --angles 0` (no renders).
+  The script never renders.
 - Compression: `@gltf-transform/cli@4.5.1 optimize --compress quantize --texture-compress webp --texture-size 1024`
   (~24 MB -> ~2 MB per variant). Needs Node (`npx`); without it the GLBs are copied uncompressed with a warning.
 
 ## Rebuild after a plan or variant changes
 
 ```bash
-# (re-run the Blender build for the plans that changed first, if the GLBs are stale)
+# (first rebuild the styled GLBs of the plans that changed: run.py [--variant <v>] --style tirol_main --glb --no-render --angles 0)
 uv run python scripts/build_share_view.py [--src <repo root with derived/>] [--out site_share]
 python3 -m http.server -d site_share 8765      # local check: http://localhost:8765/#optie-1
 ```
@@ -41,7 +44,7 @@ Test locally with that policy: `python3 <scratch>/csp_server.py site_share` styl
 uv run tirol share-view-status        # per plan: current | stale | unpublished | no model; exit 1 when behind
 ```
 
-The page only changes when a Blender model (`derived/<plan>/model/model.glb`) changes, so after every Blender run
+The page only changes when a styled Blender model (`derived/<plan>/model/model_tirol_main.glb`) changes, so after every Blender run
 `scripts/blender/run.py` prints a `[share view] … is behind for …` line when that happened. The publish record is
 the committed `docs/tools/share_view_published.json` (artifact version + sha256 of each source GLB).
 
