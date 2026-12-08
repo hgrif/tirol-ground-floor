@@ -3523,24 +3523,24 @@
   {
    "id": "S_chair",
    "type": "dining_chair",
-   "name": "Dining chair",
+   "name": "Dining chair Cubu (nickel tube, cognac leather)",
    "category": "dining",
    "polygon": [
     [
-     4380.0,
-     6315.0
+     4435.0,
+     6320.0
     ],
     [
-     3880.0,
-     6315.0
+     3825.0,
+     6320.0
     ],
     [
-     3880.0,
-     5865.0
+     3825.0,
+     5860.0
     ],
     [
-     4380.0,
-     5865.0
+     4435.0,
+     5860.0
     ]
    ],
    "center": [
@@ -3548,10 +3548,10 @@
     6090.0
    ],
    "rotation_deg": 90.0,
-   "w": 450,
-   "d": 500,
+   "w": 460,
+   "d": 610,
    "z0": 0,
-   "h": 900,
+   "h": 770,
    "features": {},
    "feature_offsets": []
   },

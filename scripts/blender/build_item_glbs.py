@@ -27,6 +27,7 @@ import furniture
 from tirol.design.shapes import organic_outline
 
 OUT_DIR = ROOT / "assets/furniture"
+OUT_NAME = {"dining_chair": "dining_chair_cubu"}  # library key -> file name (= tirol.pascal.OWN_GLBS path)
 
 
 def srgb(h: str) -> tuple[float, float, float]:
@@ -77,6 +78,19 @@ def build_armchair_evani(coll) -> None:
     furniture.build_evani(frame("armchair_evani", 850, 940, 800, coll), fab, chrome, mat("canvas", "#E3D8C4", 0.9))
 
 
+def build_armchair_plump(coll) -> None:
+    """Nous Living Plump: legless, armless, ruched bronze velvet-look lounge chair."""
+    fab = mat("velvet_bronze", "#7A532E", 0.8, sheen=0.8, sheen_tint="#B08A5E")
+    furniture.build_plump(frame("armchair_plump", 900, 900, 800, coll), fab)
+
+
+def build_dining_chair_cubu(coll) -> None:
+    """Mondo Collection Cubu: polished-nickel tube frame, cognac leather seat and rolled back cushion."""
+    chrome = mat("chrome", "#E4E4E6", 0.08)
+    chrome.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1.0
+    furniture.build_cubu(frame("dining_chair", 460, 610, 770, coll), mat("leather_cognac", "#B4703A", 0.45), chrome)
+
+
 def build_dining_table_organic(coll) -> None:
     """Pebble top (tirol.design.shapes.organic_outline, 2400 x 1100) on two oval pedestals; no chairs."""
     wood = mat("oak_warm", "#A9784A", 0.55)
@@ -93,6 +107,8 @@ BUILDERS = {
     "sofa_fat_joe": build_sofa_fat_joe,
     "armchair_luca": build_armchair_luca,
     "armchair_evani": build_armchair_evani,
+    "armchair_plump": build_armchair_plump,
+    "dining_chair": build_dining_chair_cubu,
     "dining_table_organic": build_dining_table_organic,
 }
 
@@ -118,7 +134,7 @@ def export(key: str) -> Path:
     lo = [round(min(v[i] for v in bb), 4) for i in range(3)]
     hi = [round(max(v[i] for v in bb), 4) for i in range(3)]
     assert math.isclose(lo[2], 0.0, abs_tol=1e-4), f"{key}: bottom at z {lo[2]}, expected the floor"
-    out = OUT_DIR / f"{key}.glb"
+    out = OUT_DIR / f"{OUT_NAME.get(key, key)}.glb"
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.gltf(
         filepath=str(out), export_format="GLB", export_yup=True, export_apply=True, use_selection=True,

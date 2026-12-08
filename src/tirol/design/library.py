@@ -91,7 +91,11 @@ _ITEMS = [
        max_w=2400, note="Softened oval silhouette matching owner sketches; chairs included."),
     _i("dining_table_round", "Round dining table D120 (4-5 seats)", "dining", 1200, 1200, 750,
        clearance={"front": 750, "back": 750, "left": 750, "right": 750}),
-    _i("dining_chair", "Dining chair", "dining", 450, 500, 900, soft=True),
+    _i("dining_chair", "Dining chair Cubu (nickel tube, cognac leather)", "dining", 460, 610, 770, soft=True,
+       note="Owner pick 2026-12-08: Mondo Collection 'Cubu' chair (mondocollection.com/cubu-chair), photo "
+            "data/inspiratie/tirol-meubels/cubu_chair_mondo.jpg. Listed W 18.1 x D 24 x H 30.3 in (460 x 610 x 770), "
+            "seat height 18.9 in (480); one continuous polished-nickel tube frame, upholstered seat and rolled back "
+            "cushion (fabric or leather; cognac leather as in the photo). Also every chair drawn around a table."),
     _i("bench", "Bench", "dining", 1400, 400, 450, clearance={"front": 400}, resizable=True),
     # --- living -----------------------------------------------------------------------------------------------
     _i("sofa_2", "Sofa, 2.5 seats", "living", 1900, 950, 800, clearance={"front": 450}),
@@ -331,6 +335,12 @@ _ITEMS_PICKS = [
        note="Sklum 'Fauteuil van chenille en ijzer Evani' (ref 215880-606494, Tapiocabeige, EUR 359.95, 2026-12-08). "
             "Listed W 85 x D 94 x H 80 (+-3), seat 50, arm 73, 19 kg; chrome-plated iron tube sled frame, canvas "
             "slings, loose polyester-chenille seat, back and arm cushions."),
+    _i("armchair_plump", "Lounge chair Plump (bronze, ruched)", "living", 900, 900, 800,
+       clearance={"front": 450},
+       note="Owner pick 2026-12-08: Nous Living 'fauteuil Plump', colour Bronze (wehkamp.nl 17484875), photos "
+            "data/inspiratie/tirol-meubels/plump_fauteuil_bronze_wehkamp*.jpg. Listed W 90 x D 90 x H 80, seat "
+            "height 38, seat depth 55; 100% polyester; legless and armless, soft full ruched cushions (beanbag look "
+            "on a firm base). Bronze = pixel median of the product photo, #7A532E."),
     _i("dining_table_organic", "Organic-shaped dining table, 8 seats", "dining", 2400, 1100, 750,
        clearance={"front": 750, "back": 750, "left": 600, "right": 600}, resizable=True, min_w=2200,
        max_w=2800, shape="organic",

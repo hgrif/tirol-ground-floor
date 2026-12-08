@@ -15,6 +15,16 @@ from __future__ import annotations
 import math
 
 Slot = tuple[float, float, float, bool]
+CHAIR_RING_MM = 600  # explicit dining_chair items closer than table half-length + this replace the automatic chairs
+
+
+def has_own_chairs(table_centre, table_w_mm: float, table_d_mm: float, chair_centres) -> bool:
+    """True when any explicit ``dining_chair`` (centre, plan mm) stands within the table's chair ring (centre distance
+    < max(w, d) / 2 + ``CHAIR_RING_MM``): the plan seats this table itself, so no automatic chairs are drawn or
+    exported for it (Pascal export and both Blender paths)."""
+    ring = max(table_w_mm, table_d_mm) / 2 + CHAIR_RING_MM
+    tx, ty = table_centre[0], table_centre[1]
+    return any(math.hypot(c[0] - tx, c[1] - ty) < ring for c in chair_centres)
 
 
 def dining_chair_slots(key: str, w_mm: float, d_mm: float) -> list[Slot]:
