@@ -2,7 +2,7 @@
 
 Lighting & electrical plan, option III: first draft (draft)
 
-Checks: 0 errors · 1 warnings · 4 info
+Checks: 0 errors · 4 warnings · 3 info
 
 ## Notes
 
@@ -22,8 +22,8 @@ Checks: 0 errors · 1 warnings · 4 info
 | R_toilet WC | wc | 1.1 | 600 | 570 | 150 | 228 |
 | R_meterkast Meter cupboard | technical | 0.3 | 300 | 1039 | 50 | 416 |
 | R_stair Stair (lower half open to the hall, trapkast under the upper half) | stair | 2.1 | 400 | 193 | 100 | 77 |
-| R_storage Side entrance / mudroom (storage, empty) | hall | 11.3 | 1500 | 133 | 100 | 53 |
-| R_kast Sitting nook (old shed) | kitchen | 3.0 | 1000 | 334 | 150 | 134 |
+| R_storage Storage / mudroom (door to the living room) | hall | 11.3 | 1500 | 133 | 100 | 53 |
+| R_kast Old shed (insulated, cabinet alcove) | kitchen | 3.0 | 400 | 134 | 150 | 53 |
 | R_kitchen Kitchen (extension strip, counter on the 1985 rear-wall line) | kitchen | 9.9 | 5140 | 521 | 300 | 208 |
 | R_dining Dining (kitchen bay of the extension) | dining | 23.1 | 4700 | 203 | 200 | 81 |
 | R_kitchen_strip Kitchen strip (open to the living room) | kitchen | 7.3 | 1350 | 185 | 200 | 74 |
@@ -46,7 +46,7 @@ Checks: 0 errors · 1 warnings · 4 info
 | G_stair | Stair (two-way, top switch on the 1st floor) | 1 | 400 |  | SW_stair |
 | G_wc | WC | 1 | 600 |  | SW_wc |
 | G_mk | Meter cupboard | 1 | 300 |  | on the fitting |
-| G_nook | Sitting nook: wall light + floor lamp | 2 | 1000 |  | on the fitting |
+| G_nook | Sitting nook: wall light + floor lamp | 1 | 400 |  | on the fitting |
 | G_out_front | Outdoor: front door | 1 | 400 |  | SW_front |
 | G_out_side | Outdoor: side entrance | 1 | 400 |  | SW_mud_front |
 | G_out_garden | Outdoor: garden doors | 2 | 800 |  | SW_kitchen_garden, SW_dining_garden |
@@ -72,6 +72,8 @@ Checks: 0 errors · 1 warnings · 4 info
 
 1. **warning** [lighting_ceiling] LF_kit_pendant (Pendant (hanglamp)) hangs under the lichtstraat: no ceiling to fix it to and no cable route through the translucent roof. Move it, or hang it from the lightwell edge / a beam.
 2. **info** [lighting_ceiling] 7 fittings on the concrete slab (LF_liv_track, LF_strip_1, LF_strip_2, LF_strip_3, LF_hall, LF_wc, LF_mk): feed each from an existing ceiling point or a surface cable duct, no new chases in the slab.
-3. **info** [lighting_pendants] LF_kit_pendant: planned underside 1600, but item V_pendant_peninsula is modelled at 1820 (library default): the renders show it at that height.
-4. **info** [lighting_pendants] LF_din_pendant: planned underside 1450, but item V_pendant_dining is modelled at 1820 (library default): the renders show it at that height.
-5. **info** [lighting_task_light] K_counter: 4990 lm of task light within 400 mm of the worktop (1080 needed for 3.6 m)
+3. **info** [lighting_task_light] K_counter: 4990 lm of task light within 400 mm of the worktop (1080 needed for 3.6 m)
+4. **warning** [lighting_switches] SW_dining_strip: not on a wall (> 200 mm from any wall face)
+5. **warning** [lighting_appliances] K_shed_tall: oven has no socket on a dedicated circuit nearby
+6. **warning** [lighting_appliances] K_shed_tall: oven_compact has no socket on a dedicated circuit nearby
+7. **info** [lighting_appliances] S_shed_cab_rear: freezer has no socket marked for it nearby

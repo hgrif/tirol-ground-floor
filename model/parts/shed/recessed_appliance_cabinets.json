@@ -1,0 +1,44 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Old shed as cabinets only (optie_3, owner 2026-12-08: 'as it was before'): green recessed tall run on the house-wall line x 5200 with the fridge + stacked ovens, blue recessed cabinet in the rear leg with the freezer. Revives optie_3's shed of 2026-12-04/05 (git 645907e^), without the corner pillar.",
+ "requires": ["shed_structure"],
+ "rooms_modify": [
+  {
+   "id": "R_kast",
+   "name_en": "Old shed (insulated, cabinet alcove)",
+   "zone": "kitchen",
+   "polygon": [[5200, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10835], [5200, 10835]],
+   "note": "Interior floor inside the 150 mm lining W_shed_insul (2120 mm ceiling), from x 5200 and y 10835 so the 2350 -> 2120 ceiling step aligns with both recessed cabinet fronts. Owner 2026-12-08: cabinets only again (the Luca chair, floor lamp and fridge-only cabinet of 2026-12-06 are gone)."
+  }
+ ],
+ "items": [
+  {
+   "id": "K_shed_tall",
+   "type": "kitchen_run_tall",
+   "x": 5500.0,
+   "y": 10035.0,
+   "rotation": 270,
+   "w": 1550.0,
+   "d": 600.0,
+   "h": 2120,
+   "room": "R_kast",
+   "label": "Recessed tall cabinets (green)",
+   "features": [{"role": "fridge", "offset": 1250.0}, {"role": "oven", "offset": 650.0}, {"role": "oven_compact", "offset": 650.0}],
+   "note": "Owner 2026-12-08 ('old shed: cabinets only, as it was before'): revives optie_3's green run of 2026-12-04/05 (git 645907e^). Fronts flush with the house-wall line x 5200 (room-side face of W_party continued), 600 deep carcasses x 5200-5800, service void behind to the 150 lining (x 6090) = accepted dead space. Starts at y 9260, 10 mm past the through-wall counter's garden face (y 9250), so the doors can open; 1550 long (y 9260-10810). Fridge in the south unit (y 9260-9860, next to the counter), stacked 60 oven + 45 compact combi-microwave at eye level in the middle unit (y 9860-10460), 350 pull-out larder at the north end. Behind the counter's east end (x 5200-5800, y 8792-9250) a fixed panel continues the front plane (not modelled). Full 2120 mm shed ceiling height (custom/scribed); beams in the 2350 -> 2120 ceiling step (engineer)."
+  },
+  {
+   "id": "S_shed_cab_rear",
+   "type": "kitchen_run_tall",
+   "x": 4795.0,
+   "y": 11135.0,
+   "rotation": 0,
+   "w": 750.0,
+   "d": 600.0,
+   "h": 2120,
+   "room": "R_kast",
+   "label": "Recessed cabinet (blue)",
+   "features": [{"role": "freezer", "offset": 300.0}],
+   "note": "Owner 2026-12-08: as before 2026-12-06 - blue 750 x 600 cabinet recessed into the rear leg where X_dining_kast stood, front flush with the inner face of X_rear_dining (y 10835), x 4420-5170, y 10835-11435; integrated 600 freezer column (west, x 4420-5020) + 150 pull-out. Full 2120 mm shed ceiling height (custom/scribed)."
+  }
+ ]
+}
