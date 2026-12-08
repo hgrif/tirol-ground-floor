@@ -280,19 +280,24 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
 
 
 def _image_tile(nt, bsdf, spec: dict, rough: float, bump_s: float) -> None:
-    """Repeat a square tile image at its real size (`tile_size_mm`) in world XY, so tiles run on through all rooms."""
+    """Repeat a tile image at its real size in world XY (`tile_size_mm` wide, `tile_size_y_mm` high, default square),
+    so tiles run on through all rooms; `rotation_deg` turns the tile grid about world Z."""
     path = Path(spec["texture"])
     path = path if path.is_absolute() else ROOT / path
     if not path.is_file():
         print(f"[materials] WARNING texture missing, falling back to solid colour: {path}")
         return
     geo = nt.nodes.new("ShaderNodeNewGeometry")
+    sx = 1000.0 / float(spec["tile_size_mm"])  # world metres -> tile repeats
+    sy = 1000.0 / float(spec.get("tile_size_y_mm") or spec["tile_size_mm"])
+    # POINT mapping scales before it rotates, so rotate first in its own node: a non-square tile then turns rigidly
+    # (-angle turns the pattern by +angle). The first node keeps the Position link (GLB export swaps it for a UV map).
+    rot = nt.nodes.new("ShaderNodeMapping")
+    rot.inputs["Rotation"].default_value = (0.0, 0.0, -math.radians(float(spec.get("rotation_deg", 0.0))))
+    nt.links.new(geo.outputs["Position"], rot.inputs["Vector"])
     mapping = nt.nodes.new("ShaderNodeMapping")
-    s = 1000.0 / float(spec["tile_size_mm"])  # world metres -> tile repeats
-    mapping.inputs["Scale"].default_value = (s, s, s)
-    # Rotate the tile grid about world Z (POINT mapping applies scale then rotation; -angle turns the pattern by +angle)
-    mapping.inputs["Rotation"].default_value = (0.0, 0.0, -math.radians(float(spec.get("rotation_deg", 0.0))))
-    nt.links.new(geo.outputs["Position"], mapping.inputs["Vector"])
+    mapping.inputs["Scale"].default_value = (sx, sy, sx)
+    nt.links.new(rot.outputs["Vector"], mapping.inputs["Vector"])
     tex = nt.nodes.new("ShaderNodeTexImage")
     tex.image = bpy.data.images.load(str(path), check_existing=True)
     tex.extension = "REPEAT"

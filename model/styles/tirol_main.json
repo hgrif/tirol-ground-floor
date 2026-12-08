@@ -124,16 +124,17 @@
  ],
  "materials": {
   "floor": {
-   "color": "#CCA77B",
-   "secondary_color": "#C49F73",
+   "color": "#E1C7AA",
+   "secondary_color": "#D8B997",
    "roughness": 0.45,
    "pattern": "image_tile",
-   "texture": "assets/textures/floor_versailles_oak_600.jpg",
-   "tile_size_mm": 600,
+   "texture": "assets/textures/floor_kubus_oak_140.jpg",
+   "tile_size_mm": 969.9,
+   "tile_size_y_mm": 840.0,
    "bump_strength": 0.08,
-   "ai_prompt": "natural light oak Versailles parquet in square 60 x 60 cm panels, laid diagonally at 45 degrees to the walls in a regular grid of squares across the whole floor (living room and extension, no thresholds); each panel is a square frame of oak boards enclosing an interlaced diagonal lattice of short boards, exactly like the attached floor sample image. NOT herringbone, NOT chevron, NOT long planks or strip flooring, NOT tiles or concrete",
-   "note": "Owner choice 2026-12-04: natural oak Versailles parquet panels, 600 x 600 mm (data/inspiratie/floor_wood_60cm_60cm.jpg, square crop in assets/textures/), laid through living room and extension. 2026-12-05: grid rotated 45° to the house grid (owner: more parallel to the diagonal sight lines). Colour = pixel median of the panel image (#CCA77B; p20/p80 #C49F73/#D2AF82).",
-   "rotation_deg": 45.0
+   "ai_prompt": "natural light oak 'kubus' (tumbling-blocks) parquet: 60/120-degree oak rhombi of about 14 x 14 cm, three per hexagon, forming a repeating 3D-cube optical illusion across the whole floor (living room and extension, no thresholds); thin dark joints, varied grain direction per rhombus, light natural oil finish, exactly like the attached floor sample image. NOT herringbone, NOT chevron, NOT square Versailles panels, NOT long planks or strip flooring, NOT tiles or concrete",
+   "note": "Owner choice 2026-12-08: Dutz Floors 'Kubusvloer' in natural oak (data/inspiratie/floor_cubic.png; dutzfloors.com/vloeren/kubus-vloer), rhombus side ~140 mm (owner, indicative). Seamless tile built from the real rhombi of the photo by scripts/make_kubus_floor_texture.py (4 x 2 lattice periods: 4*sqrt(3)*140 x 6*140 mm). Laid with the cube edges parallel to the house's front-to-garden axis (+y), rotation 0. Colour = pixel median of the tile (#E1C7AA; p20/p80 #D8B997/#EAD2B6). Replaces the 60 x 60 Versailles panels of 2026-12-04/05.",
+   "rotation_deg": 0.0
   },
   "walls": {
    "color": "#E8E3DA",
