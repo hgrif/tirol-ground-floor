@@ -297,6 +297,18 @@ def write_comparison_matrix(jobs: list[Job], extra: list[str]) -> Path | None:
     return res
 
 
+def _share_view_hint() -> None:
+    """After a render: say when the published share view (claude.ai 3D viewer) is behind the new Blender models."""
+    try:
+        from tirol.share_view.status import hint
+
+        msg = hint()
+    except (OSError, ValueError, KeyError) as e:  # never let the hint fail a render
+        msg = f"[share view] status check failed: {e}"
+    if msg:
+        print(msg, flush=True)
+
+
 def main() -> None:
     t0 = time.monotonic()
     refresh, jobs, extra = parse(sys.argv[1:])
@@ -362,6 +374,8 @@ def main() -> None:
             results = list(pool.map(_run_one, jobs))
     else:
         results = [_run_one(j) for j in jobs]
+    if any(rc == 0 for _, rc in results):
+        _share_view_hint()
     for name, rc in results:
         if len(jobs) == 1:
             raise SystemExit(rc)
