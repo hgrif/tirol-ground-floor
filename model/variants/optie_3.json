@@ -38,5 +38,15 @@
   "entrance_to_stairs": {"location": [4600, 300, 1600], "target": [4750, 4000, 1350], "lens": 18},
   "dining_wide": {"location": [-500, 13400, 1550], "target": [-4437, 10318, 1050], "lens": 19.0},
   "hall_to_toilet": {"location": [4950, 520, 1450], "target": [2793, 470, 1120], "lens": 18, "orientation": "portrait"}
+ },
+ "tweaks": {
+  "walls_paint": [
+   {
+    "wall": "W_toilet",
+    "side": "right",
+    "color": "#C26450",
+    "note": "starter accent (tirol_main terracotta), WC board"
+   }
+  ]
  }
 }

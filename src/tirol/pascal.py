@@ -139,6 +139,7 @@ class Scene:
     nodes: dict
     level_id: str
     artifacts: dict = field(default_factory=dict)  # sha256 -> repo-relative path of an own GLB used by an item
+    materials: dict = field(default_factory=dict)  # scene materials (exact native finishes), the graph's `materials`
 
     def add(self, node: dict, parent: str | None) -> str:
         node.setdefault("object", "node")
@@ -432,11 +433,16 @@ def _close_loose_ends(lines: list[WallLine], n_seg: dict) -> None:
 
 @dataclass(frozen=True)
 class Finish:
-    """Surface colours of the export, from a style profile (``model/styles/<style>.json``)."""
+    """Surface colours of the export, from a style profile (``model/styles/<style>.json``): the same materials the
+    styled Blender renders use (docs/tools/pascal_editor.md, Finishes)."""
 
     style: str
     wall: str  # interior wall faces: materials.walls.color (plaster)
     joinery: str  # window + door frames, casings, sills, door leaves: materials.window_frames.color
+    mats: dict = field(default_factory=dict)  # style material -> "#rrggbb" (lower case), every material of the style
+    secondary: dict = field(default_factory=dict)  # style material -> its secondary_color, where it has one
+    floor: str = ""  # floor slabs: a Pascal library parquet (textured) nearest to materials.floor.color, else the hex
+    metal: dict = field(default_factory=dict)  # style material -> (roughness, metallic) where metallic > 0 (RVS)
 
     @classmethod
     def from_style(cls, style: str = DEFAULT_STYLE) -> Finish:
@@ -446,7 +452,49 @@ class Finish:
         missing = [k for k in ("walls", "window_frames") if k not in mats]
         if missing:
             raise ValueError(f"style {style!r} has no materials {missing}: needed for the Pascal wall / frame colours")
-        return cls(style, mats["walls"].color.lower(), mats["window_frames"].color.lower())
+        colours = {k: v.color.lower() for k, v in mats.items()}
+        secondary = {k: v.secondary_color.lower() for k, v in mats.items() if getattr(v, "secondary_color", None)}
+        floor = colours.get("floor", "")
+        metal = {k: (v.roughness, v.metallic) for k, v in mats.items() if v.metallic > 0}
+        return cls(style, colours["walls"], colours["window_frames"], colours, secondary,
+                   library_parquet(floor) if floor else "", metal)  # fmt: skip
+
+    def get(self, material: str, fallback: str) -> str:
+        return self.mats.get(material) or self.mats.get(fallback) or self.wall
+
+    def ref(self, scene: Scene, material: str, fallback: str) -> str:
+        """Slot value for a style material: its hex, or for a metal (brushed RVS) a scene material with the style's
+        roughness / metalness (``scene:<id>``, registered in ``scene.materials``), so it reads as steel."""
+        colour = self.get(material, fallback)
+        if material not in self.metal:
+            return colour
+        rough, metal = self.metal[material]
+        mid = f"mat_tirol_{slug(material).replace('-', '_')}"
+        scene.materials[mid] = {"id": mid, "name": f"{material} ({self.style})", "material": {"properties": {
+            "color": colour, "roughness": rough, "metalness": metal, "opacity": 1, "transparent": False,
+            "side": "front"}}}  # fmt: skip
+        return f"scene:{mid}"
+
+
+def _rgb(h: str) -> tuple[int, int, int]:
+    h = h.lstrip("#")
+    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+
+
+FLOOR_LIBRARY_MAX_DIST = 40  # RGB distance: a library parquet further than this from the style colour is not used
+
+
+def library_parquet(colour: str) -> str:
+    """``library:<id>`` of the Pascal parquet (textured, `pascal_materials.json`) closest to ``colour``, or the hex
+    itself when none is close (a parquet texture reads like the styled renders' Versailles oak far better than a flat
+    colour)."""
+    from tirol.pascal_paint import library
+
+    best = min(
+        ((math.dist(_rgb(v["color"]), _rgb(colour)), k) for k, v in library().items() if "parquet" in k),
+        default=None,
+    )
+    return f"library:{best[1]}" if best and best[0] <= FLOOR_LIBRARY_MAX_DIST else colour
 
 
 def glazed(o: dict) -> bool:
@@ -481,10 +529,16 @@ def wall_sides(ln: WallLine, house: Polygon) -> tuple[str, str]:
     return side(1), side(-1)
 
 
+PLAN_SIDE_FACE = {"right": "a", "left": "b"}  # Pascal face a = the right-hand side of the plan direction
+
+
 def wall_finish(ln: WallLine, house: Polygon, finish: Finish) -> dict:
-    """Plaster colour on every interior face (slot ``a`` / ``b``); exterior faces keep Pascal's exterior finish."""
+    """Plaster colour on every interior face (slot ``a`` / ``b``); exterior faces keep Pascal's exterior finish.
+    An accent (variant ``walls_paint`` -> the wall's ``paint`` {side: hex}) paints that face, interior or not."""
     front, back = wall_sides(ln, house)
     slots = {face: finish.wall for face, s in (("a", front), ("b", back)) if s == "interior"}
+    for side, colour in (ln.wall.get("paint") or {}).items():
+        slots[PLAN_SIDE_FACE[side]] = colour.lower()
     return {"frontSide": front, "backSide": back, **({"slots": slots} if slots else {})}
 
 
@@ -525,6 +579,10 @@ def add_walls(scene: Scene, plan: Plan, finish: Finish | None = None) -> None:
                     w.get("source"),
                     segment=i if n > 1 else None,
                     wall_type=w.get("type"),
+                    # accent faces (variant walls_paint): Pascal face -> hex; tirol.pascal_paint reads it on a pull
+                    accent={PLAN_SIDE_FACE[k]: c.lower() for k, c in sorted(w["paint"].items())} or None
+                    if w.get("paint")
+                    else None,
                 ),
                 **wall_finish(ln, house, finish),
             },
@@ -1060,7 +1118,7 @@ def add_dining_chairs(scene: Scene, it, table_id: str, items) -> list[str]:
     for k, (lx, ly, rot, _accent) in enumerate(slots):
         centre = it.local_to_world(lx * 1000, ly * 1000)
         meta = _meta(it.id, "design", None, tirol_type="dining_chair", seat=k, table=it.id,
-                     footprint_mm={"w": 450, "d": 500, "h": 900})  # fmt: skip
+                     footprint_mm={"w": 450, "d": 500, "h": 900}, **({"accent": True} if _accent else {}))  # fmt: skip
         node = _item_node(nid("item", it.id, f"chair{k + 1:02d}"), it.id, f"{it.spec.label or it.lib.name} chair {k + 1}",
                           "dining-chair", centre, it.spec.rotation + rot, 450, 900, 500, 0, meta)  # fmt: skip
         ids.append(scene.add(node, scene.level_id))
@@ -1473,6 +1531,75 @@ def north_rotation(garden_azimuth_deg: float) -> float:
     return round(math.radians((360.0 - garden_azimuth_deg) % 360.0), 6)
 
 
+# ---------------------------------------------------------------- finishes on floors, ceilings, cabinets, items
+
+TERRACE_FLOOR = "#b8b0a2"  # scripts/blender/materials.py `style_terrace`: storage / technical / utility rooms
+TERRACE_ZONES = ("storage", "technical", "utility")
+ISLAND_TYPES = ("kitchen_island", "kitchen_peninsula", "kitchen_counter_through_wall")
+# library key -> (front material, worktop material), as scripts/blender/furniture.py draws them
+KITCHEN_TYPES = ("kitchen_run", "kitchen_run_tall", "oven_column", "fridge_tall", "fridge_american", "wall_cabinets",
+                 "sink_unit", "hob_unit", "dishwasher")  # fmt: skip
+# catalogue model -> {surface (glTF material name): style material}; "*" = the item's own colour when it has one
+ITEM_SLOTS = {
+    "sofa": {"slot_body": "*sofa_fabric", "slot_cushion": "*sofa_fabric", "slot_pillow": "accent_primary"},
+    "livingroom-chair": {"slot_body.009": "*sofa_fabric", "slot_cushion": "*sofa_fabric",
+                         "slot_pillow": "accent_secondary"},
+    "rectangular-carpet": {"slot_b": "*rug", "slot_a": "rug:secondary"},
+    "round-carpet": {"slot_b": "*rug", "slot_a": "rug:secondary"},
+    "dining-chair": {"slot_seat": "*dining_chairs", "slot_headrest": "*dining_chairs", "slot_legs": "metal_hardware"},
+    "stool": {"slot_seat": "*dining_wood", "slot_base": "metal_hardware"},
+}  # fmt: skip
+
+
+def cabinet_materials(key: str) -> tuple[str, str]:
+    """(front, worktop) style materials of a kitchen / storage item, as the styled Blender build draws it."""
+    if key in ISLAND_TYPES:
+        return "kitchen_island_fronts", "kitchen_island_worktop"
+    if key in KITCHEN_TYPES or kitchen_tier(key):
+        return "kitchen_fronts", "kitchen_worktop"
+    return "storage_fronts", "kitchen_worktop"
+
+
+def paint_scene(scene: Scene, finish: Finish, items) -> None:
+    """Style finishes on what the export left unpainted: floors (library parquet), ceilings, cabinet runs + modules
+    (fronts, carcass, worktop, plinth) and catalogue furniture surfaces. An item's own ``color`` (variant data) wins
+    over the style, as in Blender. Own models (``source: mine``) carry their Blender materials already."""
+    by_id = {it.id: it for it in items}
+    for n in scene.nodes.values():
+        t, meta = n["type"], n.get("metadata") or {}
+        slots: dict[str, str] = {}
+        if t == "slab":
+            slots["surface"] = TERRACE_FLOOR if meta.get("zone") in TERRACE_ZONES else (finish.floor or finish.wall)
+        elif t == "ceiling":
+            slots["surface"] = finish.get("ceiling", "walls")
+        elif t in ("cabinet", "cabinet-module"):
+            it = by_id.get(meta.get("tirol_id"))
+            key = meta.get("tirol_type") or (it.lib.key if it else "")
+            front_m, top_m = cabinet_materials(key)
+            front = (it.spec.color.lower() if it and it.spec.color else None) or finish.ref(
+                scene, front_m, "storage_fronts"
+            )
+            slots |= {"front": front, "carcass": front, "plinth": finish.get("metal_hardware", "walls")}
+            if t == "cabinet" and n.get("withCountertop"):
+                slots["countertop"] = finish.ref(scene, top_m, "kitchen_worktop")
+        elif t == "item" and (n.get("asset") or {}).get("source") == "library":
+            it = by_id.get(meta.get("tirol_id"))
+            own = it.spec.color.lower() if it and it.spec.color and not meta.get("table") else None
+            accent = meta.get("table") and meta.get("accent")
+            for surface, spec in ITEM_SLOTS.get(n["asset"]["id"], {}).items():
+                mat, _, which = spec.lstrip("*").partition(":")
+                if spec.startswith("*") and own:
+                    slots[surface] = own
+                elif spec.startswith("*") and accent:
+                    slots[surface] = finish.get("accent_primary", mat)
+                elif which == "secondary":
+                    slots[surface] = finish.secondary.get(mat) or finish.get("accent_primary", mat)
+                elif mat in finish.mats:
+                    slots[surface] = finish.mats[mat]
+        if slots:
+            n["slots"] = {**slots, **(n.get("slots") or {})}  # paint set while building wins
+
+
 def build_scene(plan: Plan, items, name: str, floor_top_mm: float = 0.0, style: str = DEFAULT_STYLE) -> dict:
     finish = Finish.from_style(style)
     levels = plan.raw.get("levels") or {}
@@ -1499,6 +1626,7 @@ def build_scene(plan: Plan, items, name: str, floor_top_mm: float = 0.0, style: 
     add_slabs(scene, plan, floor_top_mm)
     skipped, collections = add_items(scene, items)
     add_stairs(scene, plan)
+    paint_scene(scene, finish, items)
     skipped += [{"id": f["id"], "type": f["kind"], "reason": "fixture (ceiling box) not exported"}
                 for f in plan.fixtures if not is_stair(f)]  # fmt: skip
     scene.nodes[site_id]["metadata"] = {
@@ -1509,7 +1637,7 @@ def build_scene(plan: Plan, items, name: str, floor_top_mm: float = 0.0, style: 
             "units": "m; plan (x, y) mm -> [x/1000, y up, -y/1000]",
             "garden_azimuth_deg": plan.garden_azimuth_deg,
             "garden_azimuth_confidence": plan.site.get("confidence", "estimate"),
-            "style": {"name": finish.style, "walls": finish.wall, "joinery": finish.joinery},
+            "style": {"name": finish.style, "walls": finish.wall, "joinery": finish.joinery, "floor": finish.floor},
             "skipped": skipped,
         }
     }
@@ -1520,6 +1648,8 @@ def build_scene(plan: Plan, items, name: str, floor_top_mm: float = 0.0, style: 
     out = {"nodes": scene.nodes, "rootNodeIds": [site_id]}
     if collections:
         out["collections"] = collections
+    if scene.materials:
+        out["materials"] = dict(sorted(scene.materials.items()))
     return out
 
 

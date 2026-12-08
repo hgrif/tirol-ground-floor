@@ -65,6 +65,7 @@ unless `--part <slot>` names the part to take them.
 | `add-wall` | `tirol op add-wall optie_3 --id W_x --path "1000,5000 2000,5000" --grow left` |
 | `add-opening` / `move-opening` | `tirol op add-opening optie_3 --id O_x --wall W_x --kind door --x-range 1200,2000 --swing left:start` |
 | `paint` | `tirol op paint optie_3 L_sofa "#336699"`; `tirol op paint optie_3 --style tirol_main walls "#eeeeee"` |
+| `paint-wall` | accent colour on one face of a wall (variant `walls_paint`, Blender styled renders + Pascal): `tirol op paint-wall optie_2 G_hall "#737E4B" --room R_living_o2` (or `--side left\|right` of the path direction); `none` removes it |
 | `fork` | `tirol op fork optie_1 optie_1b` (new draft recipe, same parts) |
 | `fork-part` | `tirol op fork-part shed sitting_nook my_nook --in optie_1` (copy, and optie_1 uses the copy) |
 

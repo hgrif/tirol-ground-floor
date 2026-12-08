@@ -1,11 +1,11 @@
 {
  "variant": "optie_2",
  "scene_id": "tirol-optie-2",
- "scene_version": 70,
- "pushed_version": 70,
+ "scene_version": 98,
+ "pushed_version": 98,
  "edited_since_push": false,
  "pascal_cli_version": "1.1.6",
- "captured_at": "2026-12-08T07:33:06+01:00",
+ "captured_at": "2026-12-08T10:58:52+01:00",
  "browser": "chrome",
  "headless": true,
  "viewer_preferences": {
@@ -52,7 +52,7 @@
    "wall_mode": "cutaway",
    "hidden_cut_wall_items": 3,
    "hidden_batch_instances": 2,
-   "seconds": 3.9
+   "seconds": 3.7
   },
   "eye/backroom_to_street": {
    "file": "eye/backroom_to_street.png",
@@ -269,7 +269,9 @@
     1440
    ],
    "wall_mode": "up",
-   "seconds": 3.2,
+   "hidden_cut_wall_items": 0,
+   "hidden_batch_instances": 0,
+   "seconds": 3.4,
    "orientation": "portrait"
   },
   "eye/kitchen_to_dining": {
@@ -332,7 +334,9 @@
     960
    ],
    "wall_mode": "up",
-   "seconds": 2.1
+   "hidden_cut_wall_items": 0,
+   "hidden_batch_instances": 0,
+   "seconds": 3.3
   },
   "eye/living_to_kitchen": {
    "file": "eye/living_to_kitchen.png",
@@ -363,7 +367,9 @@
     960
    ],
    "wall_mode": "up",
-   "seconds": 2.1
+   "hidden_cut_wall_items": 0,
+   "hidden_batch_instances": 0,
+   "seconds": 3.3
   },
   "eye_level": {
    "file": "eye_level.png",
