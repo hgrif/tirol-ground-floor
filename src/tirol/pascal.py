@@ -7,7 +7,7 @@ plan (``derived/<plan>/pascal/scene.json``), checked against the zod schemas of 
 
 - site -> building -> level (floor-to-floor height) -> walls / zones / ceilings / items / cabinet runs;
 - walls: one centred wall per path segment on the wall's centreline (face path shifted half the thickness to the
-  ``grow`` side, as in ``sh3d``), free ends snapped onto the centreline of the wall they run into so Pascal sees
+  ``grow`` side), free ends snapped onto the centreline of the wall they run into so Pascal sees
   every corner and tee as joined (``wall_lines``); the faces still land where plan.json has them; ends still loose
   after that are joined to a wall within reach (``_close_loose_ends``); short load-bearing pillars become columns;
 - openings: ``door`` / ``window`` children of the wall segment they sit on (passages = door with
@@ -56,7 +56,6 @@ from tirol.design.kitchen import (
 )
 from tirol.paths import outputs
 from tirol.plan import Plan, footprint
-from tirol.sh3d import centreline
 from tirol.stair import is_stair, stair_layout
 
 PASCAL_CORE_VERSION = "1.1.6"  # @pascal-app/core / @pascal-app/cli the output was validated against
@@ -69,6 +68,32 @@ DEFAULT_STYLE = "tirol_main"  # model/styles/<name>.json: wall + joinery colours
 def m(v_mm: float) -> float:
     """mm -> metres, rounded to 0.1 mm so the output is stable."""
     return round(v_mm / 1000.0, 4) + 0.0  # + 0.0 turns -0.0 into 0.0
+
+
+def centreline(path: list[list[float]], thickness: float, grow: str) -> list[tuple[float, float]]:
+    """Wall face path shifted half the thickness to the grow side, with mitred corners."""
+    d = thickness / 2 * (1 if grow == "left" else -1)
+    pts = [tuple(map(float, p)) for p in path]
+    normals = []  # left normal of each segment
+    for (x1, y1), (x2, y2) in itertools.pairwise(pts):
+        length = math.hypot(x2 - x1, y2 - y1)
+        normals.append((-(y2 - y1) / length, (x2 - x1) / length))
+    out = []
+    for i, (x, y) in enumerate(pts):
+        if i == 0:
+            nx, ny = normals[0]
+        elif i == len(pts) - 1:
+            nx, ny = normals[-1]
+        else:  # mitre: bisector of the two normals, scaled so both faces stay at distance d
+            (ax, ay), (bx, by) = normals[i - 1], normals[i]
+            mx, my = ax + bx, ay + by
+            denom = 1 + ax * bx + ay * by
+            if denom < 1e-6:  # 180° turn: no sensible mitre
+                nx, ny = ax, ay
+            else:
+                nx, ny = mx / denom, my / denom
+        out.append((x + nx * d, y + ny * d))
+    return out
 
 
 def to_pascal(x: float, y: float) -> list[float]:

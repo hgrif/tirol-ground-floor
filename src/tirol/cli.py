@@ -16,8 +16,6 @@ Styles:        styles                        list model/styles/*.json
                mood <variant> [options]      Layer-2 AI mood renders via Gemini (dry run unless --yes; budget cap)
                mood --spend                  show the Gemini spend ledger vs. GEMINI_BUDGET_EUR
                style-schema                  write model/styles/style.schema.json
-Sweet Home 3D: sh3d [<variant> ...] [--all]     .sh3d to edit in Sweet Home 3D (derived/<name>/model/<name>.sh3d;
-                                             no names = base plan, --all = base + every variant)
 Pascal:        pascal [<variant> ...] [--all] [--style=S] [--open|--pull] Pascal Editor scene (derived/<name>/pascal/); --open = into the local editor
                pascal <variant> --pull [--apply] [--no-fetch]   editor edits -> `tirol op` commands (dry run; --apply runs them)
                pascal --mix <variant> --<slot> <part> ... [--open]   push a mix-and-match variant
@@ -136,11 +134,6 @@ def main() -> None:
 
         rc = parallel_main(args[1:], default_backends=CAD_BACKENDS if cmd == "cad" else ALL_BACKENDS)
         raise SystemExit(rc)
-    if cmd == "sh3d":
-        from tirol.sh3d import main as sh3d_main
-
-        sh3d_main(args[1:])
-        return
     if cmd == "pascal":
         from tirol.pascal import main as pascal_main
 
