@@ -1,0 +1,398 @@
+{
+ "variant": "optie_2",
+ "scene_id": "tirol-optie-2",
+ "scene_version": 70,
+ "pushed_version": 70,
+ "edited_since_push": false,
+ "pascal_cli_version": "1.1.6",
+ "captured_at": "2026-12-08T07:10:39+01:00",
+ "browser": "chrome",
+ "headless": true,
+ "viewer_preferences": {
+  "cameraMode": "perspective",
+  "levelMode": "stacked",
+  "timeOfDay": "midday",
+  "timeOfDayMinutes": null,
+  "skyLive": false,
+  "weather": "fair",
+  "shadows": true,
+  "textures": true,
+  "renderQuality": "high"
+ },
+ "conversion": "plan mm (x, y, z) -> Pascal m [x, z, -y]; Blender lens (36 mm sensor, longer side) -> vfov",
+ "shots": {
+  "birdseye": {
+   "file": "birdseye.png",
+   "location_mm": [
+    -6955.5,
+    -8250.0,
+    14000
+   ],
+   "target_mm": [
+    1044.5,
+    6925.85,
+    0
+   ],
+   "lens_mm": 38.0,
+   "pascal_position_m": [
+    -6.9555,
+    14.0,
+    8.25
+   ],
+   "pascal_target_m": [
+    1.0445,
+    0.0,
+    -6.9259
+   ],
+   "vfov_deg": 39.117,
+   "canvas_px": [
+    1440,
+    1080
+   ],
+   "wall_mode": "cutaway",
+   "seconds": 3.2
+  },
+  "eye/backroom_to_street": {
+   "file": "eye/backroom_to_street.png",
+   "location_mm": [
+    1300.0,
+    8150.0,
+    1550.0
+   ],
+   "target_mm": [
+    1800.0,
+    0.0,
+    1050.0
+   ],
+   "lens_mm": 20.0,
+   "pascal_position_m": [
+    1.3,
+    1.55,
+    -8.15
+   ],
+   "pascal_target_m": [
+    1.8,
+    1.05,
+    -0.0
+   ],
+   "vfov_deg": 61.928,
+   "canvas_px": [
+    1440,
+    960
+   ],
+   "wall_mode": "up",
+   "seconds": 2.1
+  },
+  "eye/dining_to_living": {
+   "file": "eye/dining_to_living.png",
+   "location_mm": [
+    -2900.0,
+    13600.0,
+    1550.0
+   ],
+   "target_mm": [
+    1800.0,
+    7400.0,
+    1050.0
+   ],
+   "lens_mm": 20.0,
+   "pascal_position_m": [
+    -2.9,
+    1.55,
+    -13.6
+   ],
+   "pascal_target_m": [
+    1.8,
+    1.05,
+    -7.4
+   ],
+   "vfov_deg": 61.928,
+   "canvas_px": [
+    1440,
+    960
+   ],
+   "wall_mode": "up",
+   "seconds": 2.1
+  },
+  "eye/dining_to_shed": {
+   "file": "eye/dining_to_shed.png",
+   "location_mm": [
+    -200.0,
+    10150.0,
+    1550.0
+   ],
+   "target_mm": [
+    6160.0,
+    9700.0,
+    1050.0
+   ],
+   "lens_mm": 34.0,
+   "pascal_position_m": [
+    -0.2,
+    1.55,
+    -10.15
+   ],
+   "pascal_target_m": [
+    6.16,
+    1.05,
+    -9.7
+   ],
+   "vfov_deg": 38.88,
+   "canvas_px": [
+    1440,
+    960
+   ],
+   "wall_mode": "up",
+   "seconds": 3.2
+  },
+  "eye/dining_wide": {
+   "file": "eye/dining_wide.png",
+   "location_mm": [
+    -500.0,
+    13400.0,
+    1550.0
+   ],
+   "target_mm": [
+    -3202.0,
+    9193.0,
+    1050.0
+   ],
+   "lens_mm": 20.0,
+   "pascal_position_m": [
+    -0.5,
+    1.55,
+    -13.4
+   ],
+   "pascal_target_m": [
+    -3.202,
+    1.05,
+    -9.193
+   ],
+   "vfov_deg": 61.928,
+   "canvas_px": [
+    1440,
+    960
+   ],
+   "wall_mode": "up",
+   "seconds": 2.1
+  },
+  "eye/entrance_to_stairs": {
+   "file": "eye/entrance_to_stairs.png",
+   "location_mm": [
+    4600.0,
+    300.0,
+    1600.0
+   ],
+   "target_mm": [
+    4750.0,
+    4000.0,
+    1350.0
+   ],
+   "lens_mm": 18.0,
+   "pascal_position_m": [
+    4.6,
+    1.6,
+    -0.3
+   ],
+   "pascal_target_m": [
+    4.75,
+    1.35,
+    -4.0
+   ],
+   "vfov_deg": 67.38,
+   "canvas_px": [
+    1440,
+    960
+   ],
+   "wall_mode": "up",
+   "seconds": 2.1
+  },
+  "eye/front_to_garden": {
+   "file": "eye/front_to_garden.png",
+   "location_mm": [
+    1500.0,
+    1300.0,
+    1550.0
+   ],
+   "target_mm": [
+    1600.0,
+    11800.0,
+    1150.0
+   ],
+   "lens_mm": 18.0,
+   "pascal_position_m": [
+    1.5,
+    1.55,
+    -1.3
+   ],
+   "pascal_target_m": [
+    1.6,
+    1.15,
+    -11.8
+   ],
+   "vfov_deg": 67.38,
+   "canvas_px": [
+    1440,
+    960
+   ],
+   "wall_mode": "up",
+   "seconds": 2.1
+  },
+  "eye/hall_to_toilet": {
+   "file": "eye/hall_to_toilet.png",
+   "location_mm": [
+    4950.0,
+    520.0,
+    1450.0
+   ],
+   "target_mm": [
+    2793.0,
+    470.0,
+    1120.0
+   ],
+   "lens_mm": 18.0,
+   "pascal_position_m": [
+    4.95,
+    1.45,
+    -0.52
+   ],
+   "pascal_target_m": [
+    2.793,
+    1.12,
+    -0.47
+   ],
+   "vfov_deg": 90.0,
+   "canvas_px": [
+    960,
+    1440
+   ],
+   "wall_mode": "up",
+   "seconds": 3.2,
+   "orientation": "portrait"
+  },
+  "eye/kitchen_to_dining": {
+   "file": "eye/kitchen_to_dining.png",
+   "location_mm": [
+    1400.0,
+    9800.0,
+    1550.0
+   ],
+   "target_mm": [
+    -2100.0,
+    12100.0,
+    1000.0
+   ],
+   "lens_mm": 21.0,
+   "pascal_position_m": [
+    1.4,
+    1.55,
+    -9.8
+   ],
+   "pascal_target_m": [
+    -2.1,
+    1.0,
+    -12.1
+   ],
+   "vfov_deg": 59.49,
+   "canvas_px": [
+    1440,
+    960
+   ],
+   "wall_mode": "up",
+   "seconds": 2.1
+  },
+  "eye/living_front": {
+   "file": "eye/living_front.png",
+   "location_mm": [
+    2550.0,
+    4650.0,
+    1550.0
+   ],
+   "target_mm": [
+    1100.0,
+    1400.0,
+    950.0
+   ],
+   "lens_mm": 19.0,
+   "pascal_position_m": [
+    2.55,
+    1.55,
+    -4.65
+   ],
+   "pascal_target_m": [
+    1.1,
+    0.95,
+    -1.4
+   ],
+   "vfov_deg": 64.551,
+   "canvas_px": [
+    1440,
+    960
+   ],
+   "wall_mode": "up",
+   "seconds": 2.1
+  },
+  "eye/living_to_kitchen": {
+   "file": "eye/living_to_kitchen.png",
+   "location_mm": [
+    800.0,
+    4600.0,
+    1550.0
+   ],
+   "target_mm": [
+    2800.0,
+    9600.0,
+    1100.0
+   ],
+   "lens_mm": 20.0,
+   "pascal_position_m": [
+    0.8,
+    1.55,
+    -4.6
+   ],
+   "pascal_target_m": [
+    2.8,
+    1.1,
+    -9.6
+   ],
+   "vfov_deg": 61.928,
+   "canvas_px": [
+    1440,
+    960
+   ],
+   "wall_mode": "up",
+   "seconds": 2.1
+  },
+  "eye_level": {
+   "file": "eye_level.png",
+   "location_mm": [
+    1300.0,
+    2600.0,
+    1600.0
+   ],
+   "target_mm": [
+    4300.0,
+    9800.0,
+    1150.0
+   ],
+   "lens_mm": 18.0,
+   "pascal_position_m": [
+    1.3,
+    1.6,
+    -2.6
+   ],
+   "pascal_target_m": [
+    4.3,
+    1.15,
+    -9.8
+   ],
+   "vfov_deg": 67.38,
+   "canvas_px": [
+    1440,
+    960
+   ],
+   "wall_mode": "up",
+   "seconds": 3.1
+  }
+ }
+}
