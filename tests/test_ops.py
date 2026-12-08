@@ -36,7 +36,7 @@ def test_place_picks_the_slot_by_zone_or_category():
     assert ws.dirty == {"living/sofa_play_zone"}
     assert _item(ws, "living/sofa_play_zone", "L_armchair_1")["type"] == "armchair"
     ws, _ = prepare(["place", "optie_2", "floor_lamp", "--x", "5600", "--y", "11200"])
-    assert ws.dirty == {"shed/sitting_nook"}  # inside the shed zone
+    assert ws.dirty == {"shed/nook_kitchen_wrap"}  # inside the shed zone
 
 
 def test_resize_run_keeps_the_anchored_end():
@@ -103,7 +103,7 @@ def test_add_wall_and_opening_land_in_the_same_part():
 
 def test_fit_verdicts():
     assert evaluate(apply_variant(load_variant("optie_2")), "K_island")["verdict"] == "fits"
-    ws, _ = prepare(["place", "optie_2", "armchair", "--x", "1200", "--y", "4200", "--id", "L_x"])
+    ws, _ = prepare(["place", "optie_2", "armchair", "--x", "1500", "--y", "1000", "--id", "L_x"])  # in the U-sofa
     assert evaluate(apply_variant(ws.compose().variant), "L_x")["verdict"] == "does not fit"
     res = evaluate(apply_variant(load_variant("optie_3")), "S_shed_cab_rear")
     assert res["verdict"] == "insufficient evidence"

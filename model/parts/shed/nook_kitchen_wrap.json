@@ -1,0 +1,48 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "optie_2 only (forked from sitting_nook 2026-12-08): the kitchen run wraps around the corner into the old shed (K_run_wrap on the dining side of the 1985 rear wall + K_shed_run along the shed's south lining), one Luca lounge chair in the shed's rear corner; room zone living, no lamps.",
+ "requires": ["shed_structure"],
+ "rooms_modify": [
+  {
+   "id": "R_kast",
+   "name_en": "Sitting nook (insulated old shed)",
+   "zone": "living",
+   "polygon": [[5200, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10835], [5200, 10835]],
+   "note": "Lined interior of the old shed (150 mm W_shed_insul, 2130 mm ceiling), open to the kitchen / dining along the house-wall line x 5200 and along y 10835. Since 2026-12-08: base run K_shed_run along the south lining (y 8792-9412), lounge chair in the rear corner."
+  }
+ ],
+ "items": [
+  {
+   "id": "K_run_wrap",
+   "type": "kitchen_run",
+   "x": 4890,
+   "y": 9038.5,
+   "rotation": 270,
+   "w": 747,
+   "d": 620,
+   "label": "Kitchen run, wrap (dining side)",
+   "note": "Owner 2026-12-08: 'Wrap the kitchen cabinets around the corner into the old shed.' Continuation of the party-wall run K_run_sink past the 1985 rear wall: base cabinets x 4580-5200 (same front line x 4580 as K_run_sink, so the 1220 aisle to the island carries on) / y 8665-9412, back against the garden face of W_rear_orig (solid x 4830-5200; x 4580-4830 closes the last 250 mm of O_rear_2 on the garden side, which K_run_sink already blocks on the kitchen side); 747 long in y so its end lines up with K_shed_run's front (y 9412); blind corner unit / corner carousel into K_shed_run. Base units only, no appliances (work triangle unchanged); 900 high under the 2350 extension ceiling. Lives in the shed part, not the kitchen part, because the shed slot zone (x >= 4150, y >= 8600) is exclusive."
+  },
+  {
+   "id": "P_chair_s",
+   "type": "armchair_luca",
+   "label": "Luca lounge chair (nook)",
+   "x": 5545,
+   "y": 10900,
+   "rotation": 270,
+   "color": "#E6B08C",
+   "note": "Owner 2026-12-08: Moved from the main leg (x 4916-5986, y 9563-10483, now inside K_shed_run's 900 front zone) to the shed's rear corner: x 5010-6080 / y 10440-11360, back 10 mm off the east lining, facing west into the rear leg / dining strip, 1030 mm clear of K_shed_run's front. Earlier: back 10 mm off the east lining (x 6090) in the main leg."
+  },
+  {
+   "id": "K_shed_run",
+   "type": "kitchen_run",
+   "x": 5645,
+   "y": 9102,
+   "rotation": 180,
+   "w": 890,
+   "d": 620,
+   "label": "Kitchen run, wrap (in the shed)",
+   "note": "Owner 2026-12-08: Kitchen run continued into the old shed along its south lining: x 5200-6090 (890, e.g. 600 unit + 290 pull-out/filler, scribed to the lining) / y 8792-9412, front facing the garden (+y), 900 high: fits under the 2120-2130 shed ceiling. No wall cabinets here: a standard one (z0 1450 + 800) would hit the 2120 ceiling and the beam step along x 5200 (underside ~1920); a 450 high one (top ~1900) would fit if wanted. Shed wall faces are design/estimate (X_kast, +-200): make to measure (fit = insufficient evidence until M75 etc. are measured). No appliances; dry storage / coffee or larder counter."
+  }
+ ]
+}
