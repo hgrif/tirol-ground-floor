@@ -1,6 +1,6 @@
 # Plan: moving day-to-day design work into Pascal
 
-Status: phases 1, 2, 2b, 3 and 4 done (2026-12-07); phase 5 (pictures from Pascal) next. Background:
+Status: phases 1, 2, 2b, 3, 4 (2026-12-07) and 5 (2026-12-08) done. Background:
 - [research/pascal_vs_blender/README.md](research/pascal_vs_blender/README.md) (side-by-side test of `optie_2`);
 - [tools/pascal_editor.md](tools/pascal_editor.md) (current export and push);
 - the architecture review of 2026-12-07 (step B is done: one shared kitchen model in `src/tirol/design/kitchen.py`).
@@ -215,7 +215,34 @@ Limits, investigated:
 - Cabinet fronts paint per module (a run's `front` only paints end / back panels): the pull maps a run only when all
   its modules carry one front colour.
 
-### 5. Pictures from Pascal
+### 5. Pictures from Pascal (done 2026-12-08)
+Reference: [tools/pascal_editor.md](tools/pascal_editor.md#pictures---shots).
+
+Built: `src/tirol/pascal_shots.py` + `pascal_shots.js` (the research capture helpers as a package file):
+`uv run --group shots tirol pascal <v> [--open] --shots [--only a,b]` → `derived/<v>/views/pascal/{birdseye,eye_level}.png`,
+`eye/<camera>.png` + `shots.json`. Playwright (optional `shots` dependency group) drives the installed Chrome headless;
+PNGs come straight back through Playwright (no localhost receiver). Tests: `tests/test_pascal_shots.py` (conversion,
+fov, camera list for optie_2 / base, guards; one live view with `TIROL_PASCAL_LIVE=1`).
+Decisions:
+- **Headless**: headless Chrome gets WebGPU from the editor, so no window opens (`TIROL_SHOTS_HEADED=1` to watch).
+- **No push by default**: `--shots` shoots the project as the editor holds it (hand edits included; a note and
+  `edited_since_push` when it is not the version last pushed); `--open --shots` exports and pushes first, without
+  opening the system browser.
+- **Cameras = Blender's**: the variant's `camera` + `cameras` + `DEFAULT_NAMED_CAMERAS` + the footprint bird's-eye
+  (base plan: `living_to_garden`, `birdseye_cutaway`). `build_model.py` imports `bpy` and is part of the render
+  stamp, so it was not refactored: its camera tables are read with `ast`, and a test pins the bird's-eye formula to it.
+- **Viewer settings pinned** in the capture browser's own localStorage before load (`viewer-preferences`: midday,
+  fair, quality high; walls cut away for the bird's-eye, full height for eye views; "Follow Pascal" off). This makes the
+  Sky reproducible except for the date, which the editor takes from the clock.
+- **Guards**: refuses a Pascal version other than `CLI_VERSION`; clear error when the r3f state is missing (it is
+  polled for up to 15 s, since *Preview* remounts the canvas); the tab URL is checked before and after every view.
+- **Output** sits next to the Blender views (committed like them, not gitignored).
+Limits: the sun follows today's date; Pascal's catalogue stand-ins and missing items still apply; ~2 s per view plus
+~6 s per page load (one load per wall mode). Live run 2026-12-08 on optie_2 (pushed as a mix project, so
+`tirol-optie-2` was left alone): all 11 views in 46 s (2.1 s per eye view, 3.1–3.3 s after a resize); framing matches
+the Blender neutral renders and the manual research capture.
+
+The original brief:
 - Keep the browser camera capture (`docs/research/pascal_vs_blender/scripts/`) as an optional
   `tirol pascal <v> --shots`. It uses the variant's cameras, at about 2 s per view.
 - It is fragile: it reaches into Pascal internals. Pin the CLI version and keep a smoke test.
@@ -244,7 +271,7 @@ Limits, investigated:
 | 2b | Parts + recipes, `tirol mix`, `compare-slot` (done) | M–L | best before 2's `op` writes land, so ops target parts from the start |
 | 3 | Pull → ops (done) | M | 2 (and 2b for `tirol_part`) |
 | 4 | Finishes from Pascal (done) | S–M | 3 |
-| 5 | `--shots` capture | S | 1 |
+| 5 | `--shots` capture (done) | S | 1 |
 
 Merge each phase to `main` when its checks pass. The full neutral Blender refresh happens once, on `main`, and only
 when the owner asks for renders.

@@ -21,6 +21,8 @@ Sweet Home 3D: sh3d [<variant> ...] [--all]     .sh3d to edit in Sweet Home 3D (
 Pascal:        pascal [<variant> ...] [--all] [--style=S] [--open|--pull] Pascal Editor scene (derived/<name>/pascal/); --open = into the local editor
                pascal <variant> --pull [--apply] [--no-fetch]   editor edits -> `tirol op` commands (dry run; --apply runs them)
                pascal --mix <variant> --<slot> <part> ... [--open]   push a mix-and-match variant
+               pascal <variant> [--open] --shots [--only a,b]   pictures from the local editor at the Blender cameras
+                                             (derived/<name>/views/pascal/; run as `uv run --group shots tirol …`)
 Parts (mix):   parts [<slot>]                slots, parts and which variants use them (model/parts/)
                mix <variant> --<slot> <part> ... [--save <name>]   throwaway _mix_ variant: checks + 2D plan
                compare-slot <slot> --on <variant>   every part of a slot side by side (derived/_compare/)
@@ -143,6 +145,9 @@ def main() -> None:
         from tirol.pascal import main as pascal_main
 
         rest = args[1:]
+        if "--only" in rest and rest.index("--only") + 1 < len(rest):  # `--only a,b` -> `--only=a,b` (one token)
+            i = rest.index("--only")
+            rest = [*rest[:i], f"--only={rest[i + 1]}", *rest[i + 2 :]]
         if "--mix" in rest:
             from tirol.mix import pascal_mix_args
 
