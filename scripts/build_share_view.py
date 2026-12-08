@@ -1,6 +1,6 @@
 """Bundle the Blender-built ground-floor GLBs into a read-only 3D "share view" folder.
 
-Reads derived/<plan>/model/model.glb (gitignored, built by scripts/blender/run.py), compresses each with
+Reads derived/<plan>/model/model_tirol_main.glb (status.STYLE; gitignored, built by scripts/blender/run.py --style tirol_main --glb --no-render), compresses each with
 gltf-transform (quantized geometry + webp textures <= 1024; no meshopt/draco, whose WebAssembly decoders the host CSP blocks) and writes <out>/{index.html, plans.json, models/<plan>.json}.
 Each model is stored as glTF JSON with its binary buffer embedded as a base64 data URI, because the artifact host
 does not serve .glb files (it serves .json); GLTFLoader.parse reads either form.
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from tirol.share_view.status import PLANS, sha256
+from tirol.share_view.status import PLANS, STYLE, sha256, source_glb
 
 PAGE = ROOT / "src" / "tirol" / "share_view" / "index.html"
 GLTF_TRANSFORM = "@gltf-transform/cli@4.5.1"  # pinned
@@ -84,9 +84,12 @@ def main() -> int:
     manifest = []
     sources = {}
     for plan, label in PLANS:
-        src = a.src / "derived" / plan / "model" / "model.glb"
+        src = source_glb(a.src, plan)
         if not src.exists():
-            print(f"skip {plan}: {src} missing (build it with scripts/blender/run.py)", file=sys.stderr)
+            print(
+                f"skip {plan}: {src} missing (build it with scripts/blender/run.py --style {STYLE} --glb --no-render)",
+                file=sys.stderr,
+            )
             continue
         sources[plan] = sha256(src)
         tmp = models / f"{plan}.glb"
