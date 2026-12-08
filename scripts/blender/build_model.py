@@ -19,6 +19,7 @@ Only stdlib + bpy are used, so the script runs with Blender's bundled Python.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import math
 import sys
@@ -219,6 +220,35 @@ def prism(name: str, poly_mm, z0: float, z1: float, coll, material=None) -> bpy.
     if material:
         me.materials.append(material)
     return ob
+
+
+def _seg_dist(p, a, b) -> float:
+    ax, ay, bx, by = *a, *b
+    dx, dy = bx - ax, by - ay
+    L2 = dx * dx + dy * dy
+    t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - ay) * dy) / L2))
+    return math.hypot(p[0] - ax - t * dx, p[1] - ay - t * dy)
+
+
+def paint_faces(ob: bpy.types.Object, paint: list[dict], mat_for) -> int:
+    """Accent paint (geometry.json walls[].paint, variant `walls_paint`): give the prism's vertical faces that lie on
+    a painted face line the accent material. ``mat_for(hex)`` -> material. Returns the number of faces painted."""
+    me = ob.data
+    n = 0
+    for spec in paint:
+        line = [(x * MM, y * MM) for x, y in spec["face"]]
+        mat = mat_for(spec["color"])
+        if mat.name not in me.materials:
+            me.materials.append(mat)
+        idx = list(me.materials).index(mat)
+        for poly in me.polygons:
+            if abs(poly.normal.z) > 0.5:
+                continue
+            c = poly.center
+            if min(_seg_dist((c.x, c.y), a, b) for a, b in itertools.pairwise(line)) < 0.003:
+                poly.material_index = idx
+                n += 1
+    return n
 
 
 def box(name: str, center, size, angle: float, coll, material=None) -> bpy.types.Object:
@@ -742,6 +772,17 @@ def _build_neighbour_context(geo: dict, coll, mats: dict | None) -> None:
             box(f"{n['id']}_door", ((a + b) / 2 * MM, y1 + 0.015, 1.0), ((b - a) * MM, 0.03, 2.0), 0.0, coll, door_mat)
 
 
+def accent_wall_material(style: dict, hexc: str) -> bpy.types.Material:
+    """The style's wall finish (limewash, roughness) in an accent colour; one material per colour."""
+    key = f"wall_accent_{hexc.lstrip('#').lower()}"
+    if (m := bpy.data.materials.get(key)) is not None:
+        return m
+    spec = {**(style.get("materials", {}).get("walls") or {"pattern": "limewash", "roughness": 0.88})}
+    spec.pop("secondary_color", None)
+    spec["color"] = hexc
+    return styled_materials.build_pbr_material(key, spec)
+
+
 def build(geo: dict, style: dict | None = None) -> dict:
     assert geo.get("units", "mm") == "mm", "geometry.json is expected in mm"
     cols = {n: collection(n) for n in ["Walls", "Floors", "Openings", "Fixtures", "Labels", "Cameras", "Lights"]}
@@ -768,6 +809,8 @@ def build(geo: dict, style: dict | None = None) -> dict:
         # full-height walls run up through the ceiling slab, so no light slot opens between two rooms' ceilings
         top = w["height"] * MM + (CEILING_T if w["height"] >= 2000 else 0.0)
         ob = prism(w["id"], w["polygon"], 0.0, top, cols["Walls"], mat)
+        if styled and w.get("paint"):  # accent wall faces (variant walls_paint): same finish, own colour
+            paint_faces(ob, w["paint"], lambda hexc: accent_wall_material(style, hexc))
         ob["wall_type"] = w["type"]
         ob["height_m"] = w["height"] * MM
         if "status" in w:

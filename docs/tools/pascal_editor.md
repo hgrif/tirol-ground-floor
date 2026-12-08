@@ -242,6 +242,23 @@ values the styled Blender renders use; `site.metadata.tirol_export.style` record
 - windows and doors: `materials.window_frames.color` (#E9E2D4, off-white / warm light beige, "gebroken wit") in
   `slots.frame`, `casing-a`, `casing-b` (+ `sill` on windows, `panel` = the door leaf on doors), instead of Pascal's
   dark default frame;
+- accent walls: a variant's `walls_paint` entry (`{wall, side: left|right, color}`, `tirol op paint-wall`) paints
+  that face of every segment of the wall (Pascal face `a` = the right of the plan path direction, `b` = the left),
+  interior or exterior, and is recorded in the wall's `metadata.accent`. Blender's styled build gives the same faces
+  the style's wall finish in that colour (`paint_faces` in `scripts/blender/build_model.py`). Starter accents
+  (2026-12-08): terracotta `#C26450` on the WC side of `W_toilet` (optie_1–3), olive moss `#737E4B` on the TV wall
+  `G_hall` (optie_2, optie_3) and on the living side of `W_entree` (optie_1);
+- floors, ceilings, kitchen and furniture (`paint_scene`, same mapping as `scripts/blender/furniture.py`): floor slabs
+  get the Pascal library parquet nearest to `materials.floor` (`flooring-woodparquet76`; textured, so it reads like
+  the Versailles oak far better than a flat colour), storage / technical / utility rooms Blender's terrace grey;
+  ceilings `ceiling`; cabinet runs + modules `front` / `carcass` = `kitchen_fronts` (islands, peninsulas, the
+  through-wall counter: `kitchen_island_fronts`; box cabinets: `storage_fronts`), `countertop` = `kitchen_worktop` /
+  `kitchen_island_worktop`, `plinth` = `metal_hardware`; metallic style materials (the RVS island) become scene
+  materials (`materials`, `scene:mat_tirol_*`) with the style's roughness / metalness; catalogue sofas and armchairs
+  `sofa_fabric` (pillows `accent_primary` / `accent_secondary`), rugs `rug` + its secondary colour, dining chairs
+  `dining_chairs` (accent seats `accent_primary`), stools `dining_wood`. An item's own `color` wins, as in Blender.
+  Catalogue surfaces are the models' glTF material names (`slot_body`, `slot_cushion`, ...). Own models
+  (`source: mine`, e.g. the Fat Joe) keep the materials baked into their GLB;
 - glass doors: an opening with `leaf: "glass"` in plan.json / the variant gets `segments` = one full-height `glass`
   segment per leaf and slim stiles (`contentPadding` 0.07 m). Set in the data: the garden doors `O_dining_doors` and
   `O_kitchen_doors` (plan.json, every plan) and the hall door (`O_living_hall_new` + `O_glass_door` in optie_1,
@@ -282,6 +299,7 @@ slabs.
 | Painted in Pascal | Becomes |
 |---|---|
 | every interior wall face, one colour | style material `walls` (`tirol op paint <v> walls #… --style tirol_main`) |
+| every segment of one wall face (interior or exterior), one colour other than the plaster | accent `tirol op paint-wall <v> <wall> #… --side left\|right`; painting an accent face back to the plaster colour removes it (`none`) |
 | every floor slab except the storage / technical / utility rooms (Blender's fixed `terrace` floor), one colour | style `floor` |
 | every ceiling, one colour | style `ceiling` |
 | every door / window frame, casing, sill and door leaf, one colour | style `window_frames` |
@@ -291,8 +309,7 @@ slabs.
 
 The style is the one the scene was exported with (`site.metadata.tirol_export.style`); a style op changes every
 variant rendered in that style. **Printed as notes, not applied** (the format has no place for them yet; Blender
-draws every wall with one material and every floor with `floor`): one wall face or some rooms only, exterior faces
-(no facade material), a single module's front (an item has one front colour: paint all its modules, back runs of an
+draws every floor with `floor`): part of a wall face (some segments only), some rooms only, a single module's front (an item has one front colour: paint all its modules, back runs of an
 island included), worktop / carcass / plinth, generated dining chairs (style `dining_chairs`), two colours on one
 item, unknown values and paint reset to the editor's default.
 

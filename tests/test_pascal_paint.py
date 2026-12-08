@@ -35,6 +35,12 @@ def _nodes(graph, type_=None, tid=None):
             and (tid is None or (n.get("metadata") or {}).get("tirol_id") == tid)]  # fmt: skip
 
 
+def _plaster_faces(w):
+    """Interior faces of a wall that carry the style plaster (accent faces, `walls_paint`, are left out)."""
+    accent = (w.get("metadata") or {}).get("accent") or {}
+    return [f for f, side in (("a", "frontSide"), ("b", "backSide")) if w[side] == "interior" and f not in accent]
+
+
 def _paint(node, slot, value):
     node.setdefault("slots", {})[slot] = value
 
@@ -57,10 +63,9 @@ def test_resolve_hex_library_and_scene_material():
 def test_all_interior_wall_faces_give_one_style_op(pushed, edited):
     n = 0
     for w in _nodes(edited, "wall"):
-        for face, side in (("a", "frontSide"), ("b", "backSide")):
-            if w[side] == "interior":
-                _paint(w, face, SOFTWHITE)
-                n += 1
+        for face in _plaster_faces(w):
+            _paint(w, face, SOFTWHITE)
+            n += 1
     assert n > 30
     ops, notes = paint_ops(pushed, edited, V)
     assert ops == [["paint", V, "walls", "#EBE7DF", "--style", DEFAULT_STYLE]]
@@ -72,27 +77,36 @@ def test_all_interior_wall_faces_give_one_style_op(pushed, edited):
 def test_exact_hex_scene_material_on_every_interior_face(pushed, edited):
     edited["materials"] = {"mat_1": {"id": "mat_1", "material": {"properties": {"color": "#d0c8b8"}}}}
     for w in _nodes(edited, "wall"):
-        for face, side in (("a", "frontSide"), ("b", "backSide")):
-            if w[side] == "interior":
-                _paint(w, face, "scene:mat_1")
+        for face in _plaster_faces(w):
+            _paint(w, face, "scene:mat_1")
     ops, _ = paint_ops(pushed, edited, V)
     assert ops == [["paint", V, "walls", "#D0C8B8", "--style", DEFAULT_STYLE]]
 
 
-def test_one_wall_face_is_a_note(pushed, edited):
-    w = next(w for w in _nodes(edited, "wall", "W_left"))
+def test_one_wall_face_is_an_accent(pushed, edited):
+    segs = _nodes(edited, "wall", "W_left")
+    for w in segs:
+        _paint(w, "a", "#C26450")
+    ops, notes = paint_ops(pushed, edited, V)
+    assert ops == [["paint-wall", V, "W_left", "#C26450", "--side", "right"]] and notes == []
+    ws, _ = prepare(ops[0])  # a valid `tirol op` command (applied in memory only)
+    assert {"wall": "W_left", "side": "right", "color": "#C26450"} in ws.recipe["tweaks"]["walls_paint"]
+
+
+def test_part_of_a_wall_face_is_a_note(pushed, edited):
+    w = max(_nodes(edited, "wall"), key=lambda n: (n.get("metadata") or {}).get("segment") or 0)
+    assert (w.get("metadata") or {}).get("segment"), "a multi-segment wall is needed"
     _paint(w, "a", "#C26450")
     ops, notes = paint_ops(pushed, edited, V)
-    assert ops == []
-    assert len(notes) == 1 and "W_left a" in notes[0] and "walls" in notes[0] and "Not applied" in notes[0]
+    assert ops == [] and len(notes) == 1 and "Not applied" in notes[0]
 
 
-def test_exterior_face_is_a_note(pushed, edited):
-    w = next(w for w in _nodes(edited, "wall", "W_front"))
-    assert w["frontSide"] == "exterior"
-    _paint(w, "a", "#333333")
-    ops, notes = paint_ops(pushed, edited, V)
-    assert ops == [] and "exterior" in notes[0]
+def test_exterior_face_is_an_accent_too(pushed, edited):
+    for w in _nodes(edited, "wall", "W_front"):
+        assert w["frontSide"] == "exterior"
+        _paint(w, "a", "#333333")
+    ops, _ = paint_ops(pushed, edited, V)
+    assert ops == [["paint-wall", V, "W_front", "#333333", "--side", "right"]]
 
 
 def test_one_cabinet_module_front_is_a_note(pushed, edited):
@@ -164,7 +178,7 @@ def test_zone_floor_finish_counts_as_its_slab(pushed, edited):
 def test_repainting_the_style_colour_itself_is_no_op(pushed, edited):
     plaster = load_style(DEFAULT_STYLE).materials["walls"].color
     for w in _nodes(edited, "wall"):
-        for face in w.get("slots", {}):
+        for face in _plaster_faces(w):
             w["slots"][face] = plaster.upper()  # other spelling, same colour
     assert paint_ops(pushed, edited, V) == ([], [])
 

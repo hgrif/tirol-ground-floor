@@ -127,6 +127,26 @@
    ],
    "height": 2450,
    "type": "partition",
+   "paint": [
+    {
+     "side": "left",
+     "color": "#737E4B",
+     "face": [
+      [
+       3030,
+       1150
+      ],
+      [
+       3030,
+       2825
+      ],
+      [
+       4200,
+       2825
+      ]
+     ]
+    }
+   ],
    "status": "existing"
   },
   {
@@ -159,6 +179,26 @@
    ],
    "height": 2450,
    "type": "partition",
+   "paint": [
+    {
+     "side": "right",
+     "color": "#C26450",
+     "face": [
+      [
+       2573,
+       940
+      ],
+      [
+       3913,
+       940
+      ],
+      [
+       3913,
+       0
+      ]
+     ]
+    }
+   ],
    "status": "existing"
   },
   {
