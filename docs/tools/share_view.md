@@ -30,3 +30,7 @@ base64 inside the `.json` but the page decodes it itself and rebuilds an in-memo
 `<img>` (`THREE.TextureLoader`), not `ImageBitmapLoader`; geometry is only quantized (no meshopt/draco decoder).
 Test locally with that policy: `python3 <scratch>/csp_server.py site_share` style server sending
 `connect-src 'self'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net`.
+- Firefox (Android) stalled on the `blob:` image URLs GLTFLoader makes for embedded textures (opaque-origin sandboxed
+  frame), so the page decodes them with `createImageBitmap(Blob)` (15 s timeout per texture, then it is skipped).
+  Other plans are preloaded one at a time on large screens only. Load errors are shown on the page (no dev tools on a
+  phone). Playwright's Firefox does not start on this macOS, so Firefox is only checked on the device itself.

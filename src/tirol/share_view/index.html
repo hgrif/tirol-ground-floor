@@ -105,7 +105,28 @@ resize();
 // Textures load through <img> (TextureLoader), not fetch(blob:) (ImageBitmapLoader): the artifact host's CSP allows
 // blob: images but not blob: connections. Geometry is quantized (KHR_mesh_quantization), so no WebAssembly decoder.
 const loader = new GLTFLoader();
-loader.register((parser) => { parser.textureLoader = new THREE.TextureLoader(parser.options.manager); return { name: "tirol_img_textures" }; });
+// Embedded textures are decoded straight from their bytes (createImageBitmap on a Blob): no blob: URL, no <img>, no
+// fetch. Firefox in claude.ai's sandboxed frame stalls on blob: URLs from an opaque origin, and the CSP blocks
+// fetch(blob:). A texture that still does not decode within 15 s is skipped, so it can never block the model.
+const TEX_TIMEOUT_MS = 15000;
+loader.register((parser) => {
+  parser.textureLoader = new THREE.TextureLoader(parser.options.manager);
+  const original = parser.loadImageSource.bind(parser);
+  parser.loadImageSource = function (sourceIndex, ldr) {
+    const def = parser.json.images[sourceIndex];
+    if (def.bufferView === undefined || typeof createImageBitmap !== "function") return original(sourceIndex, ldr);
+    if (parser.sourceCache[sourceIndex] !== undefined) return parser.sourceCache[sourceIndex].then((t) => t.clone());
+    const decode = parser.getDependency("bufferView", def.bufferView)
+      .then((view) => createImageBitmap(new Blob([view], { type: def.mimeType }),
+        { imageOrientation: "none", premultiplyAlpha: "none", colorSpaceConversion: "none" }))
+      .then((bmp) => { const t = new THREE.Texture(bmp); t.needsUpdate = true; t.userData.mimeType = def.mimeType; return t; });
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("texture timeout")), TEX_TIMEOUT_MS));
+    const promise = Promise.race([decode, timeout]);
+    parser.sourceCache[sourceIndex] = promise;
+    return promise;
+  };
+  return { name: "tirol_bitmap_textures" };
+});
 const cache = new Map();   // name -> THREE.Group
 let plans = [], current = null, model = null, box = null, token = 0;
 
@@ -164,8 +185,10 @@ async function load(plan, quiet) {
     barEl.style.width = Math.min(100, (got / t) * 100) + "%";
     msgEl.textContent = "Loading " + plan.label + " – " + mb(got) + " of " + mb(t);
   });
-  if (!quiet) msgEl.textContent = "Preparing model";
-  const gltf = await loader.parseAsync(toGlb(buf), "");
+  if (!quiet) msgEl.textContent = "Unpacking model";
+  const glb = toGlb(buf);
+  if (!quiet) msgEl.textContent = "Building 3D scene";
+  const gltf = await loader.parseAsync(glb, "");
   gltf.scene.traverse((o) => {
     if (o.isMesh) {
       const ms = Array.isArray(o.material) ? o.material : [o.material];
@@ -232,6 +255,10 @@ function fromHash() {
   return plans.find((p) => p.name === h)?.name || plans[0].name;
 }
 addEventListener("hashchange", () => select(fromHash()));
+// Show unexpected errors on the page (no dev tools on a phone).
+const report = (m) => { if (!statusEl.classList.contains("done")) errEl.textContent = String(m).slice(0, 300); };
+addEventListener("error", (e) => report(e.message));
+addEventListener("unhandledrejection", (e) => report(e.reason && (e.reason.message || e.reason)));
 
 $("#views").addEventListener("click", (e) => {
   const v = e.target.closest("button")?.dataset.view;
@@ -254,7 +281,13 @@ try {
   errEl.textContent = String(e.message || e);
 }
 // Preload the other plans quietly once the first one is on screen.
-setTimeout(() => plans.filter((p) => p !== current).forEach((p) => load(p, true).catch(() => {})), 1500);
+// Preload the other plans one at a time, and only on larger screens: on a phone four ~5 MB models at once can run
+// out of memory and stall the one being viewed.
+if (matchMedia("(min-width: 900px) and (pointer: fine)").matches) {
+  setTimeout(async () => {
+    for (const p of plans) if (p !== current && !cache.has(p.name)) { try { await load(p, true); } catch (e) {} }
+  }, 1500);
+}
 </script>
 </body>
 </html>
