@@ -16,8 +16,8 @@
 
 ## Clearance zones
 
-- **warning**: S_shed_cab_rear (kitchen_run_tall): front clearance (900 mm) 13% blocked by P_chair `S_shed_cab_rear, P_chair`
-- **warning**: K_counter (kitchen_counter_through_wall): front clearance (1200 mm) 3% blocked by P_chair `K_counter, P_chair`
+- **warning**: S_shed_cab_rear (kitchen_run_tall): front clearance (900 mm) 20% blocked by P_chair `S_shed_cab_rear, P_chair`
+- **warning**: K_counter (kitchen_counter_through_wall): front clearance (1200 mm) 5% blocked by P_chair `K_counter, P_chair`
 
 ## Walkway widths
 
@@ -66,7 +66,7 @@
 ## Metrics
 
 - Room area: 90.0 m2 (dining 23.1, hall 17.2, kitchen 20.1, living 26.1, stair 2.1, technical 0.3, wc 1.1)
-- Counts: items 26, walls_removed 5, walls_added 9, openings_removed 4, openings_added 4, openings_modified 0, rooms_removed 1, rooms_added 3
+- Counts: items 27, walls_removed 5, walls_added 9, openings_removed 4, openings_added 4, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3600 mm
 - Work triangle: sink-hob 1485 mm, hob-fridge 3092 mm, fridge-sink 2530 mm, sum 7107 mm
 
