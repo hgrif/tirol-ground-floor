@@ -90,9 +90,62 @@
       if (s.invalidate) s.invalidate();
       return true;
     },
+    // Pascal's cut-away wall mode lowers a wall (wall mesh `userData.wallHidden`, re-evaluated as the camera moves)
+    // but leaves the items hung on it (pictures, a wall TV: item groups below the wall mesh) at full height, so
+    // they float, usually seen from behind. Hide those (on) / show them again (off). Returns how many are hidden.
+    // Catalogue models (the pictures) are also drawn through shared `item-batch` meshes (three.js BatchedMesh), so
+    // hiding the item group is not enough: the batch instances whose world matrix equals one of the hidden item's
+    // meshes are hidden too (setVisibleAt), and shown again on the next call.
+    hideCutWallItems(on) {
+      const sc = window.__tirolR3F.get().scene;
+      for (const o of window.__tirolHiddenItems || []) o.visible = true;
+      for (const [b, i] of window.__tirolHiddenInstances || []) b.setVisibleAt(i, true);
+      window.__tirolHiddenItems = [];
+      window.__tirolHiddenInstances = [];
+      if (!on) return 0;
+      const meshes = [];
+      sc.traverse((w) => {
+        if (!(w.userData && w.userData.wallHidden === true)) return;
+        w.traverse((c) => {
+          if (c !== w && c.visible && c.userData && c.userData.itemModelSettled !== undefined) {
+            c.updateWorldMatrix(true, true);
+            c.traverse((m) => m.isMesh && meshes.push(m.matrixWorld.elements));
+            c.visible = false;
+            window.__tirolHiddenItems.push(c);
+          }
+        });
+      });
+      if (meshes.length) {
+        sc.traverse((b) => {
+          if (!b.isBatchedMesh) return;
+          const mat = b.matrixWorld.clone();
+          const tmp = mat.clone();
+          for (let i = 0; i < b.maxInstanceCount; i++) {
+            try {
+              if (!b.getVisibleAt(i)) continue;
+              b.getMatrixAt(i, tmp);
+            } catch (e) {
+              continue; // deleted / unused instance id
+            }
+            const e = tmp.premultiply(mat).elements;
+            if (meshes.some((m) => m.every((v, k) => Math.abs(v - e[k]) < 1e-3))) {
+              b.setVisibleAt(i, false);
+              window.__tirolHiddenInstances.push([b, i]);
+            }
+          }
+        });
+      }
+      return window.__tirolHiddenItems.length;
+    },
     // Wait for the frame to settle, then read the canvas as a PNG data URL (two rAFs so the latest frame is drawn).
-    async capture(waitMs) {
+    // hideCut: hide the items on cut-away walls first (after the wait, once Pascal has decided which walls it cuts).
+    async capture(waitMs, hideCut = false) {
       await sleep(waitMs);
+      window.__tirolShots.lastHidden = window.__tirolShots.hideCutWallItems(hideCut);
+      window.__tirolShots.lastHiddenInstances = (window.__tirolHiddenInstances || []).length;
+      const st = window.__tirolR3F.get();
+      if (st.invalidate) st.invalidate(); // the editor renders on demand: draw a frame without the hidden items
+      await sleep(150);
       const c = canvas();
       return await new Promise((res) =>
         requestAnimationFrame(() => requestAnimationFrame(() => res(c.toDataURL('image/png')))),
