@@ -28,6 +28,7 @@ from tirol.pascal import (
     OWN_GLBS,
     PASCAL_CORE_VERSION,
     build_scene,
+    centreline,
     glb_info,
     layout_modules,
     local_to_pascal,
@@ -751,3 +752,18 @@ def test_nodes_validate_against_pascal_core(tmp_path):
     report = pascal_validate.validate_files(files, pascal_validate.core_dir())
     assert report["pascalCoreVersion"] == PASCAL_CORE_VERSION
     assert not pascal_validate.scene_problems(report)
+
+
+@pytest.mark.parametrize("grow", ["left", "right"])
+def test_centreline_is_half_thickness_from_face(grow):
+    path = [[0, 0], [1000, 0], [1000, 800], [1600, 1400]]
+    cl = centreline(path, 200, grow)
+    for i in range(len(path) - 1):  # each centreline segment runs parallel to its face segment at 100 mm
+        face_line = LineString([path[i], path[i + 1]])
+        p, q = LineString([cl[i], cl[i + 1]]).boundary.geoms
+        (fx1, fy1), (fx2, fy2) = path[i], path[i + 1]
+        for pt in (p, q):  # distance to the infinite face line
+            cross = (fx2 - fx1) * (pt.y - fy1) - (fy2 - fy1) * (pt.x - fx1)
+            assert abs(cross) / face_line.length == pytest.approx(100, abs=0.01)
+    side = 1 if grow == "left" else -1
+    assert cl[0][1] == pytest.approx(100 * side)
