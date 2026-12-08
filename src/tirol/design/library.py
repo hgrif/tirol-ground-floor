@@ -326,6 +326,11 @@ _ITEMS_PICKS = [
             "data/inspiratie/fauteuil-shed.webp. Listed W 92 x D 107 x H 74, seat height 42, seat depth 65, "
             "back 38 high above the seat; armless, channel-tufted (3 vertical channels). Two side by side read "
             "as a 2-seat couch."),
+    _i("armchair_evani", "Lounge chair Evani (chrome tube, beige chenille)", "living", 850, 940, 800,
+       clearance={"front": 450},
+       note="Sklum 'Fauteuil van chenille en ijzer Evani' (ref 215880-606494, Tapiocabeige, EUR 359.95, 2026-12-08). "
+            "Listed W 85 x D 94 x H 80 (+-3), seat 50, arm 73, 19 kg; chrome-plated iron tube sled frame, canvas "
+            "slings, loose polyester-chenille seat, back and arm cushions."),
     _i("dining_table_organic", "Organic-shaped dining table, 8 seats", "dining", 2400, 1100, 750,
        clearance={"front": 750, "back": 750, "left": 600, "right": 600}, resizable=True, min_w=2200,
        max_w=2800, shape="organic",

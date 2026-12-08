@@ -40,13 +40,13 @@
   },
   {
    "id": "P_chair_s",
-   "type": "armchair_luca",
-   "label": "Luca lounge chair (reading corner)",
-   "x": 5286,
-   "y": 9596,
+   "type": "armchair_evani",
+   "label": "Evani lounge chair (reading corner)",
+   "x": 5240,
+   "y": 9642,
    "rotation": 225,
-   "color": "#E6B08C",
-   "note": "Owner 2026-12-08: moved from the east lining (5451, 10023, rot 270) to the south (street) end, rotated 45 degrees (rot 225) so it looks diagonally north-west to the garden (+y) and the garden doors. Back set across the south-east corner, leaving a triangle for the floor lamp behind it (back corners ~90 mm off the east lining x 6090 and the south lining y 8792); rotated footprint x ~4580-5990, y ~8890-10300. The main leg is only 890 wide, so a 920 x 1070 chair at 45 degrees (1407 diagonal) projects ~620 past the house-wall line x 5200 into the open kitchen floor (nothing there: island ends at x 2450). Walkway from the kitchen side: along its front (450 legroom, north-west) and past its north corner to the cabinets. Its north corner (x ~5240, y ~10300) enters the north cabinets' 900 front zone (y 10012-10912) at the zone's west edge; 610 left to the cabinet fronts there, >= 800 over most of the width - accepted."
+   "color": "#D8CBB6",
+   "note": "2026-12-08: Sklum Evani (850 x 940) replaces the Luca as in all options (merge of evani-shed); centre shifted 65 mm towards its front (5240, 9642) so the back stays across the corner. Owner 2026-12-08: moved from the east lining (5451, 10023, rot 270) to the south (street) end, rotated 45 degrees (rot 225) so it looks diagonally north-west to the garden (+y) and the garden doors. Back set across the south-east corner, leaving a triangle for the floor lamp behind it (back corners ~90 mm off the east lining x 6090 and the south lining y 8792); rotated footprint x ~4580-5990, y ~8890-10300. The main leg is only 890 wide, so a 920 x 1070 chair at 45 degrees (1407 diagonal) projects ~620 past the house-wall line x 5200 into the open kitchen floor (nothing there: island ends at x 2450). Walkway from the kitchen side: along its front (450 legroom, north-west) and past its north corner to the cabinets. Its north corner (x ~5240, y ~10300) enters the north cabinets' 900 front zone (y 10012-10912) at the zone's west edge; 610 left to the cabinet fronts there, >= 800 over most of the width - accepted."
   },
   {
    "id": "P_floor_lamp",

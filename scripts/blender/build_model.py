@@ -1237,6 +1237,13 @@ def build_item(it: dict, coll) -> None:
         styled_furniture.build_luca(
             styled_furniture.StyledItemFrame(it, coll), styled_furniture.chenille_material(it.get("color")), dark
         )
+    elif t == "armchair_evani":  # Sklum Evani: chrome tube sled frame + beige chenille cushions, as styled mode
+        styled_furniture.build_evani(
+            styled_furniture.StyledItemFrame(it, coll),
+            styled_furniture.chenille_material(it.get("color") or styled_furniture.EVANI_COLOUR),
+            styled_furniture.chrome_material(),
+            styled_furniture.canvas_material(),
+        )
     elif t == "dining_table_organic":  # pebble top from the footprint, two pedestals, 3 + 3 + 2 chairs
         top = prism(f"{it['id']}_top", it["polygon"], h - 0.04, h, f.coll, wood)
         top["item_id"] = it["id"]
