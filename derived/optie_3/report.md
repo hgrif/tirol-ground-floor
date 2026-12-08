@@ -1,6 +1,6 @@
 # check-variant optie_3: OK
 
-**0 errors, 13 warnings, 21 info**
+**0 errors, 11 warnings, 21 info**
 
 ## Geometry validity
 
@@ -13,11 +13,6 @@
 - **warning**: C_strip_e (kitchen_run_tall) top at 2350 mm is built to the 2350 mm ceiling of R_dining (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `C_strip_e, R_dining`
 - **info**: K_counter (kitchen_counter_through_wall) is built around W_rear_orig on purpose (0.262 m2 of wall inside it) `K_counter, W_rear_orig`
 - **info**: K_slats (slat_screen) is built around W_rear_orig on purpose (0.000 m2 of wall inside it) `K_slats, W_rear_orig`
-
-## Clearance zones
-
-- **warning**: S_shed_cab_rear (kitchen_run_tall): front clearance (900 mm) 20% blocked by P_chair `S_shed_cab_rear, P_chair`
-- **warning**: K_counter (kitchen_counter_through_wall): front clearance (1200 mm) 5% blocked by P_chair `K_counter, P_chair`
 
 ## Walkway widths
 
