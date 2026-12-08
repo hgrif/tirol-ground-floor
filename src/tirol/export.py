@@ -1,4 +1,4 @@
-"""Export plan.json to derived formats: geometry.json (for Blender, stdlib-readable) and DXF (CAD / Sweet Home 3D)."""
+"""Export plan.json to derived formats: geometry.json (for Blender, stdlib-readable) and DXF (CAD)."""
 
 from __future__ import annotations
 

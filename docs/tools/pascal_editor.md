@@ -2,7 +2,7 @@
 
 [Pascal](https://github.com/pascalorg/editor) (MIT) is a browser-based 3D building editor with **parametric kitchen
 cabinets** (runs of modules with sink / hob / oven / fridge compartments, adjustable heights) and a furniture
-catalogue. We use it, like [Sweet Home 3D](sweet_home_3d.md), as a **hand-editing front-end**: export a plan, then
+catalogue. We use it as a **hand-editing front-end**: export a plan, then
 interactively raise kitchen cabinets to the ceiling, move the oven to another module, move the couch. `--pull` reads
 the edits back as `tirol op` commands, `--pull --apply` writes them into the variant (see the end of this page).
 
@@ -127,7 +127,7 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 
 - walls: our wall is a *face* path + thickness grown `left`/`right`. Each path segment becomes one centred Pascal
   wall (no `justification`) on the wall's **centreline** (the face shifted half the thickness to the grow side, mitred at
-  bends, as in the Sweet Home 3D export), so the faces still land where plan.json has them. Pascal joins walls by
+  bends), so the faces still land where plan.json has them. Pascal joins walls by
   these lines (ends within 8 cm, or an end on another wall's line), while ours meet face to face; so every free end
   that touches another wall (or crosses it, or meets it diagonally at an L corner) is moved along its own line to
   that wall's centreline (`wall_lines`). L corners then share one point and tees end on the through wall's line.

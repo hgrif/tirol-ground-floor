@@ -41,7 +41,6 @@ All flags: [tools/blender.md](tools/blender.md).
 | Styled render | `… scripts/blender/run.py --variant <name> --style tirol_main` | [style_workflow.md](style_workflow.md) |
 | AI mood picture (**paid**, dry run unless `--yes`) | `uv run tirol mood <name>` | [style_workflow.md](style_workflow.md) |
 | CAD drawings (LibreCAD/FreeCAD) | `uv run tirol cad --variant <name>` | [tools/cad.md](tools/cad.md) |
-| Open in Sweet Home 3D | `uv run tirol sh3d <name>` | [tools/sweet_home_3d.md](tools/sweet_home_3d.md) |
 | Open in Pascal Editor | `uv run tirol pascal <name> --open` | [tools/pascal_editor.md](tools/pascal_editor.md) |
 | Pull Pascal edits back as `tirol op` commands, paint included (dry run; `--apply` writes) | `uv run tirol pascal <name> --pull [--apply]` | [tools/pascal_editor.md](tools/pascal_editor.md#import-back---pull---apply-done-2026-12-07) |
 | Pictures from the local Pascal editor at the Blender cameras (~2 s a view; `--open` pushes first) | `uv run --group shots tirol pascal <name> --shots [--only a,b]` | [tools/pascal_editor.md](tools/pascal_editor.md#pictures---shots) |
