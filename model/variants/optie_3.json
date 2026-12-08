@@ -1,10 +1,10 @@
 {
  "$schema": "variant.schema.json",
  "name": "optie_3",
- "title": "Owner sketch option III — through-wall counter, insulated shed as sitting nook, storage as second entrance, low chaise sofa set back ~1 m with ottoman",
+ "title": "Owner sketch option III — through-wall counter, insulated shed as sitting nook, storage as second entrance, low chaise sofa towards the window (as optie_2) with ottoman",
  "status": "owner_sketch",
  "source_sketch": "data/schetsen/optie_3.heic",
- "description": "Counter through the 1985 rear wall, storage as a second entrance (mudroom), extended hall, shed as sitting nook, sofa set back with ottoman. History and assumptions: docs/variant_history/optie_3.md.",
+ "description": "Counter through the 1985 rear wall, storage as a second entrance (mudroom), extended hall, shed as sitting nook, sofa towards the window (as optie_2) with ottoman. History and assumptions: docs/variant_history/optie_3.md.",
  "parts": {
   "shed_structure": "two_pillars",
   "shed": "chair_and_fridge_cabinet",
