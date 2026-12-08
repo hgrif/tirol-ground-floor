@@ -59,7 +59,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 const $ = (s) => document.querySelector(s);
 const canvas = $("#c"), statusEl = $("#status"), msgEl = $("#msg"), barEl = $("#bar i"), errEl = $("#err");
@@ -103,7 +102,10 @@ new ResizeObserver(resize).observe(canvas);
 resize();
 
 // ---- model loading -----------------------------------------------------------------------
-const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+// Textures load through <img> (TextureLoader), not fetch(blob:) (ImageBitmapLoader): the artifact host's CSP allows
+// blob: images but not blob: connections. Geometry is quantized (KHR_mesh_quantization), so no WebAssembly decoder.
+const loader = new GLTFLoader();
+loader.register((parser) => { parser.textureLoader = new THREE.TextureLoader(parser.options.manager); return { name: "tirol_img_textures" }; });
 const cache = new Map();   // name -> THREE.Group
 let plans = [], current = null, model = null, box = null, token = 0;
 
@@ -125,6 +127,35 @@ async function fetchBytes(url, onProgress) {
 }
 const mb = (n) => (n / 1048576).toFixed(1) + " MB";
 
+// The artifact host's CSP blocks fetch() of data: URIs, so GLTFLoader cannot load an embedded buffer itself.
+// Turn glTF JSON with a base64 buffer back into an in-memory GLB (JSON chunk + BIN chunk) before parsing.
+function toGlb(buf) {
+  const u8 = new Uint8Array(buf);
+  if (u8[0] === 0x67 && u8[1] === 0x6c && u8[2] === 0x54 && u8[3] === 0x46) return buf;   // "glTF": already GLB
+  const doc = JSON.parse(new TextDecoder().decode(u8));
+  const b0 = doc.buffers && doc.buffers[0];
+  let bin = new Uint8Array(0);
+  if (b0 && typeof b0.uri === "string" && b0.uri.startsWith("data:")) {
+    const raw = atob(b0.uri.slice(b0.uri.indexOf(",") + 1));
+    bin = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bin[i] = raw.charCodeAt(i);
+    delete b0.uri;
+  }
+  const pad4 = (n) => (n + 3) & ~3;
+  let json = new TextEncoder().encode(JSON.stringify(doc));
+  const jl = pad4(json.length), bl = pad4(bin.length);
+  const total = 12 + 8 + jl + (bin.length ? 8 + bl : 0);
+  const out = new Uint8Array(total), dv = new DataView(out.buffer);
+  dv.setUint32(0, 0x46546c67, true); dv.setUint32(4, 2, true); dv.setUint32(8, total, true);
+  dv.setUint32(12, jl, true); dv.setUint32(16, 0x4e4f534a, true);
+  out.fill(0x20, 20, 20 + jl); out.set(json, 20);
+  if (bin.length) {
+    const o = 20 + jl;
+    dv.setUint32(o, bl, true); dv.setUint32(o + 4, 0x004e4942, true); out.set(bin, o + 8);
+  }
+  return out.buffer;
+}
+
 async function load(plan, quiet) {
   if (cache.has(plan.name)) return cache.get(plan.name);
   const buf = await fetchBytes(plan.file, (got, total) => {
@@ -134,7 +165,7 @@ async function load(plan, quiet) {
     msgEl.textContent = "Loading " + plan.label + " – " + mb(got) + " of " + mb(t);
   });
   if (!quiet) msgEl.textContent = "Preparing model";
-  const gltf = await loader.parseAsync(buf, "");
+  const gltf = await loader.parseAsync(toGlb(buf), "");
   gltf.scene.traverse((o) => {
     if (o.isMesh) {
       const ms = Array.isArray(o.material) ? o.material : [o.material];
