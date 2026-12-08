@@ -1,37 +1,20 @@
 {
  "$schema": "../part.schema.json",
- "description": "As sofa_play_zone with the sofa set back ~1 m, round rug + ottoman, and a desk by the party wall.",
+ "description": "Fat Joe chaise sofa near the front window seat (600 passage), round rug + ottoman, wall TV on the hall wall, window seat cabinets, kids' play mat behind the sofa; no desk.",
  "items": [
   {
    "id": "L_tv",
    "type": "tv_wall",
-   "x": 3000.0,
-   "y": 3000,
+   "x": 3000,
+   "y": 2410,
    "rotation": 270,
    "note": "Owner 2026-12-04: no TV cabinet, TV hung on the hall wall (flat bracket, screen centre ~1.17 m); floor under it free. Was a 1800 x 420 media unit."
   },
   {
-   "id": "S_desk",
-   "type": "desk_160x80",
-   "x": 4790.0,
-   "y": 6090.0,
-   "rotation": 270,
-   "w": 1600.0,
-   "note": "Desk 160 x 80 (common size; the sketch draws it about twice as long as deep, larger than the old 140 x 70) against the party wall between the stair end and the glass wall."
-  },
-  {
-   "id": "S_chair",
-   "type": "dining_chair",
-   "x": 4130.0,
-   "y": 6090.0,
-   "rotation": 90,
-   "note": "Desk chair as a real chair item (owner: a chair, not a box)."
-  },
-  {
    "id": "H_child",
    "type": "person_child",
-   "x": 3300,
-   "y": 4600,
+   "x": 1290,
+   "y": 5000,
    "rotation": 90,
    "note": "Scale figure (for a sense of scale only; ignored by the checks). Child in the living room"
   },
@@ -50,19 +33,19 @@
    "id": "L_play",
    "type": "rug",
    "label": "Kids' play zone (play mat)",
-   "x": 1290.0,
-   "y": 1105.0,
+   "x": 1290,
+   "y": 4985,
    "rotation": 0,
    "w": 2540,
    "d": 1150,
    "color": "#C9D6C2",
-   "note": "Owner 2026-12-04: play area for the kids in front of the low sit-on cabinet: soft play mat 2540 x 1300 (x 20-2560, y 520-1820), between the cabinet front and the round rug / chaise (chaise from y 2300). 2026-12-08 (owner: couch closer to the window, as optie_2): mat trimmed to 1150 deep (y 530-1680) to stay clear of the chaise, now from y 1700."
+   "note": "Owner 2026-12-08: the sofa now covers the old play-zone spot in front of the window seat, so the play mat moves behind the sofa's garden end (y 4410-5560, same 2540 x 1150), clear of the new storage door O_storage_living (y 5800-6730). Owner 2026-12-04: play area for the kids in front of the low sit-on cabinet: soft play mat 2540 x 1300 (x 20-2560, y 520-1820), between the cabinet front and the round rug / chaise (chaise from y 2300). 2026-12-08 (owner: couch closer to the window, as optie_2): mat trimmed to 1150 deep (y 530-1680) to stay clear of the chaise, now from y 1700."
   },
   {
    "id": "H_living",
    "type": "person_standing",
    "x": 2400,
-   "y": 4600,
+   "y": 6200,
    "rotation": 0,
    "note": "Scale figure (ignored by the checks)."
   },
@@ -70,16 +53,16 @@
    "id": "L_sofa",
    "type": "sofa_fat_joe",
    "x": 860,
-   "y": 3300,
+   "y": 2710,
    "rotation": 180,
    "color": "#8A5A1C",
-   "note": "Owner 2026-12-08: moved 600 towards the window, same position as optie_2: backed run x 10..1010, y 1700..4900; chaise x 10..1710, y 1700..2700, 1.19 m free floor to the window bench. Rug, ottoman, wall art and hanging plant moved with it. Previous: Owner 2026-12-06 (product pick): Loods 5 'Fat Joe' corner sofa, chaise left (library sofa_fat_joe, 3200 x 1700 x 670, ochre/brown tufted velvet, photo data/inspiratie/couch.jpg). Rotation 180: backed run (3200) against W_left, x 10..1010, y 2300..5500, facing the TV wall; the chaise (1700 x 1000, no back rest) at the street end, x 10..1710, y 2300..3300, so the street-side start (y 2300) and the 1.8 m to the window bench are kept. The run now reaches y 5500 (was 4900); the 1700 projection moved from the garden end to the street end, so the walk past the garden end is free from x 1010. Replaces the sofa_chaise_l. Previous: Owner 2026-12-04: shifted ~1.0 m towards the garden (garden-end back y 3900 -> 4900) and shortened to a chaise (open end towards the window, y 2300): 1.84 m free floor to the window bench. Low relaxed back (~700), fabric close to the wall colour. 2026-12-04 owner ('the L side should be not so long, you can't really walk past it'): return shortened 1900 -> 1700 (corner + one seat), so the walk past its free end is ~1.3 m."
+   "note": "Owner 2026-12-08 ('move the couch to the front window'): moved a further 590 mm towards the street, y 1700-4900 -> 1110-4310, leaving the 600 mm front clearance of the window seat L_bench (front y 510) as the passage; rug, ottoman, TV and both art frames moved with it (-590). Owner 2026-12-08: moved 600 towards the window, same position as optie_2: backed run x 10..1010, y 1700..4900; chaise x 10..1710, y 1700..2700, 1.19 m free floor to the window bench. Rug, ottoman, wall art and hanging plant moved with it. Previous: Owner 2026-12-06 (product pick): Loods 5 'Fat Joe' corner sofa, chaise left (library sofa_fat_joe, 3200 x 1700 x 670, ochre/brown tufted velvet, photo data/inspiratie/couch.jpg). Rotation 180: backed run (3200) against W_left, x 10..1010, y 2300..5500, facing the TV wall; the chaise (1700 x 1000, no back rest) at the street end, x 10..1710, y 2300..3300, so the street-side start (y 2300) and the 1.8 m to the window bench are kept. The run now reaches y 5500 (was 4900); the 1700 projection moved from the garden end to the street end, so the walk past the garden end is free from x 1010. Replaces the sofa_chaise_l. Previous: Owner 2026-12-04: shifted ~1.0 m towards the garden (garden-end back y 3900 -> 4900) and shortened to a chaise (open end towards the window, y 2300): 1.84 m free floor to the window bench. Low relaxed back (~700), fabric close to the wall colour. 2026-12-04 owner ('the L side should be not so long, you can't really walk past it'): return shortened 1900 -> 1700 (corner + one seat), so the walk past its free end is ~1.3 m."
   },
   {
    "id": "L_rug",
    "type": "rug_round",
    "x": 1500,
-   "y": 3100,
+   "y": 2510,
    "rotation": 0,
    "w": 2000,
    "d": 2000,
@@ -89,7 +72,7 @@
    "id": "L_ottoman",
    "type": "ottoman",
    "x": 1750,
-   "y": 3350,
+   "y": 2760,
    "rotation": 0,
    "w": 700,
    "d": 700,
@@ -100,7 +83,7 @@
    "id": "L_art_1",
    "type": "wall_art",
    "x": 20,
-   "y": 3500,
+   "y": 2910,
    "rotation": 90,
    "w": 1200,
    "h": 800,
@@ -110,7 +93,7 @@
    "id": "L_art_2",
    "type": "wall_art",
    "x": 20,
-   "y": 2300,
+   "y": 1710,
    "rotation": 90,
    "w": 500,
    "h": 650,
@@ -121,7 +104,7 @@
    "id": "L_plant",
    "type": "plant_hanging",
    "x": 250,
-   "y": 1430,
+   "y": 840,
    "rotation": 90,
    "note": "Owner 2026-12-04: hanging plant from the end wall (bracket at ~2.15 m, pot ~250 off the wall) at the window end of the chaise, instead of the tall cabinet: vertical accent that breaks the low sofa / bench line. Bracket needs a plug fixing in the end wall."
   }
