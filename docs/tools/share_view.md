@@ -1,5 +1,7 @@
 # Share view (read-only 3D viewer, claude.ai artifact)
 
+Published (private to the owner, share it from claude.ai): <https://claude.ai/artifact/FYYaQnCS8GEmXN89xSNGCY> (slug `75c77520-d74c-4d16-abb3-5a8bd6695d71`).
+
 A calm, read-only 3D page for a builder or partner: tabs for Current and Option 1–3, orbit / pan / zoom, preset views
 (plan view from above, bird's-eye, reset), load progress, light and dark theme, phone-friendly. Routes on the URL hash
 (`#current`, `#optie-1`, `#optie-2`, `#optie-3`). optie_4 is paused and not included.
