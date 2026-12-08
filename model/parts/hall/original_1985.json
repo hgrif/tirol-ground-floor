@@ -1,0 +1,36 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Hall as on the 1985 type B ground-floor drawing (p.16): cross partition at the front-zone depth 326.5 cm (y 3265-3335) closing the entree, with the hall -> living door in that partition at the stair side (leaf swinging into the living room, hinged at the stair end); stair foot in the hall (open), W_stair enclosure (w.k.) only from the partition up. W_entree / W_stair keep their ids (variants paint W_entree); the walls are moved, not replaced.",
+ "walls_modify": [
+  {
+   "id": "W_entree",
+   "name": "Hall wall 1985: kitchen-side wall along the hall + cross partition at depth 326.5 (y 3265-3335), p.16 (gypsum 7 cm)",
+   "path": [[3030, 1150], [3030, 3335], [4200, 3335]]
+  },
+  {
+   "id": "W_stair",
+   "name": "Stair-side wall and w.k. enclosure from the cross partition (y 3335) up, p.16",
+   "path": [[4200, 3335], [4200, 5160], [5200, 5160]]
+  }
+ ],
+ "openings_remove": ["O_living_hall"],
+ "openings_add": [
+  {
+   "id": "O_living_hall_1985",
+   "wall": "W_entree",
+   "kind": "door",
+   "x_range": [3140, 3920],
+   "height": 2100,
+   "sill": 0,
+   "swing": {"into": "left", "hinge": "end"},
+   "note": "1985 p.16 (confidence original_drawing, position scaled from the page photo, +-10 cm, not dimensioned): door in the cross partition between the kitchen-side wall corner and the stair wall, about 78 cm leaf, hinged at the stair end, opening into the living room; light switch on the living side at its left end."
+  }
+ ],
+ "rooms_modify": [
+  {
+   "id": "R_hall",
+   "name_en": "Hall (1985: cross partition at y 3265)",
+   "polygon": [[3983, 0], [5200, 0], [5200, 2825], [4280, 2825], [4280, 3265], [3100, 3265], [3100, 1435], [3983, 1435]]
+  }
+ ]
+}
