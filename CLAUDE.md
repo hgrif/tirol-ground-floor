@@ -98,6 +98,7 @@ Sketch → variant workflow: `docs/design_workflow.md` (read intent from sketche
   whose inputs changed (unchanged inputs are skipped anyway). **Every other render asks first**: eye-level cameras, angles,
   full refreshes, other variants, CAD, styled and AI mood renders.
 - Render limits: Blender defaults to `960×640`; do not run CAD (`tirol cad`/LibreCAD/FreeCAD) unless asked (confirm first even on a full rerun); do not run stylized Layer-1 (`--style`) or Layer-2 AI mood renders unless asked (if `tirol style-status` shows > 24 h old, still confirm with the user first).
+  **Renders after a change = `--style tirol_main`** (owner 2026-12-08), not neutral: `scripts/blender/run.py --variant <v> --style tirol_main --only <cams> --angles 0`; other styles still only when asked. The share view uses the tirol_main GLBs (`--style tirol_main --glb --no-render`, `docs/tools/share_view.md`).
 - **Renders are shared and queued** (Claude, Antigravity and every worktree): `scripts/blender/run.py` waits for a
   machine-wide render slot (`TIROL_RENDER_SLOTS`, default 1) and skips a job whose inputs match the
   `render_inputs.json` stamp in its views folder (`--force` renders anyway). So:
