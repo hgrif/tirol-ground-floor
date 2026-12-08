@@ -1029,6 +1029,7 @@ ITEM_MAP = {
     "floor_lamp": "floor-lamp", "plant": "indoor-plant", "plant_floor": "indoor-plant",
     "plant_hanging": "indoor-plant",  # shrunk and lifted by add_hanging_plant
     "desk": "office-table", "desk_160x80": "office-table", "desk_chair": "office-chair",
+    "kids_chair": "dining-chair",  # scaled down to the 350 x 350 x 550 footprint
     "bed_double": "double-bed",
     "toilet_wall_hung": "toilet", "toilet_bowl_wall_hung": "toilet", "toilet_floor": "toilet",
     "washbasin": "bathroom-sink", "washbasin_double": "bathroom-sink", "hand_basin": "bathroom-sink",

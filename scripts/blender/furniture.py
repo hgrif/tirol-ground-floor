@@ -852,7 +852,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         key = f"item_color_{it['color'].lstrip('#').lower()}_{spec['pattern']}"
         accent_mat = bpy.data.materials.get(key) or build_pbr_material(key, spec)
 
-    if t == "kitchen_counter_through_wall":
+    if t == "kitchen_counter_through_wall" and not it.get("back_cabinets"):
         plinth, top = 0.10, 0.04
         front_mat = accent_mat or mats["kitchen_island_fronts"]
         # Working side on local -y (600 mm garden side), wall band in middle, 400 mm stool overhang on local +y
@@ -881,7 +881,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         f.box(0, 0, h - top, w + 0.01, d + 0.01, top, top_mat, bevel=0.008)
         _add_kitchen_features(f, mats, h)
 
-    elif t == "kitchen_island" and it.get("back_cabinets"):
+    elif t in ("kitchen_island", "kitchen_counter_through_wall") and it.get("back_cabinets"):
         # Cupboards on both long sides: front (cook-side, local -y) row full length, back rows per stretch
         plinth, top = 0.10, 0.04
         front_mat = accent_mat or mats["kitchen_island_fronts"]

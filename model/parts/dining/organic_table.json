@@ -5,29 +5,29 @@
   {
    "id": "D_table",
    "type": "dining_table_organic",
-   "x": -2230.0,
-   "y": 12400.0,
+   "x": -1930,
+   "y": 12100,
    "rotation": 99.43,
-   "note": "Owner 2026-12-06 (product pick): Organic (pebble-shaped) dining table for 8 (library dining_table_organic, 2400 x 1100: 3 per long side + 1 at each end), long axis parallel to the slanted wall X_slant (rotation 99.43). Previous: Oval 6-seat table on the sketch, long side parallel to the slanted wall X_slant (rotation 99.43 = wall direction; owner 2026-12-03), in the rear-left bay; library rectangle 1800x900 with chair zones.",
+   "note": "Owner 2026-12-08: moved 300 east (+x) and 300 south (-y), (-2230, 12400) -> (-1930, 12100), rotation kept; chair zones still clear of X_slant, X_rear_kitchen and the glazing (tirol fit: no wall within 300). Previous: Owner 2026-12-06 (product pick): Organic (pebble-shaped) dining table for 8 (library dining_table_organic, 2400 x 1100: 3 per long side + 1 at each end), long axis parallel to the slanted wall X_slant (rotation 99.43). Previous: Oval 6-seat table on the sketch, long side parallel to the slanted wall X_slant (rotation 99.43 = wall direction; owner 2026-12-03), in the rear-left bay; library rectangle 1800x900 with chair zones.",
    "w": 2400
   },
   {
    "id": "V_pendant_dining",
    "type": "pendant_light",
-   "x": -2230.0,
-   "y": 12400.0,
+   "x": -1930,
+   "y": 12100,
    "rotation": 90,
    "w": 550,
    "style_tag": "accent_primary",
-   "note": "Sculptural pendant suspended above the dining table."
+   "note": "Owner 2026-12-08: moved with the table to (-1930, 12100), centred over it. Previous: Sculptural pendant suspended above the dining table."
   },
   {
    "id": "H_dining",
    "type": "person_standing",
-   "x": -950,
-   "y": 12000,
+   "x": -650,
+   "y": 11700,
    "rotation": 270,
-   "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing beside the dining table"
+   "note": "Owner 2026-12-08: moved with the table (+300, -300). Previous: Scale figure (for a sense of scale only; ignored by the checks). Standing beside the dining table"
   }
  ]
 }
