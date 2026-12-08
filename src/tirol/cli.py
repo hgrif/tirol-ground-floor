@@ -26,6 +26,8 @@ Parts (mix):   parts [<slot>]                slots, parts and which variants use
                compare-slot <slot> --on <variant>   every part of a slot side by side (derived/_compare/)
 Edit ops:      op <command> <variant> ...    edit a variant / its parts and re-run the checks (`tirol op help`)
                fit <op command ...>          fits / does not fit / insufficient evidence for an op, without writing
+Share view:    share-view-status             is the published 3D viewer behind the Blender models? (exit 1 if so)
+               share-view-status --mark-published <version>   record a publish (from site_share/source.json)
 CAD & All:     cad [options]                 LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM (.FCStd/.step/.ifc/SVG) in parallel
                render-all [options]          Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
 CI:            check-derived                 verify derived/ geometry, reports, and variant schema are in sync
@@ -229,6 +231,10 @@ def main() -> None:
             print("WARNING missing GLB assets (will fall back to procedural meshes):")
             for m in missing_assets:
                 print(f"  - {m}")
+    elif cmd == "share-view-status":
+        from tirol.share_view.status import main as share_view_status
+
+        sys.exit(share_view_status(args[1:]))
     elif cmd == "style-status":
         from tirol.style.mood import styled_render_status
 
