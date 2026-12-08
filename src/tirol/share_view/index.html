@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ground floor design options - 3D viewer</title>
+<meta name="claude:search" content="A read-only 3D viewer for the design options of a house ground floor. Switch between the current situation and three layout options, then orbit, pan and zoom around each model. Preset views show the plan from above or a bird's-eye angle.">
+<style>
+  :root { --bg:#f3f1ec; --fg:#25231f; --muted:#6d6a63; --panel:#fbfaf7; --line:#d9d5cb; --accent:#2f6f5e; color-scheme: light; }
+  :root[data-theme="dark"] { --bg:#1d1e1f; --fg:#e8e6e1; --muted:#9a978f; --panel:#262728; --line:#3a3b3c; --accent:#6fbfa8; color-scheme: dark; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#1d1e1f; --fg:#e8e6e1; --muted:#9a978f; --panel:#262728; --line:#3a3b3c; --accent:#6fbfa8; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display:flex; flex-direction:column; height:100dvh; }
+  header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; padding:10px 14px; background:var(--panel); border-bottom:1px solid var(--line); }
+  h1 { font-size:15px; font-weight:600; margin:0; letter-spacing:.01em; }
+  .tabs, .views { display:flex; flex-wrap:wrap; gap:6px; }
+  button { font:inherit; color:var(--fg); background:transparent; border:1px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer; min-height:34px; }
+  button:hover { border-color:var(--accent); }
+  button[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  :root[data-theme="dark"] button[aria-selected="true"] { color:#10201b; }
+  .views { margin-left:auto; }
+  main { position:relative; flex:1; min-height:0; }
+  canvas { display:block; width:100%; height:100%; touch-action:none; outline:none; }
+  #info { position:absolute; left:12px; bottom:10px; right:12px; pointer-events:none; display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:12px; }
+  #title { max-width:60ch; }
+  #status { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:var(--bg); transition:opacity .25s; }
+  #status.done { opacity:0; pointer-events:none; }
+  #bar { width:min(260px,60vw); height:4px; background:var(--line); border-radius:2px; overflow:hidden; }
+  #bar i { display:block; height:100%; width:0; background:var(--accent); transition:width .1s; }
+  #err { color:#b3392b; max-width:44ch; text-align:center; }
+  @media (max-width:560px) { .views { margin-left:0; } #hint { display:none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>Ground floor design options</h1>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="views" id="views">
+    <button data-view="top">Plan view</button>
+    <button data-view="bird">Bird's-eye</button>
+    <button data-view="reset">Reset</button>
+  </div>
+</header>
+<main>
+  <canvas id="c" tabindex="0" aria-label="3D model viewer"></canvas>
+  <div id="info"><span id="title"></span><span id="hint">Drag: orbit &middot; right-drag / two fingers: pan &middot; wheel / pinch: zoom</span></div>
+  <div id="status"><div id="msg">Loading model</div><div id="bar"><i></i></div><div id="err"></div></div>
+</main>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+
+const $ = (s) => document.querySelector(s);
+const canvas = $("#c"), statusEl = $("#status"), msgEl = $("#msg"), barEl = $("#bar i"), errEl = $("#err");
+
+// ---- scene -------------------------------------------------------------------------------
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 500);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.screenSpacePanning = true;
+controls.maxPolarAngle = Math.PI / 2 - 0.02; // stay above the floor
+
+// Soft, shadow-free lighting that reads without an HDRI.
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.5));
+const sun = new THREE.DirectionalLight(0xfff4e5, 1.6); sun.position.set(-4, 9, 6); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.7); fill.position.set(6, 5, -5); scene.add(fill);
+
+function isDark() {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function applyTheme() {
+  scene.background = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || (isDark() ? "#1d1e1f" : "#f3f1ec"));
+}
+applyTheme();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+function resize() {
+  const r = canvas.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / Math.max(1, r.height);
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(canvas);
+resize();
+
+// ---- model loading -----------------------------------------------------------------------
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const cache = new Map();   // name -> THREE.Group
+let plans = [], current = null, model = null, box = null, token = 0;
+
+async function fetchBytes(url, onProgress) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(url + ": HTTP " + res.status);
+  const total = +res.headers.get("content-length") || 0;
+  if (!res.body) return res.arrayBuffer();
+  const reader = res.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value); got += value.length; onProgress(got, total);
+  }
+  const out = new Uint8Array(got); let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out.buffer;
+}
+const mb = (n) => (n / 1048576).toFixed(1) + " MB";
+
+async function load(plan) {
+  if (cache.has(plan.name)) return cache.get(plan.name);
+  const buf = await fetchBytes(plan.file, (got, total) => {
+    const t = total || plan.bytes;
+    barEl.style.width = Math.min(100, (got / t) * 100) + "%";
+    msgEl.textContent = "Loading " + plan.label + " – " + mb(got) + " of " + mb(t);
+  });
+  msgEl.textContent = "Preparing model";
+  const gltf = await loader.parseAsync(buf, "");
+  gltf.scene.traverse((o) => {
+    if (o.isMesh) {
+      const ms = Array.isArray(o.material) ? o.material : [o.material];
+      ms.forEach((m) => { if (m.map) m.map.anisotropy = 4; m.envMapIntensity = 0; });
+    }
+  });
+  cache.set(plan.name, gltf.scene);
+  return gltf.scene;
+}
+
+// ---- cameras -----------------------------------------------------------------------------
+function frame(kind, instant) {
+  if (!box) return;
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const radius = Math.max(s.x, s.z, s.y) * 0.5;
+  const fov = THREE.MathUtils.degToRad(camera.fov);
+  const dist = (radius / Math.sin(Math.min(fov, fov * camera.aspect) / 2)) * 0.85;
+  const dir = kind === "top" ? new THREE.Vector3(0, 1, 0.001)
+    : new THREE.Vector3(-0.55, 0.8, 0.9);        // bird's-eye / reset: from the front-left, above
+  const to = c.clone().add(dir.normalize().multiplyScalar(dist * (kind === "top" ? 0.9 : 0.95)));
+  if (instant) { camera.position.copy(to); controls.target.copy(c); controls.update(); return; }
+  anim = { t0: performance.now(), from: camera.position.clone(), fromT: controls.target.clone(), to, toT: c };
+}
+let anim = null;
+function tick(now) {
+  if (anim) {
+    const k = Math.min(1, (now - anim.t0) / 600), e = k * k * (3 - 2 * k);
+    camera.position.lerpVectors(anim.from, anim.to, e);
+    controls.target.lerpVectors(anim.fromT, anim.toT, e);
+    if (k >= 1) anim = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+controls.addEventListener("start", () => { anim = null; });
+
+// ---- plan selection ----------------------------------------------------------------------
+async function select(name, instant) {
+  const plan = plans.find((p) => p.name === name) || plans[0];
+  const my = ++token;
+  current = plan;
+  document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.name === plan.name));
+  $("#title").textContent = plan.title || "";
+  if (!cache.has(plan.name)) { statusEl.classList.remove("done"); barEl.style.width = "0"; errEl.textContent = ""; }
+  try {
+    const g = await load(plan);
+    if (my !== token) return;
+    if (model) scene.remove(model);
+    model = g; scene.add(g);
+    box = new THREE.Box3().setFromObject(g);
+    controls.maxDistance = box.getSize(new THREE.Vector3()).length() * 4;
+    frame("bird", true);
+    statusEl.classList.add("done");
+  } catch (e) {
+    if (my !== token) return;
+    msgEl.textContent = "Could not load this model";
+    errEl.textContent = String(e.message || e);
+  }
+}
+const slug = (n) => n.replace("_", "-");
+function fromHash() {
+  const h = decodeURIComponent(location.hash.slice(1)).replace("-", "_");
+  return plans.find((p) => p.name === h)?.name || plans[0].name;
+}
+addEventListener("hashchange", () => select(fromHash()));
+
+$("#views").addEventListener("click", (e) => {
+  const v = e.target.closest("button")?.dataset.view;
+  if (v) frame(v === "reset" ? "bird" : v);
+});
+
+try {
+  plans = (await (await fetch("plans.json")).json()).plans;
+  const tabs = $("#tabs");
+  for (const p of plans) {
+    const b = document.createElement("button");
+    b.role = "tab"; b.textContent = p.label; b.dataset.name = p.name; b.title = p.title || "";
+    b.onclick = () => { location.hash = slug(p.name); };
+    tabs.append(b);
+  }
+  requestAnimationFrame(tick);
+  await select(fromHash(), true);
+} catch (e) {
+  msgEl.textContent = "Could not load the model list";
+  errEl.textContent = String(e.message || e);
+}
+// Preload the other plans quietly once the first one is on screen.
+setTimeout(() => plans.filter((p) => p !== current).forEach((p) => load(p).catch(() => {})), 1500);
+</script>
+</body>
+</html>

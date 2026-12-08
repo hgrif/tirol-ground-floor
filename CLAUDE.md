@@ -60,6 +60,7 @@ uv run tirol style-status [<name>]                     # check age (>24h) of sty
 uv run tirol cad [--variant <name> | --all-variants | --all]        # LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM in parallel (opt-in)
 uv run tirol render-all [--variant <name> | --all-variants | --all] # Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
 uv run python scripts/build_sketch_pad.py                           # sketch-pad artifact bundle: draw over any plan (docs/tools/sketch_pad.md)
+uv run python scripts/build_share_view.py                          # site_share/: read-only 3D viewer + compressed GLBs of current/optie_1–3 (docs/tools/share_view.md)
 uv run tirol pascal [<variant> ... | --all] [--open | --pull]      # Pascal Editor scene JSON; --open = push + open in the local editor (docs/tools/pascal_editor.md)
 uv run tirol pascal <variant> --pull [--apply]                    # editor edits -> `tirol op` commands (dry run); --apply runs them
 uv run --group shots tirol pascal <variant> [--open] --shots [--only a,b]   # Playwright pictures from the local editor -> views/pascal/
