@@ -125,14 +125,15 @@ async function fetchBytes(url, onProgress) {
 }
 const mb = (n) => (n / 1048576).toFixed(1) + " MB";
 
-async function load(plan) {
+async function load(plan, quiet) {
   if (cache.has(plan.name)) return cache.get(plan.name);
   const buf = await fetchBytes(plan.file, (got, total) => {
+    if (quiet) return;
     const t = total || plan.bytes;
     barEl.style.width = Math.min(100, (got / t) * 100) + "%";
     msgEl.textContent = "Loading " + plan.label + " – " + mb(got) + " of " + mb(t);
   });
-  msgEl.textContent = "Preparing model";
+  if (!quiet) msgEl.textContent = "Preparing model";
   const gltf = await loader.parseAsync(buf, "");
   gltf.scene.traverse((o) => {
     if (o.isMesh) {
@@ -222,7 +223,7 @@ try {
   errEl.textContent = String(e.message || e);
 }
 // Preload the other plans quietly once the first one is on screen.
-setTimeout(() => plans.filter((p) => p !== current).forEach((p) => load(p).catch(() => {})), 1500);
+setTimeout(() => plans.filter((p) => p !== current).forEach((p) => load(p, true).catch(() => {})), 1500);
 </script>
 </body>
 </html>
