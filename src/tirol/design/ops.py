@@ -600,6 +600,75 @@ def op_paint(ws: Workspace, a) -> None:
     ws.log.append(f"{a.target}: colour {old or '(style default)'} -> {a.color} in {label}")
 
 
+def wall_side_towards(wall: dict, room: dict) -> str:
+    """ "left" / "right": the face of ``wall`` that looks into ``room`` (a probe 100 mm off each face's middle)."""
+    from shapely.geometry import Polygon
+
+    from tirol.plan import wall_face
+
+    poly = Polygon(room["polygon"])
+    best = None
+    for side in ("left", "right"):
+        face = wall_face(wall, side)
+        hits = 0
+        for (x1, y1), (x2, y2) in itertools.pairwise(face):
+            L = math.hypot(x2 - x1, y2 - y1) or 1.0
+            ux, uy = (x2 - x1) / L, (y2 - y1) / L
+            nx, ny = (-uy, ux) if side == "left" else (uy, -ux)
+            hits += poly.contains(ShpPoint((x1 + x2) / 2 + nx * 100, (y1 + y2) / 2 + ny * 100))
+        if hits and (best is None or hits > best[0]):
+            best = (hits, side)
+    if best is None:
+        raise OpError(f"wall {wall['id']} has no face towards room {room['id']}")
+    return best[1]
+
+
+def op_paint_wall(ws: Workspace, a) -> None:
+    """Accent colour on one face of a wall (`walls_paint`); `none` removes it (back to the style's plaster)."""
+    av = apply_variant(ws.compose().variant)
+    wall = next((w for w in av.plan.walls if w["id"] == a.wall), None)
+    if wall is None:
+        raise OpError(f"no wall {a.wall!r} in {ws.variant}")
+    if bool(a.side) == bool(a.room):
+        raise OpError("give --side left|right or --room <room id>")
+    side = a.side
+    if a.room:
+        room = next((r for r in av.plan.rooms if r["id"] == a.room), None)
+        if room is None:
+            raise OpError(f"no room {a.room!r} in {ws.variant}")
+        side = wall_side_towards(wall, room)
+    colour = None if a.color.lower() == "none" else a.color.upper()
+    if colour is not None and not (
+        len(colour) == 7 and colour[0] == "#" and all(c in "0123456789ABCDEF" for c in colour[1:])
+    ):
+        raise OpError(f"colour {a.color!r}: give #rrggbb or none")
+    labels = list(ws.parts) + ([TWEAKS] if ws.is_recipe else [ws.recipe["name"]])
+    for label in labels:
+        doc = ws.recipe.get("tweaks") or {} if label == TWEAKS else ws.doc(label)
+        entries = doc.get("walls_paint", [])
+        for e in entries:
+            if e["wall"] == a.wall and e["side"] == side:
+                old = e["color"]
+                if colour is None:
+                    entries.remove(e)
+                    if not entries:
+                        del doc["walls_paint"]
+                else:
+                    e["color"] = colour
+                ws.touch(label)
+                ws.log.append(f"{a.wall} {side} face: {old} -> {colour or '(style plaster)'} in {label}")
+                return
+    if colour is None:
+        raise OpError(f"{a.wall} {side} face has no accent colour in {ws.variant}")
+    owner = None if a.part else ws.owner("wall", a.wall)
+    # a wall a part adds goes with that part (so a mix with another part for that slot drops it); base walls: tweaks
+    label = owner if owner in ws.parts and ws.find("wall", a.wall) else ws.default_label(a.part)
+    entry = {"wall": a.wall, "side": side, "color": colour, **({"note": a.note} if a.note else {})}
+    ws.doc(label).setdefault("walls_paint", []).append(entry)
+    ws.touch(label)
+    ws.log.append(f"{a.wall} {side} face: (style plaster) -> {colour} in {label}")
+
+
 def op_fork(ws: Workspace, a) -> None:
     dest = variant_path(a.new)
     if dest.exists():
@@ -651,6 +720,9 @@ def op_show(ws: Workspace, a) -> None:
             if w["id"] in own:
                 path = " ".join(f"{_r(x)},{_r(y)}" for x, y in w["path"])
                 print(f"{w['id']:<24}{path[:45]:<46}{w['thickness']:>5.0f} {w['grow']:<5} {own[w['id']]}")
+        paints = [(wp, comp.owner.get(("wall_paint", wp.id), "")) for wp in v.walls_paint]
+        if paints:
+            print("\naccent faces: " + ", ".join(f"{wp.wall} {wp.side} {wp.color} [{o}]" for wp, o in paints))
     if a.what in ("all", "openings"):
         print(f"\n{'opening':<24}{'wall':<22}{'kind':<13}{'range':<20} part")
         for o in av.plan.openings:
@@ -702,7 +774,7 @@ COMMANDS = {
     "show": op_show, "move-item": op_move_item, "place": op_place, "remove-item": op_remove_item,
     "add-appliance": op_add_appliance, "move-appliance": op_move_appliance, "resize-run": op_resize_run,
     "move-wall": op_move_wall, "add-wall": op_add_wall, "add-opening": op_add_opening,
-    "move-opening": op_move_opening, "paint": op_paint, "fork": op_fork, "fork-part": op_fork_part,
+    "move-opening": op_move_opening, "paint": op_paint, "paint-wall": op_paint_wall, "fork": op_fork, "fork-part": op_fork_part,
 }  # fmt: skip
 
 
@@ -791,6 +863,12 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("target")
     c.add_argument("color")
     c.add_argument("--style")
+    c = cmd("paint-wall", "accent colour on one face of a wall (#rrggbb, or none = back to the style plaster)")
+    c.add_argument("wall")
+    c.add_argument("color")
+    c.add_argument("--side", choices=["left", "right"], help="face left / right of the wall's path direction")
+    c.add_argument("--room", help="the face that looks into this room")
+    c.add_argument("--note")
     c = cmd("fork", "copy the recipe to a new draft variant (same part files)")
     c.add_argument("new")
     c.add_argument("--title")

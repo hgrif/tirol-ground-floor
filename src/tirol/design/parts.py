@@ -36,7 +36,8 @@ TWEAKS = "tweaks"
 ZONE_TOL = 60.0  # mm: walls / rooms may touch a zone edge (wall thickness, rounding)
 
 # (collection, how ids are found in it) -> what kind of node it is
-ADD_KEYS = {"walls_add": "wall", "openings_add": "opening", "rooms_add": "room", "items": "item"}
+ADD_KEYS = {"walls_add": "wall", "openings_add": "opening", "rooms_add": "room", "items": "item",
+            "walls_paint": "wall_paint"}  # fmt: skip
 MOD_KEYS = {"walls_modify": "wall", "openings_modify": "opening", "rooms_modify": "room"}
 REMOVE_KEYS = {"walls_remove": "wall", "openings_remove": "opening", "rooms_remove": "room", "items_remove": "item"}
 
@@ -118,6 +119,7 @@ def _refs(delta: Delta) -> list[tuple[str, str]]:
     """(kind, id) of nodes a delta refers to without creating them."""
     refs = [(kind, i) for _, kind, i in _ids(delta, MOD_KEYS) + _ids(delta, REMOVE_KEYS)]
     refs += [("wall", o.wall) for o in delta.openings_add]
+    refs += [("wall", p.wall) for p in delta.walls_paint]
     refs += [("wall", w) for it in delta.items for w in it.encloses]
     return refs
 

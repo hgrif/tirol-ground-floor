@@ -75,6 +75,17 @@ def wall_solid(wall: dict) -> Polygon:
     return line.buffer(dist, single_sided=True, join_style="mitre", mitre_limit=10)
 
 
+def wall_face(wall: dict, side: str) -> list[list[float]]:
+    """The face polyline (mm) on the ``side`` ("left" / "right" of the path direction) of a wall: the path itself on
+    the side the wall does not grow to, else the path offset by the thickness."""
+    if side == wall["grow"]:
+        line = LineString(wall["path"]).offset_curve(
+            wall["thickness"] if side == "left" else -wall["thickness"], join_style="mitre", mitre_limit=10
+        )
+        return [[round(x, 1), round(y, 1)] for x, y in line.coords]
+    return [[round(x, 1), round(y, 1)] for x, y in wall["path"]]
+
+
 def room_polygon(room: dict) -> Polygon:
     return Polygon(room["polygon"])
 

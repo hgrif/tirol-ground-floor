@@ -76,6 +76,21 @@ class WallModify(_Strict):
     note: str | None = None
 
 
+class WallPaint(_Strict):
+    """An accent colour on one face of a wall (all its segments): ``side`` = the face on the left / right of the
+    wall's path direction (as ``grow``). Other faces stay the style's ``walls`` plaster (Blender styled renders,
+    Pascal). Edit with `tirol op paint-wall`."""
+
+    wall: str
+    side: Literal["left", "right"]
+    color: str = Field(pattern=r"^#[0-9A-Fa-f]{6}$")
+    note: str = ""
+
+    @property
+    def id(self) -> str:
+        return f"{self.wall}:{self.side}"
+
+
 class Swing(_Strict):
     """Door leaf swing. `into` = side of the wall's path direction the leaf opens into ('left'/'right');
     `hinge` = which end of the opening range carries the hinges ('start' = lower x/y value, 'end' = higher)."""
@@ -220,6 +235,7 @@ class Delta(_Strict):
     walls_remove: list[str] = []
     walls_modify: list[WallModify] = []
     walls_add: list[WallSpec] = []
+    walls_paint: list[WallPaint] = []  # accent colours on single wall faces
     openings_remove: list[str] = []
     openings_add: list[OpeningSpec] = []
     openings_modify: list[OpeningModify] = []

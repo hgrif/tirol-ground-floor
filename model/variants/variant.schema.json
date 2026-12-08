@@ -125,6 +125,14 @@
      "title": "Walls Add",
      "type": "array"
     },
+    "walls_paint": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/WallPaint"
+     },
+     "title": "Walls Paint",
+     "type": "array"
+    },
     "openings_remove": {
      "default": [],
      "items": {
@@ -1018,6 +1026,41 @@
    "title": "WallModify",
    "type": "object"
   },
+  "WallPaint": {
+   "additionalProperties": false,
+   "description": "An accent colour on one face of a wall (all its segments): ``side`` = the face on the left / right of the\nwall's path direction (as ``grow``). Other faces stay the style's ``walls`` plaster (Blender styled renders,\nPascal). Edit with `tirol op paint-wall`.",
+   "properties": {
+    "wall": {
+     "title": "Wall",
+     "type": "string"
+    },
+    "side": {
+     "enum": [
+      "left",
+      "right"
+     ],
+     "title": "Side",
+     "type": "string"
+    },
+    "color": {
+     "pattern": "^#[0-9A-Fa-f]{6}$",
+     "title": "Color",
+     "type": "string"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "wall",
+    "side",
+    "color"
+   ],
+   "title": "WallPaint",
+   "type": "object"
+  },
   "WallSpec": {
    "additionalProperties": false,
    "description": "A new wall, same shape as a plan.json wall: face path + thickness grown to one side.",
@@ -1129,6 +1172,14 @@
     "$ref": "#/$defs/WallSpec"
    },
    "title": "Walls Add",
+   "type": "array"
+  },
+  "walls_paint": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/WallPaint"
+   },
+   "title": "Walls Paint",
    "type": "array"
   },
   "openings_remove": {

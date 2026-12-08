@@ -9,7 +9,7 @@ import math
 from shapely.geometry import Polygon
 
 from tirol.paths import DERIVED, outputs
-from tirol.plan import Plan, footprint, wall_solid
+from tirol.plan import Plan, footprint, wall_face, wall_solid
 from tirol.stair import stair_layout
 
 __all__ = ["DERIVED", "export_dxf", "export_geometry", "opening_boxes"]
@@ -81,7 +81,17 @@ def export_geometry(plan: Plan, out=_DEFAULT) -> dict:
     geo = {
         "units": "mm",
         "walls": [
-            {"id": w["id"], "polygon": _coords(wall_solid(w)), "height": w["height"], "type": w["type"]}
+            {
+                "id": w["id"],
+                "polygon": _coords(wall_solid(w)),
+                "height": w["height"],
+                "type": w["type"],
+                **(
+                    {"paint": [{"side": s, "color": c, "face": wall_face(w, s)} for s, c in sorted(w["paint"].items())]}
+                    if w.get("paint")
+                    else {}
+                ),
+            }  # accent faces (variant walls_paint)
             for w in plan.walls
         ],
         "rooms": [
