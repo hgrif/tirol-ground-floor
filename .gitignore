@@ -16,7 +16,6 @@ derived/*/model/*.glb
 derived/*/model/*.FCStd
 derived/*/model/*.step
 derived/*/model/*.ifc
-derived/*/model/*.sh3d
 derived/*/pascal/
 derived/*/_work/
 # throwaway mix-and-match variants and slot comparisons (`tirol mix`, `tirol compare-slot`)
