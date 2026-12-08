@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Sitting nook in the old shed: two Luca lounge chairs against the east lining facing the kitchen / dining room, a floor lamp in the rear corner; room zone living. Shared by optie_1 and optie_2.",
+ "description": "Sitting nook in the old shed: a Sklum Evani lounge chair against the east lining facing the kitchen / dining room, a floor lamp in the rear corner; room zone living. Shared by optie_1 and optie_2.",
  "requires": ["shed_structure"],
  "rooms_modify": [
   {
@@ -14,13 +14,13 @@
  "items": [
   {
    "id": "P_chair_s",
-   "type": "armchair_luca",
-   "label": "Luca lounge chair (nook)",
-   "x": 5451,
+   "type": "armchair_evani",
+   "label": "Evani lounge chair (nook)",
+   "x": 5610,
    "y": 10023,
    "rotation": 270,
-   "color": "#E6B08C",
-   "note": "Back 10 mm off the east lining (x 6090)."
+   "color": "#D8CBB6",
+   "note": "Owner 2026-12-08: Sklum 'Evani' (chrome tube sled frame, tapioca-beige chenille; library armchair_evani, 850 x 940 x 800) replaces the Bronx71 Luca in all options. Back 10 mm off the east lining (x 6080), facing west: x 5140..6080, y 9598..10448. Previous (Luca): Back 10 mm off the east lining (x 6090)."
   },
   {
    "id": "P_floor_lamp",
