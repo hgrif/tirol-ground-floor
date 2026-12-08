@@ -386,7 +386,8 @@ def test_own_glb_item_replaces_the_catalogue_model():
     nodes = scene["nodes"]
     arts = nodes["site_tirol-104"]["metadata"]["tirol_export"]["artifacts"]
     by_path = {a["path"]: a["sha256"] for a in arts}
-    assert set(by_path) == {g["path"] for g in OWN_GLBS.values()}
+    used = {i.spec.type for i in av.items}
+    assert set(by_path) == {g["path"] for k, g in OWN_GLBS.items() if k in used}
     sofa = [n for n in nodes.values() if n["metadata"].get("tirol_id") == "L_sofa"]
     assert len(sofa) == 1 and "collection_l-sofa" not in scene.get("collections", {})  # not the two-sofa split
     n, it = sofa[0], next(i for i in av.items if i.id == "L_sofa")

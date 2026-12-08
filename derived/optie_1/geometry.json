@@ -2420,39 +2420,39 @@
   },
   {
    "id": "P_chair_s",
-   "type": "armchair_luca",
-   "name": "Luca lounge chair (nook)",
+   "type": "armchair_evani",
+   "name": "Evani lounge chair (nook)",
    "category": "living",
    "polygon": [
     [
-     4916.0,
-     9563.0
+     5140.0,
+     9598.0
     ],
     [
-     5986.0,
-     9563.0
+     6080.0,
+     9598.0
     ],
     [
-     5986.0,
-     10483.0
+     6080.0,
+     10448.0
     ],
     [
-     4916.0,
-     10483.0
+     5140.0,
+     10448.0
     ]
    ],
    "center": [
-    5451.0,
+    5610.0,
     10023.0
    ],
    "rotation_deg": 270.0,
-   "w": 920,
-   "d": 1070,
+   "w": 850,
+   "d": 940,
    "z0": 0,
-   "h": 740,
+   "h": 800,
    "features": {},
    "feature_offsets": [],
-   "color": "#E6B08C"
+   "color": "#D8CBB6"
   },
   {
    "id": "P_floor_lamp",

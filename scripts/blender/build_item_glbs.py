@@ -69,6 +69,14 @@ def build_armchair_luca(coll) -> None:
     furniture.build_luca(frame("armchair_luca", 920, 1070, 740, coll), fab, mat("plinth_dark", "#1E1A16", 0.6))
 
 
+def build_armchair_evani(coll) -> None:
+    """Sklum Evani: chrome tubular sled frame, canvas slings, tapioca-beige chenille cushions."""
+    fab = mat("chenille_tapioca", "#D8CBB6", 0.92, sheen=0.55, sheen_tint="#EFE6D6")
+    chrome = mat("chrome", "#E4E4E6", 0.08)
+    chrome.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1.0
+    furniture.build_evani(frame("armchair_evani", 850, 940, 800, coll), fab, chrome, mat("canvas", "#E3D8C4", 0.9))
+
+
 def build_dining_table_organic(coll) -> None:
     """Pebble top (tirol.design.shapes.organic_outline, 2400 x 1100) on two oval pedestals; no chairs."""
     wood = mat("oak_warm", "#A9784A", 0.55)
@@ -84,6 +92,7 @@ def build_dining_table_organic(coll) -> None:
 BUILDERS = {
     "sofa_fat_joe": build_sofa_fat_joe,
     "armchair_luca": build_armchair_luca,
+    "armchair_evani": build_armchair_evani,
     "dining_table_organic": build_dining_table_organic,
 }
 
