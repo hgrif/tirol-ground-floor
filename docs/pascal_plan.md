@@ -162,8 +162,8 @@ Decisions:
   in `_check_features` (the extra feature fields, e.g. `depth`, are reset: flagged).
 - **Walls** only as a whole: every segment by the same vector → `move-wall`, always flagged structural. One end
   dragged, deleted walls, freehand walls → unmapped.
-- **Paint** is left to phase 4: material fields are stripped before any comparison; `diff()` calls
-  `tirol.pascal_paint.paint_ops` when that module exists (ImportError → skipped).
+- **Paint** is phase 4's: material fields are stripped before the geometry comparison, and `diff()` adds
+  `tirol.pascal_paint.paint_ops`, so both come back through the same pull.
 - **Mixes**: `--mix … --pull` reuses the existing mix (re-composing would drop the applied tweaks).
 Limits: Pascal's own behaviour on a run resize (do modules re-flow or keep their places?) and on wall drags (do joined
 walls follow?) is not yet observed in the live editor; both cases are handled conservatively (note, not op). Room /
@@ -203,8 +203,8 @@ Decisions:
 - **Values**: plain hex, `library:<id>` (mapped to its preview colour; `src/tirol/pascal_materials.json`, 138
   materials of Pascal 1.1.6, `scripts/pascal_material_library.py`; textured ones flagged) and `scene:<id>` (exact-hex
   paint, the graph's `materials`). A zone's `floor.finish` counts as its slabs' paint.
-- **Baseline**: `pushed.json` keeps only id + version, so the comparison base is `scene.json` (what `--open` sent;
-  `baseline()` takes a `graph` from `pushed.json` if phase 3 starts storing one). Only paint fields are compared.
+- **Baseline**: the same as phase 3 — `pushed_scene.json` (the graph `--open` sent, moved on by `--pull --apply`),
+  else the last export `scene.json`. Only paint fields are compared, so a geometry change since does not matter.
 - Exporter: slabs carry `metadata.zone`, so a floor paint knows `floor` vs `terrace`.
 
 Limits, investigated:
@@ -254,8 +254,10 @@ The original brief:
 
 ## Risks and how we handle them
 
-- **Pascal changes quickly.** Pin `@pascal-app/cli@1.1.6`, validate every scene with `validate_scene.mjs`, and
-  upgrade deliberately with the tests as the gate.
+- **Pascal changes quickly.** Pin `@pascal-app/cli@1.1.6`, validate the exported scenes (current + active variants)
+  against Pascal's own schemas with `validate_scene.mjs` — the `pascal schema` step of `tirol ci`, which needs
+  `@pascal-app/core` at the pinned version installed outside the repo and prints SKIPPED with the install command
+  when it is not — and upgrade deliberately with the tests as the gate.
 - **Edits made only in Pascal are lost on the next `--open`.** `--open` already backs up the stored graph first.
   Phase 3 makes pulling routine: `--pull --apply` before pushing again.
 - **Two sources of truth creep in.** Hold the rule above: the variant JSON is what is committed. A Pascal project is
