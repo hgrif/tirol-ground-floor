@@ -664,7 +664,7 @@ def test_cabinet_runs_follow_pascal_rules(exported):
 # the openings that must be glass doors per plan: garden doors in the extension rear glazing + the hall door
 GLASS_DOORS = {
     "current": {"O_dining_doors", "O_kitchen_doors"},
-    "optie_1": {"O_dining_doors", "O_kitchen_doors", "O_glass_door", "O_living_hall_new"},
+    "optie_1": {"O_dining_doors", "O_kitchen_doors", "O_glass_door", "O_hall_glass_door"},
     "optie_2": {"O_dining_doors", "O_kitchen_doors", "O_hall_glass_door"},
     "optie_3": {"O_dining_doors", "O_kitchen_doors", "O_hall_glass_door"},
     "optie_4": {"O_dining_doors", "O_kitchen_doors", "O_living_hall"},

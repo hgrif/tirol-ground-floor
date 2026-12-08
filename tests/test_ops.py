@@ -90,7 +90,7 @@ def test_move_base_wall_uses_walls_modify_and_openings_follow():
 
 
 def test_fork_part_in_variant_repoints_the_recipe():
-    ws, _ = prepare(["fork-part", "shed", "sitting_nook", "my_nook", "--in", "optie_1", "--dry-run"])
+    ws, _ = prepare(["fork-part", "shed", "sitting_nook", "my_nook", "--in", "optie_2", "--dry-run"])
     assert ws.recipe["parts"]["shed"] == "my_nook"
     assert "shed/my_nook" in ws.parts
     ws.compose()  # still composes

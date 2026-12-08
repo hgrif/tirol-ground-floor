@@ -85,14 +85,14 @@
     [2573, 0],
     [2573, 1150],
     [3030, 1150],
-    [3030, 2825],
-    [4280, 2825],
-    [4280, 5080],
-    [5200, 5080],
+    [3030, 3950],
+    [4210, 3950],
+    [4210, 5160],
+    [5200, 5160],
     [5200, 7074],
     [0, 7074]
    ],
-   "note": "Ends at the new glass wall G_living (y 7074-7174). With W_stair removed the living room runs up to the stair's open side (x 4280) and its garden end (y 5080), so the former W_stair strip is living floor (and ceiling) too."
+   "note": "Ends at the new glass wall G_living (y 7074-7174). 2026-12-08 (owner: hallway as optie_2/3): optie_1 now uses the extended hall part, so the living room follows the hall's glass wall G_hall and the stair-cupboard wall (x 3030-4210, y 3950-5160), as R_living in optie_2/3."
   }
  ]
 }

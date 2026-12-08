@@ -1,0 +1,60 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Old shed as storage wall + reading corner (owner 2026-12-08; fork of shed/sitting_nook): floor-to-ceiling cabinets 600 deep along the shed's whole north (garden-side) lining, x 4350-6090, and one Luca lounge chair at 45 degrees in the south (street-side) corner looking diagonally towards the garden, floor lamp in the corner behind it; room zone living. Used only by optie_1.",
+ "requires": ["shed_structure"],
+ "rooms_modify": [
+  {
+   "id": "R_kast",
+   "name_en": "Storage wall + reading corner (insulated old shed)",
+   "zone": "living",
+   "polygon": [[5200, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10835], [5200, 10835]],
+   "note": "Lined interior of the old shed (150 mm W_shed_insul, 2130 mm ceiling), open to the kitchen / dining along the house-wall line x 5200 (main leg, y 8792..10835) and along y 10835 (rear leg, x 4350..5200); the corner (5200, 10835) is open floor, the end pillars sit flush with the lining. Owner 2026-12-08: north side = full-width cabinet wall (S_shed_cab_n_main + S_shed_cab_n_rear), south end = reading corner (P_chair_s at 45 degrees + P_floor_lamp)."
+  }
+ ],
+ "items": [
+  {
+   "id": "S_shed_cab_n_main",
+   "type": "wardrobe",
+   "label": "Built-in cabinets, shed north wall (main leg)",
+   "x": 5645,
+   "y": 11212,
+   "rotation": 0,
+   "w": 890,
+   "d": 600,
+   "h": 2120,
+   "room": "R_kast",
+   "note": "Owner 2026-12-08: cabinets along the shed's north (garden-side) lining. Main-leg section x 5200-6090 (wall to wall, scribed), back on the lining face y 11512, front y 10912, 600 deep, doors facing south (street). Floor to ceiling: top 2120 = the shed ceiling (2130 clear, 10 scribe); no beam crosses here (the x 5200 beam ends at y 10835). Two 445 doors. Clear zone in front y 10012-10912 (900) is free except the chair's north corner (see P_chair_s); >= 670 everywhere."
+  },
+  {
+   "id": "S_shed_cab_n_rear",
+   "type": "wardrobe",
+   "label": "Built-in cabinets, shed north wall (rear leg)",
+   "x": 4775,
+   "y": 11212,
+   "rotation": 0,
+   "w": 850,
+   "d": 600,
+   "h": 1920,
+   "room": "R_kast",
+   "note": "Owner 2026-12-08: rear-leg section of the same north cabinet wall, x 4350-5200 (west lining / pillar W_shed_pillar_w face to the main-leg section), back on y 11512, front y 10912 (77 behind the beam line y 10835), 600 deep, doors facing south into the dining / kitchen. Top 1920 = UNDER the ~200 bulkhead of the steel beam along y 10835 (underside ~1920, beam ~y 10835-11035 over the cabinet's front 123 mm); a fixed filler panel closes 1920-2120 behind the beam. If the engineer's beam sits above the 2120 ceiling (as optie_3's fridge cabinet assumes), this section can rise to 2120 like the main leg."
+  },
+  {
+   "id": "P_chair_s",
+   "type": "armchair_evani",
+   "label": "Evani lounge chair (reading corner)",
+   "x": 5240,
+   "y": 9642,
+   "rotation": 225,
+   "color": "#D8CBB6",
+   "note": "2026-12-08: Sklum Evani (850 x 940) replaces the Luca as in all options (merge of evani-shed); centre shifted 65 mm towards its front (5240, 9642) so the back stays across the corner. Owner 2026-12-08: moved from the east lining (5451, 10023, rot 270) to the south (street) end, rotated 45 degrees (rot 225) so it looks diagonally north-west to the garden (+y) and the garden doors. Back set across the south-east corner, leaving a triangle for the floor lamp behind it (back corners ~90 mm off the east lining x 6090 and the south lining y 8792); rotated footprint x ~4580-5990, y ~8890-10300. The main leg is only 890 wide, so a 920 x 1070 chair at 45 degrees (1407 diagonal) projects ~620 past the house-wall line x 5200 into the open kitchen floor (nothing there: island ends at x 2450). Walkway from the kitchen side: along its front (450 legroom, north-west) and past its north corner to the cabinets. Its north corner (x ~5240, y ~10300) enters the north cabinets' 900 front zone (y 10012-10912) at the zone's west edge; 610 left to the cabinet fronts there, >= 800 over most of the width - accepted."
+  },
+  {
+   "id": "P_floor_lamp",
+   "type": "floor_lamp",
+   "x": 5880,
+   "y": 9002,
+   "rotation": 270,
+   "note": "Owner 2026-12-08: in the south-east corner behind the 45-degree chair (10 mm off both linings, ~20 mm clear of the chair back), shining over the chair's shoulder."
+  }
+ ]
+}

@@ -341,3 +341,14 @@ _ITEMS_PICKS = [
 # fmt: on
 _ITEMS.extend(_ITEMS_PICKS)
 LIBRARY.update({it.key: it for it in _ITEMS_PICKS})
+
+# --- appended: owner feedback (option I, 2026-12-08): kids' play corner -----------------------------------------
+# fmt: off
+_ITEMS_KIDS = [
+    _i("kids_chair", "Kids' chair (toddler / pre-school)", "living", 350, 350, 550, soft=True,
+       note="Owner 2026-12-08: small child's chair, seat ~300 high, back to ~550. Footprint 350 x 350; front "
+            "(local -y) = the side the child faces. Soft (moved around, like a dining chair)."),
+]
+# fmt: on
+_ITEMS.extend(_ITEMS_KIDS)
+LIBRARY.update({it.key: it for it in _ITEMS_KIDS})

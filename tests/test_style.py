@@ -85,7 +85,7 @@ def test_variant_multi_cameras_and_mood_prompt():
     cams = geo["variant"].get("cameras") or {}
     assert {"living_to_kitchen", "kitchen_to_dining", "dining_to_living", "living_front"} <= set(cams)
     # Features offsets are exported for Blender sink/hob/oven placement
-    island = next(it for it in geo["items"] if it["id"] == "K_island")
+    island = next(it for it in geo["items"] if it["id"] == "K_counter")
     assert any(f["role"] == "sink" for f in island["feature_offsets"])
     assert any(f["role"] == "hob" for f in island["feature_offsets"])
 

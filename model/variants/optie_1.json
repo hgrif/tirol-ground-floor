@@ -1,15 +1,15 @@
 {
  "$schema": "variant.schema.json",
  "name": "optie_1",
- "title": "Owner sketch option I — island parallel to the 1985 rear wall, shed as sitting nook, living at the front",
+ "title": "Owner sketch option I — counter pier to pier on the 1985 rear wall, shed with storage wall + reading chair, extended hall, kids' corner, living at the front",
  "status": "owner_sketch",
  "source_sketch": "data/schetsen/optie_1.jpg",
  "description": "Island parallel to the 1985 rear wall, kitchen in the extension behind a glass wall, shed as sitting nook, living at the front. History and assumptions: docs/variant_history/optie_1.md.",
  "parts": {
   "shed_structure": "two_pillars",
-  "shed": "sitting_nook",
+  "shed": "nook_cabinets",
   "wc": "wall_hung_koof",
-  "hall": "open_stair",
+  "hall": "extended",
   "storage": "shorter",
   "layout": "glass_wall_kitchen_in_extension",
   "kitchen": "island_parallel",
@@ -44,8 +44,7 @@
     "side": "right",
     "color": "#C26450",
     "note": "starter accent (tirol_main terracotta), WC board"
-   },
-   {"wall": "W_entree", "side": "left", "color": "#737E4B", "note": "starter accent (tirol_main olive moss)"}
+   }
   ]
  }
 }
