@@ -12,7 +12,7 @@ variation are kept. Fresh joints are then drawn at a fixed real width. The tile 
 (16 cubes), so the repeat is 4*sqrt(3)*a wide and 6*a high (a = rhombus side), and wraps seamlessly.
 
 Output: assets/textures/floor_kubus_oak_<a>.jpg ; style uses it via pattern "image_tile" with tile_size_mm (width)
-and tile_size_y_mm (height). Run: uv run python scripts/make_kubus_floor_texture.py [--side-mm 140]
+and tile_size_y_mm (height). Run: uv run python scripts/make_kubus_floor_texture.py [--side-mm 140] [--tone 0.87]
 """
 
 from __future__ import annotations
@@ -65,7 +65,7 @@ def sample_bilinear(img: np.ndarray, x: np.ndarray, y: np.ndarray) -> np.ndarray
     return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
 
 
-def build(side_mm: float, seed: int = 7) -> Image.Image:
+def build(side_mm: float, tone: float = 1.0, seed: int = 7) -> Image.Image:
     src = np.asarray(Image.open(SRC).convert("RGB")).astype(np.float32)
     rng = np.random.default_rng(seed)
 
@@ -76,6 +76,8 @@ def build(side_mm: float, seed: int = 7) -> Image.Image:
     av = height / (3 * ny)  # = a, snapped
     p, q, w = np.array([hx, av / 2]), np.array([-hx, av / 2]), np.array([0.0, av])
 
+    # darken warmly: blue drops most, red least, so the oak deepens to honey instead of going grey
+    warm = (tone ** np.array([1.0, 1.6, 2.5])).astype(np.float32)
     out = np.zeros((height, width, 3), np.float32)
     filled = np.zeros((height, width), bool)
     yy, xx = np.mgrid[0:height, 0:width].astype(np.float32)
@@ -119,7 +121,7 @@ def build(side_mm: float, seed: int = 7) -> Image.Image:
                 tt = INSET + tt * (1 - 2 * INSET)
                 sx = so[0] + ss * se1[0] + tt * se2[0]
                 sy = so[1] + ss * se1[1] + tt * se2[1]
-                col = sample_bilinear(src, sx, sy) * gain
+                col = sample_bilinear(src, sx, sy) * (gain * warm)
                 d = np.minimum.reduce([s[inside], 1 - s[inside], t[inside], 1 - t[inside]]) * face_h
                 joint = np.clip(d / joint_px, 0.0, 1.0)
                 col *= (0.45 + 0.55 * joint * joint * (3 - 2 * joint))[:, None]
@@ -134,8 +136,14 @@ def build(side_mm: float, seed: int = 7) -> Image.Image:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--side-mm", type=float, default=140.0, help="rhombus side length (owner: ~140 mm)")
+    ap.add_argument(
+        "--tone",
+        type=float,
+        default=0.87,
+        help="warm darkening of the photo's wood (red x tone, green x tone^1.6, blue x tone^2.5) (owner 2026-12-08: the raw photo renders too light in Blender)",
+    )
     args = ap.parse_args()
-    img = build(args.side_mm)
+    img = build(args.side_mm, args.tone)
     dst = ROOT / f"assets/textures/floor_kubus_oak_{round(args.side_mm)}.jpg"
     img.save(dst, quality=90)
     arr = np.asarray(img).reshape(-1, 3)
