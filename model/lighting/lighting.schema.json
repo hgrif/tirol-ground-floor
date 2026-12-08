@@ -1,0 +1,471 @@
+{
+ "$defs": {
+  "Circuit": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "lighting",
+      "sockets",
+      "dedicated"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "phases": {
+     "default": 1,
+     "enum": [
+      1,
+      2,
+      3
+     ],
+     "title": "Phases",
+     "type": "integer"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "kind"
+   ],
+   "title": "Circuit",
+   "type": "object"
+  },
+  "Fixture": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "type": {
+     "title": "Type",
+     "type": "string"
+    },
+    "group": {
+     "title": "Group",
+     "type": "string"
+    },
+    "circuit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Circuit"
+    },
+    "x": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "X"
+    },
+    "y": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Y"
+    },
+    "path": {
+     "anyOf": [
+      {
+       "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Path"
+    },
+    "count": {
+     "default": 1,
+     "title": "Count",
+     "type": "integer"
+    },
+    "item": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Item"
+    },
+    "z": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Z"
+    },
+    "lumens": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Lumens"
+    },
+    "kelvin": {
+     "default": 2700,
+     "title": "Kelvin",
+     "type": "integer"
+    },
+    "outdoor": {
+     "default": false,
+     "title": "Outdoor",
+     "type": "boolean"
+    },
+    "label": {
+     "default": "",
+     "title": "Label",
+     "type": "string"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "type",
+    "group"
+   ],
+   "title": "Fixture",
+   "type": "object"
+  },
+  "Group": {
+   "additionalProperties": false,
+   "description": "Switching group. ``control``: \"switch\" = operated by wall switches (must appear in a switch's `controls`);\n\"local\" = switch on the fitting / pull cord (floor lamp, meter-cupboard light); \"socket\" = a plug-in lamp on a\nsocket switched by another group (see Socket.switched_by).",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "dimmable": {
+     "default": false,
+     "title": "Dimmable",
+     "type": "boolean"
+    },
+    "control": {
+     "default": "switch",
+     "enum": [
+      "switch",
+      "local"
+     ],
+     "title": "Control",
+     "type": "string"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name"
+   ],
+   "title": "Group",
+   "type": "object"
+  },
+  "Socket": {
+   "additionalProperties": false,
+   "description": "One outlet box. ``gangs`` = outlets in the box (2 = double). ``appliance`` = the fixed appliance it feeds\n(hob / oven / oven_compact / dishwasher / fridge / freezer / quooker / ...), matched against the variant's kitchen\nfeatures. A data outlet (``kind: data``) has no circuit.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "x": {
+     "title": "X",
+     "type": "number"
+    },
+    "y": {
+     "title": "Y",
+     "type": "number"
+    },
+    "z": {
+     "default": 300,
+     "title": "Z",
+     "type": "number"
+    },
+    "gangs": {
+     "default": 2,
+     "title": "Gangs",
+     "type": "integer"
+    },
+    "kind": {
+     "default": "wall",
+     "enum": [
+      "wall",
+      "worktop",
+      "floor",
+      "under_counter",
+      "outdoor",
+      "perilex",
+      "data"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "circuit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Circuit"
+    },
+    "appliance": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Appliance"
+    },
+    "switched_by": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Switched By"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "x",
+    "y"
+   ],
+   "title": "Socket",
+   "type": "object"
+  },
+  "Switch": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "x": {
+     "title": "X",
+     "type": "number"
+    },
+    "y": {
+     "title": "Y",
+     "type": "number"
+    },
+    "z": {
+     "default": 1050,
+     "title": "Z",
+     "type": "number"
+    },
+    "controls": {
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Controls",
+     "type": "array"
+    },
+    "kind": {
+     "default": "switch",
+     "enum": [
+      "switch",
+      "dimmer",
+      "sensor"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "x",
+    "y",
+    "controls"
+   ],
+   "title": "Switch",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "$Schema"
+  },
+  "variant": {
+   "title": "Variant",
+   "type": "string"
+  },
+  "title": {
+   "default": "",
+   "title": "Title",
+   "type": "string"
+  },
+  "status": {
+   "default": "draft",
+   "enum": [
+    "draft",
+    "proposal",
+    "agreed"
+   ],
+   "title": "Status",
+   "type": "string"
+  },
+  "notes": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Notes",
+   "type": "array"
+  },
+  "targets": {
+   "additionalProperties": {
+    "type": "number"
+   },
+   "default": {},
+   "title": "Targets",
+   "type": "object"
+  },
+  "circuits": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/Circuit"
+   },
+   "title": "Circuits",
+   "type": "array"
+  },
+  "groups": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/Group"
+   },
+   "title": "Groups",
+   "type": "array"
+  },
+  "fixtures": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/Fixture"
+   },
+   "title": "Fixtures",
+   "type": "array"
+  },
+  "switches": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/Switch"
+   },
+   "title": "Switches",
+   "type": "array"
+  },
+  "sockets": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/Socket"
+   },
+   "title": "Sockets",
+   "type": "array"
+  }
+ },
+ "required": [
+  "variant"
+ ],
+ "title": "LightingPlan",
+ "type": "object"
+}

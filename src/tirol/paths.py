@@ -5,6 +5,7 @@
       <variant>/                mirrors model/variants/<variant>.json
         geometry.json           exact-mm geometry for Blender / web / sketch pad (checked by CI)
         report.md               design checks (variants only)
+        lighting/               lighting & electrical plan (`tirol lighting`): lighting.png, lighting.dxf, report.md
         plan/                   2D, printable: plan.png, compare.png, plan.dxf, cad_plan.{pdf,png}, freecad_plan.svg
         model/                  3D files to open elsewhere: model.blend/.glb, model.FCStd/.step/.ifc, freecad_iso.svg
         pascal/                 scene.json for the Pascal Editor; pushed.json + pushed_scene.json, edited/ (--open/--pull), gitignored
@@ -84,6 +85,23 @@ class PlanOutputs:
     @property
     def dxf(self) -> Path:
         return self.plan_dir / "plan.dxf"
+
+    # lighting & electrical plan (model/lighting/<variant>.json, `tirol lighting`)
+    @property
+    def lighting_dir(self) -> Path:
+        return self.root / "lighting"
+
+    @property
+    def lighting_png(self) -> Path:
+        return self.lighting_dir / "lighting.png"
+
+    @property
+    def lighting_dxf(self) -> Path:
+        return self.lighting_dir / "lighting.dxf"
+
+    @property
+    def lighting_report(self) -> Path:
+        return self.lighting_dir / "report.md"
 
     # 3D
     @property

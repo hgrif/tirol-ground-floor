@@ -1,0 +1,77 @@
+# Lighting plan: optie_3
+
+Lighting & electrical plan, option III: first draft (draft)
+
+Checks: 0 errors · 1 warnings · 4 info
+
+## Notes
+
+- First draft (2026-12-08) for discussion, not agreed. Every position is a design proposal; heights are Dutch practice (switch 1050, socket 300, worktop 1100).
+- House (x 0-5200, y 0-8400): the ceiling is the concrete 1st-floor slab with cast-in cables at unknown positions (1985 HL p.6/p.40), so surface-mounted fittings and tracks fed from a ceiling point only. No recessed spots unless a lowered ceiling / koof is accepted.
+- Extension: plasterboard on timber joists (1995 drawing), so recessed downlights are possible. The lichtstraat (x 155-4960, y 8650-9490) has no ceiling to fix to: kitchen task light comes from an LED profile on the 1985 rear wall above the lintels, shining down onto the worktop.
+- Extractor: a ceiling hood is impossible under the lichtstraat. Assumed: a venting hob (hob with built-in extraction) on the perilex circuit.
+- Stair light: two-way with a switch at the top of the stair on the 1st floor (outside this plan).
+- Wall chasing: in 1985 walls keep 25 cm clear on either side of existing vertical conduits above old sockets/switches (HL p.6). Confirm routes with the installer. Party wall: no chasing without checking the neighbour side.
+
+## Light per room
+
+| room | zone | m² | lm | lm/m² | target | ~lux |
+|---|---|--:|--:|--:|--:|--:|
+| R_living Living room | living | 26.1 | 4750 | 182 | 150 | 73 |
+| R_hall Hall (extended alongside the stair) | hall | 5.9 | 1200 | 203 | 100 | 81 |
+| R_toilet WC | wc | 1.1 | 600 | 570 | 150 | 228 |
+| R_meterkast Meter cupboard | technical | 0.3 | 300 | 1039 | 50 | 416 |
+| R_stair Stair (lower half open to the hall, trapkast under the upper half) | stair | 2.1 | 400 | 193 | 100 | 77 |
+| R_storage Side entrance / mudroom (storage, empty) | hall | 11.3 | 1500 | 133 | 100 | 53 |
+| R_kast Sitting nook (old shed) | kitchen | 3.0 | 1000 | 334 | 150 | 134 |
+| R_kitchen Kitchen (extension strip, counter on the 1985 rear-wall line) | kitchen | 9.9 | 5140 | 521 | 300 | 208 |
+| R_dining Dining (kitchen bay of the extension) | dining | 23.1 | 4700 | 203 | 200 | 81 |
+| R_kitchen_strip Kitchen strip (open to the living room) | kitchen | 7.3 | 1350 | 185 | 200 | 74 |
+
+## Switching groups
+
+| group | name | fixtures | lm | dim | switched from |
+|---|---|--:|--:|---|---|
+| G_liv_main | Living: track over sofa + play zone | 1 | 2700 | yes | SW_living |
+| G_liv_mood | Living: wall lights, picture light, sofa floor lamp | 4 | 1650 | yes | SW_living |
+| G_desk | Desk lamp | 1 | 400 |  | on the fitting |
+| G_strip | Kitchen strip: spots over the bar side | 3 | 1350 | yes | SW_kitchen_house |
+| G_kit_task | Kitchen: worktop LED profile | 1 | 2840 | yes | SW_kitchen_house |
+| G_kit_general | Kitchen: downlights | 3 | 1500 | yes | SW_kitchen_house, SW_kitchen_garden |
+| G_kit_pendant | Kitchen: pendant over the counter | 1 | 800 | yes | SW_kitchen_house |
+| G_din_table | Dining: pendant over the table | 1 | 1200 | yes | SW_dining_garden, SW_dining_strip |
+| G_din_general | Dining: downlights | 7 | 3500 | yes | SW_dining_garden, SW_dining_strip |
+| G_mud | Mudroom / side entrance | 3 | 1500 |  | SW_mud_front, SW_mud_back |
+| G_hall | Hall | 1 | 1200 |  | SW_front, SW_hall_glass |
+| G_stair | Stair (two-way, top switch on the 1st floor) | 1 | 400 |  | SW_stair |
+| G_wc | WC | 1 | 600 |  | SW_wc |
+| G_mk | Meter cupboard | 1 | 300 |  | on the fitting |
+| G_nook | Sitting nook: wall light + floor lamp | 2 | 1000 |  | on the fitting |
+| G_out_front | Outdoor: front door | 1 | 400 |  | SW_front |
+| G_out_side | Outdoor: side entrance | 1 | 400 |  | SW_mud_front |
+| G_out_garden | Outdoor: garden doors | 2 | 800 |  | SW_kitchen_garden, SW_dining_garden |
+
+## Circuits (groepen)
+
+| circuit | name | kind | points |
+|---|---|---|--:|
+| C1 | Lighting: living + kitchen strip | lighting | 7 |
+| C2 | Lighting: hall, WC, stair, meter cupboard, front outdoor | lighting | 5 |
+| C3 | Lighting: kitchen, mudroom, sitting nook, side-entrance outdoor | lighting | 10 |
+| C4 | Lighting: dining + garden outdoor | lighting | 10 |
+| C5 | Sockets: living + desk | sockets | 7 |
+| C6 | Sockets: kitchen worktop + Quooker | sockets | 4 |
+| C7 | Sockets: kitchen strip, dining, fridge, freezer | sockets | 7 |
+| C8 | Sockets: hall, mudroom, nook, garden | sockets | 5 |
+| C9 | Hob (perilex, venting hob) | dedicated, 2-phase | 1 |
+| C10 | Oven | dedicated | 1 |
+| C11 | Combi microwave | dedicated | 1 |
+| C12 | Dishwasher | dedicated | 1 |
+
+## Findings
+
+1. **warning** [lighting_ceiling] LF_kit_pendant (Pendant (hanglamp)) hangs under the lichtstraat: no ceiling to fix it to and no cable route through the translucent roof. Move it, or hang it from the lightwell edge / a beam.
+2. **info** [lighting_ceiling] 7 fittings on the concrete slab (LF_liv_track, LF_strip_1, LF_strip_2, LF_strip_3, LF_hall, LF_wc, LF_mk): feed each from an existing ceiling point or a surface cable duct, no new chases in the slab.
+3. **info** [lighting_pendants] LF_kit_pendant: planned underside 1600, but item V_pendant_peninsula is modelled at 1820 (library default): the renders show it at that height.
+4. **info** [lighting_pendants] LF_din_pendant: planned underside 1450, but item V_pendant_dining is modelled at 1820 (library default): the renders show it at that height.
+5. **info** [lighting_task_light] K_counter: 4990 lm of task light within 400 mm of the worktop (1080 needed for 3.6 m)
