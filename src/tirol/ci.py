@@ -264,6 +264,13 @@ def check_derived(root: Path = ROOT) -> list[str]:
     return issues
 
 
+def check_pascal_schema() -> list[str] | None:
+    """Exported Pascal scenes vs Pascal's own schemas; None = skipped (no Node / @pascal-app/core)."""
+    from tirol.pascal_validate import check_scenes
+
+    return check_scenes()
+
+
 def _find_ruff() -> str:
     candidate = Path(sys.executable).parent / "ruff"
     if candidate.is_file():
@@ -285,6 +292,7 @@ def run_ci(root: Path = ROOT) -> int:
         ("ruff check", [ruff, "check", "src", "tests", "scripts"]),
         ("ruff format", [ruff, "format", "--check", "src", "tests", "scripts"]),
         ("derived sync", lambda: check_derived(root=root)),
+        ("pascal schema", check_pascal_schema),
         ("pytest", [sys.executable, "-m", "pytest", "-q"]),
     ]
 
@@ -292,8 +300,14 @@ def run_ci(root: Path = ROOT) -> int:
     for label, action in steps:
         t0 = time.monotonic()
         print(f"==> {label}")
+        skipped = None
         if callable(action):
             issues = action()
+            if issues is None:  # the step cannot run here: say so, don't pass silently
+                from tirol.pascal_validate import skip_reason
+
+                skipped = skip_reason() or "not available"
+                issues = []
             ok = not issues
             for issue in issues:
                 print(f"  ERROR: {issue}")
@@ -301,7 +315,7 @@ def run_ci(root: Path = ROOT) -> int:
             proc = subprocess.run(action, cwd=root, env=env, check=False)
             ok = proc.returncode == 0
         dt = time.monotonic() - t0
-        status = "OK" if ok else "FAILED"
+        status = f"SKIPPED: {skipped}" if skipped else ("OK" if ok else "FAILED")
         print(f"    {status} ({dt:.2f}s)")
         if not ok:
             failed.append(label)
