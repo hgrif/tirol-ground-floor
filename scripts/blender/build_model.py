@@ -2352,21 +2352,74 @@ def render_all(
     return files
 
 
+GLB_UV = "WorldXY"
+
+
+def _world_xy_uvs_for_export() -> list[tuple]:
+    """Image tiles (materials._image_tile) are mapped by world position, which glTF cannot express (the exporter
+    writes texCoord -1 and viewers sample one texel). For the export only: give each mesh using such a material a UV
+    map = world XY in metres and feed the tile mapping from it instead. Returns what restore_export_uvs() undoes."""
+    swaps, mats = [], set()
+    for m in bpy.data.materials:
+        if not (m.use_nodes and m.node_tree):
+            continue
+        nt = m.node_tree
+        for link in list(nt.links):
+            if link.from_node.bl_idname == "ShaderNodeNewGeometry" and link.from_socket.name == "Position":
+                uvn = nt.nodes.new("ShaderNodeUVMap")
+                uvn.uv_map = GLB_UV
+                to_socket, from_socket = link.to_socket, link.from_socket
+                nt.links.remove(link)
+                nt.links.new(uvn.outputs["UV"], to_socket)
+                swaps.append((nt, uvn, from_socket, to_socket))
+                mats.add(m.name)
+    added = []
+    for ob in bpy.data.objects:
+        if ob.type != "MESH" or not any(s.material and s.material.name in mats for s in ob.material_slots):
+            continue
+        me = ob.data
+        if GLB_UV in me.uv_layers:
+            continue
+        prev = me.uv_layers.active
+        uv = me.uv_layers.new(name=GLB_UV)
+        mw = ob.matrix_world
+        for loop in me.loops:
+            co = mw @ me.vertices[loop.vertex_index].co
+            uv.data[loop.index].uv = (co.x, co.y)
+        added.append((me, prev))
+    return [swaps, added]
+
+
+def restore_export_uvs(state: list) -> None:
+    swaps, added = state
+    for nt, uvn, from_socket, to_socket in swaps:
+        nt.links.new(from_socket, to_socket)
+        nt.nodes.remove(uvn)
+    for me, prev in added:
+        me.uv_layers.remove(me.uv_layers[GLB_UV])
+        if prev is not None and prev.name in me.uv_layers:
+            me.uv_layers.active = me.uv_layers[prev.name]
+
+
 def export_glb(path: Path) -> None:
     lc = {c.name: c for c in bpy.context.view_layer.layer_collection.children}
     for name in ["WallsPlanCut", "WallsCutaway", "Ceilings"]:
         lc[name].exclude = True
     for o in bpy.data.objects:
         o.select_set(False)
-    bpy.ops.export_scene.gltf(
-        filepath=str(path),
-        export_format="GLB",
-        use_visible=True,
-        export_cameras=True,
-        export_lights=False,
-        export_apply=True,
-        export_yup=True,
-    )
+    state = _world_xy_uvs_for_export()
+    try:
+        bpy.ops.export_scene.gltf(
+            filepath=str(path),
+            export_format="GLB",
+            use_visible=True,
+            export_cameras=True,
+            export_lights=False,
+            export_apply=True,
+            export_yup=True,
+        )
+    finally:
+        restore_export_uvs(state)
 
 
 def main() -> None:
