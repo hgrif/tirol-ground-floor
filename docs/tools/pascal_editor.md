@@ -415,6 +415,13 @@ preferences). Re-running with `--only` updates only those shots in `shots.json`.
   bird's-eye (as Blender's) and **full height** for the eye views (one page load per wall mode); "Follow Pascal" is
   turned off, so another MCP session cannot switch the tab to its own project. The sun still follows **today's date**
   (Pascal has no date setting), so light differs by season. Your own browser's settings are not touched.
+- **Items on cut-away walls are hidden** in the bird's-eye shots. Pascal's cut-away lowers a wall but leaves what
+  hangs on it (pictures, the wall TV) at full height, floating and mostly seen from behind (optie_2: `L_art_1/2` above
+  the sofa, `L_tv`). The capture hides the item groups below every wall mesh with `userData.wallHidden` just before it
+  reads the canvas. Catalogue models are *also* drawn through Pascal's shared `item-batch` meshes (three.js
+  `BatchedMesh`), so the batch instances with the same world matrix as a hidden item's meshes are hidden too
+  (`setVisibleAt`); hiding only the group left the two pictures standing behind the sofa. `shots.json` records both
+  counts per shot (`hidden_cut_wall_items`, `hidden_batch_instances`). Eye views hide nothing.
 - **How** (`src/tirol/pascal_shots.py` + `pascal_shots.js`): open `http://pascal.localhost:<port>/scene/tirol-<name>`,
   click *Preview*, find the react-three-fiber state by walking the React fiber tree, set `camera.fov` and
   `controls.setLookAt(...)` (camera-controls), hide the overlays with CSS, wait 2 s (3 s after a resize), read

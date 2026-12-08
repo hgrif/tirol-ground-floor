@@ -313,7 +313,11 @@ def shoot(name: str, only: list[str] | None = None, headless: bool | None = None
                     vfov = vertical_fov(cam.lens, w, h)
                     pos, tgt = to_pascal(cam.location), to_pascal(cam.target)
                     page.evaluate("([p, t, f]) => window.__tirolShots.setCam(p, t, f)", [pos, tgt, vfov])
-                    data_url = page.evaluate("(ms) => window.__tirolShots.capture(ms)", wait_ms + extra)
+                    cut = wall_mode == "cutaway"
+                    data_url = page.evaluate(
+                        "([ms, cut]) => window.__tirolShots.capture(ms, cut)", [wait_ms + extra, cut]
+                    )
+                    hidden = page.evaluate("[window.__tirolShots.lastHidden, window.__tirolShots.lastHiddenInstances]")
                     if not on_project(page.url, sid):
                         raise PascalError(f"the editor tab switched to {page.url} during {cam.name}; discarded")
                     png = base64.b64decode(data_url.split(",", 1)[1])
@@ -331,6 +335,8 @@ def shoot(name: str, only: list[str] | None = None, headless: bool | None = None
                         "vfov_deg": round(vfov, 3),
                         "canvas_px": [w, h],
                         "wall_mode": wall_mode,
+                        "hidden_cut_wall_items": hidden[0],
+                        "hidden_batch_instances": hidden[1],
                         "seconds": dt,
                         **cam.meta,
                     }
