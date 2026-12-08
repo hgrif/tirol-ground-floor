@@ -26,6 +26,7 @@ from tirol.measurements import (
     expected_all,
     readings_in_order,
 )
+from tirol.measurements_nl import TIP, WAT, ZONES_NL
 from tirol.plan import ROOT, Plan
 
 PLAN_DOC = ROOT / "docs/measurement_plan.md"
@@ -53,9 +54,9 @@ def zone_tables(raw: dict) -> str:
     for z, title in ZONES.items():
         items = by_zone[z]
         na = sum(1 for _, s in items if s.priority == "A")
-        out.append(f"### {z} — {title}\n")
+        out.append(f"### {z} — {ZONES_NL[z]} ({title})\n")
         out.append(f"{len(items)} readings, {na} priority A. Sheet: `docs/measurement_sheets/` page {z}.\n")
-        out.append("| ID | P | What to measure | Model now (confidence) | Why it matters | Tips |")
+        out.append("| ID | P | Wat meten (van → tot) | Model now (confidence) | Why it matters | Tip |")
         out.append("|---|---|---|---|---|---|")
         for rd, spec in items:
             e = exp[rd.id]
@@ -63,7 +64,8 @@ def zone_tables(raw: dict) -> str:
             model += f" ({_conf(raw, spec.model_element())})" if spec.model_element() else ""
             kind = " *(check, not applied)*" if isinstance(spec, Check) else ""
             out.append(
-                f"| **{rd.id}** | {spec.priority} | {_cell(rd.what)}{kind} | {model} | {_cell(spec.why)} | {_cell(rd.tip)} |"
+                f"| **{rd.id}** | {spec.priority} | {_cell(WAT[rd.id])}{kind} | {model} | {_cell(spec.why)} | "
+                f"{_cell(TIP.get(rd.id, ''))} |"
             )
         out.append("")
     return "\n".join(out)

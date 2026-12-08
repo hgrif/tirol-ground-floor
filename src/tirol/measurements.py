@@ -507,7 +507,7 @@ def _m02_points(r):
 
 
 def _cum_marker(oid, i, k):
-    return lambda r: [cdim((0, g(r, RY) - 150 - 120 * k), (_x_open(r, oid, i), g(r, RY) - 150 - 120 * k))]
+    return lambda r: [cdim((0, g(r, RY) - 150 - 230 * k), (_x_open(r, oid, i), g(r, RY) - 150 - 230 * k))]
 
 
 def _lintel_marker(oid):
@@ -515,11 +515,11 @@ def _lintel_marker(oid):
 
 
 def _window_marker(i):
-    return lambda r: [cdim((0, 250 + 120 * i), (_x_open(r, "O_front_window", i), 250 + 120 * i))]
+    return lambda r: [cdim((0, 250 + 230 * i), (_x_open(r, "O_front_window", i), 250 + 230 * i))]
 
 
 def _dining_marker(target, k):
-    return lambda r: [cdim((g(r, XR), g(r, DY) - 300 - 110 * k), (g(r, target), g(r, DY) - 300 - 110 * k))]
+    return lambda r: [cdim((g(r, XR), g(r, DY) - 300 - 200 * k), (g(r, target), g(r, DY) - 300 - 200 * k))]
 
 
 def _facet_marker(idx):

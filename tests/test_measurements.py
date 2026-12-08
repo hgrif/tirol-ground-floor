@@ -276,7 +276,7 @@ def test_measure_sheets_fill_recorded_values_and_notes(tmp_path, raw):
     by_name = dict(pages)
     try:
         ov_texts = [t.get_text() for t in by_name["overview"].texts]
-        assert any("2/" in s and "measured" in s for s in ov_texts)
+        assert any("2/" in s and "gemeten" in s for s in ov_texts)
 
         z1_texts = [t.get_text() for t in by_name["Z1"].texts]
         assert "2415" in z1_texts
@@ -286,6 +286,36 @@ def test_measure_sheets_fill_recorded_values_and_notes(tmp_path, raw):
         z2_texts = [t.get_text() for t in by_name["Z2"].texts]
         assert "2755" in z2_texts
         assert any("re-check." in s for s in z2_texts)
+    finally:
+        for _, fig in pages:
+            plt.close(fig)
+
+
+def test_every_reading_has_dutch_text():
+    from tirol.measurements_nl import TIP, WAT
+
+    assert set(WAT) == set(READINGS)
+    assert set(TIP) <= set(READINGS)
+
+
+def test_measure_sheet_labels_do_not_overlap(raw):
+    """Measurement labels on every zone map are placed apart (the reason the sheets were rebuilt)."""
+    import matplotlib.pyplot as plt
+
+    from tirol.measure_sheet import build_pages
+
+    pages = build_pages(raw, recorded={})
+    try:
+        for name, fig in pages[1:]:
+            ax = fig.axes[0]
+            r = fig.canvas.get_renderer()
+            boxes = [t.get_window_extent(r) for t in ax.texts if t.get_bbox_patch() is not None]
+            assert boxes, name
+            for i, a in enumerate(boxes):
+                for b in boxes[i + 1 :]:
+                    ow = min(a.x1, b.x1) - max(a.x0, b.x0)
+                    oh = min(a.y1, b.y1) - max(a.y0, b.y0)
+                    assert ow <= 1 or oh <= 1, (name, a, b)
     finally:
         for _, fig in pages:
             plt.close(fig)
