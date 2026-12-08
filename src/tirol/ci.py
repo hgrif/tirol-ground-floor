@@ -261,6 +261,43 @@ def check_derived(root: Path = ROOT) -> list[str]:
         elif variant.status in ("example", "owner_sketch"):
             issues.append(f"derived/{name}/report.md is missing — run 'uv run tirol render-variant {name}'")
 
+    issues += _check_lighting(root, plan)
+    return issues
+
+
+def _check_lighting(root: Path, plan: Plan) -> list[str]:
+    """Lighting plans (model/lighting/<variant>.json): schema in sync, no check errors, report.md up to date (a
+    variant change, e.g. moved furniture, makes the lighting report stale)."""
+    from tirol.lighting.checks import check_lighting, report_text
+    from tirol.lighting.model import LightingPlan
+    from tirol.lighting.model import json_schema as lighting_schema
+
+    issues: list[str] = []
+    ldir = root / "model/lighting"
+    if not ldir.is_dir():
+        return issues
+    schema = ldir / "lighting.schema.json"
+    if not schema.exists() or json.loads(schema.read_text(encoding="utf-8")) != lighting_schema():
+        issues.append(
+            "model/lighting/lighting.schema.json is missing or out of sync — run 'uv run tirol lighting --schema'"
+        )
+    for lf in sorted(p for p in ldir.glob("*.json") if not p.name.endswith(".schema.json")):
+        rel = lf.relative_to(root).as_posix()
+        try:
+            lp = LightingPlan.model_validate_json(lf.read_text(encoding="utf-8"))
+            av = apply_variant(load_variant(root / "model/variants" / f"{lp.variant}.json"), base=plan)
+            rep = check_lighting(av, lp)
+        except Exception as exc:  # noqa: BLE001
+            issues.append(f"{rel}: failed to load/check ({exc})")
+            continue
+        for f in rep.findings:
+            if f.severity == "error":
+                issues.append(f"{rel}: check error [{f.check}] {f.message}")
+        out = outputs(lp.variant, derived=root / "derived").lighting_report
+        if not out.exists() or out.read_text(encoding="utf-8") != report_text(rep, lp):
+            issues.append(
+                f"{out.relative_to(root).as_posix()} is missing or out of sync — run 'uv run tirol lighting {lp.variant}'"
+            )
     return issues
 
 

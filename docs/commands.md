@@ -36,6 +36,7 @@ All flags: [tools/blender.md](tools/blender.md).
 | Swap one part of an option (e.g. the shed) | `uv run tirol mix optie_2 --shed tall_cabinets` | [tools/ops.md](tools/ops.md) |
 | Every version of one slot side by side | `uv run tirol compare-slot hall --on optie_3` | [tools/ops.md](tools/ops.md) |
 | Refresh all variants | `uv run tirol variant-all` | |
+| Lighting & electrical plan of a variant (checks + sheet + DXF) | `uv run tirol lighting <name>` (`--all`) | [tools/lighting.md](tools/lighting.md) |
 | Preview measurements before applying | `uv run tirol apply-measurements --dry-run` | [measurements.md](measurements.md) |
 | Print measurement sheets | `uv run tirol measure-docs` | [measurement_plan.md](measurement_plan.md) |
 | Styled render | `… scripts/blender/run.py --variant <name> --style tirol_main` | [style_workflow.md](style_workflow.md) |
@@ -55,6 +56,7 @@ derived/current/       the current house
 derived/<variant>/     one folder per design option
   plan/plan.png          2D plan (start here)
   report.md              design checks (variants)
+  lighting/              lighting & electrical plan: lighting.png, lighting.dxf, report.md
   views/neutral/         3D pictures
   views/pascal/          pictures from the local Pascal editor (`tirol pascal <name> --shots`)
 ```

@@ -53,6 +53,7 @@ uv run tirol render-variant <name>     # + geometry.json, plan/{plan.png,compare
 uv run tirol variant-all               # all variants in model/variants/
 uv run tirol op show <name> | op <command> <name> …   # edit a variant / its parts by command (docs/tools/ops.md)
 uv run tirol fit <op command …>        # fits / does not fit / insufficient evidence (+ next action)
+uv run tirol lighting <name> | --all   # lighting & electrical plan model/lighting/<name>.json -> derived/<name>/lighting/ (docs/tools/lighting.md)
 uv run tirol parts | mix <v> --<slot> <part> | compare-slot <slot> --on <v>   # mix and match parts
 uv run python scripts/blender/run.py --variant <name>   # Blender top/bird's-eye/eye-level renders of a variant
 uv run python scripts/variant_discussion.py [name]      # sketch | render discussion sheets (docs/figures/variant_discussion/)
@@ -77,6 +78,9 @@ history in `docs/variant_history/`. Edit them with `uv run tirol op …` (edits 
 a shared part reaches every variant using it) rather than by hand; judge placements with `uv run tirol fit …`
 (skills `kitchen-fit`, `clearance-fit`, `place-appliance`). Reference: `docs/tools/ops.md`.
 Sketch → variant workflow: `docs/design_workflow.md` (read intent from sketches, never dimensions).
+Lighting & electrical plans live **next to** a variant in `model/lighting/<variant>.json` (fittings, switching groups,
+switches, sockets, circuits; not a furniture slot, so no Blender/Pascal change); `tirol lighting <name>` checks them
+and draws `derived/<name>/lighting/`. Reference: `docs/tools/lighting.md`.
 
 ## Key facts
 - Original house: inner 5200 × 8400 mm, facades 250, party wall 200, floor-to-floor 2700 (1985 drawing, p.16/p.15).
