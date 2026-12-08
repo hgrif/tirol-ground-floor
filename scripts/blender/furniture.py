@@ -23,10 +23,11 @@ def _load_seating():
     spec = importlib.util.spec_from_file_location("tirol_seating", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.dining_chair_slots
+    return mod.dining_chair_slots, mod.has_own_chairs
 
 
-dining_chair_slots = _load_seating()  # shared with the Pascal export and the neutral build_model.py path
+# shared with the Pascal export and the neutral build_model.py path
+dining_chair_slots, has_own_chairs = _load_seating()
 
 MM = 0.001
 SLAT_W, SLAT_PITCH = 30, 130  # slat_screen fins (mm): owner 2026-12-04 "open it up"
@@ -328,27 +329,6 @@ def try_import_glb(it: dict, coll: bpy.types.Collection, style: dict) -> bool:
     return True
 
 
-def _glb_chair(f: StyledItemFrame, lx: float, ly: float, yaw_deg: float) -> bool:
-    """Dining chair at the table's local (lx, ly) from the style's `dining_chair` asset, if bound."""
-    binding = _binding(_ACTIVE_STYLE, "dining_chair")
-    if binding is None:
-        return False
-    ca, sa = math.cos(f.a), math.sin(f.a)
-    # procedural chairs have their back at local +y; GLB chairs face -y, so the same yaw applies
-    place_glb(
-        {**binding, "fit_mode": "fit_aspect"},
-        f.coll,
-        f"{f.it['id']}_chair{f.n:02d}",
-        (f.cx + lx * ca - ly * sa, f.cy + lx * sa + ly * ca),
-        0.0,
-        f.a + math.radians(yaw_deg),
-        (0.46, 0.58, 0.98),
-        {"item_id": f.it["id"], "item_type": "dining_chair", "category": "dining"},
-    )
-    f.n += 1
-    return True
-
-
 def _glb_pillow(f: StyledItemFrame, lx: float, ly: float, z0: float, yaw_deg: float = 0.0) -> bool:
     """Throw pillow (style `sofa_pillows` asset) on a sofa seat, if bound."""
     binding = _binding(_ACTIVE_STYLE, "sofa_pillows")
@@ -509,9 +489,21 @@ def _add_built_in_ovens(f: StyledItemFrame, mats: dict, plinth: float, under_cou
 
 
 def _dining_chair_styled(f: StyledItemFrame, lx: float, ly: float, yaw_deg: float, mat_seat, mat_leg) -> None:
-    """Sculpted dining chair facing local -y rotated by yaw_deg in the table's frame (or the style's GLB chair)."""
-    if _glb_chair(f, lx, ly, yaw_deg):
-        return
+    """Dining chair at the table's local (lx, ly), facing local -y rotated by yaw_deg: always the owner's Mondo
+    'Cubu' (2026-12-08), leather in the style's `dining_chairs` colour. `mat_seat` / `mat_leg` are ignored (kept for
+    the call sites; the Cubu is one leather and nickel, no accent chairs)."""
+    del mat_seat, mat_leg
+    cubu_at(f, lx, ly, yaw_deg, _style_leather(), chrome_material())
+
+
+def _style_leather() -> bpy.types.Material:
+    """Cubu leather in the active style's `dining_chairs` colour (default the Cubu's cognac)."""
+    spec = (_ACTIVE_STYLE.get("materials") or {}).get("dining_chairs") or {}
+    return leather_material(spec.get("color"))
+
+
+def _dining_chair_sculpted(f: StyledItemFrame, lx: float, ly: float, yaw_deg: float, mat_seat, mat_leg) -> None:
+    """The generic sculpted dining chair used before the Cubu (unused; kept for reference / other chair types)."""
     rad = math.radians(yaw_deg)
     ca, sa = math.cos(rad), math.sin(rad)
 
@@ -816,6 +808,111 @@ def build_evani(f: StyledItemFrame, fab, metal, sling) -> None:
         f.pillow(x0, x1, -d / 2, yb - 0.12, 0.47, 0.73, fab, 0.10, (0.02, 0.02, 0.0, 0.04, 0.03, 0.0))
 
 
+# Mondo 'Cubu' cognac leather (pixel median, data/inspiratie/tirol-meubels/cubu_chair_mondo.jpg)
+CUBU_COLOUR = "#B4703A"
+CUBU_SIZE = (0.460, 0.610, 0.770)  # m, W x D x H as listed (18.1 x 24 x 30.3 in); = library dining_chair
+
+
+def leather_material(hex_color: str | None = None) -> bpy.types.Material:
+    """Shared smooth leather upholstery material (sRGB hex; default the Cubu's cognac)."""
+    from materials import build_pbr_material
+
+    hex_color = hex_color or CUBU_COLOUR
+    key = f"leather_{hex_color.lstrip('#').lower()}"
+    return bpy.data.materials.get(key) or build_pbr_material(key, {"color": hex_color, "roughness": 0.45})
+
+
+def build_cubu(f: StyledItemFrame, leather, metal) -> None:
+    """Mondo Collection 'Cubu' dining chair (library dining_chair; every chair at a dining table too): one continuous
+    polished-nickel tube frame with a loose leather seat cushion and a rolled leather back cushion wrapped over the
+    top rail (photo data/inspiratie/tirol-meubels/cubu_chair_mondo.jpg).
+
+    Listed W 18.1 x D 24 x H 30.3 in (460 x 610 x 770), seat 18.9 in (480). Per side: front leg up to under the seat,
+    a seat rail back to the back post, which rises leaning back to the top rail (across, inside the back roll) and
+    comes down the other side; splayed rear legs run from the back of the seat rail to the floor at the rear. Front =
+    local -y; every piece stays inside the item box."""
+    w, d, h = f.w, f.d, f.h
+    r = 0.0125
+    xs = w / 2 - r - 0.004
+    yf, yr = -d / 2 + 0.035, d / 2 - r - 0.002  # front legs / rear feet (deepest point)
+    z_rail, z_seat = 0.40, min(0.48, h - 0.25)
+    y_post, y_top, z_top = 0.10, 0.17, h - 0.085  # back post foot / top rail
+    loop = [(-xs, yf, 0.0), (-xs, yf, z_rail), (-xs, y_post, z_rail), (-xs, y_top, z_top),
+            (xs, y_top, z_top), (xs, y_post, z_rail), (xs, yf, z_rail), (xs, yf, 0.0)]  # fmt: skip
+    _tube(f, loop, r, metal, bend=0.06)  # leg ends are flat caps standing on the floor
+    for sx in (-1, 1):  # splayed rear legs, ending in a short upright foot
+        _tube(f, [(sx * xs, y_post - 0.02, z_rail), (sx * xs, yr, 0.06), (sx * xs, yr, 0.0)], r, metal, bend=0.04)
+    _tube(f, [(-xs, yf + 0.04, z_rail - 0.03), (xs, yf + 0.04, z_rail - 0.03)], r * 0.8, metal)  # seat cross rail
+    # seat cushion on the rails (front edge just past the front legs), back roll around the top rail
+    f.pillow(-w / 2 + 0.02, w / 2 - 0.02, -d / 2, y_post + 0.04, z_rail + r, z_seat, leather, 0.035,
+             (0.004, 0.004, 0.0, 0.012, 0.018, 0.0))  # fmt: skip
+    f.pillow(-w / 2 + 0.008, w / 2 - 0.008, y_top - 0.065, y_top + 0.065, h - 0.20, h, leather, 0.06,
+             (0.006, 0.006, 0.01, 0.015, 0.01, 0.0))  # fmt: skip
+
+
+def chair_frame(f: StyledItemFrame, lx: float, ly: float, yaw_deg: float) -> StyledItemFrame:
+    """Frame of a chair at the table's local (lx, ly) turned by yaw_deg (front = the chair's local -y), sized as the
+    Cubu; its pieces stay tagged as the table's (item_id), item_type dining_chair."""
+    ca, sa = math.cos(f.a), math.sin(f.a)
+    w, d, h = CUBU_SIZE
+    it = {"id": f.it["id"], "type": "dining_chair", "category": "dining",
+          "center": [(f.cx + lx * ca - ly * sa) / MM, (f.cy + lx * sa + ly * ca) / MM],
+          "rotation_deg": math.degrees(f.a) + yaw_deg, "w": w / MM, "d": d / MM, "h": h / MM, "z0": f.z0 / MM}  # fmt: skip
+    sub = StyledItemFrame(it, f.coll)
+    sub.n = f.n
+    return sub
+
+
+def cubu_at(f: StyledItemFrame, lx: float, ly: float, yaw_deg: float, leather, metal) -> None:
+    """A Cubu chair around a table (seating slot of tirol.design.seating)."""
+    sub = chair_frame(f, lx, ly, yaw_deg)
+    build_cubu(sub, leather, metal)
+    f.n = sub.n
+
+
+def table_chair_slots(it: dict, w_mm: float, d_mm: float) -> list:
+    """The automatic chairs of a dining table, or none when the plan has its own dining_chair items at this table
+    (`own_chairs`, set by mark_own_chairs with the Pascal export's rule)."""
+    return [] if it.get("own_chairs") else dining_chair_slots(it.get("type", ""), w_mm, d_mm)
+
+
+def mark_own_chairs(items: list[dict]) -> None:
+    """Set `own_chairs` on every dining table that has explicit dining_chair items within its chair ring
+    (tirol.design.seating.has_own_chairs, the rule the Pascal export uses): no automatic chairs for it."""
+    chairs = [it["center"] for it in items if it.get("type") == "dining_chair"]
+    for it in items:
+        if str(it.get("type", "")).startswith("dining_table"):
+            it["own_chairs"] = has_own_chairs(it["center"], it["w"], it["d"], chairs)
+
+
+PLUMP_COLOUR = "#7A532E"  # Nous Living 'Plump', colour Bronze (pixel median, plump_fauteuil_bronze_wehkamp_eb01.jpg)
+
+
+def build_plump(f: StyledItemFrame, fab) -> None:
+    """Nous Living 'fauteuil Plump' (library armchair_plump): legless, armless lounge chair of soft full ruched
+    cushions, a beanbag look on a firm base (photos data/inspiratie/tirol-meubels/plump_fauteuil_bronze_wehkamp*.jpg).
+
+    Listed W 90 x D 90 x H 80, seat 38, seat depth 55. A deep seat of two stacked rolls (the gathered crease along
+    its front), and a back of three stacked horizontal rolls rising behind it, each set back a little more (the
+    ruched, Togo-like back). Every piece stays inside the item box."""
+    w, d, h = f.w, f.d, f.h
+    seat_h, seat_d = min(0.38, h * 0.5), min(0.55, d * 0.62)
+    y_front, y_rear = -d / 2, d / 2
+    y_back = y_front + seat_d  # front of the back rest at seat height
+    # seat: a firm lower roll and a plumper upper one, both full width with rounded bulging sides
+    f.pillow(-w / 2 + 0.01, w / 2 - 0.01, y_front + 0.02, y_rear - 0.04, 0.0, seat_h * 0.55, fab, 0.09,
+             (0.02, 0.02, 0.0, 0.03, 0.01, 0.0), n=12)  # fmt: skip
+    f.pillow(-w / 2, w / 2, y_front, y_back + 0.08, seat_h * 0.45, seat_h, fab, 0.10,
+             (0.03, 0.03, 0.0, 0.04, 0.03, 0.0), n=12)  # fmt: skip
+    # back: three stacked rolls from the seat to the top, stepping back; rear faces at the item's rear
+    zs = [seat_h * 0.55, seat_h + (h - seat_h) * 0.30, seat_h + (h - seat_h) * 0.62, h]
+    for k in range(3):
+        y0 = y_back - 0.04 + 0.05 * k
+        ob = f.pillow(-w / 2 + 0.01 + 0.01 * k, w / 2 - 0.01 - 0.01 * k, y0, y_rear, zs[k] - (0.03 if k else 0.0),
+                      zs[k + 1], fab, 0.08, (0.015, 0.015, 0.0, 0.04 + 0.01 * k, 0.02, 0.0), n=12)  # fmt: skip
+        _lean_front(ob, 0.06)
+
+
 def _organic_table_top(f: StyledItemFrame, z0: float, z1: float, mat) -> None:
     """Pebble table top: prism of the item's world footprint (geometry.json polygon, mm) between z0 and z1 (m)."""
     f.n += 1
@@ -1065,13 +1162,17 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         fab = mats[tag] if tag and tag in mats else chenille_material(it.get("color") or EVANI_COLOUR)
         build_evani(f, fab, chrome_material(), canvas_material())
 
+    elif t == "armchair_plump":
+        fab = mats[tag] if tag and tag in mats else velvet_material(it.get("color") or PLUMP_COLOUR)
+        build_plump(f, fab)
+
     elif t == "dining_table_organic":  # pebble top, two pedestals, 3 + 3 chairs along the sides + 1 at each end
         wood = accent_mat or mats["dining_wood"]
         _organic_table_top(f, h - 0.04, h, wood)
         for sx in (-1, 1):
             f.cyl(sx * w * 0.28, 0, 0.0, 0.20, 0.20, h - 0.04, wood, segments=24)
             f.cyl(sx * w * 0.28, 0, 0.0, 0.50, 0.34, 0.03, wood, segments=24)
-        for lx, ly, yaw, accent in dining_chair_slots(t, w * 1000, d * 1000):
+        for lx, ly, yaw, accent in table_chair_slots(it, w * 1000, d * 1000):
             _dining_chair_styled(f, lx, ly, yaw, mats["accent_primary"] if accent else mats["dining_chairs"], wood)
 
     elif t in ("sofa_l", "sofa_chaise_l") or it.get("l_leg"):
@@ -1198,7 +1299,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         if t.startswith("dining_table_round"):
             f.cyl(0, 0, h - 0.04, w, d, 0.04, wood, segments=40)
             f.cyl(0, 0, 0.0, 0.22 if w >= 1.35 else 0.18, 0.22 if d >= 1.35 else 0.18, h - 0.04, wood, segments=28)
-            for lx, ly, yaw, accent in dining_chair_slots(t, w * 1000, d * 1000):
+            for lx, ly, yaw, accent in table_chair_slots(it, w * 1000, d * 1000):
                 _dining_chair_styled(f, lx, ly, yaw, mats["accent_primary"] if accent else chair_mat, wood)
             return
         if is_oval:
@@ -1208,11 +1309,11 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         for sx in (-1, 1):
             for sy in (-1, 1):
                 f.cyl(sx * (w * 0.36), sy * (d * 0.34), 0.0, 0.055, 0.055, h - 0.038, wood, segments=14)
-        for lx, ly, yaw, accent in dining_chair_slots(t, w * 1000, d * 1000):
+        for lx, ly, yaw, accent in table_chair_slots(it, w * 1000, d * 1000):
             _dining_chair_styled(f, lx, ly, yaw, mats["accent_primary"] if accent else chair_mat, wood)
 
-    elif t == "dining_chair":
-        _dining_chair_styled(f, 0.0, 0.0, 0.0, accent_mat or mats["dining_chairs"], mats["dining_wood"])
+    elif t == "dining_chair":  # the owner's Mondo 'Cubu'; a variant colour recolours its leather
+        build_cubu(f, leather_material(it["color"]) if it.get("color") else _style_leather(), chrome_material())
 
     elif t in ("desk", "desk_160x80"):
         wood = accent_mat or mats["dining_wood"]
@@ -1248,9 +1349,14 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         f.box(0, d / 2 - 0.10, h, 0.30, 0.14, 0.05, mats["metal_hardware"])
 
     elif t in ("rug", "rug_round"):
-        mat_r = accent_mat or mats["rug"]
+        # a textured style rug (tirol_main: the owner's shag photo, 2026-12-08) is every rug's finish; else the
+        # variant colour / accent wins as for other items
+        textured = (style.get("materials", {}).get("rug") or {}).get("pattern") == "image_tile"
+        mat_r = mats["rug"] if textured else (accent_mat or mats["rug"])
         if t == "rug_round" or (abs(w - d) < 0.05 and "round" in it.get("name", "").lower()):
-            f.cyl(0, 0, 0.0, w, d, max(h, 0.012), mat_r, segments=48)
+            ob = f.cyl(0, 0, 0.0, w, d, max(h, 0.012), mat_r, segments=64)
+            ob.data.transform(Matrix.Diagonal((*ob.scale, 1.0)))  # real-size disc: object-mapped tiles stay true size
+            ob.scale = (1.0, 1.0, 1.0)
         else:
             f.box(0, 0, 0.0, w, d, max(h, 0.012), mat_r, bevel=0.01)
 

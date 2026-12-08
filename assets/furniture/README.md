@@ -3,12 +3,14 @@
 ## In use
 `manifest.json` lists the Poly Haven (CC0) models and HDRI in this repo; `uv run python scripts/fetch_assets.py`
 re-downloads them (glTF 1k textures, packed to `.glb` with Blender). Both style profiles bind them under
-`furniture_assets`; `dining_chair` is also used for the chairs around dining tables and `sofa_pillows` for the
-pillows on procedural sofas. Binding options: `fit_mode` (`exact_bbox` | `fit_aspect` | `fit_footprint`),
+`furniture_assets`; `sofa_pillows` is also used for the pillows on procedural sofas. Dining chairs are no longer a
+Poly Haven model: every `dining_chair` (and every chair around a dining table) is the owner's Mondo Collection 'Cubu'
+(2026-12-08), built procedurally (`furniture.build_cubu`). Binding options: `fit_mode` (`exact_bbox` | `fit_aspect` | `fit_footprint`),
 `front_axis`, `repeat: "auto"` (row of copies along a long item), `clamp_top_mm` (pendant cord vs ceiling), `yaw_deg`.
 The HDRI is set in the style's `lighting.hdri`; it is visible to the camera and reflections only.
 
-`sofa_fat_joe.glb`, `armchair_luca.glb` and `dining_table_organic.glb` are **our own** models for the Pascal export
+`sofa_fat_joe.glb`, `armchair_luca.glb`, `armchair_evani.glb`, `armchair_plump.glb`, `dining_chair_cubu.glb` and
+`dining_table_organic.glb` are **our own** models for the Pascal export
 only (not used by the renders): built from the styled builders in `scripts/blender/furniture.py` with
 `uv run python scripts/build_item_glbs.py` (see `docs/tools/pascal_editor.md`, "Own furniture models").
 `tv_wall.glb` (wall-mounted flat-panel TV, Pascal only) is written without Blender by `uv run python -m tirol.glb`

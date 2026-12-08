@@ -70,6 +70,9 @@ renders (`scripts/blender/furniture.py`), exported once per library key to `asse
 |---|---|---|
 | `sofa_fat_joe` | Loods 5 Fat Joe L-sofa, ochre tufted velvet, dark plinth (scatter cushions left out) | 1.69 × 0.685 × 3.19 m |
 | `armchair_luca` | Bronx71 Luca armless lounge chair, 3 channels, peach chenille | 0.91 × 0.74 × 1.07 m |
+| `armchair_evani` | Sklum Evani lounge chair, chrome tube sled frame, tapioca-beige chenille | 0.85 × 0.80 × 0.94 m |
+| `armchair_plump` | Nous Living Plump, legless/armless ruched lounge chair, bronze `#7A532E` (2026-12-08) | 0.90 × 0.80 × 0.90 m |
+| `dining_chair` | Mondo Collection Cubu, polished-nickel tube frame, cognac leather (2026-12-08); file `dining_chair_cubu.glb`; also every generated chair at a table | 0.45 × 0.77 × 0.61 m |
 | `dining_table_organic` | pebble top (`organic_outline`) on two oval pedestals, oak; **no chairs** (the Blender table adds them) | 2.40 × 0.75 × 1.10 m |
 
 ```bash
@@ -168,7 +171,7 @@ the bottom, garden at the top, party wall on the right), **not mirrored**. Becau
 | single units (`sink_unit`, `hob_unit`, `dishwasher`, `oven_column`, `fridge_tall`) | one-module run | |
 | furniture, sanitary | catalogue `item` scaled to our w × h × d | sofa → `sofa`, armchair → `livingroom-chair`, tables → `dining-table` / `coffee-table`, desk → `office-table`, wardrobe → `closet`, TV unit → `tv-stand`, toilet / basin / shower / bath / washing machine … |
 | `sofa_fat_joe`, `armchair_luca`, `dining_table_organic` | one `item` with our own model (`artifact://<sha256>`) | see [Own furniture models](#own-furniture-models) |
-| `dining_table_*` | the table (catalogue `dining-table` or own model) + one catalogue `dining-chair` per seat, all in one collection | seat positions and yaw come from `src/tirol/design/seating.py` (`dining_chair_slots`), the same helper the Blender builders use (styled and neutral): organic 3 + 3 + 1 + 1 = 8, `_4` 4, `_6` 6 (+2 ends when w >= 2.0), oval 8, round 4 (6 for D140); rotated with the table, facing it. Not generated when the variant has an explicit `dining_chair` item within the table's ring (half length + 0.6 m) |
+| `dining_table_*` | the table (catalogue `dining-table` or own model) + one chair per seat (our own Cubu model when `dining_chair_cubu.glb` is built, else the catalogue `dining-chair`), all in one collection | seat positions and yaw come from `src/tirol/design/seating.py` (`dining_chair_slots`), the same helper the Blender builders use (styled and neutral): organic 3 + 3 + 1 + 1 = 8, `_4` 4, `_6` 6 (+2 ends when w >= 2.0), oval 8, round 4 (6 for D140); rotated with the table, facing it. Not generated when the variant has an explicit `dining_chair` item within the table's ring (half length + 0.6 m; `seating.has_own_chairs`, the same rule in both Blender paths) |
 | `plant_hanging` | catalogue `indoor-plant` shrunk (0.8 x footprint wide, 0.6 m tall) and lifted: `position` y = `z0 + h - 0.35` m (pot bottom, just under the bracket) | no hanging model in the catalogue; the bracket and trailing strands are not shown (Blender has them) |
 | `pendant_light` | catalogue `ceiling-lamp` (`attachTo: ceiling`, with its light) as a **child of the room's `ceiling`** | see [Wall and ceiling items](#wall-and-ceiling-items): hangs from the ceiling of the (smallest) room its centre is in, top on the ceiling, bottom at the library `z0` (1.82 m) |
 | `wall_art` | catalogue `picture` (`attachTo: wall-side`) as a **child of the wall segment** behind it | on the face towards the room, bottom at `z0`; the variant's `color` is not mapped (Pascal's picture print) |
