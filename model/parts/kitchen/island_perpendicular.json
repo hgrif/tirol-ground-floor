@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Island 3200 x 1200 perpendicular to the 1985 rear wall (built around it), sink run + wall cabinets and a tall run along the party wall.",
+ "description": "Island 3200 x 1200 perpendicular to the 1985 rear wall (built around it), sink run + wall cabinets and a tall run along the party wall. No pendant (owner 2026-12-08); the run wraps on into the shed in shed/nook_kitchen_wrap.",
  "requires": ["layout:kitchen_in_house"],
  "items": [
   {
@@ -53,15 +53,6 @@
    "note": "Perpendicular to the 1985 rear wall (along y), x 2160-3360 / y 6620-9820, enclosing the pier x 2600-3230 (owner). Owner 2026-12-04 (sketch pad 'Extend the island a bit like this'): street end extended by 400 mm (y 7020 -> 6620, w 2800 -> 3200). Owner 2026-12-06 (later): full cabinets on BOTH long sides - worktop widened 1000 -> 1200 towards the end wall (x 2360 -> 2160; the 1210 aisle to the sink run is unchanged), so two rows of 600 deep base units stand back to back. COOK SIDE (x 2760-3360, 600 deep, facing the sink run across the 1210 aisle), street -> garden: 320 end drawers/tray pull-out (y 6620-6940); 60 cm oven under the induction hob (y 6940-7540, hob + oven centre y 7240, offset 620); 45 cm compact combi-microwave in a 600 base unit with a drawer under it (y 7540-8140, centre 7840); 260 pull-out (y 8140-8400); pier zone (y 8400-8665, x 2600-3230 enclosed); 600 + 555 drawer units on the garden side of the pier (y 8665-9820). BACK SIDE (x 2160-2760, end-wall side): 600 deep cupboards/drawers y 6620-8400 (3 x ~590, plates/glasses/pans) up to the pier zone; garden side of the pier (y 8665-9820) 300 deep shallow cupboards (x 2460-2760) under a 300 knee-space overhang (x 2160-2460) for the 2 bar stools (kept). [SUPERSEDED, see 2026-12-06 (owner, latest) at the end of this note] Oven door drop ~500 into the 1210 aisle leaves ~710 to the run; the compact oven (door ~450) is opposite the dishwasher (y 7570-8170, door ~600): 450 + 600 = 1050 < 1210, so both doors can be open without touching, but the aisle is then blocked. Induction hob over a built-under oven: use a combination approved by the manufacturer (oven with cooling fan). Worktop 1200 deep throughout. Before 2026-12-06 (later): 1000 deep worktop, 400 deep back-side cupboards up to the pier only. 2026-12-06 (owner, latest): bar stools removed - the island is closed on both sides; the back side is full depth over the whole length, flush at x 2160, with no step and no knee overhang: back units y 6620-8400 and y 8665-9820 are 600 deep and a 440 deep shallow unit (x 2160-2600, fronts flush) wraps the pier zone y 8400-8665 (the pier occupies x 2600-2760 behind the cook row). SUPERSEDED (same day, earlier): the garden side of the pier had 300 deep shallow cupboards (x 2460-2760) under a 300 knee-space overhang (x 2160-2460) for 2 bar stools, and nothing stood next to the pier.",
    "encloses": ["W_rear_orig"],
    "room": "R_kitchen_o2"
-  },
-  {
-   "id": "V_pendant_island",
-   "type": "pendant_light",
-   "x": 2760.0,
-   "y": 7750.0,
-   "rotation": 90,
-   "w": 900,
-   "note": "Pendant light above the house-side end of the kitchen island."
   },
   {
    "id": "H_cook",
