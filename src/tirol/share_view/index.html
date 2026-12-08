@@ -25,7 +25,6 @@
   main { position:relative; flex:1; min-height:0; }
   canvas { display:block; width:100%; height:100%; touch-action:none; outline:none; }
   #info { position:absolute; left:12px; bottom:10px; right:12px; pointer-events:none; display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:12px; }
-  #title { max-width:60ch; }
   #status { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:var(--bg); transition:opacity .25s; }
   #status.done { opacity:0; pointer-events:none; }
   #bar { width:min(260px,60vw); height:4px; background:var(--line); border-radius:2px; overflow:hidden; }
@@ -47,12 +46,11 @@
   <div class="views" id="views">
     <button data-view="top">Plan view</button>
     <button data-view="bird">Bird's-eye</button>
-    <button data-view="reset">Reset</button>
   </div>
 </header>
 <main>
   <canvas id="c" tabindex="0" aria-label="3D model viewer"></canvas>
-  <div id="info"><span id="title"></span><span id="hint">Drag: orbit &middot; right-drag / two fingers: pan &middot; wheel / pinch: zoom</span></div>
+  <div id="info"><span></span><span id="hint">Drag: orbit &middot; right-drag / two fingers: pan &middot; wheel / pinch: zoom</span></div>
   <div id="status"><div id="msg">Loading model</div><div id="bar"><i></i></div><div id="err"></div></div>
 </main>
 <script type="module">
@@ -207,7 +205,7 @@ function frame(kind, instant) {
   const fov = THREE.MathUtils.degToRad(camera.fov);
   const dist = (radius / Math.sin(Math.min(fov, fov * camera.aspect) / 2)) * 0.85;
   const dir = kind === "top" ? new THREE.Vector3(0, 1, 0.001)
-    : new THREE.Vector3(-0.55, 0.8, 0.9);        // bird's-eye / reset: from the front-left, above
+    : new THREE.Vector3(-0.55, 0.8, 0.9);        // bird's-eye: from the front-left, above
   const to = c.clone().add(dir.normalize().multiplyScalar(dist * (kind === "top" ? 0.9 : 0.95)));
   if (instant) { camera.position.copy(to); controls.target.copy(c); controls.update(); return; }
   anim = { t0: performance.now(), from: camera.position.clone(), fromT: controls.target.clone(), to, toT: c };
@@ -228,20 +226,21 @@ controls.addEventListener("start", () => { anim = null; });
 
 // ---- plan selection ----------------------------------------------------------------------
 async function select(name, instant) {
-  const plan = plans.find((p) => p.name === name) || plans[0];
+  const plan = plans.find((p) => p.name === name) || defaultPlan();
   const my = ++token;
   current = plan;
   document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.name === plan.name));
-  $("#title").textContent = plan.title || "";
   if (!cache.has(plan.name)) { statusEl.classList.remove("done"); barEl.style.width = "0"; errEl.textContent = ""; }
   try {
     const g = await load(plan);
     if (my !== token) return;
+    const first = !model;
     if (model) scene.remove(model);
     model = g; scene.add(g);
     box = new THREE.Box3().setFromObject(g);
     controls.maxDistance = box.getSize(new THREE.Vector3()).length() * 4;
-    frame("bird", true);
+    // All plans share one origin, so switching keeps the current camera; only the first model is framed.
+    if (first) frame("bird", true);
     statusEl.classList.add("done");
   } catch (e) {
     if (my !== token) return;
@@ -249,10 +248,12 @@ async function select(name, instant) {
     errEl.textContent = String(e.message || e);
   }
 }
+const DEFAULT_PLAN = "optie_1";
+const defaultPlan = () => plans.find((p) => p.name === DEFAULT_PLAN) || plans[0];
 const slug = (n) => n.replace("_", "-");
 function fromHash() {
   const h = decodeURIComponent(location.hash.slice(1)).replace("-", "_");
-  return plans.find((p) => p.name === h)?.name || plans[0].name;
+  return plans.find((p) => p.name === h)?.name || defaultPlan().name;
 }
 addEventListener("hashchange", () => select(fromHash()));
 // Show unexpected errors on the page (no dev tools on a phone).
@@ -262,7 +263,7 @@ addEventListener("unhandledrejection", (e) => report(e.reason && (e.reason.messa
 
 $("#views").addEventListener("click", (e) => {
   const v = e.target.closest("button")?.dataset.view;
-  if (v) frame(v === "reset" ? "bird" : v);
+  if (v) frame(v);
 });
 
 try {
