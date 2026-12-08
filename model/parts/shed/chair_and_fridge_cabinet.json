@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "One Luca lounge chair in the shed's main leg plus the recessed (blue) fridge cabinet in the rear leg; room zone kitchen.",
+ "description": "One Sklum Evani lounge chair in the shed's main leg plus the recessed (blue) fridge cabinet in the rear leg; room zone kitchen.",
  "requires": ["shed_structure"],
  "rooms_modify": [
   {
@@ -14,14 +14,14 @@
  "items": [
   {
    "id": "P_chair",
-   "type": "armchair_luca",
-   "label": "Luca lounge chair (nook)",
-   "x": 5451,
+   "type": "armchair_evani",
+   "label": "Evani lounge chair (nook)",
+   "x": 5610,
    "y": 10023,
    "rotation": 270,
    "room": "R_kast",
-   "color": "#E6B08C",
-   "note": "Owner 2026-12-06 (product pick): Bronx71 'Luca' armless chenille lounge chair in peach (library armchair_luca, 920 x 1070 x 740, photo data/inspiratie/fauteuil-shed.webp). ONE chair: the main leg is only free over y 9260..10825 (K_counter's garden face y 9250; past y 10835 the legroom would hit the fridge cabinet S_shed_cab_rear), 1565 mm, so a pair (1840) does not fit. Back 10 mm off the lining (x 6080), x 5010..6080, y 9583..10503, centred in the free length; 1070 deep, projects 190 mm past the house-wall line x 5200, 450 legroom to x 4560, its front 190 mm (x 5010..5200) touches the corners of K_counter's garden-side work zone (3%) and of the fridge cabinet's front zone (13%, fridge door hinged west, so it opens away) - accepted, flagged as warnings. Side-table room at both sides. Replaces P_sofa (sofa_1_5). Previous: Sitting nook in the old shed (lead decision 2026-12-06, replaces the green tall run K_shed_tall; item style as optie_2's P_sofa, commit 7c16ef6): compact 2-seat sofa in the main leg, back 10 mm off the 150 lining of the east wall (x 6080), facing west to the kitchen/dining and the garden doors. 1500 x 860 (library sofa_1_5 at its maximum length, depth reduced to 860 for the 890 clear width): x 5220-6080, y 9300-10800. The main leg is only free over y 9260-10825 (K_counter's east end / garden face y 9250 to the south, the corner pillar W_shed_pillar from y 10835 to the north), so a 1900-2000 sofa does not fit; 1500 is the longest that keeps 50 mm to the counter line and 35 mm to the pillar. 2026-12-06: the pillar is gone, but the sofa stays 1500 (library maximum; past y 10835 its legroom would hit the side of the fridge cabinet S_shed_cab_rear); the open corner behind the north arm is a side-table / shelf pocket. Front edge 20 mm inside the house-wall line (x 5200), 450 legroom to x 4770, clear of K_counter's work aisle and of the sink (moved west to ~x 4400). The 890 x 460 pocket behind the counter's east end (x 5200-6090, y 8792-9250) becomes a side table / shelf at the sofa's south arm (not modelled). 2120 mm ceiling: low, cosy nook, accepted."
+   "color": "#D8CBB6",
+   "note": "Owner 2026-12-08: Sklum 'Evani' (chrome tube sled frame, tapioca-beige chenille; library armchair_evani, 850 x 940 x 800) replaces the Bronx71 Luca in all options. Back 10 mm off the east lining (x 6080), facing west: x 5140..6080, y 9598..10448. Previous (Luca): Owner 2026-12-06 (product pick): Bronx71 'Luca' armless chenille lounge chair in peach (library armchair_luca, 920 x 1070 x 740, photo data/inspiratie/fauteuil-shed.webp). ONE chair: the main leg is only free over y 9260..10825 (K_counter's garden face y 9250; past y 10835 the legroom would hit the fridge cabinet S_shed_cab_rear), 1565 mm, so a pair (1840) does not fit. Back 10 mm off the lining (x 6080), x 5010..6080, y 9583..10503, centred in the free length; 1070 deep, projects 190 mm past the house-wall line x 5200, 450 legroom to x 4560, its front 190 mm (x 5010..5200) touches the corners of K_counter's garden-side work zone (3%) and of the fridge cabinet's front zone (13%, fridge door hinged west, so it opens away) - accepted, flagged as warnings. Side-table room at both sides. Replaces P_sofa (sofa_1_5). Previous: Sitting nook in the old shed (lead decision 2026-12-06, replaces the green tall run K_shed_tall; item style as optie_2's P_sofa, commit 7c16ef6): compact 2-seat sofa in the main leg, back 10 mm off the 150 lining of the east wall (x 6080), facing west to the kitchen/dining and the garden doors. 1500 x 860 (library sofa_1_5 at its maximum length, depth reduced to 860 for the 890 clear width): x 5220-6080, y 9300-10800. The main leg is only free over y 9260-10825 (K_counter's east end / garden face y 9250 to the south, the corner pillar W_shed_pillar from y 10835 to the north), so a 1900-2000 sofa does not fit; 1500 is the longest that keeps 50 mm to the counter line and 35 mm to the pillar. 2026-12-06: the pillar is gone, but the sofa stays 1500 (library maximum; past y 10835 its legroom would hit the side of the fridge cabinet S_shed_cab_rear); the open corner behind the north arm is a side-table / shelf pocket. Front edge 20 mm inside the house-wall line (x 5200), 450 legroom to x 4770, clear of K_counter's work aisle and of the sink (moved west to ~x 4400). The 890 x 460 pocket behind the counter's east end (x 5200-6090, y 8792-9250) becomes a side table / shelf at the sofa's south arm (not modelled). 2120 mm ceiling: low, cosy nook, accepted."
   },
   {
    "id": "S_shed_cab_rear",

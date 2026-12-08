@@ -1016,7 +1016,8 @@ CATALOG_EXTRA = {
 ITEM_MAP = {
     "sofa_2": "sofa", "sofa_3": "sofa", "sofa_1_5": "sofa", "sofa_corner": "sofa",
     "sofa_l": "sofa", "sofa_chaise_l": "sofa", "sofa_fat_joe": "sofa",  # L: two sofas (add_l_sofa) unless OWN_GLBS
-    "armchair": "livingroom-chair", "armchair_luca": "livingroom-chair", "ottoman": "stool", "bar_stool": "stool",
+    "armchair": "livingroom-chair", "armchair_luca": "livingroom-chair", "armchair_evani": "livingroom-chair",
+    "ottoman": "stool", "bar_stool": "stool",
     "coffee_table": "coffee-table",
     "dining_table_4": "dining-table", "dining_table_6": "dining-table", "dining_table_oval": "dining-table",
     "dining_table_organic": "dining-table",
@@ -1151,6 +1152,7 @@ def add_l_sofa(scene: Scene, it, name: str) -> list[str]:
 OWN_GLBS = {
     "sofa_fat_joe": {"path": "assets/furniture/sofa_fat_joe.glb", "name": "Sofa Fat Joe (Loods 5)"},
     "armchair_luca": {"path": "assets/furniture/armchair_luca.glb", "name": "Lounge chair Luca (Bronx71)"},
+    "armchair_evani": {"path": "assets/furniture/armchair_evani.glb", "name": "Lounge chair Evani (Sklum)"},
     "dining_table_organic": {"path": "assets/furniture/dining_table_organic.glb", "name": "Organic dining table"},
 }
 _GLB_MAGIC, _CHUNK_JSON = 0x46546C67, 0x4E4F534A  # b"glTF", b"JSON"

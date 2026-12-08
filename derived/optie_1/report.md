@@ -14,7 +14,7 @@
 
 ## Clearance zones
 
-- **warning**: S_shed_cab_n_main (wardrobe): front clearance (900 mm) 6% blocked by P_chair_s `S_shed_cab_n_main, P_chair_s`
+- **warning**: S_shed_cab_n_main (wardrobe): front clearance (900 mm) 4% blocked by P_chair_s `S_shed_cab_n_main, P_chair_s`
 - **warning**: S_shed_cab_n_rear (wardrobe): front clearance (900 mm) 4% blocked by P_chair_s `S_shed_cab_n_rear, P_chair_s`
 
 ## Walkway widths

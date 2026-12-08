@@ -713,6 +713,109 @@ def build_luca(f: StyledItemFrame, fab, plinth_mat) -> None:
         _lean_front(back, lean)
 
 
+EVANI_COLOUR = "#D8CBB6"  # Sklum 'Evani' chenille, Tapiocabeige
+
+
+def chrome_material() -> bpy.types.Material:
+    """Polished chrome for tubular-steel frames (Sklum Evani)."""
+    from materials import build_pbr_material
+
+    return bpy.data.materials.get("chrome_polished") or build_pbr_material(
+        "chrome_polished", {"color": "#E4E4E6", "roughness": 0.08, "metallic": 1.0}
+    )
+
+
+def canvas_material() -> bpy.types.Material:
+    """Natural canvas / sling fabric."""
+    from materials import build_pbr_material
+
+    return bpy.data.materials.get("canvas_natural") or build_pbr_material(
+        "canvas_natural", {"color": "#E3D8C4", "roughness": 0.9}
+    )
+
+
+def _fillet(pts, radius: float, closed: bool, seg: int = 8):
+    """Round every corner of a polyline (3D points) with an arc of `radius` (clamped to half the shorter leg)."""
+    from mathutils import Vector
+
+    v = [Vector(p) for p in pts]
+    n = len(v)
+    out = []
+    for i in range(n):
+        if not closed and i in (0, n - 1):
+            out.append(v[i])
+            continue
+        a, b, c = v[i - 1], v[i], v[(i + 1) % n]
+        d1, d2 = (a - b), (c - b)
+        r = min(radius, d1.length / 2, d2.length / 2)
+        p1, p2 = b + d1.normalized() * r, b + d2.normalized() * r
+        for k in range(seg + 1):  # quadratic Bezier through the corner: smooth, close to an arc
+            t = k / seg
+            out.append((1 - t) ** 2 * p1 + 2 * (1 - t) * t * b + t**2 * p2)
+    return out
+
+
+def _tube(f: StyledItemFrame, pts, r: float, mat, closed: bool = False, bend: float = 0.06) -> bpy.types.Object:
+    """Round tube of radius `r` along a local polyline (x, y, z in the item frame, m), corners bent at `bend`."""
+    f.n += 1
+    name = f"{f.it['id']}_{f.n:02d}"
+    ca, sa = math.cos(f.a), math.sin(f.a)
+    path = _fillet(pts, bend, closed)
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth, cu.bevel_resolution, cu.use_fill_caps = r, 4, True
+    sp = cu.splines.new("POLY")
+    sp.points.add(len(path) - 1)
+    for p, q in zip(sp.points, path, strict=True):
+        p.co = (f.cx + q.x * ca - q.y * sa, f.cy + q.x * sa + q.y * ca, f.z0 + q.z, 1.0)
+    sp.use_cyclic_u = closed
+    tmp = bpy.data.objects.new(name + "_crv", cu)
+    f.coll.objects.link(tmp)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+    f.coll.objects.unlink(tmp)
+    bpy.data.objects.remove(tmp)
+    bpy.data.curves.remove(cu)
+    me.materials.append(mat)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    ob = bpy.data.objects.new(name, me)
+    f.coll.objects.link(ob)
+    ob["item_id"], ob["item_type"], ob["category"] = f.it["id"], f.it.get("type", ""), f.it.get("category", "")
+    return ob
+
+
+def build_evani(f: StyledItemFrame, fab, metal, sling) -> None:
+    """Sklum 'Evani' lounge chair (library armchair_evani): chrome tubular-steel sled frame, canvas seat and back
+    slings, loose plump chenille cushions on the seat, back and both arms (photo: Sklum product page).
+
+    Listed W 85 x D 94 x H 80, seat 50, arm 73. Each side is one closed tube loop: a floor runner, a rear post up
+    to the back, the arm rail sloping forward and a front post down to the runner; cross rails at the front of
+    the seat and the top of the back carry the slings. Every piece stays inside the item box."""
+    w, d, h = f.w, f.d, f.h
+    r = 0.0125
+    xs = w / 2 - 0.05  # tube centre lines, inside the overhanging arm cushions
+    yf, yb = -d / 2 + 0.08, d / 2 - r - 0.002  # front / rear of the frame (rear tubes = deepest point)
+    z_arm, z_back, z_seat = 0.56, 0.70, 0.36
+    for sx in (-1, 1):
+        x = sx * xs
+        _tube(f, [(x, yf, r), (x, yb, r), (x, yb - 0.04, z_back), (x, yf + 0.02, z_arm), (x, yf, z_seat)],
+              r, metal, closed=True, bend=0.07)  # fmt: skip
+    _tube(f, [(-xs, yf + 0.03, z_seat), (xs, yf + 0.03, z_seat)], r, metal)  # front seat rail
+    _tube(f, [(-xs, yb - 0.035, z_back - 0.02), (xs, yb - 0.035, z_back - 0.02)], r, metal)  # top back rail
+    # canvas slings: seat (front rail -> rear posts, sagging) and back (behind the back cushion)
+    f.box(0, (yf + yb) / 2 - 0.02, 0.30, 2 * xs - 0.03, yb - yf - 0.10, 0.012, sling, extra_rot=(-0.10, 0, 0))
+    f.box(0, yb - 0.06, 0.32, 2 * xs - 0.03, 0.012, z_back - 0.34, sling, extra_rot=(-0.06, 0, 0))
+    # loose cushions
+    ai = w / 2 - 0.20  # inner edge of the arm cushions
+    f.pillow(-ai + 0.01, ai - 0.01, -d / 2 + 0.06, yb - 0.10, 0.31, 0.50, fab, 0.07, (0.01, 0.01, 0, 0.03, 0.03, 0.0))
+    back = f.pillow(-ai + 0.02, ai - 0.02, yb - 0.36, yb - 0.07, 0.45, h, fab, 0.09, (0.01, 0.01, 0.01, 0.04, 0.03, 0))
+    _lean_front(back, 0.10)
+    for sx in (-1, 1):  # big rolled arm pillows lying over the arm rails, overhanging at the front
+        x0, x1 = (ai, w / 2) if sx > 0 else (-w / 2, -ai)
+        f.pillow(x0, x1, -d / 2, yb - 0.12, 0.47, 0.73, fab, 0.10, (0.02, 0.02, 0.0, 0.04, 0.03, 0.0))
+
+
 def _organic_table_top(f: StyledItemFrame, z0: float, z1: float, mat) -> None:
     """Pebble table top: prism of the item's world footprint (geometry.json polygon, mm) between z0 and z1 (m)."""
     f.n += 1
@@ -957,6 +1060,10 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
     elif t == "armchair_luca":
         fab = mats[tag] if tag and tag in mats else chenille_material(it.get("color"))
         build_luca(f, fab, mats["metal_hardware"])
+
+    elif t == "armchair_evani":
+        fab = mats[tag] if tag and tag in mats else chenille_material(it.get("color") or EVANI_COLOUR)
+        build_evani(f, fab, chrome_material(), canvas_material())
 
     elif t == "dining_table_organic":  # pebble top, two pedestals, 3 + 3 chairs along the sides + 1 at each end
         wood = accent_mat or mats["dining_wood"]
