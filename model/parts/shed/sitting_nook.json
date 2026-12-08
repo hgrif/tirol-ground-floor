@@ -16,18 +16,8 @@
    "id": "P_chair_s",
    "type": "armchair_luca",
    "label": "Luca lounge chair (nook)",
-   "x": 5545.0,
-   "y": 9325.0,
-   "rotation": 270,
-   "color": "#E6B08C",
-   "note": "Back 10 mm off the east lining (x 6090)."
-  },
-  {
-   "id": "P_chair_n",
-   "type": "armchair_luca",
-   "label": "Luca lounge chair (nook)",
-   "x": 5545.0,
-   "y": 10245.0,
+   "x": 5451,
+   "y": 10023,
    "rotation": 270,
    "color": "#E6B08C",
    "note": "Back 10 mm off the east lining (x 6090)."
@@ -35,10 +25,10 @@
   {
    "id": "P_floor_lamp",
    "type": "floor_lamp",
-   "x": 5880.0,
-   "y": 10973.0,
+   "x": 5786,
+   "y": 8992,
    "rotation": 270,
-   "note": "Against the east lining in the rear corner, beside the north chair's arm."
+   "note": "Against the east lining in the south (house-side) corner, beside the chair (Pascal pull 2026-12-08)."
   }
  ]
 }
