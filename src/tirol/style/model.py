@@ -75,8 +75,10 @@ class MaterialSpec(_Strict):
     pattern: MaterialPattern = "solid"
     scale: float = Field(default=1.0, gt=0.0)
     bump_strength: float = Field(default=0.08, ge=0.0, le=1.0)
-    texture: str | None = None  # image_tile: repo-relative image of one tile (square)
-    tile_size_mm: float | None = Field(default=None, gt=0.0)  # image_tile: real-world edge length of that tile
+    texture: str | None = None  # image_tile: repo-relative image of one tile (one seamless repeat)
+    tile_size_mm: float | None = Field(default=None, gt=0.0)  # image_tile: real-world width (x) of that tile
+    # image_tile: real-world height (y) of a non-square tile (e.g. a hexagonal/kubus repeat); None = square
+    tile_size_y_mm: float | None = Field(default=None, gt=0.0)
     rotation_deg: float = 0.0  # image_tile: rotate the tile grid about Z (45 = laid diagonally to the house grid)
     note: str = ""
     # Layer-2 AI mood: binding wording for this material; with `texture` the image is attached as a sample
