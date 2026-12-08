@@ -1,0 +1,34 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Fork of shed/sitting_nook: Sitting nook in the old shed: two Luca lounge chairs against the east lining facing the kitchen / dining room, a floor lamp in the rear corner; room zone living. Shared by optie_1 and optie_2.",
+ "requires": ["shed_structure"],
+ "rooms_modify": [
+  {
+   "id": "R_kast",
+   "name_en": "Sitting nook (insulated old shed)",
+   "zone": "living",
+   "polygon": [[5200, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10835], [5200, 10835]],
+   "note": "Lined interior of the old shed (150 mm W_shed_insul, 2130 mm ceiling), open to the kitchen / dining along the house-wall line x 5200 (main leg, y 8792..10835) and along y 10835 (rear leg, x 4350..5200); the corner (5200, 10835) is open floor, the end pillars sit flush with the lining. Main leg = two lounge chairs, rear leg = floor lamp."
+  }
+ ],
+ "items": [
+  {
+   "id": "P_chair_s",
+   "type": "armchair_luca",
+   "label": "Luca lounge chair (nook)",
+   "x": 5451,
+   "y": 10023,
+   "rotation": 270,
+   "color": "#E6B08C",
+   "note": "Back 10 mm off the east lining (x 6090)."
+  },
+  {
+   "id": "P_floor_lamp",
+   "type": "floor_lamp",
+   "x": 5786,
+   "y": 8992,
+   "rotation": 270,
+   "note": "Against the east lining in the south (house-side) corner, beside the chair (Pascal pull 2026-12-08)."
+  }
+ ]
+}

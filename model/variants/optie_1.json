@@ -7,9 +7,9 @@
  "description": "Island parallel to the 1985 rear wall, kitchen in the extension behind a glass wall, shed as sitting nook, living at the front. History and assumptions: docs/variant_history/optie_1.md.",
  "parts": {
   "shed_structure": "two_pillars",
-  "shed": "sitting_nook",
+  "shed": "nook_cabinets",
   "wc": "wall_hung_koof",
-  "hall": "open_stair",
+  "hall": "extended",
   "storage": "shorter",
   "layout": "glass_wall_kitchen_in_extension",
   "kitchen": "island_parallel",
@@ -44,8 +44,7 @@
     "side": "right",
     "color": "#C26450",
     "note": "starter accent (tirol_main terracotta), WC board"
-   },
-   {"wall": "W_entree", "side": "left", "color": "#737E4B", "note": "starter accent (tirol_main olive moss)"}
+   }
   ]
  }
 }
