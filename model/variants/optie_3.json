@@ -1,13 +1,13 @@
 {
  "$schema": "variant.schema.json",
  "name": "optie_3",
- "title": "Owner sketch option III — through-wall counter, insulated shed as sitting nook, storage as second entrance, low chaise sofa towards the window (as optie_2) with ottoman",
+ "title": "Owner sketch option III — through-wall counter, shed as recessed appliance cabinets, storage door to the living room, chaise sofa by the front window, 8-seat organic table",
  "status": "owner_sketch",
  "source_sketch": "data/schetsen/optie_3.heic",
- "description": "Counter through the 1985 rear wall, storage as a second entrance (mudroom), extended hall, shed as sitting nook, sofa towards the window (as optie_2) with ottoman. History and assumptions: docs/variant_history/optie_3.md.",
+ "description": "Counter through the 1985 rear wall (open, no slats) with two tall cabinets on the party wall, storage entered from the living room through a new door in the end wall (engineer), two lounge chairs where the cabinet strip was, extended hall, shed with recessed fridge/oven/freezer cabinets, sofa by the front window, 8 chairs at the dining table, no lamps. History and assumptions: docs/variant_history/optie_3.md.",
  "parts": {
   "shed_structure": "two_pillars",
-  "shed": "chair_and_fridge_cabinet",
+  "shed": "recessed_appliance_cabinets",
   "wc": "wall_hung_koof",
   "hall": "extended",
   "storage": "mudroom_cabinet_strip",
@@ -25,7 +25,8 @@
   "Counter, tall units, coffee niche and cabinets are fixed to the floor: keep them out of the underfloor-heating loops (pipe-free zones).",
   "Desk against the load-bearing party wall: no fixing/chasing problem (no pipes in the party wall).",
   "Shed (standard for all options, owner 2026-12-04): X_right and X_dining_kast removed; the beams along both old wall lines meet on the 200 x 200 corner pillar W_shed_pillar (x 5200-5400, y 10820-11020); a ~200 mm beam/bulkhead (underside ~1920) runs above the recessed cabinet fronts. Beam sizes, bearing on X_rear_dining/X_kast and the pillar footing -> structural engineer. W_shed_insul (150, non-load-bearing): check vapour control / condensation against the single-leaf shed brickwork. [SUPERSEDED 2026-12-06: no corner pillar; two end pillars W_shed_pillar_s / W_shed_pillar_w + two intersecting beams, see 'Shed structure 2026-12-06'.]",
-  "Shed structure 2026-12-06 (owner): no corner pillar. Two steel beams along the old X_right line (x 5200) and the old X_dining_kast line (y 10835) intersect at (5200, 10835) without a post (beam-to-beam connection; one carries the other). The X_right beam bears on the 1985 rear wall / party-wall end and on W_shed_pillar_s (x 5200-5405, y 8665-8792) at its south end; the X_dining_kast beam bears on W_shed_pillar_w (x 4200-4350, y 10835-11035) at its west end, next to X_rear_dining. Both pillars sit flush with the 150 shed lining (sections drawn at lining thickness: 205 x 127 and 150 x 200). The beams mostly carry the extension (uitbouw) roof -> structural engineer to size both beams, the beam-to-beam connection, the pillars (section, fire/thermal detailing inside the lining) and their footings / pile load transfer, checked against the 1995 extension drawings."
+  "Shed structure 2026-12-06 (owner): no corner pillar. Two steel beams along the old X_right line (x 5200) and the old X_dining_kast line (y 10835) intersect at (5200, 10835) without a post (beam-to-beam connection; one carries the other). The X_right beam bears on the 1985 rear wall / party-wall end and on W_shed_pillar_s (x 5200-5405, y 8665-8792) at its south end; the X_dining_kast beam bears on W_shed_pillar_w (x 4200-4350, y 10835-11035) at its west end, next to X_rear_dining. Both pillars sit flush with the 150 shed lining (sections drawn at lining thickness: 205 x 127 and 150 x 200). The beams mostly carry the extension (uitbouw) roof -> structural engineer to size both beams, the beam-to-beam connection, the pillars (section, fire/thermal detailing inside the lining) and their footings / pile load transfer, checked against the 1995 extension drawings.",
+  "2026-12-08 (owner): NEW door opening O_storage_living (930 x 2300, y 5800-6730) in the end wall W_left (load-bearing exterior cavity wall, kopgevel) between the storage and the living room -> structural engineer: lintel over both leaves, bearing lengths and the effect on the end wall. The old passage O_strip_passage in the storage partition is closed again (solid X_berging_kitchen_o3)."
  ],
  "camera": {"location": [900, 4600, 1600], "target": [4600, 9800, 1100], "lens": 18},
  "cameras": {

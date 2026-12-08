@@ -11,130 +11,838 @@
   "Stair light: two-way with a switch at the top of the stair on the 1st floor (outside this plan).",
   "Wall chasing: in 1985 walls keep 25 cm clear on either side of existing vertical conduits above old sockets/switches (HL p.6). Confirm routes with the installer. Party wall: no chasing without checking the neighbour side."
  ],
- "targets": {"R_kast": 150, "R_kitchen_strip": 200},
+ "targets": {
+  "R_kast": 150,
+  "R_kitchen_strip": 200
+ },
  "circuits": [
-  {"id": "C1", "name": "Lighting: living + kitchen strip", "kind": "lighting"},
-  {"id": "C2", "name": "Lighting: hall, WC, stair, meter cupboard, front outdoor", "kind": "lighting"},
-  {"id": "C3", "name": "Lighting: kitchen, mudroom, sitting nook, side-entrance outdoor", "kind": "lighting"},
-  {"id": "C4", "name": "Lighting: dining + garden outdoor", "kind": "lighting"},
-  {"id": "C5", "name": "Sockets: living + desk", "kind": "sockets"},
-  {"id": "C6", "name": "Sockets: kitchen worktop + Quooker", "kind": "sockets"},
-  {"id": "C7", "name": "Sockets: kitchen strip, dining, fridge, freezer", "kind": "sockets"},
-  {"id": "C8", "name": "Sockets: hall, mudroom, nook, garden", "kind": "sockets"},
-  {"id": "C9", "name": "Hob (perilex, venting hob)", "kind": "dedicated", "phases": 2},
-  {"id": "C10", "name": "Oven", "kind": "dedicated"},
-  {"id": "C11", "name": "Combi microwave", "kind": "dedicated"},
-  {"id": "C12", "name": "Dishwasher", "kind": "dedicated"}
+  {
+   "id": "C1",
+   "name": "Lighting: living + kitchen strip",
+   "kind": "lighting"
+  },
+  {
+   "id": "C2",
+   "name": "Lighting: hall, WC, stair, meter cupboard, front outdoor",
+   "kind": "lighting"
+  },
+  {
+   "id": "C3",
+   "name": "Lighting: kitchen, mudroom, sitting nook, side-entrance outdoor",
+   "kind": "lighting"
+  },
+  {
+   "id": "C4",
+   "name": "Lighting: dining + garden outdoor",
+   "kind": "lighting"
+  },
+  {
+   "id": "C5",
+   "name": "Sockets: living + desk",
+   "kind": "sockets"
+  },
+  {
+   "id": "C6",
+   "name": "Sockets: kitchen worktop + Quooker",
+   "kind": "sockets"
+  },
+  {
+   "id": "C7",
+   "name": "Sockets: kitchen strip, dining, fridge, freezer",
+   "kind": "sockets"
+  },
+  {
+   "id": "C8",
+   "name": "Sockets: hall, mudroom, nook, garden",
+   "kind": "sockets"
+  },
+  {
+   "id": "C9",
+   "name": "Hob (perilex, venting hob)",
+   "kind": "dedicated",
+   "phases": 2
+  },
+  {
+   "id": "C10",
+   "name": "Oven",
+   "kind": "dedicated"
+  },
+  {
+   "id": "C11",
+   "name": "Combi microwave",
+   "kind": "dedicated"
+  },
+  {
+   "id": "C12",
+   "name": "Dishwasher",
+   "kind": "dedicated"
+  }
  ],
  "groups": [
-  {"id": "G_liv_main", "name": "Living: track over sofa + play zone", "dimmable": true},
-  {"id": "G_liv_mood", "name": "Living: wall lights, picture light, sofa floor lamp", "dimmable": true},
-  {"id": "G_desk", "name": "Desk lamp", "control": "local"},
-  {"id": "G_strip", "name": "Kitchen strip: spots over the bar side", "dimmable": true},
-  {"id": "G_kit_task", "name": "Kitchen: worktop LED profile", "dimmable": true},
-  {"id": "G_kit_general", "name": "Kitchen: downlights", "dimmable": true},
-  {"id": "G_kit_pendant", "name": "Kitchen: pendant over the counter", "dimmable": true},
-  {"id": "G_din_table", "name": "Dining: pendant over the table", "dimmable": true},
-  {"id": "G_din_general", "name": "Dining: downlights", "dimmable": true},
-  {"id": "G_mud", "name": "Mudroom / side entrance"},
-  {"id": "G_hall", "name": "Hall"},
-  {"id": "G_stair", "name": "Stair (two-way, top switch on the 1st floor)"},
-  {"id": "G_wc", "name": "WC"},
-  {"id": "G_mk", "name": "Meter cupboard", "control": "local"},
-  {"id": "G_nook", "name": "Sitting nook: wall light + floor lamp", "control": "local"},
-  {"id": "G_out_front", "name": "Outdoor: front door"},
-  {"id": "G_out_side", "name": "Outdoor: side entrance"},
-  {"id": "G_out_garden", "name": "Outdoor: garden doors"}
+  {
+   "id": "G_liv_main",
+   "name": "Living: track over sofa + play zone",
+   "dimmable": true
+  },
+  {
+   "id": "G_liv_mood",
+   "name": "Living: wall lights, picture light, sofa floor lamp",
+   "dimmable": true
+  },
+  {
+   "id": "G_desk",
+   "name": "Desk lamp",
+   "control": "local"
+  },
+  {
+   "id": "G_strip",
+   "name": "Kitchen strip: spots over the bar side",
+   "dimmable": true
+  },
+  {
+   "id": "G_kit_task",
+   "name": "Kitchen: worktop LED profile",
+   "dimmable": true
+  },
+  {
+   "id": "G_kit_general",
+   "name": "Kitchen: downlights",
+   "dimmable": true
+  },
+  {
+   "id": "G_kit_pendant",
+   "name": "Kitchen: pendant over the counter",
+   "dimmable": true
+  },
+  {
+   "id": "G_din_table",
+   "name": "Dining: pendant over the table",
+   "dimmable": true
+  },
+  {
+   "id": "G_din_general",
+   "name": "Dining: downlights",
+   "dimmable": true
+  },
+  {
+   "id": "G_mud",
+   "name": "Mudroom / side entrance"
+  },
+  {
+   "id": "G_hall",
+   "name": "Hall"
+  },
+  {
+   "id": "G_stair",
+   "name": "Stair (two-way, top switch on the 1st floor)"
+  },
+  {
+   "id": "G_wc",
+   "name": "WC"
+  },
+  {
+   "id": "G_mk",
+   "name": "Meter cupboard",
+   "control": "local"
+  },
+  {
+   "id": "G_nook",
+   "name": "Sitting nook: wall light + floor lamp",
+   "control": "local"
+  },
+  {
+   "id": "G_out_front",
+   "name": "Outdoor: front door"
+  },
+  {
+   "id": "G_out_side",
+   "name": "Outdoor: side entrance"
+  },
+  {
+   "id": "G_out_garden",
+   "name": "Outdoor: garden doors"
+  }
  ],
  "fixtures": [
-  {"id": "LF_liv_track", "type": "track", "group": "G_liv_main", "circuit": "C1", "path": [[2000, 900], [2000, 4900]], "count": 6,
-   "note": "4 m rail parallel to the sofa, fed from one ceiling point; spots aimed at the play zone, the sofa and the art wall."},
-  {"id": "LF_liv_wall_1", "type": "wall_light", "group": "G_liv_mood", "circuit": "C1", "x": 20, "y": 5600, "z": 1700},
-  {"id": "LF_liv_wall_2", "type": "wall_light", "group": "G_liv_mood", "circuit": "C1", "x": 20, "y": 6700, "z": 1700},
-  {"id": "LF_liv_picture", "type": "picture_light", "group": "G_liv_mood", "circuit": "C1", "x": 20, "y": 2900, "z": 2150,
-   "note": "Wall-washer over the gallery wall (L_art_1 / L_art_2)."},
-  {"id": "LF_liv_floor", "type": "floor_lamp", "group": "G_liv_mood", "x": 300, "y": 5150,
-   "note": "Reading lamp at the end of the sofa, on switched socket SK_liv_sofa."},
-  {"id": "LF_desk", "type": "desk_lamp", "group": "G_desk", "x": 4950, "y": 6600},
-  {"id": "LF_strip_1", "type": "surface_spot", "group": "G_strip", "circuit": "C1", "x": 1840, "y": 7650},
-  {"id": "LF_strip_2", "type": "surface_spot", "group": "G_strip", "circuit": "C1", "x": 2840, "y": 7650},
-  {"id": "LF_strip_3", "type": "surface_spot", "group": "G_strip", "circuit": "C1", "x": 4200, "y": 7650},
-  {"id": "LF_kit_task", "type": "led_strip", "group": "G_kit_task", "circuit": "C3", "path": [[1600, 8680], [5150, 8680]], "z": 2380,
-   "note": "LED profile on the garden face of the 1985 rear wall, just above the opening heads (2300), shining down onto the worktop. Mounting on the lintels: no fixing into the pier without the engineer."},
-  {"id": "LF_kit_dl_1", "type": "downlight", "group": "G_kit_general", "circuit": "C3", "x": 1500, "y": 10050},
-  {"id": "LF_kit_dl_2", "type": "downlight", "group": "G_kit_general", "circuit": "C3", "x": 2900, "y": 10050},
-  {"id": "LF_kit_dl_3", "type": "downlight", "group": "G_kit_general", "circuit": "C3", "x": 4300, "y": 10050},
-  {"id": "LF_kit_pendant", "type": "pendant", "group": "G_kit_pendant", "circuit": "C3", "item": "V_pendant_peninsula", "z": 1600,
-   "note": "The kitchen part's pendant, with the underside 700 above the worktop. It sits under the lichtstraat: see the findings."},
-  {"id": "LF_din_pendant", "type": "pendant", "group": "G_din_table", "circuit": "C4", "item": "V_pendant_dining", "z": 1450, "lumens": 1200,
-   "note": "The dining part's pendant, with the underside 700 above the table (the item's library default hangs at 1820)."},
-  {"id": "LF_din_dl_1", "type": "downlight", "group": "G_din_general", "circuit": "C4", "x": -2600, "y": 9050, "note": "Washes the cabinet strip fronts."},
-  {"id": "LF_din_dl_2", "type": "downlight", "group": "G_din_general", "circuit": "C4", "x": -1000, "y": 9050, "note": "Washes the oven / freezer column."},
-  {"id": "LF_din_dl_3", "type": "downlight", "group": "G_din_general", "circuit": "C4", "x": -3000, "y": 10650},
-  {"id": "LF_din_dl_4", "type": "downlight", "group": "G_din_general", "circuit": "C4", "x": -500, "y": 10650},
-  {"id": "LF_din_dl_5", "type": "downlight", "group": "G_din_general", "circuit": "C4", "x": -3300, "y": 12700},
-  {"id": "LF_din_dl_6", "type": "downlight", "group": "G_din_general", "circuit": "C4", "x": -600, "y": 12600},
-  {"id": "LF_din_dl_7", "type": "downlight", "group": "G_din_general", "circuit": "C4", "x": -3050, "y": 13700, "note": "Over the loveseat."},
-  {"id": "LF_mud_1", "type": "downlight", "group": "G_mud", "circuit": "C3", "x": -1400, "y": 3500},
-  {"id": "LF_mud_2", "type": "downlight", "group": "G_mud", "circuit": "C3", "x": -1450, "y": 5200},
-  {"id": "LF_mud_3", "type": "downlight", "group": "G_mud", "circuit": "C3", "x": -1550, "y": 6900},
-  {"id": "LF_hall", "type": "ceiling_light", "group": "G_hall", "circuit": "C2", "x": 4550, "y": 1900},
-  {"id": "LF_stair", "type": "wall_light", "group": "G_stair", "circuit": "C2", "x": 5190, "y": 4300, "z": 2100,
-   "note": "On the party-wall side above the first treads; check the neighbour side before chasing the party wall."},
-  {"id": "LF_wc", "type": "ceiling_light", "group": "G_wc", "circuit": "C2", "x": 3450, "y": 470, "lumens": 600},
-  {"id": "LF_mk", "type": "ceiling_light", "group": "G_mk", "circuit": "C2", "x": 3500, "y": 1190, "lumens": 300},
-  {"id": "LF_nook_wall", "type": "wall_light", "group": "G_nook", "circuit": "C3", "x": 6080, "y": 10000, "z": 1600,
-   "note": "Reading light over the lounge chair, switch on the fitting; ceiling construction of the old shed unknown."},
-  {"id": "LF_nook_floor", "type": "floor_lamp", "group": "G_nook", "item": "P_floor_lamp"},
-  {"id": "LF_out_front", "type": "outdoor_wall", "group": "G_out_front", "circuit": "C2", "x": 5150, "y": -300, "z": 2000, "outdoor": true},
-  {"id": "LF_out_side", "type": "outdoor_wall", "group": "G_out_side", "circuit": "C3", "x": -900, "y": 2110, "z": 2000, "outdoor": true},
-  {"id": "LF_out_garden_1", "type": "outdoor_wall", "group": "G_out_garden", "circuit": "C4", "x": 900, "y": 11130, "z": 2000, "outdoor": true},
-  {"id": "LF_out_garden_2", "type": "outdoor_wall", "group": "G_out_garden", "circuit": "C4", "x": 260, "y": 13760, "z": 2000, "outdoor": true}
+  {
+   "id": "LF_liv_track",
+   "type": "track",
+   "group": "G_liv_main",
+   "circuit": "C1",
+   "path": [
+    [
+     2000,
+     900
+    ],
+    [
+     2000,
+     4900
+    ]
+   ],
+   "count": 6,
+   "note": "4 m rail parallel to the sofa, fed from one ceiling point; spots aimed at the play zone, the sofa and the art wall."
+  },
+  {
+   "id": "LF_liv_wall_1",
+   "type": "wall_light",
+   "group": "G_liv_mood",
+   "circuit": "C1",
+   "x": 20,
+   "y": 5600,
+   "z": 1700
+  },
+  {
+   "id": "LF_liv_wall_2",
+   "type": "wall_light",
+   "group": "G_liv_mood",
+   "circuit": "C1",
+   "x": 20,
+   "y": 6700,
+   "z": 1700
+  },
+  {
+   "id": "LF_liv_picture",
+   "type": "picture_light",
+   "group": "G_liv_mood",
+   "circuit": "C1",
+   "x": 20,
+   "y": 2900,
+   "z": 2150,
+   "note": "Wall-washer over the gallery wall (L_art_1 / L_art_2)."
+  },
+  {
+   "id": "LF_liv_floor",
+   "type": "floor_lamp",
+   "group": "G_liv_mood",
+   "x": 300,
+   "y": 5150,
+   "note": "Reading lamp at the end of the sofa, on switched socket SK_liv_sofa."
+  },
+  {
+   "id": "LF_desk",
+   "type": "desk_lamp",
+   "group": "G_desk",
+   "x": 4950,
+   "y": 6600
+  },
+  {
+   "id": "LF_strip_1",
+   "type": "surface_spot",
+   "group": "G_strip",
+   "circuit": "C1",
+   "x": 1840,
+   "y": 7650
+  },
+  {
+   "id": "LF_strip_2",
+   "type": "surface_spot",
+   "group": "G_strip",
+   "circuit": "C1",
+   "x": 2840,
+   "y": 7650
+  },
+  {
+   "id": "LF_strip_3",
+   "type": "surface_spot",
+   "group": "G_strip",
+   "circuit": "C1",
+   "x": 4200,
+   "y": 7650
+  },
+  {
+   "id": "LF_kit_task",
+   "type": "led_strip",
+   "group": "G_kit_task",
+   "circuit": "C3",
+   "path": [
+    [
+     1600,
+     8680
+    ],
+    [
+     5150,
+     8680
+    ]
+   ],
+   "z": 2380,
+   "note": "LED profile on the garden face of the 1985 rear wall, just above the opening heads (2300), shining down onto the worktop. Mounting on the lintels: no fixing into the pier without the engineer."
+  },
+  {
+   "id": "LF_kit_dl_1",
+   "type": "downlight",
+   "group": "G_kit_general",
+   "circuit": "C3",
+   "x": 1500,
+   "y": 10050
+  },
+  {
+   "id": "LF_kit_dl_2",
+   "type": "downlight",
+   "group": "G_kit_general",
+   "circuit": "C3",
+   "x": 2900,
+   "y": 10050
+  },
+  {
+   "id": "LF_kit_dl_3",
+   "type": "downlight",
+   "group": "G_kit_general",
+   "circuit": "C3",
+   "x": 4300,
+   "y": 10050
+  },
+  {
+   "id": "LF_kit_pendant",
+   "type": "pendant",
+   "group": "G_kit_pendant",
+   "circuit": "C3",
+   "z": 1600,
+   "note": "Ceiling point for a pendant over the counter (owner 2026-12-08: no lamp items in the model; the point stays, at the former pendant position). Under the lichtstraat: see the findings.",
+   "x": 2100,
+   "y": 8960
+  },
+  {
+   "id": "LF_din_pendant",
+   "type": "pendant",
+   "group": "G_din_table",
+   "circuit": "C4",
+   "z": 1450,
+   "lumens": 1200,
+   "note": "Ceiling point over the centre of the 2800 table (owner 2026-12-08: no lamp items in the model); underside 700 above the table.",
+   "x": -2052,
+   "y": 11601
+  },
+  {
+   "id": "LF_din_dl_1",
+   "type": "downlight",
+   "group": "G_din_general",
+   "circuit": "C4",
+   "x": -2600,
+   "y": 9050,
+   "note": "Washes the cabinet strip fronts."
+  },
+  {
+   "id": "LF_din_dl_2",
+   "type": "downlight",
+   "group": "G_din_general",
+   "circuit": "C4",
+   "x": -1000,
+   "y": 9050,
+   "note": "Washes the oven / freezer column."
+  },
+  {
+   "id": "LF_din_dl_3",
+   "type": "downlight",
+   "group": "G_din_general",
+   "circuit": "C4",
+   "x": -3000,
+   "y": 10650
+  },
+  {
+   "id": "LF_din_dl_4",
+   "type": "downlight",
+   "group": "G_din_general",
+   "circuit": "C4",
+   "x": -500,
+   "y": 10650
+  },
+  {
+   "id": "LF_din_dl_5",
+   "type": "downlight",
+   "group": "G_din_general",
+   "circuit": "C4",
+   "x": -3300,
+   "y": 12700
+  },
+  {
+   "id": "LF_din_dl_6",
+   "type": "downlight",
+   "group": "G_din_general",
+   "circuit": "C4",
+   "x": -600,
+   "y": 12600
+  },
+  {
+   "id": "LF_din_dl_7",
+   "type": "downlight",
+   "group": "G_din_general",
+   "circuit": "C4",
+   "x": -3050,
+   "y": 13700,
+   "note": "Over the loveseat."
+  },
+  {
+   "id": "LF_mud_1",
+   "type": "downlight",
+   "group": "G_mud",
+   "circuit": "C3",
+   "x": -1400,
+   "y": 3500
+  },
+  {
+   "id": "LF_mud_2",
+   "type": "downlight",
+   "group": "G_mud",
+   "circuit": "C3",
+   "x": -1450,
+   "y": 5200
+  },
+  {
+   "id": "LF_mud_3",
+   "type": "downlight",
+   "group": "G_mud",
+   "circuit": "C3",
+   "x": -1550,
+   "y": 6900
+  },
+  {
+   "id": "LF_hall",
+   "type": "ceiling_light",
+   "group": "G_hall",
+   "circuit": "C2",
+   "x": 4550,
+   "y": 1900
+  },
+  {
+   "id": "LF_stair",
+   "type": "wall_light",
+   "group": "G_stair",
+   "circuit": "C2",
+   "x": 5190,
+   "y": 4300,
+   "z": 2100,
+   "note": "On the party-wall side above the first treads; check the neighbour side before chasing the party wall."
+  },
+  {
+   "id": "LF_wc",
+   "type": "ceiling_light",
+   "group": "G_wc",
+   "circuit": "C2",
+   "x": 3450,
+   "y": 470,
+   "lumens": 600
+  },
+  {
+   "id": "LF_mk",
+   "type": "ceiling_light",
+   "group": "G_mk",
+   "circuit": "C2",
+   "x": 3500,
+   "y": 1190,
+   "lumens": 300
+  },
+  {
+   "id": "LF_nook_wall",
+   "type": "wall_light",
+   "group": "G_nook",
+   "circuit": "C3",
+   "x": 6080,
+   "y": 10000,
+   "z": 1600,
+   "note": "Reading light over the lounge chair, switch on the fitting; ceiling construction of the old shed unknown."
+  },
+  {
+   "id": "LF_out_front",
+   "type": "outdoor_wall",
+   "group": "G_out_front",
+   "circuit": "C2",
+   "x": 5150,
+   "y": -300,
+   "z": 2000,
+   "outdoor": true
+  },
+  {
+   "id": "LF_out_side",
+   "type": "outdoor_wall",
+   "group": "G_out_side",
+   "circuit": "C3",
+   "x": -900,
+   "y": 2110,
+   "z": 2000,
+   "outdoor": true
+  },
+  {
+   "id": "LF_out_garden_1",
+   "type": "outdoor_wall",
+   "group": "G_out_garden",
+   "circuit": "C4",
+   "x": 900,
+   "y": 11130,
+   "z": 2000,
+   "outdoor": true
+  },
+  {
+   "id": "LF_out_garden_2",
+   "type": "outdoor_wall",
+   "group": "G_out_garden",
+   "circuit": "C4",
+   "x": 260,
+   "y": 13760,
+   "z": 2000,
+   "outdoor": true
+  }
  ],
  "switches": [
-  {"id": "SW_front", "x": 5190, "y": 300, "controls": ["G_hall", "G_out_front"], "note": "Inside the front door on the party wall; check the door's hinge side."},
-  {"id": "SW_hall_glass", "x": 3110, "y": 3700, "controls": ["G_hall"], "note": "Hall side of the glass door; two-way with SW_front."},
-  {"id": "SW_stair", "x": 5190, "y": 2700, "controls": ["G_stair"], "note": "Foot of the stair; two-way with the 1st floor."},
-  {"id": "SW_wc", "x": 3995, "y": 1100, "controls": ["G_wc"], "note": "In the hall beside the WC door."},
-  {"id": "SW_living", "x": 4195, "y": 4080, "kind": "dimmer", "controls": ["G_liv_main", "G_liv_mood"], "note": "Living side of the glass hall door."},
-  {"id": "SW_kitchen_house", "x": 10, "y": 8150, "kind": "dimmer", "controls": ["G_strip", "G_kit_general", "G_kit_task", "G_kit_pendant"],
-   "note": "End wall next to the passage O_rear_1: one panel for the kitchen scenes."},
-  {"id": "SW_kitchen_garden", "x": 900, "y": 10820, "controls": ["G_kit_general", "G_out_garden"], "note": "Beside the kitchen garden doors; two-way with SW_kitchen_house."},
-  {"id": "SW_dining_garden", "x": 45, "y": 13220, "kind": "dimmer", "controls": ["G_din_general", "G_din_table", "G_out_garden"], "note": "Beside the dining garden doors."},
-  {"id": "SW_dining_strip", "x": -1560, "y": 8680, "kind": "dimmer", "controls": ["G_din_general", "G_din_table"], "note": "In the side panel of the tall unit beside the mudroom door."},
-  {"id": "SW_mud_front", "x": -990, "y": 2480, "controls": ["G_mud", "G_out_side"], "note": "Inside the side entrance."},
-  {"id": "SW_mud_back", "x": -1500, "y": 7910, "controls": ["G_mud"], "note": "Mudroom side of the dining passage; two-way with SW_mud_front."}
+  {
+   "id": "SW_front",
+   "x": 5190,
+   "y": 300,
+   "controls": [
+    "G_hall",
+    "G_out_front"
+   ],
+   "note": "Inside the front door on the party wall; check the door's hinge side."
+  },
+  {
+   "id": "SW_hall_glass",
+   "x": 3110,
+   "y": 3700,
+   "controls": [
+    "G_hall"
+   ],
+   "note": "Hall side of the glass door; two-way with SW_front."
+  },
+  {
+   "id": "SW_stair",
+   "x": 5190,
+   "y": 2700,
+   "controls": [
+    "G_stair"
+   ],
+   "note": "Foot of the stair; two-way with the 1st floor."
+  },
+  {
+   "id": "SW_wc",
+   "x": 3995,
+   "y": 1100,
+   "controls": [
+    "G_wc"
+   ],
+   "note": "In the hall beside the WC door."
+  },
+  {
+   "id": "SW_living",
+   "x": 4195,
+   "y": 4080,
+   "kind": "dimmer",
+   "controls": [
+    "G_liv_main",
+    "G_liv_mood"
+   ],
+   "note": "Living side of the glass hall door."
+  },
+  {
+   "id": "SW_kitchen_house",
+   "x": 10,
+   "y": 8150,
+   "kind": "dimmer",
+   "controls": [
+    "G_strip",
+    "G_kit_general",
+    "G_kit_task",
+    "G_kit_pendant"
+   ],
+   "note": "End wall next to the passage O_rear_1: one panel for the kitchen scenes."
+  },
+  {
+   "id": "SW_kitchen_garden",
+   "x": 900,
+   "y": 10820,
+   "controls": [
+    "G_kit_general",
+    "G_out_garden"
+   ],
+   "note": "Beside the kitchen garden doors; two-way with SW_kitchen_house."
+  },
+  {
+   "id": "SW_dining_garden",
+   "x": 45,
+   "y": 13220,
+   "kind": "dimmer",
+   "controls": [
+    "G_din_general",
+    "G_din_table",
+    "G_out_garden"
+   ],
+   "note": "Beside the dining garden doors."
+  },
+  {
+   "id": "SW_dining_strip",
+   "x": -1560,
+   "y": 8680,
+   "kind": "dimmer",
+   "controls": [
+    "G_din_general",
+    "G_din_table"
+   ],
+   "note": "In the side panel of the tall unit beside the mudroom door."
+  },
+  {
+   "id": "SW_mud_front",
+   "x": -990,
+   "y": 2480,
+   "controls": [
+    "G_mud",
+    "G_out_side"
+   ],
+   "note": "Inside the side entrance."
+  },
+  {
+   "id": "SW_mud_back",
+   "x": -1500,
+   "y": 7910,
+   "controls": [
+    "G_mud"
+   ],
+   "note": "Mudroom side of the dining passage; two-way with SW_mud_front."
+  }
  ],
  "sockets": [
-  {"id": "SK_tv", "x": 3020, "y": 2500, "gangs": 3, "circuit": "C5", "note": "TV wall (behind the TV, z 300; add a cable duct up to the TV)."},
-  {"id": "SK_tv_data", "x": 3020, "y": 2300, "kind": "data", "gangs": 2},
-  {"id": "SK_liv_play", "x": 10, "y": 700, "gangs": 2, "circuit": "C5"},
-  {"id": "SK_liv_entree", "x": 3020, "y": 1400, "gangs": 2, "circuit": "C5"},
-  {"id": "SK_liv_sofa", "x": 10, "y": 5100, "gangs": 2, "circuit": "C5", "switched_by": "G_liv_mood"},
-  {"id": "SK_liv_back", "x": 10, "y": 6900, "gangs": 2, "circuit": "C5"},
-  {"id": "SK_desk_1", "x": 5190, "y": 5600, "z": 900, "gangs": 3, "circuit": "C5", "note": "Above the desk top."},
-  {"id": "SK_desk_2", "x": 5190, "y": 6700, "z": 900, "gangs": 2, "circuit": "C5"},
-  {"id": "SK_desk_data", "x": 5190, "y": 6150, "z": 900, "kind": "data", "gangs": 2},
-  {"id": "SK_strip", "x": 5190, "y": 7700, "gangs": 2, "circuit": "C7"},
-  {"id": "SK_bar", "x": 2000, "y": 8010, "z": 750, "kind": "under_counter", "gangs": 2, "circuit": "C7", "note": "Under the bar overhang (charging)."},
-  {"id": "SK_work_1", "x": 1800, "y": 9050, "z": 920, "kind": "worktop", "gangs": 2, "circuit": "C6", "note": "Pop-up socket in the worktop (no wall behind the worktop)."},
-  {"id": "SK_work_2", "x": 2300, "y": 9050, "z": 920, "kind": "worktop", "gangs": 2, "circuit": "C6", "note": "Pop-up socket on the landing west of the hob."},
-  {"id": "SK_work_3", "x": 5190, "y": 8730, "z": 1100, "kind": "wall", "gangs": 2, "circuit": "C6", "note": "On the shed pillar at the counter's east end."},
-  {"id": "SK_quooker", "x": 4400, "y": 8950, "z": 400, "kind": "under_counter", "gangs": 1, "circuit": "C6", "appliance": "quooker"},
-  {"id": "SK_hob", "x": 2915, "y": 8950, "z": 200, "kind": "perilex", "gangs": 1, "circuit": "C9", "appliance": "hob"},
-  {"id": "SK_dishwasher", "x": 3800, "y": 8950, "z": 200, "kind": "under_counter", "gangs": 1, "circuit": "C12", "appliance": "dishwasher"},
-  {"id": "SK_oven", "x": -681, "y": 8070, "z": 1300, "gangs": 1, "circuit": "C10", "appliance": "oven", "note": "In the tall unit behind the oven."},
-  {"id": "SK_combi", "x": -540, "y": 8070, "z": 1900, "gangs": 1, "circuit": "C11", "appliance": "oven_compact"},
-  {"id": "SK_freezer", "x": -1281, "y": 8070, "z": 1800, "gangs": 1, "circuit": "C7", "appliance": "freezer"},
-  {"id": "SK_fridge", "x": 4720, "y": 11420, "z": 1800, "gangs": 1, "circuit": "C7", "appliance": "fridge", "note": "Behind the fridge cabinet in the old shed."},
-  {"id": "SK_din_floor", "x": -2077, "y": 11749, "z": 0, "kind": "floor", "gangs": 2, "circuit": "C7",
-   "note": "Floor box under the table: keep it out of the underfloor-heating loops."},
-  {"id": "SK_din_lounge", "x": -3770, "y": 13300, "gangs": 2, "circuit": "C7"},
-  {"id": "SK_din_glazing", "x": 600, "y": 11100, "gangs": 2, "circuit": "C7"},
-  {"id": "SK_hall", "x": 5190, "y": 1700, "gangs": 2, "circuit": "C8"},
-  {"id": "SK_mud_1", "x": -390, "y": 3000, "gangs": 2, "circuit": "C8", "note": "Charging (bikes / phones)."},
-  {"id": "SK_mud_2", "x": -390, "y": 7500, "gangs": 2, "circuit": "C8"},
-  {"id": "SK_nook", "x": 6080, "y": 9300, "gangs": 2, "circuit": "C8"},
-  {"id": "SK_garden", "x": 1000, "y": 11130, "kind": "outdoor", "gangs": 2, "circuit": "C8", "note": "IP44, switchable from inside."}
+  {
+   "id": "SK_tv",
+   "x": 3020,
+   "y": 2500,
+   "gangs": 3,
+   "circuit": "C5",
+   "note": "TV wall (behind the TV, z 300; add a cable duct up to the TV)."
+  },
+  {
+   "id": "SK_tv_data",
+   "x": 3020,
+   "y": 2300,
+   "kind": "data",
+   "gangs": 2
+  },
+  {
+   "id": "SK_liv_play",
+   "x": 10,
+   "y": 700,
+   "gangs": 2,
+   "circuit": "C5"
+  },
+  {
+   "id": "SK_liv_entree",
+   "x": 3020,
+   "y": 1400,
+   "gangs": 2,
+   "circuit": "C5"
+  },
+  {
+   "id": "SK_liv_sofa",
+   "x": 10,
+   "y": 5100,
+   "gangs": 2,
+   "circuit": "C5",
+   "switched_by": "G_liv_mood"
+  },
+  {
+   "id": "SK_liv_back",
+   "x": 10,
+   "y": 6900,
+   "gangs": 2,
+   "circuit": "C5"
+  },
+  {
+   "id": "SK_desk_1",
+   "x": 5190,
+   "y": 5600,
+   "z": 900,
+   "gangs": 3,
+   "circuit": "C5",
+   "note": "Above the desk top."
+  },
+  {
+   "id": "SK_desk_2",
+   "x": 5190,
+   "y": 6700,
+   "z": 900,
+   "gangs": 2,
+   "circuit": "C5"
+  },
+  {
+   "id": "SK_desk_data",
+   "x": 5190,
+   "y": 6150,
+   "z": 900,
+   "kind": "data",
+   "gangs": 2
+  },
+  {
+   "id": "SK_strip",
+   "x": 5190,
+   "y": 7700,
+   "gangs": 2,
+   "circuit": "C7"
+  },
+  {
+   "id": "SK_bar",
+   "x": 2000,
+   "y": 8010,
+   "z": 750,
+   "kind": "under_counter",
+   "gangs": 2,
+   "circuit": "C7",
+   "note": "Under the bar overhang (charging)."
+  },
+  {
+   "id": "SK_work_1",
+   "x": 1800,
+   "y": 9050,
+   "z": 920,
+   "kind": "worktop",
+   "gangs": 2,
+   "circuit": "C6",
+   "note": "Pop-up socket in the worktop (no wall behind the worktop)."
+  },
+  {
+   "id": "SK_work_2",
+   "x": 2300,
+   "y": 9050,
+   "z": 920,
+   "kind": "worktop",
+   "gangs": 2,
+   "circuit": "C6",
+   "note": "Pop-up socket on the landing west of the hob."
+  },
+  {
+   "id": "SK_work_3",
+   "x": 5190,
+   "y": 8730,
+   "z": 1100,
+   "kind": "wall",
+   "gangs": 2,
+   "circuit": "C6",
+   "note": "On the shed pillar at the counter's east end."
+  },
+  {
+   "id": "SK_quooker",
+   "x": 4400,
+   "y": 8950,
+   "z": 400,
+   "kind": "under_counter",
+   "gangs": 1,
+   "circuit": "C6",
+   "appliance": "quooker"
+  },
+  {
+   "id": "SK_hob",
+   "x": 2915,
+   "y": 8950,
+   "z": 200,
+   "kind": "perilex",
+   "gangs": 1,
+   "circuit": "C9",
+   "appliance": "hob"
+  },
+  {
+   "id": "SK_dishwasher",
+   "x": 3800,
+   "y": 8950,
+   "z": 200,
+   "kind": "under_counter",
+   "gangs": 1,
+   "circuit": "C12",
+   "appliance": "dishwasher"
+  },
+  {
+   "id": "SK_oven",
+   "x": -681,
+   "y": 8070,
+   "z": 1300,
+   "gangs": 1,
+   "circuit": "C10",
+   "appliance": "oven",
+   "note": "In the tall unit behind the oven."
+  },
+  {
+   "id": "SK_combi",
+   "x": -540,
+   "y": 8070,
+   "z": 1900,
+   "gangs": 1,
+   "circuit": "C11",
+   "appliance": "oven_compact"
+  },
+  {
+   "id": "SK_freezer",
+   "x": -1281,
+   "y": 8070,
+   "z": 1800,
+   "gangs": 1,
+   "circuit": "C7",
+   "appliance": "freezer"
+  },
+  {
+   "id": "SK_fridge",
+   "x": 4720,
+   "y": 11420,
+   "z": 1800,
+   "gangs": 1,
+   "circuit": "C7",
+   "appliance": "fridge",
+   "note": "Behind the fridge cabinet in the old shed."
+  },
+  {
+   "id": "SK_din_floor",
+   "x": -2077,
+   "y": 11749,
+   "z": 0,
+   "kind": "floor",
+   "gangs": 2,
+   "circuit": "C7",
+   "note": "Floor box under the table: keep it out of the underfloor-heating loops."
+  },
+  {
+   "id": "SK_din_lounge",
+   "x": -3770,
+   "y": 13300,
+   "gangs": 2,
+   "circuit": "C7"
+  },
+  {
+   "id": "SK_din_glazing",
+   "x": 600,
+   "y": 11100,
+   "gangs": 2,
+   "circuit": "C7"
+  },
+  {
+   "id": "SK_hall",
+   "x": 5190,
+   "y": 1700,
+   "gangs": 2,
+   "circuit": "C8"
+  },
+  {
+   "id": "SK_mud_1",
+   "x": -390,
+   "y": 3000,
+   "gangs": 2,
+   "circuit": "C8",
+   "note": "Charging (bikes / phones)."
+  },
+  {
+   "id": "SK_mud_2",
+   "x": -390,
+   "y": 7500,
+   "gangs": 2,
+   "circuit": "C8"
+  },
+  {
+   "id": "SK_nook",
+   "x": 6080,
+   "y": 9300,
+   "gangs": 2,
+   "circuit": "C8"
+  },
+  {
+   "id": "SK_garden",
+   "x": 1000,
+   "y": 11130,
+   "kind": "outdoor",
+   "gangs": 2,
+   "circuit": "C8",
+   "note": "IP44, switchable from inside."
+  }
  ]
 }
