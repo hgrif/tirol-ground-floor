@@ -1,7 +1,9 @@
 """Bundle the Blender-built ground-floor GLBs into a read-only 3D "share view" folder.
 
 Reads derived/<plan>/model/model.glb (gitignored, built by scripts/blender/run.py), compresses each with
-gltf-transform (meshopt + webp textures <= 1024) and writes <out>/{index.html, plans.json, models/<plan>.glb}.
+gltf-transform (meshopt + webp textures <= 1024) and writes <out>/{index.html, plans.json, models/<plan>.json}.
+Each model is stored as glTF JSON with its binary buffer embedded as a base64 data URI, because the artifact host
+does not serve .glb files (it serves .json); GLTFLoader.parse reads either form.
 Publish <out>/ as an artifact (docs/tools/share_view.md). Nothing is published or rendered here.
 
     uv run python scripts/build_share_view.py [--src <repo root with derived/>] [--out site_share]
@@ -10,6 +12,7 @@ Publish <out>/ as an artifact (docs/tools/share_view.md). Nothing is published o
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import shutil
 import subprocess
@@ -41,6 +44,30 @@ def _compress(npx: str | None, src: Path, dst: Path) -> bool:
     return r.returncode == 0 and dst.exists()
 
 
+def _glb_to_embedded_json(glb: Path, dst: Path) -> None:
+    """GLB -> glTF JSON with the BIN chunk as a data URI on buffers[0] (bufferViews, images, meshopt untouched)."""
+    data = glb.read_bytes()
+    if data[:4] != b"glTF":
+        raise ValueError(f"{glb} is not a GLB")
+    off, doc, binary = 12, None, b""
+    while off < len(data):
+        length = int.from_bytes(data[off : off + 4], "little")
+        kind = data[off + 4 : off + 8]
+        chunk = data[off + 8 : off + 8 + length]
+        if kind == b"JSON":
+            doc = json.loads(chunk)
+        elif kind == b"BIN\x00":
+            binary = chunk
+        off += 8 + length
+    if doc is None:
+        raise ValueError(f"{glb} has no JSON chunk")
+    if binary:
+        buf0 = doc["buffers"][0]
+        buf0["uri"] = "data:application/octet-stream;base64," + base64.b64encode(binary).decode("ascii")
+        buf0["byteLength"] = buf0.get("byteLength", len(binary))
+    dst.write_text(json.dumps(doc, separators=(",", ":")))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--src", type=Path, default=ROOT, help="repo root containing derived/ (default: this repo)")
@@ -59,10 +86,13 @@ def main() -> int:
         if not src.exists():
             print(f"skip {plan}: {src} missing (build it with scripts/blender/run.py)", file=sys.stderr)
             continue
-        dst = models / f"{plan}.glb"
-        ok = _compress(npx, src, dst)
+        tmp = models / f"{plan}.glb"
+        ok = _compress(npx, src, tmp)
         if not ok:
-            shutil.copyfile(src, dst)
+            shutil.copyfile(src, tmp)
+        dst = models / f"{plan}.json"
+        _glb_to_embedded_json(tmp, dst)
+        tmp.unlink()
         before, after = src.stat().st_size, dst.stat().st_size
         print(f"{plan}: {before / 1e6:.2f} MB -> {after / 1e6:.2f} MB{'' if ok else ' (uncompressed)'}")
         manifest.append(
@@ -70,7 +100,7 @@ def main() -> int:
                 "name": plan,
                 "label": label,
                 "title": _title(a.src, plan),
-                "file": f"models/{plan}.glb",
+                "file": f"models/{plan}.json",
                 "bytes": after,
                 "meshopt": ok,
             }
