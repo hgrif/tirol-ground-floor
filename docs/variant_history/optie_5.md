@@ -62,3 +62,16 @@ Read from the sketch pad (`sketches` collection) and confirmed with the owner in
   next to the north chair, y 11160–11500, sill 300, head 2100. The size is an assumption: there is only room between
   the north wall and the pillar.
 - Structural (engineer): the sliding door in `X_rear_dining` and the shed window in `X_kast` need lintels.
+
+## 2026-12-09 — sketch pad 'Tap' + chaise longue
+
+- Sketch pad 'Tap' (pasted as JSON; the sketch pad database was empty): **blue** = tap here → the sink (with tap)
+  moves from the slanted run to the island, offset 1380 (≈ (-1280, 11080)). **Green** = fridge and freezer here →
+  freezer and fridge now sit in the middle of the tall bank along the storage partition; the two ovens move to the
+  slanted-wall end, pantry at the W_left end.
+- Chat: "the garden side of the couch should be a chaise longue" → the 1.5-seat short leg is replaced by a 900 × 1700
+  chaise longue (`sofa_chaise_end`, new library item) at the garden end of the end-wall run; the L's return is shortened
+  to y 3260.
+- Open: the dishwasher stays on the slanted run, ~2 m from the island sink; it usually goes next to the sink (island).
+  The work triangle grew to 9.5 m (guidance ≤ 7.9). The island sink needs a floor drain run; the drain check doesn't
+  cover island sinks yet.

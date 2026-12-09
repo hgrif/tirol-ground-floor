@@ -199,6 +199,11 @@ _ITEMS += [
        note="Same L footprint as sofa_l (main run = w with its back at local +y, return = d at local +x), but the "
             "main run is a chaise longue: open free end (no arm), one long lounge cushion. Low, relaxed build: "
             "seat ~400, back top ~700 (sofa_l: 420 / 800). Arm only at the return's free end."),
+    _i("sofa_chaise_end", "Chaise longue end module of a modular sofa", "living", 900, 1700, 800,
+       clearance={"front": 450}, resizable=True, min_w=750, max_w=1100,
+       note="Lounge module at the end of a sofa run: w = seat width, d = lying length; back (head end) at local +y "
+            "in line with the run's backrest, foot end = front, one arm on the local +x (outer) side, open towards "
+            "the run (-x)."),
     _i("sofa_1_5", "Loveseat / 1.5-seat lounge sofa", "living", 1300, 900, 800, clearance={"front": 450},
        resizable=True, min_w=1100, max_w=1500,
        note="Wide 'snuggle' chair / love seat for one adult lounging or an adult + child; between armchair (850) "

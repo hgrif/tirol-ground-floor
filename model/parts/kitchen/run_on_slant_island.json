@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "optie_5: L-kitchen - a 2500 bank of tall units to the ceiling along the storage partition (fridge, freezer, oven, compact oven, pantry) and a 5660 base run along the slanted wall X_slant into the rear corner (dishwasher, sink, hob), wall cabinets up to the ceiling over the start of the slanted run and the rear corner, and a 3200 x 1000 island parallel to the slanted run, 1200 working aisle. The tall column was replaced by the front run (owner 2026-12-09).",
+ "description": "optie_5: L-kitchen - a 2500 bank of tall units to the ceiling along the storage partition (pantry, freezer, fridge, oven + compact oven) and a 5660 base run along the slanted wall X_slant into the rear corner (dishwasher, hob), wall cabinets up to the ceiling over the start of the slanted run and the rear corner, and a 3200 x 1000 island with the sink + tap parallel to the slanted run, 1200 working aisle. The tall column was replaced by the front run (owner 2026-12-09). Sink + tap moved to the island; fridge + freezer to the middle of the tall bank (owner sketch pad 'Tap', 2026-12-09).",
  "requires": [
   "layout:glass_wall_pier_removed",
   "storage:door_behind_glass_wall"
@@ -15,23 +15,23 @@
    "w": 2500,
    "features": [
     {
-     "role": "fridge",
-     "offset": 2200
-    },
-    {
-     "role": "freezer",
-     "offset": 1600
-    },
-    {
      "role": "oven",
-     "offset": 1000
+     "offset": 1850
     },
     {
      "role": "oven_compact",
-     "offset": 1000
+     "offset": 1850
+    },
+    {
+     "role": "fridge",
+     "offset": 1250
+    },
+    {
+     "role": "freezer",
+     "offset": 650
     }
    ],
-   "note": "2026-12-09 owner sketch pad 'Kitchen cabinets': red run along the storage partition with blue hatching ('cabinets to the ceiling') = a bank of tall units (2200 + ceiling filler), back 10 mm off the partition face y 8040, 20 mm off W_left. Replaces the tall column K_tall_o5 on the slanted wall (owner: 'run replaces column'). Fridge at the slanted-wall corner (closest to the sink), then freezer, oven + compact oven, pantry at the W_left end (assumption)."
+   "note": "2026-12-09 owner sketch pad 'Kitchen cabinets': red run along the storage partition with blue hatching ('cabinets to the ceiling') = a bank of tall units (2200 + ceiling filler), back 10 mm off the partition face y 8040, 20 mm off W_left. Replaces the tall column K_tall_o5 on the slanted wall (owner: 'run replaces column'). Fridge at the slanted-wall corner (closest to the sink), then freezer, oven + compact oven, pantry at the W_left end (assumption). 2026-12-09 owner sketch pad 'Tap' (green): fridge + freezer in the middle of the bank (x ~-2060..-630) -> freezer at offset 650, fridge 1250 (both mid-bank), oven + compact oven moved to 1850 towards the slanted wall."
   },
   {
    "id": "K_run_o5",
@@ -46,15 +46,11 @@
      "offset": 1580
     },
     {
-     "role": "sink",
-     "offset": 2180
-    },
-    {
      "role": "hob",
      "offset": 3530
     }
    ],
-   "note": "2026-12-09 owner sketch pad 'Kitchen cabinets': base run along X_slant from the front run's corner into the rear corner ('corner cabinet' = the run's garden end, 16 mm off X_rear_kitchen). Dishwasher/sink/hob kept at their previous positions."
+   "note": "2026-12-09 owner sketch pad 'Kitchen cabinets': base run along X_slant from the front run's corner into the rear corner ('corner cabinet' = the run's garden end, 16 mm off X_rear_kitchen). Dishwasher/sink/hob kept at their previous positions. 2026-12-09: sink moved to the island (sketch pad 'Tap'); dishwasher stays here for now."
   },
   {
    "id": "K_wall_slant_o5",
@@ -83,8 +79,13 @@
    "y": 11330.0,
    "rotation": 99.41,
    "w": 3200,
-   "features": [],
-   "note": "Sketch: rounded island next to the run, parallel to the slanted wall (~1.2 x 3.2 m drawn); library 1000 deep, 1200 aisle to the run front. Hob on the island is an assumption."
+   "features": [
+    {
+     "role": "sink",
+     "offset": 1380
+    }
+   ],
+   "note": "Sketch: rounded island next to the run, parallel to the slanted wall (~1.2 x 3.2 m drawn); library 1000 deep, 1200 aisle to the run front. Hob on the island is an assumption. 2026-12-09 owner sketch pad 'Tap' (blue): tap/sink on the island at ~(-1280, 11080) -> sink at offset 1380, centred in the depth."
   }
  ]
 }

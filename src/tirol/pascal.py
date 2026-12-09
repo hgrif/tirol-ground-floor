@@ -1014,7 +1014,7 @@ CATALOG_EXTRA = {
 }
 # our library key -> Pascal catalogue id
 ITEM_MAP = {
-    "sofa_2": "sofa", "sofa_3": "sofa", "sofa_1_5": "sofa", "sofa_corner": "sofa",
+    "sofa_2": "sofa", "sofa_3": "sofa", "sofa_1_5": "sofa", "sofa_chaise_end": "sofa", "sofa_corner": "sofa",
     "sofa_l": "sofa", "sofa_chaise_l": "sofa", "sofa_fat_joe": "sofa",  # L: two sofas (add_l_sofa) unless OWN_GLBS
     "armchair": "livingroom-chair", "armchair_luca": "livingroom-chair", "armchair_evani": "livingroom-chair",
     "armchair_plump": "livingroom-chair",

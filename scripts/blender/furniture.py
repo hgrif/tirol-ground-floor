@@ -1268,13 +1268,13 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
                 for sy in (-d / 2 + 0.10, d / 2 - 0.10):
                     f.cyl(sx, sy, 0.0, 0.04, 0.04, leg_h, mats["dining_wood"], segments=12)
             f.box(0, 0, leg_h, w, d, 0.14, fab, bevel=0.03)
-            n_cush = 1 if t == "armchair" else (2 if t == "sofa_2" else 3)
+            n_cush = 1 if t in ("armchair", "sofa_chaise_end") else (2 if t == "sofa_2" else 3)
             cw = (w - 2 * arm) / n_cush
             for k in range(n_cush):
                 cx = -w / 2 + arm + cw * (k + 0.5)
                 f.box(cx, -back * 0.4, leg_h + 0.14, cw - 0.02, d - back, seat_h - leg_h - 0.14, fab, bevel=0.05)
             f.box(0, d / 2 - back / 2, leg_h, w, back, h - leg_h, fab, bevel=0.06)
-            for sgn in (-1, 1):
+            for sgn in (1,) if t == "sofa_chaise_end" else (-1, 1):  # chaise end: outer arm only
                 f.box(sgn * (w / 2 - arm / 2), 0.0, leg_h, arm, d, 0.62 - leg_h, fab, bevel=0.05)
             if t != "armchair" and _glb_pillow(f, -w / 2 + arm + 0.36, d / 2 - back - 0.20, seat_h):
                 pass

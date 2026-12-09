@@ -1250,7 +1250,7 @@ def build_item(it: dict, coll) -> None:
         back = min(0.22, d * 0.25)
         f.box(0, -back / 2, 0.0, w, d - back, 0.42, fabric)  # seat
         f.box(0, -d / 2 + back / 2 + (d - back), 0.0, w, back, h, fabric)  # back rest (local +y)
-        for sgn in (-1, 1):
+        for sgn in (1,) if t == "sofa_chaise_end" else (-1, 1):  # chaise end: outer arm only
             f.box(sgn * (w / 2 - arm / 2), 0.0, 0.0, arm, d, 0.62, fabric)  # arms
         if t == "sofa_corner":  # chaise towards local +x
             f.box(w / 2 - 0.45, -d / 2 + 0.45, 0.0, 0.9, 0.9, 0.42, fabric)

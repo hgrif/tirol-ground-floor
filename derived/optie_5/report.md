@@ -1,6 +1,6 @@
 # check-variant optie_5: OK
 
-**0 errors, 21 warnings, 17 info**
+**0 errors, 20 warnings, 16 info**
 
 ## Geometry validity
 
@@ -18,7 +18,6 @@
 - **warning**: P_chair_s (armchair_evani): front clearance (450 mm) 23% blocked by X_kast, W_shed_insul `P_chair_s, X_kast, W_shed_insul`
 - **warning**: K_front_o5 (kitchen_run_tall): front clearance (900 mm) 16% blocked by K_run_o5 `K_front_o5, K_run_o5`
 - **warning**: K_island_o5 (kitchen_island): front clearance (1200 mm) 5% blocked by X_rear_kitchen, X_rear_dining `K_island_o5, X_rear_kitchen, X_rear_dining`
-- **warning**: L_sofa_u_o5 (sofa_l): front clearance (450 mm) 20% blocked by L_sofa_u_arm_o5 `L_sofa_u_o5, L_sofa_u_arm_o5`
 
 ## Walkway widths
 
@@ -29,9 +28,9 @@
 
 ## Kitchen
 
-- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1350, hob-fridge 3897, fridge-sink 2547, sum 7793 mm `K_run_o5, K_front_o5`
+- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 2467, hob-fridge 4169, fridge-sink 2814, sum 9451 mm `K_island_o5, K_run_o5, K_front_o5`
 - **warning**: K_island_o5 <-> K_run_o5: 1200 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island_o5, K_run_o5`
-- **info**: kitchen programme complete: sink K_run_o5, hob K_run_o5, dishwasher K_run_o5, fridge K_front_o5, freezer K_front_o5, oven K_front_o5, oven_compact K_front_o5
+- **info**: kitchen programme complete: sink K_island_o5, hob K_run_o5, dishwasher K_run_o5, fridge K_front_o5, freezer K_front_o5, oven K_front_o5, oven_compact K_front_o5
 
 ## Sanitary
 
@@ -44,7 +43,6 @@
 - **info**: I_wc_fontein (hand_basin): 1192 mm to the soil stack (orthogonal run ~1668 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein, W_shaft`
 - **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 642 mm to the soil stack (orthogonal run ~812 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
 - **info**: K_run_o5 (kitchen_run, dishwasher): 10869 mm to the soil stack (orthogonal run ~14992 mm); 50 mm pipe at 1:100-1:50 fall needs 150-300 mm drop `K_run_o5, W_shaft`
-- **info**: K_run_o5 (kitchen_run, sink): 11425 mm to the soil stack (orthogonal run ~15682 mm); 40 mm pipe at 1:100-1:50 fall needs 157-314 mm drop `K_run_o5, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
@@ -58,7 +56,7 @@
 - **warning**: O_dining_slide_o5 (added) in load-bearing wall X_rear_dining: lintel / structural engineer `O_dining_slide_o5, X_rear_dining`
 - **warning**: O_shed_window_o5 (added) in possibly load-bearing (unknown) wall X_kast: lintel / structural engineer `O_shed_window_o5, X_kast`
 - **warning**: O_kitchen_doors (modified) in load-bearing wall X_rear_kitchen: lintel / structural engineer `O_kitchen_doors, X_rear_kitchen`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); P_chair_s (W_shed_pillar_s); P_chair_n_o5 (W_shed_pillar_w); K_front_o5 (W_left, X_slant); K_run_o5 (X_slant, X_rear_kitchen); K_wall_slant_o5 (X_slant); K_wall_corner_o5 (X_slant); D_table_o5 (W_rear_orig); L_sofa_u_o5 (W_left) `I_wc_fontein, W_front, P_chair_s, W_shed_pillar_s, P_chair_n_o5, W_shed_pillar_w, K_front_o5, W_left, X_slant, K_run_o5, X_rear_kitchen, K_wall_slant_o5, K_wall_corner_o5, D_table_o5, W_rear_orig, L_sofa_u_o5`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); P_chair_s (W_shed_pillar_s); P_chair_n_o5 (W_shed_pillar_w); K_front_o5 (W_left, X_slant); K_run_o5 (X_slant, X_rear_kitchen); K_wall_slant_o5 (X_slant); K_wall_corner_o5 (X_slant); D_table_o5 (W_rear_orig); L_sofa_u_o5 (W_left); L_sofa_chaise_o5 (W_left) `I_wc_fontein, W_front, P_chair_s, W_shed_pillar_s, P_chair_n_o5, W_shed_pillar_w, K_front_o5, W_left, X_slant, K_run_o5, X_rear_kitchen, K_wall_slant_o5, K_wall_corner_o5, D_table_o5, W_rear_orig, L_sofa_u_o5, L_sofa_chaise_o5`
 
 ## Floor build-up / headroom
 
@@ -72,7 +70,7 @@
 - Room area: 89.4 m2 (dining 24.5, hall 16.5, kitchen 20.2, living 24.9, stair 2.1, technical 0.3, wc 1.1)
 - Counts: items 15, walls_removed 3, walls_added 6, openings_removed 8, openings_added 9, openings_modified 1, rooms_removed 1, rooms_added 3
 - Counter length: 8860 mm
-- Work triangle: sink-hob 1350 mm, hob-fridge 3897 mm, fridge-sink 2547 mm, sum 7793 mm
+- Work triangle: sink-hob 2467 mm, hob-fridge 4169 mm, fridge-sink 2814 mm, sum 9451 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
@@ -88,7 +86,6 @@ Soil stack (W_shaft centre) at (2836.5, 1080.0)
 | I_wc_fontein | hand_basin |  | 1192 | 1668 | 40 | 17-33 |
 | I_wc_toilet_new | toilet_bowl_wall_hung |  | 642 | 812 | 110 | 8-16 |
 | K_run_o5 | kitchen_run | dishwasher | 10869 | 14992 | 50 | 150-300 |
-| K_run_o5 | kitchen_run | sink | 11425 | 15682 | 40 | 157-314 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|

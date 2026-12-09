@@ -1,30 +1,30 @@
 {
  "$schema": "../part.schema.json",
- "description": "optie_5: U-couch in the front room, back run along the end wall W_left, one leg along the front window, short leg towards the stair; open side towards the hall wall; wall-mounted TV on the hall wall and a 2 x 2 m rug inside the U.",
+ "description": "optie_5: U-couch in the front room, back run along the end wall W_left, one leg along the front window, a chaise longue at the garden end (owner 2026-12-09) projecting towards the hall wall; open side towards the hall wall; wall-mounted TV on the hall wall and a 2 x 2 m rug inside the U.",
  "items": [
   {
    "id": "L_sofa_u_o5",
    "type": "sofa_l",
    "x": 1260,
-   "y": 2160,
+   "y": 1710,
    "rotation": 180,
    "w": 2500,
-   "d": 4000,
+   "d": 3100,
    "label": "U-couch: window leg + end-wall run",
    "color": "#8A5A1C",
-   "note": "Owner sketch 2026-12-09: pink U on the end wall. sofa_l rot 180: run along the front facade (x 10-2510, back 150 off the facade under the window), return along W_left to y ~4160."
+   "note": "Owner sketch 2026-12-09: pink U on the end wall. sofa_l rot 180: run along the front facade (x 10-2510, back 150 off the facade under the window), return along W_left to y ~4160. 2026-12-09: return shortened to y 3260 so the chaise longue takes the garden end."
   },
   {
-   "id": "L_sofa_u_arm_o5",
-   "type": "sofa_1_5",
-   "x": 1550,
+   "id": "L_sofa_chaise_o5",
+   "type": "sofa_chaise_end",
+   "x": 860,
    "y": 3710,
-   "rotation": 0,
-   "w": 1100,
-   "d": 900,
-   "label": "U-couch: short leg",
+   "rotation": 90,
+   "w": 900,
+   "d": 1700,
+   "label": "U-couch: chaise longue",
    "color": "#8A5A1C",
-   "note": "Third side of the U at the garden end of the end-wall run (sketch: short top arm), back towards the glass wall."
+   "note": "Owner 2026-12-09 (chat): 'the garden side of the couch should be a chaise longue'. Replaces the 1.5-seat short leg: 900 wide (y 3260-4160), 1700 long from the end wall side (x 10-1710), head end in line with the end-wall run's back, outer arm on the garden side."
   },
   {
    "id": "H_living",
