@@ -26,6 +26,7 @@ def test_stale_current_unpublished_and_missing(tmp_path):
         "optie_1": "stale",
         "optie_2": "unpublished",
         "optie_3": "no model",
+        "optie_4": "no model",
         "optie_5": "no model",
     }
     assert sv.stale_plans(tmp_path, stamp) == ["optie_1", "optie_2"]
