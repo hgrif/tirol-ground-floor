@@ -1,0 +1,46 @@
+{
+  "$schema": "product.schema.json",
+  "id": "dining_chair_cubu",
+  "name": "Cubu chair",
+  "kind": "furniture",
+  "status": "owner_pick",
+  "brand": "Mondo Collection",
+  "retailer": "Mondo Collection",
+  "url": "https://mondocollection.com/cubu-chair",
+  "picked": "2026-12-08",
+  "retrieved": "2026-12-08",
+  "library_keys": [
+    "dining_chair"
+  ],
+  "implied_by": [
+    "dining_table"
+  ],
+  "dimensions_mm": {
+    "listed": {
+      "w": 460,
+      "d": 610,
+      "h": 770,
+      "seat_h": 480
+    },
+    "source": "listed W 18.1 x D 24 x H 30.3 in, seat 18.9 in"
+  },
+  "colour": {
+    "name": "cognac leather, polished nickel",
+    "hex": "",
+    "source": "pixel median of cubu_chair_mondo.jpg (furniture.py)"
+  },
+  "model3d": {
+    "kind": "procedural",
+    "builder": "scripts/blender/furniture.py:build_cubu",
+    "glb": "assets/furniture/dining_chair_cubu.glb"
+  },
+  "photos": [
+    {
+      "path": "data/inspiratie/tirol-meubels/cubu_chair_mondo.jpg",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload"
+    }
+  ],
+  "notes": "Every dining_chair item, and every chair a dining_table* builder draws around the table."
+}

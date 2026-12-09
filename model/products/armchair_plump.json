@@ -1,0 +1,62 @@
+{
+  "$schema": "product.schema.json",
+  "id": "armchair_plump",
+  "name": "Fauteuil Plump",
+  "kind": "furniture",
+  "status": "owner_pick",
+  "brand": "Nous Living",
+  "retailer": "wehkamp.nl",
+  "article": "17484875",
+  "picked": "2026-12-08",
+  "retrieved": "2026-12-08",
+  "library_keys": [
+    "armchair_plump"
+  ],
+  "dimensions_mm": {
+    "listed": {
+      "w": 900,
+      "d": 900,
+      "h": 800,
+      "seat_h": 380,
+      "seat_d": 550
+    },
+    "source": "wehkamp.nl listing W 90 x D 90 x H 80"
+  },
+  "colour": {
+    "name": "Bronze",
+    "hex": "#7A532E",
+    "source": "pixel median of plump_fauteuil_bronze_wehkamp_eb01.jpg"
+  },
+  "model3d": {
+    "kind": "procedural",
+    "builder": "scripts/blender/furniture.py:build_plump",
+    "glb": "assets/furniture/armchair_plump.glb"
+  },
+  "photos": [
+    {
+      "path": "data/inspiratie/tirol-meubels/plump_fauteuil_bronze_wehkamp_eb02.jpg",
+      "view": "front",
+      "context": "cutout",
+      "method": "product_page"
+    },
+    {
+      "path": "data/inspiratie/tirol-meubels/plump_fauteuil_bronze_wehkamp_eb01.jpg",
+      "view": "three_quarter",
+      "context": "cutout",
+      "method": "product_page"
+    },
+    {
+      "path": "data/inspiratie/tirol-meubels/plump_fauteuil_bronze_wehkamp_eb03.jpg",
+      "view": "back",
+      "context": "cutout",
+      "method": "product_page"
+    },
+    {
+      "path": "data/inspiratie/tirol-meubels/plump_fauteuil_bronze_wehkamp.jpg",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "product_page"
+    }
+  ],
+  "notes": "Legless and armless, soft full ruched cushions (beanbag look on a firm base)."
+}
