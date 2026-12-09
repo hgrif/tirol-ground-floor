@@ -1,0 +1,38 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "optie_5: U-couch in the front room, back run along the end wall W_left, one leg along the front window, short leg towards the stair; open side towards the hall wall.",
+ "items": [
+  {
+   "id": "L_sofa_u_o5",
+   "type": "sofa_l",
+   "x": 1260,
+   "y": 2160,
+   "rotation": 180,
+   "w": 2500,
+   "d": 4000,
+   "label": "U-couch: window leg + end-wall run",
+   "color": "#8A5A1C",
+   "note": "Owner sketch 2026-12-09: pink U on the end wall. sofa_l rot 180: run along the front facade (x 10-2510, back 150 off the facade under the window), return along W_left to y ~4160."
+  },
+  {
+   "id": "L_sofa_u_arm_o5",
+   "type": "sofa_1_5",
+   "x": 1550,
+   "y": 3710,
+   "rotation": 0,
+   "w": 1100,
+   "d": 900,
+   "label": "U-couch: short leg",
+   "color": "#8A5A1C",
+   "note": "Third side of the U at the garden end of the end-wall run (sketch: short top arm), back towards the glass wall."
+  },
+  {
+   "id": "H_living",
+   "type": "person_standing",
+   "x": 2200,
+   "y": 5000,
+   "rotation": 0,
+   "note": "Scale figure (ignored by the checks)."
+  }
+ ]
+}

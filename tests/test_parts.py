@@ -9,7 +9,7 @@ from tirol.design.checks import check_variant
 from tirol.design.model import Part
 from tirol.design.parts import CompositionError, compose, dump_json, list_parts, load_part, load_slots, mix_recipe
 
-RECIPES = ["optie_1", "optie_2", "optie_3"]
+RECIPES = ["optie_1", "optie_2", "optie_3", "optie_5"]
 
 
 @pytest.mark.parametrize("name", RECIPES)

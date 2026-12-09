@@ -1,0 +1,235 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Main floor (optie_5): full-width glass wall across the house at y 6050-6150 (living at the front, dining strip behind it), pier of the 1985 rear wall removed (one ~4.6 m opening) so the 2.40 m dining table sits in the extension strip right behind the old wall line, kitchen in the extension bay along the slanted wall.",
+ "walls_add": [
+  {
+   "id": "G_living_o5",
+   "name": "Glass wall between the living room and the dining strip (fixed glass + glass door)",
+   "path": [
+    [
+     0,
+     6150
+    ],
+    [
+     5200,
+     6150
+    ]
+   ],
+   "thickness": 100,
+   "grow": "right",
+   "height": 2450,
+   "type": "partition",
+   "load_bearing": false,
+   "source": "variant: owner sketch optie_5 (2026-12-09, tracing paper 1:100 + pink paper cut-outs): pink strip across the house, ~2.25 m in front of the 1985 rear wall (read as intent; y 6150 keeps the storage door O_storage_living_o5 on the dining side, owner 2026-12-09)"
+  }
+ ],
+ "openings_remove": [
+  "O_rear_1",
+  "O_rear_2"
+ ],
+ "openings_add": [
+  {
+   "id": "O_glass_l_o5",
+   "wall": "G_living_o5",
+   "kind": "window",
+   "x_range": [
+    0,
+    3200
+   ],
+   "height": 2450,
+   "sill": 0,
+   "note": "Fixed floor-to-ceiling glass, end wall to the glass door."
+  },
+  {
+   "id": "O_glass_r_o5",
+   "wall": "G_living_o5",
+   "kind": "window",
+   "x_range": [
+    4100,
+    5200
+   ],
+   "height": 2450,
+   "sill": 0,
+   "note": "Fixed floor-to-ceiling glass, glass door to the party wall."
+  },
+  {
+   "id": "O_rear_merged_o5",
+   "wall": "W_rear_orig",
+   "kind": "opening",
+   "x_range": [
+    220,
+    4830
+   ],
+   "height": 2300,
+   "sill": 0,
+   "note": "Owner 2026-12-09 (optie_5 sketch): the pier x 2600-3230 between O_rear_1 and O_rear_2 is removed to make room for the dining table; one ~4.6 m opening. New beam + bearings: STRUCTURAL ENGINEER."
+  },
+  {
+   "id": "O_glass_door_o5",
+   "wall": "G_living_o5",
+   "kind": "door",
+   "x_range": [
+    3200,
+    4100
+   ],
+   "height": 2300,
+   "sill": 0,
+   "leaf": "glass",
+   "swing": {
+    "into": "left",
+    "hinge": "end"
+   },
+   "note": "Not on the sketch (assumption): glass door in the glass wall on the hall/stair side, on the route hall -> dining/kitchen; opens into the dining strip."
+  }
+ ],
+ "rooms_remove": [
+  "R_kitchen_dining"
+ ],
+ "rooms_add": [
+  {
+   "id": "R_dining_o5",
+   "name_en": "Dining (strip behind the glass wall + extension strip behind the 1985 rear wall)",
+   "zone": "dining",
+   "ceiling_height": 2350,
+   "polygon": [
+    [
+     -380,
+     8665
+    ],
+    [
+     5200,
+     8665
+    ],
+    [
+     5200,
+     10835
+    ],
+    [
+     650,
+     10835
+    ],
+    [
+     610,
+     11530
+    ],
+    [
+     -380,
+     11530
+    ]
+   ]
+  },
+  {
+   "id": "R_dining_strip_o5",
+   "name_en": "Dining strip in the house (behind the glass wall)",
+   "zone": "dining",
+   "ceiling_height": 2450,
+   "polygon": [
+    [
+     0,
+     6150
+    ],
+    [
+     5200,
+     6150
+    ],
+    [
+     5200,
+     8400
+    ],
+    [
+     0,
+     8400
+    ]
+   ]
+  },
+  {
+   "id": "R_kitchen_o5",
+   "name_en": "Kitchen (extension bay along the slanted wall)",
+   "zone": "kitchen",
+   "ceiling_height": 2350,
+   "polygon": [
+    [
+     -2917,
+     8040
+    ],
+    [
+     -380,
+     8040
+    ],
+    [
+     -380,
+     11530
+    ],
+    [
+     610,
+     11530
+    ],
+    [
+     30,
+     13320
+    ],
+    [
+     -1640,
+     14340
+    ],
+    [
+     -2600,
+     14450
+    ],
+    [
+     -3953,
+     14287
+    ]
+   ]
+  }
+ ],
+ "rooms_modify": [
+  {
+   "id": "R_living",
+   "zone": "living",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     2573,
+     0
+    ],
+    [
+     2573,
+     1150
+    ],
+    [
+     3030,
+     1150
+    ],
+    [
+     3030,
+     3335
+    ],
+    [
+     4200,
+     3335
+    ],
+    [
+     4200,
+     5160
+    ],
+    [
+     5200,
+     5160
+    ],
+    [
+     5200,
+     6050
+    ],
+    [
+     0,
+     6050
+    ]
+   ],
+   "note": "optie_5: ends at the glass wall G_living_o5 (living face y 6050); hall as on the 1985 drawing."
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "optie_5: storage as optie_3's mudroom (solid partition at y 7923) but without the two armchairs on its garden side (the kitchen run starts there); the storage door O_storage_living_o5 is in the end wall W_left on the dining side of the glass wall (owner 2026-12-09).",
+ "walls_remove": [
+  "X_berging_kitchen"
+ ],
+ "walls_add": [
+  {
+   "id": "X_berging_kitchen_o5",
+   "name": "Storage partition, moved towards the garden (cabinet fronts in line with the 1985 rear wall)",
+   "path": [
+    [
+     -2898.0,
+     7923
+    ],
+    [
+     -380,
+     7923
+    ]
+   ],
+   "thickness": 117,
+   "grow": "left",
+   "height": 2350,
+   "type": "partition",
+   "load_bearing": "unknown",
+   "source": "variant: owner sketch optie_5 (2026-12-09, tracing paper 1:100 + pink paper cut-outs); partition as optie_3 (y 7923)"
+  }
+ ],
+ "rooms_modify": [
+  {
+   "id": "R_storage",
+   "name_en": "Storage / mudroom (door to the dining strip)",
+   "zone": "hall",
+   "polygon": [
+    [
+     -1993,
+     2466
+    ],
+    [
+     -380,
+     2466
+    ],
+    [
+     -380,
+     7923
+    ],
+    [
+     -2898,
+     7923
+    ]
+   ],
+   "note": "optie_5: reached from the street door O_berging_front and from the dining strip through O_storage_living_o5 in W_left."
+  }
+ ],
+ "openings_add": [
+  {
+   "id": "O_storage_living_o5",
+   "wall": "W_left",
+   "kind": "door",
+   "y_range": [
+    6450,
+    7380
+   ],
+   "height": 2300,
+   "sill": 0,
+   "leaf": "closed",
+   "swing": {
+    "into": "right",
+    "hinge": "end"
+   },
+   "note": "Owner 2026-12-09: storage door moved to a NEW opening in the end wall W_left (load-bearing exterior cavity wall) on the dining side of the glass wall (y 6450-7380, 930 frame), opening into the house, hinged on its garden-side jamb. STRUCTURAL ENGINEER (lintel)."
+  }
+ ]
+}
