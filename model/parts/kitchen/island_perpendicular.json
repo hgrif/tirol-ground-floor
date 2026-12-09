@@ -11,7 +11,8 @@
    "rotation": 270,
    "w": 1200,
    "features": [{"role": "freezer", "offset": 300}, {"role": "fridge", "offset": 900}],
-   "note": "Tall columns at the stair end of the party-wall run (y 5170-6370). Owner 2026-12-06: fridge column + FREEZER column - the freezer takes the slot of the former oven stack. Street end y 5170-5770 (centre 5470): large integrated fridge = nearest the kitchen entry from the living room and the hall glass door, hinged on the stair-wall side (~50 mm filler at the wall so the door opens past 90 deg for the drawers). Garden-side column y 5770-6370 (centre 6070): large integrated freezer, hinged on the garden side so both doors open away from each other (French-door pair). Both ovens moved to the island (K_island). SUPERSEDED 2026-12-06: oven + compact-oven stack in this column."
+   "note": "Tall columns at the stair end of the party-wall run (y 5170-6370). Owner 2026-12-06: fridge column + FREEZER column - the freezer takes the slot of the former oven stack. Street end y 5170-5770 (centre 5470): large integrated fridge = nearest the kitchen entry from the living room and the hall glass door, hinged on the stair-wall side (~50 mm filler at the wall so the door opens past 90 deg for the drawers). Garden-side column y 5770-6370 (centre 6070): large integrated freezer, hinged on the garden side so both doors open away from each other (French-door pair). Both ovens moved to the island (K_island). SUPERSEDED 2026-12-06: oven + compact-oven stack in this column. Owner 2026-12-09 (Pascal edit): columns up to the ceiling, top 2440 (2450 kitchen ceiling, 10 scribe; was 2200 library height).",
+   "h": 2440
   },
   {
    "id": "K_run_sink",
@@ -30,7 +31,8 @@
    "y": 7380.0,
    "rotation": 270,
    "w": 2020,
-   "note": "Wall cabinets above the expanded 2020 mm sink & prep run (y 6370-8390)."
+   "note": "Wall cabinets above the expanded 2020 mm sink & prep run (y 6370-8390). Owner 2026-12-09 (Pascal edit): up to the ceiling, 1450-2440 (990 high, 2450 ceiling less 10 scribe; was 800).",
+   "h": 990
   },
   {
    "id": "K_island",

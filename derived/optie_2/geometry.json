@@ -2372,27 +2372,27 @@
    "category": "living",
    "polygon": [
     [
-     5180.0,
-     10450.0
+     5300.3,
+     10272.3
     ],
     [
-     6080.0,
-     10450.0
+     6079.7,
+     10722.3
     ],
     [
-     6080.0,
-     11350.0
+     5629.7,
+     11501.7
     ],
     [
-     5180.0,
-     11350.0
+     4850.3,
+     11051.7
     ]
    ],
    "center": [
-    5630.0,
-    10900.0
+    5465.0,
+    10887.0
    ],
-   "rotation_deg": 270.0,
+   "rotation_deg": 300.0,
    "w": 900,
    "d": 900,
    "z0": 0,
@@ -2403,8 +2403,8 @@
   },
   {
    "id": "K_shed_run",
-   "type": "kitchen_run",
-   "name": "Kitchen run, wrap (in the shed)",
+   "type": "kitchen_run_tall",
+   "name": "Tall cabinets, wrap (in the shed)",
    "category": "kitchen",
    "polygon": [
     [
@@ -2432,11 +2432,11 @@
    "w": 890.0,
    "d": 620.0,
    "z0": 0,
-   "h": 900,
+   "h": 2120.0,
    "features": {},
    "feature_offsets": [],
    "kitchen": {
-    "tier": "base",
+    "tier": "tall",
     "freestanding": false,
     "front_depth": 620.0,
     "modules": [
@@ -2620,7 +2620,7 @@
    "w": 1200.0,
    "d": 620,
    "z0": 0,
-   "h": 2200,
+   "h": 2440.0,
    "features": {
     "freezer": [
      4880.0,
@@ -2780,7 +2780,7 @@
    "w": 2020.0,
    "d": 370,
    "z0": 1450,
-   "h": 800,
+   "h": 990.0,
    "features": {},
    "feature_offsets": [],
    "kitchen": {
