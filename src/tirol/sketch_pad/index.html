@@ -155,7 +155,7 @@ const fmtM = (mm) => (Math.abs(mm) / 1000).toFixed(2) + " m";
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 
 const S = { plans: [], cur: 0, sk: {}, sel: {}, tool: "pen", color: "red", thick: false, items: true, names: true, snap: true,
-  undo: {}, redo: {}, db: null, dirty: new Set(), saving: false, vb: null, snapPts: [] };
+  undo: {}, redo: {}, db: null, dirty: new Set(), synced: new Set(), saving: false, vb: null, snapPts: [] };
 const pref = JSON.parse(store.get("tirol-sketch-prefs") || "{}");
 Object.assign(S, { tool: pref.tool || "pen", color: pref.color || "red", thick: !!pref.thick });
 const savePrefs = () => store.set("tirol-sketch-prefs", JSON.stringify({ tool: S.tool, color: S.color, thick: S.thick, plan: plan()?.id }));
@@ -258,6 +258,9 @@ function undoRedo(from, to) {
   const k = cur(); if (!k) return; const st = (from[k.id] ||= []); if (!st.length) return;
   (to[k.id] ||= []).push(JSON.stringify(k.strokes)); k.strokes = JSON.parse(st.pop()); k.updated = Date.now(); markDirty(k.id); drawInk(); renderSide(true);
 }
+/* Local copy + the ids known to be in the database. A local sketch missing from the database is uploaded only if it
+   was never synced (drawn offline); one that was synced and is gone was deleted elsewhere, so it is dropped here. */
+const saveLocal = () => { store.set("tirol-sketches", JSON.stringify(S.sk)); store.set("tirol-sketches-synced", JSON.stringify([...S.synced])); };
 let saveT;
 function markDirty(id) { S.dirty.add(id); status("Unsaved…", "#d97706"); clearTimeout(saveT); saveT = setTimeout(flush, 700); }
 async function flush() {
@@ -267,12 +270,12 @@ async function flush() {
     try {
       if (S.db) {
         status("Saving…", "#d97706");
-        if (k) { const body = JSON.stringify(k); if (body.length > 240000) { status("Sketch too large — start a new one", "#dc2626"); continue; } await S.db.collection("sketches").doc(id).set(JSON.parse(body)); }
-        else await S.db.collection("sketches").doc(id).delete();
+        if (k) { const body = JSON.stringify(k); if (body.length > 240000) { status("Sketch too large — start a new one", "#dc2626"); continue; } await S.db.collection("sketches").doc(id).set(JSON.parse(body)); S.synced.add(id); }
+        else { await S.db.collection("sketches").doc(id).delete(); S.synced.delete(id); }
       }
     } catch (e) { status(e.code === "quota_exceeded" ? "Storage full" : `Not synced (${e.code || e.message || "error"}) — retrying`, "#dc2626"); S.dirty.add(id); S.saving = false; setTimeout(flush, 3000); return; }
   }
-  store.set("tirol-sketches", JSON.stringify(S.sk));
+  saveLocal();
   status(S.db ? "Saved" : "Saved on this device only", S.db ? "#16a34a" : "#d97706"); S.saving = false;
 }
 
@@ -414,6 +417,8 @@ async function boot() {
   catch { status("Could not load plans.json", "#dc2626"); return; }
   const i = S.plans.findIndex((p) => p.id === pref.plan); S.cur = i >= 0 ? i : 0;
   try { Object.assign(S.sk, JSON.parse(store.get("tirol-sketches") || "{}")); } catch {}
+  const syncedRaw = store.get("tirol-sketches-synced"); // null = copy from before sync tracking: treat it all as synced
+  try { S.synced = new Set(syncedRaw === null ? Object.keys(S.sk) : JSON.parse(syncedRaw)); } catch { S.synced = new Set(Object.keys(S.sk)); }
   setTool(S.tool); setColor(S.color); $("thick").textContent = S.thick ? "thick" : "thin";
   drawPlan(); fit(); drawInk(); renderSide();
   status("Connecting…", "#9ca3af");
@@ -425,14 +430,18 @@ async function boot() {
     clearTimeout(timer);
     if (first && !snap.metadata.fromCache) {
       first = false; const remote = new Set(snap.docs.map((d) => d.id));
-      for (const id of Object.keys(S.sk)) if (!remote.has(id)) S.dirty.add(id); // push sketches drawn before connecting
+      for (const id of Object.keys(S.sk)) if (!remote.has(id) && !S.dirty.has(id)) {
+        if (S.synced.has(id)) { delete S.sk[id]; S.synced.delete(id); } // deleted elsewhere: drop the local copy
+        else S.dirty.add(id); // drawn before connecting: push it
+      }
       if (S.dirty.size) flush();
     }
     for (const ch of snap.docChanges()) {
       const id = ch.doc.id; if (S.dirty.has(id)) continue;
-      if (ch.type === "removed") delete S.sk[id];
-      else { const d = ch.doc.data(); if (d && Array.isArray(d.strokes)) S.sk[id] = { ...structuredClone(d), id }; }
+      if (ch.type === "removed") { delete S.sk[id]; S.synced.delete(id); }
+      else { const d = ch.doc.data(); if (d && Array.isArray(d.strokes)) { S.sk[id] = { ...structuredClone(d), id }; S.synced.add(id); } }
     }
+    if (!S.saving) saveLocal();
     drawInk(); renderSide(document.activeElement && document.activeElement.closest(".side")); if (!S.dirty.size && !S.saving) status("Saved", "#16a34a");
   }, (err) => status(err.code === "revoked" ? "Read-only" : `Sync stopped (${err.code}) — kept on this device`, "#dc2626"));
 }

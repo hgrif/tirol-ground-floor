@@ -12,6 +12,9 @@ A private claude.ai page for drawing ideas over the exact-mm plan of the current
   Coordinates are **plan mm** (same frame as `plan.json`; rect `p` = two opposite corners). Claude reads them with the
   artifact `db_list` / `db_get` tools. Without a database connection the page falls back to the browser's local storage
   plus "Copy as JSON".
+- Each browser keeps a local copy and remembers which sketches it has seen in the database. A sketch drawn offline is
+  uploaded on the next connect; one deleted elsewhere (in another browser or with `db_write`) is dropped from the local
+  copy instead of being re-uploaded.
 - Sketch lengths are read off a drawing: treat them as intent (`docs/design_workflow.md`), never as measurements.
 
 ## Rebuild after the plan or a variant changes
