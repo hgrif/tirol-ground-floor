@@ -17,6 +17,10 @@ Styles:        styles                        list model/styles/*.json
                mood <variant> [options]      Layer-2 AI mood renders via Gemini (dry run unless --yes; budget cap)
                mood --spend                  show the Gemini spend ledger vs. GEMINI_BUDGET_EUR
                style-schema                  write model/styles/style.schema.json
+Products:      products                      check the product registry model/products/*.json (exit 1 on errors)
+               products <variant>            which items are real products, which are generic / stand-ins
+               products angles [<id> ...]    view coverage + product-page / reverse-image-search links for more angles
+               products add-photo <id> <file|url> --view V [--context C] [--method M] [--source-url U]
 Pascal:        pascal [<variant> ...] [--all] [--style=S] [--open|--pull] Pascal Editor scene (derived/<name>/pascal/); --open = into the local editor
                pascal <variant> --pull [--apply] [--no-fetch]   editor edits -> `tirol op` commands (dry run; --apply runs them)
                pascal --mix <variant> --<slot> <part> ... [--open]   push a mix-and-match variant
@@ -163,6 +167,10 @@ def main() -> None:
         from tirol.design.ops import main as ops_main
 
         raise SystemExit(ops_main(cmd, args[1:]))
+    if cmd == "products":
+        from tirol.products import main as products_main
+
+        raise SystemExit(products_main(args[1:]))
     if cmd == "mood":
         from tirol.style.gemini import main as mood_main
 

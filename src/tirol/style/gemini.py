@@ -22,7 +22,7 @@ import io
 import json
 import os
 import subprocess
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -39,6 +39,7 @@ from tirol.style.mood import (
 
 DEFAULT_BUDGET_EUR = 20.0
 DEFAULT_MAX_IMAGES = 4  # project rule: max 4 hero shots per round
+MAX_PRODUCT_PHOTOS = 4  # product photos per mood call (largest in frame first; one photo per product)
 HERO_CAMERAS = ("living_to_kitchen", "living_front", "dining_wide", "dining_to_living")
 DINING_CAMERAS = {"dining_wide", "dining_to_living"}  # look into the house, but get the kitchen/dining board
 INPUT_MAX_SIDE = 1536  # downscale every input image (fewer input tokens, smaller requests)
@@ -165,14 +166,58 @@ class MoodJob:
     samples: list[tuple[str, Path]]  # (material name, texture image)
     exterior: list[Path]
     out_mood: Path
+    products: list[tuple[str, Path]] = field(default_factory=list)  # (description, product photo) of items in frame
 
     @property
     def n_images(self) -> int:
-        return 1 + len(self.references) + len(self.samples) + len(self.exterior)
+        return 1 + len(self.references) + len(self.samples) + len(self.products) + len(self.exterior)
 
     @property
     def images(self) -> list[Path]:
-        return [self.base_render, *self.references, *(p for _, p in self.samples), *self.exterior]
+        return [
+            self.base_render,
+            *self.references,
+            *(p for _, p in self.samples),
+            *(p for _, p in self.products),
+            *self.exterior,
+        ]
+
+
+def product_refs(
+    geo: dict, camera: str, base_render: Path, root: Path = ROOT, limit: int = MAX_PRODUCT_PHOTOS
+) -> list[tuple[str, Path]]:
+    """One photo per picked product visible from `camera`, at the angle the camera sees it (model/products/)."""
+    from tirol.products import active, choose_photo, implied_products, load_products, product_for_item, view_angle
+    from tirol.style.visibility import camera_spec, visible_items
+
+    cam = camera_spec(geo, camera)
+    if cam is None:
+        return []
+    with Image.open(base_render) as im:
+        aspect = im.width / im.height
+    picks = [p for p in active(load_products(root / "model" / "products")) if p.kind == "furniture"]
+    all_items = [it for it in geo.get("items", []) if not str(it.get("type", "")).startswith("person_")]
+    implied = {id(host): p for p, host in implied_products(all_items, picks)}
+    out: list[tuple[str, Path]] = []
+    seen: set[str] = set()
+    for it, _size in visible_items(geo, camera, aspect):
+        p = product_for_item(it, picks) or implied.get(id(it))
+        if p is None or p.id in seen:
+            continue
+        ph = choose_photo(p, view_angle(it, cam.location), root)
+        if ph is None:
+            continue
+        seen.add(p.id)
+        n = sum(1 for x in all_items if product_for_item(x, picks) is p)
+        what = (
+            f"the {it.get('name', it.get('type'))}" + (f" ({n} in the plan)" if n > 1 else "")
+            if product_for_item(it, picks) is p
+            else f"the chairs around the {it.get('name', it.get('type'))}"
+        )
+        out.append((f"{p.label} = {what}; {ph.view.replace('_', '-')} view", ph.file(root)))
+        if len(out) >= limit:
+            break
+    return out
 
 
 def reference_boards(style: StyleProfile, camera: str, root: Path = ROOT) -> list[Path]:
@@ -215,6 +260,7 @@ def plan_job(variant: str, camera: str, style_name: str = "tirol_main", root: Pa
         samples=samples,
         exterior=camera_exterior_photos(style, camera, root),
         out_mood=mood_dir / f"{camera}_mood.png",
+        products=product_refs(geo, camera, base, root),
     )
 
 
@@ -236,6 +282,12 @@ def full_instruction(job: MoodJob) -> str:
         i += 1
     for name, _ in job.samples:
         lines.append(f"Image {i}: exact {name} material sample — reproduce this pattern and scale faithfully.")
+        i += 1
+    for desc, _ in job.products:
+        lines.append(
+            f"Image {i}: product photo — {desc}. This exact product stands where image 1 shows it: reproduce its "
+            "form, upholstery, colour and frame faithfully; take its position, size and orientation from image 1 only."
+        )
         i += 1
     for ext in job.exterior:
         lines.append(
@@ -384,8 +436,11 @@ def main(argv: list[str]) -> int:
         total += est
         print(
             f"{j.variant}/{j.camera}: base {j.base_render.relative_to(ROOT)}, prompt from {j.prompt_source}, "
-            f"{len(j.references)} ref board(s), {len(j.samples)} material sample(s), {len(j.exterior)} site photo(s) -> est. €{est:.3f}"
+            f"{len(j.references)} ref board(s), {len(j.samples)} material sample(s), {len(j.products)} product photo(s), "
+            f"{len(j.exterior)} site photo(s) -> est. €{est:.3f}"
         )
+        for desc, path in j.products:
+            print(f"    product: {desc} <- {path.relative_to(ROOT)}")
     print(
         f"model {MODELS[a.model].model_id} @ {a.size}: est. €{total:.2f} for {len(jobs)} image(s); "
         f"spent €{spent:.2f} of €{cap:.2f}"

@@ -17,6 +17,8 @@ AI does **not** measure by eye. Every dimension lives in `model/plan.json` with 
 (pixels, shapely), validate in code, render to check. See `docs/measurements.md`.
 
 ## Layout
+- `model/products/<id>.json` — real products picked by the owner (source URL/article, listed vs estimated dims,
+  3D model, view-tagged photos); mood renders attach the in-frame products' photos. `docs/tools/products.md`.
 - `model/plan.json` — **source of truth** (mm; origin = front-left inner corner of the living room; +x towards the
   party wall, +y towards the garden). Walls are *face* paths + thickness + `grow` side (left/right of path direction).
 - `derived/` — everything generated; don't hand-edit. One folder per plan: `current/` (base `plan.json`) and
@@ -59,6 +61,7 @@ uv run python scripts/blender/run.py --variant <name>   # Blender top/bird's-eye
 uv run python scripts/variant_discussion.py [name]      # sketch | render discussion sheets (docs/figures/variant_discussion/)
 uv run tirol mood <name> [--cam a,b] [--yes]   # Layer-2 AI mood via Gemini (Pro 2K): dry run unless --yes;
                                                                    # €20 cap (GEMINI_BUDGET_EUR), `tirol mood --spend` = ledger
+uv run tirol products [<name> | angles <id> | add-photo <id> <file|url> --view V]   # product registry model/products/ (docs/tools/products.md)
 uv run tirol style-status [<name>]                     # check age (>24h) of styled & AI mood renders before rerunning
 uv run tirol cad [--variant <name> | --all-variants | --all]        # LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM in parallel (opt-in)
 uv run tirol render-all [--variant <name> | --all-variants | --all] # Matplotlib + DXF + Blender + LibreCAD + FreeCAD in parallel
