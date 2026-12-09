@@ -9,7 +9,7 @@ It moves the style from a mood board towards fixed choices, one step at a time:
 | Palette | colours (pixel evidence) | `palette` |
 | Materials | floor, walls, fronts… with a sample image | `materials` (+ `ai_prompt`, `texture`) |
 | **Products** | the real sofa, chairs, armchairs, floor | **`model/products/<id>.json`** |
-| 3D model | size + shape in Blender | builders in `scripts/blender/furniture.py`, `assets/furniture/*.glb` |
+| 3D model | size + shape in Blender | builders in `scripts/blender/furniture.py`, `assets/furniture/*.glb`; side by side with the shop photos: [furniture catalog](furniture_catalog.md) |
 | AI mood | light, texture, realism only | `tirol mood` (geometry and products attached as images) |
 
 ## A product file
