@@ -64,6 +64,16 @@ TITLES_NL = {
             " woonkamer, bank met chaise longue bij het voorraam, organische tafel voor 8 personen"
         ),
     ),
+    "optie_5": (
+        (
+            "Owner sketch option V - kitchen run on the slanted wall + island, 2.40 m table where the pier was, glass wall,"
+            " U-couch on the end wall, two chairs in the shed"
+        ),
+        (
+            "Schets optie V \u2014 keukenblok langs de schuine wand + kookeiland, tafel van 2,40 m waar het penant was, glaze"
+            "n wand, U-bank langs de kopgevel, twee fauteuils in de oude schuur"
+        ),
+    ),
 }
 
 

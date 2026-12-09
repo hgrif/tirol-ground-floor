@@ -1,12 +1,13 @@
 {
  "slug": "75c77520-d74c-4d16-abb3-5a8bd6695d71",
  "url": "https://claude.ai/artifact/FYYaQnCS8GEmXN89xSNGCY",
- "version": "1796812708-e0a9",
+ "version": "1796819837-9de2",
  "published": "2026-12-09",
  "sources": {
   "current": "17b7084bd40ba1b0e9ee7e4f496cdf3fccf606423bc24d4ca5da663313cabf1e",
   "optie_1": "487113f08cbbabbb24166be72a874188a777d4117b89d95760d57b003961c8b6",
   "optie_2": "d35802f03d7038a7ad503fdd95d3591a3a9fb042175ca66470955c8a444ad8f8",
-  "optie_3": "365f983ae798844475e14e90d453c35db36c395f3e7aeef8b508939a88cf3aa3"
+  "optie_3": "365f983ae798844475e14e90d453c35db36c395f3e7aeef8b508939a88cf3aa3",
+  "optie_5": "8203c0bbb95ea258c3330efe5f848e60f1121e42e6a57f1be0ee7c635d7a2efd"
  }
 }
