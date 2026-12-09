@@ -1,0 +1,49 @@
+{
+  "$schema": "product.schema.json",
+  "id": "sofa_fat_joe",
+  "name": "Hoekbank Fat Joe royal wood links",
+  "kind": "furniture",
+  "status": "owner_pick",
+  "brand": "Loods 5",
+  "retailer": "Loods 5",
+  "article": "713825",
+  "picked": "2026-12-06",
+  "retrieved": "2026-12-06",
+  "library_keys": [
+    "sofa_fat_joe"
+  ],
+  "dimensions_mm": {
+    "listed": {
+      "w": 3200,
+      "d": 1700,
+      "h": 670,
+      "seat_h": 420,
+      "arm_h": 685
+    },
+    "estimated": {
+      "l_leg": 1000
+    },
+    "source": "loods5.nl listing 320 x 170 x 67, seat 42, arm 68.5; seat depth / chaise width not listed -> l_leg is an estimate"
+  },
+  "colour": {
+    "name": "brown / ochre velvet",
+    "hex": "",
+    "source": "inspiration photo"
+  },
+  "model3d": {
+    "kind": "procedural",
+    "builder": "scripts/blender/furniture.py:build_fat_joe",
+    "glb": "assets/furniture/sofa_fat_joe.glb",
+    "note": "modelled in the sofa_l frame with w/d swapped (chaise left); GLB is for the Pascal export"
+  },
+  "photos": [
+    {
+      "path": "data/inspiratie/couch.jpg",
+      "view": "front",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "note": "styled room shot, chaise on the left"
+    }
+  ],
+  "notes": "Corner sofa, chaise left ('links'), deep-tufted cushions."
+}

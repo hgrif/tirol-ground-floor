@@ -40,6 +40,7 @@ All flags: [tools/blender.md](tools/blender.md).
 | Preview measurements before applying | `uv run tirol apply-measurements --dry-run` | [measurements.md](measurements.md) |
 | Print measurement sheets | `uv run tirol measure-docs` | [measurement_plan.md](measurement_plan.md) |
 | Styled render | `… scripts/blender/run.py --variant <name> --style tirol_main` | [style_workflow.md](style_workflow.md) |
+| Product registry check / per-variant products / more angles | `uv run tirol products [<name> \| angles <id> \| add-photo …]` | [tools/products.md](tools/products.md) |
 | AI mood picture (**paid**, dry run unless `--yes`) | `uv run tirol mood <name>` | [style_workflow.md](style_workflow.md) |
 | CAD drawings (LibreCAD/FreeCAD) | `uv run tirol cad --variant <name>` | [tools/cad.md](tools/cad.md) |
 | Open in Pascal Editor | `uv run tirol pascal <name> --open` | [tools/pascal_editor.md](tools/pascal_editor.md) |
