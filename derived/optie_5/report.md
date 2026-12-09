@@ -1,6 +1,6 @@
 # check-variant optie_5: OK
 
-**0 errors, 22 warnings, 17 info**
+**0 errors, 21 warnings, 17 info**
 
 ## Geometry validity
 
@@ -15,8 +15,7 @@
 
 ## Clearance zones
 
-- **warning**: P_chair_s (armchair_evani): front clearance (450 mm) 3% blocked by P_chair_n_o5 `P_chair_s, P_chair_n_o5`
-- **warning**: P_chair_n_o5 (armchair_evani): front clearance (450 mm) 3% blocked by P_chair_s `P_chair_n_o5, P_chair_s`
+- **warning**: P_chair_s (armchair_evani): front clearance (450 mm) 23% blocked by X_kast, W_shed_insul `P_chair_s, X_kast, W_shed_insul`
 - **warning**: K_front_o5 (kitchen_run_tall): front clearance (900 mm) 16% blocked by K_run_o5 `K_front_o5, K_run_o5`
 - **warning**: K_island_o5 (kitchen_island): front clearance (1200 mm) 5% blocked by X_rear_kitchen, X_rear_dining `K_island_o5, X_rear_kitchen, X_rear_dining`
 - **warning**: L_sofa_u_o5 (sofa_l): front clearance (450 mm) 20% blocked by L_sofa_u_arm_o5 `L_sofa_u_o5, L_sofa_u_arm_o5`
@@ -59,7 +58,7 @@
 - **warning**: O_dining_slide_o5 (added) in load-bearing wall X_rear_dining: lintel / structural engineer `O_dining_slide_o5, X_rear_dining`
 - **warning**: O_shed_window_o5 (added) in possibly load-bearing (unknown) wall X_kast: lintel / structural engineer `O_shed_window_o5, X_kast`
 - **warning**: O_kitchen_doors (modified) in load-bearing wall X_rear_kitchen: lintel / structural engineer `O_kitchen_doors, X_rear_kitchen`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); P_chair_n_o5 (W_shed_pillar_w); K_front_o5 (W_left, X_slant); K_run_o5 (X_slant, X_rear_kitchen); K_wall_slant_o5 (X_slant); K_wall_corner_o5 (X_slant); D_table_o5 (W_rear_orig); L_sofa_u_o5 (W_left) `I_wc_fontein, W_front, P_chair_n_o5, W_shed_pillar_w, K_front_o5, W_left, X_slant, K_run_o5, X_rear_kitchen, K_wall_slant_o5, K_wall_corner_o5, D_table_o5, W_rear_orig, L_sofa_u_o5`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); P_chair_s (W_shed_pillar_s); P_chair_n_o5 (W_shed_pillar_w); K_front_o5 (W_left, X_slant); K_run_o5 (X_slant, X_rear_kitchen); K_wall_slant_o5 (X_slant); K_wall_corner_o5 (X_slant); D_table_o5 (W_rear_orig); L_sofa_u_o5 (W_left) `I_wc_fontein, W_front, P_chair_s, W_shed_pillar_s, P_chair_n_o5, W_shed_pillar_w, K_front_o5, W_left, X_slant, K_run_o5, X_rear_kitchen, K_wall_slant_o5, K_wall_corner_o5, D_table_o5, W_rear_orig, L_sofa_u_o5`
 
 ## Floor build-up / headroom
 

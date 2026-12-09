@@ -45,9 +45,9 @@
    "label": "Evani lounge chair (nook)",
    "x": 5440,
    "y": 9440,
-   "rotation": 225,
+   "rotation": 135,
    "color": "#D8CBB6",
-   "note": "Owner 2026-12-08: Sklum 'Evani' (chrome tube sled frame, tapioca-beige chenille; library armchair_evani, 850 x 940 x 800) replaces the Bronx71 Luca in all options. Back 10 mm off the east lining (x 6080), facing west: x 5140..6080, y 9598..10448. Previous (Luca): Back 10 mm off the east lining (x 6090). Owner 2026-12-09: turned 45 deg, the two chairs face each other."
+   "note": "Owner 2026-12-08: Sklum 'Evani' (chrome tube sled frame, tapioca-beige chenille; library armchair_evani, 850 x 940 x 800) replaces the Bronx71 Luca in all options. Back 10 mm off the east lining (x 6080), facing west: x 5140..6080, y 9598..10448. Previous (Luca): Back 10 mm off the east lining (x 6090). Owner 2026-12-09: turned 45 deg, the two chairs face each other. Owner 2026-12-09: turned another 90 deg clockwise (225 -> 135)."
   },
   {
    "id": "P_floor_lamp",

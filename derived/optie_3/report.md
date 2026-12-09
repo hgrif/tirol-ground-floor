@@ -8,8 +8,6 @@
 
 ## Items in rooms
 
-- **warning**: K_shed_tall (kitchen_run_tall) top at 2120 mm is built to the 2130 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_shed_tall, R_kast`
-- **warning**: S_shed_cab_rear (kitchen_run_tall) top at 2120 mm is built to the 2130 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_shed_cab_rear, R_kast`
 - **warning**: K_tall_1 (kitchen_run_tall) top at 2450 mm is built to the 2450 mm ceiling of R_kitchen_strip (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_tall_1, R_kitchen_strip`
 - **warning**: K_tall_2 (kitchen_run_tall) top at 2450 mm is built to the 2450 mm ceiling of R_kitchen_strip (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_tall_2, R_kitchen_strip`
 - **warning**: D_table and D_chair_w3: soft item overlaps a hard body (tucked under? check) (0.010 m2) `D_table, D_chair_w3`
@@ -21,6 +19,8 @@
 
 ## Clearance zones
 
+- **warning**: K_shed_tall (kitchen_run_tall): front clearance (900 mm) 15% blocked by K_counter `K_shed_tall, K_counter`
+- **warning**: S_shed_cab_rear (kitchen_run_tall): front clearance (900 mm) 35% blocked by K_shed_tall `S_shed_cab_rear, K_shed_tall`
 - **warning**: K_counter (kitchen_counter_through_wall): back clearance (900 mm) 16% blocked by K_tall_1, K_tall_2 `K_counter, K_tall_1, K_tall_2`
 
 ## Walkway widths
@@ -34,7 +34,7 @@
 
 ## Kitchen
 
-- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1485, hob-fridge 2749, fridge-sink 1444, sum 5678 mm `K_counter, K_shed_tall`
+- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1485, hob-fridge 3014, fridge-sink 1667, sum 6166 mm `K_counter, K_shed_tall`
 - **info**: kitchen programme complete: sink K_counter, hob K_counter, dishwasher K_counter, fridge K_shed_tall, freezer S_shed_cab_rear, oven K_shed_tall, oven_compact K_shed_tall
 
 ## Sanitary
@@ -58,7 +58,7 @@
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_storage_living (added) in load-bearing wall W_left: lintel / structural engineer `O_storage_living, W_left`
 - **info**: K_counter (kitchen_counter_through_wall) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_counter (W_party, W_rear_orig, W_shed_pillar_s); K_tall_1 (W_party); K_tall_2 (W_party); L_bench (W_front, W_left); L_sofa (W_left) `I_wc_fontein, W_front, K_counter, W_party, W_rear_orig, W_shed_pillar_s, K_tall_1, K_tall_2, L_bench, W_left, L_sofa`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); S_shed_cab_rear (W_shed_pillar_w); K_counter (W_party, W_rear_orig, W_shed_pillar_s); K_tall_1 (W_party); K_tall_2 (W_party); L_bench (W_front, W_left); L_sofa (W_left) `I_wc_fontein, W_front, S_shed_cab_rear, W_shed_pillar_w, K_counter, W_party, W_rear_orig, W_shed_pillar_s, K_tall_1, K_tall_2, L_bench, W_left, L_sofa`
 
 ## Floor build-up / headroom
 
@@ -72,7 +72,7 @@
 - Room area: 90.0 m2 (dining 23.1, hall 16.5, kitchen 20.1, living 26.8, stair 2.1, technical 0.3, wc 1.1)
 - Counts: items 28, walls_removed 3, walls_added 5, openings_removed 3, openings_added 2, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3600 mm
-- Work triangle: sink-hob 1485 mm, hob-fridge 2749 mm, fridge-sink 1444 mm, sum 5678 mm
+- Work triangle: sink-hob 1485 mm, hob-fridge 3014 mm, fridge-sink 1667 mm, sum 6166 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|

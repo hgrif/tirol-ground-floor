@@ -2348,75 +2348,75 @@
   {
    "id": "K_shed_tall",
    "type": "kitchen_run_tall",
-   "name": "Recessed tall cabinets (green)",
+   "name": "Tall cabinets on the shed lining (outer)",
    "category": "kitchen",
    "polygon": [
     [
-     5200.0,
-     9260.0
+     5470.0,
+     8792.0
     ],
     [
-     5800.0,
-     9260.0
+     6090.0,
+     8792.0
     ],
     [
-     5800.0,
-     10810.0
+     6090.0,
+     10892.0
     ],
     [
-     5200.0,
-     10810.0
+     5470.0,
+     10892.0
     ]
    ],
    "center": [
-    5500.0,
-    10035.0
+    5780.0,
+    9842.0
    ],
    "rotation_deg": 270.0,
-   "w": 1550.0,
-   "d": 600.0,
+   "w": 2100.0,
+   "d": 620.0,
    "z0": 0,
-   "h": 2120.0,
+   "h": 2000.0,
    "features": {
     "fridge": [
-     5500.0,
+     5780.0,
      9560.0
     ],
     "oven": [
-     5500.0,
+     5780.0,
      10160.0
     ],
     "oven_compact": [
-     5500.0,
+     5780.0,
      10160.0
     ]
    },
    "feature_offsets": [
     {
      "role": "fridge",
-     "offset": 1250.0
+     "offset": 1332.0
     },
     {
      "role": "oven",
-     "offset": 650.0
+     "offset": 732.0
     },
     {
      "role": "oven_compact",
-     "offset": 650.0
+     "offset": 732.0
     }
    ],
    "kitchen": {
     "tier": "tall",
     "freestanding": false,
-    "front_depth": 600.0,
+    "front_depth": 620.0,
     "modules": [
      {
       "x0": 0.0,
-      "w": 350.0,
+      "w": 432.0,
       "roles": []
      },
      {
-      "x0": 350.0,
+      "x0": 432.0,
       "w": 600,
       "roles": [
        "oven",
@@ -2424,11 +2424,16 @@
       ]
      },
      {
-      "x0": 950.0,
+      "x0": 1032.0,
       "w": 600,
       "roles": [
        "fridge"
       ]
+     },
+     {
+      "x0": 1632.0,
+      "w": 468.0,
+      "roles": []
      }
     ],
     "back": []
@@ -2437,39 +2442,39 @@
   {
    "id": "S_shed_cab_rear",
    "type": "kitchen_run_tall",
-   "name": "Recessed cabinet (blue)",
+   "name": "Tall cabinets on the shed lining (rear)",
    "category": "kitchen",
    "polygon": [
     [
-     5170.0,
-     10835.0
+     6090.0,
+     10892.0
     ],
     [
-     5170.0,
-     11435.0
+     6090.0,
+     11512.0
     ],
     [
-     4420.0,
-     11435.0
+     4350.0,
+     11512.0
     ],
     [
-     4420.0,
-     10835.0
+     4350.0,
+     10892.0
     ]
    ],
    "center": [
-    4795.0,
-    11135.0
+    5220.0,
+    11202.0
    ],
    "rotation_deg": 0.0,
-   "w": 750.0,
-   "d": 600.0,
+   "w": 1740.0,
+   "d": 620.0,
    "z0": 0,
-   "h": 2120.0,
+   "h": 2000.0,
    "features": {
     "freezer": [
-     4720.0,
-     11135.0
+     4650.0,
+     11202.0
     ]
    },
    "feature_offsets": [
@@ -2481,7 +2486,7 @@
    "kitchen": {
     "tier": "tall",
     "freestanding": false,
-    "front_depth": 600.0,
+    "front_depth": 620.0,
     "modules": [
      {
       "x0": 0.0,
@@ -2492,7 +2497,12 @@
      },
      {
       "x0": 600.0,
-      "w": 150.0,
+      "w": 570.0,
+      "roles": []
+     },
+     {
+      "x0": 1170.0,
+      "w": 570.0,
       "roles": []
      }
     ],
