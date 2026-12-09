@@ -2643,29 +2643,32 @@
    "features": {
     "hob": [
      1360.0,
-     8692.5
+     8975.0
     ],
     "sink": [
      -40.0,
-     8692.5
+     8975.0
     ],
     "dishwasher": [
      660.0,
-     8692.5
+     8975.0
     ]
    },
    "feature_offsets": [
     {
      "role": "hob",
-     "offset": 1930.0
+     "offset": 1930.0,
+     "depth": 282.5
     },
     {
      "role": "sink",
-     "offset": 3330.0
+     "offset": 3330.0,
+     "depth": 282.5
     },
     {
      "role": "dishwasher",
-     "offset": 2630.0
+     "offset": 2630.0,
+     "depth": 282.5
     }
    ],
    "kitchen": {
