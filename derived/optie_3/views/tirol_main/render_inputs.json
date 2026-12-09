@@ -1,3 +1,4 @@
 {
+  "--style tirol_main --only top_ortho,birdseye --angles 0 --glb --renders-subdir views/tirol_main": "ed8e3f5b7cba4866099a75d061ddd2f99f5a00ef53ab7f63867f98d38b676960",
   "--style tirol_main --only top_ortho,birdseye --angles 0 --renders-subdir views/tirol_main": "9f711882139b036a53bed068d86cdfdd000614b3fb0bcabb40cfa06e951cddc0"
 }
