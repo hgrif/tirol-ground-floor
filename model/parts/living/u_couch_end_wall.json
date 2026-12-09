@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "optie_5: U-couch in the front room, back run along the end wall W_left, one leg along the front window, short leg towards the stair; open side towards the hall wall.",
+ "description": "optie_5: U-couch in the front room, back run along the end wall W_left, one leg along the front window, short leg towards the stair; open side towards the hall wall; wall-mounted TV on the hall wall and a 2 x 2 m rug inside the U.",
  "items": [
   {
    "id": "L_sofa_u_o5",
@@ -33,6 +33,25 @@
    "y": 5000,
    "rotation": 0,
    "note": "Scale figure (ignored by the checks)."
+  },
+  {
+   "id": "L_tv_o5",
+   "type": "tv_wall",
+   "x": 3000,
+   "y": 2243,
+   "rotation": 270,
+   "note": "Owner 2026-12-09: wall-mounted TV on the living-room face of the hall wall W_entree (x 3030, y 1150-3335), centred at y 2243, facing the U-couch's open side (~2.0 m from the end-wall run's back)."
+  },
+  {
+   "id": "L_rug_o5",
+   "type": "rug",
+   "x": 1750,
+   "y": 2200,
+   "rotation": 0,
+   "w": 2000,
+   "d": 2000,
+   "color": "#E8A0B4",
+   "note": "Owner 2026-12-09: rug inside the U-couch (x 750-2750, y 1200-3200), partly under the seats; pink shag texture in tirol_main."
   }
  ]
 }

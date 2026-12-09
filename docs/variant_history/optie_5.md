@@ -23,13 +23,20 @@ What the owner said / drew:
 
 Assumptions (not on the sketch; to confirm with the owner):
 - Kitchen programme: an 1800 tall column at the storage end (freezer, oven + compact oven, fridge) and a 4000 base run
-  (dishwasher + sink), both along the slant. The hob is on the island. Work triangle sum 5.9 m.
+  (dishwasher 400, sink 1000, hob 2350 from its street end), both along the slant. The island is plain worktop.
+  Work triangle 1.35 / 2.65 / 1.30 m, sum 5.3 m.
 - Island 3200 × 1000 (library depth; the sketch shows ~1.2 m), parallel to the slant with a 1200 aisle.
 - New library type `dining_table_8`: a rectangular 2400 × 1000 table with 8 chairs (3 per side + 1 per end).
 - Glass door `O_glass_door_o5` (x 3200–4100) on the hall/stair side of the glass wall, because the sketch shows no door.
 - U-couch: `sofa_l` 2500 × 4000 (leg along the front window, back 150 off the facade; run along `W_left`) plus a
-  `sofa_1_5` short leg at the garden end. No TV, rug or play zone yet.
+  `sofa_1_5` short leg at the garden end.
 - The sink sits far from the soil stack (~11.9 m straight line). The drain route needs checking, as for every kitchen
   in the extension bay.
 
 Structural (engineer): pier removal in `W_rear_orig`, the new door in `W_left`, and the opened shed (as optie_3).
+
+## 2026-12-09: owner follow-up
+
+- Hob moved from the island to the wall run (`K_run_o5`, offset 2350; at 2800 the hob-fridge leg was 3.1 m).
+- TV `L_tv_o5` wall-mounted on the hall wall `W_entree` (y 2243), facing the U-couch's open side, ~2.0 m viewing distance.
+- Rug `L_rug_o5` 2 × 2 m inside the U (x 750–2750, y 1200–3200).

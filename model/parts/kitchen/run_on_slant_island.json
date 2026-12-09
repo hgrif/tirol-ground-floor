@@ -1,10 +1,7 @@
 {
  "$schema": "../part.schema.json",
  "description": "optie_5: kitchen run along the slanted wall X_slant from the storage partition towards the garden (1800 tall column + 4000 base run with sink and dishwasher) and a 3200 x 1000 island parallel to it with the hob, 1200 working aisle.",
- "requires": [
-  "layout:glass_wall_pier_removed",
-  "storage:door_behind_glass_wall"
- ],
+ "requires": ["layout:glass_wall_pier_removed", "storage:door_behind_glass_wall"],
  "items": [
   {
    "id": "K_tall_o5",
@@ -14,22 +11,10 @@
    "rotation": 99.41,
    "w": 1800,
    "features": [
-    {
-     "role": "freezer",
-     "offset": 300
-    },
-    {
-     "role": "oven",
-     "offset": 900
-    },
-    {
-     "role": "oven_compact",
-     "offset": 900
-    },
-    {
-     "role": "fridge",
-     "offset": 1500
-    }
+    {"role": "freezer", "offset": 300},
+    {"role": "oven", "offset": 900},
+    {"role": "oven_compact", "offset": 900},
+    {"role": "fridge", "offset": 1500}
    ],
    "note": "Sketch: cabinets along the 'top left wall' (the slanted extension wall). Tall column at the storage end, back 10 mm off X_slant, street-end back corner at y 8050 (partition face 8040)."
   },
@@ -40,16 +25,7 @@
    "y": 11851.2,
    "rotation": 99.41,
    "w": 4000,
-   "features": [
-    {
-     "role": "dishwasher",
-     "offset": 400
-    },
-    {
-     "role": "sink",
-     "offset": 1000
-    }
-   ],
+   "features": [{"role": "dishwasher", "offset": 400}, {"role": "sink", "offset": 1000}, {"role": "hob", "offset": 2350}],
    "note": "Base run continuing the tall column along X_slant towards the garden (sketch: double line up to ~y 14 m). Sink + dishwasher placement is an assumption."
   },
   {
@@ -59,12 +35,7 @@
    "y": 11330.0,
    "rotation": 99.41,
    "w": 3200,
-   "features": [
-    {
-     "role": "hob",
-     "offset": 1762
-    }
-   ],
+   "features": [],
    "note": "Sketch: rounded island next to the run, parallel to the slanted wall (~1.2 x 3.2 m drawn); library 1000 deep, 1200 aisle to the run front. Hob on the island is an assumption."
   }
  ]
