@@ -24,8 +24,8 @@
 ## Kitchen
 
 - **warning**: K_island_o5 <-> K_tall_o5: 1200 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island_o5, K_tall_o5`
-- **info**: kitchen programme complete: sink K_run_o5, hob K_island_o5, dishwasher K_run_o5, fridge K_tall_o5, freezer K_tall_o5, oven K_tall_o5, oven_compact K_tall_o5
-- **info**: work triangle OK: sink-hob 2032, hob-fridge 2569, fridge-sink 1300, sum 5902 mm `K_run_o5, K_island_o5, K_tall_o5`
+- **info**: kitchen programme complete: sink K_run_o5, hob K_run_o5, dishwasher K_run_o5, fridge K_tall_o5, freezer K_tall_o5, oven K_tall_o5, oven_compact K_tall_o5
+- **info**: work triangle OK: sink-hob 1350, hob-fridge 2650, fridge-sink 1300, sum 5300 mm `K_run_o5, K_tall_o5`
 - **info**: K_island_o5 <-> K_run_o5: 1200 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island_o5, K_run_o5`
 
 ## Sanitary
@@ -62,9 +62,9 @@
 ## Metrics
 
 - Room area: 89.4 m2 (dining 24.5, hall 16.5, kitchen 20.2, living 24.9, stair 2.1, technical 0.3, wc 1.1)
-- Counts: items 11, walls_removed 3, walls_added 6, openings_removed 5, openings_added 6, openings_modified 0, rooms_removed 1, rooms_added 3
+- Counts: items 13, walls_removed 3, walls_added 6, openings_removed 5, openings_added 6, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 7200 mm
-- Work triangle: sink-hob 2032 mm, hob-fridge 2569 mm, fridge-sink 1300 mm, sum 5902 mm
+- Work triangle: sink-hob 1350 mm, hob-fridge 2650 mm, fridge-sink 1300 mm, sum 5300 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
