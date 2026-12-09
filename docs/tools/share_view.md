@@ -2,8 +2,9 @@
 
 Published (private to the owner, share it from claude.ai): <https://claude.ai/artifact/FYYaQnCS8GEmXN89xSNGCY> (slug `75c77520-d74c-4d16-abb3-5a8bd6695d71`).
 
-A calm, read-only 3D page for a builder or partner: tabs for Current and Option 1–3, orbit / pan / zoom, preset views
-(plan view from above, bird's-eye), load progress, light and dark theme, phone-friendly. Opens on Option 1; switching plans keeps the camera. Routes on the URL hash
+A calm, read-only 3D page for a builder or partner, **in Dutch** (owner 2026-12-09): tabs Huidig and Optie 1–3, orbit / pan / zoom, preset views
+(Bovenaanzicht, Vogelvlucht), load progress, light and dark theme, phone-friendly. Opens on Optie 1 **in the top-down view** (owner 2026-12-09); switching plans keeps the camera.
+Tab tooltips are Dutch translations of the variant titles (`TITLES_NL` in `scripts/build_share_view.py`); when a variant title changes the build warns and falls back to English, so update the translation. Routes on the URL hash
 (`#current`, `#optie-1`, `#optie-2`, `#optie-3`). optie_4 is paused and not included.
 
 - Page source: `src/tirol/share_view/index.html` (three.js 0.170.0 from jsdelivr via an importmap; no WebAssembly decoders; fetches

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ground floor design options - 3D viewer</title>
-<meta name="claude:search" content="A read-only 3D viewer for the design options of a house ground floor. Switch between the current situation and three layout options, then orbit, pan and zoom around each model. Preset views show the plan from above or a bird's-eye angle.">
+<title>Ontwerpopties begane grond - 3D-viewer</title>
+<meta name="claude:search" content="Een 3D-viewer (alleen bekijken) van de ontwerpopties voor de begane grond van een woning. Wissel tussen de huidige situatie en drie indelingsopties en draai, verschuif en zoom rond elk model. Vaste standpunten tonen de plattegrond van bovenaf of in vogelvlucht.">
 <style>
   :root { --bg:#f3f1ec; --fg:#25231f; --muted:#6d6a63; --panel:#fbfaf7; --line:#d9d5cb; --accent:#2f6f5e; color-scheme: light; }
   :root[data-theme="dark"] { --bg:#1d1e1f; --fg:#e8e6e1; --muted:#9a978f; --panel:#262728; --line:#3a3b3c; --accent:#6fbfa8; color-scheme: dark; }
@@ -41,17 +41,17 @@
 </head>
 <body>
 <header>
-  <h1>Ground floor design options</h1>
+  <h1>Ontwerpopties begane grond</h1>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="views" id="views">
-    <button data-view="top">Plan view</button>
-    <button data-view="bird">Bird's-eye</button>
+    <button data-view="top">Bovenaanzicht</button>
+    <button data-view="bird">Vogelvlucht</button>
   </div>
 </header>
 <main>
-  <canvas id="c" tabindex="0" aria-label="3D model viewer"></canvas>
-  <div id="info"><span></span><span id="hint">Drag: orbit &middot; right-drag / two fingers: pan &middot; wheel / pinch: zoom</span></div>
-  <div id="status"><div id="msg">Loading model</div><div id="bar"><i></i></div><div id="err"></div></div>
+  <canvas id="c" tabindex="0" aria-label="3D-modelviewer"></canvas>
+  <div id="info"><span></span><span id="hint">Slepen: draaien &middot; rechts slepen / twee vingers: verschuiven &middot; scrollwiel / knijpen: zoomen</span></div>
+  <div id="status"><div id="msg">Model laden</div><div id="bar"><i></i></div><div id="err"></div></div>
 </main>
 <script type="module">
 import * as THREE from "three";
@@ -144,7 +144,7 @@ async function fetchBytes(url, onProgress) {
   for (const p of parts) { out.set(p, o); o += p.length; }
   return out.buffer;
 }
-const mb = (n) => (n / 1048576).toFixed(1) + " MB";
+const mb = (n) => (n / 1048576).toFixed(1).replace(".", ",") + " MB";
 
 // The artifact host's CSP blocks fetch() of data: URIs, so GLTFLoader cannot load an embedded buffer itself.
 // Turn glTF JSON with a base64 buffer back into an in-memory GLB (JSON chunk + BIN chunk) before parsing.
@@ -181,11 +181,11 @@ async function load(plan, quiet) {
     if (quiet) return;
     const t = total || plan.bytes;
     barEl.style.width = Math.min(100, (got / t) * 100) + "%";
-    msgEl.textContent = "Loading " + plan.label + " – " + mb(got) + " of " + mb(t);
+    msgEl.textContent = plan.label + " laden – " + mb(got) + " van " + mb(t);
   });
-  if (!quiet) msgEl.textContent = "Unpacking model";
+  if (!quiet) msgEl.textContent = "Model uitpakken";
   const glb = toGlb(buf);
-  if (!quiet) msgEl.textContent = "Building 3D scene";
+  if (!quiet) msgEl.textContent = "3D-scène opbouwen";
   const gltf = await loader.parseAsync(glb, "");
   gltf.scene.traverse((o) => {
     if (o.isMesh) {
@@ -239,12 +239,12 @@ async function select(name, instant) {
     model = g; scene.add(g);
     box = new THREE.Box3().setFromObject(g);
     controls.maxDistance = box.getSize(new THREE.Vector3()).length() * 4;
-    // All plans share one origin, so switching keeps the current camera; only the first model is framed.
-    if (first) frame("bird", true);
+    // All plans share one origin, so switching keeps the current camera; only the first model is framed (from above).
+    if (first) frame("top", true);
     statusEl.classList.add("done");
   } catch (e) {
     if (my !== token) return;
-    msgEl.textContent = "Could not load this model";
+    msgEl.textContent = "Dit model kon niet worden geladen";
     errEl.textContent = String(e.message || e);
   }
 }
@@ -278,7 +278,7 @@ try {
   requestAnimationFrame(tick);
   await select(fromHash(), true);
 } catch (e) {
-  msgEl.textContent = "Could not load the model list";
+  msgEl.textContent = "De lijst met modellen kon niet worden geladen";
   errEl.textContent = String(e.message || e);
 }
 // Preload the other plans quietly once the first one is on screen.

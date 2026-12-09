@@ -20,7 +20,8 @@ URL = "https://claude.ai/artifact/FYYaQnCS8GEmXN89xSNGCY"
 # optie_4 is paused (CLAUDE.md), so it is not shared.
 # Style profile of the shared models: built with `scripts/blender/run.py [--variant <v>] --style tirol_main --glb --no-render`.
 STYLE = "tirol_main"
-PLANS = [("current", "Current"), ("optie_1", "Option 1"), ("optie_2", "Option 2"), ("optie_3", "Option 3")]
+# (plan, tab label in the share view; the page is in Dutch, owner 2026-12-09)
+PLANS = [("current", "Huidig"), ("optie_1", "Optie 1"), ("optie_2", "Optie 2"), ("optie_3", "Optie 3")]
 
 
 def source_glb(root: Path, plan: str) -> Path:
