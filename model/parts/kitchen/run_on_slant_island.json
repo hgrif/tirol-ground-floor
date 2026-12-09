@@ -13,6 +13,7 @@
    "y": 8360,
    "rotation": 180,
    "w": 2500,
+   "h": 2350,
    "features": [
     {
      "role": "oven",
@@ -31,7 +32,7 @@
      "offset": 650
     }
    ],
-   "note": "2026-12-09 owner sketch pad 'Kitchen cabinets': red run along the storage partition with blue hatching ('cabinets to the ceiling') = a bank of tall units (2200 + ceiling filler), back 10 mm off the partition face y 8040, 20 mm off W_left. Replaces the tall column K_tall_o5 on the slanted wall (owner: 'run replaces column'). Fridge at the slanted-wall corner (closest to the sink), then freezer, oven + compact oven, pantry at the W_left end (assumption). 2026-12-09 owner sketch pad 'Tap' (green): fridge + freezer in the middle of the bank (x ~-2060..-630) -> freezer at offset 650, fridge 1250 (both mid-bank), oven + compact oven moved to 1850 towards the slanted wall."
+   "note": "2026-12-09 owner sketch pad 'Kitchen cabinets': red run along the storage partition with blue hatching ('cabinets to the ceiling') = a bank of tall units (2200 + ceiling filler), back 10 mm off the partition face y 8040, 20 mm off W_left. Replaces the tall column K_tall_o5 on the slanted wall (owner: 'run replaces column'). Fridge at the slanted-wall corner (closest to the sink), then freezer, oven + compact oven, pantry at the W_left end (assumption). 2026-12-09 owner sketch pad 'Tap' (green): fridge + freezer in the middle of the bank (x ~-2060..-630) -> freezer at offset 650, fridge 1250 (both mid-bank), oven + compact oven moved to 1850 towards the slanted wall. 2026-12-09 owner: to the ceiling -> h 2350 = floor to the extension ceiling (custom/scribed filler, verify site ceiling height)."
   },
   {
    "id": "K_run_o5",

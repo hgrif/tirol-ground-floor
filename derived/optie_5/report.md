@@ -1,6 +1,6 @@
 # check-variant optie_5: OK
 
-**0 errors, 20 warnings, 15 info**
+**0 errors, 21 warnings, 15 info**
 
 ## Geometry validity
 
@@ -8,6 +8,7 @@
 
 ## Items in rooms
 
+- **warning**: K_front_o5 (kitchen_run_tall) top at 2350 mm is built to the 2350 mm ceiling of R_kitchen_o5 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_front_o5, R_kitchen_o5`
 - **warning**: K_wall_slant_o5 (wall_cabinets) top at 2350 mm is built to the 2350 mm ceiling of R_kitchen_o5 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_wall_slant_o5, R_kitchen_o5`
 - **warning**: K_wall_corner_o5 (wall_cabinets) top at 2350 mm is built to the 2350 mm ceiling of R_kitchen_o5 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_wall_corner_o5, R_kitchen_o5`
 - **warning**: D_table_o5 (dining_table_8): centre is not in any room `D_table_o5`
