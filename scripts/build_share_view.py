@@ -64,6 +64,10 @@ TITLES_NL = {
             " woonkamer, bank met chaise longue bij het voorraam, organische tafel voor 8 personen"
         ),
     ),
+    "optie_4": (
+        "Owner sketch option IV - living behind the stair, kitchen run from the shrunk storage + island, pier removed",
+        "Schets optie IV \u2014 wonen achter de trap, keukenblok vanaf de verkleinde berging + kookeiland, penant verwijderd",
+    ),
     "optie_5": (
         (
             "Owner sketch option V - kitchen run on the slanted wall + island, 2.40 m table where the pier was, glass wall,"
