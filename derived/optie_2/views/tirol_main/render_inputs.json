@@ -1,5 +1,5 @@
 {
   "--style tirol_main --only top_ortho,birdseye --angles 0 --glb --renders-subdir views/tirol_main": "3974c61fb23bb703cc9cf287bf3b977c4ff310618193d79d2e968378ea957025",
-  "--style tirol_main --only top_ortho,birdseye --angles 0 --renders-subdir views/tirol_main": "ca561300d54efe9a28f4bb255455cce3ea1f715c22827c3fee3648b31e47b935",
+  "--style tirol_main --only top_ortho,birdseye --angles 0 --renders-subdir views/tirol_main": "fe88db66612e7a9fea1d6f86d7e2116608bbec114b3f6bb22aa02bc9f4a06558",
   "--style tirol_main --only top_ortho,birdseye,dining_to_shed,living_to_kitchen --angles 0 --renders-subdir views/tirol_main": "7e76c646599e35698ebf67d36cc5a8442340ae8125099bbba96213e15d67b319"
 }
