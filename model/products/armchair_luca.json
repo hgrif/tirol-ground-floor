@@ -1,0 +1,43 @@
+{
+  "$schema": "product.schema.json",
+  "id": "armchair_luca",
+  "name": "Fauteuil Luca chenille peach",
+  "kind": "furniture",
+  "status": "owner_pick",
+  "brand": "Bronx71",
+  "retailer": "livin24.com",
+  "picked": "2026-12-06",
+  "retrieved": "2026-12-06",
+  "library_keys": [
+    "armchair_luca"
+  ],
+  "dimensions_mm": {
+    "listed": {
+      "w": 920,
+      "d": 1070,
+      "h": 740,
+      "seat_h": 420,
+      "seat_d": 650
+    },
+    "source": "livin24.com listing W 92 x D 107 x H 74"
+  },
+  "colour": {
+    "name": "peach chenille",
+    "hex": "",
+    "source": "product photo"
+  },
+  "model3d": {
+    "kind": "procedural",
+    "builder": "scripts/blender/furniture.py:build_luca",
+    "glb": "assets/furniture/armchair_luca.glb"
+  },
+  "photos": [
+    {
+      "path": "data/inspiratie/fauteuil-shed.webp",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload"
+    }
+  ],
+  "notes": "Armless, channel-tufted (3 vertical channels); two side by side read as a 2-seat couch."
+}

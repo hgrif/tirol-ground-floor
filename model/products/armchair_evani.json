@@ -1,0 +1,45 @@
+{
+  "$schema": "product.schema.json",
+  "id": "armchair_evani",
+  "name": "Fauteuil van chenille en ijzer Evani",
+  "kind": "furniture",
+  "status": "owner_pick",
+  "brand": "Sklum",
+  "retailer": "Sklum",
+  "article": "215880-606494",
+  "price_eur": 359.95,
+  "picked": "2026-12-08",
+  "retrieved": "2026-12-08",
+  "library_keys": [
+    "armchair_evani"
+  ],
+  "dimensions_mm": {
+    "listed": {
+      "w": 850,
+      "d": 940,
+      "h": 800,
+      "seat_h": 500,
+      "arm_h": 730
+    },
+    "source": "Sklum listing W 85 x D 94 x H 80 (+-3)"
+  },
+  "colour": {
+    "name": "Tapiocabeige chenille, chrome frame",
+    "hex": "",
+    "source": "product page"
+  },
+  "model3d": {
+    "kind": "procedural",
+    "builder": "scripts/blender/furniture.py:build_evani",
+    "glb": "assets/furniture/armchair_evani.glb"
+  },
+  "photos": [
+    {
+      "path": "data/inspiratie/fauteuil-van-chenille-en-ijzer-evani.webp",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "product_page"
+    }
+  ],
+  "notes": "Chrome-plated iron tube sled frame, canvas slings, loose chenille seat, back and arm cushions."
+}

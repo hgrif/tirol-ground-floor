@@ -1,0 +1,38 @@
+{
+  "$schema": "product.schema.json",
+  "id": "floor_kubus_oak",
+  "name": "Kubusvloer, natural oak",
+  "kind": "material",
+  "status": "owner_pick",
+  "brand": "Dutz Floors",
+  "retailer": "Dutz Floors",
+  "url": "https://dutzfloors.com/vloeren/kubus-vloer",
+  "picked": "2026-12-08",
+  "retrieved": "2026-12-08",
+  "style_material": "floor",
+  "dimensions_mm": {
+    "estimated": {
+      "rhombus_side": 140
+    },
+    "source": "owner, indicative"
+  },
+  "colour": {
+    "name": "natural oak",
+    "hex": "#D0B28D",
+    "source": "median of the toned texture tile (tirol_main.json)"
+  },
+  "model3d": {
+    "kind": "texture",
+    "texture": "assets/textures/floor_kubus_oak_140.jpg",
+    "note": "scripts/make_kubus_floor_texture.py"
+  },
+  "photos": [
+    {
+      "path": "data/inspiratie/floor_cubic.png",
+      "view": "top",
+      "context": "cutout",
+      "method": "owner_upload"
+    }
+  ],
+  "notes": "Tumbling-blocks parquet; attached to mood renders as the style's floor material sample."
+}
