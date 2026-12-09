@@ -195,6 +195,7 @@ class ItemSpec(_Strict):
     w: float | None = None  # override the library width (only for resizable types)
     d: float | None = None
     h: float | None = None
+    z0: float | None = None  # override the library mounting height (bottom above the finished floor, mm)
     room: str | None = None  # None -> detected from the position
     features: list[Feature] = []
     # islands with cupboards on both long sides: back-side units; the front units are then d - max(depth) deep

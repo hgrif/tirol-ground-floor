@@ -6,10 +6,11 @@
    "id": "L_tv",
    "type": "tv_wall",
    "x": 3000,
-   "y": 3300,
+   "y": 2243,
    "rotation": 270,
-   "note": "Owner 2026-12-08: 55\" (w 1230) moved y 3000 -> 3300 (y 2685-3915, 35 mm from the inside corner at y 3950) so the U-sofa's right leg (to y 2550, back ~800 high) does not cover the bottom of the screen (z0 750). The U faces the garden, so the TV is beside the sofa, not in front of it: TV position / need to be confirmed by the owner. Owner 2026-12-04: no TV cabinet, TV hung on the hall wall (flat bracket, screen centre ~1.17 m); floor under it free. Was a 1800 x 420 media unit. 2026-12-07 (owner 2026-12-07: use optie_3's hallway): the solid hall wall now ends at y 3950 (W_entree_solid + G_hall's stair segment, living face x 3030, y 1150-3950), so the screen moved y 3500 -> 3000 (y 2275-3725), the same position as optie_3 (225 mm clear of the inside corner at y 3950). Was y 3500 (2775-4225) on the full-length W_entree_o2.",
-   "w": 1230
+   "note": "Owner 2026-12-09 (Pascal optie_2 v119): TV centred on the living-room face of W_entree (x 3030, y 1150-3335 in optie_2's original_1985 hall) -> y 2243 (screen y 1628-2858, ~480 mm from both wall ends); it hung 580 mm past the wall end at y 3335 before. The U-sofa's right leg (y 1450-2550, back 800 high) stands under it, so z0 850 (50 mm above the sofa back, screen centre ~1.27 m; owner: height is secondary). The U faces the garden, so the TV is beside the sofa, not in front of it. Owner 2026-12-08: 55\" (w 1230) moved y 3000 -> 3300 (y 2685-3915, 35 mm from the inside corner at y 3950) so the U-sofa's right leg (to y 2550, back ~800 high) does not cover the bottom of the screen (z0 750). The U faces the garden, so the TV is beside the sofa, not in front of it: TV position / need to be confirmed by the owner. Owner 2026-12-04: no TV cabinet, TV hung on the hall wall (flat bracket, screen centre ~1.17 m); floor under it free. Was a 1800 x 420 media unit. 2026-12-07 (owner 2026-12-07: use optie_3's hallway): the solid hall wall now ends at y 3950 (W_entree_solid + G_hall's stair segment, living face x 3030, y 1150-3950), so the screen moved y 3500 -> 3000 (y 2275-3725), the same position as optie_3 (225 mm clear of the inside corner at y 3950). Was y 3500 (2775-4225) on the full-length W_entree_o2.",
+   "w": 1230,
+   "z0": 850
   },
   {
    "id": "H_living",

@@ -137,6 +137,18 @@
      "default": null,
      "title": "H"
     },
+    "z0": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Z0"
+    },
     "room": {
      "anyOf": [
       {

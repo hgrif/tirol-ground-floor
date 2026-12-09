@@ -48,7 +48,7 @@ class PlacedItem:
 
     @property
     def z0(self) -> float:
-        return self.lib.z0
+        return self.lib.z0 if self.spec.z0 is None else self.spec.z0
 
     def local_to_world(self, lx: float, ly: float) -> tuple[float, float]:
         """Item-frame point (origin = centre, front at -y) to plan coordinates."""

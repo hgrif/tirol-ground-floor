@@ -55,7 +55,7 @@ unless `--part <slot>` names the part to take them.
 | Command | Example |
 |---|---|
 | `show [items\|walls\|openings\|rooms]` | `tirol op show optie_2 items` — table with the owning part per node |
-| `move-item` | `tirol op move-item optie_2 K_island --dy 100` (`--x/--y`, `--dx/--dy`, `--rot/--drot`) |
+| `move-item` | `tirol op move-item optie_2 K_island --dy 100` (`--x/--y`, `--dx/--dy`, `--rot/--drot`, `--z0/--dz` = mounting height, stored as the item's `z0`, overriding the library's) |
 | `place` | `tirol op place optie_2 armchair --x 1200 --y 4200 --rot 0` (slot by zone, then by category) |
 | `remove-item` | `tirol op remove-item optie_3 L_ottoman` |
 | `add-appliance` | `tirol op add-appliance optie_1 K_island dishwasher --offset 350` |

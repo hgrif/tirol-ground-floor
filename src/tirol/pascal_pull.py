@@ -360,7 +360,8 @@ class _Differ:
             dr = 0.0
             if not _same(a.get("rotation"), b.get("rotation"), 0.01) or a.get("side") != b.get("side"):
                 self.note(f"{iid}: turned to the other face of its wall — not mapped")
-        self._move(iid, a, d, dr)
+        dz = (b["position"][1] - a["position"][1]) * 1000  # node y = bottom (z0) for floor and wall items alike
+        self._move(iid, a, d, dr, dz=dz)
         self._scale(iid, a, b)
         # the item's other nodes (L sofa return leg, generated dining chairs) should follow rigidly
         for i in ids:
@@ -383,7 +384,7 @@ class _Differ:
                     + (" (chairs are laid out around the table on every export)" if "seat" in _md(n) else "")
                 )
 
-    def _move(self, iid: str, a: dict, d: tuple[float, float], dr: float, why: str = "") -> None:
+    def _move(self, iid: str, a: dict, d: tuple[float, float], dr: float, why: str = "", dz: float = 0.0) -> None:
         argv = ["move-item", self.v, iid]
         if abs(d[0]) > TOL_MM / 2 and math.hypot(*d) > TOL_MM:
             argv += ["--dx", _fmt(d[0])]
@@ -391,9 +392,12 @@ class _Differ:
             argv += ["--dy", _fmt(d[1])]
         if abs(dr) > TOL_DEG:
             argv += ["--drot", f"{round(dr, 1):g}"]
+        if abs(dz) > TOL_MM:
+            argv += ["--dz", _fmt(dz)]
         if len(argv) > 3:
             what = [f"moved {math.hypot(*d):.0f} mm"] if "--dx" in argv or "--dy" in argv else []
             what += [f"turned {dr:.1f}°"] if abs(dr) > TOL_DEG else []
+            what += [f"{'raised' if dz > 0 else 'lowered'} {abs(dz):.0f} mm"] if abs(dz) > TOL_MM else []
             self.op(argv + _part_args(a), why or f"{iid} {', '.join(what)}")
 
     def _scale(self, iid: str, a: dict, b: dict) -> None:

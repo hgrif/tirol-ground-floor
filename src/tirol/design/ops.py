@@ -287,9 +287,14 @@ def op_move_item(ws: Workspace, a) -> None:
         e["rotation"] = _r(a.rot % 360)
     if a.drot:
         e["rotation"] = _r((e.get("rotation", 0) + a.drot) % 360)
+    height = ""
+    if a.z0 is not None or a.dz:
+        z0_before = e.get("z0", get(e["type"]).z0)
+        e["z0"] = _r((a.z0 if a.z0 is not None else z0_before) + (a.dz or 0))
+        height = f", z0 {_r(z0_before)} -> {e['z0']}"
     ws.touch(label)
     ws.log.append(f"{a.id}: ({_r(before[0])}, {_r(before[1])}) rot {_r(before[2])} -> ({e['x']}, {e['y']}) "
-                  f"rot {_r(e.get('rotation', 0))} in {label}")  # fmt: skip
+                  f"rot {_r(e.get('rotation', 0))}{height} in {label}")  # fmt: skip
 
 
 def op_place(ws: Workspace, a) -> None:
@@ -795,9 +800,11 @@ def parser() -> argparse.ArgumentParser:
 
     c = cmd("show", "compact table of the variant: parts, walls, openings, rooms, items (with owning part)")
     c.add_argument("what", nargs="?", default="all", choices=["all", "walls", "openings", "rooms", "items"])
-    c = cmd("move-item", "move / rotate an item: --x/--y (absolute), --dx/--dy, --rot/--drot")
+    c = cmd(
+        "move-item", "move / rotate / raise an item: --x/--y (absolute), --dx/--dy, --rot/--drot, --z0/--dz (height)"
+    )
     c.add_argument("id")
-    for k in ("x", "y", "dx", "dy", "rot", "drot"):
+    for k in ("x", "y", "dx", "dy", "rot", "drot", "z0", "dz"):
         c.add_argument(f"--{k}", type=float)
     c = cmd("place", "place a library item (`uv run python -m tirol.design.library` lists types)")
     c.add_argument("type")
