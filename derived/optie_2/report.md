@@ -1,6 +1,6 @@
 # check-variant optie_2: OK
 
-**0 errors, 14 warnings, 26 info**
+**0 errors, 15 warnings, 26 info**
 
 ## Geometry validity
 
@@ -57,6 +57,7 @@
 - **warning**: X_berging_kitchen (partition) removed: load-bearing status unknown - needs structural engineer `X_berging_kitchen`
 - **warning**: X_dining_kast (partition) removed: load-bearing status unknown - needs structural engineer `X_dining_kast`
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
+- **warning**: O_shed_west_window (added) in possibly load-bearing (unknown) wall X_kast: lintel / structural engineer `O_shed_west_window, X_kast`
 - **warning**: O_end_wall_storage (added) in load-bearing wall W_left: lintel / structural engineer `O_end_wall_storage, W_left`
 - **info**: K_run_wrap (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_run_wrap, W_party`
 - **info**: K_run_sink (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_run_sink, W_party`
@@ -72,7 +73,7 @@
 ## Metrics
 
 - Room area: 90.0 m2 (dining 33.0, hall 5.2, kitchen 16.9, living 20.2, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
-- Counts: items 29, walls_removed 3, walls_added 5, openings_removed 3, openings_added 2, openings_modified 0, rooms_removed 2, rooms_added 3
+- Counts: items 29, walls_removed 3, walls_added 5, openings_removed 3, openings_added 4, openings_modified 0, rooms_removed 2, rooms_added 3
 - Counter length: 5967 mm
 - Work triangle: sink-hob 1820 mm, hob-fridge 2539 mm, fridge-sink 1800 mm, sum 6159 mm
 

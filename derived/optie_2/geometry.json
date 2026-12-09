@@ -1091,6 +1091,32 @@
    "leaf": "closed"
   },
   {
+   "id": "O_shed_west_window",
+   "kind": "window",
+   "center": [
+    4125.0,
+    11387.0
+   ],
+   "length": 250.0,
+   "depth": 190,
+   "angle_rad": -1.5708,
+   "z0": 200.0,
+   "z1": 2000.0
+  },
+  {
+   "id": "O_shed_west_lining",
+   "kind": "opening",
+   "center": [
+    4275.0,
+    11387.0
+   ],
+   "length": 250.0,
+   "depth": 190.0,
+   "angle_rad": 1.5708,
+   "z0": 200.0,
+   "z1": 2000.0
+  },
+  {
    "id": "O_living_hall_1985",
    "kind": "door",
    "center": [
