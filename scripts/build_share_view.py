@@ -27,11 +27,54 @@ PAGE = ROOT / "src" / "tirol" / "share_view" / "index.html"
 GLTF_TRANSFORM = "@gltf-transform/cli@4.5.1"  # pinned
 
 
+# The page is in Dutch (owner 2026-12-09). Tab tooltips: Dutch translation of each plan's English title, used only
+# while the title is unchanged; a changed title falls back to English with a warning (update the translation then).
+TITLES_NL = {
+    "current": (
+        "Current situation (1985 house + 1995 extension)",
+        "Huidige situatie (woning 1985 + uitbouw 1995)",
+    ),
+    "optie_1": (
+        (
+            "Owner sketch option I \u2014 counter pier to pier on the 1985 rear wall, shed with storage wall + reading chair,"
+            " hall as on the 1985 drawing, kids' corner, living at the front"
+        ),
+        (
+            "Schets optie I \u2014 aanrecht van penant tot penant langs de achtergevel van 1985, schuur met kastenwand +"
+            " leesstoel, hal zoals op de tekening van 1985, kinderhoek, wonen aan de voorkant"
+        ),
+    ),
+    "optie_2": (
+        (
+            "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run wrapping into the old shed,"
+            " hall as on the 1985 drawing, U-sofa at the front window, play zone in front of it"
+        ),
+        (
+            "Schets optie II \u2014 kookeiland haaks op de achtergevel van 1985, keukenblok langs de woningscheidende wand"
+            " dat doorloopt in de oude schuur, hal zoals op de tekening van 1985, U-bank bij het voorraam, speelhoek daarvoor"
+        ),
+    ),
+    "optie_3": (
+        (
+            "Owner sketch option III \u2014 through-wall counter, shed as recessed appliance cabinets, storage door to the"
+            " living room, chaise sofa by the front window, 8-seat organic table"
+        ),
+        (
+            "Schets optie III \u2014 aanrecht door de muur heen, schuur als inbouwkasten voor apparatuur, bergingsdeur naar de"
+            " woonkamer, bank met chaise longue bij het voorraam, organische tafel voor 8 personen"
+        ),
+    ),
+}
+
+
 def _title(root: Path, plan: str) -> str:
     f = root / "model" / "variants" / f"{plan}.json"
-    if not f.exists():
-        return "Current situation (1985 house + 1995 extension)"
-    return json.loads(f.read_text()).get("title", "")
+    en = json.loads(f.read_text()).get("title", "") if f.exists() else TITLES_NL["current"][0]
+    src, nl = TITLES_NL.get(plan, ("", ""))
+    if en == src:
+        return nl
+    print(f"  {plan}: title changed, no Dutch translation in TITLES_NL; using English", file=sys.stderr)
+    return en
 
 
 def _compress(npx: str | None, src: Path, dst: Path) -> bool:
