@@ -72,6 +72,7 @@ Read from the sketch pad (`sketches` collection) and confirmed with the owner in
 - Chat: "the garden side of the couch should be a chaise longue" → the 1.5-seat short leg is replaced by a 900 × 1700
   chaise longue (`sofa_chaise_end`, new library item) at the garden end of the end-wall run; the L's return is shortened
   to y 3260.
-- Open: the dishwasher stays on the slanted run, ~2 m from the island sink; it usually goes next to the sink (island).
-  The work triangle grew to 9.5 m (guidance ≤ 7.9). The island sink needs a floor drain run; the drain check doesn't
+- Owner (chat, 2026-12-09): dishwasher moved to the island, next to the sink on the house side (offset 680); the slanted
+  run now holds only the hob.
+- Open: the work triangle grew to 9.5 m (guidance ≤ 7.9). The island sink needs a floor drain run; the drain check doesn't
   cover island sinks yet.

@@ -1,6 +1,6 @@
 # check-variant optie_5: OK
 
-**0 errors, 20 warnings, 16 info**
+**0 errors, 20 warnings, 15 info**
 
 ## Geometry validity
 
@@ -30,7 +30,7 @@
 
 - **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 2467, hob-fridge 4169, fridge-sink 2814, sum 9451 mm `K_island_o5, K_run_o5, K_front_o5`
 - **warning**: K_island_o5 <-> K_run_o5: 1200 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island_o5, K_run_o5`
-- **info**: kitchen programme complete: sink K_island_o5, hob K_run_o5, dishwasher K_run_o5, fridge K_front_o5, freezer K_front_o5, oven K_front_o5, oven_compact K_front_o5
+- **info**: kitchen programme complete: sink K_island_o5, hob K_run_o5, dishwasher K_island_o5, fridge K_front_o5, freezer K_front_o5, oven K_front_o5, oven_compact K_front_o5
 
 ## Sanitary
 
@@ -42,7 +42,6 @@
 
 - **info**: I_wc_fontein (hand_basin): 1192 mm to the soil stack (orthogonal run ~1668 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein, W_shaft`
 - **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 642 mm to the soil stack (orthogonal run ~812 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
-- **info**: K_run_o5 (kitchen_run, dishwasher): 10869 mm to the soil stack (orthogonal run ~14992 mm); 50 mm pipe at 1:100-1:50 fall needs 150-300 mm drop `K_run_o5, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
@@ -85,7 +84,6 @@ Soil stack (W_shaft centre) at (2836.5, 1080.0)
 |---|---|---|---:|---:|---:|---:|
 | I_wc_fontein | hand_basin |  | 1192 | 1668 | 40 | 17-33 |
 | I_wc_toilet_new | toilet_bowl_wall_hung |  | 642 | 812 | 110 | 8-16 |
-| K_run_o5 | kitchen_run | dishwasher | 10869 | 14992 | 50 | 150-300 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|

@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "optie_5: L-kitchen - a 2500 bank of tall units to the ceiling along the storage partition (pantry, freezer, fridge, oven + compact oven) and a 5660 base run along the slanted wall X_slant into the rear corner (dishwasher, hob), wall cabinets up to the ceiling over the start of the slanted run and the rear corner, and a 3200 x 1000 island with the sink + tap parallel to the slanted run, 1200 working aisle. The tall column was replaced by the front run (owner 2026-12-09). Sink + tap moved to the island; fridge + freezer to the middle of the tall bank (owner sketch pad 'Tap', 2026-12-09).",
+ "description": "optie_5: L-kitchen - a 2500 bank of tall units to the ceiling along the storage partition (pantry, freezer, fridge, oven + compact oven) and a 5660 base run along the slanted wall X_slant into the rear corner (hob), wall cabinets up to the ceiling over the start of the slanted run and the rear corner, and a 3200 x 1000 island with the sink + tap and the dishwasher parallel to the slanted run, 1200 working aisle. The tall column was replaced by the front run (owner 2026-12-09). Sink + tap moved to the island; fridge + freezer to the middle of the tall bank (owner sketch pad 'Tap', 2026-12-09). Dishwasher moved to the island next to the sink (owner 2026-12-09).",
  "requires": [
   "layout:glass_wall_pier_removed",
   "storage:door_behind_glass_wall"
@@ -42,15 +42,11 @@
    "w": 5660,
    "features": [
     {
-     "role": "dishwasher",
-     "offset": 1580
-    },
-    {
      "role": "hob",
      "offset": 3530
     }
    ],
-   "note": "2026-12-09 owner sketch pad 'Kitchen cabinets': base run along X_slant from the front run's corner into the rear corner ('corner cabinet' = the run's garden end, 16 mm off X_rear_kitchen). Dishwasher/sink/hob kept at their previous positions. 2026-12-09: sink moved to the island (sketch pad 'Tap'); dishwasher stays here for now."
+   "note": "2026-12-09 owner sketch pad 'Kitchen cabinets': base run along X_slant from the front run's corner into the rear corner ('corner cabinet' = the run's garden end, 16 mm off X_rear_kitchen). Dishwasher/sink/hob kept at their previous positions. 2026-12-09: sink moved to the island (sketch pad 'Tap'); dishwasher moved to the island too (owner 2026-12-09)."
   },
   {
    "id": "K_wall_slant_o5",
@@ -81,11 +77,15 @@
    "w": 3200,
    "features": [
     {
+     "role": "dishwasher",
+     "offset": 680
+    },
+    {
      "role": "sink",
      "offset": 1380
     }
    ],
-   "note": "Sketch: rounded island next to the run, parallel to the slanted wall (~1.2 x 3.2 m drawn); library 1000 deep, 1200 aisle to the run front. Hob on the island is an assumption. 2026-12-09 owner sketch pad 'Tap' (blue): tap/sink on the island at ~(-1280, 11080) -> sink at offset 1380, centred in the depth."
+   "note": "Sketch: rounded island next to the run, parallel to the slanted wall (~1.2 x 3.2 m drawn); library 1000 deep, 1200 aisle to the run front. Hob on the island is an assumption. 2026-12-09 owner sketch pad 'Tap' (blue): tap/sink on the island at ~(-1280, 11080) -> sink at offset 1380, centred in the depth. 2026-12-09 owner: dishwasher next to the sink at offset 680 (house side of the sink)."
   }
  ]
 }
