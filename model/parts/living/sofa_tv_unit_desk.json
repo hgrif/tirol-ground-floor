@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Fat Joe corner sofa along the front, TV unit against the hall wall, an armchair, kids' play corner (toy cabinet, rug, kids' chair) by the party wall.",
+ "description": "Fat Joe corner sofa along the front, an armchair, kids' play corner (toy cabinet, rug, kids' chair) by the party wall. TV unit against the hall wall removed (owner 2026-12-09); part name kept.",
  "items": [
   {
    "id": "L_sofa",
@@ -10,14 +10,6 @@
    "rotation": 180,
    "color": "#8A5A1C",
    "note": "Owner 2026-12-06 (product pick): Loods 5 'Fat Joe' corner sofa, chaise left (library sofa_fat_joe, 3200 x 1700 x 670, ochre/brown tufted velvet, photo data/inspiratie/couch.jpg). Rotation 180: backed run (3200) against W_left, x 10..1010, y 10..3210, facing the TV; the chaise (1700 x 1000, no back rest) under the front window, x 10..1710, y 10..1010 - chaise on the left as seen from the TV ('links'). Replaces the 2550 x 3250 sofa_l; frees ~850 along the front wall to W_wc_living. Previous: Owner 2026-12-04: L-shaped sofa (library sofa_l, legs 950 deep) extended to span the full front street wall between W_left (x 0) and W_wc_living (x 2573). Rotation 180: main run x 10..2560 (10 mm off W_left, 13 mm off W_wc_living), return leg y 10..3260 (10 mm off W_front)."
-  },
-  {
-   "id": "L_tv",
-   "type": "tv_unit",
-   "x": 2810.0,
-   "y": 2060.0,
-   "rotation": 270,
-   "note": "Owner 2026-12-04: TV unit (1800x420) against the closed-up hallway wall W_entree (x 2600..3020, y 1160..2960; 10 mm off W_entree at x 3030 and W_shaft at y 1150). Clears L_sofa and O_living_hall_new."
   },
   {
    "id": "L_armchair",

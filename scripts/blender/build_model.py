@@ -907,10 +907,12 @@ def build(geo: dict, style: dict | None = None) -> dict:
             pane["kind"] = "glass"
         report.setdefault("cuts", {})[o["id"]] = [w.name for w in hit]
 
-    # sectioned copies of the walls: plan cut (top view) and cut-away (bird's-eye view)
+    # sectioned copies of the walls: plan cut (top view) and cut-away (bird's-eye view); the partitions around the hall
+    # and stair keep their full height in the cut-away (owner 2026-12-09: they run to the ceiling there)
+    full_cut = hall_stair_partitions(geo)
     for w in walls:
         sectioned_copy(w, PLAN_CUT_Z, cols["WallsPlanCut"], "_plan")
-        sectioned_copy(w, CUTAWAY_Z, cols["WallsCutaway"], "_cut")
+        sectioned_copy(w, 99.0 if w.name in full_cut else CUTAWAY_Z, cols["WallsCutaway"], "_cut")
 
     # floors + ceilings + labels
     label_mat = material("label", (0.08, 0.08, 0.1), roughness=1.0)
@@ -988,7 +990,9 @@ def build(geo: dict, style: dict | None = None) -> dict:
             levels = geo.get("levels") or {}
             f2f = (levels.get("first_floor_finish", 2700) - levels.get("ground_floor_finish", 0)) * MM
             panel_mat = smats["walls"] if styled else wall_mats.get("partition") or material("stair_panel", (0.88,) * 3)
-            panels = build_stair(f, cols["Fixtures"], stair_mat, f2f, cols["Walls"], panel_mat)
+            panels = build_stair(
+                f, cols["Fixtures"], stair_mat, f2f, cols["Walls"], panel_mat, cols["Ceilings"], CUTAWAY_Z
+            )
             for p in panels:  # the closed side runs up to the first floor: section it like a wall
                 sectioned_copy(p, PLAN_CUT_Z, cols["WallsPlanCut"], "_plan")
                 sectioned_copy(p, CUTAWAY_Z, cols["WallsCutaway"], "_cut")
@@ -1370,6 +1374,27 @@ def build_items(items: list[dict], coll, scale_coll=None) -> None:
             f.box(0, 0, 0.0, f.w, f.d, f.h, item_mat(it.get("category", "")))
 
 
+HALL_STAIR_ROOMS = ("R_hall", "R_stair", "R_meterkast", "R_toilet")
+
+
+def hall_stair_partitions(geo: dict, reach_mm: float = 250.0) -> set[str]:
+    """Ids of the interior partitions (and the soil-stack shaft) that bound the hall, stair, meter cupboard or WC (bounding boxes within
+    `reach_mm`): they stay full height in the bird's-eye cut-away. Exterior / load-bearing walls are cut as usual."""
+    boxes = []
+    for r in geo["rooms"]:
+        if r["id"] in HALL_STAIR_ROOMS:
+            xs, ys = [p[0] for p in r["polygon"]], [p[1] for p in r["polygon"]]
+            boxes.append((min(xs) - reach_mm, min(ys) - reach_mm, max(xs) + reach_mm, max(ys) + reach_mm))
+    out = set()
+    for w in geo["walls"]:
+        if w.get("type") not in ("partition", "shaft"):
+            continue
+        xs, ys = [p[0] for p in w["polygon"]], [p[1] for p in w["polygon"]]
+        if any(min(xs) < b[2] and max(xs) > b[0] and min(ys) < b[3] and max(ys) > b[1] for b in boxes):
+            out.add(w["id"])
+    return out
+
+
 def sectioned_copy(w, z: float, coll, suffix: str):
     """Copy of wall object w with everything above z removed and the section capped."""
     me = w.data.copy()
@@ -1514,7 +1539,9 @@ STAIR_WELL_T = 0.05  # lining of the stairwell above the ground-floor ceiling (e
 FIRST_FLOOR_CEILING = 2.45  # m above the first floor: closes the stairwell at the top (1985 drawing: 2700 - slab)
 
 
-def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=None, panel_mat=None) -> list:
+def build_stair(
+    f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=None, panel_mat=None, upper_coll=None, upper_z=None
+) -> list:
     """Stair from the layout in geometry.json (`f["stair"]`, computed by `tirol.stair.stair_layout`, the same numbers
     the Pascal export uses): `risers` equal steps (13, M22) of `storey / risers`, rising towards the rear, with a
     quarter turn (winder) over the last `turn_steps` steps when the plan says so.
@@ -1523,8 +1550,10 @@ def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=Non
     plan polygon) and a riser/stootbord ({id}_riserNN, 40 mm, under the tread's front edge down to the previous step).
     The last tread is level with the first floor. Only the walking faces carry the stair paint `mat` (tread tops,
     nosings, riser fronts); the underside, the backs of the risers and the open side edges (towards the living
-    room) get `panel_mat`, the wall finish (owner 2026-12-08: beige). `panel_coll` and `floor_to_floor` are kept for
-    call-site compatibility; returns `[]`.
+    room) get `panel_mat`, the wall finish (owner 2026-12-08: beige). Steps whose tread top is above `upper_z` go
+    into `upper_coll` (the Ceilings collection: eye-level views only), so the flight never pokes through the ground-floor
+    ceiling in the cut-away / top views or the .glb, which have no ceiling (owner 2026-12-09). `panel_coll` and
+    `floor_to_floor` are kept for call-site compatibility; returns `[]`.
     """
     del panel_coll, floor_to_floor
     lay = f["stair"]
@@ -1532,7 +1561,8 @@ def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=Non
     t_mm = STAIR_TREAD_T / MM
     for k, st in enumerate(lay["steps"], 1):
         z1 = st["elevation"] * MM
-        tread = prism(f"{f['id']}_step{k:02d}", st["polygon"], z1 - STAIR_TREAD_T, z1, coll, mat)
+        sc = upper_coll if upper_coll is not None and upper_z is not None and z1 > upper_z else coll
+        tread = prism(f"{f['id']}_step{k:02d}", st["polygon"], z1 - STAIR_TREAD_T, z1, sc, mat)
         tread["kind"] = f["kind"]
         (px, py), (qx, qy) = st["front"]
         poly = st["polygon"]
@@ -1550,7 +1580,7 @@ def build_stair(f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=Non
             [[px, py], [qx, qy], [qx + nx, qy + ny], [px + nx, py + ny]],
             z1 - rise,
             z1 - STAIR_TREAD_T,
-            coll,
+            sc,
             mat,
         )
         ob["kind"] = f["kind"]
@@ -2451,6 +2481,39 @@ def export_glb(path: Path) -> None:
         )
     finally:
         restore_export_uvs(state)
+    _glb_clear_glass(path)
+
+
+GLB_GLASS = {"baseColorFactor": [0.86, 0.93, 0.97, 0.14], "metallicFactor": 0.0, "roughnessFactor": 0.05}
+
+
+def _glb_clear_glass(path: Path) -> None:
+    """Make the window / partition glass see-through in the .glb (owner 2026-12-09: the share view drew it white).
+    The Cycles glass (Transparent + Glossy via Light Path) has no glTF equivalent, so the exporter writes the material
+    without any PBR values and viewers fall back to opaque white. Rewrites the JSON chunk: every material named
+    *glass* (not the black hob glass) gets a faint tint, alphaMode BLEND and no metal."""
+    import struct
+
+    data = path.read_bytes()
+    jlen = struct.unpack_from("<I", data, 12)[0]
+    gltf = json.loads(data[20 : 20 + jlen])
+    hit = 0
+    for m in gltf.get("materials", []):
+        name = m.get("name", "").lower()
+        if "glass" in name and "hob" not in name:
+            m["pbrMetallicRoughness"] = dict(GLB_GLASS)
+            m["alphaMode"] = "BLEND"
+            m["doubleSided"] = True
+            hit += 1
+    if not hit:
+        return
+    js = json.dumps(gltf, separators=(",", ":")).encode()
+    js += b" " * (-len(js) % 4)
+    rest = data[20 + jlen :]
+    out = data[:12] + struct.pack("<I", len(js)) + data[16:20] + js + rest
+    out = out[:8] + struct.pack("<I", len(out)) + out[12:]
+    path.write_bytes(out)
+    print(f"[build_model] glb: {hit} glass material(s) made see-through")
 
 
 def main() -> None:

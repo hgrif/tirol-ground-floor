@@ -124,8 +124,8 @@
  ],
  "materials": {
   "floor": {
-   "color": "#C39F78",
-   "secondary_color": "#BB946A",
+   "color": "#D0B28D",
+   "secondary_color": "#CBAB84",
    "roughness": 0.45,
    "pattern": "image_tile",
    "texture": "assets/textures/floor_kubus_oak_140.jpg",
@@ -133,7 +133,7 @@
    "tile_size_y_mm": 840.0,
    "bump_strength": 0.08,
    "ai_prompt": "natural light oak 'kubus' (tumbling-blocks) parquet: 60/120-degree oak rhombi of about 14 x 14 cm, three per hexagon, forming a repeating 3D-cube optical illusion across the whole floor (living room and extension, no thresholds); thin dark joints, varied grain direction per rhombus, light natural oil finish, exactly like the attached floor sample image. NOT herringbone, NOT chevron, NOT square Versailles panels, NOT long planks or strip flooring, NOT tiles or concrete",
-   "note": "Owner choice 2026-12-08: Dutz Floors 'Kubusvloer' in natural oak (data/inspiratie/floor_cubic.png; dutzfloors.com/vloeren/kubus-vloer), rhombus side ~140 mm (owner, indicative). Seamless tile built from the real rhombi of the photo by scripts/make_kubus_floor_texture.py (4 x 2 lattice periods: 4*sqrt(3)*140 x 6*140 mm). Laid with the cube edges parallel to the house's front-to-garden axis (+y), rotation 0. Colour = pixel median of the tile (#C39F78; p20/p80 #BB946A/#CBA881). 2026-12-08 (owner: too light in Blender): tile darkened warmly with --tone 0.87 (R x0.87, G x0.80, B x0.71). Replaces the 60 x 60 Versailles panels of 2026-12-04/05.",
+   "note": "Owner choice 2026-12-08: Dutz Floors 'Kubusvloer' in natural oak (data/inspiratie/floor_cubic.png; dutzfloors.com/vloeren/kubus-vloer), rhombus side ~140 mm (owner, indicative). Seamless tile built from the real rhombi of the photo by scripts/make_kubus_floor_texture.py (4 x 2 lattice periods: 4*sqrt(3)*140 x 6*140 mm). Laid with the cube edges parallel to the house's front-to-garden axis (+y), rotation 0. Colour = pixel median of the tile. 2026-12-08 (owner: too light in Blender): tile darkened warmly with --tone 0.87 (R x0.87, G x0.80, B x0.71). 2026-12-09 (owner: calmer, rhombi closer in colour, slightly lighter): --tone 0.93 --contrast 0.55 (wood colour spread around the tile mean x0.55) --joint-dark 0.40; median now #D0B28D (was #C39F78). Replaces the 60 x 60 Versailles panels of 2026-12-04/05.",
    "rotation_deg": 0.0
   },
   "walls": {

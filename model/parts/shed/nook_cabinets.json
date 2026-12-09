@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Old shed as storage wall + reading corner (owner 2026-12-08; fork of shed/sitting_nook): floor-to-ceiling cabinets 600 deep along the shed's whole north (garden-side) lining, x 4350-6090, and one Luca lounge chair at 45 degrees in the south (street-side) corner looking diagonally towards the garden; room zone living. Used only by optie_1.",
+ "description": "Old shed as storage wall + reading corner (owner 2026-12-08; fork of shed/sitting_nook): floor-to-ceiling cabinets (both legs, owner 2026-12-09) 600 deep along the shed's whole north (garden-side) lining, x 4350-6090, and one Luca lounge chair at 45 degrees in the south (street-side) corner looking diagonally towards the garden; room zone living. Used only by optie_1.",
  "requires": ["shed_structure"],
  "rooms_modify": [
   {
@@ -34,9 +34,9 @@
    "rotation": 0,
    "w": 850,
    "d": 600,
-   "h": 1920,
+   "h": 2120,
    "room": "R_kast",
-   "note": "Owner 2026-12-08: rear-leg section of the same north cabinet wall, x 4350-5200 (west lining / pillar W_shed_pillar_w face to the main-leg section), back on y 11512, front y 10912 (77 behind the beam line y 10835), 600 deep, doors facing south into the dining / kitchen. Top 1920 = UNDER the ~200 bulkhead of the steel beam along y 10835 (underside ~1920, beam ~y 10835-11035 over the cabinet's front 123 mm); a fixed filler panel closes 1920-2120 behind the beam. If the engineer's beam sits above the 2120 ceiling (as optie_3's fridge cabinet assumes), this section can rise to 2120 like the main leg."
+   "note": "Owner 2026-12-08: rear-leg section of the same north cabinet wall, x 4350-5200 (west lining / pillar W_shed_pillar_w face to the main-leg section), back on y 11512, front y 10912 (77 behind the beam line y 10835), 600 deep, doors facing south into the dining / kitchen. Owner 2026-12-09: floor to ceiling like the main leg (top 2120 = shed ceiling 2130 less 10 scribe; was 1920 under an assumed ~200 beam bulkhead). This ASSUMES the steel beam along y 10835 sits above the 2120 ceiling (as optie_3's fridge cabinet does) or clear of the cabinet front; if the engineer's beam hangs below the ceiling there, the top drops to the beam underside -> structural engineer."
   },
   {
    "id": "P_chair_s",
