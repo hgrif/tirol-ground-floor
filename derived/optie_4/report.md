@@ -10,7 +10,7 @@
 
 - **warning**: K_island (kitchen_island): front clearance (1200 mm) 10% blocked by K_run `K_island, K_run`
 - **warning**: K_island (kitchen_island): back clearance (1000 mm) 83% blocked by L_tv, W_left, W_rear_orig `K_island, L_tv, W_left, W_rear_orig`
-- **warning**: P_cab_rear (kitchen_run_tall): front clearance (900 mm) 30% blocked by P_cab_outer `P_cab_rear, P_cab_outer`
+- **warning**: P_cab_rear (kitchen_run_tall): front clearance (900 mm) 35% blocked by P_cab_outer `P_cab_rear, P_cab_outer`
 
 ## Walkway widths
 
@@ -53,7 +53,7 @@
 - **warning**: O_rear_merged (added) extends into the pier x 2600-3230 of W_rear_orig: pier + lintels: structural engineer `O_rear_merged, W_rear_orig`
 - **warning**: O_rear_merged (added) in load-bearing wall W_rear_orig: lintel / structural engineer `O_rear_merged, W_rear_orig`
 - **warning**: O_endwall_wide (added) in load-bearing wall W_left: lintel / structural engineer `O_endwall_wide, W_left`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_tall (X_slant); K_run (X_slant); K_wall_cab (X_slant); K_island (W_left); L_tv (W_left); S_desk (W_front); S_sofabed (W_left); S_books_1 (W_left); S_books_2 (W_left); S_armchair (W_front); P_cab_rear (X_rear_dining) `I_wc_fontein, W_front, K_tall, X_slant, K_run, K_wall_cab, K_island, W_left, L_tv, S_desk, S_sofabed, S_books_1, S_books_2, S_armchair, P_cab_rear, X_rear_dining`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_tall (X_slant); K_run (X_slant); K_wall_cab (X_slant); K_island (W_left); L_tv (W_left); S_desk (W_front); S_sofabed (W_left); S_books_1 (W_left); S_books_2 (W_left); S_armchair (W_front) `I_wc_fontein, W_front, K_tall, X_slant, K_run, K_wall_cab, K_island, W_left, L_tv, S_desk, S_sofabed, S_books_1, S_books_2, S_armchair`
 
 ## Floor build-up / headroom
 
@@ -63,8 +63,8 @@
 
 ## Metrics
 
-- Room area: 90.9 m2 (hall 4.5, kitchen_dining 29.7, living 26.7, stair 2.1, storage 8.7, study 17.8, technical 0.3, wc 1.1)
-- Counts: items 24, walls_removed 3, walls_added 2, openings_removed 4, openings_added 3, openings_modified 1, rooms_removed 1, rooms_added 3
+- Room area: 89.9 m2 (hall 4.5, kitchen_dining 29.7, living 26.7, stair 2.1, storage 7.8, study 17.8, technical 0.3, wc 1.1)
+- Counts: items 24, walls_removed 3, walls_added 3, openings_removed 4, openings_added 3, openings_modified 1, rooms_removed 1, rooms_added 3
 - Counter length: 4920 mm
 - Work triangle: sink-hob 1400 mm, hob-fridge 1250 mm, fridge-sink 2650 mm, sum 5300 mm
 
