@@ -1,32 +1,80 @@
 {
  "$schema": "../part.schema.json",
- "description": "optie_5: kitchen run along the slanted wall X_slant from the storage partition towards the garden (1800 tall column + 4000 base run with sink and dishwasher) and a 3200 x 1000 island parallel to it with the hob, 1200 working aisle.",
- "requires": ["layout:glass_wall_pier_removed", "storage:door_behind_glass_wall"],
+ "description": "optie_5: L-kitchen - a 2500 bank of tall units to the ceiling along the storage partition (fridge, freezer, oven, compact oven, pantry) and a 5660 base run along the slanted wall X_slant into the rear corner (dishwasher, sink, hob), wall cabinets up to the ceiling over the start of the slanted run and the rear corner, and a 3200 x 1000 island parallel to the slanted run, 1200 working aisle. The tall column was replaced by the front run (owner 2026-12-09).",
+ "requires": [
+  "layout:glass_wall_pier_removed",
+  "storage:door_behind_glass_wall"
+ ],
  "items": [
   {
-   "id": "K_tall_o5",
+   "id": "K_front_o5",
    "type": "kitchen_run_tall",
-   "x": -2750.5,
-   "y": 8990.2,
-   "rotation": 99.41,
-   "w": 1800,
+   "x": -1650,
+   "y": 8360,
+   "rotation": 180,
+   "w": 2500,
    "features": [
-    {"role": "freezer", "offset": 300},
-    {"role": "oven", "offset": 900},
-    {"role": "oven_compact", "offset": 900},
-    {"role": "fridge", "offset": 1500}
+    {
+     "role": "fridge",
+     "offset": 2200
+    },
+    {
+     "role": "freezer",
+     "offset": 1600
+    },
+    {
+     "role": "oven",
+     "offset": 1000
+    },
+    {
+     "role": "oven_compact",
+     "offset": 1000
+    }
    ],
-   "note": "Sketch: cabinets along the 'top left wall' (the slanted extension wall). Tall column at the storage end, back 10 mm off X_slant, street-end back corner at y 8050 (partition face 8040)."
+   "note": "2026-12-09 owner sketch pad 'Kitchen cabinets': red run along the storage partition with blue hatching ('cabinets to the ceiling') = a bank of tall units (2200 + ceiling filler), back 10 mm off the partition face y 8040, 20 mm off W_left. Replaces the tall column K_tall_o5 on the slanted wall (owner: 'run replaces column'). Fridge at the slanted-wall corner (closest to the sink), then freezer, oven + compact oven, pantry at the W_left end (assumption)."
   },
   {
    "id": "K_run_o5",
    "type": "kitchen_run",
-   "x": -3224.9,
-   "y": 11851.2,
+   "x": -3167.4,
+   "y": 11505.9,
    "rotation": 99.41,
-   "w": 4000,
-   "features": [{"role": "dishwasher", "offset": 400}, {"role": "sink", "offset": 1000}, {"role": "hob", "offset": 2350}],
-   "note": "Base run continuing the tall column along X_slant towards the garden (sketch: double line up to ~y 14 m). Sink + dishwasher placement is an assumption."
+   "w": 5660,
+   "features": [
+    {
+     "role": "dishwasher",
+     "offset": 1580
+    },
+    {
+     "role": "sink",
+     "offset": 2180
+    },
+    {
+     "role": "hob",
+     "offset": 3530
+    }
+   ],
+   "note": "2026-12-09 owner sketch pad 'Kitchen cabinets': base run along X_slant from the front run's corner into the rear corner ('corner cabinet' = the run's garden end, 16 mm off X_rear_kitchen). Dishwasher/sink/hob kept at their previous positions."
+  },
+  {
+   "id": "K_wall_slant_o5",
+   "type": "wall_cabinets",
+   "x": -2926.1,
+   "y": 9285.5,
+   "rotation": 99.41,
+   "w": 1200,
+   "h": 900,
+   "note": "2026-12-09 owner sketch pad 'Kitchen cabinets': blue hatching at the start of the slanted run (y ~8700-9800), to the ceiling."
+  },
+  {
+   "id": "K_wall_corner_o5",
+   "type": "wall_cabinets",
+   "x": -3639.0,
+   "y": 13586.8,
+   "rotation": 99.41,
+   "w": 1400,
+   "h": 900,
+   "note": "2026-12-09 owner sketch pad 'Kitchen cabinets': blue hatching in the rear corner (y ~12860-14400), to the ceiling."
   },
   {
    "id": "K_island_o5",

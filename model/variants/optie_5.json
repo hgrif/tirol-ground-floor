@@ -43,6 +43,34 @@
     "color": "#C26450",
     "note": "starter accent (tirol_main terracotta), WC board"
    }
+  ],
+  "openings_add": [
+   {
+    "id": "O_shed_window_o5",
+    "wall": "X_kast",
+    "kind": "window",
+    "y_range": [
+     11160,
+     11500
+    ],
+    "height": 1800,
+    "sill": 300,
+    "note": "Owner 2026-12-09 (sketch pad 'Glass'): window in the shed's garden-side (west) wall next to the north chair; size and sill are assumptions (~0.34 m wide between the north wall and the pillar).",
+    "segment": 3
+   },
+   {
+    "id": "O_shed_window_lin_o5",
+    "wall": "W_shed_insul",
+    "kind": "window",
+    "y_range": [
+     11160,
+     11500
+    ],
+    "height": 1800,
+    "sill": 300,
+    "note": "Owner 2026-12-09 (sketch pad 'Glass'): window in the shed's garden-side (west) wall next to the north chair; size and sill are assumptions (~0.34 m wide between the north wall and the pillar). Same window through the insulated lining.",
+    "segment": 0
+   }
   ]
  }
 }

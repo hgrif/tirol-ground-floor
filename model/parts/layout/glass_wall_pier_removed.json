@@ -25,7 +25,10 @@
  ],
  "openings_remove": [
   "O_rear_1",
-  "O_rear_2"
+  "O_rear_2",
+  "O_dining_window_l",
+  "O_dining_doors",
+  "O_dining_window_r"
  ],
  "openings_add": [
   {
@@ -80,6 +83,19 @@
     "hinge": "end"
    },
    "note": "Not on the sketch (assumption): glass door in the glass wall on the hall/stair side, on the route hall -> dining/kitchen; opens into the dining strip."
+  },
+  {
+   "id": "O_dining_slide_o5",
+   "wall": "X_rear_dining",
+   "kind": "sliding_door",
+   "x_range": [
+    1030,
+    4110
+   ],
+   "height": 2300,
+   "sill": 0,
+   "leaf": "glass",
+   "note": "Owner 2026-12-09 (sketch pad 'Garden doors', green): window + door pair + window replaced by one ~3.08 m glazed sliding door, one big panel."
   }
  ],
  "rooms_remove": [
@@ -230,6 +246,13 @@
     ]
    ],
    "note": "optie_5: ends at the glass wall G_living_o5 (living face y 6050); hall as on the 1985 drawing."
+  }
+ ],
+ "openings_modify": [
+  {
+   "id": "O_kitchen_doors",
+   "kind": "window",
+   "note": "Owner 2026-12-09 (sketch pad 'Garden doors', red): the slanted kitchen door pair becomes fixed glass (does not open)."
   }
  ]
 }
