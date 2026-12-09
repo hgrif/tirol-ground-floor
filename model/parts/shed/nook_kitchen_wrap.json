@@ -45,5 +45,27 @@
    "note": "Owner 2026-12-09: floor to ceiling (was a 900 base run with worktop): tall cabinets along the shed's south lining, x 5200-6090 (890, e.g. 600 unit + 290 pull-out, scribed to the lining) / y 8792-9412, fronts facing the garden (+y), top 2120 = shed ceiling 2130 less 10 scribe, as optie_1's shed cabinets. ASSUMES the beam along x 5200 sits above the ceiling (owner 2026-12-09 assumption for optie_1 too); if it hangs below (~1920), the west 290 drops to the beam underside -> structural engineer. Shed wall faces are design/estimate (X_kast, +-200): make to measure (M75 etc.). No appliances; larder / dry storage. Earlier (2026-12-08): 900 high base run continuing the K_run_wrap worktop.",
    "h": 2120
   }
+ ],
+ "openings_add": [
+  {
+   "id": "O_shed_west_window",
+   "wall": "X_kast",
+   "kind": "window",
+   "y_range": [11262, 11512],
+   "height": 1800,
+   "sill": 200,
+   "segment": 3,
+   "note": "Owner 2026-12-09 (Pascal optie_2 v112: slit window in the small west wall of the old shed's rear leg). Brick opening y 11262-11512 (250) in X_kast's west wall (x 4050-4200, outer brick y 11152-11812): the garden-side jamb is flush with the inner face of the back-wall insulation W_shed_insul (y 11512), so the 150 back lining runs straight into the window reveal (insulated reveal return ~30 PIR + finish on both jambs and the head, no gap in the insulation at the garden corner; glass ~190 clear). Keeps a 150 brick pier + corner on the garden side and a ~110 pier at the extension facade (south). Sill 200, head 2000 = 130 under the 2130 shed ceiling for the lintel + insulated head reveal (Pascal sketch ran to ~2280, above the ceiling). Lintel in the (possibly load-bearing) shed wall -> structural engineer; confirm brick extent on site (M71/M72, +-10 cm) before ordering."
+  },
+  {
+   "id": "O_shed_west_lining",
+   "wall": "W_shed_insul",
+   "kind": "opening",
+   "y_range": [11262, 11512],
+   "height": 1800,
+   "sill": 200,
+   "segment": 0,
+   "note": "Cut in the rear-leg west insulation lining for O_shed_west_window (same y/z range): the lining is kept (Pascal v112 had deleted it) and returns into the window reveal."
+  }
  ]
 }
