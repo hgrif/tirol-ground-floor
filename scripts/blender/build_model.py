@@ -2462,6 +2462,62 @@ def restore_export_uvs(state: list) -> None:
             me.uv_layers.active = me.uv_layers[prev.name]
 
 
+def _upstream_nodes(sock) -> list:
+    """All nodes feeding an input socket (each once)."""
+    seen, todo, out = set(), [link.from_node for link in sock.links], []
+    while todo:
+        n = todo.pop()
+        if n.name in seen:
+            continue
+        seen.add(n.name)
+        out.append(n)
+        for i in n.inputs:
+            todo.extend(link.from_node for link in i.links)
+    return out
+
+
+def _flat_colours_for_export() -> list[tuple]:
+    """Procedural base colours (materials.build_pbr_material: noise / wave / brick / Voronoi patterns mixed between
+    the style's colours) have no glTF equivalent, so the exporter writes no base colour and viewers draw the material
+    white (owner 2026-12-09: the share view lost the tirol_main walls, worktop, dining wood, velvet, accent wall).
+    For the export only: unlink such a Base Color and set it to the mean of the constant colours in its node chain
+    (Mix A/B, colour-ramp stops), falling back to the material's viewport colour. Image-texture chains are left as
+    they are. Returns what restore_flat_colours() undoes."""
+    swaps = []
+    for m in bpy.data.materials:
+        if not (m.use_nodes and m.node_tree):
+            continue
+        for bsdf in [n for n in m.node_tree.nodes if n.bl_idname == "ShaderNodeBsdfPrincipled"]:
+            sock = bsdf.inputs["Base Color"]
+            if not sock.is_linked:
+                continue
+            nodes = _upstream_nodes(sock)
+            if any(n.bl_idname == "ShaderNodeTexImage" for n in nodes):
+                continue
+            cols = []
+            for n in nodes:
+                if n.bl_idname == "ShaderNodeMix" and getattr(n, "data_type", "") == "RGBA":
+                    cols += [tuple(i.default_value[:3]) for i in n.inputs if i.type == "RGBA" and not i.is_linked]
+                elif n.bl_idname == "ShaderNodeValToRGB":
+                    cols += [tuple(e.color[:3]) for e in n.color_ramp.elements]
+            rgb = tuple(sum(c[k] for c in cols) / len(cols) for k in range(3)) if cols else tuple(m.diffuse_color[:3])
+            from_sockets = [link.from_socket for link in sock.links]
+            old = tuple(sock.default_value)
+            for link in list(sock.links):
+                m.node_tree.links.remove(link)
+            sock.default_value = (*rgb, 1.0)
+            swaps.append((m.node_tree, sock, from_sockets, old))
+    print(f"[build_model] glb: {len(swaps)} procedural base colour(s) flattened")
+    return swaps
+
+
+def restore_flat_colours(swaps: list[tuple]) -> None:
+    for nt, sock, from_sockets, old in swaps:
+        sock.default_value = old
+        for fs in from_sockets:
+            nt.links.new(fs, sock)
+
+
 def export_glb(path: Path) -> None:
     lc = {c.name: c for c in bpy.context.view_layer.layer_collection.children}
     for name in ["WallsPlanCut", "WallsCutaway", "Ceilings"]:
@@ -2469,6 +2525,7 @@ def export_glb(path: Path) -> None:
     for o in bpy.data.objects:
         o.select_set(False)
     state = _world_xy_uvs_for_export()
+    flat = _flat_colours_for_export()
     try:
         bpy.ops.export_scene.gltf(
             filepath=str(path),
@@ -2480,6 +2537,7 @@ def export_glb(path: Path) -> None:
             export_yup=True,
         )
     finally:
+        restore_flat_colours(flat)
         restore_export_uvs(state)
     _glb_clear_glass(path)
 

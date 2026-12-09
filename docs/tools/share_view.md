@@ -13,6 +13,9 @@ Tab tooltips are Dutch translations of the variant titles (`TITLES_NL` in `scrip
   `src/tirol/share_view/status.py`), gitignored. Styled Blender runs skip the GLB unless `--glb` is passed, so build them
   with `uv run python scripts/blender/run.py [--variant <v>] --style tirol_main --glb --no-render --angles 0` (no renders).
   The script never renders.
+- Procedural colours: glTF cannot hold Blender's procedural textures (noise / wave / brick / Voronoi in
+  `scripts/blender/materials.py`), so `export_glb` gives each such material a flat base colour for the export only (mean
+  of the style colours in its node chain; owner 2026-12-09, they drew white before). Lighting is the viewer's own, not Cycles.
 - Compression: `@gltf-transform/cli@4.5.1 optimize --compress quantize --texture-compress webp --texture-size 1024`
   (~24 MB -> ~2 MB per variant). Needs Node (`npx`); without it the GLBs are copied uncompressed with a warning.
 
