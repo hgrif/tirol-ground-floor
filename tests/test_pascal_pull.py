@@ -81,6 +81,13 @@ def test_island_moves_as_one_item(optie_2):
     assert d.unmapped == []
 
 
+def test_raised_wall_item_gives_dz(optie_2):
+    e = copy.deepcopy(optie_2)
+    e["nodes"]["item_l-tv"]["position"][1] += 0.2  # wall-hosted: [along, bottom, face] -> bottom 200 mm higher
+    d = diff(optie_2, e, "optie_2")
+    assert cmds(d) == [["move-item", "optie_2", "L_tv", "--dz", "200", "--part", "living"]]
+
+
 def test_delete_node_gives_remove_item(optie_2):
     e = copy.deepcopy(optie_2)
     del e["nodes"]["item_l-rug"]

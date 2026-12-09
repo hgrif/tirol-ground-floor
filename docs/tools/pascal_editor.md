@@ -374,7 +374,7 @@ the scene was pushed before this existed) with `edited/latest.json`, node by nod
 
 | Edit in Pascal | Op |
 |---|---|
-| item or cabinet run moved / turned | `move-item <id> --dx --dy --drot` (relative, so a variant edited since the push is not clobbered) |
+| item or cabinet run moved / turned / raised | `move-item <id> --dx --dy --drot --dz` (`--dz` = bottom height change, e.g. a wall-hung TV; relative, so a variant edited since the push is not clobbered) |
 | run width changed | `resize-run <id> --w --anchor left\|right\|centre` (the end that stayed put) + `move-item` for any rest |
 | one appliance module moved / resized | `move-appliance <run> <role> --by [--w]` |
 | several modules moved (a swap) | `move-appliance … --remove` for each, then `add-appliance … --offset` (one by one they would collide) |

@@ -2712,76 +2712,6 @@
    }
   },
   {
-   "id": "K_stool_1",
-   "type": "bar_stool",
-   "name": "Bar stool",
-   "category": "dining",
-   "polygon": [
-    [
-     2040.0,
-     7590.0
-    ],
-    [
-     2040.0,
-     7990.0
-    ],
-    [
-     1640.0,
-     7990.0
-    ],
-    [
-     1640.0,
-     7590.0
-    ]
-   ],
-   "center": [
-    1840.0,
-    7790.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 400,
-   "d": 400,
-   "z0": 0,
-   "h": 750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "K_stool_2",
-   "type": "bar_stool",
-   "name": "Bar stool",
-   "category": "dining",
-   "polygon": [
-    [
-     2540.0,
-     7590.0
-    ],
-    [
-     2540.0,
-     7990.0
-    ],
-    [
-     2140.0,
-     7990.0
-    ],
-    [
-     2140.0,
-     7590.0
-    ]
-   ],
-   "center": [
-    2340.0,
-    7790.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 400,
-   "d": 400,
-   "z0": 0,
-   "h": 750,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
    "id": "H_cook",
    "type": "person_standing",
    "name": "Person, standing (scale figure, 1.75 m)",
@@ -2911,41 +2841,6 @@
     ],
     "back": []
    }
-  },
-  {
-   "id": "L_lounge",
-   "type": "sofa_1_5",
-   "name": "Lounge loveseat (1.5 seat)",
-   "category": "living",
-   "polygon": [
-    [
-     -2472.5,
-     13548.6
-    ],
-    [
-     -2578.5,
-     14442.4
-    ],
-    [
-     -3869.5,
-     14289.4
-    ],
-    [
-     -3763.5,
-     13395.6
-    ]
-   ],
-   "center": [
-    -3171.0,
-    13919.0
-   ],
-   "rotation_deg": 6.76,
-   "w": 1300.0,
-   "d": 900,
-   "z0": 0,
-   "h": 800,
-   "features": {},
-   "feature_offsets": []
   },
   {
    "id": "D_table",

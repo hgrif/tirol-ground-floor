@@ -58,7 +58,7 @@
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_storage_living (added) in load-bearing wall W_left: lintel / structural engineer `O_storage_living, W_left`
 - **info**: K_counter (kitchen_counter_through_wall) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_counter (W_party, W_rear_orig, W_shed_pillar_s); K_tall_1 (W_party); K_tall_2 (W_party); L_lounge (X_rear_kitchen); L_bench (W_front, W_left); L_sofa (W_left) `I_wc_fontein, W_front, K_counter, W_party, W_rear_orig, W_shed_pillar_s, K_tall_1, K_tall_2, L_lounge, X_rear_kitchen, L_bench, W_left, L_sofa`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_counter (W_party, W_rear_orig, W_shed_pillar_s); K_tall_1 (W_party); K_tall_2 (W_party); L_bench (W_front, W_left); L_sofa (W_left) `I_wc_fontein, W_front, K_counter, W_party, W_rear_orig, W_shed_pillar_s, K_tall_1, K_tall_2, L_bench, W_left, L_sofa`
 
 ## Floor build-up / headroom
 
@@ -70,7 +70,7 @@
 ## Metrics
 
 - Room area: 90.0 m2 (dining 23.1, hall 16.5, kitchen 20.1, living 26.8, stair 2.1, technical 0.3, wc 1.1)
-- Counts: items 31, walls_removed 3, walls_added 5, openings_removed 3, openings_added 2, openings_modified 0, rooms_removed 1, rooms_added 3
+- Counts: items 28, walls_removed 3, walls_added 5, openings_removed 3, openings_added 2, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3600 mm
 - Work triangle: sink-hob 1485 mm, hob-fridge 2749 mm, fridge-sink 1444 mm, sum 5678 mm
 

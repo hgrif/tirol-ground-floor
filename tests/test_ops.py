@@ -22,6 +22,16 @@ def test_move_item_edits_the_owning_part_only():
     assert next(it for it in load_variant("optie_2").items if it.id == "K_island").y == 8220  # disk untouched
 
 
+def test_move_item_sets_mounting_height():
+    ws, _ = prepare(["move-item", "optie_2", "L_tv", "--dz", "100"])
+    assert ws.dirty == {"living/sofa_play_zone"}
+    z0 = _item(ws, "living/sofa_play_zone", "L_tv")["z0"]
+    av = apply_variant(ws.compose().variant)
+    assert [it.z0 for it in av.items if it.id == "L_tv"] == [z0]
+    ws, _ = prepare(["move-item", "optie_2", "L_tv", "--z0", "1200"])
+    assert _item(ws, "living/sofa_play_zone", "L_tv")["z0"] == 1200
+
+
 def test_base_item_goes_to_tweaks():
     ws, _ = prepare(["move-item", "optie_2", "I_wc_fontein", "--dx", "50"])
     assert ws.dirty == {TWEAKS}

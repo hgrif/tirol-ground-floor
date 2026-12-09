@@ -1,17 +1,7 @@
 {
  "$schema": "../part.schema.json",
- "description": "Organic table 2800 x 1100 in the kitchen bay with 8 dining chairs, 4 per long side, none at the ends; 1.5-seat lounge loveseat in the garden corner and a plant.",
+ "description": "Organic table 2800 x 1100 in the kitchen bay with 8 dining chairs, 4 per long side, none at the ends, and a plant (the 1.5-seat lounge loveseat L_lounge in the garden corner was removed by the owner 2026-12-09, Pascal optie_3 v7).",
  "items": [
-  {
-   "id": "L_lounge",
-   "type": "sofa_1_5",
-   "label": "Lounge loveseat (1.5 seat)",
-   "x": -3171.0,
-   "y": 13919.0,
-   "rotation": 6.76,
-   "w": 1300,
-   "note": "Owner 2026-12-04 on optie_3: 'a relaxing sofa / 1.5 seater bank' in the garden-side corner of the dining bay (sketch outline ~x -3650..-2050, y 13130..14275). New library item sofa_1_5 (1300 x 900 x 800): back 10 mm off the solid rear segment of X_rear_kitchen (x -3950..-2600; rotation 6.76 = that segment's angle), >= 40 mm off the slanted wall, facing the room and garden doors; it does not stand in front of the glazing."
-  },
   {
    "id": "D_table",
    "type": "dining_table_organic",
