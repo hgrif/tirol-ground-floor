@@ -43,29 +43,29 @@
    "id": "P_chair_s",
    "type": "armchair_evani",
    "label": "Evani lounge chair (nook)",
-   "x": 5610,
-   "y": 10023,
-   "rotation": 270,
+   "x": 5440,
+   "y": 9440,
+   "rotation": 225,
    "color": "#D8CBB6",
-   "note": "Owner 2026-12-08: Sklum 'Evani' (chrome tube sled frame, tapioca-beige chenille; library armchair_evani, 850 x 940 x 800) replaces the Bronx71 Luca in all options. Back 10 mm off the east lining (x 6080), facing west: x 5140..6080, y 9598..10448. Previous (Luca): Back 10 mm off the east lining (x 6090)."
+   "note": "Owner 2026-12-08: Sklum 'Evani' (chrome tube sled frame, tapioca-beige chenille; library armchair_evani, 850 x 940 x 800) replaces the Bronx71 Luca in all options. Back 10 mm off the east lining (x 6080), facing west: x 5140..6080, y 9598..10448. Previous (Luca): Back 10 mm off the east lining (x 6090). Owner 2026-12-09: turned 45 deg, the two chairs face each other."
   },
   {
    "id": "P_floor_lamp",
    "type": "floor_lamp",
-   "x": 5786,
-   "y": 8992,
+   "x": 5860,
+   "y": 11280,
    "rotation": 270,
-   "note": "Against the east lining in the south (house-side) corner, beside the chair (Pascal pull 2026-12-08)."
+   "note": "Against the east lining in the south (house-side) corner, beside the chair (Pascal pull 2026-12-08). Owner 2026-12-09: moved to the north-east corner, the turned chairs need its old spot."
   },
   {
    "id": "P_chair_n_o5",
    "type": "armchair_evani",
    "label": "Evani lounge chair (rear leg)",
-   "x": 4790,
-   "y": 11032,
-   "rotation": 0,
+   "x": 5000,
+   "y": 10860,
+   "rotation": 45,
    "color": "#D8CBB6",
-   "note": "Owner sketch 2026-12-09: second chair (pink half-circle) in the shed's rear leg, back 10 mm off the garden-side lining (y 11512), facing the dining table."
+   "note": "Owner sketch 2026-12-09: second chair (pink half-circle) in the shed's rear leg, back 10 mm off the garden-side lining (y 11512), facing the dining table. Owner 2026-12-09: turned 45 deg, the two chairs face each other."
   }
  ]
 }

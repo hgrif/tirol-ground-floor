@@ -40,3 +40,25 @@ Structural (engineer): pier removal in `W_rear_orig`, the new door in `W_left`, 
 - Hob moved from the island to the wall run (`K_run_o5`, offset 2350; at 2800 the hob-fridge leg was 3.1 m).
 - TV `L_tv_o5` wall-mounted on the hall wall `W_entree` (y 2243), facing the U-couch's open side, ~2.0 m viewing distance.
 - Rug `L_rug_o5` 2 × 2 m inside the U (x 750–2750, y 1200–3200).
+
+## 2026-12-09: owner sketch-pad annotations (5 sketches on the Option V tab)
+
+Read from the sketch pad (`sketches` collection) and confirmed with the owner in chat:
+- **Kitchen → L.** The tall column on the slant is gone ("run replaces column"). A 2500 bank of tall units to the
+  ceiling, `K_front_o5`, stands along the storage partition `X_berging_kitchen_o5`. It holds the fridge (at the corner),
+  the freezer, the oven + compact oven, and a pantry at the `W_left` end. Reading the red run + blue hatching as tall
+  units keeps the owner's rule "fridge + freezer in tall cabinets"; the unit placement is an assumption.
+  `K_run_o5` is now 5660 long, from that corner into the rear corner. The "corner cabinet" is its garden end, 16 mm off
+  `X_rear_kitchen`. The dishwasher, sink and hob keep their positions. Wall cabinets go up to the ceiling (z0 1450 + 900)
+  over the start of the slant run (`K_wall_slant_o5`, 1200) and in the rear corner (`K_wall_corner_o5`, 1400).
+  Work triangle 1.35 / 3.90 / 2.55 m, sum 7.8 m (the hob-fridge leg is over the 2.7 m guidance).
+- **Chairs** turned 45° to face each other: `P_chair_n_o5` rot 45 at (5000, 10860), `P_chair_s` rot 225 at (5440, 9440).
+  The floor lamp moved to the north-east corner (5860, 11280).
+- **Dining table** moved ~550 towards the living room to (2465, 8655), straddling the old rear-wall line, and made 1.25 m deep.
+- **Garden doors.** The dining window + door pair + window became one ~3.08 m glazed sliding door `O_dining_slide_o5`
+  (x 1030–4110, one big panel). The slanted kitchen door pair `O_kitchen_doors` became fixed glass (a window), so the
+  only garden door is the dining slider.
+- **Shed window** `O_shed_window_o5` (+ the lining `O_shed_window_lin_o5`): ~340 wide in the shed's garden-side west wall,
+  next to the north chair, y 11160–11500, sill 300, head 2100. The size is an assumption: there is only room between
+  the north wall and the pillar.
+- Structural (engineer): the sliding door in `X_rear_dining` and the shed window in `X_kast` need lintels.
