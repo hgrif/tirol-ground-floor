@@ -3,7 +3,7 @@
  "sheets": [
   {
    "name": "optie_1",
-   "title": "Option I: island parallel to the 1985 rear wall, shed as pantry, living at the front",
+   "title": "Option I: island parallel to the 1985 rear wall, insulated shed pantry alcove, living at the front",
    "sketch": {
     "file": "data/schetsen/optie_1.jpg",
     "crop": [
@@ -63,7 +63,7 @@
       615
      ],
      "render": "item:K_island",
-     "note": "Island 3600×900 parallel to the rear wall, from the outside of the corner column to the outside of the middle pier (x −371 to 3230, owner). No stools (owner). Way in through the right-hand opening, past the island's east end. Sink and hob unchanged; work triangle 9.7 m."
+     "note": "Island 3600×900 parallel to the 1985 rear wall, shifted west (x −1150 to 2450) for a 1232 aisle to the tall column; dishwasher, sink and hob from west to east. No stools (owner)."
     },
     {
      "n": 2,
@@ -73,11 +73,11 @@
       700
      ],
      "render": "item:K_tall_col",
-     "note": "4 × 600 along the slanted wall, starting at the storage partition (owner, as on the sketch): oven in unit 2, fridge-freezer in unit 3. Storage door stays at the east end. Work triangle 9.7 m since the island moved east (fridge–sink 4.8 m; guidance ≤ 7.9 m, legs ≤ 2.7 m)."
+     "note": "4 × 600 along the slanted wall, starting at the storage partition (owner, as on the sketch): oven in unit 2, fridge-freezer in unit 3. Work triangle now 7.8 m in total (guidance ≤ 7.9 m); only the hob–fridge leg (3.9 m) is over the 2.7 m guidance."
     },
     {
      "n": 3,
-     "tag": "Old shed: pantry",
+     "tag": "Old shed: pantry alcove",
      "sketch": [
       1075,
       545
@@ -87,7 +87,7 @@
       0,
       -500
      ],
-     "note": "One continuous L of tall cabinets (h 2000), wall to wall along the shed's rear wall and its outer wall (owner: full cabinets, not separate pieces); larder function, the fridge is in the tall units. Both shed walls towards the kitchen removed (owner); X_right may be load-bearing: structural engineer. Ceiling about 2.12 m."
+     "note": "Lined with 120 mm internal insulation and open to the kitchen: an 1800 tall pantry + coffee/appliance niche run along the insulated east wall. Shed wall X_right goes, carried by a new 200×200 corner pillar + steel beam (structural engineer); X_dining_kast stays."
     },
     {
      "n": 4,
@@ -107,7 +107,7 @@
       1350
      ],
      "render": "item:L_sofa",
-     "note": "L as on the sketch: long leg along the end wall (3-seat, 2300) + short leg at the street end under the front window (2.5-seat, 1900). Library sizes; the sketch length is not adopted."
+     "note": "Full-width L-sofa (one piece) along the front street wall and the end wall. Library sizes; the sketch length is not adopted."
     },
     {
      "n": 6,
@@ -151,7 +151,7 @@
       0,
       -900
      ],
-     "note": "Reduced (owner): partition moved 500 towards the street (the owner's earlier ~0.5 m; exact amount to confirm), door moves with it. Closed room, nothing extra in it (owner)."
+     "note": "Reduced (owner): partition moved 500 towards the street, closed solid door. Plain storage."
     },
     {
      "n": 10,
@@ -197,14 +197,14 @@
     },
     {
      "n": 14,
-     "tag": "Hall door (moved)",
+     "tag": "Hall door 880 (glass)",
      "sketch": null,
      "render": "opening:O_living_hall_new",
      "offset": [
       0,
       250
      ],
-     "note": "Owner (2026-12-03): the door between hall and living room moves to the hall's garden-side wall (x 3315–3985, same 670 width), so you enter the living room facing the garden. The old door position in the hall wall is closed up."
+     "note": "Glass door 880 wide in the hall wall W_entree, from the hall into the living room."
     },
     {
      "n": 13,
@@ -215,12 +215,19 @@
      ],
      "render": "opening:O_endwall_corner",
      "note": "Owner (2026-12-03): the top-left corner of the house becomes a column, with a wide opening in the end wall to walk to the storage. Modelled: 1226 opening at y 7174–8400 (from the glass-wall line); the column is just the corner block where the end wall meets the 1985 rear wall (371 × 250). Opening a load-bearing end wall: structural engineer."
+    },
+    {
+     "n": 15,
+     "tag": "TV unit",
+     "sketch": null,
+     "render": "item:L_tv",
+     "note": "TV unit against the hall wall W_entree, facing the long sofa leg."
     }
    ]
   },
   {
    "name": "optie_2",
-   "title": "Option II: island perpendicular to the rear wall, party-wall run, sitting nook in the old shed, extended hall",
+   "title": "Option II: island perpendicular to the rear wall, party-wall run, insulated shed alcove, low chaise sofa",
    "sketch": {
     "file": "data/schetsen/optie_2.jpg",
     "crop": [
@@ -243,7 +250,7 @@
      "tag": "Glass wall hall | living",
      "sketch": null,
      "render": "wall:G_hall",
-     "note": "Owner (2026-12-03): the hall is extended alongside the stair; a fixed glass wall separates it from the living room (x 3030–3100, y 2825–5160)."
+     "note": "The hall is extended alongside the stair: solid hall wall up to y 3600, then a fixed 2-pane glass wall between hall and living room (x 3030–3100, y 3600–5160)."
     }
    ],
    "markers": [
@@ -255,7 +262,7 @@
       760
      ],
      "render": "item:K_island",
-     "note": "2800 long, along y, through the rear-wall line with the pier inside; 1210 aisle to the run. Hob at the house end, across the sink (owner). Stools moved to the garden end on the end-wall side, behind the 1985 rear wall as on the sketch (owner: 'wrong side')."
+     "note": "Island 3200 long, along y, through the pier, perpendicular to the 1985 rear wall; hob across from the sink (owner). 2 bar stools on the end-wall side at the garden end."
     },
     {
      "n": 2,
@@ -265,11 +272,11 @@
       1010
      ],
      "render": "item:K_run_sink",
-     "note": "From the stair to the rear wall (owner): base units 600 at the stair end, fridge + oven column in the middle, then dishwasher + sink (the small square with the line) opposite the hob."
+     "note": "3220 run along the party wall from the stair to the 1985 rear wall: tall fridge + stacked oven columns at the stair end, then a 2020 dishwasher + sink + prep run with wall cabinets."
     },
     {
      "n": 3,
-     "tag": "Sitting nook (old shed)",
+     "tag": "Old shed: kitchen alcove",
      "sketch": [
       1120,
       540
@@ -279,7 +286,7 @@
       0,
       -500
      ],
-     "note": "Owner (2026-12-03): a place to sit instead of the walk-in pantry. 2.5-seat sofa against the shed's rear wall + an armchair against its outer wall, open to the dining strip (X_right + X_dining_kast removed). Ceiling ~2.12 m."
+     "note": "Insulated (120 mm) alcove open to the dining strip: 600 tall freezer column (h 2000) + 1200 coffee/appliance niche with low wall cabinets under the 2.12 m ceiling. X_right goes, carried by a 200×200 corner pillar + steel beam (structural engineer); X_dining_kast stays."
     },
     {
      "n": 4,
@@ -293,23 +300,23 @@
     },
     {
      "n": 5,
-     "tag": "Plant",
+     "tag": "Plant (hanging)",
      "sketch": [
       150,
       160
      ],
-     "render": "item:D_plant",
-     "note": "A plant (owner): new library item plant_floor (500×500), in the rear-left corner of the dining bay."
+     "render": "item:L_plant",
+     "note": "Hanging plant on a wall bracket at the window end of the chaise (2026-12-04). The floor plant in the dining corner is gone."
     },
     {
      "n": 6,
-     "tag": "L-sofa + rug",
+     "tag": "Low chaise sofa + rug",
      "sketch": [
       600,
       1450
      ],
      "render": "item:L_sofa",
-     "note": "Now an L as on the sketch (owner): 3-seat (2300) along the end wall + 2.5-seat (1900) under the front window, rug in front; coffee table removed (owner). Library sizes; no L-sofa item in the library."
+     "note": "Living turned (owner 2026-12-04): low sofa with a chaise longue (2600 × 2000) against the end wall facing the TV, 1700 return at the garden end closing off towards the kitchen; wall-coloured fabric, rug across the room, two frames on the end wall. 1.24 m clear floor to the window bench."
     },
     {
      "n": 7,
@@ -319,7 +326,7 @@
       770
      ],
      "render": "item:S_cab_2",
-     "note": "3 wardrobes on the kitchen side of the storage partition, extended towards the garden so the fronts line up with the 1985 rear wall (owner). Done by moving the partition ~370 towards the garden (storage gets larger); storage door to the kitchen closed up."
+     "note": "Ceiling-height (2350) cabinet wall of 3 compartments on the kitchen side of the storage partition, lined up with the 1985 rear wall by moving the partition towards the garden (owner)."
     },
     {
      "n": 8,
@@ -361,13 +368,13 @@
     },
     {
      "n": 11,
-     "tag": "TV unit",
+     "tag": "TV (wall-mounted)",
      "sketch": [
       830,
       1400
      ],
      "render": "item:L_tv",
-     "note": "TV unit (owner), against the hall wall / glass wall of the extended hall, facing the long sofa leg; kept clear of the hall door."
+     "note": "TV wall-mounted on the solid hall wall (no cabinet), facing the chaise sofa."
     },
     {
      "n": 12,
@@ -392,13 +399,20 @@
       0,
       -600
      ],
-     "note": "Owner (2026-12-03): the hall continues alongside the stair to the kitchen, with a glass door (930) at its garden-side end. The hall's old rear wall segment is removed."
+     "note": "The hall runs on alongside the stair: solid hall wall to y 3600 (old living door closed up), then a 2-pane fixed glass wall to y 5160 and a 930 glass door at the garden end into the kitchen."
+    },
+    {
+     "n": 14,
+     "tag": "Window bench",
+     "sketch": null,
+     "render": "item:L_bench",
+     "note": "Built-in window bench 2540 × 450 under the front window: extra seats + toy storage; the alcove becomes play/reading floor."
     }
    ]
   },
   {
    "name": "optie_3",
-   "title": "Option III: long counter through the rear wall into the old shed, storage as second entrance",
+   "title": "Option III: counter through the rear wall, insulated shed, storage as 2nd entrance, low chaise sofa",
    "sketch": {
     "file": "data/schetsen/optie_3.heic",
     "crop": [
@@ -446,7 +460,7 @@
       -1100,
       100
      ],
-     "note": "Owner: one custom counter on both sides of the wall: 600 deep on the garden side, the wall band, and 400 on the house side for the stools (4.0 m). It runs on into the shed (5.1 m in total). Sink, dishwasher and hob on the garden side, facing the garden. Open question: is the 400 side shallow cabinets or an open bar for knee room?"
+     "note": "One custom counter on both sides of the wall (x 1590–5190): 600 deep on the garden side, the wall band, 400 on the house side; sink, dishwasher and hob on the garden side, 2 stools. A slatted screen (30 mm fins at 130) stands on the counter in O_rear_2; O_rear_1 stays open (owner)."
     },
     {
      "n": 2,
@@ -456,17 +470,17 @@
       470
      ],
      "render": "item:K_tall",
-     "note": "Moved to start right at the counter's garden edge so they form an L with it, as on the sketch: fridge, oven, larder (3 × 600), 2000 high for the 2.12 m shed ceiling."
+     "note": "3 tall columns (fridge, freezer, stacked oven + compact combi) along the shed's insulated east wall. X_right and X_dining_kast go, carried by a 200×200 corner pillar + steel beam (structural engineer)."
     },
     {
      "n": 3,
-     "tag": "Cupboard in shed",
+     "tag": "Coffee niche (shed)",
      "sketch": [
       935,
       350
      ],
-     "render": "item:C_shed_cabinet",
-     "note": "A cupboard (owner): 1125 × 580, 2000 high, in the shed's rear part with its doors towards the kitchen. The heat-pump unit stays in the attic."
+     "render": "item:K_coffee",
+     "note": "Coffee/appliance niche along the shed's insulated rear wall; the separate cupboard is gone."
     },
     {
      "n": 4,
@@ -480,23 +494,23 @@
     },
     {
      "n": 5,
-     "tag": "L-sofa",
+     "tag": "Low chaise sofa + ottoman",
      "sketch": [
       560,
       1300
      ],
      "render": "item:L_sofa",
-     "note": "Changed from a U to an L, as in option I: a 3-seat (2300) along the end wall + a 2.5-seat (1900) under the front window; coffee table removed (owner)."
+     "note": "Living turned (owner 2026-12-04): low chaise sofa (2600 × 1900) on the end wall, set back ~1 m from the window, 1700 return, movable 700 × 700 ottoman; wall-coloured fabric, two frames on the end wall. A 2 m shift would put the seats past the solid TV wall."
     },
     {
      "n": 6,
-     "tag": "Round rug (smaller)",
+     "tag": "Round rug",
      "sketch": [
       515,
       935
      ],
      "render": "item:L_rug",
-     "note": "Reduced from 2.0 to 1.6 m (library rug is square)."
+     "note": "Round rug D2000 in front of the sofa."
     },
     {
      "n": 7,
@@ -516,11 +530,11 @@
       700
      ],
      "render": "item:C_strip_e",
-     "note": "600-deep cabinets facing the kitchen along the whole storage partition, from the slanted wall to the end wall. The storage door is now in the cabinets' garden-facing front, same height as the cabinets, so it looks like a cabinet door (owner); behind it the 600 recess leads to the old doorway."
+     "note": "Ceiling-height (2350) cabinets facing the kitchen along the storage partition; the closed storage door is flush with the cabinet fronts."
     },
     {
      "n": 9,
-     "tag": "2nd entrance + bikes",
+     "tag": "2nd entrance (empty)",
      "sketch": [
       320,
       1335
@@ -530,11 +544,11 @@
       0,
       450
      ],
-     "note": "Mudroom with bike storage (owner): the cabinets are gone; 2 bikes in line along the end wall, with at least 1 m free from the side-path door to the kitchen door."
+     "note": "Mudroom / second entrance, kept empty (owner 2026-12-04): no bike places."
     },
     {
      "n": 10,
-     "tag": "Stair (cupboard removed)",
+     "tag": "Stair (cupboard kept)",
      "sketch": [
       950,
       1180
@@ -544,7 +558,7 @@
       0,
       -700
      ],
-     "note": "Under-stair cupboard removed (owner): its walls and door are gone, so the stair is open towards the extended hall. Needs a balustrade (not modelled)."
+     "note": "Under-stair cupboard back as a thin solid wall with a closed door for storage (owner 2026-12-04)."
     },
     {
      "n": 11,
@@ -562,27 +576,34 @@
     },
     {
      "n": 12,
-     "tag": "Hall door (garden side)",
+     "tag": "Glass door hall / living",
      "sketch": [
       840,
       1120
      ],
-     "render": "opening:O_hall_door",
+     "render": "opening:O_hall_glass_door",
      "offset": [
       0,
       250
      ],
-     "note": "Owner: the hallway is extended and its door now opens at the garden-side end, at the end of the stair: 930 glass door, opening into the hall so it stays clear of the desk."
+     "note": "930 glass door from the extended hall into the living room. The hall wall next to the TV is solid."
     },
     {
      "n": 13,
-     "tag": "TV (old hall door)",
+     "tag": "TV (wall-mounted)",
      "sketch": [
       735,
       1280
      ],
      "render": "item:L_tv",
-     "note": "TV on the hall wall where the old hall door was (owner); the old door is closed up. The unit sits at y 1160–2960: it cannot be centred on the old door because of the shaft corner."
+     "note": "TV wall-mounted on the solid hall wall at y 3000, centred on the chaise seats (no cabinet)."
+    },
+    {
+     "n": 14,
+     "tag": "Window bench",
+     "sketch": null,
+     "render": "item:L_bench",
+     "note": "Built-in window bench 2540 × 450 under the front window."
     }
    ]
   },
@@ -744,7 +765,7 @@
      "n": 11,
      "tag": "Old shed: cabinets",
      "sketch": null,
-     "render": "item:P_cabinets",
+     "render": "item:P_cab_outer",
      "note": "Owner (2026-12-03): cabinets. Tall cabinets (h 2010, shed ceiling ~2.12 m) on the shed's outer wall, facing the sofa; for that the shed wall X_right (load-bearing?) and the cupboard door are removed: structural engineer. Or keep it closed?"
     },
     {
