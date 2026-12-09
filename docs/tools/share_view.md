@@ -36,7 +36,7 @@ Test locally with that policy: `python3 <scratch>/csp_server.py site_share` styl
 `connect-src 'self'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net`.
 - Firefox (Android) stalled on the `blob:` image URLs GLTFLoader makes for embedded textures (opaque-origin sandboxed
   frame), so the page decodes them with `createImageBitmap(Blob)` (15 s timeout per texture, then it is skipped).
-  Other plans are preloaded one at a time on large screens only. Load errors are shown on the page (no dev tools on a
+  All plans start loading at once on startup, on every screen (owner 2026-12-09; ~37 MB in total), with one combined progress bar; the plan in view shows as soon as it is ready. Load errors are shown on the page (no dev tools on a
   phone). Playwright's Firefox does not start on this macOS, so Firefox is only checked on the device itself.
 
 ## Is the published page behind? (staleness check)

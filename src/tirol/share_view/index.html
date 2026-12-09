@@ -125,7 +125,9 @@ loader.register((parser) => {
   };
   return { name: "tirol_bitmap_textures" };
 });
-const cache = new Map();   // name -> THREE.Group
+const cache = new Map();   // name -> THREE.Group (loaded)
+const pending = new Map(); // name -> Promise<THREE.Group> (in flight or loaded), so each model is fetched once
+const got = new Map();     // name -> bytes received, for the combined progress bar
 let plans = [], current = null, model = null, box = null, token = 0;
 
 async function fetchBytes(url, onProgress) {
@@ -175,17 +177,27 @@ function toGlb(buf) {
   return out.buffer;
 }
 
-async function load(plan, quiet) {
-  if (cache.has(plan.name)) return cache.get(plan.name);
-  const buf = await fetchBytes(plan.file, (got, total) => {
-    if (quiet) return;
-    const t = total || plan.bytes;
-    barEl.style.width = Math.min(100, (got / t) * 100) + "%";
-    msgEl.textContent = plan.label + " laden – " + mb(got) + " van " + mb(t);
-  });
-  if (!quiet) msgEl.textContent = "Model uitpakken";
+// All models download together, so the bar shows the bytes of every model combined.
+function showProgress() {
+  if (statusEl.classList.contains("done")) return;
+  let g = 0, t = 0;
+  for (const p of plans) { t += p.bytes || 0; g += got.get(p.name) || 0; }
+  barEl.style.width = (t ? Math.min(100, (g / t) * 100) : 0) + "%";
+  msgEl.textContent = "Modellen laden – " + mb(g) + " van " + mb(t);
+}
+
+function load(plan) {
+  if (!pending.has(plan.name)) {
+    const p = loadOnce(plan);
+    p.catch(() => pending.delete(plan.name));   // a failed model is retried when its tab is opened again
+    pending.set(plan.name, p);
+  }
+  return pending.get(plan.name);
+}
+async function loadOnce(plan) {
+  const buf = await fetchBytes(plan.file, (n) => { got.set(plan.name, n); showProgress(); });
+  if (plan === current && !statusEl.classList.contains("done")) msgEl.textContent = "3D-scène opbouwen";
   const glb = toGlb(buf);
-  if (!quiet) msgEl.textContent = "3D-scène opbouwen";
   const gltf = await loader.parseAsync(glb, "");
   gltf.scene.traverse((o) => {
     if (o.isMesh) {
@@ -243,7 +255,7 @@ async function select(name, instant) {
   const my = ++token;
   current = plan;
   document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.name === plan.name));
-  if (!cache.has(plan.name)) { statusEl.classList.remove("done"); barEl.style.width = "0"; errEl.textContent = ""; }
+  if (!cache.has(plan.name)) { statusEl.classList.remove("done"); errEl.textContent = ""; showProgress(); }
   try {
     const g = await load(plan);
     if (my !== token) return;
@@ -289,18 +301,12 @@ try {
     tabs.append(b);
   }
   requestAnimationFrame(tick);
+  // Start every model at once; the one in view is shown as soon as it is ready, the others are then instant.
+  for (const p of plans) load(p).catch(() => {});
   await select(fromHash(), true);
 } catch (e) {
   msgEl.textContent = "De lijst met modellen kon niet worden geladen";
   errEl.textContent = String(e.message || e);
-}
-// Preload the other plans quietly once the first one is on screen.
-// Preload the other plans one at a time, and only on larger screens: on a phone four ~5 MB models at once can run
-// out of memory and stall the one being viewed.
-if (matchMedia("(min-width: 900px) and (pointer: fine)").matches) {
-  setTimeout(async () => {
-    for (const p of plans) if (p !== current && !cache.has(p.name)) { try { await load(p, true); } catch (e) {} }
-  }, 1500);
 }
 </script>
 </body>
