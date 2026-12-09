@@ -12,7 +12,7 @@ variation are kept. Fresh joints are then drawn at a fixed real width. The tile 
 (16 cubes), so the repeat is 4*sqrt(3)*a wide and 6*a high (a = rhombus side), and wraps seamlessly.
 
 Output: assets/textures/floor_kubus_oak_<a>.jpg ; style uses it via pattern "image_tile" with tile_size_mm (width)
-and tile_size_y_mm (height). Run: uv run python scripts/make_kubus_floor_texture.py [--side-mm 140] [--tone 0.87]
+and tile_size_y_mm (height). Run: uv run python scripts/make_kubus_floor_texture.py [--side-mm 140] [--tone 0.93] [--contrast 0.55] [--joint-dark 0.40]
 """
 
 from __future__ import annotations
@@ -65,7 +65,9 @@ def sample_bilinear(img: np.ndarray, x: np.ndarray, y: np.ndarray) -> np.ndarray
     return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
 
 
-def build(side_mm: float, tone: float = 1.0, seed: int = 7) -> Image.Image:
+def build(
+    side_mm: float, tone: float = 1.0, contrast: float = 1.0, joint_dark: float = 0.55, seed: int = 7
+) -> Image.Image:
     src = np.asarray(Image.open(SRC).convert("RGB")).astype(np.float32)
     rng = np.random.default_rng(seed)
 
@@ -79,6 +81,7 @@ def build(side_mm: float, tone: float = 1.0, seed: int = 7) -> Image.Image:
     # darken warmly: blue drops most, red least, so the oak deepens to honey instead of going grey
     warm = (tone ** np.array([1.0, 1.6, 2.5])).astype(np.float32)
     out = np.zeros((height, width, 3), np.float32)
+    shade = np.ones((height, width), np.float32)  # joint darkening, applied after the contrast step
     filled = np.zeros((height, width), bool)
     yy, xx = np.mgrid[0:height, 0:width].astype(np.float32)
     joint_px = JOINT_MM * PX_PER_MM
@@ -124,12 +127,17 @@ def build(side_mm: float, tone: float = 1.0, seed: int = 7) -> Image.Image:
                 col = sample_bilinear(src, sx, sy) * (gain * warm)
                 d = np.minimum.reduce([s[inside], 1 - s[inside], t[inside], 1 - t[inside]]) * face_h
                 joint = np.clip(d / joint_px, 0.0, 1.0)
-                col *= (0.45 + 0.55 * joint * joint * (3 - 2 * joint))[:, None]
                 sub = out[y0:y1, x0:x1]
                 sub[inside] = col
+                sh = shade[y0:y1, x0:x1]
+                sh[inside] = 1.0 - joint_dark + joint_dark * joint * joint * (3 - 2 * joint)
                 filled[y0:y1, x0:x1] |= inside
     if not filled.all():
         raise SystemExit(f"tile has {int((~filled).sum())} unfilled px: lattice loop too small")
+    # calmer floor: pull every rhombus's wood towards the tile's mean colour (grain, knots and the per-rhombus shift
+    # all shrink by `contrast`; 1 = the photo as is), then draw the joints
+    mean = out.reshape(-1, 3).mean(0)
+    out = (mean + (out - mean) * contrast) * shade[..., None]
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
@@ -139,11 +147,20 @@ def main() -> None:
     ap.add_argument(
         "--tone",
         type=float,
-        default=0.87,
-        help="warm darkening of the photo's wood (red x tone, green x tone^1.6, blue x tone^2.5) (owner 2026-12-08: the raw photo renders too light in Blender)",
+        default=0.93,
+        help="warm darkening of the photo's wood (red x tone, green x tone^1.6, blue x tone^2.5) (owner 2026-12-08: the raw photo renders too light -> 0.87; 2026-12-09: a touch lighter -> 0.93)",
+    )
+    ap.add_argument(
+        "--contrast",
+        type=float,
+        default=0.55,
+        help="colour spread of the wood around the tile mean (1 = photo as is; owner 2026-12-09: calmer -> 0.55)",
+    )
+    ap.add_argument(
+        "--joint-dark", type=float, default=0.40, help="how dark the joints are (0 = none, 0.55 = the 2026-12-08 tile)"
     )
     args = ap.parse_args()
-    img = build(args.side_mm, args.tone)
+    img = build(args.side_mm, args.tone, args.contrast, args.joint_dark)
     dst = ROOT / f"assets/textures/floor_kubus_oak_{round(args.side_mm)}.jpg"
     img.save(dst, quality=90)
     arr = np.asarray(img).reshape(-1, 3)

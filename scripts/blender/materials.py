@@ -318,6 +318,9 @@ def _image_tile(nt, bsdf, spec: dict, rough: float, bump_s: float) -> None:
     _add_bump(nt, bsdf, tex.outputs["Color"], bump_s, 0.002)
 
 
+GLASS_MAX_REFLECTION = 0.25  # share of glossy reflection at grazing angles (was 1.0: glass read white from above)
+
+
 def architectural_glass(name: str = "styled_glass") -> bpy.types.Material:
     """Thin architectural glass: transparent to shadow rays (clean daylight, no caustics), subtle LayerWeight reflection."""
     m = bpy.data.materials.new(name)
@@ -334,8 +337,14 @@ def architectural_glass(name: str = "styled_glass") -> bpy.types.Material:
     glossy.inputs["Roughness"].default_value = 0.03
     lw = nt.nodes.new("ShaderNodeLayerWeight")
     lw.inputs["Blend"].default_value = 0.10
+    cap = nt.nodes.new(
+        "ShaderNodeMath"
+    )  # owner 2026-12-09: glass must read as clear, also at grazing angles (bird's-eye)
+    cap.operation = "MULTIPLY"
+    cap.inputs[1].default_value = GLASS_MAX_REFLECTION
+    nt.links.new(lw.outputs["Facing"], cap.inputs[0])
     mix_g = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(lw.outputs["Facing"], mix_g.inputs["Fac"])
+    nt.links.new(cap.outputs["Value"], mix_g.inputs["Fac"])
     nt.links.new(trans.outputs["BSDF"], mix_g.inputs[1])
     nt.links.new(glossy.outputs["BSDF"], mix_g.inputs[2])
     mix_sh = nt.nodes.new("ShaderNodeMixShader")

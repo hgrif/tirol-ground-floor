@@ -1,6 +1,6 @@
 # check-variant optie_1: OK
 
-**0 errors, 12 warnings, 20 info**
+**0 errors, 13 warnings, 20 info**
 
 ## Geometry validity
 
@@ -9,6 +9,7 @@
 ## Items in rooms
 
 - **warning**: S_shed_cab_n_main (wardrobe) top at 2120 mm is built to the 2130 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_shed_cab_n_main, R_kast`
+- **warning**: S_shed_cab_n_rear (wardrobe) top at 2120 mm is built to the 2130 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_shed_cab_n_rear, R_kast`
 - **info**: K_tall_col (kitchen_run_tall) is built around X_berging_kitchen_new on purpose (0.031 m2 of wall inside it) `K_tall_col, X_berging_kitchen_new`
 - **info**: K_counter (kitchen_counter_through_wall) is built around W_left, W_rear_orig on purpose (0.326 m2 of wall inside it) `K_counter, W_left, W_rear_orig`
 
@@ -28,7 +29,7 @@
 
 ## Kitchen
 
-- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1300, hob-fridge 3848, fridge-sink 2548, sum 7696 mm `K_counter, K_tall_col`
+- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1400, hob-fridge 4058, fridge-sink 2658, sum 8116 mm `K_counter, K_tall_col`
 - **info**: kitchen programme complete: sink K_counter, hob K_counter, dishwasher K_counter, fridge K_tall_col, freezer K_tall_col, oven K_tall_col, oven_compact K_tall_col
 
 ## Sanitary
@@ -41,8 +42,8 @@
 
 - **info**: I_wc_fontein (hand_basin): 1192 mm to the soil stack (orthogonal run ~1668 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein, W_shaft`
 - **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 642 mm to the soil stack (orthogonal run ~812 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
-- **info**: K_counter (kitchen_counter_through_wall, sink): 8177 mm to the soil stack (orthogonal run ~10599 mm); 40 mm pipe at 1:100-1:50 fall needs 106-212 mm drop `K_counter, W_shaft`
-- **info**: K_counter (kitchen_counter_through_wall, dishwasher): 8436 mm to the soil stack (orthogonal run ~11249 mm); 50 mm pipe at 1:100-1:50 fall needs 112-225 mm drop `K_counter, W_shaft`
+- **info**: K_counter (kitchen_counter_through_wall, sink): 8138 mm to the soil stack (orthogonal run ~10489 mm); 40 mm pipe at 1:100-1:50 fall needs 105-210 mm drop `K_counter, W_shaft`
+- **info**: K_counter (kitchen_counter_through_wall, dishwasher): 7918 mm to the soil stack (orthogonal run ~9789 mm); 50 mm pipe at 1:100-1:50 fall needs 98-196 mm drop `K_counter, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
@@ -64,9 +65,9 @@
 ## Metrics
 
 - Room area: 90.0 m2 (dining 13.1, hall 5.2, kitchen 28.4, living 30.7, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
-- Counts: items 22, walls_removed 3, walls_added 5, openings_removed 3, openings_added 3, openings_modified 0, rooms_removed 1, rooms_added 3
-- Counter length: 4440 mm
-- Work triangle: sink-hob 1300 mm, hob-fridge 3848 mm, fridge-sink 2548 mm, sum 7696 mm
+- Counts: items 21, walls_removed 3, walls_added 5, openings_removed 3, openings_added 3, openings_modified 0, rooms_removed 1, rooms_added 3
+- Counter length: 3730 mm
+- Work triangle: sink-hob 1400 mm, hob-fridge 4058 mm, fridge-sink 2658 mm, sum 8116 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
@@ -83,8 +84,8 @@ Soil stack (W_shaft centre) at (2836.5, 1080.0)
 |---|---|---|---:|---:|---:|---:|
 | I_wc_fontein | hand_basin |  | 1192 | 1668 | 40 | 17-33 |
 | I_wc_toilet_new | toilet_bowl_wall_hung |  | 642 | 812 | 110 | 8-16 |
-| K_counter | kitchen_counter_through_wall | sink | 8177 | 10599 | 40 | 106-212 |
-| K_counter | kitchen_counter_through_wall | dishwasher | 8436 | 11249 | 50 | 112-225 |
+| K_counter | kitchen_counter_through_wall | sink | 8138 | 10489 | 40 | 105-210 |
+| K_counter | kitchen_counter_through_wall | dishwasher | 7918 | 9789 | 50 | 98-196 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|
