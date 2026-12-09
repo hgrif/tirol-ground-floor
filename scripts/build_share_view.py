@@ -77,6 +77,17 @@ def _title(root: Path, plan: str) -> str:
     return en
 
 
+def _house(root: Path, plan: str) -> list[float] | None:
+    """Plan-coordinate bounds [xmin, ymin, xmax, ymax] (mm) of the walls: the page frames its views on the house
+    only, not on the garden/street backdrops around it."""
+    f = root / "derived" / plan / "geometry.json"
+    if not f.exists():
+        return None
+    pts = [pt for w in json.loads(f.read_text())["walls"] for pt in w["polygon"]]
+    xs, ys = [x for x, _ in pts], [y for _, y in pts]
+    return [min(xs), min(ys), max(xs), max(ys)]
+
+
 def _compress(npx: str | None, src: Path, dst: Path) -> bool:
     if not npx:
         return False
@@ -149,6 +160,7 @@ def main() -> int:
                 "name": plan,
                 "label": label,
                 "title": _title(a.src, plan),
+                "house": _house(a.src, plan),
                 "file": f"models/{plan}.json",
                 "bytes": after,
                 "compressed": ok,

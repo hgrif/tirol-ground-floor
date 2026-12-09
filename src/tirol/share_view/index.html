@@ -198,15 +198,28 @@ async function load(plan, quiet) {
 }
 
 // ---- cameras -----------------------------------------------------------------------------
+// Frame the house only, not the garden/street backdrops around it: plans.json carries the wall bounds in plan mm
+// (x right, y towards the garden), which is three.js x = x/1000, z = -y/1000.
+function houseBox(g, plan) {
+  const full = new THREE.Box3().setFromObject(g);
+  const h = plan.house;
+  if (!h) return full;
+  return new THREE.Box3(new THREE.Vector3(h[0] / 1000, full.min.y, -h[3] / 1000),
+    new THREE.Vector3(h[2] / 1000, Math.min(full.max.y, full.min.y + 3), -h[1] / 1000));
+}
 function frame(kind, instant) {
   if (!box) return;
   const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
   const radius = Math.max(s.x, s.z, s.y) * 0.5;
   const fov = THREE.MathUtils.degToRad(camera.fov);
-  const dist = (radius / Math.sin(Math.min(fov, fov * camera.aspect) / 2)) * 0.85;
+  const tanV = Math.tan(fov / 2), tanH = tanV * camera.aspect;
+  // Top: fit the footprint (x across, z up the screen) with a 6% margin, measured at the wall tops.
+  const dist = kind === "top"
+    ? Math.max(s.z / 2 / tanV, s.x / 2 / tanH) * 1.06 + s.y / 2
+    : (radius / Math.sin(Math.min(fov, fov * camera.aspect) / 2)) * 0.85 * 0.95;
   const dir = kind === "top" ? new THREE.Vector3(0, 1, 0.001)
     : new THREE.Vector3(-0.55, 0.8, 0.9);        // bird's-eye: from the front-left, above
-  const to = c.clone().add(dir.normalize().multiplyScalar(dist * (kind === "top" ? 0.9 : 0.95)));
+  const to = c.clone().add(dir.normalize().multiplyScalar(dist));
   if (instant) { camera.position.copy(to); controls.target.copy(c); controls.update(); return; }
   anim = { t0: performance.now(), from: camera.position.clone(), fromT: controls.target.clone(), to, toT: c };
 }
@@ -237,8 +250,8 @@ async function select(name, instant) {
     const first = !model;
     if (model) scene.remove(model);
     model = g; scene.add(g);
-    box = new THREE.Box3().setFromObject(g);
-    controls.maxDistance = box.getSize(new THREE.Vector3()).length() * 4;
+    box = houseBox(g, plan);
+    controls.maxDistance = new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3()).length() * 2;
     // All plans share one origin, so switching keeps the current camera; only the first model is framed (from above).
     if (first) frame("top", true);
     statusEl.classList.add("done");
