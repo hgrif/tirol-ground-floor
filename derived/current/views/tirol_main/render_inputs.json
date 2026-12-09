@@ -1,4 +1,5 @@
 {
   "--style tirol_main --only birdseye_cutaway --angles 0 --renders-subdir views/tirol_main": "f18f14fe79493884736b402a3bb57d1efbf88bde14c4e095a5d4dfe3ee44fc7c",
+  "--style tirol_main --only living_to_garden,eye/dining_to_shed --angles 0 --renders-subdir views/tirol_main": "dd89c6b2b90f7ec3904fa4ec2a5eb0185b09dd57c48d6a38a1ce858862125f29",
   "--style tirol_main --only top_ortho,birdseye --angles 0 --glb --renders-subdir views/tirol_main": "5afa7ecf10abd6a230dc8ae175ae5d0f58848da71e697e2f2d5db892f13779af"
 }

@@ -1,3 +1,4 @@
 {
+  "--style tirol_main --only eye/backroom_to_street,eye/dining_to_living,eye/dining_to_shed,eye/dining_wide,eye/entrance_to_stairs,eye/front_to_garden,eye/hall_to_toilet,eye/kitchen_to_dining,eye/living_front,eye/living_to_kitchen --angles 0 --renders-subdir views/tirol_main": "887a6e8a25449e7a0d1f7827e528ed188c8538437007304a6481777302f9e3d5",
   "--style tirol_main --only top_ortho,birdseye --angles 0 --renders-subdir views/tirol_main": "6aa964dc7aff062c9319545f1efed0aa76502433451689722e70e8e98c42016d"
 }
