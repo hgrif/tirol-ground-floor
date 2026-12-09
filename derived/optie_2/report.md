@@ -1,6 +1,6 @@
 # check-variant optie_2: OK
 
-**0 errors, 11 warnings, 26 info**
+**0 errors, 14 warnings, 26 info**
 
 ## Geometry validity
 
@@ -8,9 +8,12 @@
 
 ## Items in rooms
 
+- **warning**: K_shed_run (kitchen_run_tall) top at 2120 mm is built to the 2130 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_shed_run, R_kast`
 - **warning**: S_cab_1 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_1, R_dining_o2`
 - **warning**: S_cab_2 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_2, R_dining_o2`
 - **warning**: S_cab_3 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_3, R_dining_o2`
+- **warning**: K_tall (kitchen_run_tall) top at 2440 mm is built to the 2450 mm ceiling of R_kitchen_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_tall, R_kitchen_o2`
+- **warning**: K_wall_cab (wall_cabinets) top at 2440 mm is built to the 2450 mm ceiling of R_kitchen_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_wall_cab, R_kitchen_o2`
 - **info**: S_cab_1 (wardrobe) is built around X_slant on purpose (0.030 m2 of wall inside it) `S_cab_1, X_slant`
 - **info**: K_island (kitchen_island) is built around W_rear_orig on purpose (0.167 m2 of wall inside it) `K_island, W_rear_orig`
 
@@ -21,7 +24,7 @@
 ## Walkway widths
 
 - **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_kast, R_living_o2`
-- **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run_wrap, K_shed_run, K_run_sink, K_island`
+- **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run_wrap, K_run_sink, K_island`
 - **info**: front door -> garden door O_dining_doors: narrowest free width 1120 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
 - **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
@@ -32,8 +35,8 @@
 - **info**: kitchen programme complete: sink K_run_sink, hob K_island, dishwasher K_run_sink, fridge K_tall, freezer K_tall, oven K_island, oven_compact K_island
 - **info**: work triangle OK: sink-hob 1820, hob-fridge 2539, fridge-sink 1800, sum 6159 mm `K_run_sink, K_island, K_tall`
 - **info**: K_island <-> K_run_wrap: 1220 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_run_wrap`
-- **info**: K_island <-> K_shed_run: 1840 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_shed_run`
 - **info**: K_island <-> K_run_sink: 1210 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_run_sink`
+- **info**: K_island <-> K_shed_run: 1840 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_shed_run`
 
 ## Sanitary
 
@@ -70,7 +73,7 @@
 
 - Room area: 90.0 m2 (dining 33.0, hall 5.2, kitchen 16.9, living 20.2, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
 - Counts: items 29, walls_removed 3, walls_added 5, openings_removed 3, openings_added 2, openings_modified 0, rooms_removed 2, rooms_added 3
-- Counter length: 6857 mm
+- Counter length: 5967 mm
 - Work triangle: sink-hob 1820 mm, hob-fridge 2539 mm, fridge-sink 1800 mm, sum 6159 mm
 
 | Route from front door | Narrowest width (mm) |
