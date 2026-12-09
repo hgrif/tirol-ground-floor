@@ -1020,7 +1020,7 @@ ITEM_MAP = {
     "armchair_plump": "livingroom-chair",
     "ottoman": "stool", "bar_stool": "stool",
     "coffee_table": "coffee-table",
-    "dining_table_4": "dining-table", "dining_table_6": "dining-table", "dining_table_oval": "dining-table",
+    "dining_table_4": "dining-table", "dining_table_6": "dining-table", "dining_table_8": "dining-table", "dining_table_oval": "dining-table",
     "dining_table_organic": "dining-table",
     "dining_table_round": "dining-table", "dining_table_round_d140": "dining-table",
     "dining_chair": "dining-chair",

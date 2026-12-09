@@ -359,7 +359,7 @@ def _draw_item(msp, it: PlacedItem) -> None:
             rect(-300, -240, 300, 240)
             for bx, by in [(-130, -100), (130, -100), (-130, 100), (130, 100)]:
                 msp.add_circle(wp(bx, by), radius=70, dxfattribs={"layer": "A-FURN"})
-    elif key in ("dining_table_4", "dining_table_6"):
+    elif key in ("dining_table_4", "dining_table_6", "dining_table_8"):
         n_side = 2 if key == "dining_table_4" else 3
         step = w / n_side
         for i in range(n_side):

@@ -86,6 +86,10 @@ _ITEMS = [
     _i("dining_table_6", "Dining table, 6 seats", "dining", 1800, 900, 750,
        clearance={"front": 750, "back": 750, "left": 600, "right": 600}, resizable=True, min_w=1600,
        max_w=2200),
+    _i("dining_table_8", "Dining table, 8 seats (rectangular)", "dining", 2400, 1000, 750,
+       clearance={"front": 750, "back": 750, "left": 600, "right": 600}, resizable=True, min_w=2000,
+       max_w=2800, note="Rectangular 2.40 x 1.00 table from the owner's optie_5 sketch ('1x2,40'); chairs included "
+                        "(3 per long side + 1 at each end)."),
     _i("dining_table_oval", "Oval dining table, 6-8 seats", "dining", 2000, 1000, 750,
        clearance={"front": 750, "back": 750, "left": 600, "right": 600}, resizable=True, min_w=1600,
        max_w=2400, note="Softened oval silhouette matching owner sketches; chairs included."),

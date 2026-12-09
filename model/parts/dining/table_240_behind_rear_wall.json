@@ -1,0 +1,29 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "optie_5: rectangular 2400 x 1000 table for 8 ('1x2,40' on the sketch) in the extension strip right behind the 1985 rear wall, centred on the merged opening; the house-side chairs stand in the opening where the pier was.",
+ "requires": [
+  "layout:glass_wall_pier_removed"
+ ],
+ "items": [
+  {
+   "id": "D_table_o5",
+   "type": "dining_table_8",
+   "x": 2525,
+   "y": 9205,
+   "rotation": 0,
+   "w": 2400,
+   "encloses": [
+    "W_rear_orig"
+   ],
+   "note": "Owner sketch 2026-12-09: '1x2,40' table just behind the 1985 rear wall line, centred on the merged opening x 220-4830; chairs included (3 per side + 1 per end)."
+  },
+  {
+   "id": "H_dining",
+   "type": "person_standing",
+   "x": 600,
+   "y": 9900,
+   "rotation": 90,
+   "note": "Scale figure (ignored by the checks)."
+  }
+ ]
+}

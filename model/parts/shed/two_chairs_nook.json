@@ -1,0 +1,71 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "optie_5 (fork of sitting_nook): two Evani lounge chairs in the old shed - one against the east lining facing west, one in the rear leg against the garden-side lining facing the dining table - and the floor lamp.",
+ "requires": [
+  "shed_structure"
+ ],
+ "rooms_modify": [
+  {
+   "id": "R_kast",
+   "name_en": "Sitting nook (insulated old shed)",
+   "zone": "living",
+   "polygon": [
+    [
+     5200,
+     8792
+    ],
+    [
+     6090,
+     8792
+    ],
+    [
+     6090,
+     11512
+    ],
+    [
+     4350,
+     11512
+    ],
+    [
+     4350,
+     10835
+    ],
+    [
+     5200,
+     10835
+    ]
+   ],
+   "note": "Lined interior of the old shed (150 mm W_shed_insul, 2130 mm ceiling), open to the kitchen / dining along the house-wall line x 5200 (main leg, y 8792..10835) and along y 10835 (rear leg, x 4350..5200); the corner (5200, 10835) is open floor, the end pillars sit flush with the lining. Main leg = lounge chair + floor lamp, rear leg = lounge chair (optie_5)."
+  }
+ ],
+ "items": [
+  {
+   "id": "P_chair_s",
+   "type": "armchair_evani",
+   "label": "Evani lounge chair (nook)",
+   "x": 5610,
+   "y": 10023,
+   "rotation": 270,
+   "color": "#D8CBB6",
+   "note": "Owner 2026-12-08: Sklum 'Evani' (chrome tube sled frame, tapioca-beige chenille; library armchair_evani, 850 x 940 x 800) replaces the Bronx71 Luca in all options. Back 10 mm off the east lining (x 6080), facing west: x 5140..6080, y 9598..10448. Previous (Luca): Back 10 mm off the east lining (x 6090)."
+  },
+  {
+   "id": "P_floor_lamp",
+   "type": "floor_lamp",
+   "x": 5786,
+   "y": 8992,
+   "rotation": 270,
+   "note": "Against the east lining in the south (house-side) corner, beside the chair (Pascal pull 2026-12-08)."
+  },
+  {
+   "id": "P_chair_n_o5",
+   "type": "armchair_evani",
+   "label": "Evani lounge chair (rear leg)",
+   "x": 4790,
+   "y": 11032,
+   "rotation": 0,
+   "color": "#D8CBB6",
+   "note": "Owner sketch 2026-12-09: second chair (pink half-circle) in the shed's rear leg, back 10 mm off the garden-side lining (y 11512), facing the dining table."
+  }
+ ]
+}
