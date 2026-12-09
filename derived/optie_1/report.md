@@ -29,7 +29,7 @@
 
 ## Kitchen
 
-- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1400, hob-fridge 4058, fridge-sink 2658, sum 8116 mm `K_counter, K_tall_col`
+- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1400, hob-fridge 4074, fridge-sink 2683, sum 8156 mm `K_counter, K_tall_col`
 - **info**: kitchen programme complete: sink K_counter, hob K_counter, dishwasher K_counter, fridge K_tall_col, freezer K_tall_col, oven K_tall_col, oven_compact K_tall_col
 
 ## Sanitary
@@ -42,8 +42,8 @@
 
 - **info**: I_wc_fontein (hand_basin): 1192 mm to the soil stack (orthogonal run ~1668 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein, W_shaft`
 - **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 642 mm to the soil stack (orthogonal run ~812 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
-- **info**: K_counter (kitchen_counter_through_wall, sink): 8138 mm to the soil stack (orthogonal run ~10489 mm); 40 mm pipe at 1:100-1:50 fall needs 105-210 mm drop `K_counter, W_shaft`
-- **info**: K_counter (kitchen_counter_through_wall, dishwasher): 7918 mm to the soil stack (orthogonal run ~9789 mm); 50 mm pipe at 1:100-1:50 fall needs 98-196 mm drop `K_counter, W_shaft`
+- **info**: K_counter (kitchen_counter_through_wall, sink): 8403 mm to the soil stack (orthogonal run ~10772 mm); 40 mm pipe at 1:100-1:50 fall needs 108-215 mm drop `K_counter, W_shaft`
+- **info**: K_counter (kitchen_counter_through_wall, dishwasher): 8190 mm to the soil stack (orthogonal run ~10072 mm); 50 mm pipe at 1:100-1:50 fall needs 101-201 mm drop `K_counter, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
@@ -67,7 +67,7 @@
 - Room area: 90.0 m2 (dining 13.1, hall 5.2, kitchen 28.4, living 30.7, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
 - Counts: items 21, walls_removed 3, walls_added 5, openings_removed 3, openings_added 3, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3730 mm
-- Work triangle: sink-hob 1400 mm, hob-fridge 4058 mm, fridge-sink 2658 mm, sum 8116 mm
+- Work triangle: sink-hob 1400 mm, hob-fridge 4074 mm, fridge-sink 2683 mm, sum 8156 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
@@ -84,8 +84,8 @@ Soil stack (W_shaft centre) at (2836.5, 1080.0)
 |---|---|---|---:|---:|---:|---:|
 | I_wc_fontein | hand_basin |  | 1192 | 1668 | 40 | 17-33 |
 | I_wc_toilet_new | toilet_bowl_wall_hung |  | 642 | 812 | 110 | 8-16 |
-| K_counter | kitchen_counter_through_wall | sink | 8138 | 10489 | 40 | 105-210 |
-| K_counter | kitchen_counter_through_wall | dishwasher | 7918 | 9789 | 50 | 98-196 |
+| K_counter | kitchen_counter_through_wall | sink | 8403 | 10772 | 40 | 108-215 |
+| K_counter | kitchen_counter_through_wall | dishwasher | 8190 | 10072 | 50 | 101-201 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|
