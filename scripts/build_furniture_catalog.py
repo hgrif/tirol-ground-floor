@@ -46,7 +46,6 @@ SHORT = {
     "armchair_mani": "Mani",
     "dining_chair": "Cubu",
     "dining_table_organic": "Organic table",
-    "dining_table_oval_lacquer": "Oval table",
     "rug_shag_pink": "Shag rug",
 }  # line-up labels, in page order
 ORDER = list(SHORT)

@@ -391,13 +391,6 @@ _ITEMS_PICKS = [
             "faux fur on a stainless-steel tube sled frame. Listed W 88 x D 74 x H 76, seat height 42, seat depth "
             "60, seat width 80; arm rolls, rail height and frame inset estimated from the product photos "
             "(data/inspiratie/tirol-meubels/mani_jotex_*.jpg)."),
-    _i("dining_table_oval_lacquer", "Oval lacquered dining table (pale blue-grey)", "dining", 2200, 1000, 750,
-       clearance={"front": 750, "back": 750, "left": 600, "right": 600},
-       note="Owner 2026-12-10, inspiration piece (Pinterest photo data/inspiratie/table_oval_lacquer_pinterest.jpg); "
-            "no brand or shop, sizes estimated from the photo (750 table height and the chairs as scale; length / "
-            "depth +-200). Pale blue-grey high-gloss lacquer (#9BADAC): soft racetrack top (superellipse n 2.4) "
-            "~65 thick with a rounded edge, on one wide flattened-oval pedestal at one end and two round columns "
-            "(D ~200) at the other. Footprint drawn as the w x d rectangle."),
     _i("rug_shag_pink", "Pink shag rug", "living", 2500, 3500, 50, soft=True,
        note="Owner 2026-12-10, inspiration piece (Pinterest photo data/inspiratie/rug_shag_pink_pinterest.jpg); no "
             "shop product. Deep long-pile wool shag / rya rug in magenta-lilac (#B96A8A) (all pink / purple, no "

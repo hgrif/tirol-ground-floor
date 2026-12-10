@@ -1176,10 +1176,6 @@ OWN_GLBS = {
     "dining_chair": {"path": "assets/furniture/dining_chair_cubu.glb", "name": "Dining chair Cubu (Mondo Collection)"},
     "dining_table_organic": {"path": "assets/furniture/dining_table_organic.glb", "name": "Organic dining table"},
     "armchair_mani": {"path": "assets/furniture/armchair_mani.glb", "name": "Armchair Mani (Jotex)"},
-    "dining_table_oval_lacquer": {
-        "path": "assets/furniture/dining_table_oval_lacquer.glb",
-        "name": "Oval lacquered dining table",
-    },
     "rug_shag_pink": {"path": "assets/furniture/rug_shag_pink.glb", "name": "Pink shag rug"},
 }
 _GLB_MAGIC, _CHUNK_JSON = 0x46546C67, 0x4E4F534A  # b"glTF", b"JSON"
