@@ -5,7 +5,7 @@ Published (private to the owner, share it from claude.ai): <https://claude.ai/ar
 A calm, read-only 3D page for a builder or partner, **in Dutch** (owner 2026-12-09): tabs Huidig and Optie 1–5, orbit / pan / zoom, preset views
 (Bovenaanzicht, Vogelvlucht), load progress, light and dark theme, phone-friendly. Opens on Optie 1 **in the top-down view, framed on the house only** (owner 2026-12-09; `plans.json` carries each plan's wall bounds as `house`, so the garden/street backdrops stay out of frame); switching plans keeps the camera.
 Tab tooltips are Dutch translations of the variant titles (`TITLES_NL` in `scripts/build_share_view.py`); when a variant title changes the build warns and falls back to English, so update the translation. Routes on the URL hash
-(`#current`, `#optie-1`, `#optie-2`, `#optie-3`, `#optie-4`, `#optie-5`). optie_5 added 2026-12-09; optie_4 is paused as a design but shown again at the owner's request (2026-12-09).
+(`#current`, `#optie-1`, `#optie-2`, `#optie-3`, `#optie-4`, `#optie-5`). optie_5 added 2026-12-09; optie_4 shown again 2026-12-09 and active as a design again since 2026-12-10.
 
 - Page source: `src/tirol/share_view/index.html` (three.js 0.170.0 from jsdelivr via an importmap; no WebAssembly decoders; fetches
   only its own `plans.json` and `models/*.json`, so it fits the artifact host's CSP).

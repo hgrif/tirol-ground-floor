@@ -41,7 +41,7 @@ from tirol.pascal import (
 )
 from tirol.plan import ROOT, Plan, room_polygon, wall_solid
 
-VARIANTS = [n for n in list_variants() if n != "optie_4"]  # optie_4 is paused (not exported)
+VARIANTS = list_variants()
 
 
 def _plans():

@@ -19,7 +19,7 @@ def test_active_options_are_recipes(name):
     assert len(json.dumps(r.model_dump(exclude_unset=True))) < 12_000  # ~40 lines, history lives in docs/
 
 
-def test_paused_option_stays_monolithic():
+def test_optie_4_stays_monolithic():
     assert not load_recipe("optie_4").parts
 
 

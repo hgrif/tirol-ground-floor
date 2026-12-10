@@ -13,7 +13,7 @@ from tirol.design.library import is_person
 from tirol.pascal import build_scene
 from tirol.plan import Plan
 
-ACTIVE = [n for n in list_variants() if n != "optie_4"]  # optie_4 is paused
+ACTIVE = list_variants()
 
 # library key / fixture kind -> why it is (still) not in the Pascal scene (scale figures are allowed implicitly)
 EXPECTED_SKIPS = {

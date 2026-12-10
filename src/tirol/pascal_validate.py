@@ -89,7 +89,7 @@ def check_scenes() -> list[str] | None:
         return [f"{core}: @pascal-app/core {version}, scenes are pinned to {PASCAL_CORE_VERSION}"]
     plan = Plan.load()
     plans = [("current", plan, base_items(plan))]
-    for name in (n for n in list_variants() if n != "optie_4"):  # optie_4 is paused (not exported)
+    for name in list_variants():
         av = apply_variant(load_variant(name))
         plans.append((name, av.plan, av.items))
     with tempfile.TemporaryDirectory() as tmp:

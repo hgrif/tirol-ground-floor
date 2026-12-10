@@ -12,7 +12,7 @@ model/variants/<name>.json             a recipe: "parts": {slot: part}, optional
 docs/variant_history/<name>.md         the long descriptions and assumptions that used to live in the variant
 ```
 
-optie_1–3 are recipes; optie_4 (paused) is still one monolithic file — both formats load the same way.
+optie_1–3 are recipes; optie_4 is still one monolithic file — both formats load the same way.
 `load_variant()` composes a recipe into the flat variant every exporter (Blender, Pascal, CAD, checks) already reads.
 
 | Slot | Zone | What goes in it |

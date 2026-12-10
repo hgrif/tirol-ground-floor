@@ -79,7 +79,7 @@ The original brief:
   the `confidence` of the dimensions involved, e.g. "measure M23".
 
 ### 2b. Mix and match: variants built from parts (done 2026-12-07)
-Reference: [tools/ops.md](tools/ops.md). optie_1–3 are recipes (~40 lines each); optie_4 stays monolithic (paused).
+Reference: [tools/ops.md](tools/ops.md). optie_1–3 are recipes (~40 lines each); optie_4 is still monolithic (it was paused during the migration; active again since 2026-12-10).
 The composed geometry is semantically unchanged (only list order and free text moved; the check reports differ only
 in the order of names inside two summary lines). Tests: `tests/test_parts.py`.
 
