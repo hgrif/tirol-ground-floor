@@ -19,6 +19,7 @@ from pathlib import Path
 from shapely import affinity
 from shapely.geometry import Point as ShpPoint
 from shapely.geometry import Polygon, box
+from shapely.ops import unary_union
 
 from tirol.design.kitchen import expand as expand_kitchen
 from tirol.design.library import LibraryItem, get
@@ -149,10 +150,20 @@ def item_geometry(spec: ItemSpec, lib: LibraryItem) -> tuple[float, float, float
     if lib.shape == "organic":
         local["body"] = Polygon(organic_outline(w, d))
     leg = min(lib.l_leg, w, d) if lib.l_leg else None
-    if leg:  # L footprint: the inner (front-left) corner of the bounding box is free floor
+    u = bool(leg) and lib.shape == "u"
+    if u:  # U footprint: run at the back, a leg at each end; the front-centre box is free floor
+        local["body"] = local["body"].difference(box(-w / 2 + leg, -d / 2, w / 2 - leg, d / 2 - leg))
+    elif leg:  # L footprint: the inner (front-left) corner of the bounding box is free floor
         local["body"] = local["body"].difference(box(-w / 2, -d / 2, w / 2 - leg, d / 2 - leg))
     for side, c in lib.clearance.items():
         if c <= 0:
+            continue
+        if u and side == "front":  # along the three inner edges of the U
+            local[side] = unary_union([
+                box(-w / 2 + leg, d / 2 - leg - c, w / 2 - leg, d / 2 - leg),
+                box(-w / 2 + leg, -d / 2, -w / 2 + leg + c, d / 2 - leg),
+                box(w / 2 - leg - c, -d / 2, w / 2 - leg, d / 2 - leg),
+            ])  # fmt: skip
             continue
         if leg and side == "front":  # along both inner edges of the L
             local[side] = box(-w / 2, d / 2 - leg - c, w / 2 - leg, d / 2 - leg).union(

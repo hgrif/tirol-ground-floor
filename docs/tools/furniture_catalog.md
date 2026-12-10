@@ -25,4 +25,5 @@ uv run python scripts/build_furniture_catalog.py --force       # render even whe
 - **Adding a piece:** add its builder + `OWN_GLBS` entry (`docs/tools/pascal_editor.md#own-furniture-models`), build
   the GLB (`scripts/build_item_glbs.py <key>`), add it to `SHORT` in the script, rerun, republish.
 - **Republish:** `publish_files` with the artifact slug from `derived/_compare/furniture_catalog/ARTIFACT` (one line:
-  slug), `index.html` plus every file under `renders/` and `photos/`.
+  slug), `index.html` only. The page carries its images inline as data: URIs (~2.5 MB): the claude.ai viewer did not
+  load the artifact's own image files by relative path (2026-12-10). `renders/` and `photos/` stay on disk as sources.

@@ -31,7 +31,8 @@
   "model3d": {
     "kind": "procedural",
     "builder": "scripts/blender/furniture.py:build_plump",
-    "glb": "assets/furniture/armchair_plump.glb"
+    "glb": "assets/furniture/armchair_plump.glb",
+    "note": "Procedural (2026-12-10): seat block (front gathered top to bottom, tucked-in bottom, two rows of pads round a ruched centre strip) + wedge back cushion (full width at the floor, ~0.8 width from the seat up, leaning back, dipped top between pinched ears, ruched centre strip, plain rear with a seam). Ruching is geometry (no normal map); velvet_bronze #634425 with a light sheen rim (darker than the photo median so the studio render matches the photos)."
   },
   "photos": [
     {

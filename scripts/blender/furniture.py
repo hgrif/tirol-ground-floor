@@ -888,29 +888,159 @@ def mark_own_chairs(items: list[dict]) -> None:
 PLUMP_COLOUR = "#7A532E"  # Nous Living 'Plump', colour Bronze (pixel median, plump_fauteuil_bronze_wehkamp_eb01.jpg)
 
 
-def build_plump(f: StyledItemFrame, fab) -> None:
-    """Nous Living 'fauteuil Plump' (library armchair_plump): legless, armless lounge chair of soft full ruched
-    cushions, a beanbag look on a firm base (photos data/inspiratie/tirol-meubels/plump_fauteuil_bronze_wehkamp*.jpg).
+def _plump_axis(lo: float, hi: float, step: float, dense=None) -> np.ndarray:
+    """Sample positions on [lo, hi] (m) about `step` apart; `dense` = (centre, half_width, factor) refines one band
+    (the ruched centre strip) by `factor`."""
+    xs = np.linspace(lo, hi, 2001)
+    dens = np.ones_like(xs)
+    if dense:
+        c, hw, k = dense
+        dens = np.where(np.abs(xs - c) < hw, k, 1.0)
+    cum = np.concatenate([[0.0], np.cumsum((dens[1:] + dens[:-1]) / 2 * np.diff(xs))]) / step
+    n = max(2, int(np.rint(cum[-1])))
+    return np.interp(np.linspace(0.0, cum[-1], n + 1), cum, xs)
 
-    Listed W 90 x D 90 x H 80, seat 38, seat depth 55. A deep seat of two stacked rolls (the gathered crease along
-    its front), and a back of three stacked horizontal rolls rising behind it, each set back a little more (the
-    ruched, Togo-like back). Every piece stays inside the item box."""
-    w, d, h = f.w, f.d, f.h
-    seat_h, seat_d = min(0.38, h * 0.5), min(0.55, d * 0.62)
-    y_front, y_rear = -d / 2, d / 2
-    y_back = y_front + seat_d  # front of the back rest at seat height
-    # seat: a firm lower roll and a plumper upper one, both full width with rounded bulging sides
-    f.pillow(-w / 2 + 0.01, w / 2 - 0.01, y_front + 0.02, y_rear - 0.04, 0.0, seat_h * 0.55, fab, 0.09,
-             (0.02, 0.02, 0.0, 0.03, 0.01, 0.0), n=12)  # fmt: skip
-    f.pillow(-w / 2, w / 2, y_front, y_back + 0.08, seat_h * 0.45, seat_h, fab, 0.10,
-             (0.03, 0.03, 0.0, 0.04, 0.03, 0.0), n=12)  # fmt: skip
-    # back: three stacked rolls from the seat to the top, stepping back; rear faces at the item's rear
-    zs = [seat_h * 0.55, seat_h + (h - seat_h) * 0.30, seat_h + (h - seat_h) * 0.62, h]
-    for k in range(3):
-        y0 = y_back - 0.04 + 0.05 * k
-        ob = f.pillow(-w / 2 + 0.01 + 0.01 * k, w / 2 - 0.01 - 0.01 * k, y0, y_rear, zs[k] - (0.03 if k else 0.0),
-                      zs[k + 1], fab, 0.08, (0.015, 0.015, 0.0, 0.04 + 0.01 * k, 0.02, 0.0), n=12)  # fmt: skip
-        _lean_front(ob, 0.06)
+
+def _plump_box(xs, ys, zs, r: float):
+    """Rounded box (edge radius r) sampled on the axis grids xs/ys/zs (box = their ranges): returns surface points
+    (N, 3), their outward normals (N, 3), quad faces (welded, outward winding) and the unrounded box points."""
+    axes, key, pts, faces = (xs, ys, zs), {}, [], []
+
+    def vid(p) -> int:
+        k = (round(p[0], 7), round(p[1], 7), round(p[2], 7))
+        if k not in key:
+            key[k] = len(pts)
+            pts.append(k)
+        return key[k]
+
+    for a in range(3):
+        b, c = (a + 1) % 3, (a + 2) % 3
+        for side in (-1, 0):
+            ids = []
+            for u in axes[b]:
+                row = []
+                for v in axes[c]:
+                    p = [0.0, 0.0, 0.0]
+                    p[a], p[b], p[c] = axes[a][side], u, v
+                    row.append(vid(p))
+                ids.append(row)
+            for i in range(len(axes[b]) - 1):
+                for j in range(len(axes[c]) - 1):
+                    q = (ids[i][j], ids[i + 1][j], ids[i + 1][j + 1], ids[i][j + 1])
+                    faces.append(q if side == -1 else q[::-1])
+    p = np.array(pts)
+    lo, hi = p.min(axis=0), p.max(axis=0)
+    inner = np.clip(p, lo + r, hi - r)
+    dv = p - inner
+    n = dv / np.maximum(np.linalg.norm(dv, axis=1, keepdims=True), 1e-9)
+    return inner + r * n, n, faces, p
+
+
+def _plump_fold(s, lam: float, seed: float):
+    """Gathered fabric across coordinate s: broad soft ridges with narrow creases, slightly irregular; in [-1, 0]."""
+    ph = np.pi * s / lam + 0.55 * np.sin(s * 11.3 + seed) + 0.3 * np.sin(s * 29.7 + 2.0 * seed)
+    return np.abs(np.sin(ph)) ** 0.6 - 1.0
+
+
+def _plump_bump(s, a: float, b: float):
+    """0 outside [a, b], a sine pad hump inside (1 at the middle)."""
+    t = np.clip((s - a) / (b - a), 0.0, 1.0)
+    return np.sin(np.pi * t)
+
+
+def _plump_pads(x, sw: float, hw: float):
+    """Across the width: two full pads |x| in [sw, hw] and a lower gathered centre strip |x| < sw, creased between."""
+    side = _plump_bump(np.abs(x), sw, hw)
+    strip = 0.55 * np.clip(np.cos(np.pi * x / (2 * sw)), 0.0, 1.0) ** 0.7
+    return np.where(np.abs(x) < sw, strip, side)
+
+
+def _plump_seat():
+    """Seat base: one full-width, full-depth ruched block (front face gathered top to bottom, two rows of pads on top
+    with a gathered centre strip), tucked under at the floor; runs on under the back."""
+    hw, yf, yb, top = 0.45, -0.45, 0.27, 0.35
+    q, n, faces, _ = _plump_box(_plump_axis(-hw, hw, 0.009), _plump_axis(yf, yb, 0.014), _plump_axis(0.0, top, 0.012),
+                             0.11)  # fmt: skip
+    x, y, z = q[:, 0], q[:, 1], q[:, 2]
+    wf, wx, wt = np.clip(-n[:, 1], 0, 1) ** 2, n[:, 0] ** 2, np.clip(n[:, 2], 0, 1) ** 2
+    # front: bulge + vertical gathers, strongest at the top and bottom seams
+    zc = np.clip(z / top, 0, 1)
+    disp = wf * (0.035 * (1 - (x / hw) ** 2).clip(0) ** 0.7 * np.sin(np.pi * zc) ** 0.6
+                 + 0.022 * (0.55 + 0.45 * np.abs(2 * zc - 1) ** 2) * np.clip(0.5 + 0.5 * np.sin(x * 37 + 1.5 * np.sin(x * 11)) + 0.4 * np.cos(z * 14 + x * 29), 0.15, 1.0)
+                 * _plump_fold(x + 0.012 * np.sin(z * 17 + x * 6), 0.05, 0.3))  # fmt: skip
+    # sides: soft bulge + finer gathers along the depth
+    disp += wx * (0.025 * _plump_bump(y, yf, yb) ** 0.6 * np.sin(np.pi * zc) ** 0.6 + 0.009 * _plump_fold(y, 0.06, 1.7))
+    # top: front and rear row of pads (crease at y = -0.17) either side of a gathered centre strip
+    yc, ye = -0.17, 0.12
+    rows = np.maximum(_plump_bump(y, yf, yc), _plump_bump(y, yc, ye)) ** 0.6
+    pads = _plump_pads(x, 0.13, hw) ** 0.6
+    disp += wt * (0.055 * rows * pads + 0.012 * rows * (np.abs(x) < 0.13) * _plump_fold(x, 0.03, 2.9))
+    # the seat top sinks a little towards the back
+    q[:, 2] *= 1 - 0.10 * np.clip((y - yf) / (ye - yf), 0, 1)
+    out = q + disp[:, None] * n
+    # front face rolls forward over a tucked-in bottom
+    out[:, 1] -= 0.035 * zc**1.5 * np.clip((0.0 - y) / 0.45, 0, 1)
+    return out, faces
+
+
+def _plump_back():
+    """Back: one wedge cushion from the floor, full width at the bottom, narrower and leaning back towards the top,
+    the top edge dipped between two pinched 'ears'; front = two rows of pads round a ruched centre strip, rear =
+    plain panel with a horizontal seam."""
+    hw, top, th = 0.45, 0.80, 0.20
+    q, n, faces, p = _plump_box(_plump_axis(-hw, hw, 0.013, dense=(0.0, 0.16, 2.6)), _plump_axis(-th, th, 0.016),
+                             _plump_axis(0.0, top, 0.012), 0.10)  # fmt: skip
+    # pinched top corners ('ears'): sharpen the rounding in x/z there and flatten the corner in depth
+    k = 0.9 * np.clip((np.abs(q[:, 0]) - 0.30) / 0.15, 0, 1) ** 2 * np.clip((q[:, 2] - 0.60) / 0.20, 0, 1) ** 2
+    q[:, 0] += k * (p[:, 0] - q[:, 0])
+    q[:, 2] += k * (p[:, 2] - q[:, 2])
+    q[:, 1] *= 1 - 0.45 * k
+    x, y, z = q[:, 0].copy(), q[:, 1].copy(), q[:, 2].copy()
+    wf, wr = np.clip(-n[:, 1], 0, 1) ** 2, np.clip(n[:, 1], 0, 1) ** 2
+    wx, wt = n[:, 0] ** 2, np.clip(n[:, 2], 0, 1) ** 2
+    seat, zc = 0.34, 0.60
+    rows = np.maximum(_plump_bump(z, seat, zc), _plump_bump(z, zc, top + 0.02)) ** 0.6
+    disp = wf * (0.055 * rows * _plump_pads(x, 0.14, hw) ** 0.6
+                 + 0.017 * rows ** 0.5 * (np.abs(x) < 0.14) * _plump_fold(x + 0.008 * np.sin(z * 21), 0.032, 4.1))  # fmt: skip
+    disp += wr * (0.03 * (1 - (x / hw) ** 2).clip(0) ** 0.7 * np.sin(np.pi * np.clip(z / top, 0, 1)) ** 0.6
+                  - 0.014 * np.exp(-(((z - 0.40) / 0.022) ** 2)))  # fmt: skip
+    disp += wx * 0.03 * np.sin(np.pi * np.clip(z / top, 0, 1)) ** 0.7 * _plump_bump(y, -th, th) ** 0.6
+    disp += wt * 0.012 * _plump_bump(y, -th, th)
+    out = q + disp[:, None] * n
+    # deform: narrower towards the top, dipped top edge with pinched corner ears, front leaning back
+    t = np.clip(z / top, 0, 1)
+    # full width at the floor (merging into the seat block), ~0.82 of it from the seat up, ~0.76 at the top
+    out[:, 0] *= 1 - 0.18 * np.clip((z - 0.10) / 0.28, 0, 1) ** 2 - 0.07 * t**1.5
+    out[:, 2] += (-0.06 * (1 - (x / hw) ** 2).clip(0) ** 1.5 + 0.02 * (np.abs(x) / hw) ** 6) * t**4
+    v = (out[:, 1] + th) / (2 * th)
+    y_front, y_rear = 0.08 + (z - 0.34) * 0.38, 0.45 - 0.01 * t
+    out[:, 1] = y_front + v * (y_rear - y_front)
+    return out, faces
+
+
+def build_plump(f: StyledItemFrame, fab) -> None:
+    """Nous Living 'fauteuil Plump' (library armchair_plump): legless, armless lounge chair of soft ruched velvet
+    (photos data/inspiratie/tirol-meubels/plump_fauteuil_bronze_wehkamp*.jpg).
+
+    Listed W 90 x D 90 x H 80, seat 38, seat depth 55. Two meshes, as the product: a full-width seat block tucked
+    under at the floor (front face gathered top to bottom, two rows of pads either side of a ruched centre strip),
+    and a wedge-shaped back cushion from the floor up (full width at the bottom, narrower and leaning back at the
+    top, dipped top edge between pinched ears, same pads + ruched strip, a plain rear panel with one seam). The
+    vertices are mapped affinely into the item box, so the chair fills it exactly, bottom on z = 0."""
+    parts = [_plump_seat(), _plump_back()]
+    allv = np.concatenate([v for v, _ in parts])
+    lo, hi = allv.min(axis=0), allv.max(axis=0)
+    tgt_lo, tgt_hi = np.array([-f.w / 2, -f.d / 2, 0.0]), np.array([f.w / 2, f.d / 2, f.h])
+    for verts, faces in parts:
+        v = tgt_lo + (verts - lo) / (hi - lo) * (tgt_hi - tgt_lo)
+        f.n += 1
+        name = f"{f.it['id']}_{f.n:02d}"
+        me = bpy.data.meshes.new(name)
+        me.from_pydata(v.tolist(), [], faces)
+        me.update()
+        me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+        ob = f._place(name, me, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, fab)
+        ob.scale = (1.0, 1.0, 1.0)
 
 
 def _organic_table_top(f: StyledItemFrame, z0: float, z1: float, mat) -> None:

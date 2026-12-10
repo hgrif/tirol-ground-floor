@@ -41,7 +41,8 @@ class LibraryItem:
     counter: bool = False  # part of a counter run (worktop)
     soft: bool = False  # may stand inside another item's clearance zone (rug, coffee table, chairs, stool)
     l_leg: float | None = None  # L-shaped footprint: depth of both legs (main run at the back, return at local +x)
-    shape: str | None = None  # footprint outline inside the w x d box: None = rectangle, "organic" = pebble
+    shape: str | None = None  # footprint outline inside the w x d box: None = rectangle, "organic" = pebble,
+    # "u" = U (with l_leg: run at the back + a leg at each end, the front-centre box is free floor)
     note: str = ""
 
 
@@ -333,6 +334,21 @@ _ITEMS_PICKS = [
             "(no back rest, open free end) and the return (d 3200, back at local +x) is the backed run with one "
             "arm at its free end. Seen from the front of the backed run the chaise is on the LEFT ('links'). "
             "Not resizable (catalogue product)."),
+    _i("sofa_fat_joe_right", "Corner sofa Fat Joe, chaise right (tufted velvet)", "living", 3200, 1700, 670,
+       clearance={"front": 450}, l_leg=1000,
+       note="Owner 2026-12-10: alternative to sofa_fat_joe with the chaise on the other side (mirrored; Loods 5 "
+            "'links' is the pick, a 'rechts' version is not checked). Same size and tufted velvet: 320 x 170 x 67, "
+            "l_leg 1000 estimated. Unlike sofa_fat_joe it is in the plain sofa_l frame (no w/d swap): main run "
+            "(w 3200, back at local +y) = the backed run, arm at its -x end; return at local +x (d 1700) = the "
+            "backless chaise, on the RIGHT seen from the front. Not resizable. Own model only (GLB, catalog); the "
+            "variant Blender builds still draw it as a plain L sofa."),
+    _i("sofa_fat_joe_u", "U-sofa Fat Joe, chaise on both ends (tufted velvet)", "living", 3200, 1700, 670,
+       clearance={"front": 450}, l_leg=1000, shape="u",
+       note="Owner 2026-12-10: alternative to sofa_fat_joe with a second chaise instead of the arm: the 3200 backed "
+            "run (back at local +y) with a backless 1000 x 1700 chaise at each end, open towards the front (-y). "
+            "Same tufted velvet; our own design from the Fat Joe parts, not a Loods 5 product. Footprint: U "
+            "(shape 'u', both chaises l_leg deep), inner seating well 1200 x 700. Not resizable. Own model only "
+            "(GLB, catalog); the variant Blender builds still draw it as a plain L sofa."),
     _i("armchair_luca", "Armless lounge chair Luca (chenille, peach)", "living", 920, 1070, 740,
        clearance={"front": 450},
        note="Owner pick 2026-12-06: Bronx71 'Fauteuil Luca chenille peach' (livin24.com), photo "
@@ -356,6 +372,24 @@ _ITEMS_PICKS = [
        note="Owner 2026-12-06: organic (pebble / free-form) top seating 8 = 3 per long side + 1 at each end. "
             "Footprint = the pebble outline inside the w x d box (tirol.design.shapes.organic_outline); chair "
             "zones as the rectangular tables. Typical free-form 8-seaters are 240-260 x 105-120."),
+    # owner 2026-12-10 additions: sizes are placeholders until the product files are filled in (see notes)
+    _i("armchair_mani", "Armchair Mani (Jotex)", "living", 880, 740, 760, clearance={"front": 450},
+       note="Owner pick 2026-12-10: Jotex 'MANI leunstoel' (art. 2195625-01, EUR 799), natuurlijk wit polyester "
+            "faux fur on a stainless-steel tube sled frame. Listed W 88 x D 74 x H 76, seat height 42, seat depth "
+            "60, seat width 80; arm rolls, rail height and frame inset estimated from the product photos "
+            "(data/inspiratie/tirol-meubels/mani_jotex_*.jpg)."),
+    _i("dining_table_oval_lacquer", "Oval lacquered dining table (pale blue-grey)", "dining", 2200, 1000, 750,
+       clearance={"front": 750, "back": 750, "left": 600, "right": 600},
+       note="Owner 2026-12-10, inspiration piece (Pinterest photo data/inspiratie/table_oval_lacquer_pinterest.jpg); "
+            "no brand or shop, sizes estimated from the photo (750 table height and the chairs as scale; length / "
+            "depth +-200). Pale blue-grey high-gloss lacquer (#9BADAC): soft racetrack top (superellipse n 2.4) "
+            "~65 thick with a rounded edge, on one wide flattened-oval pedestal at one end and two round columns "
+            "(D ~200) at the other. Footprint drawn as the w x d rectangle."),
+    _i("rug_shag_pink", "Pink shag rug", "living", 2500, 3500, 50, soft=True,
+       note="Owner 2026-12-10, inspiration piece (Pinterest photo data/inspiratie/rug_shag_pink_pinterest.jpg); no "
+            "shop product. Deep long-pile wool shag / rya rug in magenta-lilac (#B96A8A) (all pink / purple, no "
+            "orange; owner 2026-12-10). Size estimated (2000 x 3000 also plausible); pile 50. Soft: "
+            "may lie under the sofa, coffee table and chairs. Not resizable (the GLB builder has fixed W, D, H)."),
 ]
 # fmt: on
 _ITEMS.extend(_ITEMS_PICKS)

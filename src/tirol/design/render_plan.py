@@ -291,9 +291,9 @@ def _draw_items(ax, items: list[PlacedItem], mmpt: float) -> None:
         fx, fy = it.front_direction()
         px, py = -fy, fx
         mx, my = it.spec.x + fx * it.d / 2, it.spec.y + fy * it.d / 2
-        if it.lib.l_leg:  # L: tick on the inner edge of the main run
+        if it.lib.l_leg:  # L / U: tick on the inner edge of the main run
             leg = min(it.lib.l_leg, it.w, it.d)
-            mx, my = it.local_to_world(-leg / 2, it.d / 2 - leg)
+            mx, my = it.local_to_world(0 if it.lib.shape == "u" else -leg / 2, it.d / 2 - leg)
         s = min(140.0, 0.2 * it.w, 0.4 * it.d)
         tri = [(mx + px * s, my + py * s), (mx - px * s, my - py * s), (mx + fx * s * 1.1, my + fy * s * 1.1)]
         ax.add_patch(MplPolygon(tri, closed=True, fc="#1f2937", ec="none", zorder=9))
