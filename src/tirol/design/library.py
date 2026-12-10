@@ -403,6 +403,26 @@ _ITEMS_PICKS = [
 _ITEMS.extend(_ITEMS_PICKS)
 LIBRARY.update({it.key: it for it in _ITEMS_PICKS})
 
+# --- appended: owner photo pick 2026-12-10, dusty-rose velvet L sofa (optie_4) ------------------------------------
+# fmt: off
+_ITEMS_ROSE_SOFA = [
+    _i("sofa_l_rose_velvet", "L sofa, dusty-rose velvet, low rail backs (owner photo)", "living", 3000, 3150, 880,
+       clearance={"front": 450}, resizable=True, min_w=2400, max_w=3800, l_leg=1050,
+       note="Owner pick 2026-12-10 from the inspiration photo data/inspiratie/tirol-woonkamer/27_504121752061968349.jpg "
+            "(no brand or shop visible). Modular low lounge sofa in crushed dusty-rose velvet (#AB746B): deep square "
+            "seat modules (thick cushion on a velvet-wrapped base, tiny dark feet), low separate rail blocks as back "
+            "and arm (~250 above the seat), big loose back pillows leaning on the rails, an oak tray insert between "
+            "the corner and the return's seats, and a backless ottoman end on the main run. The photo arranges the "
+            "modules as a U; this is its L (main run = near leg in the photo, return = the long run on the right). "
+            "Same frame as sofa_l: main run (w) with its back at local +y, return (d) with its back at local +x, "
+            "open end of the main run at -x, end rail (arm) at the return's -y end. Sizes estimated from the "
+            "photo's module proportions (seat module ~ as wide as deep, rail ~1/4 of the leg depth) on a typical "
+            "1050 lounge seat depth; w x d chosen to fill optie_4's L spot."),
+]
+# fmt: on
+_ITEMS.extend(_ITEMS_ROSE_SOFA)
+LIBRARY.update({it.key: it for it in _ITEMS_ROSE_SOFA})
+
 # --- appended: owner feedback (option I, 2026-12-08): kids' play corner -----------------------------------------
 # fmt: off
 _ITEMS_KIDS = [

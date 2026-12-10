@@ -2836,50 +2836,6 @@
    "feature_offsets": []
   },
   {
-   "id": "L_sofa",
-   "type": "sofa_l",
-   "name": "L-shaped corner sofa (one piece)",
-   "category": "living",
-   "polygon": [
-    [
-     930.0,
-     9630.0
-    ],
-    [
-     3930.0,
-     9630.0
-    ],
-    [
-     3930.0,
-     6480.0
-    ],
-    [
-     2980.0,
-     6480.0
-    ],
-    [
-     2980.0,
-     8680.0
-    ],
-    [
-     930.0,
-     8680.0
-    ]
-   ],
-   "center": [
-    2430.0,
-    8055.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 3000.0,
-   "d": 3150.0,
-   "z0": 0,
-   "h": 800,
-   "features": {},
-   "feature_offsets": [],
-   "l_leg": 950
-  },
-  {
    "id": "L_rug",
    "type": "rug",
    "name": "Rug",
@@ -3420,6 +3376,50 @@
     ],
     "back": []
    }
+  },
+  {
+   "id": "L_sofa",
+   "type": "sofa_l_rose_velvet",
+   "name": "L sofa, dusty-rose velvet (owner photo)",
+   "category": "living",
+   "polygon": [
+    [
+     930.0,
+     9730.0
+    ],
+    [
+     3930.0,
+     9730.0
+    ],
+    [
+     3930.0,
+     6580.0
+    ],
+    [
+     2880.0,
+     6580.0
+    ],
+    [
+     2880.0,
+     8680.0
+    ],
+    [
+     930.0,
+     8680.0
+    ]
+   ],
+   "center": [
+    2430.0,
+    8155.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 3000.0,
+   "d": 3150.0,
+   "z0": 0,
+   "h": 880,
+   "features": {},
+   "feature_offsets": [],
+   "l_leg": 1050
   }
  ],
  "variant": {

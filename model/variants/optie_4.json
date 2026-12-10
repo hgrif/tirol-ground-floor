@@ -294,17 +294,6 @@
    "note": "Round table for ~6 in the rear-left corner of the extension [owner]; library D140 (added for option IV)."
   },
   {
-   "id": "L_sofa",
-   "type": "sofa_l",
-   "x": 2430,
-   "y": 8055,
-   "rotation": 0,
-   "w": 3000,
-   "d": 3150,
-   "encloses": ["W_rear_orig"],
-   "note": "Owner sketch pad 2026-12-10 ('Couch': 'Should be a big L couch like this'): big L sofa (library sofa_l 3000 x 3150, legs 950) wrapping the merged rear-wall opening O_rear_merged (x 220-4830). Main run in the extension strip R_living_ext, front on the garden face of the 1985 rear wall (x 930-3930, y 8680-9630), back 1205 off the garden wall X_rear_dining so the garden doors O_dining_doors and the shed stay reachable behind it. Return leg with its back at x 3930 runs through the opening into the house (x 2980-3930, y 6480-9630): the sketch drew its back at x ~4300, but that would leave only ~530 between the sofa and the stub x 4830-5200; at x 3930 a 900 route runs from the house through the opening to the shed cabinets. Seats face the open corner and the TV on the end wall. encloses W_rear_orig: the leg crosses the wall line only inside the floor-level opening (as the islands in other parts). Supersedes the 2026-12-04 1630 x 1930 L that stopped at the wall. OPEN: the sofa only works if house and extension floors are level across the opening; the milled-in UFH keeps today's levels, so the floor-level difference must be measured on site first."
-  },
-  {
    "id": "L_rug",
    "type": "rug",
    "x": 1930,
@@ -428,6 +417,18 @@
    "h": 2000,
    "features": [],
    "note": "Owner sketch pad 2026-12-04 (Sketch 3): the L's second leg along the shed's rear wall, wall to wall (x 4200-6240, measured 2026-12-04), as in optie_1; reachable because X_dining_kast is removed. Blind corner with P_cab_outer. Owner 2026-12-09: moved inside onto the 150 shed lining W_shed_insul (back y 11512, x 4350-6090); 2040 -> 1740."
+  },
+  {
+   "id": "L_sofa",
+   "type": "sofa_l_rose_velvet",
+   "x": 2430,
+   "y": 8155,
+   "rotation": 0,
+   "w": 3000,
+   "d": 3150,
+   "label": "L sofa, dusty-rose velvet (owner photo)",
+   "encloses": ["W_rear_orig"],
+   "note": "Owner 2026-12-10: the L sofa from the inspiration photo data/inspiratie/tirol-woonkamer/27_504121752061968349.jpg (library sofa_l_rose_velvet: dusty-rose velvet #AB746B, low rail backs, loose back pillows, oak tray insert, backless ottoman end; legs 1050 deep) replaces the generic sofa_l 3000 x 3150 (legs 950) in the same L spot. Moved 100 towards the garden (y 8055 -> 8155) so the deeper main run still starts at the garden face of the 1985 rear wall: main run x 930-3930, y 8680-9730, back 1105 off the garden wall X_rear_dining (garden doors O_dining_doors and the shed stay reachable behind it); return leg with its back at x 3930 runs through the merged opening into the house (x 2880-3930, y 6580-9730), open ottoman end at x 930, end rail at y 6580. Previous (2026-12-10, owner sketch pad 'Couch'): big L sofa_l 3000 x 3150 at (2430, 8055) wrapping the merged rear-wall opening O_rear_merged; the sketch drew the return's back at x ~4300, kept at x 3930 for a 900 route from the house through the opening to the shed cabinets. encloses W_rear_orig: the return crosses the wall line only inside the floor-level opening. OPEN: the sofa only works if house and extension floors are level across the opening (measure the floor-level difference on site)."
   }
  ],
  "camera": {"location": [2200, 5400, 1600], "target": [-1800, 9800, 1000], "lens": 18},

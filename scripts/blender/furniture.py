@@ -8,6 +8,7 @@ Runs inside Blender's bundled Python (bpy + mathutils + stdlib only).
 from __future__ import annotations
 
 import importlib.util
+import itertools
 import math
 from pathlib import Path
 
@@ -701,6 +702,83 @@ def build_fat_joe_chaises(f, fab, plinth_mat, left: bool, right: bool) -> None:
         puff = (0.03, 0.01, 0.012, 0.012, 0.022, 0.0) if side < 0 else (0.01, 0.03, 0.012, 0.012, 0.022, 0.0)
         for cy0, cy1 in [*run_rows, (ys, y1)]:
             tuft(ax0, ax1, cy0, cy1, plinth, arm_h, 0.10, puff, 0.025)
+
+
+ROSE_VELVET_COLOUR = "#AB746B"  # dusty-rose velvet: pixel median of the sofa in the owner's photo (see build_rose_l)
+ROSE_GOLD_COLOUR = "#B89B6E"  # woven gold scatter cushions in the same photo (median of both cushions)
+
+
+def build_rose_l(f: StyledItemFrame, fab, feet_mat, oak, gold=None) -> None:
+    """Dusty-rose velvet L sofa from the owner's photo data/inspiratie/tirol-woonkamer/27_504121752061968349.jpg
+    (library sofa_l_rose_velvet), in the sofa_l frame: main run along local x (back at +y), return leg at local +x
+    (back on the +x side), both `l_leg` deep. Shared by the neutral, styled and GLB builds.
+
+    As in the photo: modules on a velvet-wrapped base raised on tiny dark feet; thick square seat cushions; low
+    separate rail blocks (~0.22 above the seat) as the backs, split per module; a backless ottoman at the main run's
+    free (-x) end, full leg depth; an end rail across the return's free (-y) end; an oak tray board between the
+    corner seat and the return's seats; big loose back pillows leaning on the rails (corner + return end); `gold`
+    = optional material for two woven scatter cushions. Every piece stays inside the item's L and height."""
+    w, d, h = f.w, f.d, f.h
+    leg = min(f.it.get("l_leg", 1050) / 1000, w, d)
+    x0, x1, y0, y1 = -w / 2, w / 2, -d / 2, d / 2
+    feet, base_t, seat_t = 0.03, 0.15, 0.44  # top of the feet / of the velvet base / of the seat cushions
+    rail_t = min(0.64, h - 0.20)  # rail top (pillows rise ~0.2 above it)
+    rt, tray, gap = 0.24, 0.24, 0.008  # rail thickness, oak tray width, seam gap between modules
+    xc, yc = x1 - leg, y1 - leg  # inner edges of the return / of the main run
+    xr, yr = x1 - rt, y1 - rt  # front faces of the return's / main run's rails
+    ott = min(1.0, max(0.6, (xc - x0) * 0.5))  # backless ottoman width at the main run's free end
+    seat_puff = (0.008, 0.008, 0.008, 0.012, 0.022, 0.0)
+
+    # tiny dark feet, set in from the corners of each leg
+    ins = 0.07
+    for fx, fy in ((x0 + ins, y1 - ins), (x0 + ins, yc + ins), (x1 - ins, y1 - ins), (x1 - ins, y0 + ins),
+                   (xc + ins, y0 + ins), (xc + ins, yc + ins), (xc - ins, yc + ins)):  # fmt: skip
+        f.cyl(fx, fy, 0.0, 0.05, 0.05, feet, feet_mat, segments=12)
+    # velvet base (slightly recessed under the cushions): main run incl. the corner, return without the corner
+    bi = 0.015
+    f.pillow(x0 + bi, x1 - bi, yc + bi, y1 - bi, feet, base_t, fab, 0.03, (0.004,) * 4 + (0.0, 0.0))
+    f.pillow(xc + bi, x1 - bi, y0 + bi, yc + 0.02, feet, base_t, fab, 0.03, (0.004,) * 4 + (0.0, 0.0))
+
+    # main run: ottoman (full depth, no back), backed seat, corner seat
+    f.pillow(x0, x0 + ott - gap, yc, y1, base_t, seat_t, fab, 0.06, (0.01, 0.012, 0.01, 0.014, 0.025, 0.0))
+    f.pillow(x0 + ott, xc - gap, yc, yr - gap, base_t, seat_t, fab, 0.06, seat_puff)
+    f.pillow(xc, xr - gap, yc, yr - gap, base_t, seat_t, fab, 0.06, seat_puff)
+    # return: oak tray board next to the corner, then the seats up to the end rail
+    f.box((xc + xr) / 2, yc - tray / 2, base_t - 0.005, xr - xc - 0.03, tray - 0.03, 0.03, oak, bevel=0.004)
+    s0, s1 = y0 + rt, yc - tray
+    n = max(1, round((s1 - s0) / 0.85))
+    for k in range(n):
+        a, b = s0 + (s1 - s0) * k / n, s0 + (s1 - s0) * (k + 1) / n
+        f.pillow(xc, xr - gap, a + gap / 2, b - gap / 2, base_t, seat_t, fab, 0.06, seat_puff)
+
+    # rail blocks: main back (backed seat + corner), return back (per module), end rail across the return's end
+    rail_puff = (0.008, 0.008, 0.008, 0.008, 0.012, 0.0)
+    f.pillow(x0 + ott, xc - gap / 2, yr, y1, base_t, rail_t, fab, 0.07, rail_puff)
+    f.pillow(xc + gap / 2, x1, yr, y1, base_t, rail_t, fab, 0.07, rail_puff)
+    cuts = [y0, *[s0 + (s1 - s0) * k / n for k in range(1, n)], yr - gap]
+    for a, b in itertools.pairwise(cuts):
+        f.pillow(xr, x1, a + gap / 2, b - gap / 2, base_t, rail_t, fab, 0.07, rail_puff)
+    f.pillow(xc, xr - gap, y0, y0 + rt, base_t, rail_t, fab, 0.07, rail_puff)
+
+    # loose back pillows leaning on the return's rail: on the corner seat and on the end seat (photo: big, puffy,
+    # rising well above the rails)
+    def lean_pillow(ya: float, yb: float) -> None:
+        ob = f.pillow(xr - 0.25, xr - 0.03, ya, yb, seat_t - 0.03, h - 0.005, fab, 0.10,
+                      (0.03, 0.04, 0.012, 0.012, 0.02, 0.0), n=12)  # fmt: skip
+        ob.rotation_euler = (ob.rotation_euler[0], 0.20, ob.rotation_euler[2])  # top leans onto the rail (+x)
+
+    lean_pillow(yc + 0.07, yr - 0.05)
+    lean_pillow(y0 + rt + 0.05, y0 + rt + 0.05 + min(0.74, (s1 - s0) / n - 0.08))
+    if gold is None:
+        return
+
+    def cushion(cx: float, cy: float, tilt_x: float, yaw: float) -> None:  # square woven scatter cushion
+        ob = f.pillow(cx - 0.22, cx + 0.22, cy - 0.07, cy + 0.07, seat_t - 0.03, seat_t + 0.40, gold, 0.06,
+                      (0.01, 0.01, 0.03, 0.03, 0.0, 0.0), n=8)  # fmt: skip
+        ob.rotation_euler = (tilt_x, 0.0, ob.rotation_euler[2] + yaw)
+
+    cushion((x0 + ott + xc) / 2 + 0.12, yr - 0.13, -0.30, 0.12)  # on the main run's backed seat, against its rail
+    cushion(xr - 0.47, y0 + rt + 0.13, 0.30, -0.35)  # return end, in the corner of the end rail
 
 
 LUCA_COLOUR = "#E6B08C"  # peach chenille (the variants' finish colour; photo data/inspiratie/fauteuil-shed.webp)
@@ -1776,6 +1854,10 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
     elif t in ("sofa_fat_joe_right", "sofa_fat_joe_u"):
         fab = mats[tag] if tag and tag in mats else velvet_material(it.get("color"))
         build_fat_joe_chaises(f, fab, mats["metal_hardware"], left=t == "sofa_fat_joe_u", right=True)
+
+    elif t == "sofa_l_rose_velvet":  # owner photo pick: dusty-rose velvet L with low rails (build_rose_l)
+        fab = mats[tag] if tag and tag in mats else velvet_material(it.get("color") or ROSE_VELVET_COLOUR)
+        build_rose_l(f, fab, mats["metal_hardware"], mats["dining_wood"], gold=chenille_material(ROSE_GOLD_COLOUR))
 
     elif t == "armchair_luca":
         fab = mats[tag] if tag and tag in mats else chenille_material(it.get("color"))
