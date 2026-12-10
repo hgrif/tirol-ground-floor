@@ -10,12 +10,12 @@
    "type": "dining_table_8",
    "x": 2465,
    "y": 8655,
-   "rotation": 0,
+   "rotation": 90,
    "w": 2400,
    "encloses": [
     "W_rear_orig"
    ],
-   "note": "Owner sketch 2026-12-09: '1x2,40' table just behind the 1985 rear wall line, centred on the merged opening x 220-4830; chairs included (3 per side + 1 per end). Owner 2026-12-09 (sketch pad 'Dining tabel'): moved ~550 towards the living room so it straddles the old rear-wall line, and 1.25 m deep.",
+   "note": "Owner sketch 2026-12-09: '1x2,40' table just behind the 1985 rear wall line, centred on the merged opening x 220-4830; chairs included (3 per side + 1 per end). Owner 2026-12-09 (sketch pad 'Dining tabel'): moved ~550 towards the living room so it straddles the old rear-wall line, and 1.25 m deep. Owner 2026-12-10: rotated 90 deg (long side now runs house -> garden, y ~7455-9855, through the merged opening).",
    "d": 1250
   },
   {

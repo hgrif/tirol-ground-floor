@@ -76,3 +76,9 @@ Read from the sketch pad (`sketches` collection) and confirmed with the owner in
   run now holds only the hob.
 - Open: the work triangle grew to 9.5 m (guidance ≤ 7.9). The island sink needs a floor drain run; the drain check doesn't
   cover island sinks yet.
+
+## 2026-12-10 — dining table rotated
+
+- Owner (chat, 2026-12-10): dining table `D_table_o5` rotated 90° (`tirol op move-item optie_5 D_table_o5 --rot 90`).
+  Centre unchanged (2465, 8655); the 2.40 m side now runs house → garden (y ~7455–9855) through the merged opening,
+  1.25 m wide (x ~1840–3090). `tirol fit`: fits; checks 0 errors / 21 warnings (unchanged).
