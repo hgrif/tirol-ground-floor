@@ -158,9 +158,9 @@ def test_plan_job_defaults_to_fresh_prompt_with_binding_floor_and_sample():
     assert job.images[0] == job.base_render and len(job.images) == job.n_images
 
 
-def test_cli_defaults_to_pro_2k(ledger, monkeypatch, capsys):
+def test_cli_defaults_to_nano_banana_3_2k(ledger, monkeypatch, capsys):
     gemini.main(["optie_1", "--cam", "living_to_kitchen"])
-    assert "gemini-3-pro-image @ 2K" in capsys.readouterr().out
+    assert "gemini-nano-banana-3 @ 2K" in capsys.readouterr().out
 
 
 # ---------------------------------------------------------------- structure lock (edges pass, judge, retries)

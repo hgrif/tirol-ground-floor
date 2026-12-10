@@ -200,8 +200,8 @@ milling for underfloor heating; permit check for any footprint change.
     structure judge (`src/tirol/style/judge.py`, Gemini 3.8 Flash, ~€0.005) gates every attempt with 1 retry.
     Models `nb3` (Nano Banana 3) and `nb21` added. Pilot on the 3 views that drifted twice (optie_1
     living_to_kitchen, optie_2/3 dining_to_living): NB3 3/3 structurally right (1 after a retry, ~€0.10–0.15 each);
-    Pro 1/3, and that one was a false pass by the judge (camera pulled back). NB3 moods published. **Open:** owner
-    decision on making nb3 the default; the judge can still miss a reframed camera.
+    Pro 1/3, and that one was a false pass by the judge (camera pulled back). NB3 moods published. Owner made nb3
+    the default (2026-12-10). Open: the judge can still miss a reframed camera.
   - Added the portrait eye camera `hall_to_toilet` for optie_1-3 (`orientation` field on `CameraSpec`; hall/toilet lights in the Blender build) (2026-12-04); Layer-1 renders in `views/tirol_main/eye/hall_to_toilet.png`.
   - Owner product picks (2026-12-06) in optie_1, optie_2 and optie_3: living sofa = Loods 5 Fat Joe corner sofa, chaise left
     (`sofa_fat_joe`, 320 x 170, ochre velvet, tufted), shed nook = Bronx71 Luca armless chenille chair in peach

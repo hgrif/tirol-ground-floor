@@ -92,8 +92,9 @@ Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edg
   - Key: `GEMINI_API_KEY` in `.env` in the **main checkout** (gitignored; read from worktrees too). Image generation
     needs pay-as-you-go billing on the key's Google Cloud project.
   - **Dry run by default** — shows inputs and the cost estimate; `--yes` makes the paid call(s).
-    Default model **Pro** (`gemini-3-pro-image`) at **2K**, owner choice 2026-12-04 (keeps the Blender geometry far
-    better than Flash; measured €0.22/shot, estimate €0.27). `--model flash` only when asked. Max 4 shots per run
+    Default model **Nano Banana 3** (`gemini-nano-banana-3`, `--model nb3`) at **2K**, owner choice 2026-12-10 after
+    the structure pilot (NB3 kept the Blender geometry in 3/3 drifting views, Pro in 1/3; ~€0.10–0.15 vs €0.22 a
+    shot). `--model pro` (the default 2026-12-04 to 12-10) and `--model flash` only when asked. Max 4 shots per run
     unless `--max-images` is raised.
   - **Budget cap:** every call is logged in `.tirol/gemini_spend.jsonl` (main checkout, gitignored); a call is refused
     when spent + worst-case estimate would exceed `GEMINI_BUDGET_EUR` (default €20, override in `.env`). Prices are
@@ -118,12 +119,12 @@ Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edg
        pass. It is stricter than a quick look. `--check-only --yes` judges the published moods; `--no-check` turns
        it off.
   - **Models:** `--model nb3` = Nano Banana 3 (`gemini-nano-banana-3`, released 2026-12-08, reported ~$0.05 per 2K
-    image, so about a quarter of Pro), `nb21` = Nano Banana 2.1, `flash` = Nano Banana 2. Pro stays the default
-    until the nb3 pilot is judged (docs/roadmap.md).
+    image, so about a quarter of Pro), `nb21` = Nano Banana 2.1, `flash` = Nano Banana 2. nb3 is the default since 2026-12-10 (pilot in
+    docs/roadmap.md).
 
 ```bash
 uv run tirol mood optie_1                                   # dry run: inputs + estimate
-uv run tirol mood optie_1 --yes                             # Pro 2K, the 4 hero shots, checked (+1 retry each)
+uv run tirol mood optie_1 --yes                             # NB3 2K, the 4 hero shots, checked (+1 retry each)
 uv run tirol mood optie_1 --cam living_to_kitchen --model nb3 --yes   # Nano Banana 3 (~€0.07 incl. check)
 uv run tirol mood optie_1 --cam living_to_kitchen --check-only --yes  # judge the published mood only
 uv run tirol mood optie_1 --cam dining_wide --yes           # just the dining-table view
