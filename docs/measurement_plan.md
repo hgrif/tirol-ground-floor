@@ -5,6 +5,7 @@ with a tape-measured one. **The on-site instructions (§1–3, the sheets and th
 owner's request: less ambiguity on site (e.g. *met of zonder kozijn*). The computer side (§4–5) stays English.
 
 - **Printable sheets:** [`docs/measurement_sheets/measurement_sheets.pdf`](measurement_sheets/measurement_sheets.pdf)
+- **Blank sheets** (no readings, notes or model values — to measure everything again): [`docs/measurement_sheets/measurement_sheets_blank.pdf`](measurement_sheets/measurement_sheets_blank.pdf)
   (overview + conventions, then per zone one or more A4 pages; **every page has its own map**, zoomed to exactly the
   readings in its table). Print double-sided and take a clipboard.
 - **Data entry:** [`model/measurements.csv`](../model/measurements.csv) (`id, description, value_mm, measured_on, note`).

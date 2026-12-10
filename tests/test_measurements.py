@@ -291,6 +291,24 @@ def test_measure_sheets_fill_recorded_values_and_notes(tmp_path, raw):
             plt.close(fig)
 
 
+def test_blank_measure_sheets_have_no_values(raw):
+    import matplotlib.pyplot as plt
+
+    from tirol.measure_sheet import Recorded, build_pages
+
+    recorded = {"M01": Recorded(2415.0, "2026-12-03", "note text")}
+    pages = build_pages(raw, recorded=recorded, blank=True)
+    try:
+        texts = [t.get_text() for _, fig in pages for t in fig.texts]
+        assert "2415" not in texts and not any("note text" in s for s in texts)
+        assert not any(s.startswith("✓ 2026") for s in texts)
+        assert "model" not in texts and "measured_on_site" not in texts
+        assert any(" 0/" in s and "gemeten" in s for s in texts)  # overview: nothing measured yet
+    finally:
+        for _, fig in pages:
+            plt.close(fig)
+
+
 def test_every_reading_has_dutch_text():
     from tirol.measurements_nl import TIP, WAT
 

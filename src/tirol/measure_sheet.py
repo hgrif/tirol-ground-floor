@@ -7,6 +7,9 @@ count at that spot). Labels are placed by a small collision-avoiding placer (``L
 a label pushed off its arrow gets a thin leader line. Walls, rooms and the kitchen corners A/P0…P5 are named on
 the map. The table shows the Dutch instruction (``tirol.measurements_nl``), the model value, any reading/note already
 in ``model/measurements.csv`` and empty boxes for the rest.
+
+Next to it, ``measurement_sheets_blank.pdf`` is the same set with every box empty and no model values: for measuring
+everything again from scratch, without being led by earlier readings.
 """
 
 from __future__ import annotations
@@ -530,13 +533,16 @@ def _box(fig, x, y, w, h, **kw):
     fig.add_artist(Rectangle((x, y - h + 0.002), w, h - 0.004, transform=fig.transFigure, **kw))
 
 
-def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = None):
-    """Rows of: ID | P | wat (+ tip) | model | gemeten box | notitie box."""
+def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = None, blank: bool = False):
+    """Rows of: ID | P | wat (+ tip) | model | gemeten box | notitie box. ``blank`` leaves the model column empty."""
     rec_map = recorded or {}
     x_id, x_p, x_what, x_mod, x_box, x_note = 0.05, 0.098, 0.12, 0.615, 0.695, 0.795
     w_box, w_note = 0.09, 0.165
     y = top
-    for x, t in [(x_id, "ID"), (x_p, "P"), (x_what, "Wat meten (van → tot)"), (x_mod, "model"), (x_box, "gemeten")]:
+    heads = [(x_id, "ID"), (x_p, "P"), (x_what, "Wat meten (van → tot)"), (x_box, "gemeten")]
+    if not blank:
+        heads.append((x_mod, "model"))
+    for x, t in heads:
         fig.text(x, y, t, fontsize=7, weight="bold")
     fig.text(x_note, y, "notitie / ✓", fontsize=7, weight="bold")
     y -= 0.012
@@ -560,8 +566,9 @@ def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = Non
                 style="italic",
                 color="#6b7280",
             )
-        fig.text(x_mod, y - 0.009, _fmt(exp[rd.id], rd.unit), fontsize=7)
-        fig.text(x_mod, y - 0.009 - 0.0105, conf.get(spec.model_element(), ""), fontsize=4.5, color="#6b7280")
+        if not blank:
+            fig.text(x_mod, y - 0.009, _fmt(exp[rd.id], rd.unit), fontsize=7)
+            fig.text(x_mod, y - 0.009 - 0.0105, conf.get(spec.model_element(), ""), fontsize=4.5, color="#6b7280")
 
         # gemeten box
         if state == "done" and rec is not None:
@@ -827,8 +834,9 @@ LEGEND = [
 ]
 
 
-def build_pages(raw: dict, recorded: dict[str, Recorded] | None = None):
-    rec_map = recorded if recorded is not None else read_recorded()
+def build_pages(raw: dict, recorded: dict[str, Recorded] | None = None, blank: bool = False):
+    """``blank``: no recorded readings/notes and no model values — a clean set to measure everything again."""
+    rec_map = {} if blank else (recorded if recorded is not None else read_recorded())
     exp = expected_all(raw)
     conf = _conf_map(raw)
     by_zone = defaultdict(list)
@@ -875,7 +883,7 @@ def build_pages(raw: dict, recorded: dict[str, Recorded] | None = None):
                         c.x, c.y, ROOM_NL.get(r["id"], ""), fontsize=7, color="#a8a29e", style="italic", zorder=1
                     )
             draw_orientation(ax, view)
-            _table(fig, chunk, TOP_FIRST, exp, conf, rec_map)
+            _table(fig, chunk, TOP_FIRST, exp, conf, rec_map, blank=blank)
             for j, ln in enumerate(LEGEND):
                 fig.text(0.05, 0.026 - 0.011 * j, ln, fontsize=5.8, color="#6b7280")
             pages.append((z if k == 0 else f"{z}_{k + 1}", fig))
@@ -901,4 +909,9 @@ def build_sheets(
             fig.savefig(png, dpi=110)
             written.append(png)
             plt.close(fig)
-    return [out_dir / "measurement_sheets.pdf", *written]
+    blank_pdf = out_dir / "measurement_sheets_blank.pdf"
+    with PdfPages(blank_pdf) as pdf:
+        for _, fig in build_pages(raw, blank=True):
+            pdf.savefig(fig)
+            plt.close(fig)
+    return [out_dir / "measurement_sheets.pdf", blank_pdf, *written]
