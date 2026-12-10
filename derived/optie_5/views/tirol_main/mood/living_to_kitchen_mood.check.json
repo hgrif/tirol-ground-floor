@@ -1,13 +1,21 @@
 {
- "verdict": "pass",
+ "verdict": "fail",
  "score": 7,
  "camera": "same",
- "walls_openings": "minor",
+ "walls_openings": "same",
  "windows_glazing": "same",
  "kitchen": "same",
  "differences": [
-  "Left door converted from a flush closed door into an open doorway"
+  "Recessed linear skylight or ceiling light trough added along the beam opening"
  ],
+ "added": [
+  {
+   "what": "linear skylight recess",
+   "where": "ceiling along the opening beam",
+   "kind": "structure"
+  }
+ ],
+ "removed": [],
  "model": "gemini-3.8-flash",
- "cost_eur": 0.0051
+ "cost_eur": 0.0059
 }

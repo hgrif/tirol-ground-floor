@@ -202,6 +202,13 @@ milling for underfloor heating; permit check for any footprint change.
     living_to_kitchen, optie_2/3 dining_to_living): NB3 3/3 structurally right (1 after a retry, ~€0.10–0.15 each);
     Pro 1/3, and that one was a false pass by the judge (camera pulled back). NB3 moods published. Owner made nb3
     the default (2026-12-10). Open: the judge can still miss a reframed camera.
+  - 2026-12-10: mood **hallucination study** ([research](research/mood_hallucinations.md), €0.85): 10 of the 15
+    published moods were still Gemini 3 Pro outputs made without an edges pass; the prompt itself asked for gallery
+    walls, pendants and plants; a visibility bug announced optie_4's round table; the judge ignored decor. Now: strict
+    prompt by default (`--loose` = old), vertical framing in the visibility check, paid runs stop without a current
+    edges pass, the judge fails on added objects, free `--diff` map. 5 moods replaced (optie_1/3 backroom_to_street,
+    optie_2/5 living_to_kitchen, optie_4 dining_to_living). Open: regenerate the other Pro-era moods (~€1.2);
+    the backroom alcove still reads as stairs; style prose says Versailles/dark-steel where Blender has kubus/white.
   - Added the portrait eye camera `hall_to_toilet` for optie_1-3 (`orientation` field on `CameraSpec`; hall/toilet lights in the Blender build) (2026-12-04); Layer-1 renders in `views/tirol_main/eye/hall_to_toilet.png`.
   - Owner product picks (2026-12-06) in optie_1, optie_2 and optie_3: living sofa = Loods 5 Fat Joe corner sofa, chaise left
     (`sofa_fat_joe`, 320 x 170, ochre velvet, tufted), shed nook = Bronx71 Luca armless chenille chair in peach

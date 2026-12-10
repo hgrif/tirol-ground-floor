@@ -4,6 +4,12 @@ A cheap Gemini text model compares image 1 (the styled Blender render = ground t
 on camera, walls/openings, windows/glazing and the kitchen; furniture style, materials and decor are ignored.
 Verdict "pass" / "fail" plus a list of concrete differences (docs/style_workflow.md §5.3).
 
+Since 2026-12-10 (docs/research/mood_hallucinations.md) the judge also lists objects ADDED in image 2 and fails on
+any added furniture, built-in, lighting fitting, wall art, plant or structure (stairs, skylights, accent walls):
+all 15 published moods passed the architecture-only judge while the owner still saw invented gallery walls, pendants,
+a round table and stairs. It gets the names of the plan items the camera sees, because the Blender base sometimes
+renders built-in cabinets as plain wall. Small accessories (vases, cushions, books on a table) do not fail.
+
 Calibrated 2026-12-10 on 20 tirol_main moods labelled by eye: all 7 drifted images failed, no false pass;
 it is stricter than a quick human look (it also caught a door turned into wall). Every call is a paid call and
 goes into the shared spend ledger (`tirol mood --spend`).
@@ -42,6 +48,32 @@ Answer as JSON: {"camera": "same|shifted|different", "walls_openings": "same|min
 "differences": ["short concrete list of structural differences"], "score": 0-10 (10 = architecture identical),
 "verdict": "pass|fail"}. Fail when any category is "different" or the camera is "different"."""
 
+# kinds of added object that fail a mood (accessories such as vases, cushions or books on a table do not)
+FAILING_ADDITIONS = {"structure", "built_in", "furniture", "lighting", "wall_art", "plant"}
+
+ADDITIONS = """
+ALSO list every object or surface in image 2 that image 1 does NOT show (look region by region: left wall, back
+wall, right wall, ceiling, floor, each opening and the view through it, foreground). Things to look for: pendant or
+wall lamps, framed pictures or wall art, plants, extra tables or chairs, cabinets/wardrobes/shelving, TV furniture,
+stairs (e.g. an open shelf niche turned into a staircase), skylights, accent-painted walls, a different door or
+window type. Image 1 is a plain 3D render: plain walls in it ARE plain, empty floor IS empty. Do NOT list finishing
+details a real photo always has: skirting boards, trims, switches, sockets, taps, recessed spots, door handles, light
+glow or shadows. Also list objects of image 1 missing from image 2.
+{expected}Add to the JSON: "added": [{{"what": "...", "where": "...", "kind":
+"structure|built_in|furniture|lighting|wall_art|plant|accessory"}}], "removed": ["..."]. accessory = small items on a
+table or sofa (vases, cushions, throws, books); garden furniture outside the glass is not an addition."""
+
+
+def judge_prompt(expected: list[str] | None = None) -> str:
+    """The judge prompt: architecture checks + the additions checklist (expected = plan items the camera sees)."""
+    exp = (
+        "The plan has these items in view (some may be rendered faintly in image 1, e.g. built-in cabinets that look "
+        f"like plain wall; they are not additions): {', '.join(dict.fromkeys(expected))}.\n"
+        if expected
+        else ""
+    )
+    return PROMPT + ADDITIONS.format(expected=exp)
+
 
 @dataclass
 class StructureCheck:
@@ -52,6 +84,8 @@ class StructureCheck:
     windows_glazing: str = ""
     kitchen: str = ""
     differences: list[str] = field(default_factory=list)
+    added: list[dict] = field(default_factory=list)
+    removed: list[str] = field(default_factory=list)
     model: str = JUDGE_MODEL
     cost_eur: float = 0.0
 
@@ -59,8 +93,13 @@ class StructureCheck:
     def passed(self) -> bool:
         return self.verdict == "pass"
 
+    @property
+    def failing_additions(self) -> list[dict]:
+        return [a for a in self.added if str(a.get("kind", "")) in FAILING_ADDITIONS]
+
     def summary(self) -> str:
-        diffs = "; ".join(self.differences)
+        adds = [f"added {a.get('what', '?')} ({a.get('where', '')})" for a in self.failing_additions]
+        diffs = "; ".join([*self.differences, *adds])
         return f"{self.verdict.upper()} {self.score}/10" + (f" — {diffs}" if diffs and not self.passed else "")
 
     def save(self, path: Path) -> None:
@@ -80,9 +119,11 @@ def parse_check(text: str) -> StructureCheck:
         windows_glazing=str(d.get("windows_glazing", "")),
         kitchen=str(d.get("kitchen", "")),
         differences=[str(x) for x in d.get("differences", [])],
+        added=[a if isinstance(a, dict) else {"what": str(a), "kind": "furniture"} for a in d.get("added", []) or []],
+        removed=[str(x) for x in d.get("removed", []) or []],
     )
     hard = chk.camera == "different" or "different" in (chk.walls_openings, chk.windows_glazing, chk.kitchen)
-    if hard or chk.verdict not in ("pass", "fail"):
+    if hard or chk.failing_additions or chk.verdict not in ("pass", "fail"):
         chk.verdict = "fail"
     return chk
 
@@ -96,7 +137,15 @@ def _jpeg(path: Path) -> bytes:
         return buf.getvalue()
 
 
-def check_structure(base: Path, mood: Path, *, variant: str = "", camera: str = "", style: str = "") -> StructureCheck:
+def check_structure(
+    base: Path,
+    mood: Path,
+    *,
+    variant: str = "",
+    camera: str = "",
+    style: str = "",
+    expected: list[str] | None = None,
+) -> StructureCheck:
     """One paid judge call (~€0.005); recorded in the spend ledger. Budget is checked by the caller."""
     from google import genai
     from google.genai import types
@@ -118,7 +167,7 @@ def check_structure(base: Path, mood: Path, *, variant: str = "", camera: str = 
         resp = client.models.generate_content(
             model=JUDGE_MODEL,
             contents=[
-                PROMPT,
+                judge_prompt(expected),
                 types.Part.from_bytes(data=_jpeg(base), mime_type="image/jpeg"),
                 types.Part.from_bytes(data=_jpeg(mood), mime_type="image/jpeg"),
             ],

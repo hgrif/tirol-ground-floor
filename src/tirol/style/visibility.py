@@ -2,8 +2,10 @@
 
 A plan-view approximation of the Blender camera: horizontal field of view from the lens (36 mm sensor, Blender's
 default AUTO fit = the longer image side), line of sight blocked by walls except where an opening cuts them and
-except glass walls (`G_*`). Vertical framing and furniture occluding furniture are ignored, so it errs on the side of
-"visible". Used to decide which product photos go with a mood render.
+except glass walls (`G_*`), plus a vertical framing test (camera height and pitch from its target height, item z0..z0+h):
+an item at the camera's feet or above the frame is not "visible" (2026-12-10: optie_4 dining_to_living announced the
+round table under the camera, and the AI mood drew one). Furniture occluding furniture is ignored, so it still errs on
+the side of "visible". Used to decide which product photos go with a mood render and which items its prompt lists.
 """
 
 from __future__ import annotations
@@ -37,6 +39,8 @@ class CameraSpec:
     target: tuple[float, float]
     lens: float
     portrait: bool = False
+    z: float = 1600.0  # camera height (mm), build_model.py default
+    target_z: float = 1000.0
 
 
 def camera_spec(geo: dict, camera: str) -> CameraSpec | None:
@@ -55,6 +59,8 @@ def camera_spec(geo: dict, camera: str) -> CameraSpec | None:
         target=(float(spec["target"][0]), float(spec["target"][1])),
         lens=float(spec.get("lens", 20.0)),
         portrait=spec.get("orientation") == "portrait",
+        z=float(spec["location"][2]) if len(spec["location"]) > 2 else 1600.0,
+        target_z=float(spec["target"][2]) if len(spec["target"]) > 2 else 1000.0,
     )
 
 
@@ -62,6 +68,23 @@ def half_hfov_deg(lens: float, aspect: float) -> float:
     """Half the horizontal field of view; aspect = image width / height."""
     half_w = SENSOR_MM / 2 if aspect >= 1 else SENSOR_MM / 2 * aspect
     return math.degrees(math.atan(half_w / lens))
+
+
+def half_vfov_deg(lens: float, aspect: float) -> float:
+    """Half the vertical field of view (sensor fits the longer side)."""
+    half_h = SENSOR_MM / 2 / aspect if aspect >= 1 else SENSOR_MM / 2
+    return math.degrees(math.atan(half_h / lens))
+
+
+def in_vertical_frame(cam: CameraSpec, dist: float, z_lo: float, z_hi: float, aspect: float) -> bool:
+    """Does any part of a vertical segment z_lo..z_hi at horizontal distance `dist` fall inside the frame's height?
+    (Pitch from the camera's target height; a plan-view approximation good to a few degrees.)"""
+    hdist = math.hypot(cam.target[0] - cam.location[0], cam.target[1] - cam.location[1]) or 1.0
+    pitch = math.atan2(cam.target_z - cam.z, hdist)  # negative = looking down
+    half = math.radians(half_vfov_deg(cam.lens, aspect))
+    lo = math.atan2(z_lo - cam.z, dist) - pitch
+    hi = math.atan2(z_hi - cam.z, dist) - pitch
+    return hi >= -half and lo <= half
 
 
 def _opening_rect(o: dict) -> Polygon:
@@ -123,6 +146,9 @@ def visible_items(geo: dict, camera: str, aspect: float = 1.5) -> list[tuple[dic
                 continue
             off = (math.atan2(vy, vx) - heading + math.pi) % (2 * math.pi) - math.pi
             if abs(off) > half:
+                continue
+            z0 = float(it.get("z0", 0.0))
+            if not in_vertical_frame(cam, dist * math.cos(off), z0, z0 + float(it.get("h", 750.0)), aspect):
                 continue
             end = (px - vx / dist * 40, py - vy / dist * 40)  # stop just short of the sample point
             if blk.intersects(LineString([(cx, cy), end])):
