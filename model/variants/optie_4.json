@@ -492,30 +492,33 @@
   {
    "id": "L_sofa",
    "type": "sofa_l",
-   "x": 3115.0,
-   "y": 9735.0,
+   "x": 2430,
+   "y": 8055,
    "rotation": 0,
-   "w": 1630,
-   "d": 1930,
-   "note": "Owner sketch pad 2026-12-04 (Sketch 2, 'couch more like this, but a bit from the walls'): ONE L sofa (library sofa_l, legs 950), wholly in the extension strip R_living_ext: long leg along y (x 2980-3930, y 8770-10700, 120 off the 1985 rear wall), short main run with its back 120 mm off the extension's garden wall X_rear_dining (x 2300-3930, y 9750-10700). DEVIATIONS from the sketch: (a) the owner drew the long leg from y ~7000, across the 1985 rear-wall line - a sofa cannot straddle that wall/threshold (house and extension floor levels may differ; the stub x 4830-5200 bears the new beam), so the leg stops at the wall; (b) the owner drew its back on the party-wall/shed line (x ~5100), which would wall off the shed cabinets (note 3). The back is set at x 3930 so a 900 route runs from the merged opening (x 3930-4830) behind the sofa to the shed cabinets. Faces the house; the TV is on the end wall, seen diagonally through the opening (~3.5 m). Partly in front of the garden door pair O_dining_doors (open question)."
+   "w": 3000,
+   "d": 3150,
+   "encloses": [
+    "W_rear_orig"
+   ],
+   "note": "Owner sketch pad 2026-12-10 ('Couch': 'Should be a big L couch like this'): big L sofa (library sofa_l 3000 x 3150, legs 950) wrapping the merged rear-wall opening O_rear_merged (x 220-4830). Main run in the extension strip R_living_ext, front on the garden face of the 1985 rear wall (x 930-3930, y 8680-9630), back 1205 off the garden wall X_rear_dining so the garden doors O_dining_doors and the shed stay reachable behind it. Return leg with its back at x 3930 runs through the opening into the house (x 2980-3930, y 6480-9630): the sketch drew its back at x ~4300, but that would leave only ~530 between the sofa and the stub x 4830-5200; at x 3930 a 900 route runs from the house through the opening to the shed cabinets. Seats face the open corner and the TV on the end wall. encloses W_rear_orig: the leg crosses the wall line only inside the floor-level opening (as the islands in other parts). Supersedes the 2026-12-04 1630 x 1930 L that stopped at the wall. OPEN: the sofa only works if house and extension floors are level across the opening; the milled-in UFH keeps today's levels, so the floor-level difference must be measured on site first."
   },
   {
    "id": "L_rug",
    "type": "rug",
-   "x": 2150.0,
-   "y": 9400.0,
+   "x": 1930,
+   "y": 7500,
    "rotation": 0,
-   "w": 1600,
-   "d": 1400,
-   "note": "Rug in front of the L-sofa in the extension strip (2026-12-04)."
+   "w": 2000,
+   "d": 1800,
+   "note": "2026-12-10: rug moved into the open corner of the big L-sofa, in the rear half of the house (x 930-2930, y 6600-8400), stopping at the 1985 rear-wall line; between the TV wall and the sofa's return leg."
   },
   {
    "id": "L_tv",
-   "type": "tv_unit",
-   "x": 215.0,
-   "y": 7475.0,
+   "type": "tv_wall",
+   "x": 30,
+   "y": 7475,
    "rotation": 90,
-   "note": "2026-12-04: moved onto the living face of the kept end-wall section (W_left, x 0, y 6550-8400), seen from the rear room and, diagonally through the merged rear-wall opening, from the L-sofa (~3.5 m). Replaces the earlier spot on line A, which the new sofa no longer faces."
+   "note": "Owner sketch pad 2026-12-10 ('TV': 'Add tv, remove cabinet'): the 1800 x 420 TV unit is replaced by a wall-mounted 65\" TV (library tv_wall 1450 x 60, z0 750) on the living face of the kept end-wall section W_left (x 0, y 6550-8400), screen y 6750-8200; floor under it free. Faces the big L-sofa's return leg (~2.9 m) and, obliquely, its main run."
   },
   {
    "id": "S_desk",

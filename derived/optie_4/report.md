@@ -1,22 +1,26 @@
 # check-variant optie_4: OK
 
-**0 errors, 12 warnings, 20 info**
+**0 errors, 12 warnings, 21 info**
 
 ## Geometry validity
 
 - **info**: openings removed with their wall: ['O_kast_door']
 
+## Items in rooms
+
+- **info**: L_sofa (sofa_l) is built around W_rear_orig on purpose (0.000 m2 of wall inside it) `L_sofa, W_rear_orig`
+
 ## Clearance zones
 
 - **warning**: K_island (kitchen_island): front clearance (1200 mm) 10% blocked by K_run `K_island, K_run`
-- **warning**: K_island (kitchen_island): back clearance (1000 mm) 83% blocked by L_tv, W_left, W_rear_orig `K_island, L_tv, W_left, W_rear_orig`
+- **warning**: K_island (kitchen_island): back clearance (1000 mm) 47% blocked by W_left, W_rear_orig `K_island, W_left, W_rear_orig`
 - **warning**: P_cab_rear (kitchen_run_tall): front clearance (900 mm) 35% blocked by P_cab_outer `P_cab_rear, P_cab_outer`
 
 ## Walkway widths
 
 - **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living_ext, R_living_back`
 - **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run, K_island`
-- **info**: front door -> garden door O_dining_doors: narrowest free width 940 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
+- **info**: front door -> garden door O_dining_doors: narrowest free width 1200 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
 - **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
 - **info**: front door -> door O_toilet (wc/bathroom): narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_toilet`
@@ -53,7 +57,7 @@
 - **warning**: O_rear_merged (added) extends into the pier x 2600-3230 of W_rear_orig: pier + lintels: structural engineer `O_rear_merged, W_rear_orig`
 - **warning**: O_rear_merged (added) in load-bearing wall W_rear_orig: lintel / structural engineer `O_rear_merged, W_rear_orig`
 - **warning**: O_endwall_wide (added) in load-bearing wall W_left: lintel / structural engineer `O_endwall_wide, W_left`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_tall (X_slant); K_run (X_slant); K_wall_cab (X_slant); K_island (W_left); L_tv (W_left); S_desk (W_front); S_sofabed (W_left); S_books_1 (W_left); S_books_2 (W_left); S_armchair (W_front) `I_wc_fontein, W_front, K_tall, X_slant, K_run, K_wall_cab, K_island, W_left, L_tv, S_desk, S_sofabed, S_books_1, S_books_2, S_armchair`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_tall (X_slant); K_run (X_slant); K_wall_cab (X_slant); K_island (W_left); L_sofa (W_rear_orig); S_desk (W_front); S_sofabed (W_left); S_books_1 (W_left); S_books_2 (W_left); S_armchair (W_front) `I_wc_fontein, W_front, K_tall, X_slant, K_run, K_wall_cab, K_island, W_left, L_sofa, W_rear_orig, S_desk, S_sofabed, S_books_1, S_books_2, S_armchair`
 
 ## Floor build-up / headroom
 
@@ -72,7 +76,7 @@
 |---|---:|
 | living | 1210 |
 | kitchen work zone | 1210 |
-| garden door O_dining_doors | 940 |
+| garden door O_dining_doors | 1200 |
 | garden door O_kitchen_doors | 1210 |
 | stair foot F_stair | 1210 |
 | door O_toilet (wc/bathroom) | 1210 |
