@@ -494,8 +494,8 @@ def test_hanging_plant_is_visible_and_lifted(exported):
         assert n["position"][1] == pytest.approx((it.z0 + it.h - pascal.HANGING_POT_DROP) / 1000)
         assert it.z0 / 1000 < n["position"][1] < top <= 2.45  # between the bracket height and the ceiling
         assert not any(s["type"] == "plant_hanging" for s in _skipped(scene))
-        assert it.spec.x < 600  # on the end wall of the living room, near the street
-        assert it.spec.y < 2500
+        assert it.spec.x < 600  # on the end wall of the living room
+        assert it.spec.y < 5160  # in the living room (optie_2: past the chaise since 2026-12-10)
 
 
 def _skipped(scene: dict) -> list[dict]:

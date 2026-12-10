@@ -2476,6 +2476,54 @@
    }
   },
   {
+   "id": "K_wall_cab_wrap",
+   "type": "wall_cabinets",
+   "name": "Wall cabinets, wrap (to the ceiling)",
+   "category": "kitchen",
+   "polygon": [
+    [
+     4830.0,
+     8665.0
+    ],
+    [
+     5200.0,
+     8665.0
+    ],
+    [
+     5200.0,
+     9412.0
+    ],
+    [
+     4830.0,
+     9412.0
+    ]
+   ],
+   "center": [
+    5015.0,
+    9038.5
+   ],
+   "rotation_deg": 270.0,
+   "w": 747.0,
+   "d": 370,
+   "z0": 1450.0,
+   "h": 890.0,
+   "features": {},
+   "feature_offsets": [],
+   "kitchen": {
+    "tier": "wall",
+    "freestanding": false,
+    "front_depth": 370,
+    "modules": [
+     {
+      "x0": 0.0,
+      "w": 747.0,
+      "roles": []
+     }
+    ],
+    "back": []
+   }
+  },
+  {
    "id": "I_wc_toilet_new",
    "type": "toilet_bowl_wall_hung",
    "name": "Toilet bowl, wall-hung (on a koof / Duofix frame)",
@@ -2706,19 +2754,19 @@
     ],
     [
      5190.0,
-     8390.0
+     8665.0
     ],
     [
      4570.0,
-     8390.0
+     8665.0
     ]
    ],
    "center": [
     4880.0,
-    7380.0
+    7517.5
    ],
    "rotation_deg": 270.0,
-   "w": 2020.0,
+   "w": 2295.0,
    "d": 620,
    "z0": 0,
    "h": 900,
@@ -2735,11 +2783,11 @@
    "feature_offsets": [
     {
      "role": "sink",
-     "offset": 1120.0
+     "offset": 1395.0
     },
     {
      "role": "dishwasher",
-     "offset": 520.0
+     "offset": 795.0
     }
    ],
    "kitchen": {
@@ -2749,25 +2797,25 @@
     "modules": [
      {
       "x0": 0.0,
-      "w": 220.0,
+      "w": 495.0,
       "roles": []
      },
      {
-      "x0": 220.0,
+      "x0": 495.0,
       "w": 600,
       "roles": [
        "dishwasher"
       ]
      },
      {
-      "x0": 820.0,
+      "x0": 1095.0,
       "w": 800,
       "roles": [
        "sink"
       ]
      },
      {
-      "x0": 1620.0,
+      "x0": 1895.0,
       "w": 400.0,
       "roles": []
      }
@@ -3714,25 +3762,25 @@
    "category": "people",
    "polygon": [
     [
-     1950.0,
-     4350.0
+     3900.0,
+     4550.0
     ],
     [
-     1950.0,
-     4650.0
+     3900.0,
+     4850.0
     ],
     [
-     1450.0,
-     4650.0
+     3400.0,
+     4850.0
     ],
     [
-     1450.0,
-     4350.0
+     3400.0,
+     4550.0
     ]
    ],
    "center": [
-    1700.0,
-    4500.0
+    3650.0,
+    4700.0
    ],
    "rotation_deg": 0.0,
    "w": 500,
@@ -3749,29 +3797,29 @@
    "category": "living",
    "polygon": [
     [
-     2390.0,
-     2725.0
+     3000.0,
+     3455.0
     ],
     [
-     2390.0,
-     3875.0
+     3000.0,
+     5155.0
     ],
     [
-     190.0,
-     3875.0
+     1800.0,
+     5155.0
     ],
     [
-     190.0,
-     2725.0
+     1800.0,
+     3455.0
     ]
    ],
    "center": [
-    1290.0,
-    3300.0
+    2400.0,
+    4305.0
    ],
    "rotation_deg": 0.0,
-   "w": 2200.0,
-   "d": 1150.0,
+   "w": 1200.0,
+   "d": 1700.0,
    "z0": 0,
    "h": 5,
    "features": {},
@@ -3785,25 +3833,25 @@
    "category": "people",
    "polygon": [
     [
-     1470.0,
-     3190.0
+     2570.0,
+     4190.0
     ],
     [
-     1470.0,
-     3410.0
+     2570.0,
+     4410.0
     ],
     [
-     1130.0,
-     3410.0
+     2230.0,
+     4410.0
     ],
     [
-     1130.0,
-     3190.0
+     2230.0,
+     4190.0
     ]
    ],
    "center": [
-    1300.0,
-    3300.0
+    2400.0,
+    4300.0
    ],
    "rotation_deg": 0.0,
    "w": 340,
@@ -3820,29 +3868,29 @@
    "category": "living",
    "polygon": [
     [
-     2540.0,
+     2750.0,
      1200.0
     ],
     [
-     2540.0,
-     2800.0
+     2750.0,
+     3200.0
     ],
     [
-     540.0,
-     2800.0
+     750.0,
+     3200.0
     ],
     [
-     540.0,
+     750.0,
      1200.0
     ]
    ],
    "center": [
-    1540.0,
-    2000.0
+    1750.0,
+    2200.0
    ],
    "rotation_deg": 0.0,
    "w": 2000.0,
-   "d": 1600.0,
+   "d": 2000.0,
    "z0": 0,
    "h": 5,
    "features": {},
@@ -3927,24 +3975,24 @@
    "polygon": [
     [
      500.0,
-     500.0
+     4700.0
     ],
     [
      0.0,
-     500.0
+     4700.0
     ],
     [
      0.0,
-     0.0
+     4200.0
     ],
     [
      500.0,
-     0.0
+     4200.0
     ]
    ],
    "center": [
     250.0,
-    250.0
+    4450.0
    ],
    "rotation_deg": 90.0,
    "w": 500,
@@ -3957,41 +4005,41 @@
   {
    "id": "L_sofa_u",
    "type": "sofa_l",
-   "name": "U-sofa: back run + left leg",
+   "name": "U-couch: window leg + end-wall run",
    "category": "living",
    "polygon": [
     [
-     2563.0,
-     500.0
+     2510.0,
+     160.0
     ],
     [
      10.0,
-     500.0
+     160.0
     ],
     [
      10.0,
-     2550.0
+     3260.0
     ],
     [
      960.0,
-     2550.0
+     3260.0
     ],
     [
      960.0,
-     1450.0
+     1110.0
     ],
     [
-     2563.0,
-     1450.0
+     2510.0,
+     1110.0
     ]
    ],
    "center": [
-    1286.5,
-    1525.0
+    1260.0,
+    1710.0
    ],
    "rotation_deg": 180.0,
-   "w": 2553.0,
-   "d": 2050.0,
+   "w": 2500.0,
+   "d": 3100.0,
    "z0": 0,
    "h": 800,
    "features": {},
@@ -4000,35 +4048,35 @@
    "l_leg": 950
   },
   {
-   "id": "L_sofa_u_right",
-   "type": "sofa_1_5",
-   "name": "U-sofa: right leg",
+   "id": "L_sofa_chaise",
+   "type": "sofa_chaise_end",
+   "name": "U-couch: chaise longue",
    "category": "living",
    "polygon": [
     [
-     2120.0,
-     1450.0
+     1710.0,
+     4160.0
     ],
     [
-     3020.0,
-     1450.0
+     10.0,
+     4160.0
     ],
     [
-     3020.0,
-     2550.0
+     10.0,
+     3260.0
     ],
     [
-     2120.0,
-     2550.0
+     1710.0,
+     3260.0
     ]
    ],
    "center": [
-    2570.0,
-    2000.0
+    860.0,
+    3710.0
    ],
-   "rotation_deg": 270.0,
-   "w": 1100.0,
-   "d": 900.0,
+   "rotation_deg": 90.0,
+   "w": 900.0,
+   "d": 1700.0,
    "z0": 0,
    "h": 800,
    "features": {},
@@ -4117,7 +4165,7 @@
  ],
  "variant": {
   "name": "optie_2",
-  "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run wrapping into the old shed, hall as on the 1985 drawing, U-sofa at the front window, play zone in front of it",
+  "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run wrapping into the old shed, hall as on the 1985 drawing, optie_5's U-couch along the end wall, play zone beside it",
   "status": "owner_sketch",
   "camera": {
    "location": [

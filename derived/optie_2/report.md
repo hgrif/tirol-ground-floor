@@ -1,6 +1,6 @@
 # check-variant optie_2: OK
 
-**0 errors, 15 warnings, 26 info**
+**0 errors, 15 warnings, 27 info**
 
 ## Geometry validity
 
@@ -9,17 +9,15 @@
 ## Items in rooms
 
 - **warning**: K_shed_run (kitchen_run_tall) top at 2120 mm is built to the 2130 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_shed_run, R_kast`
+- **warning**: K_wall_cab_wrap (wall_cabinets) top at 2340 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_wall_cab_wrap, R_dining_o2`
 - **warning**: S_cab_1 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_1, R_dining_o2`
 - **warning**: S_cab_2 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_2, R_dining_o2`
 - **warning**: S_cab_3 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_3, R_dining_o2`
 - **warning**: K_tall (kitchen_run_tall) top at 2440 mm is built to the 2450 mm ceiling of R_kitchen_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_tall, R_kitchen_o2`
 - **warning**: K_wall_cab (wall_cabinets) top at 2440 mm is built to the 2450 mm ceiling of R_kitchen_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_wall_cab, R_kitchen_o2`
 - **info**: S_cab_1 (wardrobe) is built around X_slant on purpose (0.030 m2 of wall inside it) `S_cab_1, X_slant`
+- **info**: K_run_sink (kitchen_run) is built around W_rear_orig on purpose (0.095 m2 of wall inside it) `K_run_sink, W_rear_orig`
 - **info**: K_island (kitchen_island) is built around W_rear_orig on purpose (0.167 m2 of wall inside it) `K_island, W_rear_orig`
-
-## Clearance zones
-
-- **warning**: L_sofa_u (sofa_l): front clearance (450 mm) 19% blocked by L_sofa_u_right `L_sofa_u, L_sofa_u_right`
 
 ## Walkway widths
 
@@ -61,7 +59,7 @@
 - **warning**: O_end_wall_storage (added) in load-bearing wall W_left: lintel / structural engineer `O_end_wall_storage, W_left`
 - **info**: K_run_wrap (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_run_wrap, W_party`
 - **info**: K_run_sink (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_run_sink, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_run_wrap (W_party, W_rear_orig, W_shed_pillar_s); K_shed_run (W_shed_pillar_s); S_cab_1 (X_slant); S_cab_3 (W_left); K_tall (W_party); K_run_sink (W_party, W_rear_orig); K_wall_cab (W_party, W_rear_orig); K_island (W_rear_orig); L_sofa_u (W_left) `I_wc_fontein, W_front, K_run_wrap, W_party, W_rear_orig, W_shed_pillar_s, K_shed_run, S_cab_1, X_slant, S_cab_3, W_left, K_tall, K_run_sink, K_wall_cab, K_island, L_sofa_u`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); K_run_wrap (W_party, W_rear_orig, W_shed_pillar_s); K_shed_run (W_shed_pillar_s); K_wall_cab_wrap (W_party, W_rear_orig, W_shed_pillar_s); S_cab_1 (X_slant); S_cab_3 (W_left); K_tall (W_party); K_run_sink (W_party, W_rear_orig, W_shed_pillar_s); K_wall_cab (W_party, W_rear_orig); K_island (W_rear_orig); L_sofa_u (W_left); L_sofa_chaise (W_left) `I_wc_fontein, W_front, K_run_wrap, W_party, W_rear_orig, W_shed_pillar_s, K_shed_run, K_wall_cab_wrap, S_cab_1, X_slant, S_cab_3, W_left, K_tall, K_run_sink, K_wall_cab, K_island, L_sofa_u, L_sofa_chaise`
 
 ## Floor build-up / headroom
 
@@ -73,8 +71,8 @@
 ## Metrics
 
 - Room area: 90.0 m2 (dining 33.0, hall 5.2, kitchen 16.9, living 20.2, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
-- Counts: items 29, walls_removed 3, walls_added 5, openings_removed 3, openings_added 4, openings_modified 0, rooms_removed 2, rooms_added 3
-- Counter length: 5967 mm
+- Counts: items 30, walls_removed 3, walls_added 5, openings_removed 3, openings_added 4, openings_modified 0, rooms_removed 2, rooms_added 3
+- Counter length: 6242 mm
 - Work triangle: sink-hob 1820 mm, hob-fridge 2539 mm, fridge-sink 1800 mm, sum 6159 mm
 
 | Route from front door | Narrowest width (mm) |

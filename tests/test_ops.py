@@ -57,9 +57,9 @@ def test_resize_run_keeps_the_anchored_end():
 
     ws0, _ = prepare(["show", "optie_2", "items"])
     before = left_end(_item(ws0, "kitchen/island_perpendicular", "K_run_sink"))
-    ws, _ = prepare(["resize-run", "optie_2", "K_run_sink", "--w", "1800", "--anchor", "left"])
+    ws, _ = prepare(["resize-run", "optie_2", "K_run_sink", "--w", "2100", "--anchor", "left"])
     e = _item(ws, "kitchen/island_perpendicular", "K_run_sink")
-    assert e["w"] == 1800
+    assert e["w"] == 2100
     assert left_end(e) == pytest.approx(before, abs=0.2)
 
 
@@ -70,7 +70,7 @@ def test_appliance_rules_follow_the_kitchen_model():
         prepare(["add-appliance", "optie_2", "K_island", "hob", "--offset", "1500"])
     ws, _ = prepare(["move-appliance", "optie_2", "K_run_sink", "sink", "--by", "300"])
     feats = {f["role"]: f["offset"] for f in _item(ws, "kitchen/island_perpendicular", "K_run_sink")["features"]}
-    assert feats["sink"] == 1420
+    assert feats["sink"] == 1695
 
 
 def test_move_wall_slides_along_the_slanted_wall_and_drags_rooms():

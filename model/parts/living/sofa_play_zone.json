@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "U-shaped sofa (sofa_l + right leg) with its back 0.5 m from the front window, kids' play zone in front of its open side, wall-mounted TV on the hall wall, rug, wall art, hanging plant in the window corner.",
+ "description": "U-couch of optie_5 (owner 2026-12-10: back run along the end wall W_left, leg along the front window, chaise longue at the garden end, open towards the hall wall), wall TV on the hall wall facing it, rug inside the U, kids' play zone beside the chaise, wall art, hanging plant on the end wall.",
  "items": [
   {
    "id": "L_tv",
@@ -8,47 +8,47 @@
    "x": 3000,
    "y": 2243,
    "rotation": 270,
-   "note": "Owner 2026-12-09 (Pascal optie_2 v119): TV centred on the living-room face of W_entree (x 3030, y 1150-3335 in optie_2's original_1985 hall) -> y 2243 (screen y 1628-2858, ~480 mm from both wall ends); it hung 580 mm past the wall end at y 3335 before. The U-sofa's right leg (y 1450-2550, back 800 high) stands under it, so z0 850 (50 mm above the sofa back, screen centre ~1.27 m; owner: height is secondary). The U faces the garden, so the TV is beside the sofa, not in front of it. Owner 2026-12-08: 55\" (w 1230) moved y 3000 -> 3300 (y 2685-3915, 35 mm from the inside corner at y 3950) so the U-sofa's right leg (to y 2550, back ~800 high) does not cover the bottom of the screen (z0 750). The U faces the garden, so the TV is beside the sofa, not in front of it: TV position / need to be confirmed by the owner. Owner 2026-12-04: no TV cabinet, TV hung on the hall wall (flat bracket, screen centre ~1.17 m); floor under it free. Was a 1800 x 420 media unit. 2026-12-07 (owner 2026-12-07: use optie_3's hallway): the solid hall wall now ends at y 3950 (W_entree_solid + G_hall's stair segment, living face x 3030, y 1150-3950), so the screen moved y 3500 -> 3000 (y 2275-3725), the same position as optie_3 (225 mm clear of the inside corner at y 3950). Was y 3500 (2775-4225) on the full-length W_entree_o2.",
+   "note": "2026-12-10: unchanged position, now faces the open side of the optie_5 U-couch (~2.0 m from the end-wall run's back), as in optie_5. Owner 2026-12-09 (Pascal optie_2 v119): TV centred on the living-room face of W_entree (x 3030, y 1150-3335 in optie_2's original_1985 hall) -> y 2243 (screen y 1628-2858, ~480 mm from both wall ends); it hung 580 mm past the wall end at y 3335 before. The U-sofa's right leg (y 1450-2550, back 800 high) stands under it, so z0 850 (50 mm above the sofa back, screen centre ~1.27 m; owner: height is secondary). The U faces the garden, so the TV is beside the sofa, not in front of it. Owner 2026-12-08: 55\" (w 1230) moved y 3000 -> 3300 (y 2685-3915, 35 mm from the inside corner at y 3950) so the U-sofa's right leg (to y 2550, back ~800 high) does not cover the bottom of the screen (z0 750). The U faces the garden, so the TV is beside the sofa, not in front of it: TV position / need to be confirmed by the owner. Owner 2026-12-04: no TV cabinet, TV hung on the hall wall (flat bracket, screen centre ~1.17 m); floor under it free. Was a 1800 x 420 media unit. 2026-12-07 (owner 2026-12-07: use optie_3's hallway): the solid hall wall now ends at y 3950 (W_entree_solid + G_hall's stair segment, living face x 3030, y 1150-3950), so the screen moved y 3500 -> 3000 (y 2275-3725), the same position as optie_3 (225 mm clear of the inside corner at y 3950). Was y 3500 (2775-4225) on the full-length W_entree_o2.",
    "w": 1230,
    "z0": 850
   },
   {
    "id": "H_living",
    "type": "person_standing",
-   "x": 1700,
-   "y": 4500,
+   "x": 3650,
+   "y": 4700,
    "rotation": 0,
    "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing in the living room"
   },
   {
    "id": "L_play_mat",
    "type": "rug",
-   "x": 1290,
-   "y": 3300,
+   "x": 2400,
+   "y": 4305,
    "rotation": 0,
-   "w": 2200,
-   "d": 1150,
+   "w": 1200,
+   "d": 1700,
    "label": "Kids' play zone",
    "color": "#C9D7C3",
-   "note": "Owner 2026-12-08: Kids' play zone moved from the window (bench removed, sofa there now) to the free floor in front of the U-sofa's open side: x 190-2390, y 2725-3875 (2200 x 1150, ~2.5 m2), in view from all three sofa sides; the route kitchen -> sofa passes beside it on the hall-wall side (x 2390-3030)."
+   "note": "2026-12-10 (optie_5 U-couch): the couch and its chaise now fill x 10-2510 / y 160-4160, so the play zone moved beside the chaise: x 1800-3000 / y 3455-5155 (1200 x 1700, ~2.0 m2, was 2200 x 1150), clear of the hall-door swing (x 3140-3920, to y 4115) and of the kitchen (y 5160), in view from the couch; the hall door -> kitchen route keeps x 3140-4200. Owner 2026-12-08: Kids' play zone moved from the window (bench removed, sofa there now) to the free floor in front of the U-sofa's open side: x 190-2390, y 2725-3875 (2200 x 1150, ~2.5 m2), in view from all three sofa sides; the route kitchen -> sofa passes beside it on the hall-wall side (x 2390-3030)."
   },
   {
    "id": "H_child",
    "type": "person_child",
-   "x": 1300,
-   "y": 3300,
+   "x": 2400,
+   "y": 4300,
    "rotation": 0,
    "note": "Scale figure (ignored by the checks). Child in the play zone in front of the U-sofa."
   },
   {
    "id": "L_rug",
    "type": "rug",
-   "x": 1540,
-   "y": 2000,
+   "x": 1750,
+   "y": 2200,
    "rotation": 0,
    "w": 2000,
-   "d": 1600,
-   "note": "Owner 2026-12-08: Rug in the U-sofa (x 540-2540, y 1200-2800), partly under the seats."
+   "d": 2000,
+   "note": "2026-12-10: re-placed inside the optie_5 U-couch as optie_5 has it (x 750-2750, y 1200-3200, 2000 x 2000), optie_2's own colour kept. Before: 2000 x 1600 at x 540-2540 / y 1200-2800 inside the window U-sofa."
   },
   {
    "id": "L_art_1",
@@ -75,33 +75,33 @@
    "id": "L_plant",
    "type": "plant_hanging",
    "x": 250,
-   "y": 250,
+   "y": 4450,
    "rotation": 90,
-   "note": "Owner 2026-12-08: Moved to the window corner behind the U-sofa (x 0-500, y 0-500, in the 500 mm strip between the sofa back and the window), bracket on the end wall: the trailing foliage no longer hangs over a seat or the play zone. Owner 2026-12-04: hanging plant from the end wall (bracket at ~2.15 m, pot ~250 off the wall) at the window end of the chaise, instead of the tall cabinet: vertical accent that breaks the low sofa / bench line. Bracket needs a plug fixing in the end wall. 2026-12-04: hangs above the play zone - keep the pot above ~1.6 m or move it if the trailing foliage is in reach of the kids."
+   "note": "2026-12-10: the window corner is now the optie_5 couch's corner seat, so the hanging plant moved along the end wall to just past the chaise's garden end (x 0-500, y 4200-4700): not above a seat or the play zone. Owner 2026-12-08: Moved to the window corner behind the U-sofa (x 0-500, y 0-500, in the 500 mm strip between the sofa back and the window), bracket on the end wall: the trailing foliage no longer hangs over a seat or the play zone. Owner 2026-12-04: hanging plant from the end wall (bracket at ~2.15 m, pot ~250 off the wall) at the window end of the chaise, instead of the tall cabinet: vertical accent that breaks the low sofa / bench line. Bracket needs a plug fixing in the end wall. 2026-12-04: hangs above the play zone - keep the pot above ~1.6 m or move it if the trailing foliage is in reach of the kids."
   },
   {
    "id": "L_sofa_u",
    "type": "sofa_l",
-   "x": 1286.5,
-   "y": 1525,
+   "x": 1260,
+   "y": 1710,
    "rotation": 180,
-   "w": 2553,
-   "d": 2050,
-   "label": "U-sofa: back run + left leg",
+   "w": 2500,
+   "d": 3100,
+   "label": "U-couch: window leg + end-wall run",
    "color": "#8A5A1C",
-   "note": "Owner 2026-12-08: U-shaped (three-sided) sofa at the street side, back run facing the front window. sofa_l 2553 x 2050 rot 180: back run x 10-2563 / y 500-1450 (back 500 mm from the inner face of the front facade/window, 10 mm off W_left and the WC wall x 2573), left leg along the end wall x 10-960 / y 500-2550. Third side = L_sofa_u_right. Inner seating area x 960-2120 / y 1450-2550 (1.16 x 1.10 m) opens towards the garden. Replaces the Fat Joe L_sofa and the window bench cabinet L_bench (removed: 'remove the cabinets at the street side'). The 'front clearance blocked by L_sofa_u_right' warning is the U's own corner (two pieces of one sofa), not an obstruction."
+   "note": "Owner sketch pad 2026-12-10 ('Use the couch of option 5', blue loop over the whole front of the living room): optie_5's U-couch (part living/u_couch_end_wall, same model, size and place) replaces optie_2's window U-sofa (sofa_l 2553 x 2050 + sofa_1_5 right leg L_sofa_u_right, removed). sofa_l 2500 x 3100 rot 180: leg along the front facade (x 10-2510, back 150 off the facade under the window) and back run along the end wall W_left to y 3260; the chaise L_sofa_chaise closes the garden end. Open side towards the hall wall and the wall TV. Owner sketch 2026-12-09: pink U on the end wall. sofa_l rot 180: run along the front facade (x 10-2510, back 150 off the facade under the window), return along W_left to y ~4160. 2026-12-09: return shortened to y 3260 so the chaise longue takes the garden end."
   },
   {
-   "id": "L_sofa_u_right",
-   "type": "sofa_1_5",
-   "x": 2570,
-   "y": 2000,
-   "rotation": 270,
-   "w": 1100,
-   "d": 900,
-   "label": "U-sofa: right leg",
+   "id": "L_sofa_chaise",
+   "type": "sofa_chaise_end",
+   "x": 860,
+   "y": 3710,
+   "rotation": 90,
+   "w": 900,
+   "d": 1700,
+   "label": "U-couch: chaise longue",
    "color": "#8A5A1C",
-   "note": "Owner 2026-12-08: Right leg of the U-sofa: sofa_1_5 1100 x 900 rot 270, back against the hall wall W_entree_solid (x 2120-3020, y 1450-2550), its seat starting at the back run's front line. It stands past the back run's end (x 2563) because the WC wall limits the back run to x 2563 below y 1150; this widens the U interior from ~700 to 1160 mm. Ends at y 2550, below the TV (now y 2685-3915)."
+   "note": "Owner sketch pad 2026-12-10: optie_5's chaise longue end of the U-couch (same model/size/place as L_sofa_chaise_o5): 900 wide (y 3260-4160), 1700 long from the end wall (x 10-1710). Owner 2026-12-09 (chat): 'the garden side of the couch should be a chaise longue'. Replaces the 1.5-seat short leg: 900 wide (y 3260-4160), 1700 long from the end wall side (x 10-1710), head end in line with the end-wall run's back, outer arm on the garden side."
   }
  ]
 }
