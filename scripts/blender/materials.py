@@ -161,6 +161,21 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
         nt.links.new(col_out, bsdf.inputs["Base Color"])
         _add_bump(nt, bsdf, wave.outputs["Fac"], max(bump_s, 0.25), 0.018)
 
+    elif pattern == "oak_veneer":
+        # Seamless quarter-cut oak veneer (door leaves, linings): fine vertical grain, no plank seams
+        mapping.inputs["Scale"].default_value = (2.0 * scale, 0.25 * scale, 0.25 * scale)
+        wave = nt.nodes.new("ShaderNodeTexWave")
+        wave.wave_type = "BANDS"
+        wave.bands_direction = "X"
+        wave.inputs["Scale"].default_value = 1.6
+        wave.inputs["Distortion"].default_value = 7.0
+        wave.inputs["Detail"].default_value = 3.0
+        wave.inputs["Detail Scale"].default_value = 1.5
+        nt.links.new(mapping.outputs["Vector"], wave.inputs["Vector"])
+        _, grain_col = _mix_rgba(nt, wave.outputs["Fac"], c1, c2)
+        nt.links.new(grain_col, bsdf.inputs["Base Color"])
+        _add_bump(nt, bsdf, wave.outputs["Fac"], bump_s, 0.004)
+
     elif pattern == "veined_stone":
         wave = nt.nodes.new("ShaderNodeTexWave")
         wave.wave_type = "BANDS"
@@ -431,6 +446,46 @@ def architectural_glass(name: str = "styled_glass") -> bpy.types.Material:
     return m
 
 
+def fluted_glass(name: str = "styled_fluted_glass", pitch_m: float = 0.014) -> bpy.types.Material:
+    """Reeded / fluted (ribbed) clear glass: vertical half-round flutes of `pitch_m` (in object space, so build the
+    pane mesh at real size, unscaled) on rough transmissive glass. Shadow rays pass (no dark caustic blobs)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    m.diffuse_color = (0.86, 0.89, 0.91, 0.55)  # Workbench / glTF fallback: milky glass
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (0.95, 0.97, 0.98, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.12
+    bsdf.inputs["IOR"].default_value = 1.5
+    trans_in = bsdf.inputs.get("Transmission Weight") or bsdf.inputs.get("Transmission")
+    trans_in.default_value = 1.0
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    wave = nt.nodes.new("ShaderNodeTexWave")
+    wave.wave_type = "BANDS"
+    wave.bands_direction = "X"
+    wave.wave_profile = "SIN"
+    wave.inputs["Scale"].default_value = 2 * math.pi / (20.0 * pitch_m)  # Blender bands: phase = 20 * scale * x
+    nt.links.new(coord.outputs["Object"], wave.inputs["Vector"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 1.0
+    bump.inputs["Distance"].default_value = 0.004
+    nt.links.new(wave.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    # light/dark flute shading in the base colour too, so the reeds read in EEVEE and at a distance
+    _, col = _mix_rgba(nt, wave.outputs["Fac"], (0.62, 0.66, 0.70), (0.97, 0.98, 0.99))
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    out = nt.nodes.get("Material Output")
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    tr.inputs["Color"].default_value = (0.9, 0.92, 0.93, 1.0)
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lp.outputs["Is Shadow Ray"], mix.inputs["Fac"])
+    nt.links.new(bsdf.outputs["BSDF"], mix.inputs[1])
+    nt.links.new(tr.outputs["BSDF"], mix.inputs[2])
+    nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    return m
+
+
 def warm_emission(name: str = "styled_bulb", strength: float = 12.0) -> bpy.types.Material:
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -508,6 +563,9 @@ def build_style_palette(style: dict) -> dict[str, bpy.types.Material]:
             "metallic": 0.9,
         },
         "foliage": {"color": "#55714A", "pattern": "solid", "roughness": 0.65},
+        # Interior door "fluted_oak" (owner reference photo 2026-12-10): warm oak veneer leaf + lining, black pull
+        "door_oak": {"color": "#C58A52", "secondary_color": "#B67C47", "pattern": "oak_veneer", "roughness": 0.5},
+        "door_pull": {"color": "#1C1C1D", "pattern": "solid", "roughness": 0.45},
     }
     out: dict[str, bpy.types.Material] = {}
     defaults["kitchen_island_worktop"] = {**defaults["kitchen_worktop"], **mats_spec.get("kitchen_worktop", {})}
@@ -516,6 +574,7 @@ def build_style_palette(style: dict) -> dict[str, bpy.types.Material]:
         out[key] = build_pbr_material(f"style_{key}", merged)
     # Extra built-ins
     out["glass"] = architectural_glass("style_glass")
+    out["fluted_glass"] = fluted_glass("style_fluted_glass")
     out["ceramic_white"] = build_pbr_material("style_ceramic_white", {"color": "#F7F6F2", "roughness": 0.22})
     out["hob_glass"] = build_pbr_material("style_hob_glass", {"color": "#18181A", "roughness": 0.08, "metallic": 0.1})
     out["screen_dark"] = build_pbr_material("style_screen_dark", {"color": "#141517", "roughness": 0.14})

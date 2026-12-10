@@ -112,8 +112,10 @@ class OpeningSpec(_Strict):
     # "closed": solid interior door leaf + frame + lever handles;
     # "glass": glass door leaf in slim frame + vertical pull handles (even in a solid wall); on door_pair /
     #          sliding_door: glazed garden doors (Blender + Pascal glaze every opening with leaf "glass");
-    # "cabinet": flush full-height cabinet-style door panel matching adjacent wardrobe fronts
-    leaf: Literal["closed", "glass", "cabinet"] | None = None
+    # "cabinet": flush full-height cabinet-style door panel matching adjacent wardrobe fronts;
+    # "fluted_oak": oak-veneer leaf with a tall rounded-rectangle reeded (fluted) glass vision panel, oak casing,
+    #               black square pull (owner reference photo 2026-12-10, hall -> living door)
+    leaf: Literal["closed", "glass", "cabinet", "fluted_oak"] | None = None
     confidence: str = "design"
     note: str = ""
 
@@ -137,8 +139,8 @@ class OpeningModify(_Strict):
     height: float | None = None
     sill: float | None = None
     swing: Swing | None = None
-    # "closed" | "glass" | "cabinet" (see OpeningSpec.leaf)
-    leaf: Literal["closed", "glass", "cabinet"] | None = None
+    # "closed" | "glass" | "cabinet" | "fluted_oak" (see OpeningSpec.leaf)
+    leaf: Literal["closed", "glass", "cabinet", "fluted_oak"] | None = None
     note: str | None = None
 
 

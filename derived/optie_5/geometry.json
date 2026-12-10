@@ -1087,7 +1087,8 @@
    "swing": {
     "into": "left",
     "hinge": "end"
-   }
+   },
+   "leaf": "fluted_oak"
   },
   {
    "id": "O_storage_living_o5",

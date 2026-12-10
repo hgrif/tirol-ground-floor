@@ -23,7 +23,8 @@
    "height": 2100,
    "sill": 0,
    "swing": {"into": "left", "hinge": "end"},
-   "note": "1985 p.16 (confidence original_drawing, position scaled from the page photo, +-10 cm, not dimensioned): door in the cross partition between the kitchen-side wall corner and the stair wall, about 78 cm leaf, hinged at the stair end, opening into the living room; light switch on the living side at its left end."
+   "leaf": "fluted_oak",
+   "note": "1985 p.16 (confidence original_drawing, position scaled from the page photo, +-10 cm, not dimensioned): door in the cross partition between the kitchen-side wall corner and the stair wall, about 78 cm leaf, hinged at the stair end, opening into the living room; light switch on the living side at its left end. Leaf (owner 2026-12-10, reference photo): oak veneer with a tall rounded-rectangle fluted (reeded) glass panel, oak lining, black square pull."
   }
  ],
  "rooms_modify": [

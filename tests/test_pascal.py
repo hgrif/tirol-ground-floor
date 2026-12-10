@@ -695,10 +695,11 @@ def test_cabinet_runs_follow_pascal_rules(exported):
 # the openings that must be glass doors per plan: garden doors in the extension rear glazing + the hall door
 GLASS_DOORS = {
     "current": {"O_dining_doors", "O_kitchen_doors"},
-    # 2026-12-08: optie_1 glass wall removed; optie_1-3 hall back to the 1985 drawing (no glass hall door)
-    "optie_1": {"O_dining_doors", "O_kitchen_doors"},
-    "optie_2": {"O_dining_doors", "O_kitchen_doors"},
-    "optie_3": {"O_dining_doors", "O_kitchen_doors"},
+    # 2026-12-08: optie_1 glass wall removed; optie_1-3 hall back to the 1985 drawing; 2026-12-10: its hall door
+    # is an oak door with a fluted glass panel (leaf "fluted_oak"), glazed in Pascal like a glass door
+    "optie_1": {"O_dining_doors", "O_kitchen_doors", "O_living_hall_1985"},
+    "optie_2": {"O_dining_doors", "O_kitchen_doors", "O_living_hall_1985"},
+    "optie_3": {"O_dining_doors", "O_kitchen_doors", "O_living_hall_1985"},
     "optie_4": {"O_dining_doors", "O_kitchen_doors", "O_living_hall"},
 }
 
@@ -728,7 +729,9 @@ def test_walls_and_frames_are_painted_from_the_style(exported):
         want = {face: f.wall for face, s in sides.items() if s == "interior"} | accent
         assert w.get("slots", {}) == want, w["id"]
     for o in (n for n in nodes if n["type"] in ("door", "window") and n.get("openingKind") != "opening"):
-        assert o["slots"]["frame"] == o["slots"]["casing-a"] == o["slots"]["casing-b"] == f.joinery, o["id"]
+        oak = o["metadata"].get("leaf") == "fluted_oak"  # oak door: frame and casing in oak, not the joinery colour
+        want = pascal.FLUTED_OAK_COLOUR if oak else f.joinery
+        assert o["slots"]["frame"] == o["slots"]["casing-a"] == o["slots"]["casing-b"] == want, o["id"]
     assert scene["nodes"]["site_tirol-104"]["metadata"]["tirol_export"]["style"]["name"] == f.style
 
 
@@ -753,7 +756,7 @@ def test_glass_doors_are_glazed(name):
     for n in nodes:
         if n["type"] == "door" and n["metadata"]["tirol_id"] in glass:
             assert [s["type"] for s in n["segments"]] == ["glass"] and n["segments"][0]["heightRatio"] == 1
-            assert n["metadata"]["leaf"] == "glass"
+            assert n["metadata"]["leaf"] in ("glass", "fluted_oak")
 
 
 def test_doors_in_glass_walls_are_glass_in_the_data():

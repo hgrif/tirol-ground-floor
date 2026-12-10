@@ -1127,7 +1127,8 @@
    "swing": {
     "into": "left",
     "hinge": "end"
-   }
+   },
+   "leaf": "fluted_oak"
   },
   {
    "id": "O_end_wall_storage",

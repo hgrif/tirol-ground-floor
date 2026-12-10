@@ -498,8 +498,9 @@ def library_parquet(colour: str) -> str:
 
 
 def glazed(o: dict) -> bool:
-    """A glass door: the opening's ``leaf`` is ``"glass"`` (plan / variant data; the Blender build reads the same)."""
-    return o["kind"] in ("door", "door_pair", "sliding_door") and o.get("leaf") == "glass"
+    """A glass door: the opening's ``leaf`` is ``"glass"`` or ``"fluted_oak"`` (an oak leaf with a reeded glass panel;
+    plan / variant data, the Blender build reads the same)."""
+    return o["kind"] in ("door", "door_pair", "sliding_door") and o.get("leaf") in ("glass", "fluted_oak")
 
 
 def glass_segments() -> list[dict]:
@@ -509,6 +510,8 @@ def glass_segments() -> list[dict]:
 
 
 GLASS_DOOR_STILE = 0.07  # m: slim stiles / rails around a glass pane (Pascal's panelled default is 0.11)
+FLUTED_OAK_STILE = 0.13  # m: wide oak margins around the fluted panel of a "fluted_oak" leaf
+FLUTED_OAK_COLOUR = "#b9824f"  # oak veneer of a "fluted_oak" door leaf, frame and casing
 INTERIOR_PROBE = 100.0  # mm beyond a wall face where we look whether that side is inside the house
 
 
@@ -548,10 +551,12 @@ def opening_finish(o: dict, finish: Finish) -> dict:
         return {}
     if o["kind"] == "window":
         return {"slots": {k: finish.joinery for k in ("frame", "sill", "casing-a", "casing-b")}}
-    out: dict = {"slots": {k: finish.joinery for k in ("frame", "panel", "casing-a", "casing-b")}}
+    oak = o.get("leaf") == "fluted_oak"
+    colour = FLUTED_OAK_COLOUR if oak else finish.joinery
+    out: dict = {"slots": {k: colour for k in ("frame", "panel", "casing-a", "casing-b")}}
     if glazed(o):
-        out |= {"segments": glass_segments(),
-                "contentPadding": [GLASS_DOOR_STILE, GLASS_DOOR_STILE]}  # fmt: skip
+        stile = FLUTED_OAK_STILE if oak else GLASS_DOOR_STILE
+        out |= {"segments": glass_segments(), "contentPadding": [stile, stile]}
     return out
 
 
