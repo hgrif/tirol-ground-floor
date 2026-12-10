@@ -1336,11 +1336,10 @@ def build_item(it: dict, coll) -> None:
             styled_furniture.chrome_material(),
             styled_furniture.canvas_material(),
         )
-    elif t == "dining_table_organic":  # pebble top from the footprint, two pedestals, 3 + 3 + 2 chairs
-        top = prism(f"{it['id']}_top", it["polygon"], h - 0.04, h, f.coll, wood)
-        top["item_id"] = it["id"]
-        for sx in (-1, 1):
-            f.box(sx * w * 0.28, 0, 0.0, 0.16, 0.16, h - 0.04, wood, cyl=True)
+    elif t == "dining_table_organic":  # the owner's lacquered pebble table, as styled mode, + 3 + 3 + 1 + 1 chairs
+        styled_furniture.build_organic_table(
+            styled_furniture.StyledItemFrame(it, coll), styled_furniture.lacquer_material()
+        )
         _chairs(f, item_mat("_chair", (0.30, 0.30, 0.32), roughness=0.7))
     elif t == "ottoman":
         f.box(0, 0, 0.0, w * 0.9, d * 0.9, 0.06, dark)  # recessed plinth on glides

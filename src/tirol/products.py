@@ -235,12 +235,11 @@ def variant_report(geo: dict, products: dict[str, Product], style: dict | None =
         row["count"] += 1
         if p is not None:
             est = (p.dimensions_mm or {}).get("estimated") or {}
-            row.update(
-                product=p.id,
-                how="direct",
-                model=(p.model3d or {}).get("kind", "none"),
-                dims="listed" + (f" (+ estimated {', '.join(est)})" if est else ""),
-            )
+            if (p.dimensions_mm or {}).get("listed"):
+                dims = "listed" + (f" (+ estimated {', '.join(est)})" if est else "")
+            else:  # no shop listing (e.g. a product known only from a photo)
+                dims = f"estimated only ({', '.join(est)})" if est else "unknown"
+            row.update(product=p.id, how="direct", model=(p.model3d or {}).get("kind", "none"), dims=dims)
         else:
             row.update(model="stand_in GLB" if t in assets else "procedural", dims="library")
     for p, host in implied_products(items, picks):
@@ -396,10 +395,12 @@ def _print_variant(name: str) -> int:
     style = json.loads(style_path.read_text()) if style_path.is_file() else {}
     rows = variant_report(geo, load_products(), style)
     w = max(30, *(len(r["type"]) + 2 for r in rows))
-    print(f"{'item type':<{w}}{'n':>3}  {'product':<20}{'link':<9}{'3D model':<14}dimensions")
+    pw = max(20, *(len(r["product"]) + 2 for r in rows))
+    print(f"{'item type':<{w}}{'n':>3}  {'product':<{pw}}{'link':<9}{'3D model':<14}dimensions")
     for r in rows:
         print(
-            f"{r['type']:<{w}}{r['count']:>3}  {r['product'] or '-':<20}{r['how'] or '-':<9}{r['model']:<14}{r['dims']}"
+            f"{r['type']:<{w}}{r['count']:>3}  {r['product'] or '-':<{pw}}{r['how'] or '-':<9}{r['model']:<14}"
+            f"{r['dims']}"
         )
     n_real = sum(1 for r in rows if r["product"])
     print(f"{n_real} of {len(rows)} item types are real products (tirol_main stand-ins: generic GLBs)")
