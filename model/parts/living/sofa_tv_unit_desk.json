@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Fat Joe corner sofa along the front, wall TV on the hall wall over a pink rug, an armchair, kids' play corner (toy cabinet, play rug) with a Plump lounge chair by the party wall (owner 2026-12-10). TV unit against the hall wall removed (owner 2026-12-09); part name kept.",
+ "description": "Fat Joe corner sofa along the front, wall TV on the hall wall over a pink rug, a Plump lounge chair facing the sofa, kids' play corner (toy cabinet, play rug) with a Plump lounge chair by the party wall (owner 2026-12-10). TV unit against the hall wall removed (owner 2026-12-09); part name kept.",
  "items": [
   {
    "id": "L_sofa",
@@ -10,15 +10,6 @@
    "rotation": 180,
    "color": "#8A5A1C",
    "note": "Owner 2026-12-06 (product pick): Loods 5 'Fat Joe' corner sofa, chaise left (library sofa_fat_joe, 3200 x 1700 x 670, ochre/brown tufted velvet, photo data/inspiratie/couch.jpg). Rotation 180: backed run (3200) against W_left, x 10..1010, y 10..3210, facing the TV; the chaise (1700 x 1000, no back rest) under the front window, x 10..1710, y 10..1010 - chaise on the left as seen from the TV ('links'). Replaces the 2550 x 3250 sofa_l; frees ~850 along the front wall to W_wc_living. Previous: Owner 2026-12-04: L-shaped sofa (library sofa_l, legs 950 deep) extended to span the full front street wall between W_left (x 0) and W_wc_living (x 2573). Rotation 180: main run x 10..2560 (10 mm off W_left, 13 mm off W_wc_living), return leg y 10..3260 (10 mm off W_front)."
-  },
-  {
-   "id": "L_armchair",
-   "type": "armchair",
-   "x": 2000,
-   "y": 3900,
-   "rotation": 315,
-   "style_tag": "accent_primary",
-   "note": "Owner 2026-12-08: moved closer to the sofa, (2700, 4500) -> (2000, 3900), same 315 angle facing the sofa/TV; clears the TV front zone, the hall glass door O_hall_glass_door and the stair-cupboard door swing. Previous: Armchair angled towards the sofa as on the sketch."
   },
   {
    "id": "H_living",
@@ -87,6 +78,15 @@
    "label": "Pink rug",
    "color": "#B96A8A",
    "note": "Owner sketch pad 2026-12-10 ('Rug': 'Add pink rug'): pink rug between the sofa and the TV wall, x 925..2925, y 1200..3600 (2000 x 2400, generic resizable rug in the shag pink #B96A8A; the rug_shag_pink product is fixed 2500 x 3500 and would not fit between sofa and hall wall). Soft: runs under the sofa's front edge and the armchair. Starts 50 mm clear of the W_shaft corner."
+  },
+  {
+   "id": "L_armchair",
+   "type": "armchair_plump",
+   "x": 2000,
+   "y": 3900,
+   "rotation": 315,
+   "label": "Fauteuil Plump",
+   "note": "Owner 2026-12-10: the generic armchair becomes a second Nous Living Fauteuil Plump (900 x 900, bronze), same spot and 315 angle facing the sofa/TV; the kids'-corner Plump (L_plump) stays. Earlier: owner 2026-12-08 moved the armchair closer to the sofa, (2700, 4500) -> (2000, 3900)."
   }
  ]
 }

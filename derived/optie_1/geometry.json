@@ -3494,42 +3494,6 @@
    "l_leg": 1000
   },
   {
-   "id": "L_armchair",
-   "type": "armchair",
-   "name": "Armchair",
-   "category": "living",
-   "polygon": [
-    [
-     2000.0,
-     3299.0
-    ],
-    [
-     2601.0,
-     3900.0
-    ],
-    [
-     2000.0,
-     4501.0
-    ],
-    [
-     1399.0,
-     3900.0
-    ]
-   ],
-   "center": [
-    2000.0,
-    3900.0
-   ],
-   "rotation_deg": 315.0,
-   "w": 850,
-   "d": 850,
-   "z0": 0,
-   "h": 900,
-   "features": {},
-   "feature_offsets": [],
-   "style_tag": "accent_primary"
-  },
-  {
    "id": "H_living",
    "type": "person_standing",
    "name": "Person, standing (scale figure, 1.75 m)",
@@ -3774,6 +3738,41 @@
    "features": {},
    "feature_offsets": [],
    "color": "#B96A8A"
+  },
+  {
+   "id": "L_armchair",
+   "type": "armchair_plump",
+   "name": "Fauteuil Plump",
+   "category": "living",
+   "polygon": [
+    [
+     2000.0,
+     3263.6
+    ],
+    [
+     2636.4,
+     3900.0
+    ],
+    [
+     2000.0,
+     4536.4
+    ],
+    [
+     1363.6,
+     3900.0
+    ]
+   ],
+   "center": [
+    2000.0,
+    3900.0
+   ],
+   "rotation_deg": 315.0,
+   "w": 900,
+   "d": 900,
+   "z0": 0,
+   "h": 800,
+   "features": {},
+   "feature_offsets": []
   }
  ],
  "levels": {
