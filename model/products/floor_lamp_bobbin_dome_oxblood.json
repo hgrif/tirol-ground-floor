@@ -1,0 +1,51 @@
+{
+  "$schema": "product.schema.json",
+  "id": "floor_lamp_bobbin_dome_oxblood",
+  "name": "Floor lamp with dome shade on a twisted bobbin stem (oxblood lacquer)",
+  "kind": "furniture",
+  "status": "owner_pick",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "2026-12-10",
+  "retrieved": "2026-12-10",
+  "library_keys": [
+    "floor_lamp"
+  ],
+  "implied_by": [],
+  "dimensions_mm": {
+    "estimated": {
+      "w": 450,
+      "d": 450,
+      "h": 1550,
+      "shade_d": 450,
+      "shade_h": 180,
+      "stem_bead_d": 52,
+      "base_d": 280
+    },
+    "source": "Estimated from the owner's in-situ photo (brand unknown, no listing). Pixel extents of the red mask: shade 173 px wide x 70 px high (y 553..622), stem beads ~20 px wide at a ~22 px pitch, so shade height = 0.40 x Ø and bead Ø = 0.115 x Ø. Scale: shade assumed Ø 450 (typical for this lamp type); then the sofa back at the wall (top y 850) ends up ~800 mm high when the lamp is 1550 high, which is plausible for this sofa. Base hidden behind the sofa: a round disc Ø ~280 is assumed. Confidence: estimate (+-100 mm height, +-50 mm shade)."
+  },
+  "colour": {
+    "name": "Oxblood / burgundy gloss lacquer (shade, stem and neck)",
+    "hex": "#601B1D",
+    "source": "pixel median of the red mask (r-g > 45, r-b > 30) in data/inspiratie/tirol-woonkamer/26_504121752061980051.jpg: shade x 140..290 / y 560..615 = #611819, stem x 195..230 / y 640..990 = #5F1D21"
+  },
+  "model3d": {
+    "kind": "procedural",
+    "builder": "scripts/blender/furniture.py:build_floor_lamp",
+    "glb": ""
+  },
+  "photos": [
+    {
+      "path": "data/products/floor_lamp_bobbin_dome_oxblood/01_front.jpg",
+      "view": "front",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-10",
+      "note": "Owner's Tirol living-room board; the lamp is the floor-standing one at the left, behind the sofa (partly hidden)"
+    }
+  ],
+  "notes": "Hemispherical (slightly flattened) dome shade with a thin straight lip, short neck, twisted bobbin stem of round beads spiralling up, one glossy oxblood finish throughout. Lamp is off in the photo; bulb and base not visible."
+}

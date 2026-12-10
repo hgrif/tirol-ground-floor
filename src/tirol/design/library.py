@@ -120,7 +120,9 @@ _ITEMS = [
     _i("rug_round", "Round rug", "living", 2000, 2000, 5, soft=True, resizable=True, min_w=1200, max_w=3200),
     _i("pendant_light", "Pendant light (ceiling-hung)", "living", 450, 450, 240, z0=1820, soft=True,
        resizable=True, min_w=200, max_w=1400, note="Suspended above dining table or kitchen island; does not block floor."),
-    _i("floor_lamp", "Floor lamp", "living", 400, 400, 1650, soft=True),
+    _i("floor_lamp", "Floor lamp", "living", 450, 450, 1550, soft=True,
+       note="Owner pick 2026-12-10: oxblood dome shade on a twisted bobbin stem (model/products/"
+            "floor_lamp_bobbin_dome_oxblood.json); footprint = shade Ø, dims estimated from the photo."),
     _i("plant", "Indoor potted plant", "living", 450, 450, 1450, soft=True, resizable=True, min_w=250, max_w=800),
     _i("wall_art", "Framed wall art", "living", 1000, 40, 1100, z0=1000, soft=True, resizable=True,
        min_w=400, max_w=2000, note="Wall-hung art frame; does not block floor."),

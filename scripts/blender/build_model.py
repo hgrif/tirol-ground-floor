@@ -1348,6 +1348,11 @@ def build_item(it: dict, coll) -> None:
         f.box(0, -0.02, 0.30, w - 0.04, d - 0.08, max(h - 0.30, 0.15), white)  # mattress
         f.box(0, d / 2 - 0.04, 0.0, w, 0.08, 0.95, item_mat("bedroom"))  # headboard (head end = local +y)
         f.box(0, d / 2 - 0.35, h, w - 0.2, 0.40, 0.08, item_mat("_pillow", (0.88, 0.88, 0.92)))
+    elif t == "floor_lamp":  # owner's pick: oxblood dome + twisted bobbin stem, same builder as the styled mode
+        bulb = bpy.data.materials.get("floor_lamp_bulb") or styled_materials.warm_emission("floor_lamp_bulb", 10.0)
+        styled_furniture.build_floor_lamp(
+            styled_furniture.StyledItemFrame(it, coll), styled_furniture.lacquer_material(it.get("color")), bulb
+        )
     elif t == "stove":
         f.box(0, 0, 0.0, w, d, h, dark)
         f.box(0, 0, h, 0.15, 0.15, 2.35 - h - f.z0, dark, cyl=True)
@@ -1835,8 +1840,8 @@ def _setup_styled_lighting(cols, geo: dict, style: dict, lighting_override: str 
             pl.shadow_soft_size = 0.25
             ob = bpy.data.objects.new(f"Practical_{idx}", pl)
             z = (it.get("z0", 0.0) + it.get("h", 300.0) * 0.2) * MM
-            if it.get("type") == "floor_lamp":
-                z = (it.get("h", 1650.0) - 240.0) * MM
+            if it.get("type") == "floor_lamp":  # inside the dome shade, just under the bulb
+                z = (it.get("z0", 0.0) + styled_furniture.floor_lamp_light_z_mm(it.get("h", 1550.0))) * MM
             ob.location = (it["center"][0] * MM, it["center"][1] * MM, z)
             cols["Lights"].objects.link(ob)
 

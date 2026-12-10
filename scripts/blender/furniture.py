@@ -1024,6 +1024,113 @@ def _build_person_procedural(it: dict, coll: bpy.types.Collection) -> None:
     f.sphere(0, -0.03 * d, H - head_h, min(0.40 * w, 0.70 * head_h), min(0.80 * d, 0.85 * head_h), head_h, skin)
 
 
+# --------------------------------------------------------------------------- owner's floor lamp (library floor_lamp)
+# Owner pick 2026-12-10 (model/products/floor_lamp_bobbin_dome_oxblood.json): photo
+# data/inspiratie/tirol-woonkamer/26_504121752061980051.jpg. Pixel medians of the red mask (r-g > 45, r-b > 30):
+# shade x 140..290 / y 560..615 = #611819, stem x 195..230 / y 640..990 = #5F1D21 -> one oxblood lacquer.
+FLOOR_LAMP_COLOUR = "#601B1D"
+FLOOR_LAMP_DOME = 0.40  # dome height / shade diameter (photo: 70 px over 173 px)
+
+
+FLOOR_LAMP_BULB = (0.005, 0.045, 0.085)  # m: gap under the dome top, lamp-holder height, bulb height
+
+
+def floor_lamp_light_z_mm(h_mm: float) -> float:
+    """Height of the warm practical light of a floor_lamp: 10 mm under the bulb, inside the dome shade."""
+    return h_mm - sum(FLOOR_LAMP_BULB) * 1000.0 - 10.0
+
+
+def lacquer_material(hex_color: str | None = None) -> bpy.types.Material:
+    """Glossy lacquered metal / wood (the floor lamp's oxblood finish)."""
+    from materials import build_pbr_material
+
+    hex_color = hex_color or FLOOR_LAMP_COLOUR
+    key = f"lacquer_{hex_color.lstrip('#').lower()}"
+    return bpy.data.materials.get(key) or build_pbr_material(key, {"color": hex_color, "roughness": 0.2})
+
+
+def _lathe(f: StyledItemFrame, rings, mat, segments: int = 32, cap_bottom: bool = False, cap_top: bool = False):
+    """Surface of revolution about the item's local z axis. `rings` = [(z, r)] (m, from the item's z0) where r is a
+    float or a function r(theta, z) (twisted shapes). Consecutive rings are joined; rings at r = 0 collapse."""
+    f.n += 1
+    name = f"{f.it['id']}_{f.n:02d}"
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    loops = []
+    for z, r in rings:
+        loop = []
+        for k in range(segments):
+            th = 2 * math.pi * k / segments
+            rr = r(th, z) if callable(r) else r
+            loop.append(bm.verts.new((rr * math.cos(th), rr * math.sin(th), z)))
+        loops.append(loop)
+    for i in range(len(loops) - 1):
+        a, b = loops[i], loops[i + 1]
+        for k in range(segments):
+            k2 = (k + 1) % segments
+            bm.faces.new((a[k], a[k2], b[k2], b[k]))
+    if cap_bottom:
+        bm.faces.new(list(reversed(loops[0])))
+    if cap_top:
+        bm.faces.new(loops[-1])
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bm.to_mesh(me)
+    bm.free()
+    for poly in me.polygons:
+        poly.use_smooth = True
+    ob = f._place(name, me, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, mat)
+    ob.location.z = f.z0
+    ob.scale = (1.0, 1.0, 1.0)
+    return ob
+
+
+def build_floor_lamp(f: StyledItemFrame, lacquer, bulb) -> None:
+    """Owner's floor lamp: one oxblood gloss lacquer throughout - a hemispherical dome shade (Ø = item width, height
+    0.40 x Ø, thin straight lip), a short neck and a twisted 'bobbin' stem of round beads spiralling up (bead Ø
+    ~0.12 x width, pitch ~1.1 x bead Ø, photo: ~17 beads over the visible stem), on a round disc base (hidden behind
+    the sofa in the photo: assumed Ø ~0.62 x width). Every part stays inside the item box."""
+    w, h = f.w, f.h
+    R = w / 2
+    dome_h = FLOOR_LAMP_DOME * w
+    z_shade = h - dome_h  # rim of the shade
+    # base: round disc with a softened top edge
+    rb, tb = 0.31 * w, 0.028
+    _lathe(f, [(0.0, 0.0), (0.0, rb), (tb - 0.008, rb), (tb, rb - 0.008), (tb, 0.0)], lacquer, segments=48)
+    # twisted bobbin stem: bead radius along a one-start helix (groove spirals up the stem)
+    r_out = 0.06 * w
+    r_core = 0.62 * r_out
+    pitch = 2.2 * r_out
+    z0s, z1s = tb, z_shade - 0.035
+    ramp = 0.6 * pitch
+
+    def stem_r(th: float, z: float) -> float:
+        s = (z - z0s) / pitch - th / (2 * math.pi)
+        u = 2 * (s - math.floor(s)) - 1  # -1..1 across one bead
+        bead = math.sqrt(max(0.0, 1 - u * u))
+        fade = min(1.0, (z - z0s) / ramp, (z1s - z) / ramp)  # beads swell in / out at both ends
+        return r_core + (r_out - r_core) * bead * max(0.0, fade)
+
+    n = max(8, int((z1s - z0s) / pitch * 20))
+    _lathe(f, [(z0s + (z1s - z0s) * i / n, stem_r) for i in range(n + 1)], lacquer, segments=24,
+           cap_bottom=True, cap_top=True)  # fmt: skip
+    # short neck from the stem to the shade rim (open below the bulb: the practical light sits there)
+    f.cyl(0, 0, z1s, 0.026, 0.026, z_shade - z1s, lacquer, segments=16)
+    # dome shade: ellipsoidal shell (outer surface up, inner surface back down), straight 12 mm lip, 3 mm wall
+    t, lip, na = 0.003, 0.012, 16
+    outer = [(z_shade, R), (z_shade + lip, R)]
+    outer += [(z_shade + lip + (dome_h - lip) * math.sin(a), R * math.cos(a))
+              for a in (math.pi / 2 * i / na for i in range(1, na + 1))]  # fmt: skip
+    inner = [(z_shade + lip + (dome_h - lip - t) * math.sin(a), (R - t) * math.cos(a))
+             for a in (math.pi / 2 * i / na for i in range(na, 0, -1))]  # fmt: skip
+    inner += [(z_shade + lip, R - t), (z_shade, R - t), (z_shade, R)]
+    _lathe(f, outer + inner, lacquer, segments=48)
+    # lamp holder hanging from the dome top, bulb under it (the practical light: floor_lamp_light_z_mm)
+    gap, holder_h, bulb_h = FLOOR_LAMP_BULB
+    f.cyl(0, 0, h - gap - holder_h, 0.04, 0.04, holder_h, lacquer, segments=16)
+    f.sphere(0, 0, h - gap - holder_h - bulb_h, 0.075, 0.075, bulb_h, bulb)
+
+
 def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.types.Material], style: dict) -> None:
     """Build an enriched procedural (or GLB-backed) furniture item in Blender styled mode."""
     global _ACTIVE_STYLE
@@ -1374,11 +1481,8 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
             f.cyl(0, 0, 0.06, w * 0.92, d * 0.92, h * 0.55, shade_mat, segments=32)
             f.sphere(0, 0, 0.0, w * 0.32, d * 0.32, 0.12, mats["bulb_glow"])
 
-    elif t == "floor_lamp":
-        f.cyl(0, 0, 0.0, w * 0.75, d * 0.75, 0.03, mats["metal_hardware"], segments=24)
-        f.cyl(0, 0, 0.03, 0.025, 0.025, h - 0.32, mats["metal_hardware"], segments=12)
-        f.cyl(0, 0, h - 0.30, w * 0.9, d * 0.9, 0.28, accent_mat or mats["accent_secondary"], segments=28)
-        f.sphere(0, 0, h - 0.24, 0.12, 0.12, 0.12, mats["bulb_glow"])
+    elif t == "floor_lamp":  # owner's pick: oxblood dome + twisted bobbin stem (a variant colour wins)
+        build_floor_lamp(f, lacquer_material(it.get("color")), mats["bulb_glow"])
 
     elif t in ("plant", "plant_floor"):
         # Ceramic planter pot + organic clustered foliage
