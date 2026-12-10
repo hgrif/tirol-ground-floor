@@ -136,8 +136,6 @@ textarea.field{min-height:96px;resize:vertical;font-family:Kalam,cursive;font-si
    <h2 style="margin:12px 0 6px">Note for Claude</h2>
    <textarea class="field" id="note" maxlength="2000" placeholder="What is the idea? e.g. move the island 40 cm towards the garden, keep 90 cm walkway"></textarea>
    <div class="row" style="margin-top:10px">
-    <button class="btn" id="copy">Copy as JSON</button>
-    <button class="btn" id="clear">Clear ink</button>
     <button class="btn warn" id="del">Delete sketch</button>
    </div>
   </div>
@@ -321,13 +319,6 @@ $("del").onclick = () => {
   const k = cur(); if (!k) return;
   if (!delArm) { delArm = true; $("del").textContent = "Tap again to delete"; setTimeout(() => { delArm = false; $("del").textContent = "Delete sketch"; }, 3000); return; }
   delete S.sk[k.id]; S.sel[plan().id] = undefined; markDirty(k.id); drawInk(); renderSide();
-};
-$("clear").onclick = () => { const k = cur(); if (k && k.strokes.length) change((k) => { k.strokes = []; }); };
-$("copy").onclick = async () => {
-  const k = cur(); if (!k) return;
-  try { await navigator.clipboard.writeText(JSON.stringify({ ...k, frame: "plan mm: origin front-left inner corner of living room, +x party wall, +y garden" }, null, 1)); $("copy").textContent = "Copied"; }
-  catch { $("copy").textContent = "Copy blocked"; }
-  setTimeout(() => ($("copy").textContent = "Copy as JSON"), 1800);
 };
 
 const FRAME = "plan mm: origin front-left inner corner of living room, +x party wall, +y garden";
