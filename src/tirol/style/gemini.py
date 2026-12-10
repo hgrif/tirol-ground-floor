@@ -4,7 +4,9 @@ Inputs per shot (see docs/style_workflow.md §5):
   1. the Layer-1 styled Blender render `views/<style>/eye/<cam>.png`  (geometry lock)
   2. a prompt built fresh with `build_mood_prompt(geometry.json, style, cam)` (so prompt wording changes apply
      without re-running Blender; `_work/passes/.../prompt.txt` is not used)
-  3. the style's reference board (rear-facing/dining -> kitchen_dining, front-facing -> living_play)
+  3. the style's reference board (rear-facing/dining -> kitchen_dining, front-facing -> living_play) -- only with
+     `--loose`: the boards are full of pendants, gallery walls, shelves and plants that the model copied into the
+     moods (docs/research/mood_hallucinations.md); the default strict prompt sends none
   4. material samples: the texture of every style material with an `ai_prompt` (e.g. the Versailles floor panel)
   5. the real site exterior photos for that camera direction (at most MAX_SITE_PHOTOS)
   + the Blender `edges` pass of the same camera, when it is at least as new as the base render (structure lock:
@@ -79,12 +81,13 @@ MODELS: dict[str, ModelPrice] = {
         output_tokens={"1K": 1800, "2K": 1800, "4K": 2700},  # image tokens + thinking headroom
     ),
     # Nano Banana 3 (released 2026-12-08) and 2.1: reported $1.50/M input, $30/M image output, ~$0.05 per 2K image
-    # (press, not yet checked against Google's price page) -> generous token headroom until measured
+    # (press, not yet checked against Google's price page). Measured 2026-12-10 over 13 NB3 2K calls: 2629-4319
+    # output tokens (image + thinking), i.e. €0.09-0.15 per image; the estimate now covers the worst case
     "nb3": ModelPrice(
         "gemini-nano-banana-3",
         input_per_mtok=1.50,
         output_per_mtok=30.0,
-        output_tokens={"1K": 1500, "2K": 2200, "4K": 4500},
+        output_tokens={"1K": 3000, "2K": 4500, "4K": 6500},
     ),
     "nb21": ModelPrice(
         "gemini-nano-banana-2.1",
@@ -191,6 +194,7 @@ class MoodJob:
     products: list[tuple[str, Path]] = field(default_factory=list)  # (description, product photo) of items in frame
     edges: Path | None = None  # Blender Freestyle edges pass of the same camera (pixel-aligned line drawing)
     passes_note: str = ""  # why no edges pass is sent (missing / older than the base render)
+    visible: list[str] = field(default_factory=list)  # plan items the camera sees (strict prompt + judge)
 
     @property
     def n_images(self) -> int:
@@ -274,8 +278,23 @@ def edges_pass(passes_dir: Path, camera: str, geometry: Path) -> tuple[Path | No
     return edges, ""
 
 
+def visible_names(geo: dict, camera: str, base_render: Path) -> list[str]:
+    """Names of the plan items the camera sees (for the strict prompt's closed inventory)."""
+    from tirol.style.visibility import visible_items
+
+    with Image.open(base_render) as im:
+        aspect = im.width / im.height
+    return [str(it.get("name", it.get("type", ""))) for it, _ in visible_items(geo, camera, aspect)]
+
+
 def plan_job(
-    variant: str, camera: str, style_name: str = "tirol_main", root: Path = ROOT, *, use_passes: bool = True
+    variant: str,
+    camera: str,
+    style_name: str = "tirol_main",
+    root: Path = ROOT,
+    *,
+    use_passes: bool = True,
+    strict: bool = True,
 ) -> MoodJob:
     out = outputs(variant, derived=root / "derived")
     style = load_style(style_name)
@@ -287,7 +306,12 @@ def plan_job(
             f"`uv run python scripts/blender/run.py --variant {variant} --style {style_name} --only {camera}` first"
         )
     geo = json.loads(out.geometry.read_text())
-    prompt, src = build_mood_prompt(geo, style, camera), "build_mood_prompt(geometry.json)"
+    visible = visible_names(geo, camera, base)
+    if strict:
+        prompt = build_mood_prompt(geo, style, camera, strict=True, visible=visible)
+        src = "build_mood_prompt(geometry.json, strict)"
+    else:
+        prompt, src = build_mood_prompt(geo, style, camera), "build_mood_prompt(geometry.json)"
     samples = [
         (k.replace("_", " "), root / m.texture)
         for k, m in style.materials.items()
@@ -302,13 +326,14 @@ def plan_job(
         base_render=base,
         prompt=prompt,
         prompt_source=src,
-        references=reference_boards(style, camera, root),
+        references=[] if strict else reference_boards(style, camera, root),
         samples=samples,
         exterior=camera_exterior_photos(style, camera, root)[:MAX_SITE_PHOTOS],
         out_mood=mood_dir / f"{camera}_mood.png",
         products=product_refs(geo, camera, base, root),
         edges=edges,
         passes_note=note,
+        visible=visible,
     )
 
 
@@ -341,7 +366,9 @@ def full_instruction(job: MoodJob) -> str:
     for desc, _ in job.products:
         lines.append(
             f"Image {i}: product photo — {desc}. This exact product stands where image 1 shows it: reproduce its "
-            "form, upholstery, colour and frame faithfully; take its position, size and orientation from image 1 only."
+            "form, upholstery, colour and frame faithfully; take its position, size and orientation from image 1 only. "
+            "Copy only the product itself, never the room, art, lamps, plants or other furniture around it in the "
+            "photo; where image 1 shows only part of it, or none of it, show only that part."
         )
         i += 1
     for ext in job.exterior:
@@ -502,7 +529,9 @@ def run_job(
         if not check:
             log(f"  wrote {_rel(dest)}  (€{entry['cost_eur']:.3f}, unchecked)")
             return {"published": dest, "passed": None, "cost": cost, "attempts": 1}
-        chk = check_structure(job.base_render, dest, variant=job.variant, camera=job.camera, style=job.style)
+        chk = check_structure(
+            job.base_render, dest, variant=job.variant, camera=job.camera, style=job.style, expected=job.visible
+        )
         cost += chk.cost_eur
         chk.save(check_path(dest))
         attempts.append((dest, chk))
@@ -529,7 +558,9 @@ def check_existing(job: MoodJob, *, log=print) -> object | None:
     if not job.out_mood.is_file():
         log(f"  {job.camera}: no mood yet")
         return None
-    chk = check_structure(job.base_render, job.out_mood, variant=job.variant, camera=job.camera, style=job.style)
+    chk = check_structure(
+        job.base_render, job.out_mood, variant=job.variant, camera=job.camera, style=job.style, expected=job.visible
+    )
     chk.save(check_path(job.out_mood))
     log(f"  {job.variant}/{job.camera}: {chk.summary()}")
     return chk
@@ -578,6 +609,16 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--keep-failed", action="store_true", help="publish the best attempt even if none passes")
     ap.add_argument("--no-passes", action="store_true", help="do not send the Blender edges pass")
     ap.add_argument(
+        "--loose",
+        action="store_true",
+        help="pre-2026-12-10 prompt: full style prose with decor and motifs, plan-wide item list, reference boards",
+    )
+    ap.add_argument(
+        "--diff",
+        action="store_true",
+        help="free, local: box the regions where each published mood has edges its base lacks (tirol.style.diffmask)",
+    )
+    ap.add_argument(
         "--check-only",
         action="store_true",
         help="only judge the published moods (paid, ~€0.005 each); writes .check.json",
@@ -592,10 +633,20 @@ def main(argv: list[str]) -> int:
     cams = [c.strip() for c in a.cam.split(",") if c.strip()]
     if len(cams) > a.max_images:
         raise SystemExit(f"{len(cams)} shots > --max-images {a.max_images}; raise it explicitly if intended")
-    jobs = [plan_job(a.variant, c, a.style, use_passes=not a.no_passes) for c in cams]
+    jobs = [plan_job(a.variant, c, a.style, use_passes=not a.no_passes, strict=not a.loose) for c in cams]
     cap, spent = budget_eur(), spent_eur()
     from tirol.style.judge import JUDGE_EST_EUR
 
+    if a.diff:
+        from tirol.style.diffmask import diff_mood
+
+        for j in jobs:
+            if not j.out_mood.is_file():
+                print(f"  {j.camera}: no mood yet")
+                continue
+            over = outputs(j.variant, derived=ROOT / "derived").work_dir / "mood_diff" / j.style / f"{j.camera}.jpg"
+            print(f"  {j.variant}/{j.camera}: {diff_mood(j.base_render, j.out_mood, over).summary()} -> {_rel(over)}")
+        return 0
     if a.check_only:
         est = JUDGE_EST_EUR * len(jobs)
         print(f"structure check of {len(jobs)} published mood(s): est. €{est:.2f}; spent €{spent:.2f} of €{cap:.2f}")
@@ -623,11 +674,16 @@ def main(argv: list[str]) -> int:
             print(f"    product: {desc} <- {path.relative_to(ROOT)}")
     missing = [j.camera for j in jobs if j.edges is None and not a.no_passes]
     if missing:
+        # 2026-12-10: most published moods turned out to be made without a (current) edges pass; a paid run now
+        # stops instead of silently sending less structure (docs/research/mood_hallucinations.md)
+        print("STOP before paying: " if a.yes else "", end="")
         print(
             f"note: no current edges pass for {','.join(missing)} — render them (free, local Blender): "
             f"uv run python scripts/blender/run.py --variant {a.variant} --style {a.style} --only {','.join(missing)} "
-            "--passes --angles 0"
+            "--passes --angles 0" + ("  (or pass --no-passes on purpose)" if a.yes else "")
         )
+        if a.yes:
+            return 4
     print(
         f"model {MODELS[a.model].model_id} @ {a.size}: est. up to €{total:.2f} for {len(jobs)} image(s)"
         + (f" (incl. structure check, up to {tries} attempt(s) each)" if check else " (unchecked)")

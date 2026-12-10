@@ -168,8 +168,8 @@ def test_cli_defaults_to_nano_banana_3_2k(ledger, monkeypatch, capsys):
 
 def test_nano_banana_3_estimate_is_cheaper_than_pro():
     nb3 = gemini.estimate_cost("nb3", "2K", 6, 9000)
-    assert 0.05 < nb3 < 0.12  # reported ~$0.05 per 2K image; estimate keeps headroom
-    assert nb3 < gemini.estimate_cost("pro", "2K", 6, 9000) / 2
+    assert 0.15 < nb3 < 0.20  # measured 2026-12-10: €0.09-0.15 per 2K image; the estimate covers the worst case
+    assert nb3 < gemini.estimate_cost("pro", "2K", 6, 9000)
     assert gemini.MODELS["nb3"].model_id == "gemini-nano-banana-3"
 
 

@@ -31,6 +31,65 @@ REAR_FACING_CAMERAS = {
 }
 FRONT_FACING_CAMERAS = {"living_front", "dining_to_living", "backroom_to_street"}
 
+# Strict mode (2026-12-10 hallucination study, docs/research/mood_hallucinations.md): the style prose and motifs ask
+# for gallery walls, pendants, plants and ceramics, and the model adds them to empty walls and ceilings. Clauses of the
+# style prose that mention these are dropped, and the prompt ends with a closed inventory of what image 1 shows.
+DECOR_WORDS = (
+    "gallery",
+    "art",
+    "ceramic",
+    "pendant",
+    "lamp",
+    "plant",
+    "desk-nook",
+    "accent",
+    "flower",
+    "vase",
+    "shelf",
+    "shelves",
+    # loose furniture: its colour and form come from image 1 and the product photos, not from the style prose
+    "sofa",
+    "rug",
+    "chair",
+    "table",
+    "lived-in",
+)
+NO_ADDITIONS = (
+    "NOTHING ADDED (binding, overrides the style direction): show only what image 1 shows. Do not add pendant lamps, "
+    "wall lamps or sconces, picture frames or wall art, plants, flowers, vases, books, cushions or throws, shelves, "
+    "cabinets, wardrobes, tables, chairs, stools, curtains, TV furniture, staircases, skylights or accent-painted "
+    "walls. Plain walls, empty floor and empty ceiling in image 1 stay plain and empty; where image 1 is unclear, "
+    "keep it plain. Garden furniture stays outside."
+)
+
+
+# fixed finishes only: loose furniture and accent materials come from image 1 and the product photos in strict mode
+STRICT_MATERIAL_KEYS = {
+    "floor",
+    "walls",
+    "kitchen_fronts",
+    "kitchen_island_fronts",
+    "kitchen_island_worktop",
+    "kitchen_worktop",
+}
+# negative-prompt clauses that push the model towards adding colour and decor
+CLUTTER_INVITES = ("minimalism", "hotel look")
+
+
+def strip_decor(text: str) -> str:
+    """Drop the comma-separated clauses of a style prose that name decor or loose furniture (DECOR_WORDS); keep the
+    architecture and fixed-material clauses."""
+    import re
+
+    pat = re.compile(r"\b(" + "|".join(re.escape(w) for w in DECOR_WORDS) + r")", re.IGNORECASE)
+    out = []
+    for sentence in re.split(r"(?<=\.)\s+", text.strip()):
+        parts = [c for c in re.split(r",\s*", sentence) if not pat.search(c)]
+        if parts:
+            kept = ", ".join(p.removeprefix("and ") for p in parts).rstrip(". ")
+            out.append(kept + ".")
+    return " ".join(out)
+
 
 def _load_font(size: int):
     try:
@@ -39,8 +98,18 @@ def _load_font(size: int):
         return ImageFont.load_default()
 
 
-def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str = "eye_level") -> str:
-    """Build a deterministic architectural-preserving mood-render prompt from variant geometry + StyleProfile."""
+def build_mood_prompt(
+    variant_geo: dict,
+    style: StyleProfile,
+    camera_name: str = "eye_level",
+    *,
+    strict: bool = False,
+    visible: list[str] | None = None,
+) -> str:
+    """Build a deterministic architectural-preserving mood-render prompt from variant geometry + StyleProfile.
+
+    strict: no decor in the style direction or lighting line, a closed list of `visible` items (names of the plan
+    items the camera sees, `tirol.style.visibility.visible_items`) and a binding NOTHING ADDED block at the end."""
     vinfo = variant_geo.get("variant") or {}
     vtitle = vinfo.get("title", vinfo.get("name", "Tirol 104 ground floor"))
     rooms = ", ".join(f"{r['name']} (ceiling {r['ceiling_height'] / 1000:.2f} m)" for r in variant_geo.get("rooms", []))
@@ -66,9 +135,11 @@ def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str =
         "accent_secondary",
     ):
         m = style.materials.get(key)
+        if m and strict and key not in STRICT_MATERIAL_KEYS:
+            continue
         if m:
             desc = f"{key.replace('_', ' ')}: {m.pattern.replace('_', ' ')} {m.color}"
-            if m.note:
+            if m.note and not strict:
                 desc += f" ({m.note})"
             mat_lines.append(desc)
     motifs_str = ", ".join(f"{m.name} ({m.frequency})" for m in style.motifs)
@@ -108,16 +179,23 @@ def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str =
             if m.ai_prompt
         ],
         f"- Rooms in layout: {rooms}.",
-        f"- Items in the plan (only those already visible in the base render may appear): {item_summary}.",
+        (
+            f"- Loose items the camera sees (the ONLY furniture allowed, each where image 1 shows it): "
+            f"{', '.join(dict.fromkeys(visible)) or 'none'}."
+            if strict and visible is not None
+            else f"- Items in the plan (only those already visible in the base render may appear): {item_summary}."
+        ),
         "",
         f"STYLE DIRECTION ({style.title}):",
-        style.ai_prompt_style or style.description,
+        strip_decor(style.ai_prompt_style or style.description)
+        if strict
+        else (style.ai_prompt_style or style.description),
     ]
     if palette_str:
         lines.append(f"- Colour palette: {palette_str}.")
     if mat_lines:
         lines.append("- Materials: " + "; ".join(mat_lines) + ".")
-    if motifs_str:
+    if motifs_str and not strict:
         lines.append(f"- Recurring & playful motifs: {motifs_str}.")
     ext = style.exterior
     if ext is not None:
@@ -130,17 +208,30 @@ def build_mood_prompt(variant_geo: dict, style: StyleProfile, camera_name: str =
             ext_lines.append(
                 f"- Front facade window view (-y, actual Tirol 104 front street): {ext.front_view_description}"
             )
-        if camera_name == "dining_to_living" and ext.rear_view_description:
+        # strict: this view only glimpses the side courtyard, and the garden text (bistro table, patio chairs) made
+        # the model furnish the courtyard / the dining bay
+        if camera_name == "dining_to_living" and ext.rear_view_description and not strict:
             ext_lines.append(f"- Side/rear glazing glimpse (actual Tirol 104 back garden): {ext.rear_view_description}")
         if ext_lines:
             lines.append("")
             lines.append("ACTUAL SITE EXTERIOR THROUGH WINDOWS (match the attached Tirol 104 site photos):")
             lines.extend(ext_lines)
-    lines.append(
-        f"- Lighting: natural Utrecht daylight ({style.lighting.preset}) streaming through the rear garden glazing and overhead lichtstraat, balanced with warm {style.lighting.interior_kelvin}K architectural pendant and accent lighting."
-    )
+    if strict:
+        lines.append(
+            f"- Lighting: natural Utrecht daylight ({style.lighting.preset}) through the windows and glazing of "
+            f"image 1, warm {style.lighting.interior_kelvin}K light only from fittings already in image 1."
+        )
+    else:
+        lines.append(
+            f"- Lighting: natural Utrecht daylight ({style.lighting.preset}) streaming through the rear garden glazing and overhead lichtstraat, balanced with warm {style.lighting.interior_kelvin}K architectural pendant and accent lighting."
+        )
     if style.ai_prompt_negative:
-        lines.append(f"- Avoid: {style.ai_prompt_negative}.")
+        neg = style.ai_prompt_negative
+        if strict:
+            neg = ", ".join(c for c in neg.split(", ") if not any(w in c for w in CLUTTER_INVITES))
+        lines.append(f"- Avoid: {neg}.")
+    if strict:
+        lines += ["", NO_ADDITIONS]
     return "\n".join(lines).strip() + "\n"
 
 

@@ -107,7 +107,8 @@ Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edg
        geometry.json, it goes in as image 2 ("pixel-aligned line drawing; never add, remove or move a window,
        opening or wall"). Render it first; it is free and local:
        `scripts/blender/run.py --variant <v> --style <s> --only <cam> --passes --angles 0`. The dry run says
-       which cameras lack one.
+       which cameras lack one; since 2026-12-10 a paid run **stops** (exit 4) instead of going on without it
+       (`--no-passes` to do that on purpose).
     2. **At most 1 site photo** (`MAX_SITE_PHOTOS`). Photos of the existing house pulled the model towards the
        current layout.
     3. **Structure judge** (`src/tirol/style/judge.py`, Gemini 3.8 Flash, ~€0.005 a check). Every attempt is
@@ -117,7 +118,15 @@ Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edg
        retried (`--retries`, default 1). If none passes, the existing mood stays and the best attempt is named
        (`--keep-failed` publishes it anyway). Calibrated on 20 labelled shots: all 7 drifted ones failed, no false
        pass. It is stricter than a quick look. `--check-only --yes` judges the published moods; `--no-check` turns
-       it off.
+       it off. Since 2026-12-10 it also lists objects **added** in the mood (and gets the plan items in view) and
+       fails on added furniture, built-ins, lamps, wall art, plants or structure; accessories do not count.
+    4. **Strict prompt (default since 2026-12-10)** — the published moods had gallery walls, pendants, plants, an
+       invented round table and stairs that the old prompt literally asked for ([research](research/mood_hallucinations.md)).
+       The strict prompt drops decor and loose-furniture wording from the style prose and motifs, lists only the plan
+       items the camera sees (with vertical framing, `tirol.style.visibility`) and ends with a binding NOTHING ADDED
+       block; no reference board is sent. `--loose` restores the old prompt and boards.
+    5. **Free diff map:** `tirol mood <v> --cam <c> --diff` boxes the regions where the published mood has edges the
+       base lacks (`_work/mood_diff/<style>/<cam>.jpg`); a triage aid, not a gate.
   - **Models:** `--model nb3` = Nano Banana 3 (`gemini-nano-banana-3`, released 2026-12-08, reported ~$0.05 per 2K
     image, so about a quarter of Pro), `nb21` = Nano Banana 2.1, `flash` = Nano Banana 2. nb3 is the default since 2026-12-10 (pilot in
     docs/roadmap.md).
@@ -125,8 +134,9 @@ Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edg
 ```bash
 uv run tirol mood optie_1                                   # dry run: inputs + estimate
 uv run tirol mood optie_1 --yes                             # NB3 2K, the 4 hero shots, checked (+1 retry each)
-uv run tirol mood optie_1 --cam living_to_kitchen --model nb3 --yes   # Nano Banana 3 (~€0.07 incl. check)
+uv run tirol mood optie_1 --cam living_to_kitchen --model nb3 --yes   # Nano Banana 3 (€0.09-0.15 + €0.006 check)
 uv run tirol mood optie_1 --cam living_to_kitchen --check-only --yes  # judge the published mood only
+uv run tirol mood optie_1 --cam living_to_kitchen --diff    # free: box what the mood added vs the base
 uv run tirol mood optie_1 --cam dining_wide --yes           # just the dining-table view
 uv run tirol mood optie_1 --cam living_front --yes          # one shot (~€0.22)
 uv run tirol mood --spend
