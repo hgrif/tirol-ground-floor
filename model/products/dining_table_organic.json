@@ -1,0 +1,53 @@
+{
+  "$schema": "product.schema.json",
+  "id": "dining_table_organic",
+  "name": "Organic (pebble) lacquered dining table, 8 seats",
+  "kind": "furniture",
+  "status": "owner_pick",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "2026-12-10",
+  "retrieved": "2026-12-10",
+  "library_keys": [
+    "dining_table_organic"
+  ],
+  "dimensions_mm": {
+    "listed": {},
+    "estimated": {
+      "w": 2400,
+      "d": 1100,
+      "h": 750,
+      "top_t": 60,
+      "pedestal_w": 260,
+      "pedestal_d": 440,
+      "leg_dia": 140
+    },
+    "source": "No listing (brand unidentified). w/d/h = the library footprint for 8 seats (parts use 2400-2800 x 1100), not measured from the photo: the oblique in-situ shot has no reliable scale. The photo agrees roughly: the top spans ~4 Cubu chair widths (~460 each) and its height matches the 480 mm seat + 750 table. top_t, pedestal and leg sizes: pixel ratios in the photo against the table height (750 - top = ~690 mm over ~295 px at the pedestal, ~230 px at the far legs), +-30%."
+  },
+  "colour": {
+    "name": "pale grey-blue (duck-egg) high-gloss lacquer, top and base alike",
+    "hex": "#A1B2B1",
+    "source": "pixel median of 01_three_quarter.jpg, pedestal rows 720-960 x cols 340-445 + top edge rows 668-690 x cols 250-500 (lit pedestal face alone #A5B7B5, edge #889A9A); the top face mirrors the room (#8B887F) and was left out"
+  },
+  "model3d": {
+    "kind": "procedural",
+    "builder": "scripts/blender/furniture.py:build_organic_table",
+    "glb": "assets/furniture/dining_table_organic.glb",
+    "note": "Top = tirol.design.shapes.organic_outline (unchanged: the photo's elongated soft oval fits it; the waist on one long side cannot be seen at this angle), 60 mm with a bullnose rim; broad oval pedestal under the fuller +x end, two round legs under the other end; lacquer #A1B2B1, roughness 0.16. Same builder in styled, neutral and the Pascal GLB."
+  },
+  "photos": [
+    {
+      "path": "data/products/dining_table_organic/01_three_quarter.jpg",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "image_url": "https://i.pinimg.com/1200x/74/b6/0f/74b60f6bd1ebf8f66fbeb975cc1a55ef.jpg",
+      "retrieved": "2026-12-10",
+      "note": "Owner 2026-12-10: this is the table; Pinterest image, source page unknown"
+    }
+  ],
+  "notes": "Owner 2026-12-10: the pebble table of optie_1-3. Photo (in situ, long side three-quarter view): elongated soft-oval top with a thick, fully rounded edge; asymmetric base of one broad half-round/oval pedestal at one end and two slim cylindrical legs side by side at the other, no foot plates; everything in one glossy grey-blue lacquer. In the photo it stands against a cream boucle corner banquette with two Mondo Cubu chairs (chrome tube, cognac leather = dining_chair_cubu) and a glossy brown double-tier pendant over a terrazzo floor. Brand/model unidentified (a text web search for blue lacquer oval tables with this base found no match); try reverse image search (tirol products angles dining_table_organic)."
+}

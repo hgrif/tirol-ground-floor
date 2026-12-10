@@ -73,7 +73,7 @@ renders (`scripts/blender/furniture.py`), exported once per library key to `asse
 | `armchair_evani` | Sklum Evani lounge chair, chrome tube sled frame, tapioca-beige chenille | 0.85 × 0.80 × 0.94 m |
 | `armchair_plump` | Nous Living Plump, legless/armless ruched lounge chair, bronze `#7A532E` (2026-12-08) | 0.90 × 0.80 × 0.90 m |
 | `dining_chair` | Mondo Collection Cubu, polished-nickel tube frame, cognac leather (2026-12-08); file `dining_chair_cubu.glb`; also every generated chair at a table | 0.45 × 0.77 × 0.61 m |
-| `dining_table_organic` | pebble top (`organic_outline`) on two oval pedestals, oak; **no chairs** (the Blender table adds them) | 2.40 × 0.75 × 1.10 m |
+| `dining_table_organic` | the owner's table (2026-12-10): pebble top (`organic_outline`) with a rounded edge on one oval pedestal + two round legs, grey-blue gloss lacquer `#A1B2B1`; **no chairs** (the Blender table adds them) | 2.40 × 0.75 × 1.10 m |
 
 ```bash
 uv run python scripts/build_item_glbs.py                 # rebuild all (Blender --background, ~5 s; no render, no queue)

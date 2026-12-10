@@ -92,15 +92,12 @@ def build_dining_chair_cubu(coll) -> None:
 
 
 def build_dining_table_organic(coll) -> None:
-    """Pebble top (tirol.design.shapes.organic_outline, 2400 x 1100) on two oval pedestals; no chairs."""
-    wood = mat("oak_warm", "#A9784A", 0.55)
+    """The owner's pebble table (model/products/dining_table_organic.json): rounded-edge top
+    (tirol.design.shapes.organic_outline, 2400 x 1100) on one oval pedestal + two round legs, grey-blue gloss
+    lacquer; no chairs. Same builder as the renders (furniture.build_organic_table)."""
+    lacquer = mat("lacquer_duck_egg", furniture.ORGANIC_TABLE_COLOUR, 0.16)
     w, d, h = 2400, 1100, 750
-    f = frame("dining_table_organic", w, d, h, coll, polygon=organic_outline(w, d))
-    fw, fh = f.w, f.h
-    furniture._organic_table_top(f, fh - 0.04, fh, wood)
-    for sx in (-1, 1):  # as furniture.build_styled_item's dining_table_organic branch
-        f.cyl(sx * fw * 0.28, 0, 0.0, 0.20, 0.20, fh - 0.04, wood, segments=24)
-        f.cyl(sx * fw * 0.28, 0, 0.0, 0.50, 0.34, 0.03, wood, segments=24)
+    furniture.build_organic_table(frame("dining_table_organic", w, d, h, coll, polygon=organic_outline(w, d)), lacquer)
 
 
 BUILDERS = {

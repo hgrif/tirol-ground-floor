@@ -913,8 +913,25 @@ def build_plump(f: StyledItemFrame, fab) -> None:
         _lean_front(ob, 0.06)
 
 
-def _organic_table_top(f: StyledItemFrame, z0: float, z1: float, mat) -> None:
-    """Pebble table top: prism of the item's world footprint (geometry.json polygon, mm) between z0 and z1 (m)."""
+# Owner's pebble table (model/products/dining_table_organic.json): pale grey-blue ("duck-egg") high-gloss lacquer,
+# pixel median of data/products/dining_table_organic/01_three_quarter.jpg (pedestal rows 720-960 x cols 340-445 +
+# top edge rows 668-690 x cols 250-500; the top face itself mirrors the room and is left out).
+ORGANIC_TABLE_COLOUR = "#A1B2B1"
+ORGANIC_TABLE_TOP = 0.06  # m: thick slab with a fully rounded (bullnose) edge, estimated from the photo
+
+
+def lacquer_material(hex_color: str | None = None) -> bpy.types.Material:
+    """Smooth high-gloss lacquer (sRGB hex; default the owner's pebble table)."""
+    from materials import build_pbr_material
+
+    hex_color = hex_color or ORGANIC_TABLE_COLOUR
+    key = f"lacquer_{hex_color.lstrip('#').lower()}"
+    return bpy.data.materials.get(key) or build_pbr_material(key, {"color": hex_color, "roughness": 0.16})
+
+
+def _organic_table_top(f: StyledItemFrame, z0: float, z1: float, mat, round_edge: bool = True) -> None:
+    """Pebble table top: prism of the item's world footprint (geometry.json polygon, mm) between z0 and z1 (m).
+    `round_edge`: the rim is rounded top and bottom into an almost half-round bullnose, as on the owner's table."""
     f.n += 1
     name = f"{f.it['id']}_{f.n:02d}"
     pts = [(x * MM, y * MM) for x, y in f.it["polygon"]]
@@ -923,12 +940,19 @@ def _organic_table_top(f: StyledItemFrame, z0: float, z1: float, mat) -> None:
     bm = bmesh.new()
     bot = [bm.verts.new((x, y, f.z0 + z0)) for x, y in pts]
     top = [bm.verts.new((x, y, f.z0 + z1)) for x, y in pts]
-    bm.faces.new(list(reversed(bot)))
-    bm.faces.new(top)
+    caps = [bm.faces.new(list(reversed(bot))), bm.faces.new(top)]
     for i in range(len(pts)):
         j = (i + 1) % len(pts)
         bm.faces.new((bot[i], bot[j], top[j], top[i]))
+    if round_edge:
+        rim = list({e for c in caps for e in c.edges})
+        bmesh.ops.bevel(bm, geom=rim, offset=0.45 * (z1 - z0), segments=5, profile=0.5, affect="EDGES",
+                        clamp_overlap=True)  # fmt: skip
     bm.normal_update()
+    for fc in bm.faces:  # rounded rim smooth; flat top and underside stay flat, with a sharp seam to the rim
+        fc.smooth = round_edge and abs(fc.normal.z) < 0.999
+    for e in bm.edges:
+        e.smooth = not any(abs(fc.normal.z) >= 0.999 for fc in e.link_faces)
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
@@ -936,8 +960,25 @@ def _organic_table_top(f: StyledItemFrame, z0: float, z1: float, mat) -> None:
     ob = bpy.data.objects.new(name, me)
     f.coll.objects.link(ob)
     ob["item_id"], ob["item_type"], ob["category"] = f.it["id"], f.it.get("type", ""), f.it.get("category", "")
-    for p in me.polygons:
-        p.use_smooth = False
+
+
+def _smooth_sides(ob: bpy.types.Object) -> None:
+    for p in ob.data.polygons:
+        p.use_smooth = abs(p.normal.z) < 0.5
+
+
+def build_organic_table(f: StyledItemFrame, mat) -> None:
+    """The owner's pebble dining table (library dining_table_organic, model/products/dining_table_organic.json),
+    without chairs: a 60 mm top with a rounded edge on an asymmetric base, all in one glossy lacquer: one broad oval
+    pedestal under the fuller end (local +x, where tirol.design.shapes.organic_outline swells) and two slim round
+    legs side by side under the other end. Base sizes are estimates from the photo (pedestal ~260 x 440, legs
+    ~140 diameter, both ~0.30 w from the centre)."""
+    w, d, h = f.w, f.d, f.h
+    t = ORGANIC_TABLE_TOP
+    _organic_table_top(f, h - t, h, mat)
+    _smooth_sides(f.cyl(w * 0.30, 0.0, 0.0, 0.26, min(0.44, 0.42 * d), h - t, mat, segments=48))
+    for sy in (-1, 1):
+        _smooth_sides(f.cyl(-w * 0.30, sy * 0.22 * d, 0.0, 0.14, 0.14, h - t, mat, segments=32))
 
 
 # --------------------------------------------------------------------------- scale figures (people)
@@ -1166,14 +1207,11 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         fab = mats[tag] if tag and tag in mats else velvet_material(it.get("color") or PLUMP_COLOUR)
         build_plump(f, fab)
 
-    elif t == "dining_table_organic":  # pebble top, two pedestals, 3 + 3 chairs along the sides + 1 at each end
-        wood = accent_mat or mats["dining_wood"]
-        _organic_table_top(f, h - 0.04, h, wood)
-        for sx in (-1, 1):
-            f.cyl(sx * w * 0.28, 0, 0.0, 0.20, 0.20, h - 0.04, wood, segments=24)
-            f.cyl(sx * w * 0.28, 0, 0.0, 0.50, 0.34, 0.03, wood, segments=24)
+    elif t == "dining_table_organic":  # owner's lacquered pebble table (build_organic_table) + 3 + 3 + 1 + 1 chairs
+        lacquer = accent_mat or lacquer_material()
+        build_organic_table(f, lacquer)
         for lx, ly, yaw, accent in table_chair_slots(it, w * 1000, d * 1000):
-            _dining_chair_styled(f, lx, ly, yaw, mats["accent_primary"] if accent else mats["dining_chairs"], wood)
+            _dining_chair_styled(f, lx, ly, yaw, mats["accent_primary"] if accent else mats["dining_chairs"], lacquer)
 
     elif t in ("sofa_l", "sofa_chaise_l") or it.get("l_leg"):
         _sofa_l_styled(

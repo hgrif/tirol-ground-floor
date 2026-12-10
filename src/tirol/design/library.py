@@ -350,7 +350,11 @@ _ITEMS_PICKS = [
        max_w=2800, shape="organic",
        note="Owner 2026-12-06: organic (pebble / free-form) top seating 8 = 3 per long side + 1 at each end. "
             "Footprint = the pebble outline inside the w x d box (tirol.design.shapes.organic_outline); chair "
-            "zones as the rectangular tables. Typical free-form 8-seaters are 240-260 x 105-120."),
+            "zones as the rectangular tables. Typical free-form 8-seaters are 240-260 x 105-120. Owner 2026-12-10: "
+            "the real table is model/products/dining_table_organic.json (photo data/products/dining_table_organic/"
+            "01_three_quarter.jpg, brand unidentified): pale grey-blue high-gloss lacquer (#A1B2B1), ~60 mm top with "
+            "a rounded bullnose edge, base = one broad oval pedestal at one end + two slim round legs at the other "
+            "(Blender: furniture.build_organic_table). Real dimensions unknown; footprint kept."),
 ]
 # fmt: on
 _ITEMS.extend(_ITEMS_PICKS)

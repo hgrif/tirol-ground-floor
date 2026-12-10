@@ -79,7 +79,8 @@ def test_variant_report_marks_products_and_generics():
     rows = {r["type"]: r for r in variant_report(_geo("optie_3"), load_products())}
     assert rows["sofa_fat_joe"]["product"] == "sofa_fat_joe"
     assert "l_leg" in rows["sofa_fat_joe"]["dims"]  # estimated dimension surfaced
-    assert rows["dining_table_organic"]["product"] == ""
+    assert rows["dining_table_organic"]["product"] == "dining_table_organic"  # owner pick 2026-12-10
+    assert rows["dining_table_organic"]["dims"].startswith("estimated only")  # real dimensions unknown
 
 
 def test_add_photo_copies_and_records(tmp_path):
