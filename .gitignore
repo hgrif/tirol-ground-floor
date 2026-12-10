@@ -31,3 +31,6 @@ derived/_compare/slot_*
 .env.*
 !.env.example
 .tirol/
+
+# local checkout of the Pascal Editor (third-party repo, docs/tools/pascal_editor.md)
+ext/
