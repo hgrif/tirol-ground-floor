@@ -1375,6 +1375,11 @@ def build_item(it: dict, coll) -> None:
             styled_furniture.leather_material(it.get("color")),
             styled_furniture.chrome_material(),
         )
+    elif t == "armchair_mani":  # Jotex Mani: faux-fur tub chair on a steel sled frame, same builder as styled mode
+        fur, tufts = styled_furniture.mani_materials()
+        styled_furniture.build_mani(
+            styled_furniture.StyledItemFrame(it, coll), fur, tufts, styled_furniture.chrome_material()
+        )
     elif t == "armchair_plump":  # Nous Living Plump in bronze, same builder as the styled mode
         styled_furniture.build_plump(
             styled_furniture.StyledItemFrame(it, coll),

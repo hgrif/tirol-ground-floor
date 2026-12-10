@@ -2986,16 +2986,16 @@
   },
   {
    "id": "S_armchair",
-   "type": "armchair",
-   "name": "Armchair",
+   "type": "armchair_mani",
+   "name": "Mani armchair",
    "category": "living",
    "polygon": [
     [
-     1710.0,
-     860.0
+     1680.0,
+     750.0
     ],
     [
-     1710.0,
+     1680.0,
      10.0
     ],
     [
@@ -3004,18 +3004,18 @@
     ],
     [
      2560.0,
-     860.0
+     750.0
     ]
    ],
    "center": [
-    2135.0,
-    435.0
+    2120.0,
+    380.0
    ],
    "rotation_deg": 180.0,
-   "w": 850,
-   "d": 850,
+   "w": 880,
+   "d": 740,
    "z0": 0,
-   "h": 900,
+   "h": 760,
    "features": {},
    "feature_offsets": []
   },

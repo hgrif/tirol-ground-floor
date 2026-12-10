@@ -332,11 +332,12 @@
   },
   {
    "id": "S_armchair",
-   "type": "armchair",
-   "x": 2135.0,
-   "y": 435.0,
+   "type": "armchair_mani",
+   "x": 2120,
+   "y": 380,
    "rotation": 180,
-   "note": "Owner sketch pad 2026-12-04 (Sketch 4, 'do something creative with the front room'): PROPOSAL 'library snug + guest room': reading chair in the window corner beside the desk (daylight from the front window), facing into the room."
+   "label": "Mani armchair",
+   "note": "Owner product pick 2026-12-10: Jotex 'MANI leunstoel' (model/products/armchair_mani.json, 880 x 740 x 760, natural-white faux fur on a polished steel sled frame) replaces the generic 850 x 850 armchair. Same window corner, same facing (rot 180, into the room): back 10 off W_front (y 10..750), x 1680..2560 (13 off W_wc_living, as before). Previous: Owner sketch pad 2026-12-04 (Sketch 4, 'do something creative with the front room'): PROPOSAL 'library snug + guest room': reading chair in the window corner beside the desk (daylight from the front window), facing into the room."
   },
   {
    "id": "S_lamp",

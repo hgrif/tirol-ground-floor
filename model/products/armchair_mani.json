@@ -39,7 +39,7 @@
   },
   "model3d": {
     "kind": "procedural",
-    "builder": "scripts/blender/items/armchair_mani.py:build",
+    "builder": "scripts/blender/furniture.py:build_mani",
     "glb": "assets/furniture/armchair_mani.glb"
   },
   "photos": [

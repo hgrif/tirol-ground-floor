@@ -98,6 +98,14 @@ def build_armchair_plump(coll) -> None:
     furniture.build_plump(frame("armchair_plump", 900, 900, 800, coll), fab)
 
 
+def build_armchair_mani(coll) -> None:
+    """Jotex Mani: natural-white faux-fur tub chair on a polished steel tube sled frame."""
+    chrome = mat("chrome_mani", "#DCDCDE", 0.08)
+    chrome.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1.0
+    fur, tufts = furniture.mani_materials()
+    furniture.build_mani(frame("armchair_mani", 880, 740, 760, coll), fur, tufts, chrome)
+
+
 def build_dining_chair_cubu(coll) -> None:
     """Mondo Collection Cubu: polished-nickel tube frame, cognac leather seat and rolled back cushion."""
     chrome = mat("chrome", "#E4E4E6", 0.08)
@@ -124,6 +132,7 @@ BUILDERS = {
     "armchair_luca": build_armchair_luca,
     "armchair_evani": build_armchair_evani,
     "armchair_plump": build_armchair_plump,
+    "armchair_mani": build_armchair_mani,
     "dining_chair": build_dining_chair_cubu,
     "dining_table_organic": build_dining_table_organic,
 }
