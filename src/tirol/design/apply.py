@@ -145,6 +145,13 @@ def item_geometry(spec: ItemSpec, lib: LibraryItem) -> tuple[float, float, float
         raise ValueError(f"item {spec.id}: {lib.key} is not resizable (library {lib.w}x{lib.d})")
     if (lib.min_w and w < lib.min_w) or (lib.max_w and w > lib.max_w):
         raise ValueError(f"item {spec.id}: width {w} outside {lib.key} range {lib.min_w}..{lib.max_w}")
+    if spec.art is not None:
+        from tirol.design.art import art_pieces
+
+        if lib.key != "wall_art":
+            raise ValueError(f"item {spec.id}: 'art' is only for wall_art items, not {lib.key}")
+        if spec.art not in art_pieces():
+            raise ValueError(f"item {spec.id}: unknown artwork {spec.art!r} (assets/art/<set>/manifest.json)")
     local = {"body": box(-w / 2, -d / 2, w / 2, d / 2)}
     if lib.shape == "organic":
         local["body"] = Polygon(organic_outline(w, d))
@@ -224,6 +231,7 @@ def items_geometry(items: list[PlacedItem]) -> list[dict]:
             **({"back_cabinets": [b.model_dump() for b in it.spec.back_cabinets]} if it.spec.back_cabinets else {}),
             **({"style_tag": it.spec.style_tag} if it.spec.style_tag else {}),
             **({"color": it.spec.color} if it.spec.color else {}),
+            **({"art": it.spec.art} if it.spec.art else {}),
             **({"l_leg": min(it.lib.l_leg, it.w, it.d)} if it.lib.l_leg else {}),
         }
         for it in items

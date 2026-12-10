@@ -1422,6 +1422,10 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
             f.box(-w / 2 + sw / 2 + k * step, 0, 0.0, sw, d, h, accent_mat or mats["walls"], bevel=0.003)
 
     elif t == "wall_art":
+        from wall_art import build_art_item
+
+        if build_art_item(it, coll, textured=True):  # a named artwork (owner's photo crop), frameless panel
+            return
         f.box(0, 0, 0.0, w, d, h, mats["dining_wood"], bevel=0.005)
         f.box(0, -d * 0.35, 0.04, w - 0.08, d * 0.4, h - 0.08, accent_mat or mats["art"])
 

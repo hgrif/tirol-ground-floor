@@ -1,0 +1,50 @@
+{
+  "$schema": "product.schema.json",
+  "id": "wall_art_colour_block_panels",
+  "name": "Colour-block panel group (9 frameless monochrome panels)",
+  "kind": "furniture",
+  "status": "owner_pick",
+  "picked": "2026-12-10",
+  "retrieved": "2026-12-10",
+  "library_keys": [
+    "wall_art"
+  ],
+  "dimensions_mm": {
+    "estimated": {
+      "group_w": 1140,
+      "group_h": 1250,
+      "d": 30,
+      "pink_large": "500 x 510",
+      "terracotta": "300 x 370",
+      "yellow": "300 x 380",
+      "ochre": "330 x 320",
+      "peach": "250 x 250",
+      "olive_disc": "D260",
+      "navy_disc": "D260",
+      "blue": "130 x 190",
+      "red_small": "130 x 130"
+    },
+    "source": "estimated: measured in pixels by scripts/make_wall_art.py (edges found in code), photo squash corrected with the two discs (x1.069 vertically), scale ASSUMED from the large pink square = 500 mm (no reference in the photo); per-piece values in assets/art/colour_block/manifest.json"
+  },
+  "colour": {
+    "name": "pale pink, terracotta, peach, pale yellow, ochre, brick red, dark olive, navy, mid blue",
+    "hex": "",
+    "source": "pixel medians per piece in assets/art/colour_block/manifest.json"
+  },
+  "model3d": {
+    "kind": "procedural",
+    "builder": "scripts/blender/wall_art.py:build_art_item",
+    "note": "one wall_art item per piece, `art: colour_block/<piece>`; styled renders texture the front with the photo crop (assets/art/colour_block/<piece>.jpg), the neutral model uses the flat colour"
+  },
+  "photos": [
+    {
+      "path": "data/products/wall_art_colour_block_panels/01_front.jpg",
+      "view": "front",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-10",
+      "note": "owner's living-room inspiration (Pinterest pin): the panel group on an olive wall"
+    }
+  ],
+  "notes": "Owner's living-room reference (Pinterest pin): a loose gallery group of nine frameless, monochrome, fabric/leather-wrapped panels (~2-3 cm thick, soft edges, no frames, no image on them) on an olive wall: seven squares/portrait rectangles and two discs. Artist / brand unknown (nothing visible in the photo). Hung on the end wall W_left of the living room in optie_2 and optie_3."
+}

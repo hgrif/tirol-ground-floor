@@ -1,0 +1,183 @@
+{
+ "set": "colour_block",
+ "name": "Colour-block panel group (nine frameless monochrome panels)",
+ "source": "data/inspiratie/tirol-woonkamer/16_504121752062056105.jpg",
+ "made_by": "scripts/make_wall_art.py",
+ "wall_rgb": [
+  144,
+  136,
+  89
+ ],
+ "vertical_correction": 1.0688,
+ "mm_per_px": 1.9608,
+ "scale_assumption": "pink_large = 500 mm wide (estimate: no reference in the photo)",
+ "depth_mm": 30,
+ "group_mm": [
+  1141,
+  1247
+ ],
+ "pieces": {
+  "pink_large": {
+   "name": "Large pale-pink square",
+   "shape": "rect",
+   "image": "assets/art/colour_block/pink_large.jpg",
+   "color": "#E5C8C3",
+   "photo_px": [
+    233,
+    148,
+    487,
+    388
+   ],
+   "w_mm": 500,
+   "h_mm": 510,
+   "centre_mm": [
+    600,
+    990
+   ]
+  },
+  "terracotta": {
+   "name": "Terracotta portrait panel",
+   "shape": "rect",
+   "image": "assets/art/colour_block/terracotta.jpg",
+   "color": "#B37663",
+   "photo_px": [
+    54,
+    241,
+    204,
+    417
+   ],
+   "w_mm": 300,
+   "h_mm": 370,
+   "centre_mm": [
+    150,
+    870
+   ]
+  },
+  "peach": {
+   "name": "Peach square",
+   "shape": "rect",
+   "image": "assets/art/colour_block/peach.jpg",
+   "color": "#CC9885",
+   "photo_px": [
+    138,
+    436,
+    264,
+    554
+   ],
+   "w_mm": 250,
+   "h_mm": 250,
+   "centre_mm": [
+    290,
+    520
+   ]
+  },
+  "yellow": {
+   "name": "Pale-yellow portrait panel",
+   "shape": "rect",
+   "image": "assets/art/colour_block/yellow.jpg",
+   "color": "#D6C692",
+   "photo_px": [
+    291,
+    412,
+    443,
+    592
+   ],
+   "w_mm": 300,
+   "h_mm": 380,
+   "centre_mm": [
+    610,
+    500
+   ]
+  },
+  "olive_disc": {
+   "name": "Dark olive disc",
+   "shape": "round",
+   "image": "assets/art/colour_block/olive_disc.jpg",
+   "color": "#463D20",
+   "photo_px": [
+    480,
+    398,
+    610,
+    520
+   ],
+   "w_mm": 260,
+   "h_mm": 260,
+   "centre_mm": [
+    960,
+    590
+   ]
+  },
+  "ochre": {
+   "name": "Ochre square",
+   "shape": "rect",
+   "image": "assets/art/colour_block/ochre.jpg",
+   "color": "#A17E38",
+   "photo_px": [
+    469,
+    542,
+    635,
+    696
+   ],
+   "w_mm": 330,
+   "h_mm": 320,
+   "centre_mm": [
+    980,
+    260
+   ]
+  },
+  "red_small": {
+   "name": "Small brick-red square",
+   "shape": "rect",
+   "image": "assets/art/colour_block/red_small.jpg",
+   "color": "#944337",
+   "photo_px": [
+    109,
+    582,
+    176,
+    643
+   ],
+   "w_mm": 130,
+   "h_mm": 130,
+   "centre_mm": [
+    170,
+    270
+   ]
+  },
+  "navy_disc": {
+   "name": "Navy disc",
+   "shape": "round",
+   "image": "assets/art/colour_block/navy_disc.jpg",
+   "color": "#15263A",
+   "photo_px": [
+    225,
+    619,
+    357,
+    742
+   ],
+   "w_mm": 260,
+   "h_mm": 260,
+   "centre_mm": [
+    470,
+    130
+   ]
+  },
+  "blue": {
+   "name": "Small blue portrait panel",
+   "shape": "rect",
+   "image": "assets/art/colour_block/blue.jpg",
+   "color": "#577B9F",
+   "photo_px": [
+    379,
+    613,
+    443,
+    703
+   ],
+   "w_mm": 130,
+   "h_mm": 190,
+   "centre_mm": [
+    700,
+    180
+   ]
+  }
+ }
+}

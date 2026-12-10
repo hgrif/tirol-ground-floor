@@ -3792,77 +3792,6 @@
    "color": "#8C6A4F"
   },
   {
-   "id": "L_art_1",
-   "type": "wall_art",
-   "name": "Framed wall art",
-   "category": "living",
-   "polygon": [
-    [
-     40.0,
-     3510.0
-    ],
-    [
-     0.0,
-     3510.0
-    ],
-    [
-     0.0,
-     2310.0
-    ],
-    [
-     40.0,
-     2310.0
-    ]
-   ],
-   "center": [
-    20.0,
-    2910.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 1200.0,
-   "d": 40,
-   "z0": 1000,
-   "h": 800.0,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
-   "id": "L_art_2",
-   "type": "wall_art",
-   "name": "Framed wall art",
-   "category": "living",
-   "polygon": [
-    [
-     40.0,
-     1960.0
-    ],
-    [
-     0.0,
-     1960.0
-    ],
-    [
-     0.0,
-     1460.0
-    ],
-    [
-     40.0,
-     1460.0
-    ]
-   ],
-   "center": [
-    20.0,
-    1710.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 500.0,
-   "d": 40,
-   "z0": 1000,
-   "h": 650.0,
-   "features": {},
-   "feature_offsets": [],
-   "color": "#B5654A"
-  },
-  {
    "id": "L_plant",
    "type": "plant_hanging",
    "name": "Hanging plant on a wall bracket (trailing)",
@@ -3896,6 +3825,330 @@
    "h": 1000,
    "features": {},
    "feature_offsets": []
+  },
+  {
+   "id": "L_art_1",
+   "type": "wall_art",
+   "name": "Large pale-pink square",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     2764.0
+    ],
+    [
+     0.0,
+     2764.0
+    ],
+    [
+     0.0,
+     2264.0
+    ],
+    [
+     30.0,
+     2264.0
+    ]
+   ],
+   "center": [
+    15.0,
+    2514.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 500.0,
+   "d": 30.0,
+   "z0": 1685.0,
+   "h": 510.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/pink_large"
+  },
+  {
+   "id": "L_art_2",
+   "type": "wall_art",
+   "name": "Terracotta portrait panel",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     2214.0
+    ],
+    [
+     0.0,
+     2214.0
+    ],
+    [
+     0.0,
+     1914.0
+    ],
+    [
+     30.0,
+     1914.0
+    ]
+   ],
+   "center": [
+    15.0,
+    2064.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 300.0,
+   "d": 30.0,
+   "z0": 1635.0,
+   "h": 370.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/terracotta"
+  },
+  {
+   "id": "L_art_3",
+   "type": "wall_art",
+   "name": "Pale-yellow portrait panel",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     2674.0
+    ],
+    [
+     0.0,
+     2674.0
+    ],
+    [
+     0.0,
+     2374.0
+    ],
+    [
+     30.0,
+     2374.0
+    ]
+   ],
+   "center": [
+    15.0,
+    2524.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 300.0,
+   "d": 30.0,
+   "z0": 1260.0,
+   "h": 380.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/yellow"
+  },
+  {
+   "id": "L_art_4",
+   "type": "wall_art",
+   "name": "Ochre square",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     3059.0
+    ],
+    [
+     0.0,
+     3059.0
+    ],
+    [
+     0.0,
+     2729.0
+    ],
+    [
+     30.0,
+     2729.0
+    ]
+   ],
+   "center": [
+    15.0,
+    2894.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 330.0,
+   "d": 30.0,
+   "z0": 1050.0,
+   "h": 320.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/ochre"
+  },
+  {
+   "id": "L_art_5",
+   "type": "wall_art",
+   "name": "Peach square",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     2329.0
+    ],
+    [
+     0.0,
+     2329.0
+    ],
+    [
+     0.0,
+     2079.0
+    ],
+    [
+     30.0,
+     2079.0
+    ]
+   ],
+   "center": [
+    15.0,
+    2204.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 250.0,
+   "d": 30.0,
+   "z0": 1345.0,
+   "h": 250.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/peach"
+  },
+  {
+   "id": "L_art_6",
+   "type": "wall_art",
+   "name": "Dark olive disc",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     3004.0
+    ],
+    [
+     0.0,
+     3004.0
+    ],
+    [
+     0.0,
+     2744.0
+    ],
+    [
+     30.0,
+     2744.0
+    ]
+   ],
+   "center": [
+    15.0,
+    2874.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 260.0,
+   "d": 30.0,
+   "z0": 1410.0,
+   "h": 260.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/olive_disc"
+  },
+  {
+   "id": "L_art_7",
+   "type": "wall_art",
+   "name": "Navy disc",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     2514.0
+    ],
+    [
+     0.0,
+     2514.0
+    ],
+    [
+     0.0,
+     2254.0
+    ],
+    [
+     30.0,
+     2254.0
+    ]
+   ],
+   "center": [
+    15.0,
+    2384.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 260.0,
+   "d": 30.0,
+   "z0": 950.0,
+   "h": 260.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/navy_disc"
+  },
+  {
+   "id": "L_art_8",
+   "type": "wall_art",
+   "name": "Small blue portrait panel",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     2679.0
+    ],
+    [
+     0.0,
+     2679.0
+    ],
+    [
+     0.0,
+     2549.0
+    ],
+    [
+     30.0,
+     2549.0
+    ]
+   ],
+   "center": [
+    15.0,
+    2614.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 130.0,
+   "d": 30.0,
+   "z0": 1035.0,
+   "h": 190.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/blue"
+  },
+  {
+   "id": "L_art_9",
+   "type": "wall_art",
+   "name": "Small brick-red square",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     2149.0
+    ],
+    [
+     0.0,
+     2149.0
+    ],
+    [
+     0.0,
+     2019.0
+    ],
+    [
+     30.0,
+     2019.0
+    ]
+   ],
+   "center": [
+    15.0,
+    2084.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 130.0,
+   "d": 30.0,
+   "z0": 1155.0,
+   "h": 130.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/red_small"
   }
  ],
  "levels": {

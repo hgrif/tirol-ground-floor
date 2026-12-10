@@ -56,7 +56,7 @@ unless `--part <slot>` names the part to take them.
 |---|---|
 | `show [items\|walls\|openings\|rooms]` | `tirol op show optie_2 items` — table with the owning part per node |
 | `move-item` | `tirol op move-item optie_2 K_island --dy 100` (`--x/--y`, `--dx/--dy`, `--rot/--drot`, `--z0/--dz` = mounting height, stored as the item's `z0`, overriding the library's) |
-| `place` | `tirol op place optie_2 armchair --x 1200 --y 4200 --rot 0` (slot by zone, then by category) |
+| `place` | `tirol op place optie_2 armchair --x 1200 --y 4200 --rot 0` (slot by zone, then by category; `--w/--d/--h`, `--z0`, `--label`, `--color`, `--note`; wall_art: `--art colour_block/peach` = which artwork, from `assets/art/<set>/manifest.json`, made by `scripts/make_wall_art.py`) |
 | `remove-item` | `tirol op remove-item optie_3 L_ottoman` |
 | `add-appliance` | `tirol op add-appliance optie_1 K_island dishwasher --offset 350` |
 | `move-appliance` | `tirol op move-appliance optie_2 K_run_sink sink --by 300` (`--offset`, `--remove`) |
