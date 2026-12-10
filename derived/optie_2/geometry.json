@@ -3941,42 +3941,6 @@
    "feature_offsets": []
   },
   {
-   "id": "L_play_mat",
-   "type": "rug",
-   "name": "Kids' play zone",
-   "category": "living",
-   "polygon": [
-    [
-     3000.0,
-     3455.0
-    ],
-    [
-     3000.0,
-     5155.0
-    ],
-    [
-     1800.0,
-     5155.0
-    ],
-    [
-     1800.0,
-     3455.0
-    ]
-   ],
-   "center": [
-    2400.0,
-    4305.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 1200.0,
-   "d": 1700.0,
-   "z0": 0,
-   "h": 5,
-   "features": {},
-   "feature_offsets": [],
-   "color": "#C9D7C3"
-  },
-  {
    "id": "H_child",
    "type": "person_child",
    "name": "Child, standing (scale figure, 1.20 m)",

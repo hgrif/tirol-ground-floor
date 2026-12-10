@@ -3749,41 +3749,6 @@
    "feature_offsets": []
   },
   {
-   "id": "L_play_rug",
-   "type": "rug",
-   "name": "Play rug",
-   "category": "living",
-   "polygon": [
-    [
-     4770.0,
-     5550.0
-    ],
-    [
-     4770.0,
-     6750.0
-    ],
-    [
-     3170.0,
-     6750.0
-    ],
-    [
-     3170.0,
-     5550.0
-    ]
-   ],
-   "center": [
-    3970.0,
-    6150.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 1600.0,
-   "d": 1200.0,
-   "z0": 0,
-   "h": 5,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
    "id": "L_plump",
    "type": "armchair_plump",
    "name": "Fauteuil Plump",

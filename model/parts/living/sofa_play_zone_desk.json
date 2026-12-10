@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Fat Joe chaise sofa near the front window seat (600 passage), round rug + ottoman, wall TV on the hall wall, window seat cabinets, kids' play mat behind the sofa; no desk.",
+ "description": "Fat Joe chaise sofa near the front window seat (600 passage), round rug + ottoman, wall TV on the hall wall, window seat cabinets, kids' play mat removed 2026-12-10 (one rug per option: the larger round rug stays); no desk.",
  "items": [
   {
    "id": "L_tv",
@@ -28,18 +28,6 @@
    "d": 500,
    "note": "Owner 2026-12-04 (options II and III): low built-in cabinets with drawers that you can sit on, along the inside of the front facade under the window, x 20-2560 (end wall W_left to the WC wall W_wc_living; the sketch's x ~2900 runs past the WC wall, not adopted), y 10-510 (500 deep: drawers for toy storage + seat top/cushion), h 450 under the 900 window sill, so the window stays clear.",
    "label": "Low drawer cabinets / window seat"
-  },
-  {
-   "id": "L_play",
-   "type": "rug",
-   "label": "Kids' play zone (play mat)",
-   "x": 1290,
-   "y": 4985,
-   "rotation": 0,
-   "w": 2540,
-   "d": 1150,
-   "color": "#C9D6C2",
-   "note": "Owner 2026-12-08: the sofa now covers the old play-zone spot in front of the window seat, so the play mat moves behind the sofa's garden end (y 4410-5560, same 2540 x 1150), clear of the new storage door O_storage_living (y 5800-6730). Owner 2026-12-04: play area for the kids in front of the low sit-on cabinet: soft play mat 2540 x 1300 (x 20-2560, y 520-1820), between the cabinet front and the round rug / chaise (chaise from y 2300). 2026-12-08 (owner: couch closer to the window, as optie_2): mat trimmed to 1150 deep (y 530-1680) to stay clear of the chaise, now from y 1700."
   },
   {
    "id": "H_living",

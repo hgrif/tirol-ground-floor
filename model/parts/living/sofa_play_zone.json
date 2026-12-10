@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Fat Joe U-couch (catalog) of optie_5 (owner 2026-12-10: back run along the end wall W_left, leg along the front window, chaise longue at the garden end, open towards the hall wall), wall TV on the hall wall facing it, rug inside the U, kids' play zone beside the chaise, wall art, hanging plant on the end wall.",
+ "description": "Fat Joe U-couch (catalog) of optie_5 (owner 2026-12-10: back run along the end wall W_left, leg along the front window, chaise longue at the garden end, open towards the hall wall), wall TV on the hall wall facing it, rug inside the U (the only rug; play mat removed 2026-12-10), kids' play zone beside the chaise, wall art, hanging plant on the end wall.",
  "items": [
   {
    "id": "L_tv",
@@ -19,18 +19,6 @@
    "y": 4700,
    "rotation": 0,
    "note": "Scale figure (for a sense of scale only; ignored by the checks). Standing in the living room"
-  },
-  {
-   "id": "L_play_mat",
-   "type": "rug",
-   "x": 2400,
-   "y": 4305,
-   "rotation": 0,
-   "w": 1200,
-   "d": 1700,
-   "label": "Kids' play zone",
-   "color": "#C9D7C3",
-   "note": "2026-12-10 (optie_5 U-couch): the couch and its chaise now fill x 10-2510 / y 160-4160, so the play zone moved beside the chaise: x 1800-3000 / y 3455-5155 (1200 x 1700, ~2.0 m2, was 2200 x 1150), clear of the hall-door swing (x 3140-3920, to y 4115) and of the kitchen (y 5160), in view from the couch; the hall door -> kitchen route keeps x 3140-4200. Owner 2026-12-08: Kids' play zone moved from the window (bench removed, sofa there now) to the free floor in front of the U-sofa's open side: x 190-2390, y 2725-3875 (2200 x 1150, ~2.5 m2), in view from all three sofa sides; the route kitchen -> sofa passes beside it on the hall-wall side (x 2390-3030)."
   },
   {
    "id": "H_child",

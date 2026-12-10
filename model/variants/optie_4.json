@@ -12,7 +12,7 @@
   "Kitchen symbols are placeholders [owner]; sink/hob placement is my assumption: fridge + oven tall column at the storage end of the run, dishwasher next to it, sink in the run, hob on the island facing the run (needs a ceiling or downdraft extractor). The run is limited to 1200 + 2400 so the round table fits in the rear-left corner.",
   "Round table: the owner wants ~6 seats -> new library item dining_table_round_d140 (D140 + 750 chair zone all round = ~2.9 m square); placed at (-2260, 12900) where its chair zone clears X_slant, the faceted glazing and the island's end clearance. Main route front door -> kitchen work zone narrows to 920 mm between run and island end/table (>= 900 guidance).",
   "Cabinet wall with ||| fronts 'beside the stair': modelled as a 2300 wardrobe run against the living face of the stair enclosure W_stair (x 4200, y 2835-5150), facing the front room. The sketch draws it a little further towards the rear wall; the under-stair cupboard and its door (garden side) are kept.",
-  "Front room (owner 2026-12-04: 'do something creative'): PROPOSAL 'library snug + guest room' for the owner to react to - sofa-bed S_sofabed (sofa_3) with its back to the end wall between two bookcases S_books_1/2 (one built-in joinery niche), desk S_desk + chair under the front window, reading chair S_armchair + lamp S_lamp in the window corner, round rug S_rug as a free play floor. Works as study, reading room, guest room (bed unfolds ~2.0 m into the room) and kids' den; the cabinet wall C_cabinet_wall on the stair keeps its 900 front zone and line A stays open.",
+  "Front room (owner 2026-12-04: 'do something creative'): PROPOSAL 'library snug + guest room' for the owner to react to - sofa-bed S_sofabed (sofa_3) with its back to the end wall between two bookcases S_books_1/2 (one built-in joinery niche), desk S_desk + chair under the front window, reading chair S_armchair + lamp S_lamp in the window corner, open floor as a free play zone (round rug S_rug removed 2026-12-10: one rug per option, L_rug is larger). Works as study, reading room, guest room (bed unfolds ~2.0 m into the room) and kids' den; the cabinet wall C_cabinet_wall on the stair keeps its 900 front zone and line A stays open.",
   "Footprint: the Funda-based drawing 'Tirol 104 nieuw - optie 4.png' (red lines) shows a bigger extension, and the sketch's garden outline also looks deeper than the current dining strip. NOT modelled: the owner keeps the extension rear glazing in all options (owner_sketches.md §2). To confirm for option IV.",
   "Rooms: R_kitchen_dining is split at x = 650 into R_kitchen (kitchen bay, zone kitchen_dining) and R_living_ext (dining strip, zone living); ceilings 2350 inherited.",
   "Island (owner sketch pad 2026-12-04, Sketch 1): against the kitchen face of the kept end-wall section (W_left, y 6550-8400), running along y: kitchen_island 1520 x 800 (y 7100-8620, x -1181..-381). Its aisle to the slanted run tapers from 928 (street end, check minimum 900) to ~1170; the library 1200 guidance is not met at the street end (warning) - a 650-700 deep counter would give ~1050-1100 if the owner prefers. No stools (back against the wall); the earlier 'island across the end-wall line' (2026-12-03) is superseded.",
@@ -104,7 +104,13 @@
    "note": "Owner 2026-12-03: opening in the end wall from line A (y 5160). Owner sketch pad 2026-12-04 (Sketch 1, red): 'wall should be here' along the end-wall line from y ~6550 to the corner pier -> the opening is SHORTENED to y 5160-6550 (1390 clear) and the existing load-bearing end wall W_left simply stays at y 6550-8650 (no new wall needed; less structural work than the 3240 opening). The island stands against its kitchen face, the TV against its living face. End wall is load-bearing: STRUCTURAL ENGINEER for the remaining lintel."
   }
  ],
- "openings_modify": [{"id": "O_living_hall", "leaf": "fluted_oak", "note": "Owner 2026-12-10: oak door with a rounded-rectangle fluted (reeded) glass panel, as the reference photo."}],
+ "openings_modify": [
+  {
+   "id": "O_living_hall",
+   "leaf": "fluted_oak",
+   "note": "Owner 2026-12-10: oak door with a rounded-rectangle fluted (reeded) glass panel, as the reference photo."
+  }
+ ],
  "rooms_remove": ["R_kitchen_dining"],
  "rooms_add": [
   {
@@ -177,7 +183,12 @@
   }
  ],
  "walls_paint": [
-  {"wall": "W_wc_koof", "side": "right", "color": "#A0927C", "note": "Koof clad in the greige cabinet panel (reference photo 2026-12-10), same colour as I_wc_cabinet; as part wc/koof_cabinets_tiles."}
+  {
+   "wall": "W_wc_koof",
+   "side": "right",
+   "color": "#A0927C",
+   "note": "Koof clad in the greige cabinet panel (reference photo 2026-12-10), same colour as I_wc_cabinet; as part wc/koof_cabinets_tiles."
+  }
  ],
  "items_remove": ["I_wc_toilet", "I_wc_fontein"],
  "items": [
@@ -334,15 +345,6 @@
    "y": 1100.0,
    "rotation": 0,
    "note": "Owner sketch pad 2026-12-04 (Sketch 4, 'do something creative with the front room'): PROPOSAL 'library snug + guest room': reading lamp beside the armchair."
-  },
-  {
-   "id": "S_rug",
-   "type": "rug_round",
-   "x": 1750.0,
-   "y": 3200.0,
-   "rotation": 0,
-   "w": 2000,
-   "note": "Owner sketch pad 2026-12-04 (Sketch 4, 'do something creative with the front room'): PROPOSAL 'library snug + guest room': round rug as an open play / floor zone in front of the sofa-bed (kept free of furniture so the room also works as a kids' play room)."
   },
   {
    "id": "H_living",

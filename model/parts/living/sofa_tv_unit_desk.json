@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Fat Joe corner sofa along the front, wall TV on the hall wall over a pink rug, a Plump lounge chair facing the sofa, kids' play corner (toy cabinet, play rug) with a Plump lounge chair by the party wall (owner 2026-12-10). TV unit against the hall wall removed (owner 2026-12-09); part name kept.",
+ "description": "Fat Joe corner sofa along the front, wall TV on the hall wall over a pink rug, a Plump lounge chair facing the sofa, kids' play corner (toy cabinet; play rug removed 2026-12-10, one rug per option) with a Plump lounge chair by the party wall (owner 2026-12-10). TV unit against the hall wall removed (owner 2026-12-09); part name kept.",
  "items": [
   {
    "id": "L_sofa",
@@ -38,17 +38,6 @@
    "label": "Toy cabinet",
    "note": "Owner 2026-12-08 (2nd round): toy cabinet 1 m high and twice as wide: library coat_cabinet resized to 1200 wide x 420 deep x 1000 high against W_party (x 4770..5190), y 5180..6380 (from the stair-cupboard wall); 700 front clearance free (tirol fit: fits). Earlier the same day: 600 x 420 x 2000 tall cabinet at y 5180..5780 (kids' play corner replacing the desk + desk chair).",
    "h": 1000
-  },
-  {
-   "id": "L_play_rug",
-   "type": "rug",
-   "x": 3970,
-   "y": 6150,
-   "rotation": 0,
-   "w": 1600,
-   "d": 1200,
-   "label": "Play rug",
-   "note": "Owner 2026-12-08: play rug of the kids' play corner, 1600 x 1200; moved 2026-12-08 (2nd round, wider toy cabinet) to x 3170..4770, y 5550..6750, in front of the toy cabinet (soft, may lie in its front zone); open plan to the kitchen strip (glass wall removed)."
   },
   {
    "id": "L_plump",

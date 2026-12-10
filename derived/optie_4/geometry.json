@@ -3055,41 +3055,6 @@
    "feature_offsets": []
   },
   {
-   "id": "S_rug",
-   "type": "rug_round",
-   "name": "Round rug",
-   "category": "living",
-   "polygon": [
-    [
-     2750.0,
-     2200.0
-    ],
-    [
-     2750.0,
-     4200.0
-    ],
-    [
-     750.0,
-     4200.0
-    ],
-    [
-     750.0,
-     2200.0
-    ]
-   ],
-   "center": [
-    1750.0,
-    3200.0
-   ],
-   "rotation_deg": 0.0,
-   "w": 2000.0,
-   "d": 2000,
-   "z0": 0,
-   "h": 5,
-   "features": {},
-   "feature_offsets": []
-  },
-  {
    "id": "H_living",
    "type": "person_standing",
    "name": "Person, standing (scale figure, 1.75 m)",
