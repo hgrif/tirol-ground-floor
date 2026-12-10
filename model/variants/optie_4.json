@@ -431,10 +431,10 @@
  "cameras": {
   "living_to_kitchen": {"location": [2300, 5450, 1550], "target": [-1600, 9600, 1050], "lens": 19},
   "kitchen_to_dining": {"location": [800, 9600, 1550], "target": [-2100, 12600, 1000], "lens": 20},
-  "dining_to_living": {"location": [-2900, 13800, 1550], "target": [2200, 7400, 1050], "lens": 20},
+  "dining_to_living": {"location": [-1700, 13300, 1550], "target": [2400, 7600, 1050], "lens": 20},
   "living_front": {"location": [1200, 8400, 1550], "target": [3600, 5600, 950], "lens": 20},
   "backroom_to_street": {"location": [1300, 8150, 1550], "target": [1800, 0, 1050], "lens": 20},
-  "front_to_garden": {"location": [2300, 550, 1550], "target": [2300, 11800, 1150], "lens": 18},
+  "front_to_garden": {"location": [1500, 1500, 1550], "target": [2300, 11800, 1150], "lens": 18},
   "entrance_to_stairs": {"location": [4600, 300, 1600], "target": [4750, 4000, 1350], "lens": 18},
   "dining_wide": {"location": [-500, 13400, 1550], "target": [-4554, 10473, 1050], "lens": 14.0},
   "hall_to_toilet": {"location": [4950, 520, 1450], "target": [2793, 470, 1120], "lens": 18, "orientation": "portrait"}
