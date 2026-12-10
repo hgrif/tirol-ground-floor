@@ -309,6 +309,25 @@ def test_blank_measure_sheets_have_no_values(raw):
             plt.close(fig)
 
 
+def test_blank_measure_sheets_are_a_fillable_form(raw, tmp_path):
+    import pymupdf as fitz
+
+    from tirol.measure_sheet import build_sheets
+    from tirol.measurements import readings_in_order
+
+    build_sheets(raw, out_dir=tmp_path, csv_path=None)
+    doc = fitz.open(tmp_path / "measurement_sheets_blank.pdf")
+    names = [w.field_name for page in doc for w in page.widgets()]
+    assert len(names) == len(set(names))
+    ids = [rd.id for rd, _ in readings_in_order()]
+    assert {f"{i}_gemeten" for i in ids} | {f"{i}_notitie" for i in ids} <= set(names)
+    assert sum(n.endswith("_datum") for n in names) == len(doc) - 1  # every zone page, not the overview
+    # every field lies inside its page
+    for page in doc:
+        for w in page.widgets():
+            assert page.rect.contains(w.rect)
+
+
 def test_every_reading_has_dutch_text():
     from tirol.measurements_nl import TIP, WAT
 

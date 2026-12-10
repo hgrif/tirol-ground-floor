@@ -9,7 +9,9 @@ the map. The table shows the Dutch instruction (``tirol.measurements_nl``), the 
 in ``model/measurements.csv`` and empty boxes for the rest.
 
 Next to it, ``measurement_sheets_blank.pdf`` is the same set with every box empty and no model values: for measuring
-everything again from scratch, without being led by earlier readings.
+everything again from scratch, without being led by earlier readings. It is a fillable PDF form: every empty box
+(gemeten, notitie, and per page Datum / Gemeten door) is a text field, so it can be filled in on a tablet or laptop.
+Field names: ``M24_gemeten``, ``M24_notitie``, ``Z3_datum``, ``Z3_gemeten_door`` (``Z3_2_…`` for a zone's 2nd page).
 """
 
 from __future__ import annotations
@@ -533,6 +535,41 @@ def _box(fig, x, y, w, h, **kw):
     fig.add_artist(Rectangle((x, y - h + 0.002), w, h - 0.004, transform=fig.transFigure, **kw))
 
 
+def _field(fig, name: str, x, y, w, h, multiline: bool = False) -> None:
+    """Remember an empty box (same geometry as ``_box``, figure fraction) as a fillable PDF text field."""
+    if not hasattr(fig, "tirol_fields"):
+        fig.tirol_fields = []
+    fig.tirol_fields.append((name, x, y - h + 0.002, w, h - 0.004, multiline))
+
+
+def add_form_fields(pdf_path: Path, page_fields: list[list[tuple]]) -> int:
+    """Turn the remembered boxes into AcroForm text fields (pymupdf), one list of fields per PDF page."""
+    import pymupdf as fitz
+
+    doc = fitz.open(pdf_path)
+    n = 0
+    for page, fields in zip(doc, page_fields, strict=True):
+        pw, ph = page.rect.width, page.rect.height
+        for name, x, y0, w, h, multiline in fields:
+            wd = fitz.Widget()
+            wd.field_type = fitz.PDF_WIDGET_TYPE_TEXT
+            wd.field_name = name
+            wd.rect = fitz.Rect(x * pw, (1 - y0 - h) * ph, (x + w) * pw, (1 - y0) * ph)
+            wd.text_font = "Helv"
+            wd.text_fontsize = 6 if multiline else 10  # small for notes: they wrap inside the box
+            wd.text_color = (0.02, 0.37, 0.27)
+            wd.border_width = 0
+            if multiline:
+                wd.field_flags |= fitz.PDF_TX_FIELD_IS_MULTILINE
+            page.add_widget(wd)
+            n += 1
+    tmp = pdf_path.with_suffix(".tmp.pdf")
+    doc.save(tmp, garbage=3, deflate=True)
+    doc.close()
+    tmp.replace(pdf_path)
+    return n
+
+
 def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = None, blank: bool = False):
     """Rows of: ID | P | wat (+ tip) | model | gemeten box | notitie box. ``blank`` leaves the model column empty."""
     rec_map = recorded or {}
@@ -589,6 +626,7 @@ def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = Non
             fig.text(x_box + w_box / 2, y - h / 2, "vervalt", ha="center", va="center", fontsize=6, color=COL_SKIP)
         else:
             _box(fig, x_box, y, w_box, h, fill=False, lw=0.6, ec="#374151")
+            _field(fig, f"{rd.id}_gemeten", x_box, y, w_box, h)
 
         # notitie box
         note_lines = _note_lines(rec)
@@ -627,6 +665,7 @@ def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = Non
             )
         else:
             _box(fig, x_note, y, w_note, h, fill=False, lw=0.6, ec="#374151")
+            _field(fig, f"{rd.id}_notitie", x_note, y, w_note, h, multiline=True)
 
         fig.add_artist(plt.Line2D([0.05, 0.96], [y - h, y - h], transform=fig.transFigure, lw=0.2, color="#d1d5db"))
         y -= h
@@ -851,13 +890,24 @@ def build_pages(raw: dict, recorded: dict[str, Recorded] | None = None, blank: b
             n_open = sum(1 for rd, _ in chunk if _state(rd.id, rec_map) == "open")
             part = f"  (blad {k + 1}/{len(chunks)})" if len(chunks) > 1 else ""
             fig.text(0.05, 0.968, f"{z} — {ZONES_NL[z]}{part}", fontsize=12, weight="bold")
-            fig.text(
-                0.05,
-                0.952,
-                f"{chunk[0][0].id}–{chunk[-1][0].id}  ·  nog {n_open} open  ·  "
-                "Datum: ____________   Gemeten door: ______________",
-                fontsize=8,
-            )
+            page_name = z if k == 0 else f"{z}_{k + 1}"
+            ids_open = f"{chunk[0][0].id}–{chunk[-1][0].id}  ·  nog {n_open} open"
+            if blank:  # boxes instead of underscores, so they can be form fields
+                fig.text(0.05, 0.952, ids_open, fontsize=8)
+                for label, xl, xb, wb, key in [
+                    ("Datum:", 0.36, 0.42, 0.13, "datum"),
+                    ("Gemeten door:", 0.585, 0.695, 0.255, "gemeten_door"),
+                ]:
+                    fig.text(xl, 0.952, label, fontsize=8)
+                    _box(fig, xb, 0.9605, wb, 0.0155, fill=False, lw=0.6, ec="#374151")
+                    _field(fig, f"{page_name}_{key}", xb, 0.9605, wb, 0.0155)
+            else:
+                fig.text(
+                    0.05,
+                    0.952,
+                    f"{ids_open}  ·  Datum: ____________   Gemeten door: ______________",
+                    fontsize=8,
+                )
             ax = fig.add_axes(MAP_BOX)
             aspect = (MAP_BOX[2] * A4[0]) / (MAP_BOX[3] * A4[1])
             view = page_extent(raw, chunk, z, aspect)
@@ -886,7 +936,7 @@ def build_pages(raw: dict, recorded: dict[str, Recorded] | None = None, blank: b
             _table(fig, chunk, TOP_FIRST, exp, conf, rec_map, blank=blank)
             for j, ln in enumerate(LEGEND):
                 fig.text(0.05, 0.026 - 0.011 * j, ln, fontsize=5.8, color="#6b7280")
-            pages.append((z if k == 0 else f"{z}_{k + 1}", fig))
+            pages.append((page_name, fig))
     return pages
 
 
@@ -910,8 +960,11 @@ def build_sheets(
             written.append(png)
             plt.close(fig)
     blank_pdf = out_dir / "measurement_sheets_blank.pdf"
+    page_fields = []
     with PdfPages(blank_pdf) as pdf:
         for _, fig in build_pages(raw, blank=True):
             pdf.savefig(fig)
+            page_fields.append(getattr(fig, "tirol_fields", []))
             plt.close(fig)
+    add_form_fields(blank_pdf, page_fields)
     return [out_dir / "measurement_sheets.pdf", blank_pdf, *written]
