@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Fat Joe corner sofa along the front, an armchair, kids' play corner (toy cabinet, rug, kids' chair) by the party wall. TV unit against the hall wall removed (owner 2026-12-09); part name kept.",
+ "description": "Fat Joe corner sofa along the front, wall TV on the hall wall over a pink rug, an armchair, kids' play corner (toy cabinet, play rug) with a Plump lounge chair by the party wall (owner 2026-12-10). TV unit against the hall wall removed (owner 2026-12-09); part name kept.",
  "items": [
   {
    "id": "L_sofa",
@@ -60,12 +60,33 @@
    "note": "Owner 2026-12-08: play rug of the kids' play corner, 1600 x 1200; moved 2026-12-08 (2nd round, wider toy cabinet) to x 3170..4770, y 5550..6750, in front of the toy cabinet (soft, may lie in its front zone); open plan to the kitchen strip (glass wall removed)."
   },
   {
-   "id": "L_kids_chair",
-   "type": "kids_chair",
-   "x": 4950,
-   "y": 6600,
+   "id": "L_plump",
+   "type": "armchair_plump",
+   "x": 4740,
+   "y": 6850,
    "rotation": 270,
-   "note": "Owner 2026-12-08: kids' chair (library kids_chair 350 x 350, seat ~300) by the party wall just north of the toy cabinet (y 6425..6775), facing the room."
+   "label": "Fauteuil Plump",
+   "note": "Owner sketch pad 2026-12-10 ('Chair': 'Replace chair by Fauteuil Plump'): the kids' chair by the party wall is replaced by the Nous Living Plump (900 x 900, bronze) at x 4290..5190, y 6400..7300, just north of the toy cabinet, facing the room (-x); its north edge runs ~130 past the open zone line y 7174 into the kitchen strip, leaving ~800 to the counter's house side (y 8100)."
+  },
+  {
+   "id": "L_tv",
+   "type": "tv_wall",
+   "x": 3000,
+   "y": 2250,
+   "rotation": 270,
+   "note": "Owner sketch pad 2026-12-10 ('TV': 'Add TV'): wall-mounted 65\" TV (library tv_wall 1450 x 60, z0 750) on the living face of the hall wall W_entree (x 3030), screen y 1525..2975, facing the Fat Joe sofa across the room (~2 m). W_entree is a partition placed from the Funda plan (+-100): fixing-grade blocking and a cable duct needed; floor under it free."
+  },
+  {
+   "id": "L_rug",
+   "type": "rug",
+   "x": 1925,
+   "y": 2400,
+   "rotation": 0,
+   "w": 2000,
+   "d": 2400,
+   "label": "Pink rug",
+   "color": "#B96A8A",
+   "note": "Owner sketch pad 2026-12-10 ('Rug': 'Add pink rug'): pink rug between the sofa and the TV wall, x 925..2925, y 1200..3600 (2000 x 2400, generic resizable rug in the shag pink #B96A8A; the rug_shag_pink product is fixed 2500 x 3500 and would not fit between sofa and hall wall). Soft: runs under the sofa's front edge and the armchair. Starts 50 mm clear of the W_shaft corner."
   }
  ]
 }

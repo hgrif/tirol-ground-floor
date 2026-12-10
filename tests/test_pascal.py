@@ -327,6 +327,7 @@ def test_layout_modules_fill_the_run(width, features, tier):
 def test_l_sofa_is_two_sofas_covering_the_l(monkeypatch):
     """Without our own model (OWN_GLBS empty / not built) an L-sofa falls back to two catalogue sofas."""
     monkeypatch.setattr(pascal, "OWN_GLBS", {})
+    monkeypatch.setattr(pascal, "WALL_GLBS", {})  # optie_1 also hangs a wall TV (own wall model) since 2026-12-10
     av = apply_variant(load_variant("optie_1"))
     it = next(i for i in av.items if i.id == "L_sofa")
     scene = build_scene(av.plan, av.items, "optie_1")
@@ -389,7 +390,8 @@ def test_own_glb_item_replaces_the_catalogue_model():
     used = {i.spec.type for i in av.items}
     if any(t.startswith("dining_table") for t in used):  # its chairs (generated or explicit) are the Cubu model
         used.add("dining_chair")
-    assert set(by_path) == {g["path"] for k, g in OWN_GLBS.items() if k in used}
+    own = {**OWN_GLBS, **pascal.WALL_GLBS}  # floor-standing and wall-hung own models
+    assert set(by_path) == {g["path"] for k, g in own.items() if k in used}
     sofa = [n for n in nodes.values() if n["metadata"].get("tirol_id") == "L_sofa"]
     assert len(sofa) == 1 and "collection_l-sofa" not in scene.get("collections", {})  # not the two-sofa split
     n, it = sofa[0], next(i for i in av.items if i.id == "L_sofa")
