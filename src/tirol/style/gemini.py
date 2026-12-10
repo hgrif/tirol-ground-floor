@@ -47,6 +47,7 @@ DEFAULT_MAX_IMAGES = 4  # project rule: max 4 hero shots per round
 MAX_PRODUCT_PHOTOS = 4  # product photos per mood call (largest in frame first; one photo per product)
 MAX_SITE_PHOTOS = 1  # real house photos pull the model towards the existing layout; one is enough for the view out
 DEFAULT_RETRIES = 1  # extra attempts when the structure judge fails a mood
+DEFAULT_MODEL = "nb3"  # owner 2026-12-10, after the pilot: NB3 kept the structure 3/3, Pro 1/3
 HERO_CAMERAS = ("living_to_kitchen", "living_front", "dining_wide", "dining_to_living")
 DINING_CAMERAS = {"dining_wide", "dining_to_living"}  # look into the house, but get the kitchen/dining board
 INPUT_MAX_SIDE = 1536  # downscale every input image (fewer input tokens, smaller requests)
@@ -377,7 +378,12 @@ class BudgetExceeded(RuntimeError):
 
 
 def generate(
-    job: MoodJob, model: str = "pro", image_size: str = "2K", *, budget: float | None = None, out: Path | None = None
+    job: MoodJob,
+    model: str = DEFAULT_MODEL,
+    image_size: str = "2K",
+    *,
+    budget: float | None = None,
+    out: Path | None = None,
 ) -> dict:
     """One paid Gemini call, writing to `out` (default the published mood). Checks the budget first, always
     records usage in the ledger."""
@@ -468,7 +474,7 @@ def _attempt_path(job: MoodJob, attempts_dir: Path | None = None) -> Path:
 
 def run_job(
     job: MoodJob,
-    model: str = "pro",
+    model: str = DEFAULT_MODEL,
     image_size: str = "2K",
     *,
     budget: float | None = None,
@@ -558,8 +564,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument(
         "--model",
         choices=sorted(MODELS),
-        default="pro",
-        help="pro = Nano Banana Pro (default), nb3 = Nano Banana 3, nb21 = Nano Banana 2.1, flash = Nano Banana 2",
+        default=DEFAULT_MODEL,
+        help="nb3 = Nano Banana 3 (default), pro = Nano Banana Pro, nb21 = Nano Banana 2.1, flash = Nano Banana 2",
     )
     ap.add_argument("--size", choices=IMAGE_SIZES, default="2K", help="output image size (default 2K)")
     ap.add_argument("--max-images", type=int, default=DEFAULT_MAX_IMAGES, help="refuse runs with more paid calls")
