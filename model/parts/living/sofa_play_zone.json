@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "U-couch of optie_5 (owner 2026-12-10: back run along the end wall W_left, leg along the front window, chaise longue at the garden end, open towards the hall wall), wall TV on the hall wall facing it, rug inside the U, kids' play zone beside the chaise, wall art, hanging plant on the end wall.",
+ "description": "Fat Joe U-couch (catalog) of optie_5 (owner 2026-12-10: back run along the end wall W_left, leg along the front window, chaise longue at the garden end, open towards the hall wall), wall TV on the hall wall facing it, rug inside the U, kids' play zone beside the chaise, wall art, hanging plant on the end wall.",
  "items": [
   {
    "id": "L_tv",
@@ -43,12 +43,12 @@
   {
    "id": "L_rug",
    "type": "rug",
-   "x": 1750,
-   "y": 2200,
+   "x": 1900,
+   "y": 2243,
    "rotation": 0,
    "w": 2000,
    "d": 2000,
-   "note": "2026-12-10: re-placed inside the optie_5 U-couch as optie_5 has it (x 750-2750, y 1200-3200, 2000 x 2000), optie_2's own colour kept. Before: 2000 x 1600 at x 540-2540 / y 1200-2800 inside the window U-sofa."
+   "note": "2026-12-10 (Fat Joe U): centred on the couch's open side, x 900-2900 / y 1243-3243, partly under the seats. 2026-12-10: re-placed inside the optie_5 U-couch as optie_5 has it (x 750-2750, y 1200-3200, 2000 x 2000), optie_2's own colour kept. Before: 2000 x 1600 at x 540-2540 / y 1200-2800 inside the window U-sofa."
   },
   {
    "id": "L_art_1",
@@ -81,27 +81,13 @@
   },
   {
    "id": "L_sofa_u",
-   "type": "sofa_l",
-   "x": 1260,
-   "y": 1710,
-   "rotation": 180,
-   "w": 2500,
-   "d": 3100,
-   "label": "U-couch: window leg + end-wall run",
-   "color": "#8A5A1C",
-   "note": "Owner sketch pad 2026-12-10 ('Use the couch of option 5', blue loop over the whole front of the living room): optie_5's U-couch (part living/u_couch_end_wall, same model, size and place) replaces optie_2's window U-sofa (sofa_l 2553 x 2050 + sofa_1_5 right leg L_sofa_u_right, removed). sofa_l 2500 x 3100 rot 180: leg along the front facade (x 10-2510, back 150 off the facade under the window) and back run along the end wall W_left to y 3260; the chaise L_sofa_chaise closes the garden end. Open side towards the hall wall and the wall TV. Owner sketch 2026-12-09: pink U on the end wall. sofa_l rot 180: run along the front facade (x 10-2510, back 150 off the facade under the window), return along W_left to y ~4160. 2026-12-09: return shortened to y 3260 so the chaise longue takes the garden end."
-  },
-  {
-   "id": "L_sofa_chaise",
-   "type": "sofa_chaise_end",
+   "type": "sofa_fat_joe_u",
    "x": 860,
-   "y": 3710,
+   "y": 2243,
    "rotation": 90,
-   "w": 900,
-   "d": 1700,
-   "label": "U-couch: chaise longue",
+   "label": "Fat Joe U-couch (catalog)",
    "color": "#8A5A1C",
-   "note": "Owner sketch pad 2026-12-10: optie_5's chaise longue end of the U-couch (same model/size/place as L_sofa_chaise_o5): 900 wide (y 3260-4160), 1700 long from the end wall (x 10-1710). Owner 2026-12-09 (chat): 'the garden side of the couch should be a chaise longue'. Replaces the 1.5-seat short leg: 900 wide (y 3260-4160), 1700 long from the end wall side (x 10-1710), head end in line with the end-wall run's back, outer arm on the garden side."
+   "note": "Owner 2026-12-10 ('Option 2 and 5: use a couch from the catalog'): the catalog's Fat Joe U (library sofa_fat_joe_u, 3200 x 1700 x 670, ochre tufted velvet; our own U from the Loods 5 Fat Joe parts: 3200 backed run with a backless 1000 x 1700 chaise at each end) replaces the generic U-couch (sofa_l 2500 x 3100 + sofa_chaise_end 900 x 1700). Rotation 90: backed run against the end wall W_left (x 10-1710 incl. the chaises, run x 10-1010), y 643-3843, centred on the wall TV (y 2243) on the hall wall; chaises at the window end (y 643-1643) and the garden end (y 2843-3843), open towards the TV. Window strip 643 mm deep (was 160). Previous: Owner sketch pad 2026-12-10 ('Use the couch of option 5', blue loop over the whole front of the living room): optie_5's U-couch (part living/u_couch_end_wall, same model, size and place) replaces optie_2's window U-sofa (sofa_l 2553 x 2050 + sofa_1_5 right leg L_sofa_u_right, removed). sofa_l 2500 x 3100 rot 180: leg along the front facade (x 10-2510, back 150 off the facade under the window) and back run along the end wall W_left to y 3260; the chaise L_sofa_chaise closes the garden end. Open side towards the hall wall and the wall TV. Owner sketch 2026-12-09: pink U on the end wall. sofa_l rot 180: run along the front facade (x 10-2510, back 150 off the facade under the window), return along W_left to y ~4160. 2026-12-09: return shortened to y 3260 so the chaise longue takes the garden end."
   }
  ]
 }

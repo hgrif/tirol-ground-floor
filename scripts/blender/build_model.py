@@ -1223,6 +1223,14 @@ def build_item(it: dict, coll) -> None:
             styled_furniture.velvet_material(it.get("color")),
             dark,
         )
+    elif t in ("sofa_fat_joe_right", "sofa_fat_joe_u"):  # catalog variants of the Fat Joe (chaise right / U)
+        styled_furniture.build_fat_joe_chaises(
+            styled_furniture.StyledItemFrame(it, coll),
+            styled_furniture.velvet_material(it.get("color")),
+            dark,
+            left=t == "sofa_fat_joe_u",
+            right=True,
+        )
     elif t in ("sofa_l", "sofa_chaise_l") or it.get("l_leg"):
         _sofa_l(f, it.get("l_leg", 950) * MM, fabric, chaise=t == "sofa_chaise_l")
     elif t == "armchair_luca":  # owner's product pick: 3-channel chenille lounge chair, same builder as styled mode
