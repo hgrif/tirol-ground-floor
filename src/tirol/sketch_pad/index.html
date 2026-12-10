@@ -64,6 +64,7 @@ h1 span{color:var(--mute);font-weight:400}
 .btn{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer;font-size:14px}
 .btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .btn.warn{color:var(--red)}
+.btn:disabled{opacity:.45;cursor:default}
 .field{width:100%;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
 textarea.field{min-height:96px;resize:vertical;font-family:Kalam,cursive;font-size:17px;line-height:1.35}
 .hint{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
@@ -138,6 +139,13 @@ textarea.field{min-height:96px;resize:vertical;font-family:Kalam,cursive;font-si
     <button class="btn" id="copy">Copy as JSON</button>
     <button class="btn" id="clear">Clear ink</button>
     <button class="btn warn" id="del">Delete sketch</button>
+   </div>
+  </div>
+  <div>
+   <h2 style="margin-bottom:6px">All sketches <span id="allN"></span></h2>
+   <div class="row">
+    <button class="btn" id="copyAll">Copy all as JSON</button>
+    <button class="btn warn" id="delAll">Delete all</button>
    </div>
   </div>
   <p class="hint">Sketches are stored in plan millimetres (same origin as <code>plan.json</code>). Ask Claude e.g. “read my sketch <em>kitchen idea</em> on Option II and turn it into a variant”. Lengths shown are read off the drawing, not measured.</p>
@@ -302,6 +310,7 @@ function renderSide(light) {
   if (!list.length) { const e = document.createElement("p"); e.className = "hint"; e.textContent = "No sketches on this plan yet."; $("list").append(e); }
   const k = cur(); $("edit").hidden = !k;
   if (k && !light) { $("name").value = k.name; $("note").value = k.note || ""; delArm = false; $("del").textContent = "Delete sketch"; }
+  const n = Object.keys(S.sk).length; $("allN").textContent = `(${n}, every plan)`; $("copyAll").disabled = $("delAll").disabled = !n;
   if (!light) renderTabs();
 }
 $("new").onclick = () => { newSketch(); $("name").focus(); $("name").select(); };
@@ -319,6 +328,23 @@ $("copy").onclick = async () => {
   try { await navigator.clipboard.writeText(JSON.stringify({ ...k, frame: "plan mm: origin front-left inner corner of living room, +x party wall, +y garden" }, null, 1)); $("copy").textContent = "Copied"; }
   catch { $("copy").textContent = "Copy blocked"; }
   setTimeout(() => ($("copy").textContent = "Copy as JSON"), 1800);
+};
+
+const FRAME = "plan mm: origin front-left inner corner of living room, +x party wall, +y garden";
+$("copyAll").onclick = async () => {
+  const all = Object.values(S.sk).sort((a, b) => a.plan.localeCompare(b.plan) || a.created - b.created);
+  try { await navigator.clipboard.writeText(JSON.stringify({ frame: FRAME, sketches: all }, null, 1)); $("copyAll").textContent = `Copied ${all.length}`; }
+  catch { $("copyAll").textContent = "Copy blocked"; }
+  setTimeout(() => ($("copyAll").textContent = "Copy all as JSON"), 1800);
+};
+let delAllArm = false;
+$("delAll").onclick = () => {
+  const ids = Object.keys(S.sk); if (!ids.length) return;
+  if (!delAllArm) { delAllArm = true; $("delAll").textContent = `Tap again to delete ${ids.length}`; setTimeout(() => { delAllArm = false; $("delAll").textContent = "Delete all"; }, 3000); return; }
+  delAllArm = false; $("delAll").textContent = "Delete all";
+  for (const id of ids) { delete S.sk[id]; markDirty(id); }
+  for (const k of Object.keys(S.sel)) S.sel[k] = undefined;
+  drawInk(); renderSide();
 };
 
 /* ---------- tools ---------- */

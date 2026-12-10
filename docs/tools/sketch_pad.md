@@ -1,11 +1,13 @@
 # Sketch pad (claude.ai artifact)
 
 A private claude.ai page for drawing ideas over the exact-mm plan of the current situation and every design variant:
-<https://claude.ai/artifact/CX8WzH5YSCQitKxPb59uz1> (slug `5d49788c-61e5-44fe-9764-57fd5b97d3fa`).
+<https://claude.ai/artifact/Er4ZjhoJjvf5LmTugGEaWi> (slug `702071a7-68f6-4deb-b7b1-9a86b187dbb7`).
 
 - Tabs: Current + one per `model/variants/*.json` (Option I…). Tools: pen, line (length readout, snaps to 15° and wall
   corners), rectangle (w × d readout), text label, eraser, pan/zoom (wheel, pinch, space-drag), undo/redo.
 - Several named sketches per plan, each with a free-text "note for Claude".
+- "All sketches" (every plan): **Copy all as JSON** (`{frame, sketches:[…]}` to paste into chat) and **Delete all**
+  (tap twice; also removes them from the database, no undo).
 - The local preview (`python3 -m http.server -d site_sketch`) has no database: sketches drawn there stay in that browser's local storage only. Draw on the claude.ai link.
 - Storage: the artifact database, collection `sketches`, one document per sketch:
   `{id, plan, name, note, strokes:[{t: pen|line|rect|text, c: red|blue|green|pencil, w: mm, p: [[x,y],…], s?}], created, updated}`.
