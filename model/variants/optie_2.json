@@ -4,7 +4,7 @@
  "title": "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run wrapping into the old shed, hall as on the 1985 drawing, optie_5's U-couch along the end wall, play zone beside it",
  "status": "owner_sketch",
  "source_sketch": "data/schetsen/optie_2.jpg",
- "description": "Island perpendicular to the 1985 rear wall with the kitchen in the rear half of the house; the run wraps around the corner into the old shed; hall as on the 1985 drawing; optie_5's U-couch (end-wall run, window leg, chaise longue) facing the wall TV; one continuous worktop past the 1985 rear-wall end; party-wall cabinets to the ceiling. History and assumptions: docs/variant_history/optie_2.md.",
+ "description": "Island perpendicular to the 1985 rear wall with the kitchen in the rear half of the house; the run wraps around the corner into the old shed; hall as on the 1985 drawing; the catalog Fat Joe U-couch (backed run on the end wall, a chaise at each end) facing the wall TV; one continuous worktop past the 1985 rear-wall end; party-wall cabinets to the ceiling. History and assumptions: docs/variant_history/optie_2.md.",
  "parts": {
   "shed_structure": "two_pillars",
   "shed": "nook_kitchen_wrap",

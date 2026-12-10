@@ -56,7 +56,7 @@
 - **warning**: O_dining_slide_o5 (added) in load-bearing wall X_rear_dining: lintel / structural engineer `O_dining_slide_o5, X_rear_dining`
 - **warning**: O_shed_window_o5 (added) in possibly load-bearing (unknown) wall X_kast: lintel / structural engineer `O_shed_window_o5, X_kast`
 - **warning**: O_kitchen_doors (modified) in load-bearing wall X_rear_kitchen: lintel / structural engineer `O_kitchen_doors, X_rear_kitchen`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); P_chair_s (W_shed_pillar_s); P_chair_n_o5 (W_shed_pillar_w); K_front_o5 (W_left, X_slant); K_run_o5 (X_slant, X_rear_kitchen); K_wall_slant_o5 (X_slant); K_wall_corner_o5 (X_slant); D_table_o5 (W_rear_orig); L_sofa_u_o5 (W_left); L_sofa_chaise_o5 (W_left) `I_wc_fontein, W_front, P_chair_s, W_shed_pillar_s, P_chair_n_o5, W_shed_pillar_w, K_front_o5, W_left, X_slant, K_run_o5, X_rear_kitchen, K_wall_slant_o5, K_wall_corner_o5, D_table_o5, W_rear_orig, L_sofa_u_o5, L_sofa_chaise_o5`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); P_chair_s (W_shed_pillar_s); P_chair_n_o5 (W_shed_pillar_w); K_front_o5 (W_left, X_slant); K_run_o5 (X_slant, X_rear_kitchen); K_wall_slant_o5 (X_slant); K_wall_corner_o5 (X_slant); D_table_o5 (W_rear_orig); L_sofa_u_o5 (W_left) `I_wc_fontein, W_front, P_chair_s, W_shed_pillar_s, P_chair_n_o5, W_shed_pillar_w, K_front_o5, W_left, X_slant, K_run_o5, X_rear_kitchen, K_wall_slant_o5, K_wall_corner_o5, D_table_o5, W_rear_orig, L_sofa_u_o5`
 
 ## Floor build-up / headroom
 
@@ -68,7 +68,7 @@
 ## Metrics
 
 - Room area: 89.4 m2 (dining 24.5, hall 16.5, kitchen 20.2, living 24.9, stair 2.1, technical 0.3, wc 1.1)
-- Counts: items 15, walls_removed 3, walls_added 6, openings_removed 8, openings_added 9, openings_modified 1, rooms_removed 1, rooms_added 3
+- Counts: items 14, walls_removed 3, walls_added 6, openings_removed 8, openings_added 9, openings_modified 1, rooms_removed 1, rooms_added 3
 - Counter length: 8860 mm
 - Work triangle: sink-hob 2467 mm, hob-fridge 4169 mm, fridge-sink 2814 mm, sum 9451 mm
 

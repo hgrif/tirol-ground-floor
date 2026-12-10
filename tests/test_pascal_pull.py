@@ -63,10 +63,10 @@ def test_move_one_run_and_one_wall(optie_2):
 
 def test_rotation_and_base_item(optie_2):
     e = copy.deepcopy(optie_2)
-    e["nodes"]["item_l-sofa-chaise"]["rotation"][1] += math.pi / 2
+    e["nodes"]["item_l-sofa-u"]["rotation"][1] += math.pi / 2
     e["nodes"]["item_i-wc-fontein"]["position"][0] += 0.03
     d = diff(optie_2, e, "optie_2")
-    assert ["move-item", "optie_2", "L_sofa_chaise", "--drot", "90", "--part", "living"] in cmds(d)
+    assert ["move-item", "optie_2", "L_sofa_u", "--drot", "90", "--part", "living"] in cmds(d)
     # a base-plan item carries no tirol_part: the op puts it in the recipe's tweaks (no --part)
     assert ["move-item", "optie_2", "I_wc_fontein", "--dx", "30"] in cmds(d)
 

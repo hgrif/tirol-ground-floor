@@ -4,7 +4,7 @@
  "title": "Owner sketch option V - kitchen run on the slanted wall + island, 2.40 m table where the pier was, glass wall, U-couch on the end wall, two chairs in the shed",
  "status": "owner_sketch",
  "source_sketch": "data/schetsen/2026-12-09_optie_5.jpg",
- "description": "Read from the owner's tracing-paper sketch (1:100, pink cut-outs, 2026-12-09): kitchen cabinets along the slanted extension wall with an island parallel to it; 1 x 2.40 m dining table in the extension strip right behind the 1985 rear wall, whose pier is removed to make room for it; full-width glass wall across the house in front of the dining strip; U-couch on the end wall at the front; storage door moved to the end wall on the dining side of the glass wall; two lounge chairs in the old shed; hall as on the 1985 drawing. History: docs/variant_history/optie_5.md.",
+ "description": "Read from the owner's tracing-paper sketch (1:100, pink cut-outs, 2026-12-09): kitchen cabinets along the slanted extension wall with an island parallel to it; 1 x 2.40 m dining table in the extension strip right behind the 1985 rear wall, whose pier is removed to make room for it; full-width glass wall across the house in front of the dining strip; Fat Joe U-couch from the catalog on the end wall at the front; storage door moved to the end wall on the dining side of the glass wall; two lounge chairs in the old shed; hall as on the 1985 drawing. History: docs/variant_history/optie_5.md.",
  "parts": {
   "shed_structure": "two_pillars",
   "shed": "two_chairs_nook",
