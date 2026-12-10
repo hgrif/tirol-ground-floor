@@ -12,7 +12,7 @@
 - **warning**: K_wall_slant_o5 (wall_cabinets) top at 2350 mm is built to the 2350 mm ceiling of R_kitchen_o5 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_wall_slant_o5, R_kitchen_o5`
 - **warning**: K_wall_corner_o5 (wall_cabinets) top at 2350 mm is built to the 2350 mm ceiling of R_kitchen_o5 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_wall_corner_o5, R_kitchen_o5`
 - **warning**: D_table_o5 (dining_table_8): centre is not in any room `D_table_o5`
-- **warning**: P_chair_s and P_floor_lamp: soft item overlaps a hard body (tucked under? check) (0.009 m2) `P_chair_s, P_floor_lamp`
+- **warning**: P_chair_s and P_floor_lamp: soft item overlaps a hard body (tucked under? check) (0.033 m2) `P_chair_s, P_floor_lamp`
 - **info**: I_wc_cabinet (wc_wall_cabinet) is built around W_wc_koof on purpose (0.141 m2 of wall inside it) `I_wc_cabinet, W_wc_koof`
 - **info**: D_table_o5 (dining_table_8) is built around W_rear_orig on purpose (0.000 m2 of wall inside it) `D_table_o5, W_rear_orig`
 

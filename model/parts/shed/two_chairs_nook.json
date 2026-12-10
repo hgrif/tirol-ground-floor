@@ -1,40 +1,13 @@
 {
  "$schema": "../part.schema.json",
  "description": "optie_5 (fork of sitting_nook): two Evani lounge chairs in the old shed - one against the east lining facing west, one in the rear leg against the garden-side lining facing the dining table - and the floor lamp.",
- "requires": [
-  "shed_structure"
- ],
+ "requires": ["shed_structure"],
  "rooms_modify": [
   {
    "id": "R_kast",
    "name_en": "Sitting nook (insulated old shed)",
    "zone": "living",
-   "polygon": [
-    [
-     5200,
-     8792
-    ],
-    [
-     6090,
-     8792
-    ],
-    [
-     6090,
-     11512
-    ],
-    [
-     4350,
-     11512
-    ],
-    [
-     4350,
-     10835
-    ],
-    [
-     5200,
-     10835
-    ]
-   ],
+   "polygon": [[5200, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10835], [5200, 10835]],
    "note": "Lined interior of the old shed (150 mm W_shed_insul, 2130 mm ceiling), open to the kitchen / dining along the house-wall line x 5200 (main leg, y 8792..10835) and along y 10835 (rear leg, x 4350..5200); the corner (5200, 10835) is open floor, the end pillars sit flush with the lining. Main leg = lounge chair + floor lamp, rear leg = lounge chair (optie_5)."
   }
  ],
@@ -52,8 +25,8 @@
   {
    "id": "P_floor_lamp",
    "type": "floor_lamp",
-   "x": 5880,
-   "y": 9050,
+   "x": 5786,
+   "y": 9027,
    "rotation": 270,
    "note": "Owner 2026-12-10 ('front_to_garden: there's a lamp in front of it, move the lamp'): back to the south-east corner (5880, 9050), against the east lining just behind the south chair's back corner (0.009 m2 footprint overlap, base tucked beside the chair), which is hidden behind the party wall from the front_to_garden camera. Was at the north-east corner (5860, 11280), in the sightline through the opening in the party-wall line. Earlier: south corner (Pascal pull 2026-12-08); owner 2026-12-09 moved it to the north-east corner."
   },

@@ -342,8 +342,8 @@
   {
    "id": "S_lamp",
    "type": "floor_lamp",
-   "x": 2350.0,
-   "y": 1100.0,
+   "x": 2325,
+   "y": 1100,
    "rotation": 0,
    "note": "Owner sketch pad 2026-12-04 (Sketch 4, 'do something creative with the front room'): PROPOSAL 'library snug + guest room': reading lamp beside the armchair."
   },
