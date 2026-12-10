@@ -1,0 +1,44 @@
+{
+  "$schema": "product.schema.json",
+  "id": "rug_shag_pink",
+  "name": "Pink shag rug (rya style)",
+  "kind": "furniture",
+  "status": "candidate",
+  "brand": "",
+  "retailer": "",
+  "url": "",
+  "article": "",
+  "picked": "2026-12-10",
+  "retrieved": "2026-12-10",
+  "library_keys": [
+    "rug_shag_pink"
+  ],
+  "dimensions_mm": {
+    "estimated": {
+      "w": 2500,
+      "d": 3500,
+      "h": 50
+    },
+    "source": "estimate from the inspiration photo: the rug runs from the ~3 m sofa's front past the coffee table, kids' chair and stool to beyond both picture edges, so larger than 2000 x 3000; taken as the common 2500 x 3500 size; pile ~40-60 mm (deep long-pile shag), modelled 50"
+  },
+  "colour": {
+    "name": "Magenta-lilac / violet (all pink-purple)",
+    "hex": "#B96A8A",
+    "source": "pixel median of the pink pile (rug_shag_pink_pinterest.jpg, x 120-830, y 1000-1190, hue magenta, S > 0.2); lit tips (V > 0.75) #D78AAD; violet #9A6A9E mixed in for the purple tufts"
+  },
+  "model3d": {
+    "kind": "procedural",
+    "builder": "scripts/blender/items/rug_shag_pink.py:build",
+    "glb": "assets/furniture/rug_shag_pink.glb"
+  },
+  "photos": [
+    {
+      "path": "data/inspiratie/rug_shag_pink_pinterest.jpg",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "note": "Pinterest inspiration photo (styled living room)"
+    }
+  ],
+  "notes": "Inspiration only (Pinterest photo), no shop product: brand, retailer, url and dimensions are open. Deep long-pile wool shag / rya in pink-violet. Owner 2026-12-10: all pink / purple, no orange-red parts (the orange shag in the photo is left out). Soft item: may lie under the sofa, coffee table and chairs."
+}

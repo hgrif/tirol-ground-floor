@@ -12,6 +12,7 @@ orthographic view at one shared scale (PX_PER_M) for the true-scale line-up at t
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import subprocess
@@ -37,14 +38,31 @@ RENDER_SCRIPT = ROOT / "scripts/blender/render_catalog.py"
 TEMPLATE = ROOT / "scripts/furniture_catalog.html"
 SHORT = {
     "sofa_fat_joe": "Fat Joe",
+    "sofa_fat_joe_right": "Fat Joe right",
+    "sofa_fat_joe_u": "Fat Joe U",
     "armchair_luca": "Luca",
     "armchair_evani": "Evani",
     "armchair_plump": "Plump",
+    "armchair_mani": "Mani",
     "dining_chair": "Cubu",
     "dining_table_organic": "Organic table",
+    "dining_table_oval_lacquer": "Oval table",
+    "rug_shag_pink": "Shag rug",
 }  # line-up labels, in page order
 ORDER = list(SHORT)
 OWN_DESIGN = {  # own models without a shop product
+    "sofa_fat_joe_right": {
+        "name": "Fat Joe, chaise right (mirrored)", "brand": "Own variation", "note": "The Fat Joe mirrored: chaise "
+        "on the right seen from the front, arm on the left; same 3200 x 1700 x 670 and tufted ochre velvet. Loods 5 "
+        "lists the 'links' version (our pick); whether a 'rechts' version is sold is not checked.",
+        "listed": {}, "builder": "scripts/blender/build_item_glbs.py:_fat_joe_chaises",
+    },
+    "sofa_fat_joe_u": {
+        "name": "Fat Joe U, chaise on both ends", "brand": "Own variation", "note": "The Fat Joe with a second "
+        "chaise in place of the arm: the 3200 backed run with a backless 1000 x 1700 chaise at each end, a 1200 x "
+        "700 seating well between them. Our own design from the Fat Joe parts, not a Loods 5 product.",
+        "listed": {}, "builder": "scripts/blender/build_item_glbs.py:_fat_joe_chaises",
+    },
     "dining_table_organic": {
         "name": "Organic dining table", "brand": "Own design", "note": "Pebble top 2400 x 1100 on two oval "
         "pedestals (tirol.design.shapes.organic_outline); no shop product picked yet.",
@@ -106,7 +124,7 @@ def _photo(src: Path, name: str) -> str:
 
 
 def _mm(d: dict) -> dict:
-    return {k: round(v) for k, v in d.items()}
+    return {k: round(v) for k, v in d.items() if isinstance(v, int | float)}  # skips lists (e.g. leg positions)
 
 
 def items() -> list[dict]:
@@ -165,8 +183,21 @@ def materials() -> list[dict]:
     return out
 
 
+def _inline(v):
+    """Image paths (photos/…, renders/…) -> data: URIs. The claude.ai viewer does not load the artifact's own image
+    files by relative path, so the page carries its images inline (~2 MB; the files stay on disk too)."""
+    if isinstance(v, dict):
+        return {k: _inline(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_inline(x) for x in v]
+    if isinstance(v, str) and v.startswith(("photos/", "renders/")):
+        mime = "image/png" if v.endswith(".png") else "image/jpeg"
+        return f"data:{mime};base64," + base64.b64encode((OUT / v).read_bytes()).decode()
+    return v
+
+
 def page() -> Path:
-    data = {"px_per_m": PX_PER_M, "items": items(), "materials": materials()}
+    data = _inline({"px_per_m": PX_PER_M, "items": items(), "materials": materials()})
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     out = OUT / "index.html"
     out.write_text(TEMPLATE.read_text().replace("/*DATA*/null", blob))

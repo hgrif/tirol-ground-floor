@@ -1,0 +1,87 @@
+{
+  "$schema": "product.schema.json",
+  "id": "armchair_mani",
+  "name": "MANI leunstoel",
+  "kind": "furniture",
+  "status": "owner_pick",
+  "brand": "Jotex",
+  "retailer": "jotex.nl",
+  "url": "https://www.jotex.nl/mani/mani-leunstoel/2195625-01-0",
+  "article": "2195625-01",
+  "price_eur": 799,
+  "picked": "2026-12-10",
+  "retrieved": "2026-12-10",
+  "library_keys": [
+    "armchair_mani"
+  ],
+  "dimensions_mm": {
+    "listed": {
+      "w": 880,
+      "d": 740,
+      "h": 760,
+      "seat_h": 420,
+      "seat_d": 600,
+      "seat_w": 800
+    },
+    "estimated": {
+      "arm_top_h": 620,
+      "back_roll_h": 760,
+      "frame_rail_h": 505,
+      "shell_bottom_h": 200,
+      "frame_inset_side": 75
+    },
+    "source": "jotex.nl listing B 88 x D 74 x H 76, seat height 42, seat depth 60, seat width 80, arm height 25 (above the seat); estimated values read from the side/front product photos (mani_jotex_2/3)"
+  },
+  "colour": {
+    "name": "Natuurlijk wit (natural white) faux fur, polished steel frame",
+    "hex": "#C0A68C",
+    "source": "pixel median of the seat/back fur in mani_jotex_2.jpg (front view, rows 40-55 %, columns 35-65 %)"
+  },
+  "model3d": {
+    "kind": "procedural",
+    "builder": "scripts/blender/items/armchair_mani.py:build",
+    "glb": "assets/furniture/armchair_mani.glb"
+  },
+  "photos": [
+    {
+      "path": "data/inspiratie/tirol-meubels/mani_jotex_1.jpg",
+      "view": "three_quarter",
+      "context": "cutout",
+      "method": "product_page",
+      "source_url": "https://www.jotex.nl/mani/mani-leunstoel/2195625-01-0",
+      "image_url": "https://assets.ellosgroup.com/i/ellos/jot_2195625-01_Fs",
+      "retrieved": "2026-12-10",
+      "note": "transparent PNG flattened on white"
+    },
+    {
+      "path": "data/inspiratie/tirol-meubels/mani_jotex_2.jpg",
+      "view": "front",
+      "context": "cutout",
+      "method": "product_page",
+      "source_url": "https://www.jotex.nl/mani/mani-leunstoel/2195625-01-0",
+      "image_url": "https://assets.ellosgroup.com/i/ellos/jot_2195625-01_De_04",
+      "retrieved": "2026-12-10",
+      "note": "transparent PNG flattened on white"
+    },
+    {
+      "path": "data/inspiratie/tirol-meubels/mani_jotex_3.jpg",
+      "view": "side",
+      "context": "cutout",
+      "method": "product_page",
+      "source_url": "https://www.jotex.nl/mani/mani-leunstoel/2195625-01-0",
+      "image_url": "https://assets.ellosgroup.com/i/ellos/jot_2195625-01_De_05",
+      "retrieved": "2026-12-10",
+      "note": "transparent PNG flattened on white"
+    },
+    {
+      "path": "data/inspiratie/tirol-meubels/mani_jotex_4.jpg",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "product_page",
+      "source_url": "https://www.jotex.nl/mani/mani-leunstoel/2195625-01-0",
+      "image_url": "https://assets.ellosgroup.com/i/ellos/jot_2195625-01_Fm_M0105869",
+      "retrieved": "2026-12-10"
+    }
+  ],
+  "notes": "Faux-fur (polyester) tub chair on a stainless-steel tube sled frame: per side one closed loop (floor runner, front post, level top rail, rear post); the arm rolls drape over the rails and overhang outward; foam filling, cover not removable, delivered assembled, max load 180 kg. Fabric sample OTE COSTA 2195627. Model: long-pile fur as ~11.5k tapered tufts over the upholstery base (matte creams lighter than the photo median)."
+}

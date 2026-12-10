@@ -1016,6 +1016,7 @@ CATALOG_EXTRA = {
 ITEM_MAP = {
     "sofa_2": "sofa", "sofa_3": "sofa", "sofa_1_5": "sofa", "sofa_chaise_end": "sofa", "sofa_corner": "sofa",
     "sofa_l": "sofa", "sofa_chaise_l": "sofa", "sofa_fat_joe": "sofa",  # L: two sofas (add_l_sofa) unless OWN_GLBS
+    "sofa_fat_joe_right": "sofa",  # (sofa_fat_joe_u: own GLB only; add_l_sofa cannot draw a U)
     "armchair": "livingroom-chair", "armchair_luca": "livingroom-chair", "armchair_evani": "livingroom-chair",
     "armchair_plump": "livingroom-chair",
     "ottoman": "stool", "bar_stool": "stool",
@@ -1159,6 +1160,8 @@ def add_l_sofa(scene: Scene, it, name: str) -> list[str]:
 # glTF +y up, front +z. Used instead of the catalogue model when the file exists.
 OWN_GLBS = {
     "sofa_fat_joe": {"path": "assets/furniture/sofa_fat_joe.glb", "name": "Sofa Fat Joe (Loods 5)"},
+    "sofa_fat_joe_right": {"path": "assets/furniture/sofa_fat_joe_right.glb", "name": "Sofa Fat Joe, chaise right"},
+    "sofa_fat_joe_u": {"path": "assets/furniture/sofa_fat_joe_u.glb", "name": "U-sofa Fat Joe, two chaises"},
     "armchair_luca": {"path": "assets/furniture/armchair_luca.glb", "name": "Lounge chair Luca (Bronx71)"},
     "armchair_evani": {"path": "assets/furniture/armchair_evani.glb", "name": "Lounge chair Evani (Sklum)"},
     "armchair_plump": {
@@ -1167,6 +1170,12 @@ OWN_GLBS = {
     },
     "dining_chair": {"path": "assets/furniture/dining_chair_cubu.glb", "name": "Dining chair Cubu (Mondo Collection)"},
     "dining_table_organic": {"path": "assets/furniture/dining_table_organic.glb", "name": "Organic dining table"},
+    "armchair_mani": {"path": "assets/furniture/armchair_mani.glb", "name": "Armchair Mani (Jotex)"},
+    "dining_table_oval_lacquer": {
+        "path": "assets/furniture/dining_table_oval_lacquer.glb",
+        "name": "Oval lacquered dining table",
+    },
+    "rug_shag_pink": {"path": "assets/furniture/rug_shag_pink.glb", "name": "Pink shag rug"},
 }
 _GLB_MAGIC, _CHUNK_JSON = 0x46546C67, 0x4E4F534A  # b"glTF", b"JSON"
 
