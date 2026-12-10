@@ -47,11 +47,11 @@ TITLES_NL = {
     "optie_2": (
         (
             "Owner sketch option II - island perpendicular to the 1985 rear wall, party-wall run wrapping into the old shed,"
-            " hall as on the 1985 drawing, U-sofa at the front window, play zone in front of it"
+            " hall as on the 1985 drawing, Fat Joe U-couch along the end wall, play zone beside it"
         ),
         (
             "Schets optie II \u2014 kookeiland haaks op de achtergevel van 1985, keukenblok langs de woningscheidende wand"
-            " dat doorloopt in de oude schuur, hal zoals op de tekening van 1985, U-bank bij het voorraam, speelhoek daarvoor"
+            " dat doorloopt in de oude schuur, hal zoals op de tekening van 1985, Fat Joe U-bank langs de kopgevel, speelhoek ernaast"
         ),
     ),
     "optie_3": (
