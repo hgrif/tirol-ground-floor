@@ -155,6 +155,15 @@ _ITEMS = [
        wet=True, drain=True, resizable=True, min_w=1000, max_w=1600),
     _i("hand_basin", "Hand basin (fonteintje)", "sanitary", 400, 250, 850, clearance={"front": 500}, wet=True,
        drain=True),
+    _i("wc_wall_cabinet", "Flush cabinet on a WC koof (up to the ceiling / ceiling koof)", "storage", 940, 150, 950,
+       z0=1200, resizable=True, min_w=300, max_w=1600,
+       note="Handleless push-to-open doors standing on the koof (voorzetwand) and flush with its face, the koof "
+            "clad in the same panel (reference photo 2026-12-10). Depth = the koof's (~150): toilet rolls, cleaning "
+            "things. Put the wall it stands on in `encloses`."),
+    _i("wall_tiles", "Wall tiling (tiled wall face, as a thin layer)", "sanitary", 1000, 8, 2350, soft=True,
+       resizable=True, min_w=100, max_w=6000,
+       note="Tile layer on a wall face (~8 mm incl. adhesive); back of the footprint (local +y) = the wall. "
+            "Blender styled renders draw a tile grid (style_tag 'tiles_grid_50': 50 mm square, dark grout)."),
     _i("shower", "Shower (tray or tiled, glass screen)", "sanitary", 900, 900, 2000,
        clearance={"front": 700}, wet=True, drain=True, resizable=True, min_w=800, max_w=1600,
        note="Walk-in: >= 900 x 1200 incl. screen. 700 x 900 dressing zone in front."),

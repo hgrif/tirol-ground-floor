@@ -1,6 +1,6 @@
 # check-variant optie_3: OK
 
-**0 errors, 18 warnings, 20 info**
+**0 errors, 18 warnings, 21 info**
 
 ## Geometry validity
 
@@ -15,6 +15,7 @@
 - **warning**: D_table and D_chair_e2: soft item overlaps a hard body (tucked under? check) (0.003 m2) `D_table, D_chair_e2`
 - **warning**: D_table and D_chair_e3: soft item overlaps a hard body (tucked under? check) (0.014 m2) `D_table, D_chair_e3`
 - **warning**: D_table and D_chair_e4: soft item overlaps a hard body (tucked under? check) (0.001 m2) `D_table, D_chair_e4`
+- **info**: I_wc_cabinet (wc_wall_cabinet) is built around W_wc_koof on purpose (0.141 m2 of wall inside it) `I_wc_cabinet, W_wc_koof`
 - **info**: K_counter (kitchen_counter_through_wall) is built around W_rear_orig on purpose (0.262 m2 of wall inside it) `K_counter, W_rear_orig`
 
 ## Clearance zones
@@ -40,13 +41,13 @@
 ## Sanitary
 
 - **warning**: R_toilet: toilet room floor 940 x 1120 mm in front of koof W_wc_koof (940 x 1270 above it) is below 850 x 1200 (Bouwbesluit 2012 / Bbl); accepted for the renovation - verify with the municipality / contractor `R_toilet, W_wc_koof`
-- **warning**: I_wc_toilet_new (toilet_bowl_wall_hung): free zone 800 x 600 mm in front is 15% blocked (NEN 1814 / Woonkeur practice) `I_wc_toilet_new`
+- **warning**: I_wc_toilet_new (toilet_bowl_wall_hung): free zone 800 x 600 mm in front is 16% blocked (NEN 1814 / Woonkeur practice) `I_wc_toilet_new`
 - **info**: R_toilet: largest free circle D630 mm - wheelchair turning circle D1500 does not fit (Woonkeur, not required) `R_toilet`
 
 ## Drains and soil stack
 
-- **info**: I_wc_fontein (hand_basin): 1192 mm to the soil stack (orthogonal run ~1668 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein, W_shaft`
 - **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 642 mm to the soil stack (orthogonal run ~812 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
+- **info**: I_wc_fontein_walnut (hand_basin): 1186 mm to the soil stack (orthogonal run ~1660 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein_walnut, W_shaft`
 - **info**: K_counter (kitchen_counter_through_wall, sink): 7705 mm to the soil stack (orthogonal run ~9108 mm); 40 mm pipe at 1:100-1:50 fall needs 91-182 mm drop `K_counter, W_shaft`
 - **info**: K_counter (kitchen_counter_through_wall, dishwasher): 7606 mm to the soil stack (orthogonal run ~8508 mm); 50 mm pipe at 1:100-1:50 fall needs 85-170 mm drop `K_counter, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
@@ -58,7 +59,7 @@
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_storage_living (added) in load-bearing wall W_left: lintel / structural engineer `O_storage_living, W_left`
 - **info**: K_counter (kitchen_counter_through_wall) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_fontein (W_front); S_shed_cab_rear (W_shed_pillar_w); K_counter (W_party, W_rear_orig, W_shed_pillar_s); K_tall_1 (W_party); K_tall_2 (W_party); L_bench (W_front, W_left); L_sofa (W_left) `I_wc_fontein, W_front, S_shed_cab_rear, W_shed_pillar_w, K_counter, W_party, W_rear_orig, W_shed_pillar_s, K_tall_1, K_tall_2, L_bench, W_left, L_sofa`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): S_shed_cab_rear (W_shed_pillar_w); I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_counter (W_party, W_rear_orig, W_shed_pillar_s); K_tall_1 (W_party); K_tall_2 (W_party); L_bench (W_front, W_left); L_sofa (W_left) `S_shed_cab_rear, W_shed_pillar_w, I_wc_cabinet, W_front, I_wc_fontein_walnut, K_counter, W_party, W_rear_orig, W_shed_pillar_s, K_tall_1, K_tall_2, L_bench, W_left, L_sofa`
 
 ## Floor build-up / headroom
 
@@ -70,7 +71,7 @@
 ## Metrics
 
 - Room area: 90.0 m2 (dining 23.1, hall 16.5, kitchen 20.1, living 26.8, stair 2.1, technical 0.3, wc 1.1)
-- Counts: items 28, walls_removed 3, walls_added 5, openings_removed 3, openings_added 2, openings_modified 0, rooms_removed 1, rooms_added 3
+- Counts: items 30, walls_removed 3, walls_added 5, openings_removed 3, openings_added 2, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3600 mm
 - Work triangle: sink-hob 1485 mm, hob-fridge 3014 mm, fridge-sink 1667 mm, sum 6166 mm
 
@@ -87,8 +88,8 @@ Soil stack (W_shaft centre) at (2836.5, 1080.0)
 
 | Item | Type | Role | Straight (mm) | Orthogonal (mm) | Pipe | Drop 1:100-1:50 (mm) |
 |---|---|---|---:|---:|---:|---:|
-| I_wc_fontein | hand_basin |  | 1192 | 1668 | 40 | 17-33 |
 | I_wc_toilet_new | toilet_bowl_wall_hung |  | 642 | 812 | 110 | 8-16 |
+| I_wc_fontein_walnut | hand_basin |  | 1186 | 1660 | 40 | 17-33 |
 | K_counter | kitchen_counter_through_wall | sink | 7705 | 9108 | 40 | 91-182 |
 | K_counter | kitchen_counter_through_wall | dishwasher | 7606 | 8508 | 50 | 85-170 |
 

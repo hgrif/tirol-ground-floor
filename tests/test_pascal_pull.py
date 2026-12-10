@@ -9,7 +9,8 @@ from pathlib import Path
 import pytest
 
 from tirol import pascal_pull
-from tirol.design.apply import apply_variant, load_variant
+from tirol.design.apply import apply_variant, load_recipe, load_variant
+from tirol.design.parts import compose, mix_recipe
 from tirol.pascal import build_scene, tag_parts
 from tirol.pascal_pull import diff, nearest_library_type
 
@@ -61,11 +62,15 @@ def test_move_one_run_and_one_wall(optie_2):
     assert d.ops[1].command() == "tirol op move-item optie_2 K_run_sink --dy 100 --part kitchen"
 
 
-def test_rotation_and_base_item(optie_2):
-    e = copy.deepcopy(optie_2)
+def test_rotation_and_base_item():
+    # optie_2 with the plain koof WC, which keeps the base-plan fontein I_wc_fontein (koof_cabinets_tiles replaces it)
+    av = apply_variant(compose(mix_recipe(load_recipe("optie_2"), {"wc": "wall_hung_koof"})).variant)
+    base = build_scene(av.plan, av.items, av.name)
+    tag_parts(base, av.variant._part_owner)
+    e = copy.deepcopy(base)
     e["nodes"]["item_l-sofa-u"]["rotation"][1] += math.pi / 2
     e["nodes"]["item_i-wc-fontein"]["position"][0] += 0.03
-    d = diff(optie_2, e, "optie_2")
+    d = diff(base, e, "optie_2")
     assert ["move-item", "optie_2", "L_sofa_u", "--drot", "90", "--part", "living"] in cmds(d)
     # a base-plan item carries no tirol_part: the op puts it in the recipe's tweaks (no --part)
     assert ["move-item", "optie_2", "I_wc_fontein", "--dx", "30"] in cmds(d)
@@ -192,7 +197,7 @@ def test_ops_parse_as_tirol_op(optie_2):
 
     e = copy.deepcopy(optie_2)
     e["nodes"]["cabinet_k-run-sink"]["position"][2] -= 0.1
-    e["nodes"]["item_i-wc-fontein"]["position"][0] += 0.03
+    e["nodes"]["item_i-wc-fontein-walnut"]["position"][0] += 0.03
     del e["nodes"]["item_l-rug"]
     for o in diff(optie_2, e, "optie_2").ops:
         prepare([*o.argv, "--dry-run"])

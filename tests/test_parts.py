@@ -24,7 +24,7 @@ def test_optie_4_stays_monolithic():
 
 
 def test_shared_parts_are_shared():
-    assert {load_recipe(n).parts["wc"] for n in RECIPES} == {"wall_hung_koof"}
+    assert {load_recipe(n).parts["wc"] for n in RECIPES} == {"koof_cabinets_tiles"}
     assert {load_recipe(n).parts["hall"] for n in ("optie_1", "optie_2", "optie_3")} == {"original_1985"}  # 2026-12-08
 
 
@@ -45,9 +45,9 @@ def _loader_with(slot, part, data):
 
 def test_duplicate_ids_name_both_parts():
     data = json.loads(dump_json(load_part("shed", "nook_kitchen_wrap").model_dump(exclude_unset=True)))
-    data["items_remove"] = ["I_wc_toilet"]  # already removed by wc/wall_hung_koof
+    data["items_remove"] = ["I_wc_toilet"]  # already removed by wc/koof_cabinets_tiles
     with pytest.raises(
-        CompositionError, match=r"I_wc_toilet is used by both shed/nook_kitchen_wrap and wc/wall_hung_koof"
+        CompositionError, match=r"I_wc_toilet is used by both shed/nook_kitchen_wrap and wc/koof_cabinets_tiles"
     ):
         compose(load_recipe("optie_2"), part_loader=_loader_with("shed", "nook_kitchen_wrap", data))
 
@@ -74,10 +74,10 @@ def test_zones_keep_parts_apart():
     data["items"].append({"id": "L_in_wc", "type": "plant", "x": 3300, "y": 500})
     with pytest.raises(CompositionError, match="L_in_wc .* lies in the wc zone"):
         compose(load_recipe("optie_2"), part_loader=_loader_with("living", "sofa_play_zone", data))
-    data = load_part("wc", "wall_hung_koof").model_dump(exclude_unset=True, by_alias=True)
+    data = load_part("wc", "koof_cabinets_tiles").model_dump(exclude_unset=True, by_alias=True)
     data["items"].append({"id": "W_far", "type": "plant", "x": 1000, "y": 5000})
     with pytest.raises(CompositionError, match="W_far .* outside the wc zone"):
-        compose(load_recipe("optie_2"), part_loader=_loader_with("wc", "wall_hung_koof", data))
+        compose(load_recipe("optie_2"), part_loader=_loader_with("wc", "koof_cabinets_tiles", data))
 
 
 def test_mix_shed_tall_cabinets_on_optie_2():

@@ -587,6 +587,22 @@
    ],
    "height": 1200.0,
    "type": "partition",
+   "paint": [
+    {
+     "side": "right",
+     "color": "#A0927C",
+     "face": [
+      [
+       2793.0,
+       0.0
+      ],
+      [
+       2793.0,
+       940.0
+      ]
+     ]
+    }
+   ],
    "status": "added"
   },
   {
@@ -2322,42 +2338,86 @@
    }
   }
  ],
- "items": [
+ "levels": {
+  "ground_floor_finish": 0,
+  "first_floor_finish": 2700
+ },
+ "site": {
+  "garden_azimuth_deg": 78.0,
+  "confidence": "original_drawing"
+ },
+ "removed_walls": [
   {
-   "id": "I_wc_fontein",
-   "type": "hand_basin",
-   "name": "Hand basin (fonteintje)",
-   "category": "sanitary",
+   "id": "X_berging_kitchen",
    "polygon": [
     [
-     3350.0,
-     250.0
+     -380.0,
+     7557.0
     ],
     [
-     3350.0,
-     0.0
+     -2835.0,
+     7557.0
     ],
     [
-     3750.0,
-     0.0
+     -2835.0,
+     7674.0
     ],
     [
-     3750.0,
-     250.0
+     -380.0,
+     7674.0
     ]
    ],
-   "center": [
-    3550.0,
-    125.0
-   ],
-   "rotation_deg": 180.0,
-   "w": 400,
-   "d": 250,
-   "z0": 0,
-   "h": 850,
-   "features": {},
-   "feature_offsets": []
+   "height": 2600,
+   "type": "partition"
   },
+  {
+   "id": "X_dining_kast",
+   "polygon": [
+    [
+     5180.0,
+     10820.0
+    ],
+    [
+     4200.0,
+     10820.0
+    ],
+    [
+     4200.0,
+     11152.0
+    ],
+    [
+     5180.0,
+     11152.0
+    ]
+   ],
+   "height": 2600,
+   "type": "partition"
+  },
+  {
+   "id": "X_right",
+   "polygon": [
+    [
+     5180.0,
+     8665.0
+    ],
+    [
+     5180.0,
+     11152.0
+    ],
+    [
+     5405.0,
+     11152.0
+    ],
+    [
+     5405.0,
+     8665.0
+    ]
+   ],
+   "height": 2600,
+   "type": "exterior_extension"
+  }
+ ],
+ "items": [
   {
    "id": "S_shed_cab_n_main",
    "type": "wardrobe",
@@ -2498,6 +2558,115 @@
    "h": 400,
    "features": {},
    "feature_offsets": []
+  },
+  {
+   "id": "I_wc_cabinet",
+   "type": "wc_wall_cabinet",
+   "name": "Flush cabinet on a WC koof (up to the ceiling / ceiling koof)",
+   "category": "storage",
+   "polygon": [
+    [
+     2793.0,
+     940.0
+    ],
+    [
+     2643.0,
+     940.0
+    ],
+    [
+     2643.0,
+     0.0
+    ],
+    [
+     2793.0,
+     0.0
+    ]
+   ],
+   "center": [
+    2718.0,
+    470.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 940.0,
+   "d": 150.0,
+   "z0": 1200.0,
+   "h": 950.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#A0927C"
+  },
+  {
+   "id": "I_wc_tiles",
+   "type": "wall_tiles",
+   "name": "Wall tiling (tiled wall face, as a thin layer)",
+   "category": "sanitary",
+   "polygon": [
+    [
+     2793.0,
+     8.0
+    ],
+    [
+     2793.0,
+     0.0
+    ],
+    [
+     3913.0,
+     0.0
+    ],
+    [
+     3913.0,
+     8.0
+    ]
+   ],
+   "center": [
+    3353.0,
+    4.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 1120.0,
+   "d": 8,
+   "z0": 0,
+   "h": 2400.0,
+   "features": {},
+   "feature_offsets": [],
+   "style_tag": "tiles_grid_50",
+   "color": "#EFE8DC"
+  },
+  {
+   "id": "I_wc_fontein_walnut",
+   "type": "hand_basin",
+   "name": "Hand basin (fonteintje)",
+   "category": "sanitary",
+   "polygon": [
+    [
+     3350.0,
+     258.0
+    ],
+    [
+     3350.0,
+     8.0
+    ],
+    [
+     3750.0,
+     8.0
+    ],
+    [
+     3750.0,
+     258.0
+    ]
+   ],
+   "center": [
+    3550.0,
+    133.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 400,
+   "d": 250,
+   "z0": 0,
+   "h": 850,
+   "features": {},
+   "feature_offsets": [],
+   "style_tag": "walnut_vanity"
   },
   {
    "id": "K_tall_col",
@@ -3773,85 +3942,6 @@
    "h": 800,
    "features": {},
    "feature_offsets": []
-  }
- ],
- "levels": {
-  "ground_floor_finish": 0,
-  "first_floor_finish": 2700
- },
- "site": {
-  "garden_azimuth_deg": 78.0,
-  "confidence": "original_drawing"
- },
- "removed_walls": [
-  {
-   "id": "X_berging_kitchen",
-   "polygon": [
-    [
-     -380.0,
-     7557.0
-    ],
-    [
-     -2835.0,
-     7557.0
-    ],
-    [
-     -2835.0,
-     7674.0
-    ],
-    [
-     -380.0,
-     7674.0
-    ]
-   ],
-   "height": 2600,
-   "type": "partition"
-  },
-  {
-   "id": "X_dining_kast",
-   "polygon": [
-    [
-     5180.0,
-     10820.0
-    ],
-    [
-     4200.0,
-     10820.0
-    ],
-    [
-     4200.0,
-     11152.0
-    ],
-    [
-     5180.0,
-     11152.0
-    ]
-   ],
-   "height": 2600,
-   "type": "partition"
-  },
-  {
-   "id": "X_right",
-   "polygon": [
-    [
-     5180.0,
-     8665.0
-    ],
-    [
-     5180.0,
-     11152.0
-    ],
-    [
-     5405.0,
-     11152.0
-    ],
-    [
-     5405.0,
-     8665.0
-    ]
-   ],
-   "height": 2600,
-   "type": "exterior_extension"
   }
  ],
  "variant": {

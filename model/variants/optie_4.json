@@ -176,7 +176,10 @@
    "note": "Floor area in front of the koof (W_wc_koof, 150 mm): 1.12 × 0.94 m; full 1.27 m above 1.2 m."
   }
  ],
- "items_remove": ["I_wc_toilet"],
+ "walls_paint": [
+  {"wall": "W_wc_koof", "side": "right", "color": "#A0927C", "note": "Koof clad in the greige cabinet panel (reference photo 2026-12-10), same colour as I_wc_cabinet; as part wc/koof_cabinets_tiles."}
+ ],
+ "items_remove": ["I_wc_toilet", "I_wc_fontein"],
  "items": [
   {
    "id": "I_wc_toilet_new",
@@ -186,6 +189,44 @@
    "rotation": 90,
    "room": "R_toilet",
    "note": "Wall-hung compact bowl on the koof (W_wc_koof), sideways as now, facing the hall door; replaces the floor-standing I_wc_toilet. Free space in front ≈ 630 mm."
+  },
+  {
+   "id": "I_wc_cabinet",
+   "type": "wc_wall_cabinet",
+   "x": 2718,
+   "y": 470,
+   "rotation": 90,
+   "w": 940,
+   "d": 150,
+   "h": 950,
+   "z0": 1200,
+   "room": "R_toilet",
+   "encloses": ["W_wc_koof"],
+   "color": "#A0927C",
+   "note": "Two handleless push-to-open doors on the koof, flush with its clad face, up to the ceiling koof (z 2150). As part wc/koof_cabinets_tiles (reference photo 2026-12-10)."
+  },
+  {
+   "id": "I_wc_tiles",
+   "type": "wall_tiles",
+   "x": 3353,
+   "y": 4,
+   "rotation": 180,
+   "w": 1120,
+   "h": 2400,
+   "room": "R_toilet",
+   "style_tag": "tiles_grid_50",
+   "color": "#EFE8DC",
+   "note": "Front-facade wall of the WC tiled up to the ceiling: 5×5 cm off-white tiles, dark grout. As part wc/koof_cabinets_tiles."
+  },
+  {
+   "id": "I_wc_fontein_walnut",
+   "type": "hand_basin",
+   "x": 3550,
+   "y": 133,
+   "rotation": 180,
+   "room": "R_toilet",
+   "style_tag": "walnut_vanity",
+   "note": "Fontein on a floating walnut cabinet, matte-black tap, round black mirror. As part wc/koof_cabinets_tiles."
   },
   {
    "id": "K_tall",
