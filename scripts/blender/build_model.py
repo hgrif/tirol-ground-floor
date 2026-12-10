@@ -40,6 +40,7 @@ if str(ROOT / "src") not in sys.path:  # pure-Python plan helpers (tirol.stair) 
 
 import furniture as styled_furniture
 import materials as styled_materials
+import wall_art
 
 from tirol.stair import runner_strips
 
@@ -1430,6 +1431,8 @@ def build_item(it: dict, coll) -> None:
     elif t in ("rug", "rug_round"):
         rug = body if it.get("color") else item_mat("_rug", (0.78, 0.72, 0.62), roughness=1.0)
         f.box(0, 0, 0.0, w, d, max(h, 0.008), rug, cyl=t == "rug_round")
+    elif t == "wall_art" and wall_art.build_art_item(it, coll, textured=False):
+        pass  # a named artwork: frameless panel/disc in the piece's flat colour (scripts/blender/wall_art.py)
     elif t == "wall_art":
         f.box(0, 0, 0.0, w, d, h, wood)  # frame
         f.box(0, -d * 0.3, 0.04, w - 0.08, d * 0.5, h - 0.08, body if it.get("color") else dark)  # picture

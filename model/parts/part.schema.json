@@ -222,6 +222,19 @@
      "default": null,
      "title": "Color"
     },
+    "art": {
+     "anyOf": [
+      {
+       "pattern": "^[a-z0-9_]+/[a-z0-9_]+$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Art"
+    },
     "note": {
      "default": "",
      "title": "Note",

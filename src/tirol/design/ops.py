@@ -320,6 +320,16 @@ def op_place(ws: Workspace, a) -> None:
         entry["label"] = a.label
     if a.color:
         entry["color"] = a.color
+    if a.z0 is not None:
+        entry["z0"] = _r(a.z0)
+    if a.art:
+        from tirol.design.art import art_pieces
+
+        if a.type != "wall_art" or a.art not in art_pieces():
+            raise OpError(f"--art {a.art!r}: only for wall_art, one of {', '.join(sorted(art_pieces()))}")
+        entry["art"] = a.art
+    if a.note:
+        entry["note"] = a.note
     label = ws.label_for_point(a.x, a.y, lib.category, a.part)
     ws.doc(label).setdefault("items", []).append(entry)
     ws.touch(label)
@@ -816,6 +826,9 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("--id")
     c.add_argument("--label")
     c.add_argument("--color")
+    c.add_argument("--z0", type=float, help="mounting height (bottom above the floor, mm), overrides the library's")
+    c.add_argument("--art", help="wall_art: artwork '<set>/<piece>' from assets/art/<set>/manifest.json")
+    c.add_argument("--note")
     c = cmd("remove-item", "remove an item (a base item is removed via items_remove)")
     c.add_argument("id")
     c = cmd("add-appliance", "add a sink/hob/fridge/... module to a kitchen run or island")

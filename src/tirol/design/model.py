@@ -210,6 +210,8 @@ class ItemSpec(_Strict):
     color: str | None = Field(
         default=None, pattern=r"^#[0-9A-Fa-f]{6}$"
     )  # finish colour (sRGB hex), overrides category/style colour in Blender
+    # wall_art: which artwork it shows, "<set>/<piece>" in assets/art/<set>/manifest.json (image, shape, colour)
+    art: str | None = Field(default=None, pattern=r"^[a-z0-9_]+/[a-z0-9_]+$")
     note: str = ""
 
 

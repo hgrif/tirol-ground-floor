@@ -126,7 +126,8 @@ _ITEMS = [
             "floor_lamp_bobbin_dome_oxblood.json); footprint = shade Ø, dims estimated from the photo."),
     _i("plant", "Indoor potted plant", "living", 450, 450, 1450, soft=True, resizable=True, min_w=250, max_w=800),
     _i("wall_art", "Framed wall art", "living", 1000, 40, 1100, z0=1000, soft=True, resizable=True,
-       min_w=400, max_w=2000, note="Wall-hung art frame; does not block floor."),
+       min_w=100, max_w=2000, note="Wall-hung art frame or panel; does not block floor. `art` names the artwork "
+       "(assets/art/<set>/manifest.json: image, shape, colour)."),
     _i("stove", "Wood/pellet stove (if any)", "living", 600, 500, 1100, clearance={"front": 800}),
     # --- study / bedroom (ground-floor flexibility, e.g. future bedroom) ---------------------------------------
     _i("desk", "Desk (chair zone in front)", "study", 1400, 700, 750, clearance={"front": 900},
