@@ -1,7 +1,7 @@
 # Sketch pad (claude.ai artifact)
 
 A private claude.ai page for drawing ideas over the exact-mm plan of the current situation and every design variant:
-<https://claude.ai/artifact/Er4ZjhoJjvf5LmTugGEaWi> (slug `702071a7-68f6-4deb-b7b1-9a86b187dbb7`).
+<https://claude.ai/artifact/CX8WzH5YSCQitKxPb59uz1> (slug `5d49788c-61e5-44fe-9764-57fd5b97d3fa`).
 
 - Tabs: Current + one per `model/variants/*.json` (Option I…). Tools: pen, line (length readout, snaps to 15° and wall
   corners), rectangle (w × d readout), text label, eraser, pan/zoom (wheel, pinch, space-drag), undo/redo.

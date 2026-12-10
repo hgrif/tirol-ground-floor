@@ -15,8 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 STAMP = ROOT / "docs" / "tools" / "share_view_published.json"
-SLUG = "8853505a-38f3-404f-af85-ab3688c26ff8"
-URL = "https://claude.ai/artifact/HqNjbqHasULY5Y77TtEqhq"
+SLUG = "75c77520-d74c-4d16-abb3-5a8bd6695d71"
+URL = "https://claude.ai/artifact/FYYaQnCS8GEmXN89xSNGCY"
 # Style profile of the shared models: built with `scripts/blender/run.py [--variant <v>] --style tirol_main --glb --no-render`.
 STYLE = "tirol_main"
 # (plan, tab label in the share view; the page is in Dutch, owner 2026-12-09)
