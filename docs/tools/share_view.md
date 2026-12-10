@@ -1,6 +1,6 @@
 # Share view (read-only 3D viewer, claude.ai artifact)
 
-Published (private to the owner, share it from claude.ai): <https://claude.ai/artifact/FYYaQnCS8GEmXN89xSNGCY> (slug `75c77520-d74c-4d16-abb3-5a8bd6695d71`).
+Published (private to the owner, share it from claude.ai): <https://claude.ai/artifact/HqNjbqHasULY5Y77TtEqhq> (slug `8853505a-38f3-404f-af85-ab3688c26ff8`).
 
 A calm, read-only 3D page for a builder or partner, **in Dutch** (owner 2026-12-09): tabs Huidig and Optie 1–5, orbit / pan / zoom, preset views
 (Bovenaanzicht, Vogelvlucht), load progress, light and dark theme, phone-friendly. Opens on Optie 1 **in the top-down view, framed on the house only** (owner 2026-12-09; `plans.json` carries each plan's wall bounds as `house`, so the garden/street backdrops stay out of frame); switching plans keeps the camera.
@@ -53,5 +53,5 @@ The page only changes when a styled Blender model (`derived/<plan>/model/model_t
 the committed `docs/tools/share_view_published.json` (artifact version + sha256 of each source GLB).
 
 To refresh: `uv run python scripts/build_share_view.py` (also writes `site_share/source.json`), republish the changed
-files to the artifact (slug above; it is **public**, so pass `shared_live: "public"`), then record it:
+files to the artifact (slug above; republished as a new private artifact 2026-12-10 after the old one went missing: pass `shared_live` with its current read value, e.g. "public" once the owner shares it), then record it:
 `uv run tirol share-view-status --mark-published <new artifact version>` and commit the stamp.
