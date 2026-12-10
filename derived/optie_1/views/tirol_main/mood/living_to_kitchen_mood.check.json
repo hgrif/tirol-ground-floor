@@ -1,0 +1,13 @@
+{
+ "verdict": "pass",
+ "score": 7,
+ "camera": "same",
+ "walls_openings": "minor",
+ "windows_glazing": "same",
+ "kitchen": "same",
+ "differences": [
+  "Full-height built-in storage cabinets added against the back-right wall"
+ ],
+ "model": "gemini-3.8-flash",
+ "cost_eur": 0.0041
+}

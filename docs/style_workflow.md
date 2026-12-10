@@ -100,10 +100,32 @@ Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edg
     deliberately pessimistic (USD counted as EUR, rounded up) — check the real bill in AI Studio / Cloud Billing, and
     set a Cloud Billing budget alert as a second line (alerts only, it does not stop spending).
   - `uv run tirol mood --spend` shows the ledger and what is left.
+  - **Structure lock (2026-12-10).** Mood renders drifted: walls, windows and the island moved in 6 of 21 shots.
+    Three guards now apply:
+    1. **Edges pass as input.** When `_work/passes/<style>/<cam>/edges.png` exists and is not older than
+       geometry.json, it goes in as image 2 ("pixel-aligned line drawing; never add, remove or move a window,
+       opening or wall"). Render it first; it is free and local:
+       `scripts/blender/run.py --variant <v> --style <s> --only <cam> --passes --angles 0`. The dry run says
+       which cameras lack one.
+    2. **At most 1 site photo** (`MAX_SITE_PHOTOS`). Photos of the existing house pulled the model towards the
+       current layout.
+    3. **Structure judge** (`src/tirol/style/judge.py`, Gemini 3.8 Flash, ~€0.005 a check). Every attempt is
+       written to `_work/mood_attempts/<style>/<cam>_<n>.png` and compared with the Blender render on camera,
+       walls/openings, windows/glazing and kitchen; furniture style, materials and decor are ignored. Only a
+       passing attempt replaces `mood/<cam>_mood.png` (with `<cam>_mood.check.json` next to it). A failing one is
+       retried (`--retries`, default 1). If none passes, the existing mood stays and the best attempt is named
+       (`--keep-failed` publishes it anyway). Calibrated on 20 labelled shots: all 7 drifted ones failed, no false
+       pass. It is stricter than a quick look. `--check-only --yes` judges the published moods; `--no-check` turns
+       it off.
+  - **Models:** `--model nb3` = Nano Banana 3 (`gemini-nano-banana-3`, released 2026-12-08, reported ~$0.05 per 2K
+    image, so about a quarter of Pro), `nb21` = Nano Banana 2.1, `flash` = Nano Banana 2. Pro stays the default
+    until the nb3 pilot is judged (docs/roadmap.md).
 
 ```bash
 uv run tirol mood optie_1                                   # dry run: inputs + estimate
-uv run tirol mood optie_1 --yes                             # Flash 1K, the 4 hero shots (~€0.40)
+uv run tirol mood optie_1 --yes                             # Pro 2K, the 4 hero shots, checked (+1 retry each)
+uv run tirol mood optie_1 --cam living_to_kitchen --model nb3 --yes   # Nano Banana 3 (~€0.07 incl. check)
+uv run tirol mood optie_1 --cam living_to_kitchen --check-only --yes  # judge the published mood only
 uv run tirol mood optie_1 --cam dining_wide --yes           # just the dining-table view
 uv run tirol mood optie_1 --cam living_front --yes          # one shot (~€0.22)
 uv run tirol mood --spend
