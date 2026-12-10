@@ -1,0 +1,13 @@
+{
+ "verdict": "pass",
+ "score": 7,
+ "camera": "same",
+ "walls_openings": "same",
+ "windows_glazing": "minor",
+ "kitchen": "same",
+ "differences": [
+  "Glazing panel and mullion configuration slightly modified in rear doors"
+ ],
+ "model": "gemini-3.8-flash",
+ "cost_eur": 0.0049
+}

@@ -1,0 +1,14 @@
+{
+ "verdict": "pass",
+ "score": 7,
+ "camera": "same",
+ "walls_openings": "same",
+ "windows_glazing": "same",
+ "kitchen": "same",
+ "differences": [
+  "Added television mounted to the distant living room wall",
+  "Visible exterior window in the background doorway area"
+ ],
+ "model": "gemini-3.8-flash",
+ "cost_eur": 0.0051
+}
