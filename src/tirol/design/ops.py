@@ -858,7 +858,7 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("--segment", type=int)
     c.add_argument("--height", type=float, default=2300)
     c.add_argument("--sill", type=float, default=0)
-    c.add_argument("--leaf", choices=["closed", "glass", "cabinet"])
+    c.add_argument("--leaf", choices=["closed", "glass", "cabinet", "fluted_oak"])
     c.add_argument("--swing", help="into[:hinge], e.g. left:end")
     c = cmd("move-opening", "move an opening: --x-range/--y-range a,b or --dx/--dy")
     c.add_argument("id")

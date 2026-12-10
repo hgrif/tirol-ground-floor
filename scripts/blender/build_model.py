@@ -574,6 +574,78 @@ def _add_glass_leaf(o: dict, coll, frame_mat, glass_mat, handle_mat) -> None:
                          handle_mat, "door_handle")  # fmt: skip
 
 
+def _rounded_slab(o: dict, name: str, w: float, h: float, r: float, t: float, zc: float, coll, mat, kind: str,
+                  segs: int = 10):  # fmt: skip
+    """Rounded-rectangle slab in an opening's plane (w along the wall, h tall, t thick across it, corner radius r),
+    centred on the opening at height zc. Built at real size (unscaled), so object-space textures keep their scale."""
+    r = min(r, w / 2 - 1e-4, h / 2 - 1e-4)
+    ring: list[tuple[float, float]] = []
+    for cu, cz, a0 in ((w / 2 - r, h / 2 - r, 0.0), (-w / 2 + r, h / 2 - r, 90.0),
+                       (-w / 2 + r, -h / 2 + r, 180.0), (w / 2 - r, -h / 2 + r, 270.0)):  # fmt: skip
+        for k in range(segs + 1):
+            a = math.radians(a0 + 90.0 * k / segs)
+            ring.append((cu + r * math.cos(a), cz + r * math.sin(a)))
+    bm = bmesh.new()
+    front = [bm.verts.new((u, -t / 2, z)) for u, z in ring]
+    back = [bm.verts.new((u, t / 2, z)) for u, z in ring]
+    bm.faces.new(front)
+    bm.faces.new(list(reversed(back)))
+    n = len(ring)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((front[j], front[i], back[i], back[j]))
+    bm.normal_update()
+    me = bpy.data.meshes.new(f"{o['id']}_{name}")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(f"{o['id']}_{name}", me)
+    ob.location = (o["center"][0] * MM, o["center"][1] * MM, zc)
+    ob.rotation_euler = Euler((0, 0, o["angle_rad"]))
+    coll.objects.link(ob)
+    if mat:
+        me.materials.append(mat)
+    ob["kind"] = kind
+    return ob
+
+
+def _add_fluted_oak_door(o: dict, coll, oak_mat, glass_mat, pull_mat) -> None:
+    """Interior door "fluted_oak" (owner reference photo 2026-12-10): oak lining over the full wall depth, flush
+    oak-veneer leaf with a tall rounded-rectangle reeded glass vision panel (~68 % of the leaf width, ~80 % of its
+    height, centred), and a black square pull block on the lock edge, both faces."""
+    z0, z1 = o["z0"] * MM, o["z1"] * MM
+    length = o["length"] * MM
+    ang = o["angle_rad"]
+    ca, sa = math.cos(ang), math.sin(ang)
+    ft = 0.045  # lining (jamb/head) face width
+    fd = o.get("depth", 100.0) * MM + 0.012  # lining runs through the wall, a little proud of both faces
+    for name, u, zc, sx, sz in (
+        ("jamb_l", -length / 2 + ft / 2, (z0 + z1) / 2, ft, z1 - z0),
+        ("jamb_r", length / 2 - ft / 2, (z0 + z1) / 2, ft, z1 - z0),
+        ("head", 0.0, z1 - ft / 2, length, ft),
+    ):
+        _opening_bar(o, coll, name, u, 0.0, zc, (sx, fd, sz), oak_mat, "frame")
+    lt, gap = 0.04, 0.004
+    lw, lz0, lz1 = length - 2 * (ft + gap), z0 + 0.008, z1 - ft - gap
+    lh = lz1 - lz0
+    leaf = _opening_bar(o, coll, "leaf", 0.0, 0.0, (lz0 + lz1) / 2, (lw, lt, lh), oak_mat, "door_leaf")
+    pw, top_m, bot_m = lw * 0.68, lh * 0.095, lh * 0.11
+    ph = lh - top_m - bot_m
+    pz = lz0 + bot_m + ph / 2
+    rad = pw * 0.17
+    cutter = _rounded_slab(o, "panel_cut", pw, ph, rad, lt + 0.02, pz, coll, None, "cutter")
+    bpy.context.view_layer.update()
+    apply_boolean(leaf, cutter)
+    bpy.data.objects.remove(cutter, do_unlink=True)
+    _rounded_slab(o, "leaf_glass", pw, ph, rad, 0.008, pz, coll, glass_mat, "glass")
+    hinge_end = (o.get("swing") or {}).get("hinge", "start")
+    along_pos = abs(ca) >= abs(sa) and ca > 0 or abs(ca) < abs(sa) and sa > 0
+    lock_sign = 1.0 if (hinge_end == "start") == along_pos else -1.0  # lock edge = opposite the hinge
+    hu = lock_sign * (lw / 2 - 0.03)
+    for side in (-1, 1):
+        _opening_bar(o, coll, f"pull_{'ab'[side > 0]}", hu, side * (lt / 2 + 0.018), lz0 + 1.02,
+                     (0.05, 0.036, 0.065), pull_mat, "door_handle")  # fmt: skip
+
+
 def _add_cabinet_door_leaf(o: dict, coll, front_mat, plinth_mat, seam_mat) -> None:
     """Flush full-height cabinet-style door panel (opening.leaf == "cabinet") matching adjacent wardrobe fronts."""
     z0, z1 = o["z0"] * MM, o["z1"] * MM
@@ -881,6 +953,14 @@ def build(geo: dict, style: dict | None = None) -> dict:
             else:
                 _add_door_frame(o, cols["Openings"], door_mats["frame"])
                 _add_glass_leaf(o, cols["Openings"], None, glass, None)
+        elif leaf == "fluted_oak":
+            if styled:
+                oak, fglass, pull = smats["door_oak"], smats["fluted_glass"], smats["door_pull"]
+            else:
+                oak = item_mat("_door_oak", (0.56, 0.33, 0.16), roughness=0.5)
+                fglass = material("fluted_glass", (0.80, 0.86, 0.90), roughness=0.2, alpha=0.6)
+                pull = item_mat("_dark", (0.12, 0.12, 0.13), roughness=0.4)
+            _add_fluted_oak_door(o, cols["Openings"], oak, fglass, pull)
         elif leaf == "cabinet":
             if styled:
                 front_mat, plinth_mat, seam_mat = smats["storage_fronts"], smats["baseboards"], smats["metal_hardware"]

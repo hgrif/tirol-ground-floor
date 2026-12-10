@@ -126,7 +126,7 @@ def test_camera_orientation_exported():
     assert cams["tall"]["orientation"] == "portrait"
 
 
-@pytest.mark.parametrize("leaf", ["closed", "glass", "cabinet"])
+@pytest.mark.parametrize("leaf", ["closed", "glass", "cabinet", "fluted_oak"])
 def test_opening_leaf_options_exported(leaf):
     av = apply_variant(
         _v(

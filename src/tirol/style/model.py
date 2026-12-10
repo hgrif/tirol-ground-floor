@@ -23,6 +23,7 @@ MaterialPattern = Literal[
     "microcement",
     "oak_plank",
     "oak_herringbone",
+    "oak_veneer",
     "limewash",
     "veined_stone",
     "terrazzo",

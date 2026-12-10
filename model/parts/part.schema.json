@@ -349,7 +349,8 @@
        "enum": [
         "closed",
         "glass",
-        "cabinet"
+        "cabinet",
+        "fluted_oak"
        ],
        "type": "string"
       },
@@ -484,7 +485,8 @@
        "enum": [
         "closed",
         "glass",
-        "cabinet"
+        "cabinet",
+        "fluted_oak"
        ],
        "type": "string"
       },
