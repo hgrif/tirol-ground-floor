@@ -31,6 +31,7 @@ MaterialPattern = Literal[
     "brushed_metal",
     "glass",
     "image_tile",
+    "chevron",
 ]
 SwatchRole = Literal["neutral", "wood", "accent", "metal", "foliage"]
 LightingPreset = Literal["morning", "afternoon", "overcast", "evening"]

@@ -35,9 +35,13 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parents[1]
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
+if str(ROOT / "src") not in sys.path:  # pure-Python plan helpers (tirol.stair) shared with the 2D/Pascal side
+    sys.path.append(str(ROOT / "src"))
 
 import furniture as styled_furniture
 import materials as styled_materials
+
+from tirol.stair import runner_strips
 
 MM = 0.001  # mm -> m
 SLAT_W, SLAT_PITCH = 30, 130  # slat_screen fins (mm): owner 2026-12-04 "open it up"
@@ -983,7 +987,15 @@ def build(geo: dict, style: dict | None = None) -> dict:
         if styled
         else material("fixture_hatched", (0.62, 0.64, 0.68), roughness=0.9, hatch=True)
     )
-    stair_mat = smats["stair"] if styled else material("stair", (0.31, 0.16, 0.26), roughness=0.5)  # aubergine
+    stair_mat = smats["stair"] if styled else material("stair", (0.36, 0.16, 0.22), roughness=0.5)  # aubergine
+    runner_mats = (  # (border, chevron field): owner photo 2026-12-10
+        (smats["stair_runner_border"], smats["stair_runner"])
+        if styled
+        else (
+            material("stair_runner_border", (0.37, 0.40, 0.13), 0.92),
+            material("stair_runner", (0.85, 0.80, 0.71), 0.9),
+        )
+    )
     for f in geo["fixtures"]:
         kind = f["kind"].lower()
         if "stair" in kind:
@@ -991,7 +1003,7 @@ def build(geo: dict, style: dict | None = None) -> dict:
             f2f = (levels.get("first_floor_finish", 2700) - levels.get("ground_floor_finish", 0)) * MM
             panel_mat = smats["walls"] if styled else wall_mats.get("partition") or material("stair_panel", (0.88,) * 3)
             panels = build_stair(
-                f, cols["Fixtures"], stair_mat, f2f, cols["Walls"], panel_mat, cols["Ceilings"], CUTAWAY_Z
+                f, cols["Fixtures"], stair_mat, f2f, cols["Walls"], panel_mat, cols["Ceilings"], CUTAWAY_Z, runner_mats
             )
             for p in panels:  # the closed side runs up to the first floor: section it like a wall
                 sectioned_copy(p, PLAN_CUT_Z, cols["WallsPlanCut"], "_plan")
@@ -1547,8 +1559,19 @@ STAIR_WELL_T = 0.05  # lining of the stairwell above the ground-floor ceiling (e
 FIRST_FLOOR_CEILING = 2.45  # m above the first floor: closes the stairwell at the top (1985 drawing: 2700 - slab)
 
 
+STAIR_RUNNER_T = 0.006  # runner thickness (m); the chevron field sits 1 mm proud of the border so they never z-fight
+
+
 def build_stair(
-    f: dict, coll, mat, floor_to_floor: float = 2.70, panel_coll=None, panel_mat=None, upper_coll=None, upper_z=None
+    f: dict,
+    coll,
+    mat,
+    floor_to_floor: float = 2.70,
+    panel_coll=None,
+    panel_mat=None,
+    upper_coll=None,
+    upper_z=None,
+    runner_mats=None,
 ) -> list:
     """Stair from the layout in geometry.json (`f["stair"]`, computed by `tirol.stair.stair_layout`, the same numbers
     the Pascal export uses): `risers` equal steps (13, M22) of `storey / risers`, rising towards the rear, with a
@@ -1558,7 +1581,9 @@ def build_stair(
     plan polygon) and a riser/stootbord ({id}_riserNN, 40 mm, under the tread's front edge down to the previous step).
     The last tread is level with the first floor. Only the walking faces carry the stair paint `mat` (tread tops,
     nosings, riser fronts); the underside, the backs of the risers and the open side edges (towards the living
-    room) get `panel_mat`, the wall finish (owner 2026-12-08: beige). Steps whose tread top is above `upper_z` go
+    room) get `panel_mat`, the wall finish (owner 2026-12-08: beige). `runner_mats` = (border, field) lays the stair
+    runner of the owner's photo (2026-12-10: cream chevron, olive border) over every tread and down every riser front,
+    following the winder (`tirol.stair.runner_strips`); the railing is not modelled. Steps whose tread top is above `upper_z` go
     into `upper_coll` (the Ceilings collection: eye-level views only), so the flight never pokes through the ground-floor
     ceiling in the cut-away / top views or the .glb, which have no ceiling (owner 2026-12-09). `panel_coll` and
     `floor_to_floor` are kept for call-site compatibility; returns `[]`.
@@ -1566,6 +1591,7 @@ def build_stair(
     del panel_coll, floor_to_floor
     lay = f["stair"]
     rise = lay["rise"] * MM
+    strips = runner_strips(lay) if runner_mats is not None else []
     t_mm = STAIR_TREAD_T / MM
     for k, st in enumerate(lay["steps"], 1):
         z1 = st["elevation"] * MM
@@ -1594,7 +1620,35 @@ def build_stair(
         ob["kind"] = f["kind"]
         if panel_mat is not None:
             _paint_stair_back_faces(ob, (nx, ny), panel_mat)
+        if runner_mats is not None:
+            _build_runner_step(f["id"], k, strips[k - 1], z1, rise, (nx, ny), sc, runner_mats)
     return []
+
+
+def _build_runner_step(fid: str, k: int, strip: dict, z1: float, rise: float, inward, coll, mats) -> None:
+    """Runner of one step: border band + chevron field on the tread (from the nosing back), and a plate on the riser
+    front from the tread below up over the nosing (the carpet wraps the nosing)."""
+    border_mat, field_mat = mats
+    t_mm = STAIR_RUNNER_T / MM
+    ln = math.hypot(*inward) or 1.0
+    ox, oy = -inward[0] / ln * t_mm, -inward[1] / ln * t_mm  # out of the riser front, towards the walker
+    for tag, poly, front, m, dz in (
+        ("border", strip["tread"], strip["front"], border_mat, 0.0),
+        ("field", strip["field"], strip["field_front"], field_mat, 0.001),
+    ):
+        ob = prism(f"{fid}_runner_{tag}{k:02d}", poly, z1, z1 + STAIR_RUNNER_T + dz, coll, m)
+        ob["kind"] = "stair_runner"
+        (px, py), (qx, qy) = front
+        f2 = 1.0 + dz / STAIR_RUNNER_T  # the field plate stands a hair further out than the border
+        ob = prism(
+            f"{fid}_runner_{tag}_riser{k:02d}",
+            [[px, py], [qx, qy], [qx + ox * f2, qy + oy * f2], [px + ox * f2, py + oy * f2]],
+            z1 - rise + STAIR_RUNNER_T if k > 1 else z1 - rise,
+            z1 + STAIR_RUNNER_T + dz,
+            coll,
+            m,
+        )
+        ob["kind"] = "stair_runner"
 
 
 def _paint_stair_back_faces(ob: bpy.types.Object, inward, back_mat) -> None:

@@ -310,7 +310,8 @@
       "fluted_wood",
       "brushed_metal",
       "glass",
-      "image_tile"
+      "image_tile",
+      "chevron"
      ],
      "title": "Pattern",
      "type": "string"

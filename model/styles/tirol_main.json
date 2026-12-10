@@ -228,10 +228,10 @@
    "note": "Owner 2026-12-08: all rugs = the high-pile orchid-pink wool shag of data/inspiratie/tirol-meubels/rug_pattern_pinterest.jpg; seamless tile cut from the photo's foreground pile by scripts/make_rug_texture.py (~450 mm repeat), tiled in each rug's own frame (round rugs clip it to the circle). Colour = pixel median of the pile (#B86886)."
   },
   "stair": {
-   "color": "#4F2A43",
+   "color": "#5C2838",
    "roughness": 0.42,
    "pattern": "solid",
-   "note": "Aubergine-painted stair (owner, 2026-12-04), same for all variants"
+   "note": "Aubergine-painted stair (owner, 2026-12-04; tone matched to the owner's runner photo 2026-12-10), same for all variants; runner = materials stair_runner / stair_runner_border"
   },
   "storage_fronts": {
    "color": "#D4C6B2",

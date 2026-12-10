@@ -264,6 +264,33 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
         nt.links.new(mapping.outputs["Vector"], weft.inputs["Vector"])
         _add_bump(nt, bsdf, weft.outputs["Fac"], max(bump_s, 0.12), 0.002)
 
+    elif pattern == "chevron":
+        # Flat-woven chevron / zigzag (stair runner, owner photo 2026-12-10): `secondary_color` lines on `color`, zigzag
+        # across world x, rows stepping along y + z so the pattern runs on over the tread and down the riser
+        period = 0.07 / scale  # one zigzag across (m)
+        row = 0.035 / scale  # row spacing along the flight (m)
+
+        def op(kind, a, b=None):
+            n = nt.nodes.new("ShaderNodeMath")
+            n.operation = kind
+            for k, v in enumerate((a, b)):
+                if v is None:
+                    continue
+                if isinstance(v, (int, float)):
+                    n.inputs[k].default_value = float(v)
+                else:
+                    nt.links.new(v, n.inputs[k])
+            return n.outputs[0]
+
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(mapping.outputs["Vector"], sep.inputs["Vector"])
+        tri = op("ABSOLUTE", op("SUBTRACT", op("FRACT", op("DIVIDE", sep.outputs["X"], period)), 0.5))
+        along = op("ADD", op("ADD", sep.outputs["Y"], sep.outputs["Z"]), op("MULTIPLY", tri, period))
+        line = op("LESS_THAN", op("FRACT", op("DIVIDE", along, row)), 0.32)
+        _, col_out = _mix_rgba(nt, line, c1, c2)
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        _add_bump(nt, bsdf, line, bump_s, 0.002)
+
     elif pattern == "brushed_metal":
         mapping.inputs["Scale"].default_value = (1.0, 25.0, 1.0)
         noise = nt.nodes.new("ShaderNodeTexNoise")
@@ -417,7 +444,10 @@ def build_style_palette(style: dict) -> dict[str, bpy.types.Material]:
         "dining_wood": {"color": "#C29B6C", "pattern": "oak_plank", "roughness": 0.48},
         "dining_chairs": {"color": "#3C3A37", "pattern": "solid", "roughness": 0.60},
         "rug": {"color": "#EAE2D3", "pattern": "boucle", "roughness": 0.96},
-        "stair": {"color": "#4F2A43", "pattern": "solid", "roughness": 0.42},
+        "stair": {"color": "#5C2838", "pattern": "solid", "roughness": 0.42},
+        # Stair runner (owner photo 2026-12-10): cream flat-weave with taupe chevrons, olive-green border bands
+        "stair_runner": {"color": "#D9CCB6", "secondary_color": "#9A8670", "pattern": "chevron", "roughness": 0.9},
+        "stair_runner_border": {"color": "#5F6620", "pattern": "solid", "roughness": 0.92},
         "storage_fronts": {"color": "#E8E2D7", "pattern": "solid", "roughness": 0.55},
         "accent_primary": {"color": "#C86D51", "pattern": "boucle", "roughness": 0.85},
         "accent_secondary": {"color": "#D9A441", "pattern": "solid", "roughness": 0.78},

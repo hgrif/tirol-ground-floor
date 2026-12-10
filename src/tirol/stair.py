@@ -130,3 +130,51 @@ def stair_layout(fixture: dict, levels: dict | None) -> dict | None:
         "exit_dir": exit_dir,
         "steps": steps,
     }
+
+
+RUNNER_MARGIN_MM = 130.0  # bare painted tread each side of the runner (owner photo 2026-12-10: ~70 % of the tread)
+RUNNER_BORDER_MM = 80.0  # olive border band on each side of the chevron field
+
+
+def runner_strips(lay: dict, margin: float = RUNNER_MARGIN_MM, border: float = RUNNER_BORDER_MM) -> list[dict]:
+    """Stair runner over the layout of `stair_layout`: per step the runner band (`tread` polygon, `front` edge, the
+    border colour) and its inner chevron `field` (`field_front`), in mm.
+
+    The band follows the flight at a lateral distance `margin`..`width - margin` from the side edges: straight across
+    the straight steps and round the square winder (distance from the pivot corner on the turn side), so it turns
+    with the treads like a fitted runner."""
+    x0, y0, x1, _ = lay["box"]
+    w = lay["width"]
+    turn = lay.get("turn")
+    sign = 1 if turn == "left" else -1
+    cx = (x0 + x1) / 2
+    y_start = y0 + lay["straight_length"]
+    angles = winder_angles(w, lay["turn_steps"]) if turn else []
+
+    def plan(r: float, a: float) -> list[float]:
+        lx, lz = winder_point(r, a, w, sign)
+        return [cx - lx, y_start + lz]
+
+    def rim(r: float, a: float, b: float) -> list[list[float]]:
+        return [plan(r, a)] + ([plan(r, math.pi / 4)] if a < math.pi / 4 < b else []) + [plan(r, b)]
+
+    def x_at(r: float) -> float:  # lateral distance from the turn-side edge (r = 0 at the winder pivot)
+        return x1 - r if turn == "right" else x0 + r
+
+    def band(k: int, r1: float, r2: float) -> tuple[list, list]:
+        st = lay["steps"][k]
+        if k < lay["straight_steps"]:
+            ya = st["front"][0][1]
+            yb = max(p[1] for p in st["polygon"])
+            xa, xb = sorted((x_at(r1), x_at(r2)))
+            return _r3([[xa, ya], [xb, ya], [xb, yb], [xa, yb]]), _r3([[xa, ya], [xb, ya]])
+        i = k - lay["straight_steps"]
+        a, b = angles[i], angles[i + 1]
+        return _r3(_dedupe(rim(r2, a, b) + list(reversed(rim(r1, a, b))))), _r3([plan(r2, a), plan(r1, a)])
+
+    out = []
+    for k in range(len(lay["steps"])):
+        tread, front = band(k, margin, w - margin)
+        field, field_front = band(k, margin + border, w - margin - border)
+        out.append({"tread": tread, "front": front, "field": field, "field_front": field_front})
+    return out
