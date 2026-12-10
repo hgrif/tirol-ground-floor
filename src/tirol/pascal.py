@@ -1021,6 +1021,7 @@ CATALOG_EXTRA = {
 ITEM_MAP = {
     "sofa_2": "sofa", "sofa_3": "sofa", "sofa_1_5": "sofa", "sofa_chaise_end": "sofa", "sofa_corner": "sofa",
     "sofa_l": "sofa", "sofa_chaise_l": "sofa", "sofa_fat_joe": "sofa",  # L: two sofas (add_l_sofa) unless OWN_GLBS
+    "sofa_l_rose_velvet": "sofa",  # owner photo L (own GLB; add_l_sofa as the fallback)
     "sofa_fat_joe_right": "sofa",  # (sofa_fat_joe_u: own GLB only; add_l_sofa cannot draw a U)
     "armchair": "livingroom-chair", "armchair_luca": "livingroom-chair", "armchair_evani": "livingroom-chair",
     "armchair_plump": "livingroom-chair",
@@ -1167,6 +1168,7 @@ OWN_GLBS = {
     "sofa_fat_joe": {"path": "assets/furniture/sofa_fat_joe.glb", "name": "Sofa Fat Joe (Loods 5)"},
     "sofa_fat_joe_right": {"path": "assets/furniture/sofa_fat_joe_right.glb", "name": "Sofa Fat Joe, chaise right"},
     "sofa_fat_joe_u": {"path": "assets/furniture/sofa_fat_joe_u.glb", "name": "U-sofa Fat Joe, two chaises"},
+    "sofa_l_rose_velvet": {"path": "assets/furniture/sofa_l_rose_velvet.glb", "name": "L sofa, dusty-rose velvet"},
     "armchair_luca": {"path": "assets/furniture/armchair_luca.glb", "name": "Lounge chair Luca (Bronx71)"},
     "armchair_evani": {"path": "assets/furniture/armchair_evani.glb", "name": "Lounge chair Evani (Sklum)"},
     "armchair_plump": {

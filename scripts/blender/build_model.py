@@ -1323,6 +1323,14 @@ def build_item(it: dict, coll) -> None:
             left=t == "sofa_fat_joe_u",
             right=True,
         )
+    elif t == "sofa_l_rose_velvet":  # owner photo pick: dusty-rose velvet L, same builder as the styled mode
+        styled_furniture.build_rose_l(
+            styled_furniture.StyledItemFrame(it, coll),
+            styled_furniture.velvet_material(it.get("color") or styled_furniture.ROSE_VELVET_COLOUR),
+            dark,
+            wood,
+            gold=styled_furniture.chenille_material(styled_furniture.ROSE_GOLD_COLOUR),
+        )
     elif t in ("sofa_l", "sofa_chaise_l") or it.get("l_leg"):
         _sofa_l(f, it.get("l_leg", 950) * MM, fabric, chaise=t == "sofa_chaise_l")
     elif t == "armchair_luca":  # owner's product pick: 3-channel chenille lounge chair, same builder as styled mode

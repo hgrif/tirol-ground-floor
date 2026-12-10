@@ -78,6 +78,15 @@ def build_sofa_fat_joe_u(coll) -> None:
     furniture.build_fat_joe_chaises(f, fab, mat("plinth_dark", "#1E1A16", 0.6), left=True, right=True)
 
 
+def build_sofa_l_rose_velvet(coll) -> None:
+    """Dusty-rose velvet L sofa from the owner's photo (library sofa_l_rose_velvet): low rails, loose back pillows,
+    oak tray, ottoman end, tiny dark feet; woven gold scatter cushions (inside the 880 box)."""
+    fab = mat("velvet_rose", "#AB746B", 0.8, sheen=1.0, sheen_tint="#E8B8AE")
+    f = frame("sofa_l_rose_velvet", 3000, 3150, 880, coll, l_leg=1050)
+    furniture.build_rose_l(f, fab, mat("plinth_dark", "#1E1A16", 0.6), mat("oak_warm", "#A9784A", 0.55),
+                           gold=mat("woven_gold", "#B89B6E", 0.95))  # fmt: skip
+
+
 def build_armchair_luca(coll) -> None:
     """Bronx71 Luca: armless, 3 channels, peach chenille (photo data/inspiratie/fauteuil-shed.webp)."""
     fab = mat("chenille_peach", "#E6B08C", 0.92, sheen=0.55, sheen_tint="#F3D2C0")  # the variants' finish colour
@@ -121,6 +130,7 @@ BUILDERS = {
     "sofa_fat_joe": build_sofa_fat_joe,
     "sofa_fat_joe_right": build_sofa_fat_joe_right,
     "sofa_fat_joe_u": build_sofa_fat_joe_u,
+    "sofa_l_rose_velvet": build_sofa_l_rose_velvet,
     "armchair_luca": build_armchair_luca,
     "armchair_evani": build_armchair_evani,
     "armchair_plump": build_armchair_plump,
