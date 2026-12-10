@@ -36,25 +36,12 @@
   "End wall W_left (load-bearing gable of the end-of-terrace house) opened over 1390 mm (O_endwall_wide, y 5160-6550, owner sketch pad 2026-12-04: the wall stays from y ~6550 to the corner pier); lintel/beam, bearings, temporary propping: STRUCTURAL ENGINEER. Much less than the earlier 3240 opening.",
   "W_shed_insul (150 mm internal wall insulation (100 PIR + battens + 18 MDF) lining the shed's south, east, back and rear-leg west faces, height 2120) is non-load-bearing; check vapour barrier / condensation detailing against the uninsulated single-leaf former shed brickwork."
  ],
- "walls_remove": [
-  "X_right",
-  "X_berging_kitchen",
-  "X_dining_kast"
- ],
+ "walls_remove": ["X_right", "X_berging_kitchen", "X_dining_kast"],
  "walls_add": [
   {
    "id": "X_berging_kitchen_new",
    "name": "Storage partition, moved towards the street to the garden end of the stair",
-   "path": [
-    [
-     -2420.5,
-     5043
-    ],
-    [
-     -380,
-     5043
-    ]
-   ],
+   "path": [[-2420.5, 5043], [-380, 5043]],
    "thickness": 117,
    "grow": "left",
    "height": 2350,
@@ -65,16 +52,7 @@
   {
    "id": "W_wc_koof",
    "name": "WC koof (voorzetwand) around a Geberit Duofix UP320 frame",
-   "path": [
-    [
-     2643,
-     0
-    ],
-    [
-     2643,
-     940
-    ]
-   ],
+   "path": [[2643, 0], [2643, 940]],
    "thickness": 150,
    "grow": "right",
    "height": 1200,
@@ -86,28 +64,7 @@
   {
    "id": "W_shed_insul",
    "name": "Internal insulation lining of the old shed (150 mm: 100 PIR + 32 battens + 18 MDF)",
-   "path": [
-    [
-     4200,
-     10835
-    ],
-    [
-     4200,
-     11662
-    ],
-    [
-     6240,
-     11662
-    ],
-    [
-     6240,
-     8642
-    ],
-    [
-     5405,
-     8642
-    ]
-   ],
+   "path": [[4200, 10835], [4200, 11662], [6240, 11662], [6240, 8642], [5405, 8642]],
    "thickness": 150,
    "grow": "right",
    "height": 2120,
@@ -117,20 +74,13 @@
    "source": "Owner 2026-12-09: insulate the old shed as in the other options (shed_structure/two_pillars W_shed_insul): back wall (y 11662->11512), east wall (x 6240->6090), west wall of the rear leg (x 4200->4350, from y 10835 incl. the reveal where X_dining_kast stood; optie_4 has no end pillar there) and the south wall (y 8642->8792). Build-up 100 PIR + 32 battens/service void + 18 MDF = 150."
   }
  ],
- "openings_remove": [
-  "O_rear_1",
-  "O_rear_2",
-  "O_berging_kitchen"
- ],
+ "openings_remove": ["O_rear_1", "O_rear_2", "O_berging_kitchen"],
  "openings_add": [
   {
    "id": "O_rear_merged",
    "wall": "W_rear_orig",
    "kind": "opening",
-   "x_range": [
-    220,
-    4830
-   ],
+   "x_range": [220, 4830],
    "height": 2300,
    "sill": 0,
    "note": "Owner (2026-12-03): the middle column = the pier x 2600-3230 between O_rear_1 and O_rear_2 is removed; both openings merge into one ~4.6 m opening. New beam + bearings: STRUCTURAL ENGINEER. Height 2300 kept from the existing openings (beam depth to be designed)."
@@ -139,15 +89,9 @@
    "id": "O_berging_kitchen_new",
    "wall": "X_berging_kitchen_new",
    "kind": "door",
-   "x_range": [
-    -1460,
-    -665
-   ],
+   "x_range": [-1460, -665],
    "height": 2300,
-   "swing": {
-    "into": "right",
-    "hinge": "end"
-   },
+   "swing": {"into": "right", "hinge": "end"},
    "leaf": "closed",
    "note": "Storage door to the kitchen at the east end of the shrunk storage's partition, clear of the tall units that now start at the partition (795 frame, as before). Drawn closed in 3D (owner 2026-12-04)."
   },
@@ -155,23 +99,13 @@
    "id": "O_endwall_wide",
    "wall": "W_left",
    "kind": "opening",
-   "y_range": [
-    5160,
-    6550
-   ],
+   "y_range": [5160, 6550],
    "height": 2300,
    "note": "Owner 2026-12-03: opening in the end wall from line A (y 5160). Owner sketch pad 2026-12-04 (Sketch 1, red): 'wall should be here' along the end-wall line from y ~6550 to the corner pier -> the opening is SHORTENED to y 5160-6550 (1390 clear) and the existing load-bearing end wall W_left simply stays at y 6550-8650 (no new wall needed; less structural work than the 3240 opening). The island stands against its kitchen face, the TV against its living face. End wall is load-bearing: STRUCTURAL ENGINEER for the remaining lintel."
   }
  ],
- "openings_modify": [
-  {
-   "id": "O_living_hall",
-   "leaf": "glass"
-  }
- ],
- "rooms_remove": [
-  "R_kitchen_dining"
- ],
+ "openings_modify": [{"id": "O_living_hall", "leaf": "glass"}],
+ "rooms_remove": ["R_kitchen_dining"],
  "rooms_add": [
   {
    "id": "R_kitchen",
@@ -179,46 +113,16 @@
    "zone": "kitchen_dining",
    "ceiling_height": 2350,
    "polygon": [
-    [
-     -380,
-     8665
-    ],
-    [
-     -380,
-     5160
-    ],
-    [
-     -2439.9,
-     5160
-    ],
-    [
-     -3953,
-     14287
-    ],
-    [
-     -2600,
-     14450
-    ],
-    [
-     -1640,
-     14340
-    ],
-    [
-     30,
-     13320
-    ],
-    [
-     610,
-     11530
-    ],
-    [
-     650,
-     10835
-    ],
-    [
-     650,
-     8665
-    ]
+    [-380, 8665],
+    [-380, 5160],
+    [-2439.9, 5160],
+    [-3953, 14287],
+    [-2600, 14450],
+    [-1640, 14340],
+    [30, 13320],
+    [610, 11530],
+    [650, 10835],
+    [650, 8665]
    ]
   },
   {
@@ -226,48 +130,14 @@
    "name_en": "Extension strip behind the old rear facade (open, towards the garden)",
    "zone": "living",
    "ceiling_height": 2350,
-   "polygon": [
-    [
-     650,
-     8665
-    ],
-    [
-     5180,
-     8665
-    ],
-    [
-     5180,
-     10835
-    ],
-    [
-     650,
-     10835
-    ]
-   ]
+   "polygon": [[650, 8665], [5180, 8665], [5180, 10835], [650, 10835]]
   },
   {
    "id": "R_living_back",
    "name_en": "Living (rear half of the original house)",
    "zone": "living",
    "ceiling_height": 2450,
-   "polygon": [
-    [
-     0,
-     5160
-    ],
-    [
-     5200,
-     5160
-    ],
-    [
-     5200,
-     8400
-    ],
-    [
-     0,
-     8400
-    ]
-   ]
+   "polygon": [[0, 5160], [5200, 5160], [5200, 8400], [0, 8400]]
   }
  ],
  "rooms_modify": [
@@ -275,131 +145,38 @@
    "id": "R_living",
    "name_en": "Front room: study / flex (TV) room (use open)",
    "zone": "study",
-   "polygon": [
-    [
-     0,
-     0
-    ],
-    [
-     2573,
-     0
-    ],
-    [
-     2573,
-     1150
-    ],
-    [
-     3030,
-     1150
-    ],
-    [
-     3030,
-     2825
-    ],
-    [
-     4200,
-     2825
-    ],
-    [
-     4200,
-     5160
-    ],
-    [
-     0,
-     5160
-    ]
-   ],
+   "polygon": [[0, 0], [2573, 0], [2573, 1150], [3030, 1150], [3030, 2825], [4200, 2825], [4200, 5160], [0, 5160]],
    "note": "Front room ends at the sketch's line A (garden end of the stair, y 5160); no wall there, open to the living area behind it."
   },
   {
    "id": "R_storage",
    "zone": "storage",
    "name_en": "Storage (shrunk to the garden end of the stair)",
-   "polygon": [
-    [
-     -1993,
-     2466
-    ],
-    [
-     -380,
-     2466
-    ],
-    [
-     -380,
-     5043
-    ],
-    [
-     -2420.5,
-     5043
-    ]
-   ]
+   "polygon": [[-1993, 2466], [-380, 2466], [-380, 5043], [-2420.5, 5043]]
   },
   {
    "id": "R_kast",
    "name_en": "Old shed: L of tall cabinets (open to the living strip, X_right and X_dining_kast removed)",
    "zone": "storage",
    "polygon": [
-    [
-     5180,
-     8665
-    ],
-    [
-     5405,
-     8665
-    ],
-    [
-     5405,
-     8792
-    ],
-    [
-     6090,
-     8792
-    ],
-    [
-     6090,
-     11512
-    ],
-    [
-     4350,
-     11512
-    ],
-    [
-     4350,
-     10835
-    ],
-    [
-     5180,
-     10835
-    ]
+    [5180, 8665],
+    [5405, 8665],
+    [5405, 8792],
+    [6090, 8792],
+    [6090, 11512],
+    [4350, 11512],
+    [4350, 10835],
+    [5180, 10835]
    ],
    "note": "Owner 2026-12-09: lined interior of the old shed (150 mm W_shed_insul, as in optie_1-3/5)."
   },
   {
    "id": "R_toilet",
-   "polygon": [
-    [
-     2793,
-     0
-    ],
-    [
-     3913,
-     0
-    ],
-    [
-     3913,
-     940
-    ],
-    [
-     2793,
-     940
-    ]
-   ],
+   "polygon": [[2793, 0], [3913, 0], [3913, 940], [2793, 940]],
    "note": "Floor area in front of the koof (W_wc_koof, 150 mm): 1.12 × 0.94 m; full 1.27 m above 1.2 m."
   }
  ],
- "items_remove": [
-  "I_wc_toilet"
- ],
+ "items_remove": ["I_wc_toilet"],
  "items": [
   {
    "id": "I_wc_toilet_new",
@@ -418,22 +195,10 @@
    "rotation": 99.43,
    "w": 1800,
    "features": [
-    {
-     "role": "oven",
-     "offset": 300
-    },
-    {
-     "role": "oven_compact",
-     "offset": 300
-    },
-    {
-     "role": "freezer",
-     "offset": 900
-    },
-    {
-     "role": "fridge",
-     "offset": 1500
-    }
+    {"role": "oven", "offset": 300},
+    {"role": "oven_compact", "offset": 300},
+    {"role": "freezer", "offset": 900},
+    {"role": "fridge", "offset": 1500}
    ],
    "note": "Tall units at the storage end of the run: oven/microwave column + integrated fridge-freezer. Owner 2026-12-04 (all options): large fridge + large freezer each in a tall unit (178 niche), dishwasher, two ovens (60 cm oven + 45 cm compact combi-microwave), induction hob, sink. Now 3 x 600: oven + compact oven stacked, freezer column, fridge column (fridge next to the run: shortest legs) (street end fixed at the storage partition)."
   },
@@ -444,20 +209,7 @@
    "y": 8704.8,
    "rotation": 99.43,
    "w": 3400,
-   "features": [
-    {
-     "role": "hob",
-     "offset": 950
-    },
-    {
-     "role": "sink",
-     "offset": 2350
-    },
-    {
-     "role": "dishwasher",
-     "offset": 3050
-    }
-   ],
+   "features": [{"role": "hob", "offset": 950}, {"role": "sink", "offset": 2350}, {"role": "dishwasher", "offset": 3050}],
    "note": "'K' on the sketch: run against the slanted wall X_slant, now from the shrunk storage towards the garden. Dishwasher next to the fridge column, sink, hob at the garden end (ASSUMPTION; moved from the island so the work triangle stays short now the run starts at the storage). Owner 2026-12-04: starts 600 further towards the garden (freezer column added) and grows to 3400; order hob - prep - sink - dishwasher so the dishwasher stands past the island's garden end (door clear of the island aisle)."
   },
   {
@@ -497,9 +249,7 @@
    "rotation": 0,
    "w": 3000,
    "d": 3150,
-   "encloses": [
-    "W_rear_orig"
-   ],
+   "encloses": ["W_rear_orig"],
    "note": "Owner sketch pad 2026-12-10 ('Couch': 'Should be a big L couch like this'): big L sofa (library sofa_l 3000 x 3150, legs 950) wrapping the merged rear-wall opening O_rear_merged (x 220-4830). Main run in the extension strip R_living_ext, front on the garden face of the 1985 rear wall (x 930-3930, y 8680-9630), back 1205 off the garden wall X_rear_dining so the garden doors O_dining_doors and the shed stay reachable behind it. Return leg with its back at x 3930 runs through the opening into the house (x 2980-3930, y 6480-9630): the sketch drew its back at x ~4300, but that would leave only ~530 between the sofa and the stub x 4830-5200; at x 3930 a 900 route runs from the house through the opening to the shed cabinets. Seats face the open corner and the TV on the end wall. encloses W_rear_orig: the leg crosses the wall line only inside the floor-level opening (as the islands in other parts). Supersedes the 2026-12-04 1630 x 1930 L that stopped at the wall. OPEN: the sofa only works if house and extension floors are level across the opening; the milled-in UFH keeps today's levels, so the floor-level difference must be measured on site first."
   },
   {
@@ -521,53 +271,12 @@
    "note": "Owner sketch pad 2026-12-10 ('TV': 'Add tv, remove cabinet'): the 1800 x 420 TV unit is replaced by a wall-mounted 65\" TV (library tv_wall 1450 x 60, z0 750) on the living face of the kept end-wall section W_left (x 0, y 6550-8400), screen y 6750-8200; floor under it free. Faces the big L-sofa's return leg (~2.9 m) and, obliquely, its main run."
   },
   {
-   "id": "S_desk",
-   "type": "desk",
-   "x": 1000,
-   "y": 360.0,
-   "rotation": 180,
-   "note": "Owner sketch pad 2026-12-04 (Sketch 4, 'do something creative with the front room'): PROPOSAL 'library snug + guest room': the desk + chair stay under the front window (work spot with daylight)."
-  },
-  {
-   "id": "S_desk_chair",
-   "type": "desk_chair",
-   "x": 1000,
-   "y": 1030.0,
-   "rotation": 0,
-   "note": "Desk chair as a separate item (library desk_chair, 2026-12-04: the desk no longer draws an implicit chair), facing the desk."
-  },
-  {
-   "id": "C_cabinet_wall",
-   "type": "wardrobe",
-   "x": 3890,
-   "y": 3992.5,
-   "rotation": 270,
-   "w": 2300,
-   "note": "Cabinet wall with ||| fronts beside the stair (sketch): against the living face of the stair enclosure W_stair (x 4200, y 2835-5150), facing the front room. The under-stair cupboard door (garden side, y 5160) is kept."
-  },
-  {
    "id": "S_sofabed",
    "type": "sofa_3",
    "x": 485.0,
    "y": 3200.0,
    "rotation": 90,
    "note": "Owner sketch pad 2026-12-04 (Sketch 4, 'do something creative with the front room'): PROPOSAL 'library snug + guest room': a 3-seat sofa-bed (guest bed when unfolded, ~2.0 m into the room) with its back to the end wall W_left, between two bookcases - reading snug, guest room and kids' den in one."
-  },
-  {
-   "id": "S_books_1",
-   "type": "bookcase",
-   "x": 155.0,
-   "y": 1650.0,
-   "rotation": 90,
-   "note": "Owner sketch pad 2026-12-04 (Sketch 4, 'do something creative with the front room'): PROPOSAL 'library snug + guest room': bookcase on the end wall, street side of the sofa-bed (BILLY-size; could be one built-in joinery piece with the sofa niche and a shelf over the sofa)."
-  },
-  {
-   "id": "S_books_2",
-   "type": "bookcase",
-   "x": 155.0,
-   "y": 4750.0,
-   "rotation": 90,
-   "note": "Owner sketch pad 2026-12-04 (Sketch 4, 'do something creative with the front room'): PROPOSAL 'library snug + guest room': bookcase on the end wall, garden side of the sofa-bed (frames the niche; ends at line A)."
   },
   {
    "id": "S_armchair",
@@ -677,137 +386,16 @@
    "note": "Owner sketch pad 2026-12-04 (Sketch 3): the L's second leg along the shed's rear wall, wall to wall (x 4200-6240, measured 2026-12-04), as in optie_1; reachable because X_dining_kast is removed. Blind corner with P_cab_outer. Owner 2026-12-09: moved inside onto the 150 shed lining W_shed_insul (back y 11512, x 4350-6090); 2040 -> 1740."
   }
  ],
- "camera": {
-  "location": [
-   2200,
-   5400,
-   1600
-  ],
-  "target": [
-   -1800,
-   9800,
-   1000
-  ],
-  "lens": 18
- },
+ "camera": {"location": [2200, 5400, 1600], "target": [-1800, 9800, 1000], "lens": 18},
  "cameras": {
-  "living_to_kitchen": {
-   "location": [
-    2300,
-    5450,
-    1550
-   ],
-   "target": [
-    -1600,
-    9600,
-    1050
-   ],
-   "lens": 19
-  },
-  "kitchen_to_dining": {
-   "location": [
-    800,
-    9600,
-    1550
-   ],
-   "target": [
-    -2100,
-    12600,
-    1000
-   ],
-   "lens": 20
-  },
-  "dining_to_living": {
-   "location": [
-    -2900,
-    13800,
-    1550
-   ],
-   "target": [
-    2200,
-    7400,
-    1050
-   ],
-   "lens": 20
-  },
-  "living_front": {
-   "location": [
-    1200,
-    8400,
-    1550
-   ],
-   "target": [
-    3600,
-    5600,
-    950
-   ],
-   "lens": 20
-  },
-  "backroom_to_street": {
-   "location": [
-    1300,
-    8150,
-    1550
-   ],
-   "target": [
-    1800,
-    0,
-    1050
-   ],
-   "lens": 20
-  },
-  "front_to_garden": {
-   "location": [
-    2300,
-    550,
-    1550
-   ],
-   "target": [
-    2300,
-    11800,
-    1150
-   ],
-   "lens": 18
-  },
-  "entrance_to_stairs": {
-   "location": [
-    4600,
-    300,
-    1600
-   ],
-   "target": [
-    4750,
-    4000,
-    1350
-   ],
-   "lens": 18
-  },
-  "dining_wide": {
-   "location": [
-    -500,
-    13400,
-    1550
-   ],
-   "target": [
-    -4554,
-    10473,
-    1050
-   ],
-   "lens": 14.0
-  },
-  "hall_to_toilet": {
-   "location": [
-    4950,
-    520,
-    1450
-   ],
-   "target": [
-    2793,
-    470,
-    1120
-   ],
-   "lens": 18,
-   "orientation": "portrait"
-  }
+  "living_to_kitchen": {"location": [2300, 5450, 1550], "target": [-1600, 9600, 1050], "lens": 19},
+  "kitchen_to_dining": {"location": [800, 9600, 1550], "target": [-2100, 12600, 1000], "lens": 20},
+  "dining_to_living": {"location": [-2900, 13800, 1550], "target": [2200, 7400, 1050], "lens": 20},
+  "living_front": {"location": [1200, 8400, 1550], "target": [3600, 5600, 950], "lens": 20},
+  "backroom_to_street": {"location": [1300, 8150, 1550], "target": [1800, 0, 1050], "lens": 20},
+  "front_to_garden": {"location": [2300, 550, 1550], "target": [2300, 11800, 1150], "lens": 18},
+  "entrance_to_stairs": {"location": [4600, 300, 1600], "target": [4750, 4000, 1350], "lens": 18},
+  "dining_wide": {"location": [-500, 13400, 1550], "target": [-4554, 10473, 1050], "lens": 14.0},
+  "hall_to_toilet": {"location": [4950, 520, 1450], "target": [2793, 470, 1120], "lens": 18, "orientation": "portrait"}
  }
 }
