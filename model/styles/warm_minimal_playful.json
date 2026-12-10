@@ -161,10 +161,10 @@
    "note": "Plush warm woven wool rug with subtle organic pattern"
   },
   "stair": {
-   "color": "#4F2A43",
+   "color": "#5C2838",
    "roughness": 0.42,
    "pattern": "solid",
-   "note": "Aubergine-painted stair (owner, 2026-12-04), same for all variants"
+   "note": "Aubergine-painted stair (owner, 2026-12-04; tone matched to the owner's runner photo 2026-12-10), same for all variants; runner = materials stair_runner / stair_runner_border"
   },
   "storage_fronts": {
    "color": "#E8E2D7",
