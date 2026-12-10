@@ -1,0 +1,13 @@
+{
+ "verdict": "pass",
+ "score": 7,
+ "camera": "same",
+ "walls_openings": "same",
+ "windows_glazing": "same",
+ "kitchen": "minor",
+ "differences": [
+  "Lower counter/island edge is visibly extended forward in the kitchen opening behind the TV partition"
+ ],
+ "model": "gemini-3.8-flash",
+ "cost_eur": 0.0052
+}
