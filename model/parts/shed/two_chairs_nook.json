@@ -52,10 +52,10 @@
   {
    "id": "P_floor_lamp",
    "type": "floor_lamp",
-   "x": 5860,
-   "y": 11280,
+   "x": 5880,
+   "y": 9050,
    "rotation": 270,
-   "note": "Against the east lining in the south (house-side) corner, beside the chair (Pascal pull 2026-12-08). Owner 2026-12-09: moved to the north-east corner, the turned chairs need its old spot."
+   "note": "Owner 2026-12-10 ('front_to_garden: there's a lamp in front of it, move the lamp'): back to the south-east corner (5880, 9050), against the east lining just behind the south chair's back corner (0.009 m2 footprint overlap, base tucked beside the chair), which is hidden behind the party wall from the front_to_garden camera. Was at the north-east corner (5860, 11280), in the sightline through the opening in the party-wall line. Earlier: south corner (Pascal pull 2026-12-08); owner 2026-12-09 moved it to the north-east corner."
   },
   {
    "id": "P_chair_n_o5",
