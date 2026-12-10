@@ -161,3 +161,101 @@ def test_plan_job_defaults_to_fresh_prompt_with_binding_floor_and_sample():
 def test_cli_defaults_to_pro_2k(ledger, monkeypatch, capsys):
     gemini.main(["optie_1", "--cam", "living_to_kitchen"])
     assert "gemini-3-pro-image @ 2K" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------- structure lock (edges pass, judge, retries)
+
+
+def test_nano_banana_3_estimate_is_cheaper_than_pro():
+    nb3 = gemini.estimate_cost("nb3", "2K", 6, 9000)
+    assert 0.05 < nb3 < 0.12  # reported ~$0.05 per 2K image; estimate keeps headroom
+    assert nb3 < gemini.estimate_cost("pro", "2K", 6, 9000) / 2
+    assert gemini.MODELS["nb3"].model_id == "gemini-nano-banana-3"
+
+
+def test_parse_check_forces_fail_on_any_hard_difference():
+    from tirol.style.judge import parse_check
+
+    ok = parse_check('{"camera":"same","walls_openings":"same","windows_glazing":"minor","kitchen":"same",'
+                     '"differences":[],"score":8,"verdict":"pass"}')  # fmt: skip
+    assert ok.passed and ok.score == 8
+    bad = parse_check('{"camera":"same","walls_openings":"same","windows_glazing":"different","kitchen":"same",'
+                      '"differences":["window added"],"score":6,"verdict":"pass"}')  # fmt: skip
+    assert not bad.passed and "window added" in bad.summary()
+    assert not parse_check('{"camera":"different","verdict":"pass","score":7}').passed
+
+
+def test_edges_pass_is_sent_second_and_only_when_current(tmp_path):
+    import os
+
+    geo = tmp_path / "geometry.json"
+    geo.write_text("{}")
+    edges = tmp_path / "passes" / "living_to_kitchen" / "edges.png"
+    assert gemini.edges_pass(tmp_path / "passes", "living_to_kitchen", geo) == (None, "no edges pass")
+    edges.parent.mkdir(parents=True)
+    Image.new("RGB", (960, 640), "white").save(edges)
+    os.utime(edges, (geo.stat().st_mtime - 100, geo.stat().st_mtime - 100))
+    assert gemini.edges_pass(tmp_path / "passes", "living_to_kitchen", geo)[0] is None  # stale
+    os.utime(edges, None)
+    assert gemini.edges_pass(tmp_path / "passes", "living_to_kitchen", geo) == (edges, "")
+
+    job = _job(tmp_path, n_ext=0)
+    job.edges = edges
+    assert job.images[:2] == [job.base_render, edges] and job.n_images == 2
+    assert "Image 2: pixel-aligned line drawing" in gemini.full_instruction(job)
+
+
+def _fake_run(monkeypatch, verdicts):
+    """generate() writes a file; check_structure() answers the next verdict; both record calls."""
+    from tirol.style import judge
+
+    calls = {"gen": [], "chk": []}
+
+    def fake_generate(job, model, size, *, budget=None, out=None):
+        out.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (64, 48), (len(calls["gen"]) * 40, 0, 0)).save(out)
+        calls["gen"].append(out)
+        return {"cost_eur": 0.05}
+
+    def fake_check(base, mood, **kw):
+        v = verdicts[len(calls["chk"])]
+        calls["chk"].append(mood)
+        return judge.StructureCheck(verdict=v, score=7 if v == "pass" else 3 + len(calls["chk"]), cost_eur=0.004)
+
+    monkeypatch.setattr(gemini, "generate", fake_generate)
+    monkeypatch.setattr(judge, "check_structure", fake_check)
+    return calls
+
+
+def test_run_job_retries_until_the_structure_check_passes(tmp_path, ledger, monkeypatch):
+    calls = _fake_run(monkeypatch, ["fail", "pass"])
+    job = _job(tmp_path, n_ext=0)
+    r = gemini.run_job(job, "nb3", "2K", retries=1, attempts_dir=tmp_path / "att", log=lambda *_: None)
+    assert r["passed"] and r["attempts"] == 2 and r["published"] == job.out_mood
+    assert [p.name for p in calls["gen"]] == ["living_to_kitchen_1.png", "living_to_kitchen_2.png"]
+    assert job.out_mood.read_bytes() == calls["gen"][1].read_bytes()
+    assert gemini.check_path(job.out_mood).is_file()
+
+
+def test_run_job_keeps_existing_mood_when_every_attempt_fails(tmp_path, ledger, monkeypatch):
+    _fake_run(monkeypatch, ["fail", "fail"])
+    job = _job(tmp_path, n_ext=0)
+    job.out_mood.parent.mkdir(parents=True)
+    Image.new("RGB", (8, 8), "blue").save(job.out_mood)
+    before = job.out_mood.read_bytes()
+    r = gemini.run_job(job, "nb3", "2K", retries=1, attempts_dir=tmp_path / "att", log=lambda *_: None)
+    assert r["passed"] is False and r["published"] is None and r["best"].name == "living_to_kitchen_2.png"
+    assert job.out_mood.read_bytes() == before
+
+    _fake_run(monkeypatch, ["fail"])
+    r = gemini.run_job(
+        job, "nb3", "2K", retries=0, keep_failed=True, attempts_dir=tmp_path / "att", log=lambda *_: None
+    )
+    assert r["published"] == job.out_mood and job.out_mood.read_bytes() != before
+
+
+def test_cli_dry_run_counts_retries_and_checks(ledger, monkeypatch, capsys):
+    monkeypatch.setattr(gemini, "run_job", lambda *a, **k: pytest.fail("paid call in dry run"))
+    assert gemini.main(["optie_1", "--cam", "living_to_kitchen", "--model", "nb3"]) == 0
+    out = capsys.readouterr().out
+    assert "gemini-nano-banana-3" in out and "up to 2 attempt(s)" in out and "dry run" in out

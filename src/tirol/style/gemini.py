@@ -6,8 +6,13 @@ Inputs per shot (see docs/style_workflow.md §5):
      without re-running Blender; `_work/passes/.../prompt.txt` is not used)
   3. the style's reference board (rear-facing/dining -> kitchen_dining, front-facing -> living_play)
   4. material samples: the texture of every style material with an `ai_prompt` (e.g. the Versailles floor panel)
-  5. the real site exterior photos for that camera direction
-Output: `views/<style>/mood/<cam>_mood.png`.
+  5. the real site exterior photos for that camera direction (at most MAX_SITE_PHOTOS)
+  + the Blender `edges` pass of the same camera, when it is at least as new as the base render (structure lock:
+    `scripts/blender/run.py --variant <v> --style <s> --only <cam> --passes`)
+Output: `views/<style>/mood/<cam>_mood.png` + `<cam>_mood.check.json` (structure judge, `tirol.style.judge`).
+
+Every attempt is first written to `_work/mood_attempts/<style>/<cam>_<n>.png` and checked by the structure judge;
+only a passing attempt replaces the published mood. A failing one is retried (`--retries`, default 1).
 
 Budget guard: every paid call is appended to a JSONL ledger (`.tirol/gemini_spend.jsonl` in the *main*
 checkout, shared by all worktrees). A call is refused when (spent + worst-case estimate) would exceed the cap
@@ -40,6 +45,8 @@ from tirol.style.mood import (
 DEFAULT_BUDGET_EUR = 20.0
 DEFAULT_MAX_IMAGES = 4  # project rule: max 4 hero shots per round
 MAX_PRODUCT_PHOTOS = 4  # product photos per mood call (largest in frame first; one photo per product)
+MAX_SITE_PHOTOS = 1  # real house photos pull the model towards the existing layout; one is enough for the view out
+DEFAULT_RETRIES = 1  # extra attempts when the structure judge fails a mood
 HERO_CAMERAS = ("living_to_kitchen", "living_front", "dining_wide", "dining_to_living")
 DINING_CAMERAS = {"dining_wide", "dining_to_living"}  # look into the house, but get the kitchen/dining board
 INPUT_MAX_SIDE = 1536  # downscale every input image (fewer input tokens, smaller requests)
@@ -69,6 +76,20 @@ MODELS: dict[str, ModelPrice] = {
         input_per_mtok=2.00,
         output_per_mtok=120.0,
         output_tokens={"1K": 1800, "2K": 1800, "4K": 2700},  # image tokens + thinking headroom
+    ),
+    # Nano Banana 3 (released 2026-12-08) and 2.1: reported $1.50/M input, $30/M image output, ~$0.05 per 2K image
+    # (press, not yet checked against Google's price page) -> generous token headroom until measured
+    "nb3": ModelPrice(
+        "gemini-nano-banana-3",
+        input_per_mtok=1.50,
+        output_per_mtok=30.0,
+        output_tokens={"1K": 1500, "2K": 2200, "4K": 4500},
+    ),
+    "nb21": ModelPrice(
+        "gemini-nano-banana-2.1",
+        input_per_mtok=1.50,
+        output_per_mtok=30.0,
+        output_tokens={"1K": 1500, "2K": 2200, "4K": 4500},
     ),
 }
 IMAGE_SIZES = ("1K", "2K", "4K")
@@ -167,15 +188,25 @@ class MoodJob:
     exterior: list[Path]
     out_mood: Path
     products: list[tuple[str, Path]] = field(default_factory=list)  # (description, product photo) of items in frame
+    edges: Path | None = None  # Blender Freestyle edges pass of the same camera (pixel-aligned line drawing)
+    passes_note: str = ""  # why no edges pass is sent (missing / older than the base render)
 
     @property
     def n_images(self) -> int:
-        return 1 + len(self.references) + len(self.samples) + len(self.products) + len(self.exterior)
+        return (
+            1
+            + (self.edges is not None)
+            + len(self.references)
+            + len(self.samples)
+            + len(self.products)
+            + len(self.exterior)
+        )
 
     @property
     def images(self) -> list[Path]:
         return [
             self.base_render,
+            *([self.edges] if self.edges is not None else []),
             *self.references,
             *(p for _, p in self.samples),
             *(p for _, p in self.products),
@@ -231,7 +262,20 @@ def reference_boards(style: StyleProfile, camera: str, root: Path = ROOT) -> lis
     return [root / r for r in rels if (root / r).is_file()]
 
 
-def plan_job(variant: str, camera: str, style_name: str = "tirol_main", root: Path = ROOT) -> MoodJob:
+def edges_pass(passes_dir: Path, camera: str, geometry: Path) -> tuple[Path | None, str]:
+    """The camera's edges pass if it exists and was rendered from the current geometry.json, else (None, reason).
+    (`scripts/blender/run.py` rewrites geometry.json before every Blender run, so a pass older than it may be stale.)"""
+    edges = passes_dir / camera / "edges.png"
+    if not edges.is_file():
+        return None, "no edges pass"
+    if geometry.is_file() and edges.stat().st_mtime + 1 < geometry.stat().st_mtime:
+        return None, "edges pass older than geometry.json"
+    return edges, ""
+
+
+def plan_job(
+    variant: str, camera: str, style_name: str = "tirol_main", root: Path = ROOT, *, use_passes: bool = True
+) -> MoodJob:
     out = outputs(variant, derived=root / "derived")
     style = load_style(style_name)
     vdir = out.view_dir(style_name)
@@ -249,6 +293,7 @@ def plan_job(variant: str, camera: str, style_name: str = "tirol_main", root: Pa
         if m.ai_prompt and m.texture and (root / m.texture).is_file()
     ]
     mood_dir = vdir / "mood"
+    edges, note = edges_pass(out.passes_dir(style_name), camera, out.geometry) if use_passes else (None, "passes off")
     return MoodJob(
         variant=variant,
         style=style_name,
@@ -258,9 +303,11 @@ def plan_job(variant: str, camera: str, style_name: str = "tirol_main", root: Pa
         prompt_source=src,
         references=reference_boards(style, camera, root),
         samples=samples,
-        exterior=camera_exterior_photos(style, camera, root),
+        exterior=camera_exterior_photos(style, camera, root)[:MAX_SITE_PHOTOS],
         out_mood=mood_dir / f"{camera}_mood.png",
         products=product_refs(geo, camera, base, root),
+        edges=edges,
+        passes_note=note,
     )
 
 
@@ -274,6 +321,13 @@ def full_instruction(job: MoodJob) -> str:
         ),
     ]
     i = 2
+    if job.edges is not None:
+        lines.append(
+            f"Image {i}: pixel-aligned line drawing of image 1 (same camera). Every wall edge, wall end, pier, beam, "
+            "opening, window and door frame and kitchen-unit edge in this drawing must stay exactly where it is; "
+            "never add, remove or move a window, opening or wall."
+        )
+        i += 1
     for ref in job.references:
         lines.append(
             f"Image {i} ({ref.stem}): style reference board — only for colours, styling and atmosphere, "
@@ -291,7 +345,8 @@ def full_instruction(job: MoodJob) -> str:
         i += 1
     for ext in job.exterior:
         lines.append(
-            f"Image {i} ({ext.stem}): real photo of the site exterior — only for the view through the windows."
+            f"Image {i} ({ext.stem}): real photo of the site exterior — only for the view through the windows; "
+            "never copy its windows, walls or room layout."
         )
         i += 1
     lines.append("Output one image with the same aspect ratio as image 1, no text or watermarks.\n")
@@ -321,8 +376,11 @@ class BudgetExceeded(RuntimeError):
     pass
 
 
-def generate(job: MoodJob, model: str = "pro", image_size: str = "2K", *, budget: float | None = None) -> dict:
-    """One paid Gemini call. Checks the budget first, always records usage in the ledger."""
+def generate(
+    job: MoodJob, model: str = "pro", image_size: str = "2K", *, budget: float | None = None, out: Path | None = None
+) -> dict:
+    """One paid Gemini call, writing to `out` (default the published mood). Checks the budget first, always
+    records usage in the ledger."""
     from google import genai
     from google.genai import types
 
@@ -381,10 +439,94 @@ def generate(job: MoodJob, model: str = "pro", image_size: str = "2K", *, budget
         reason = resp.candidates[0].finish_reason if resp.candidates else "no candidates"
         raise RuntimeError(f"no image returned ({reason}); €{cost:.3f} recorded")
 
-    job.out_mood.parent.mkdir(parents=True, exist_ok=True)
+    dest = out or job.out_mood
+    dest.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(io.BytesIO(image)) as im:
-        im.convert("RGB").save(job.out_mood, optimize=True)
+        im.convert("RGB").save(dest, optimize=True)
+    entry["path"] = str(dest)
     return entry
+
+
+def _rel(p: Path) -> str:
+    try:
+        return str(p.relative_to(ROOT))
+    except ValueError:
+        return str(p)
+
+
+def check_path(mood: Path) -> Path:
+    return mood.with_name(mood.stem + ".check.json")
+
+
+def _attempt_path(job: MoodJob, attempts_dir: Path | None = None) -> Path:
+    """Next free `<camera>_<n>.png` in the variant's `_work/mood_attempts/<style>/`."""
+    d = attempts_dir or outputs(job.variant, derived=ROOT / "derived").mood_attempts_dir(job.style)
+    d.mkdir(parents=True, exist_ok=True)
+    taken = [p.stem.rsplit("_", 1)[1] for p in d.glob(f"{job.camera}_*.png")]
+    return d / f"{job.camera}_{1 + max((int(n) for n in taken if n.isdigit()), default=0)}.png"
+
+
+def run_job(
+    job: MoodJob,
+    model: str = "pro",
+    image_size: str = "2K",
+    *,
+    budget: float | None = None,
+    check: bool = True,
+    retries: int = DEFAULT_RETRIES,
+    keep_failed: bool = False,
+    attempts_dir: Path | None = None,
+    log=print,
+) -> dict:
+    """Generate -> structure check -> retry. Publishes the first passing attempt; with `keep_failed` the best
+    failing one when none passes (otherwise the existing mood stays). Returns a summary dict."""
+    import shutil
+
+    from tirol.style.judge import JUDGE_EST_EUR, check_structure
+
+    cap = budget_eur() if budget is None else budget
+    attempts: list[tuple[Path, object]] = []
+    cost = 0.0
+    for _ in range(1 + (retries if check else 0)):
+        if check and spent_eur() + JUDGE_EST_EUR > cap:
+            raise BudgetExceeded("budget: no room left for the structure check")
+        dest = _attempt_path(job, attempts_dir) if check else job.out_mood
+        entry = generate(job, model, image_size, budget=cap, out=dest)
+        cost += entry["cost_eur"]
+        if not check:
+            log(f"  wrote {_rel(dest)}  (€{entry['cost_eur']:.3f}, unchecked)")
+            return {"published": dest, "passed": None, "cost": cost, "attempts": 1}
+        chk = check_structure(job.base_render, dest, variant=job.variant, camera=job.camera, style=job.style)
+        cost += chk.cost_eur
+        chk.save(check_path(dest))
+        attempts.append((dest, chk))
+        log(f"  attempt {_rel(dest)}  (€{entry['cost_eur']:.3f}) -> {chk.summary()}")
+        if chk.passed:
+            break
+    best, chk = max(attempts, key=lambda a: (a[1].passed, a[1].score))
+    published = None
+    if chk.passed or keep_failed:
+        job.out_mood.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(best, job.out_mood)
+        chk.save(check_path(job.out_mood))
+        published = job.out_mood
+        log(f"  published {_rel(job.out_mood)} ({'pass' if chk.passed else 'FAILED check, kept'})")
+    else:
+        log(f"  NOT published: no attempt passed; best is {_rel(best)} (existing mood unchanged)")
+    return {"published": published, "passed": chk.passed, "cost": cost, "attempts": len(attempts), "best": best}
+
+
+def check_existing(job: MoodJob, *, log=print) -> object | None:
+    """Judge the published mood of `job` (paid, ~€0.005) and write its .check.json."""
+    from tirol.style.judge import check_structure
+
+    if not job.out_mood.is_file():
+        log(f"  {job.camera}: no mood yet")
+        return None
+    chk = check_structure(job.base_render, job.out_mood, variant=job.variant, camera=job.camera, style=job.style)
+    chk.save(check_path(job.out_mood))
+    log(f"  {job.variant}/{job.camera}: {chk.summary()}")
+    return chk
 
 
 # ---------------------------------------------------------------- CLI
@@ -413,11 +555,27 @@ def main(argv: list[str]) -> int:
     ap.add_argument("variant", nargs="?", help="variant name, e.g. optie_1")
     ap.add_argument("--cam", default=",".join(HERO_CAMERAS), help="comma-separated cameras (default: hero shots)")
     ap.add_argument("--style", default="tirol_main")
-    ap.add_argument("--model", choices=sorted(MODELS), default="pro", help="pro = Nano Banana Pro (default), flash")
+    ap.add_argument(
+        "--model",
+        choices=sorted(MODELS),
+        default="pro",
+        help="pro = Nano Banana Pro (default), nb3 = Nano Banana 3, nb21 = Nano Banana 2.1, flash = Nano Banana 2",
+    )
     ap.add_argument("--size", choices=IMAGE_SIZES, default="2K", help="output image size (default 2K)")
     ap.add_argument("--max-images", type=int, default=DEFAULT_MAX_IMAGES, help="refuse runs with more paid calls")
     ap.add_argument("--yes", action="store_true", help="actually call the paid API")
     ap.add_argument("--spend", action="store_true", help="show the spend ledger and exit")
+    ap.add_argument("--no-check", action="store_true", help="skip the structure judge (publish every image)")
+    ap.add_argument(
+        "--retries", type=int, default=DEFAULT_RETRIES, help=f"extra attempts when the check fails ({DEFAULT_RETRIES})"
+    )
+    ap.add_argument("--keep-failed", action="store_true", help="publish the best attempt even if none passes")
+    ap.add_argument("--no-passes", action="store_true", help="do not send the Blender edges pass")
+    ap.add_argument(
+        "--check-only",
+        action="store_true",
+        help="only judge the published moods (paid, ~€0.005 each); writes .check.json",
+    )
     a = ap.parse_args(argv)
 
     load_dotenv()
@@ -428,22 +586,46 @@ def main(argv: list[str]) -> int:
     cams = [c.strip() for c in a.cam.split(",") if c.strip()]
     if len(cams) > a.max_images:
         raise SystemExit(f"{len(cams)} shots > --max-images {a.max_images}; raise it explicitly if intended")
-    jobs = [plan_job(a.variant, c, a.style) for c in cams]
+    jobs = [plan_job(a.variant, c, a.style, use_passes=not a.no_passes) for c in cams]
     cap, spent = budget_eur(), spent_eur()
+    from tirol.style.judge import JUDGE_EST_EUR
+
+    if a.check_only:
+        est = JUDGE_EST_EUR * len(jobs)
+        print(f"structure check of {len(jobs)} published mood(s): est. €{est:.2f}; spent €{spent:.2f} of €{cap:.2f}")
+        if spent + est > cap:
+            raise SystemExit("refusing: estimate would exceed the budget cap (GEMINI_BUDGET_EUR)")
+        if not a.yes:
+            print("dry run — add --yes to check (paid)")
+            return 0
+        checks = [check_existing(j) for j in jobs]
+        return 0 if all(c is None or c.passed for c in checks) else 1
+
+    check = not a.no_check
+    tries = 1 + (max(0, a.retries) if check else 0)
     total = 0.0
     for j in jobs:
         est = estimate_cost(a.model, a.size, j.n_images, len(full_instruction(j)))
-        total += est
+        total += tries * (est + (JUDGE_EST_EUR if check else 0.0))
         print(
             f"{j.variant}/{j.camera}: base {j.base_render.relative_to(ROOT)}, prompt from {j.prompt_source}, "
+            f"edges pass {'yes' if j.edges else 'NO (' + j.passes_note + ')'}, "
             f"{len(j.references)} ref board(s), {len(j.samples)} material sample(s), {len(j.products)} product photo(s), "
-            f"{len(j.exterior)} site photo(s) -> est. €{est:.3f}"
+            f"{len(j.exterior)} site photo(s) -> est. €{est:.3f} per attempt"
         )
         for desc, path in j.products:
             print(f"    product: {desc} <- {path.relative_to(ROOT)}")
+    missing = [j.camera for j in jobs if j.edges is None and not a.no_passes]
+    if missing:
+        print(
+            f"note: no current edges pass for {','.join(missing)} — render them (free, local Blender): "
+            f"uv run python scripts/blender/run.py --variant {a.variant} --style {a.style} --only {','.join(missing)} "
+            "--passes --angles 0"
+        )
     print(
-        f"model {MODELS[a.model].model_id} @ {a.size}: est. €{total:.2f} for {len(jobs)} image(s); "
-        f"spent €{spent:.2f} of €{cap:.2f}"
+        f"model {MODELS[a.model].model_id} @ {a.size}: est. up to €{total:.2f} for {len(jobs)} image(s)"
+        + (f" (incl. structure check, up to {tries} attempt(s) each)" if check else " (unchecked)")
+        + f"; spent €{spent:.2f} of €{cap:.2f}"
     )
     if spent + total > cap:
         raise SystemExit("refusing: estimate would exceed the budget cap (GEMINI_BUDGET_EUR)")
@@ -453,8 +635,11 @@ def main(argv: list[str]) -> int:
     rc = 0
     for j in jobs:
         try:
-            e = generate(j, a.model, a.size, budget=cap)
-            print(f"  wrote {j.out_mood.relative_to(ROOT)}  (€{e['cost_eur']:.3f})")
+            r = run_job(
+                j, a.model, a.size, budget=cap, check=check, retries=max(0, a.retries), keep_failed=a.keep_failed
+            )
+            if r["passed"] is False:
+                rc = max(rc, 3)
         except BudgetExceeded as exc:
             print(f"  STOP {j.camera}: {exc}")
             return 2

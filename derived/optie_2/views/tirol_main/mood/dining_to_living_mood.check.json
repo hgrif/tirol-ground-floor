@@ -1,0 +1,13 @@
+{
+ "verdict": "pass",
+ "score": 8,
+ "camera": "same",
+ "walls_openings": "same",
+ "windows_glazing": "same",
+ "kitchen": "same",
+ "differences": [
+  "Right wall is detailed with full-height integrated cabinetry panels rather than a plain wall surface"
+ ],
+ "model": "gemini-3.8-flash",
+ "cost_eur": 0.004
+}

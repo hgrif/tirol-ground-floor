@@ -11,7 +11,8 @@
   "picked": "2026-12-06",
   "retrieved": "2026-12-06",
   "library_keys": [
-    "sofa_fat_joe"
+    "sofa_fat_joe",
+    "sofa_fat_joe_u"
   ],
   "dimensions_mm": {
     "listed": {
@@ -46,5 +47,5 @@
       "note": "styled room shot, chaise on the left"
     }
   ],
-  "notes": "Corner sofa, chaise left ('links'), deep-tufted cushions."
+  "notes": "Corner sofa, chaise left ('links'), deep-tufted cushions. Also linked to the U configuration (library sofa_fat_joe_u, owner 2026-12-10: same range, a chaise at both ends) so mood renders get its velvet/colour reference; the U shape itself comes from the render."
 }

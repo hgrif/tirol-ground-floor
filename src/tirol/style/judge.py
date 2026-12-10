@@ -1,0 +1,144 @@
+"""Structure judge for Layer-2 mood renders: does the AI photo keep the architecture of its Blender base render?
+
+A cheap Gemini text model compares image 1 (the styled Blender render = ground truth) with image 2 (the mood)
+on camera, walls/openings, windows/glazing and the kitchen; furniture style, materials and decor are ignored.
+Verdict "pass" / "fail" plus a list of concrete differences (docs/style_workflow.md §5.3).
+
+Calibrated 2026-12-10 on 20 tirol_main moods labelled by eye: all 7 drifted images failed, no false pass;
+it is stricter than a quick human look (it also caught a door turned into wall). Every call is a paid call and
+goes into the shared spend ledger (`tirol mood --spend`).
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import io
+import json
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+JUDGE_MODEL = "gemini-3.8-flash"
+# conservative price (EUR = USD, rounded up); measured 2026-12-10: ~2.5k input + ~0.5k output tokens per check
+JUDGE_IN_PER_MTOK = 1.0
+JUDGE_OUT_PER_MTOK = 5.0
+JUDGE_EST_EUR = 0.01
+JUDGE_SIDE = 1024  # both images are downscaled to this longest side
+
+PROMPT = """You check AI-restyled interior photos against the 3D render they were made from.
+Image 1 is the 3D render: its architecture is the ground truth. Image 2 is a photorealistic restyle of it.
+Judge ONLY the architecture and fixed kitchen joinery, as seen from the same camera:
+- camera: same viewpoint, direction and framing (small crop/zoom differences are fine)
+- walls, wall ends, piers/columns, beams and openings between rooms: same places and sizes
+- windows, glazed doors and glazed screens: same number, places and sizes; none added or removed
+- kitchen: island/peninsula and kitchen units in the same place, orientation and length
+- doors: same places (door style may differ)
+IGNORE: furniture style, colours, materials, textures, lighting, plants, art, lamps, rugs, small decor,
+and the exact model of loose furniture. Loose furniture moved a little is fine; furniture invented where
+image 1 has empty floor or a different room layout counts as a layout change.
+Answer as JSON: {"camera": "same|shifted|different", "walls_openings": "same|minor|different",
+"windows_glazing": "same|minor|different", "kitchen": "same|minor|different|not_visible",
+"differences": ["short concrete list of structural differences"], "score": 0-10 (10 = architecture identical),
+"verdict": "pass|fail"}. Fail when any category is "different" or the camera is "different"."""
+
+
+@dataclass
+class StructureCheck:
+    verdict: str  # "pass" | "fail"
+    score: int
+    camera: str = ""
+    walls_openings: str = ""
+    windows_glazing: str = ""
+    kitchen: str = ""
+    differences: list[str] = field(default_factory=list)
+    model: str = JUDGE_MODEL
+    cost_eur: float = 0.0
+
+    @property
+    def passed(self) -> bool:
+        return self.verdict == "pass"
+
+    def summary(self) -> str:
+        diffs = "; ".join(self.differences)
+        return f"{self.verdict.upper()} {self.score}/10" + (f" — {diffs}" if diffs and not self.passed else "")
+
+    def save(self, path: Path) -> None:
+        path.write_text(json.dumps(asdict(self), indent=1) + "\n")
+
+
+def parse_check(text: str) -> StructureCheck:
+    """The judge's JSON answer -> StructureCheck; a hard "different" always fails, whatever verdict it gave."""
+    d = json.loads(text)
+    if isinstance(d, list):
+        d = d[0]
+    chk = StructureCheck(
+        verdict=str(d.get("verdict", "fail")).lower(),
+        score=int(d.get("score", 0)),
+        camera=str(d.get("camera", "")),
+        walls_openings=str(d.get("walls_openings", "")),
+        windows_glazing=str(d.get("windows_glazing", "")),
+        kitchen=str(d.get("kitchen", "")),
+        differences=[str(x) for x in d.get("differences", [])],
+    )
+    hard = chk.camera == "different" or "different" in (chk.walls_openings, chk.windows_glazing, chk.kitchen)
+    if hard or chk.verdict not in ("pass", "fail"):
+        chk.verdict = "fail"
+    return chk
+
+
+def _jpeg(path: Path) -> bytes:
+    with Image.open(path) as im:
+        im = ImageOps.exif_transpose(im).convert("RGB")
+        im.thumbnail((JUDGE_SIDE, JUDGE_SIDE), Image.Resampling.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, format="JPEG", quality=88)
+        return buf.getvalue()
+
+
+def check_structure(base: Path, mood: Path, *, variant: str = "", camera: str = "", style: str = "") -> StructureCheck:
+    """One paid judge call (~€0.005); recorded in the spend ledger. Budget is checked by the caller."""
+    from google import genai
+    from google.genai import types
+
+    from tirol.style.gemini import append_ledger, load_dotenv
+
+    load_dotenv()
+    client = genai.Client()
+    entry = {
+        "time": dt.datetime.now().isoformat(timespec="seconds"),
+        "model": JUDGE_MODEL,
+        "image_size": "",
+        "variant": variant,
+        "style": style,
+        "camera": f"{camera} [check]",
+        "estimate_eur": JUDGE_EST_EUR,
+    }
+    try:
+        resp = client.models.generate_content(
+            model=JUDGE_MODEL,
+            contents=[
+                PROMPT,
+                types.Part.from_bytes(data=_jpeg(base), mime_type="image/jpeg"),
+                types.Part.from_bytes(data=_jpeg(mood), mime_type="image/jpeg"),
+            ],
+            config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0),
+        )
+    except Exception as exc:
+        entry.update(ok=False, error=str(exc)[:300], cost_eur=JUDGE_EST_EUR)
+        append_ledger(entry)
+        raise
+    um = resp.usage_metadata
+    p_tok = (um.prompt_token_count or 0) if um else 0
+    o_tok = ((um.candidates_token_count or 0) + (getattr(um, "thoughts_token_count", 0) or 0)) if um else 0
+    cost = round(p_tok * JUDGE_IN_PER_MTOK / 1e6 + o_tok * JUDGE_OUT_PER_MTOK / 1e6, 4) if um else JUDGE_EST_EUR
+    try:
+        chk = parse_check(resp.text or "")
+    except (ValueError, TypeError) as exc:
+        entry.update(ok=False, error=f"unparseable judge answer: {exc}"[:300], cost_eur=cost)
+        append_ledger(entry)
+        raise RuntimeError(f"structure judge gave no usable answer ({exc})") from exc
+    chk.cost_eur = cost
+    entry.update(prompt_tokens=p_tok, output_tokens=o_tok, cost_eur=cost, ok=True, verdict=chk.verdict)
+    append_ledger(entry)
+    return chk

@@ -13,7 +13,8 @@
           top_ortho.png, birdseye.png, overview.png, eye/<camera>.png, angles/<view>.png, mood/<camera>*.png
         views/pascal/           pictures from the local Pascal editor at the same cameras (`tirol pascal --shots`):
           birdseye.png, eye_level.png, eye/<camera>.png, shots.json
-        _work/                  intermediates (gitignored): passes/<style>/<camera>/{clay,depth,edges}.png, prompt.txt
+        _work/                  intermediates (gitignored): passes/<style>/<camera>/{clay,depth,edges}.png, prompt.txt;
+                                mood_attempts/<style>/<camera>_<n>.png (+ .check.json): every paid mood attempt
       _compare/                 sheets comparing all options: <style>.png, <style>_mood.png; slot_<slot>_on_<variant>.png
       _mix/<_mix_name>/         throwaway mix-and-match variants (`tirol mix`): recipe.json, report.md, plan/ (gitignored)
 
@@ -160,6 +161,9 @@ class PlanOutputs:
 
     def passes_dir(self, style: str | None = None) -> Path:
         return self.work_dir / "passes" / (style or NEUTRAL_STYLE)
+
+    def mood_attempts_dir(self, style: str | None = None) -> Path:
+        return self.work_dir / "mood_attempts" / (style or NEUTRAL_STYLE)
 
 
 def outputs(name: str | None = None, derived: Path = DERIVED) -> PlanOutputs:
