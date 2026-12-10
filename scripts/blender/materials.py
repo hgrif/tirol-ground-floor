@@ -84,6 +84,10 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
         _image_tile(nt, bsdf, spec, rough, bump_s)
         return m
 
+    if pattern == "tile_grid":
+        _tile_grid(nt, bsdf, spec, c1)
+        return m
+
     coord = nt.nodes.new("ShaderNodeTexCoord")
     mapping = nt.nodes.new("ShaderNodeMapping")
     nt.links.new(coord.outputs["Object"], mapping.inputs["Vector"])
@@ -304,6 +308,49 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
         return architectural_glass(name)
 
     return m
+
+
+def _tile_grid(nt, bsdf, spec: dict, c1) -> None:
+    """Square wall tiles at real size (`tile_size_mm`, default 50) with `grout_mm` joints in `grout_color`, mapped by
+    world position as (x + y, z): right on any axis-aligned vertical face (walls run along x or y here), so a scaled
+    slab still shows true-size tiles. Grout is recessed (bump) and rougher than the glazed tile."""
+    tile = float(spec.get("tile_size_mm", 50)) / 1000.0
+    grout = float(spec.get("grout_mm", 2.5)) / 1000.0
+    gcol = hex_to_linear(spec.get("grout_color", "#4A4038"))
+    pos = nt.nodes.new("ShaderNodeNewGeometry").outputs["Position"]
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(pos, sep.inputs["Vector"])
+    add = nt.nodes.new("ShaderNodeMath")
+    add.operation = "ADD"
+    nt.links.new(sep.outputs["X"], add.inputs[0])
+    nt.links.new(sep.outputs["Y"], add.inputs[1])
+    comb = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(add.outputs["Value"], comb.inputs["X"])
+    nt.links.new(sep.outputs["Z"], comb.inputs["Y"])
+    brick = nt.nodes.new("ShaderNodeTexBrick")
+    brick.offset = 0.0
+    brick.squash = 1.0
+    brick.inputs["Scale"].default_value = 1.0
+    brick.inputs["Brick Width"].default_value = tile
+    brick.inputs["Row Height"].default_value = tile
+    brick.inputs["Mortar Size"].default_value = grout / 2
+    brick.inputs["Mortar Smooth"].default_value = 0.1
+    brick.inputs["Bias"].default_value = 0.0
+    brick.inputs["Color1"].default_value = (*c1, 1.0)
+    brick.inputs["Color2"].default_value = (*tuple(c * 0.97 for c in c1), 1.0)  # faint tile-to-tile variation
+    brick.inputs["Mortar"].default_value = (*gcol, 1.0)
+    nt.links.new(comb.outputs["Vector"], brick.inputs["Vector"])
+    nt.links.new(brick.outputs["Color"], bsdf.inputs["Base Color"])
+    mr = nt.nodes.new("ShaderNodeMapRange")  # Fac = 1 in the grout
+    mr.inputs["To Min"].default_value = float(spec.get("roughness", 0.25))
+    mr.inputs["To Max"].default_value = 0.85
+    nt.links.new(brick.outputs["Fac"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
+    inv = nt.nodes.new("ShaderNodeMath")
+    inv.operation = "SUBTRACT"
+    inv.inputs[0].default_value = 1.0
+    nt.links.new(brick.outputs["Fac"], inv.inputs[1])
+    _add_bump(nt, bsdf, inv.outputs["Value"], 0.35, 0.0015)
 
 
 def _image_tile(nt, bsdf, spec: dict, rough: float, bump_s: float) -> None:

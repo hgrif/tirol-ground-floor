@@ -1352,6 +1352,11 @@ def build_item(it: dict, coll) -> None:
         else:
             f.box(0, d / 2 - 0.09, 0.0, w, 0.18, h, white)  # cistern
             f.box(0, -0.09, 0.0, w * 0.6, d - 0.18, 0.40, white)
+    elif t == "wall_tiles":
+        f.box(0, 0, 0.0, w, d, h, item_mat("_tiles", (0.86, 0.83, 0.78), roughness=0.3))
+    elif t == "wc_wall_cabinet":
+        f.box(0, 0, 0.0, w, d, h, body if it.get("color") else item_mat("storage"))
+        f.box(0, -d / 2 - 0.001, 0.0, 0.004, 0.002, h, dark)  # door seam
     elif t in ("washbasin", "washbasin_double", "hand_basin"):
         f.box(0, 0, 0.0, 0.05 if t == "hand_basin" else w * 0.9, 0.05, 0.70, item_mat("_frame", (0.80, 0.80, 0.80)))
         f.box(0, 0, 0.70, w, d, h - 0.70, white)  # basin

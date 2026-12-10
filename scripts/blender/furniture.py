@@ -1207,6 +1207,32 @@ def _build_person_procedural(it: dict, coll: bpy.types.Collection) -> None:
     f.sphere(0, -0.03 * d, H - head_h, min(0.40 * w, 0.70 * head_h), min(0.80 * d, 0.85 * head_h), head_h, skin)
 
 
+def _wc_material(key: str, spec: dict) -> bpy.types.Material:
+    """A fixed WC fit-out material (reference photo 2026-12-10), built once per scene."""
+    from materials import build_pbr_material
+
+    return bpy.data.materials.get(key) or build_pbr_material(key, spec)
+
+
+def _wc_round_mirror(f: StyledItemFrame, ly: float, z0: float, dia: float, frame_mat) -> None:
+    """Round wall mirror (disc in the local x-z plane, front at local -y) with a thin dark frame, bottom at z0."""
+
+    def disc(r_scale: float, thick: float, dy: float, mat) -> None:
+        f.n += 1
+        name = f"{f.it['id']}_{f.n:02d}"
+        me = bpy.data.meshes.new(name)
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=48, radius1=0.5, radius2=0.5, depth=1.0)
+        bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, "X"))
+        bm.to_mesh(me)
+        bm.free()
+        dd = dia * r_scale
+        f._place(name, me, 0.0, ly + dy, z0 + (dia - dd) / 2, dd, thick, dd, mat)
+
+    disc(1.0, 0.016, 0.0, frame_mat)
+    disc(0.94, 0.004, -0.008, _wc_material("wc_mirror", {"color": "#DADFE0", "roughness": 0.03, "metallic": 1.0}))
+
+
 def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.types.Material], style: dict) -> None:
     """Build an enriched procedural (or GLB-backed) furniture item in Blender styled mode."""
     global _ACTIVE_STYLE
@@ -1680,6 +1706,43 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
     elif t in ("toilet_wall_hung", "toilet_floor"):
         f.box(0, d / 2 - 0.08, 0.0, w, 0.16, 1.10, mats["walls"])
         f.cyl(0, -0.06, 0.22, w * 0.85, d * 0.72, 0.20, mats["ceramic_white"], segments=24)
+
+    elif t == "wall_tiles":  # tile layer on a wall face (style_tag picks the tile; default 50 mm grid, dark grout)
+        f.box(0, 0, 0.0, w, d, h, _wc_material("wc_tiles_grid_50", {
+            "color": it.get("color") or "#EFE8DC", "pattern": "tile_grid", "tile_size_mm": 50, "grout_mm": 2.5,
+            "grout_color": "#4A4038", "roughness": 0.22}))  # fmt: skip
+
+    elif t == "wc_wall_cabinet":  # flush handleless doors on the koof, push-to-open; seams = shadow gaps
+        front = accent_mat or mats["storage_fronts"]
+        gap = _wc_material("wc_shadow_gap", {"color": "#2A2622", "roughness": 0.8})
+        f.box(0, 0.002, 0.0, w, d - 0.004, h, front)
+        f.box(0, -d / 2 - 0.0005, 0.0, w, 0.002, 0.003, gap)  # joint with the clad koof below
+        f.box(0, -d / 2 - 0.0005, 0.0, 0.003, 0.002, h, gap)  # between the two doors
+        if w > 1.2:  # three doors on a wide wall
+            for sx in (-w / 6, w / 6):
+                f.box(sx, -d / 2 - 0.0005, 0.0, 0.003, 0.002, h, gap)
+
+    elif t == "hand_basin" and it.get("style_tag") == "walnut_vanity":
+        # Reference photo 2026-12-10: small walnut cabinet under a white ceramic basin top, matte-black tap,
+        # round matte-black-framed mirror above. Wall = local +y.
+        walnut = _wc_material("wc_walnut", {"color": "#7A4E2D", "secondary_color": "#4E3019",
+                                             "pattern": "oak_plank", "roughness": 0.5, "scale": 1.6})  # fmt: skip
+        black = _wc_material("wc_matte_black", {"color": "#1B1A19", "roughness": 0.45, "metallic": 0.3})
+        f.box(0, 0.0, 0.42, w - 0.01, d - 0.01, 0.38, walnut, bevel=0.004)  # floating cabinet, floor free
+        f.box(0, -0.004, 0.80, w, d + 0.008, 0.06, mats["ceramic_white"], bevel=0.01)  # basin top
+        f.box(
+            0,
+            -0.01,
+            0.835,
+            w - 0.10,
+            d - 0.09,
+            0.026,
+            _wc_material("wc_basin_bowl", {"color": "#E4E2DD", "roughness": 0.2}),
+        )
+        ty = d / 2 - 0.04
+        f.cyl(w * 0.28, ty, 0.86, 0.026, 0.026, 0.17, black, segments=16)  # tap at the side, as in the photo
+        f.box(w * 0.28 - 0.035, ty, 1.005, 0.07, 0.020, 0.020, black)
+        _wc_round_mirror(f, d / 2 - 0.008, 1.10, 0.42, black)  # round mirror on the wall above
 
     elif t in ("washbasin", "washbasin_double", "hand_basin"):
         f.box(0, 0, 0.55, w, d, 0.28, mats["dining_wood"], bevel=0.008)

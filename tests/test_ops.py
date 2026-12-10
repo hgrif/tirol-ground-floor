@@ -1,10 +1,11 @@
 """`tirol op` and `tirol fit`, all in memory (prepare / evaluate): the model files are never written here."""
 
+import json
 import math
 
 import pytest
 
-from tirol.design.apply import apply_variant, load_variant
+from tirol.design.apply import apply_variant, load_variant, variant_path
 from tirol.design.fit import evaluate, readings_for
 from tirol.design.ops import OpError, prepare
 from tirol.design.parts import TWEAKS
@@ -32,8 +33,13 @@ def test_move_item_sets_mounting_height():
     assert _item(ws, "living/sofa_play_zone", "L_tv")["z0"] == 1200
 
 
-def test_base_item_goes_to_tweaks():
-    ws, _ = prepare(["move-item", "optie_2", "I_wc_fontein", "--dx", "50"])
+def test_base_item_goes_to_tweaks(tmp_path):
+    # optie_2 with the plain koof WC, which keeps the base-plan fontein I_wc_fontein (koof_cabinets_tiles replaces it)
+    recipe = json.loads(variant_path("optie_2").read_text())
+    recipe["parts"]["wc"] = "wall_hung_koof"
+    path = tmp_path / "optie_2.json"
+    path.write_text(json.dumps(recipe))
+    ws, _ = prepare(["move-item", str(path), "I_wc_fontein", "--dx", "50"])
     assert ws.dirty == {TWEAKS}
     tw = ws.recipe["tweaks"]
     assert tw["items_remove"] == ["I_wc_fontein"] and tw["items"][0]["x"] == 3600
