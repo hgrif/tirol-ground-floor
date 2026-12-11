@@ -75,16 +75,16 @@
   {
    "id": "DE_curtain_rear_l",
    "type": "curtain",
-   "x": 885,
+   "x": 785,
    "y": 10777,
    "rotation": 0,
-   "w": 450,
+   "w": 250,
    "d": 120,
    "h": 2320,
    "z0": 10,
    "color": "#E6DCCB",
    "label": "Linen curtain, oatmeal (garden glazing, left)",
-   "note": "Decor 2026-12-11: floor-length, stacked open on X_rear_dining (face y 10847) left of O_dining_window_l. Boards: tirol-keuken/28, 39."
+   "note": "Decor 2026-12-11: floor-length, stacked open on X_rear_dining (face y 10847) left of O_dining_window_l. Boards: tirol-keuken/28, 39. Narrowed 450 -> 250 (x 660..910, wall side kept) 2026-12-11: at 450 it filled a third of the kitchen_to_dining view."
   },
   {
    "id": "DE_curtain_rear_r",
