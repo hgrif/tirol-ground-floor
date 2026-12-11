@@ -339,8 +339,7 @@
    "type": "pendant",
    "group": "G_din_table",
    "circuit": "C4",
-   "x": -2260,
-   "y": 12900,
+   "item": "V_pendant_dining",
    "z": 1450,
    "lumens": 1200,
    "note": "Ceiling point over the centre of the D140 round table (V_pendant_dining); underside 700 above the table."

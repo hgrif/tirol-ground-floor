@@ -2,7 +2,7 @@
 
 Lighting & electrical plan, option IV: first draft (draft)
 
-Checks: 0 errors · 0 warnings · 4 info
+Checks: 0 errors · 0 warnings · 5 info
 
 ## Notes
 
@@ -76,5 +76,6 @@ Checks: 0 errors · 0 warnings · 4 info
 
 1. **info** [lighting_ceiling] LF_kast: ceiling construction of the old shed unknown (measure / open up).
 2. **info** [lighting_ceiling] 6 fittings on the concrete slab (LF_front_track, LF_front_ceiling, LF_back_track, LF_hall, LF_wc, LF_mk): feed each from an existing ceiling point or a surface cable duct, no new chases in the slab.
-3. **info** [lighting_task_light] K_run: 2676 lm of task light within 400 mm of the worktop (1020 needed for 3.4 m)
-4. **info** [lighting_task_light] K_island: 1350 lm of task light within 400 mm of the worktop (456 needed for 1.5 m)
+3. **info** [lighting_pendants] LF_din_pendant: planned underside 1450, but item V_pendant_dining is modelled at 1820 (library default): the renders show it at that height.
+4. **info** [lighting_task_light] K_run: 2676 lm of task light within 400 mm of the worktop (1020 needed for 3.4 m)
+5. **info** [lighting_task_light] K_island: 1350 lm of task light within 400 mm of the worktop (456 needed for 1.5 m)
