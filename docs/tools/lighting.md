@@ -69,6 +69,7 @@ item, duplicate ids).
 - Fittings are not in Blender: the evening render with real fittings as lights is the next step (asks first, like
   every render). Exception: the owner's pebble wall lights (`wall_light` items, `model/products/wall_light_pebble_opal.json`)
   are furniture items, three on the pier in the 1985 rear wall in optie_1–3 (2026-12-11), with a practical light each.
-- Only optie_3 has a plan (first draft, 2026-12-08, not agreed). Copy it as the start for optie_1/2.
+- optie_1–5 each have a first-draft plan (optie_3 2026-12-08, the others 2026-12-11), none agreed. Kitchen ceiling
+  lights use the owner's coloured rail family (`model/products/track_lights_colour_rails.json`); other rooms ordinary fittings.
 - No cable routes and no fuse-box sizing: that's the installer's job. The plan gives them points, groups and
   circuits.
