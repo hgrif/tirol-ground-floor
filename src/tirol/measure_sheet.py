@@ -523,8 +523,13 @@ def _note_lines(rec: Recorded | None):
     return textwrap.wrap(rec.note, WRAP_NOTE)
 
 
-def _row_h(rd, rec: Recorded | None = None):
-    h_what = 0.0105 * len(_wat_lines(rd)) + 0.0088 * len(_tip_lines(rd)) + 0.005
+def _hint_lines(hint: str):
+    return textwrap.wrap(hint, WRAP_TIP) if hint else []
+
+
+def _row_h(rd, rec: Recorded | None = None, hint: str = ""):
+    n_tip = len(_tip_lines(rd)) + len(_hint_lines(hint))
+    h_what = 0.0105 * len(_wat_lines(rd)) + 0.0088 * n_tip + 0.005
     h_what = max(h_what, 0.023)
     n_note = len(_note_lines(rec))
     h_note = (0.0078 * n_note + 0.0085) if n_note else 0.0
@@ -542,8 +547,9 @@ def _field(fig, name: str, x, y, w, h, multiline: bool = False) -> None:
     fig.tirol_fields.append((name, x, y - h + 0.002, w, h - 0.004, multiline))
 
 
-def add_form_fields(pdf_path: Path, page_fields: list[list[tuple]]) -> int:
-    """Turn the remembered boxes into AcroForm text fields (pymupdf), one list of fields per PDF page."""
+def add_form_fields(pdf_path: Path, page_fields: list[list[tuple]], values: dict[str, str] | None = None) -> int:
+    """Turn the remembered boxes into AcroForm text fields (pymupdf), one list of fields per PDF page.
+    ``values``: field name -> prefilled text (editable)."""
     import pymupdf as fitz
 
     doc = fitz.open(pdf_path)
@@ -561,6 +567,8 @@ def add_form_fields(pdf_path: Path, page_fields: list[list[tuple]]) -> int:
             wd.border_width = 0
             if multiline:
                 wd.field_flags |= fitz.PDF_TX_FIELD_IS_MULTILINE
+            if values and name in values:
+                wd.field_value = values[name]
             page.add_widget(wd)
             n += 1
     tmp = pdf_path.with_suffix(".tmp.pdf")
@@ -570,7 +578,16 @@ def add_form_fields(pdf_path: Path, page_fields: list[list[tuple]]) -> int:
     return n
 
 
-def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = None, blank: bool = False):
+def _table(
+    fig,
+    rows,
+    top,
+    exp,
+    conf,
+    recorded: dict[str, Recorded] | None = None,
+    blank: bool = False,
+    hints: dict[str, str] | None = None,
+):
     """Rows of: ID | P | wat (+ tip) | model | gemeten box | notitie box. ``blank`` leaves the model column empty."""
     rec_map = recorded or {}
     x_id, x_p, x_what, x_mod, x_box, x_note = 0.05, 0.098, 0.12, 0.615, 0.695, 0.795
@@ -586,7 +603,8 @@ def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = Non
     for rd, spec in rows:
         rec = rec_map.get(rd.id)
         state = _state(rd.id, rec_map)
-        h = _row_h(rd, rec)
+        hint = (hints or {}).get(rd.id, "")
+        h = _row_h(rd, rec, hint)
         id_col = {"done": COL_DONE, "skip": COL_SKIP}.get(state, COL[spec.priority])
         fig.text(x_id, y - 0.009, rd.id, fontsize=7, weight="bold", color=id_col)
         fig.text(x_p, y - 0.009, spec.priority, fontsize=7, color=COL[spec.priority])
@@ -594,7 +612,8 @@ def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = Non
         txt_col = {"done": "#4b5563", "skip": COL_SKIP}.get(state, "#111827")
         for k, ln in enumerate(wat):
             fig.text(x_what, y - 0.009 - 0.0105 * k, ln, fontsize=6.3, color=txt_col)
-        for k, ln in enumerate(_tip_lines(rd)):
+        tips = _tip_lines(rd)
+        for k, ln in enumerate(tips):
             fig.text(
                 x_what,
                 y - 0.009 - 0.0105 * len(wat) - 0.0088 * k + 0.001,
@@ -602,6 +621,15 @@ def _table(fig, rows, top, exp, conf, recorded: dict[str, Recorded] | None = Non
                 fontsize=5.1,
                 style="italic",
                 color="#6b7280",
+            )
+        for k, ln in enumerate(_hint_lines(hint)):  # why this reading is measured again (orange)
+            fig.text(
+                x_what,
+                y - 0.009 - 0.0105 * len(wat) - 0.0088 * (len(tips) + k) + 0.001,
+                ln,
+                fontsize=5.1,
+                weight="bold",
+                color=COL_NOTE_DARK,
             )
         if not blank:
             fig.text(x_mod, y - 0.009, _fmt(exp[rd.id], rd.unit), fontsize=7)
@@ -711,12 +739,13 @@ def _greedy(blocks, heights, cap):
     return chunks + [cur]
 
 
-def _paginate(items, recorded: dict[str, Recorded] | None = None):
+def _paginate(items, recorded: dict[str, Recorded] | None = None, hints: dict[str, str] | None = None):
     """Split a zone's rows over pages: keep measuring groups together, and balance the pages so the last one is not
     a near-empty orphan."""
     rec_map = recorded or {}
     blocks = _blocks(items)
-    heights = [sum(_row_h(rd, rec_map.get(rd.id)) for rd, _ in blk) for blk in blocks]
+    hints = hints or {}
+    heights = [sum(_row_h(rd, rec_map.get(rd.id), hints.get(rd.id, "")) for rd, _ in blk) for blk in blocks]
     cap = TOP_FIRST - 0.012 - BOTTOM
     chunks = _greedy(blocks, heights, cap)
     n = len(chunks)
@@ -873,18 +902,29 @@ LEGEND = [
 ]
 
 
-def build_pages(raw: dict, recorded: dict[str, Recorded] | None = None, blank: bool = False):
-    """``blank``: no recorded readings/notes and no model values — a clean set to measure everything again."""
+def build_pages(
+    raw: dict,
+    recorded: dict[str, Recorded] | None = None,
+    blank: bool = False,
+    only: set[str] | None = None,
+    hints: dict[str, str] | None = None,
+):
+    """``blank``: no recorded readings/notes and no model values — a clean set to measure everything again.
+    ``only``: just these reading ids (zones without any are skipped); ``hints``: per id a short Dutch line printed
+    in orange under the instruction (e.g. why it is measured again)."""
     rec_map = {} if blank else (recorded if recorded is not None else read_recorded())
     exp = expected_all(raw)
     conf = _conf_map(raw)
     by_zone = defaultdict(list)
     for rd, spec in readings_in_order():
-        by_zone[rd.zone].append((rd, spec))
+        if only is None or rd.id in only:
+            by_zone[rd.zone].append((rd, spec))
     pages = [("overview", _overview(raw, by_zone, rec_map))]
 
     for z in ZONES:
-        chunks = _paginate(by_zone[z], rec_map)
+        if not by_zone[z]:
+            continue
+        chunks = _paginate(by_zone[z], rec_map, hints)
         for k, chunk in enumerate(chunks):
             fig = plt.figure(figsize=A4)
             n_open = sum(1 for rd, _ in chunk if _state(rd.id, rec_map) == "open")
@@ -933,11 +973,31 @@ def build_pages(raw: dict, recorded: dict[str, Recorded] | None = None, blank: b
                         c.x, c.y, ROOM_NL.get(r["id"], ""), fontsize=7, color="#a8a29e", style="italic", zorder=1
                     )
             draw_orientation(ax, view)
-            _table(fig, chunk, TOP_FIRST, exp, conf, rec_map, blank=blank)
+            _table(fig, chunk, TOP_FIRST, exp, conf, rec_map, blank=blank, hints=hints)
             for j, ln in enumerate(LEGEND):
                 fig.text(0.05, 0.026 - 0.011 * j, ln, fontsize=5.8, color="#6b7280")
             pages.append((page_name, fig))
     return pages
+
+
+def write_blank_pdf(
+    raw: dict,
+    path: Path,
+    only: set[str] | None = None,
+    hints: dict[str, str] | None = None,
+    notes: dict[str, str] | None = None,
+) -> Path:
+    """Blank fillable sheets (form fields over every empty box), optionally only for some readings.
+    ``notes``: reading id -> text prefilled in its (still editable) notitie field, e.g. the earlier readings."""
+    page_fields = []
+    with PdfPages(path) as pdf:
+        for _, fig in build_pages(raw, blank=True, only=only, hints=hints):
+            pdf.savefig(fig)
+            page_fields.append(getattr(fig, "tirol_fields", []))
+            plt.close(fig)
+    values = {f"{rid}_notitie": text for rid, text in (notes or {}).items()}
+    add_form_fields(path, page_fields, values)
+    return path
 
 
 def build_sheets(
@@ -959,12 +1019,5 @@ def build_sheets(
             fig.savefig(png, dpi=110)
             written.append(png)
             plt.close(fig)
-    blank_pdf = out_dir / "measurement_sheets_blank.pdf"
-    page_fields = []
-    with PdfPages(blank_pdf) as pdf:
-        for _, fig in build_pages(raw, blank=True):
-            pdf.savefig(fig)
-            page_fields.append(getattr(fig, "tirol_fields", []))
-            plt.close(fig)
-    add_form_fields(blank_pdf, page_fields)
+    blank_pdf = write_blank_pdf(raw, out_dir / "measurement_sheets_blank.pdf")
     return [out_dir / "measurement_sheets.pdf", blank_pdf, *written]

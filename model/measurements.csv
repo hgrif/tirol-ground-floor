@@ -1,118 +1,118 @@
 id,description,value_mm,measured_on,note
-M01,[Z1/A] Outside: from the house's front-left corner (front facade brick face) along the end facade to the storage front wall's outer face (model ≈ 2440),2415,2026-12-03,
-M02,"[Z1/A] Outside: storage front width, from the house end facade face to the outer corner of the slanted wall (model ≈ 1876)",,,NOT MEASURED outside (hard to reach). Inside: storage wall-to-wall 1600 just behind the door frame (different quantity).
+M01,[Z1/A] Outside: from the house's front-left corner (front facade brick face) along the end facade to the storage front wall's outer face (model ≈ 2440),2420,2026-12-10,[laser]
+M02,"[Z1/A] Outside: storage front width, from the house end facade face to the outer corner of the slanted wall (model ≈ 1876)",,,"NOT MEASURED outside (hard to reach). Inside: storage wall-to-wall 1600 just behind the door frame (different quantity). [2026-12-10 laser 1672 (ongeveer halverwege muur met buren): not used — note says 'about halfway the neighbours' wall', not the outer corner]"
 M03,[Z1/B] Front facade thickness at the front-door reveal (inner plaster face to outer brick face) (model ≈ 250),,,"NOT APPLIED: approx. 'around 300', double brick with cavity; owner unsure what to measure. Model 250 (1985 drawing). Re-measure."
-M04,[Z2/B] Hall: party-wall face to the nearest jamb (reveal) of the front-door opening (model ≈ 300),190,2026-12-03,
-M05,"[Z2/B] Front-door opening width between the reveals (wall opening, not the frame's clear width) (model ≈ 900)",1050,2026-12-03,Owner unsure; wall opening between walls (with M04).
-M06,[Z2/B] Front-door opening height (model ≈ 2300),2380,2026-12-03,Opening incl. transom (bovenlicht); door leaf/frame height 2050.
-M07,[Z2/A] Hall width at the back of the hall (~0.2 m before the stair wall): partition face to party-wall face (model ≈ 2140),2100,2026-12-03,
-M08,"[Z2/A] Hall depth: front wall inner face to the hall face of the cross wall (stair side), along the party wall (model ≈ 2630)",2755,2026-12-03,125 mm deeper than model; re-check.
+M04,[Z2/B] Hall: party-wall face to the nearest jamb (reveal) of the front-door opening (model ≈ 300),196,2026-12-10,[laser]
+M05,"[Z2/B] Front-door opening width between the reveals (wall opening, not the frame's clear width) (model ≈ 900)",1221,2026-12-10,[laser] Owner 2026-12-11: the earlier tape reading (1050) was wrong; 1221 is the opening MET kozijn.
+M06,[Z2/B] Front-door opening height (model ≈ 2300),2382,2026-12-10,[laser] Dit is niet de hoogte gang
+M07,[Z2/A] Hall width at the back of the hall (~0.2 m before the stair wall): partition face to party-wall face (model ≈ 2140),2114,2026-12-10,[laser]
+M08,"[Z2/A] Hall depth: front wall inner face to the hall face of the cross wall (stair side), along the party wall (model ≈ 2630)",2749,2026-12-10,[laser]
 M09,[Z2/B] Thickness of the living/hall partition at the living→hall door reveal (model ≈ 70),,,
-M10,[Z2/B] Hall: cross-wall face (stair side) to the nearest jamb of the living→hall door (model ≈ 510),520,2026-12-04,Incl. door frame.
-M11,[Z2/B] Living→hall door opening width (between reveals) (model ≈ 670),700,2026-12-04,Future doors should be wider.
-M12,[Z2/B] Living→hall door opening height (model ≈ 2300),1990,2026-12-04,Future doors should be higher.
-M13,[Z2/B] Hall: front wall inner face to the nearest jamb of the WC door (model ≈ 100),160,2026-12-04,
-M14,[Z2/B] WC door opening width (between reveals) (model ≈ 740),725,2026-12-04,
+M10,[Z2/B] Hall: cross-wall face (stair side) to the nearest jamb of the living→hall door (model ≈ 510),525,2026-12-10,[laser]
+M11,[Z2/B] Living→hall door opening width (between reveals) (model ≈ 670),823,2026-12-10,[laser] Owner 2026-12-11: the earlier tape reading (700) was wrong; 823 is the opening MET kozijn.
+M12,[Z2/B] Living→hall door opening height (model ≈ 2300),2048,2026-12-10,[laser]
+M13,[Z2/B] Hall: front wall inner face to the nearest jamb of the WC door (model ≈ 100),185,2026-12-10,[laser]
+M14,[Z2/B] WC door opening width (between reveals) (model ≈ 740),725,2026-12-04,[2026-12-10 laser 809: not used — opening width: laser can't hook the jamb (frame/hinge side included?)]
 M15,[Z2/B] Hall: partition face (living/hall wall) to the nearest jamb of the meter-cupboard door (model ≈ 140),60,2026-12-04,Basically the door frame.
-M16,[Z2/B] Meter-cupboard door opening width (model ≈ 600),740,2026-12-04,Right frame (kozijn) 35 mm; from the left jamb to the corner 115 mm.
+M16,[Z2/B] Meter-cupboard door opening width (model ≈ 600),740,2026-12-04,Right frame (kozijn) 35 mm; from the left jamb to the corner 115 mm. [2026-12-10 laser 809 (980 is hele wand): not used — opening width: laser can't hook the jamb (frame/hinge side included?)]
 M17,[Z2/B] Crawl hatch: party-wall face to the nearest hatch edge,,,
 M18,[Z2/B] Crawl hatch: front wall inner face to the nearest hatch edge,,,
 M19,[Z2/B] Crawl hatch size along the front wall (x),,,
 M20,[Z2/B] Crawl hatch size front-to-back (y),,,
-M21,[Z2/B] Hall ceiling height (model ≈ 2450),2450,2026-12-04,
-M22,"[Z2/B] Stair: number of risers (count, not mm) [count]",13,2026-12-04,13 risers to the 1st floor; the stair turns left with the last 5 steps.
-M23,[Z2/B] Stair going: nosing to nosing of two steps,,,"NOT MEASURED: stair will be replaced, not needed."
-M107,[Z2/B] WC door opening height (model ≈ 2300),,,
-M108,[Z2/B] Meter-cupboard door opening height (model ≈ 2100),,,
-M109,[Z2/B] WC ceiling koof depth: back wall inner face to front face of the ceiling koof (model ≈ 400),,,
-M110,[Z2/B] WC ceiling koof drop: WC ceiling down to the underside of the koof (model ≈ 300),,,
-M24,[Z3/A] Living width at ~5.5 m from the front: left (end) wall face to party-wall face (model ≈ 5200),5200,2026-12-04,
-M25,[Z3/A] Living width at ~0.3 m before the rear facade: left wall face to party-wall face (model ≈ 5200),5200,2026-12-04,
-M26,[Z3/A] Living depth along the left wall (~10 cm from it): front wall face to 1985 rear wall face (model ≈ 8400),,,
-M27,[Z3/A] Living depth at the pier (x≈2.8 m): living face of the shaft/WC block to 1985 rear wall face (pier) (model ≈ 7250),7250,2026-12-04,Owner listed this as item 26; confirmed 2026-12-04 it is M27.
-M28,[Z3/A] Living diagonal: front-left corner (front wall × left wall) to rear-right corner (rear facade × party wall) (model ≈ 9879),,,
-M29,[Z3/B] 1985 rear wall thickness at the reveal of the left opening (model ≈ 250),265,2026-12-04,Owner listed this as item 27; confirmed 2026-12-04 it is M29.
-M30,"[Z3/B] Cumulative from the left wall along the 1985 rear wall: to the left opening, left jamb (model ≈ 220)",,,
-M31,"[Z3/B] Cumulative from the left wall along the 1985 rear wall: to the left opening, right jamb (model ≈ 2600)",,,
-M32,"[Z3/B] Cumulative from the left wall along the 1985 rear wall: to the right opening, left jamb (model ≈ 3230)",,,
-M33,"[Z3/B] Cumulative from the left wall along the 1985 rear wall: to the right opening, right jamb (model ≈ 4830)",,,
-M34,[Z3/B] Height of the left rear opening (floor to underside of lintel) (model ≈ 2300),2300,2026-12-04,
-M35,[Z3/B] Height of the right rear opening (floor to underside of lintel) (model ≈ 2300),2300,2026-12-04,
-M36,[Z3/B] Cumulative from the left wall along the front wall: to the front window's left reveal (model ≈ 190),190,2026-12-04,
-M37,[Z3/B] Cumulative from the left wall along the front wall: to the front window's right reveal (model ≈ 2570),2570,2026-12-04,
-M38,[Z3/B] Front window: floor to top of the inner sill (bottom of the opening) (model ≈ 900),800,2026-12-04,
-M39,[Z3/B] Front window: floor to the top of the opening (model ≈ 2400),,,
-M40,[Z3/A] Left wall face to the living-room face of the stair enclosure (at ~4 m from the front) (model ≈ 4200),,,
-M41,[Z3/A] Left wall face to the living-room face of the living/hall partition (at ~2 m from the front) (model ≈ 2990),,,
-M42,"[Z3/A] 1985 rear wall face to the rear face of the stair enclosure, along the party wall (model ≈ 3240)",,,
-M43,[Z3/B] Stair enclosure rear face to the nearest jamb of the under-stair cupboard door (model ≈ 130),,,
+M21,[Z2/B] Hall ceiling height (model ≈ 2450),2471,2026-12-10,[laser]
+M22,"[Z2/B] Stair: number of risers (count, not mm) [count]",13,2026-12-04,13 risers to the 1st floor; the stair turns left with the last 5 steps. [2026-12-10: counted 15 (last 5 turn left) vs 13 on 2026-12-03 — on hold until recounted; the stair will be replaced]
+M23,[Z2/B] Stair going: nosing to nosing of two steps,,,"2026-12-10: going (aantrede) 181, tread depth 226 (owner 2026-12-11). On hold with M22: a going only makes sense with the right riser count. Stair will be replaced."
+M107,[Z2/B] WC door opening height (model ≈ 2300),2453,2026-12-10,"[laser] Owner 2026-12-11: the transom (bovenlicht) runs to the ceiling, so the opening height = ceiling. Door will be replaced anyway."
+M108,[Z2/B] Meter-cupboard door opening height (model ≈ 2100),2464,2026-12-10,"[laser] Owner 2026-12-11: the transom (bovenlicht) runs to the ceiling, so the opening height = ceiling. Door will be replaced anyway."
+M109,[Z2/B] WC ceiling koof depth: back wall inner face to front face of the ceiling koof (model ≈ 400),431,2026-12-10,[laser] diepte wc is 1160
+M110,[Z2/B] WC ceiling koof drop: WC ceiling down to the underside of the koof (model ≈ 300),210,2026-12-10,[laser]
+M24,[Z3/A] Living width at ~5.5 m from the front: left (end) wall face to party-wall face (model ≈ 5200),5201,2026-12-10,[laser]
+M25,[Z3/A] Living width at ~0.3 m before the rear facade: left wall face to party-wall face (model ≈ 5200),5203,2026-12-10,[laser]
+M26,[Z3/A] Living depth along the left wall (~10 cm from it): front wall face to 1985 rear wall face (model ≈ 8400),8414,2026-12-10,[laser]
+M27,[Z3/A] Living depth at the pier (x≈2.8 m): living face of the shaft/WC block to 1985 rear wall face (pier) (model ≈ 7250),7257,2026-12-11,[tape 2026-12-11] Confirms 7250 (2026-12-04); laser 5690 on 2026-12-10 hit the hall wall.
+M28,[Z3/A] Living diagonal: front-left corner (front wall × left wall) to rear-right corner (rear facade × party wall) (model ≈ 9879),,,"2026-12-11: 9729 (owner wrote it as M29), but the laser did not reach fully into the corner, so a lower bound; computed from M24/M26 ≈ 9891. Re-measure into the corners."
+M29,[Z3/B] 1985 rear wall thickness at the reveal of the left opening (model ≈ 250),267,2026-12-10,[laser]
+M30,"[Z3/B] Cumulative from the left wall along the 1985 rear wall: to the left opening, left jamb (model ≈ 220)",212,2026-12-10,[laser]
+M31,"[Z3/B] Cumulative from the left wall along the 1985 rear wall: to the left opening, right jamb (model ≈ 2600)",2606,2026-12-11,[tape 2026-12-11] Laser 2483 (2026-12-10) was ~120 short: skirting in the laser line.
+M32,"[Z3/B] Cumulative from the left wall along the 1985 rear wall: to the right opening, left jamb (model ≈ 3230)",,,[2026-12-10 laser 3080: not used — systematic ~-110 vs model: check skirting in the laser line first] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]
+M33,"[Z3/B] Cumulative from the left wall along the 1985 rear wall: to the right opening, right jamb (model ≈ 4830)",,,[2026-12-10 laser 4728: not used — systematic ~-110 vs model: check skirting in the laser line first] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]
+M34,[Z3/B] Height of the left rear opening (floor to underside of lintel) (model ≈ 2300),2346,2026-12-11,"[tape 2026-12-11] To the underside of the lintel. Laser 2226 (2026-12-10) hit the ceiling; tape 2300 (2026-12-04) superseded. Just above the living ceiling (2337, mid-room): opening reaches the ceiling / light strip. [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]"
+M35,[Z3/B] Height of the right rear opening (floor to underside of lintel) (model ≈ 2300),2346,2026-12-11,[tape 2026-12-11] To the underside of the lintel. Laser 2226 hit the ceiling; tape 2300 (2026-12-04) superseded. [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]
+M36,[Z3/B] Cumulative from the left wall along the front wall: to the front window's left reveal (model ≈ 190),190,2026-12-04,[2026-12-10 laser 2307: not used — impossible with M37 (window would be 97 wide)]
+M37,[Z3/B] Cumulative from the left wall along the front wall: to the front window's right reveal (model ≈ 2570),2570,2026-12-04,[2026-12-10 laser 2404: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 2524. Re-measure with tape or laser reference at the back.]
+M38,[Z3/B] Front window: floor to top of the inner sill (bottom of the opening) (model ≈ 900),800,2026-12-04,"[2026-12-10 laser 647: not used — sill height: 3 different values (900/800/647), re-measure]"
+M39,[Z3/B] Front window: floor to the top of the opening (model ≈ 2400),,,[2026-12-10 laser 2260: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 2380. Re-measure with tape or laser reference at the back.]
+M40,[Z3/A] Left wall face to the living-room face of the stair enclosure (at ~4 m from the front) (model ≈ 4200),,,[2026-12-10 laser 4095: not used — systematic ~-110 vs model: check skirting in the laser line first] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]
+M41,[Z3/A] Left wall face to the living-room face of the living/hall partition (at ~2 m from the front) (model ≈ 2990),3013,2026-12-11,[tape 2026-12-11] Laser 2882 (2026-12-10) was ~130 short: skirting in the laser line.
+M42,"[Z3/A] 1985 rear wall face to the rear face of the stair enclosure, along the party wall (model ≈ 3240)",,,[2026-12-10 laser 3116: not used — systematic ~-110 vs model: check skirting in the laser line first] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]
+M43,[Z3/B] Stair enclosure rear face to the nearest jamb of the under-stair cupboard door (model ≈ 130),,,"[2026-12-10 Henk] onduidelijk, diepte trapkast is 868"
 M44,[Z3/B] Under-stair cupboard door opening width (model ≈ 790),,,
 M45,[Z3/B] Under-stair cupboard door height (model ≈ 2100),,,
 M46,[Z3/B] Stair enclosure wall thickness at the cupboard door reveal (model ≈ 70),,,
-M47,[Z3/A] Living-room ceiling height (middle of the room) (model ≈ 2450),,,
-M48,[Z3/B] Soil stack: left wall face to the centre of the pipe (open the shaft panel),,,
-M49,[Z3/B] Soil stack: depth of the pipe centre behind the shaft's living-room face,,,
-M50,[Z3/B] Soil stack outside diameter,,,
+M47,[Z3/A] Living-room ceiling height (middle of the room) (model ≈ 2450),,,[2026-12-10 laser 2337: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 2457. Re-measure with tape or laser reference at the back.]
+M48,[Z3/B] Soil stack: left wall face to the centre of the pipe (open the shaft panel),,,[2026-12-10 Henk] onduidelijk
+M49,[Z3/B] Soil stack: depth of the pipe centre behind the shaft's living-room face,,,[2026-12-10 Henk] onduidelijk
+M50,[Z3/B] Soil stack outside diameter,,,[2026-12-10 Henk] onduidelijk
 M51,[Z4/A] Floor step at the left rear opening: dining floor minus living floor (+ = dining higher),,,
-M52,[Z4/A] Dining side: from the kitchen-side face of the old end wall (its rear corner) along the 1985 rear wall to the left jamb of the left opening (model ≈ 591),600,2026-12-04,
-M53,[Z4/A] Dining width along the 1985 rear wall: end-wall corner (kitchen side) to the right wall (cupboard wall) (model ≈ 5551),,,
-M54,[Z4/A] Dining depth at x≈0.8 m: 1985 rear wall (dining face) to the rear wall face (model ≈ 2170),2170,2026-12-04,
-M55,[Z4/A] Dining depth at x≈4.8 m: 1985 rear wall (dining face) to the rear wall (in front of the cupboard leg) (model ≈ 2170),,,
-M56,[Z4/A] Along the dining rear wall: right wall face to the inner corner where the kitchen facets start (P5) (model ≈ 4530),,,
-M57,[Z4/B] Cumulative from the right wall along the dining rear wall: to the right edge of the right window (model ≈ 1070),,,
-M58,[Z4/B] Cumulative from the right wall along the dining rear wall: to the left edge of the right window (= right edge of the doors) (model ≈ 1880),,,
-M59,[Z4/B] Cumulative from the right wall along the dining rear wall: to the left edge of the doors (= right edge of the left window) (model ≈ 3350),,,
-M60,[Z4/B] Cumulative from the right wall along the dining rear wall: to the left edge of the left window (model ≈ 4150),,,
-M61,[Z4/B] Dining door-pair opening height (model ≈ 2300),,,
-M62,[Z4/B] Dining windows: floor to the bottom of the glazing/frame (sill) (model ≈ 0),,,
-M63,[Z4/B] Dining windows: floor to the top of the opening (model ≈ 2300),,,
+M52,[Z4/A] Dining side: from the kitchen-side face of the old end wall (its rear corner) along the 1985 rear wall to the left jamb of the left opening (model ≈ 591),600,2026-12-04,[2026-12-10 laser 476: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 596. Re-measure with tape or laser reference at the back.]
+M53,[Z4/A] Dining width along the 1985 rear wall: end-wall corner (kitchen side) to the right wall (cupboard wall) (model ≈ 5551),,,[2026-12-10 laser 5420: not used — systematic ~-110 vs model: check skirting in the laser line first] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]
+M54,[Z4/A] Dining depth at x≈0.8 m: 1985 rear wall (dining face) to the rear wall face (model ≈ 2170),2170,2026-12-04,[2026-12-10 laser 2039 (moeilijk meten): not used — systematic ~-110 vs model: check skirting in the laser line first] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]
+M55,[Z4/A] Dining depth at x≈4.8 m: 1985 rear wall (dining face) to the rear wall (in front of the cupboard leg) (model ≈ 2170),,,[2026-12-10 laser 2079: not used — systematic ~-110 vs model: check skirting in the laser line first] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]
+M56,[Z4/A] Along the dining rear wall: right wall face to the inner corner where the kitchen facets start (P5) (model ≈ 4530),,,[2026-12-10 laser 4339: not used — systematic ~-110 vs model: check skirting in the laser line first] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]
+M57,[Z4/B] Cumulative from the right wall along the dining rear wall: to the right edge of the right window (model ≈ 1070),,,[2026-12-10 laser 4019: not used — increase from the left: measured from the wrong wall?]
+M58,[Z4/B] Cumulative from the right wall along the dining rear wall: to the left edge of the right window (= right edge of the doors) (model ≈ 1880),,,[2026-12-10 laser 3262: not used — increase from the left: measured from the wrong wall?]
+M59,[Z4/B] Cumulative from the right wall along the dining rear wall: to the left edge of the doors (= right edge of the left window) (model ≈ 3350),,,[2026-12-10 laser 1727: not used — increase from the left: measured from the wrong wall?]
+M60,[Z4/B] Cumulative from the right wall along the dining rear wall: to the left edge of the left window (model ≈ 4150),,,[2026-12-10 laser 942: not used — increase from the left: measured from the wrong wall?]
+M61,[Z4/B] Dining door-pair opening height (model ≈ 2300),,,"[2026-12-10 laser 2228: not used — door height equals the ceiling height: laser hit the ceiling, not the lintel] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]"
+M62,[Z4/B] Dining windows: floor to the bottom of the glazing/frame (sill) (model ≈ 0),,,[2026-12-10 laser 312: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 432. Re-measure with tape or laser reference at the back.]
+M63,[Z4/B] Dining windows: floor to the top of the opening (model ≈ 2300),,,[2026-12-10 laser 2107: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 2227. Re-measure with tape or laser reference at the back.]
 M64,[Z4/B] Dining rear wall thickness at the door-pair reveal (model ≈ 250),,,
-M65,[Z4/A] 1985 rear wall (dining face) along the right wall to the nearest jamb of the cupboard door (model ≈ 990),,,
-M66,[Z4/A] Cupboard door opening width (model ≈ 960),,,
-M67,[Z4/A] Cupboard door opening height (model ≈ 2100),,,
-M68,[Z4/A] Dining/cupboard wall thickness (X_right) at the cupboard door reveal (model ≈ 225; 1995 drawing ≈ 360 cavity),,,
-M69,"[Z4/A] Inside the cupboard, ~1 m in: cupboard face of the dining wall to the far (neighbour-side) wall (model ≈ 875)",835,2026-12-04,
-M70,"[Z4/A] Inside the cupboard, along the far wall: front wall (house rear facade line) to the rear wall (model ≈ 3030)",3020,2026-12-04,
-M71,[Z4/A] Cupboard leg behind the dining room: depth from its front wall (X_dining_kast) to the rear wall (X_kast) (model ≈ 687; 1995 drawing ≈ 430),510,2026-12-04,
-M72,[Z4/A] Cupboard leg: far (neighbour-side) wall along the rear wall to the leg's left end wall (model ≈ 2020),2040,2026-12-04,
-M73,[Z4/A] Cupboard ceiling height (check both the main leg and rear leg) (model ≈ 2120),2130,2026-12-04,Cupboard ceiling can be raised/lowered.
-M74,[Z4/A] Dining ceiling height (middle of the dining zone) (model ≈ 2350),,,
-M75,"[Z4/A] GARDEN (outside): dining rear facade outer face to the cupboard's rear outer face, along the cupboard leg (model ≈ 737)",,,
-M111,"[Z4/A] Floor step at the cupboard door: cupboard floor minus dining floor (+ = cupboard higher, − = lower)",,,
-M112,[Z4/A] Inside the cupboard along the dining rear wall (X_dining_kast): inner L-corner to the leg's left end wall (model ≈ 1145),,,
+M65,[Z4/A] 1985 rear wall (dining face) along the right wall to the nearest jamb of the cupboard door (model ≈ 990),,,[2026-12-10 laser 891: not used — systematic ~-110 vs model: check skirting in the laser line first] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]
+M66,[Z4/A] Cupboard door opening width (model ≈ 960),,,[2026-12-10 laser 807: not used — opening width: laser can't hook the jamb (frame/hinge side included?)]
+M67,[Z4/A] Cupboard door opening height (model ≈ 2100),,,[2026-12-10 laser 1917: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 2037. Re-measure with tape or laser reference at the back.]
+M68,[Z4/A] Dining/cupboard wall thickness (X_right) at the cupboard door reveal (model ≈ 225; 1995 drawing ≈ 360 cavity),,,[2026-12-10 laser 187: not used — wall thickness by laser in a reveal: check with tape]
+M69,"[Z4/A] Inside the cupboard, ~1 m in: cupboard face of the dining wall to the far (neighbour-side) wall (model ≈ 875)",835,2026-12-04,"[2026-12-10 laser 718: not used — cupboard: M69+M112 ≠ M72 (101 off), laser short in a narrow space] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]"
+M70,"[Z4/A] Inside the cupboard, along the far wall: front wall (house rear facade line) to the rear wall (model ≈ 3030)",3020,2026-12-04,"[2026-12-10 laser 2900: not used — cupboard: M69+M112 ≠ M72 (101 off), laser short in a narrow space] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]"
+M71,[Z4/A] Cupboard leg behind the dining room: depth from its front wall (X_dining_kast) to the rear wall (X_kast) (model ≈ 687; 1995 drawing ≈ 430),510,2026-12-04,"[2026-12-10 laser 390: not used — cupboard: M69+M112 ≠ M72 (101 off), laser short in a narrow space] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]"
+M72,[Z4/A] Cupboard leg: far (neighbour-side) wall along the rear wall to the leg's left end wall (model ≈ 2020),2040,2026-12-04,"[2026-12-10 laser 1978: not used — cupboard: M69+M112 ≠ M72 (101 off), laser short in a narrow space]"
+M73,[Z4/A] Cupboard ceiling height (check both the main leg and rear leg) (model ≈ 2120),2130,2026-12-04,Cupboard ceiling can be raised/lowered. [2026-12-10 laser 2026: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 2146. Re-measure with tape or laser reference at the back.]
+M74,[Z4/A] Dining ceiling height (middle of the dining zone) (model ≈ 2350),,,[2026-12-10 laser 2227: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 2347. Re-measure with tape or laser reference at the back.]
+M75,"[Z4/A] GARDEN (outside): dining rear facade outer face to the cupboard's rear outer face, along the cupboard leg (model ≈ 737)",,,[2026-12-10 Henk] kan ik niet meten
+M111,"[Z4/A] Floor step at the cupboard door: cupboard floor minus dining floor (+ = cupboard higher, − = lower)",,,[2026-12-10 laser 0: not used — 0 = level or not measured?]
+M112,[Z4/A] Inside the cupboard along the dining rear wall (X_dining_kast): inner L-corner to the leg's left end wall (model ≈ 1145),,,"[2026-12-10 laser 1159: not used — cupboard: M69+M112 ≠ M72 (101 off), laser short in a narrow space]"
 M113,[Z4/A] GARDEN (outside): terrace paving up to top of the extension flat-roof fascia/edge at the dining/cupboard corner,,,
 M114,[Z4/A] GARDEN (outside): same terrace paving spot up to top of the cupboard/shed roof fascia/edge,,,
-M76,[Z5/A] Kitchen ceiling height (middle of the kitchen) (model ≈ 2350),,,
-M77,"[Z5/A] Diagonal: anchor A (rear corner of the old end wall, kitchen side) to P5 (dining rear-left corner) (model ≈ 2398)",,,
-M78,"[Z5/A] Kitchen facade, inner face: length of the short return P5→P4 (model ≈ 711)",,,
-M79,[Z5/A] Diagonal: anchor A to corner P4 (model ≈ 3042),,,
-M80,"[Z5/A] Kitchen facade, inner face: length of the glazing segment P4→P3 (model ≈ 1882)",,,
-M81,[Z5/A] Diagonal: anchor A to corner P3 (model ≈ 4687),,,
-M82,"[Z5/A] Kitchen facade, inner face: length of the door-pair segment P3→P2 (model ≈ 1957)",,,
-M83,[Z5/A] Diagonal: anchor A to corner P2 (model ≈ 5830),,,
-M84,"[Z5/A] Kitchen facade, inner face: length of the glazing segment P2→P1 (model ≈ 966)",,,
-M85,[Z5/A] Diagonal: anchor A to corner P1 (model ≈ 6214),,,
-M86,"[Z5/A] Kitchen facade, inner face: length of the solid end P1→P0 (slanted-wall corner) (model ≈ 1359)",,,
-M87,[Z5/A] Diagonal: anchor A to corner P0 (model ≈ 6680),,,
+M76,[Z5/A] Kitchen ceiling height (middle of the kitchen) (model ≈ 2350),,,[2026-12-10 laser 2227: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 2347. Re-measure with tape or laser reference at the back.]
+M77,"[Z5/A] Diagonal: anchor A (rear corner of the old end wall, kitchen side) to P5 (dining rear-left corner) (model ≈ 2398)",,,"[2026-12-10 laser 2290: not used — kitchen chain on hold: M83 violates the triangle inequality, re-measure M83 then apply the chain together] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]"
+M78,"[Z5/A] Kitchen facade, inner face: length of the short return P5→P4 (model ≈ 711)",,,"[2026-12-10 laser 525: not used — kitchen chain on hold: M83 violates the triangle inequality, re-measure M83 then apply the chain together]"
+M79,[Z5/A] Diagonal: anchor A to corner P4 (model ≈ 3042),,,"[2026-12-10 laser 2784: not used — kitchen chain on hold: M83 violates the triangle inequality, re-measure M83 then apply the chain together]"
+M80,"[Z5/A] Kitchen facade, inner face: length of the glazing segment P4→P3 (model ≈ 1882)",,,"[2026-12-10 laser 1964: not used — kitchen chain on hold: M83 violates the triangle inequality, re-measure M83 then apply the chain together]"
+M81,[Z5/A] Diagonal: anchor A to corner P3 (model ≈ 4687),,,"[2026-12-10 laser 4719: not used — kitchen chain on hold: M83 violates the triangle inequality, re-measure M83 then apply the chain together]"
+M82,"[Z5/A] Kitchen facade, inner face: length of the door-pair segment P3→P2 (model ≈ 1957)",,,"[2026-12-10 laser 1886: not used — kitchen chain on hold: M83 violates the triangle inequality, re-measure M83 then apply the chain together]"
+M83,[Z5/A] Diagonal: anchor A to corner P2 (model ≈ 5830),,,"[2026-12-10 laser 4699: not used — kitchen chain on hold: M83 violates the triangle inequality, re-measure M83 then apply the chain together]"
+M84,"[Z5/A] Kitchen facade, inner face: length of the glazing segment P2→P1 (model ≈ 966)",,,"[2026-12-10 laser 997: not used — kitchen chain on hold: M83 violates the triangle inequality, re-measure M83 then apply the chain together]"
+M85,[Z5/A] Diagonal: anchor A to corner P1 (model ≈ 6214),,,"[2026-12-10 laser 6183 ((hier zit eigenlijk nog een extra knikje) tussen p0 en p1): not used — kitchen chain on hold: M83 violates the triangle inequality, re-measure M83 then apply the chain together]"
+M86,"[Z5/A] Kitchen facade, inner face: length of the solid end P1→P0 (slanted-wall corner) (model ≈ 1359)",,,"[2026-12-10 laser 1332: not used — kitchen chain on hold: M83 violates the triangle inequality, re-measure M83 then apply the chain together]"
+M87,[Z5/A] Diagonal: anchor A to corner P0 (model ≈ 6680),,,"[2026-12-10 laser 6703: not used — kitchen chain on hold: M83 violates the triangle inequality, re-measure M83 then apply the chain together]"
 M88,[Z5/B] Kitchen rear wall thickness at the door-pair reveal (model ≈ 250),,,
 M89,[Z5/B] Kitchen door-pair opening height (model ≈ 2300),,,
 M90,[Z5/B] Kitchen glazing: floor to the bottom of the glazing/frame (model ≈ 0),,,
 M91,[Z5/B] Kitchen glazing: floor to the top of the opening (model ≈ 2300),,,
-M92,[Z5/A] Kitchen width along the storage partition: end-wall face (x = outer face of the old end wall) to the slanted wall face (model ≈ 2483),,,
-M93,[Z6/A] Storage depth along the end wall: front wall inner face to the partition face (model ≈ 5067),,,
+M92,[Z5/A] Kitchen width along the storage partition: end-wall face (x = outer face of the old end wall) to the slanted wall face (model ≈ 2483),,,[2026-12-10 laser 2417: not used yet — fixes the slanted wall by extrapolation; apply together with the kitchen chain (P0) after M83 is re-measured]
+M93,[Z6/A] Storage depth along the end wall: front wall inner face to the partition face (model ≈ 5067),5113,2026-12-10,[laser]
 M94,[Z6/A] Storage diagonal: front-right corner (front wall × end wall) to rear-left corner (partition × slanted wall) (model ≈ 5634),,,
-M95,"[Z6/A] Storage front width (inside): end-wall face to the slanted wall face, along the front wall (model ≈ 1622)",,,
-M96,"[Z6/A] Storage rear width (inside): end-wall face to the slanted wall face, along the partition to the kitchen (model ≈ 2464)",,,
+M95,"[Z6/A] Storage front width (inside): end-wall face to the slanted wall face, along the front wall (model ≈ 1622)",,,[2026-12-10 laser 1603: not used yet — fixes the slanted wall by extrapolation; apply together with the kitchen chain (P0) after M83 is re-measured]
+M96,"[Z6/A] Storage rear width (inside): end-wall face to the slanted wall face, along the partition to the kitchen (model ≈ 2464)",,,"[2026-12-10 laser 2396 (iets breder, kast in de weg): not used — lower bound, cupboard in the way]"
 M97,[Z6/A] Storage diagonal: rear-right corner (partition × end wall) to front-left corner (front wall × slanted wall) (model ≈ 5320),,,
 M98,[Z6/B] Storage/kitchen partition thickness at the door reveal (model ≈ 117),,,
 M99,[Z6/B] Storage front wall thickness at the front-door reveal (model ≈ 300),,,
 M100,[Z6/B] End-wall face along the front wall to the nearest jamb of the storage front door (model ≈ 739),,,
 M101,[Z6/B] Storage front door opening width (model ≈ 710),,,
 M102,[Z6/B] Storage front door opening height (model ≈ 2300),,,
-M103,[Z6/B] End-wall face along the partition to the nearest jamb of the storage→kitchen door (model ≈ 1134),,,
-M104,[Z6/B] Storage→kitchen door opening width (model ≈ 795),,,
+M103,[Z6/B] End-wall face along the partition to the nearest jamb of the storage→kitchen door (model ≈ 1134),,,"[2026-12-10 laser 57: not used — 57 is a frame width, not a distance]"
+M104,[Z6/B] Storage→kitchen door opening width (model ≈ 795),,,[2026-12-10 laser 922: not used — opening width: laser can't hook the jamb (frame/hinge side included?)]
 M105,[Z6/B] Storage→kitchen door opening height (model ≈ 2300),,,
-M106,[Z6/B] Storage ceiling height (model ≈ 2350),,,
+M106,[Z6/B] Storage ceiling height (model ≈ 2350),2469,2026-12-10,[laser]
 N01,Free note (radiator / socket / pipe …): describe position in the note column,,,
 N02,[Z4/HIGH PRIO cupboard] Walls & lintel: X_right / X_dining_kast cavity vs solid? Visible lintel above O_kast_door? X_kast bare Moduna brick or lined/insulated? Cracks/damp?,,,
 N03,[Z4/HIGH PRIO cupboard] Ceiling & joists: finish (plasterboard / plywood / exposed joists)? Joist span direction (left↔right or front↔rear)? Same height in rear leg?,,,

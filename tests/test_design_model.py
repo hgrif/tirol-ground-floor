@@ -57,7 +57,8 @@ def test_apply_changes_and_orphan_openings():
     assert "W_stair" not in ids and "N" in ids
     assert "O_stair_kast" not in {o["id"] for o in av.plan.openings}  # orphaned with its wall
     assert next(o for o in av.plan.openings if o["id"] == "O_rear_1")["x_range"] == [300, 2500]
-    assert next(r for r in av.plan.rooms if r["id"] == "N_r")["ceiling_height"] == 2350  # inherited
+    storage_ceiling = next(r for r in Plan.load().rooms if r["id"] == "R_storage")["ceiling_height"]
+    assert next(r for r in av.plan.rooms if r["id"] == "N_r")["ceiling_height"] == storage_ceiling  # inherited
     assert "W_stair" in {w["id"] for w in Plan.load().walls}  # base untouched
 
 

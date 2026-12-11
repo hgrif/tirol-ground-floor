@@ -7,7 +7,7 @@
    "id": "R_kast",
    "name_en": "Sitting nook (old shed)",
    "zone": "kitchen",
-   "polygon": [[5200, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10835], [5200, 10835]],
+   "polygon": [[5202, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10847], [5202, 10847]],
    "note": "Interior floor inside the 150 mm lining W_shed_insul (standard shed of all options, 2120 mm ceiling), starting at x 5200 and y 10835 so the 2350 -> 2120 ceiling step aligns with the house-wall line and the recessed fridge cabinet S_shed_cab_rear. 2026-12-06: no corner pillar any more (corner (5200, 10835) open); starts at y 8792 north of the end pillar W_shed_pillar_s (x 5200-5405, y 8665-8792); W_shed_pillar_w sits in the west lining (x 4200-4350). optie_3 2026-12-06: main leg = sitting nook (P_sofa), rear leg = fridge cabinet."
   }
  ],

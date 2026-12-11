@@ -5,12 +5,12 @@
   {
    "id": "W_entree",
    "name": "Hall wall 1985: kitchen-side wall along the hall + cross partition at depth 326.5 (y 3265-3335), p.16 (gypsum 7 cm)",
-   "path": [[3030, 1150], [3030, 3335], [4200, 3335]]
+   "path": [[3018, 1150], [3018, 3335], [4200, 3335]]
   },
   {
    "id": "W_stair",
    "name": "Stair-side wall and w.k. enclosure from the cross partition (y 3335) up, p.16",
-   "path": [[4200, 3335], [4200, 5160], [5200, 5160]]
+   "path": [[4200, 3335], [4200, 5160], [5202, 5160]]
   }
  ],
  "openings_remove": ["O_living_hall"],
@@ -31,7 +31,7 @@
   {
    "id": "R_hall",
    "name_en": "Hall (1985: cross partition at y 3265)",
-   "polygon": [[3983, 0], [5200, 0], [5200, 2825], [4280, 2825], [4280, 3265], [3100, 3265], [3100, 1435], [3983, 1435]]
+   "polygon": [[3983, 0], [5202, 0], [5202, 2819], [4280, 2819], [4280, 3265], [3088, 3265], [3088, 1435], [3983, 1435]]
   }
  ]
 }

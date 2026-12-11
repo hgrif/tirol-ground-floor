@@ -1,40 +1,13 @@
 {
  "$schema": "../part.schema.json",
  "description": "Old shed as cabinets only (optie_3): an L of tall cabinets on the 150 shed lining, same as optie_4 (owner 2026-12-09) - outer run 2100 (x 5470-6090, y 8792-10892) with fridge + stacked ovens, rear run 1740 (x 4350-6090, y 10892-11512) with the freezer.",
- "requires": [
-  "shed_structure"
- ],
+ "requires": ["shed_structure"],
  "rooms_modify": [
   {
    "id": "R_kast",
    "name_en": "Old shed (insulated, cabinet alcove)",
    "zone": "kitchen",
-   "polygon": [
-    [
-     5200,
-     8792
-    ],
-    [
-     6090,
-     8792
-    ],
-    [
-     6090,
-     11512
-    ],
-    [
-     4350,
-     11512
-    ],
-    [
-     4350,
-     10835
-    ],
-    [
-     5200,
-     10835
-    ]
-   ],
+   "polygon": [[5202, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10847], [5202, 10847]],
    "note": "Interior floor inside the 150 mm lining W_shed_insul (2120 mm ceiling), from x 5200 and y 10835 so the 2350 -> 2120 ceiling step aligns with both recessed cabinet fronts. Owner 2026-12-08: cabinets only again (the Luca chair, floor lamp and fridge-only cabinet of 2026-12-06 are gone)."
   }
  ],
@@ -42,8 +15,8 @@
   {
    "id": "K_shed_tall",
    "type": "kitchen_run_tall",
-   "x": 5780.0,
-   "y": 9842.0,
+   "x": 5780,
+   "y": 9854,
    "rotation": 270,
    "w": 2100.0,
    "d": 620.0,
@@ -51,18 +24,9 @@
    "room": "R_kast",
    "label": "Tall cabinets on the shed lining (outer)",
    "features": [
-    {
-     "role": "fridge",
-     "offset": 1332.0
-    },
-    {
-     "role": "oven",
-     "offset": 732.0
-    },
-    {
-     "role": "oven_compact",
-     "offset": 732.0
-    }
+    {"role": "fridge", "offset": 1332.0},
+    {"role": "oven", "offset": 732.0},
+    {"role": "oven_compact", "offset": 732.0}
    ],
    "note": "Owner 2026-12-09: 'same as option 4, oven etc. stay in there' - geometry of optie_4's P_cab_outer: back on the 150 lining W_shed_insul (x 6090), x 5470-6090, y 8792-10892 up to the front of the rear run, h 2000. Fridge y 9260-9860 (first unit clear of the through-wall counter's garden face y 9250), stacked 60 oven + 45 compact combi-microwave y 9860-10460, larder at the north end; the unit y 8792-9250 behind the counter end is deep storage. Previously (2026-12-08): 1550 x 600 run flush with x 5200, h 2120."
   },
@@ -77,12 +41,7 @@
    "h": 2000,
    "room": "R_kast",
    "label": "Tall cabinets on the shed lining (rear)",
-   "features": [
-    {
-     "role": "freezer",
-     "offset": 300.0
-    }
-   ],
+   "features": [{"role": "freezer", "offset": 300.0}],
    "note": "Owner 2026-12-09: same as optie_4's P_cab_rear - back on the lining (y 11512), x 4350-6090, y 10892-11512, h 2000; blind corner with K_shed_tall. 600 freezer column at the west end (x 4350-4950). Previously (2026-12-08): 750 x 600 cabinet x 4420-5170, h 2120."
   }
  ]

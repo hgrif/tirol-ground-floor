@@ -23,13 +23,13 @@
   {
    "name": "hall",
    "description": "Hall, stair enclosure and the hall door.",
-   "zone": [[3913, 0], [5200, 0], [5200, 5220], [4150, 5220], [4150, 3960], [3025, 3960], [3025, 940], [3913, 940]],
+   "zone": [[3913, 0], [5202, 0], [5202, 5220], [4150, 5220], [4150, 3960], [3025, 3960], [3025, 940], [3913, 940]],
    "exclusive": true
   },
   {
    "name": "storage",
    "description": "Storage (berging) beside the house and the cabinet strip on its garden side.",
-   "zone": [[-1993, 2400], [-380, 2400], [-380, 8700], [-3110, 8700], [-2050, 2400]]
+   "zone": [[-1993, 2400], [-388, 2400], [-388, 8700], [-3110, 8700], [-2050, 2400]]
   },
   {
    "name": "layout",

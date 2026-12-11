@@ -6,7 +6,7 @@
   {
    "id": "W_shed_insul",
    "name": "Internal insulation lining of the old shed (150 mm: 100 PIR + 32 battens + 18 MDF)",
-   "path": [[4200, 11035], [4200, 11662], [6240, 11662], [6240, 8642], [5405, 8642]],
+   "path": [[4200, 11035], [4200, 11674], [6240, 11674], [6240, 8654], [5405, 8654]],
    "thickness": 150,
    "grow": "right",
    "height": 2120,
@@ -18,7 +18,7 @@
   {
    "id": "W_shed_pillar_s",
    "name": "Structural end pillar at the south (house) end of the removed X_right line, carrying the beam along x 5200",
-   "path": [[5200, 8665], [5200, 8792]],
+   "path": [[5202, 8677], [5202, 8792]],
    "thickness": 205,
    "grow": "right",
    "height": 2350,
@@ -30,7 +30,7 @@
   {
    "id": "W_shed_pillar_w",
    "name": "Structural end pillar at the west end of the removed X_dining_kast line, carrying the beam along y 10835",
-   "path": [[4200, 10835], [4200, 11035]],
+   "path": [[4200, 10847], [4200, 11035]],
    "thickness": 150,
    "grow": "right",
    "height": 2350,

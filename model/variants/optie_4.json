@@ -41,7 +41,7 @@
   {
    "id": "X_berging_kitchen_new",
    "name": "Storage partition, moved towards the street to the garden end of the stair",
-   "path": [[-2420.5, 5043], [-380, 5043]],
+   "path": [[-2420.5, 5043], [-388, 5043]],
    "thickness": 117,
    "grow": "left",
    "height": 2350,
@@ -64,7 +64,7 @@
   {
    "id": "W_shed_insul",
    "name": "Internal insulation lining of the old shed (150 mm: 100 PIR + 32 battens + 18 MDF)",
-   "path": [[4200, 10835], [4200, 11662], [6240, 11662], [6240, 8642], [5405, 8642]],
+   "path": [[4200, 10847], [4200, 11674], [6240, 11674], [6240, 8654], [5405, 8654]],
    "thickness": 150,
    "grow": "right",
    "height": 2120,
@@ -119,16 +119,16 @@
    "zone": "kitchen_dining",
    "ceiling_height": 2350,
    "polygon": [
-    [-380, 8665],
-    [-380, 5160],
+    [-388, 8677],
+    [-388, 5160],
     [-2439.9, 5160],
     [-3953, 14287],
     [-2600, 14450],
     [-1640, 14340],
     [30, 13320],
     [610, 11530],
-    [650, 10835],
-    [650, 8665]
+    [650, 10847],
+    [650, 8677]
    ]
   },
   {
@@ -136,14 +136,14 @@
    "name_en": "Extension strip behind the old rear facade (open, towards the garden)",
    "zone": "living",
    "ceiling_height": 2350,
-   "polygon": [[650, 8665], [5180, 8665], [5180, 10835], [650, 10835]]
+   "polygon": [[650, 8677], [5180, 8677], [5180, 10847], [650, 10847]]
   },
   {
    "id": "R_living_back",
    "name_en": "Living (rear half of the original house)",
    "zone": "living",
    "ceiling_height": 2450,
-   "polygon": [[0, 5160], [5200, 5160], [5200, 8400], [0, 8400]]
+   "polygon": [[0, 5160], [5202, 5160], [5202, 8410], [0, 8410]]
   }
  ],
  "rooms_modify": [
@@ -151,28 +151,28 @@
    "id": "R_living",
    "name_en": "Front room: study / flex (TV) room (use open)",
    "zone": "study",
-   "polygon": [[0, 0], [2573, 0], [2573, 1150], [3030, 1150], [3030, 2825], [4200, 2825], [4200, 5160], [0, 5160]],
+   "polygon": [[0, 0], [2573, 0], [2573, 1150], [3018, 1150], [3018, 2819], [4200, 2819], [4200, 5160], [0, 5160]],
    "note": "Front room ends at the sketch's line A (garden end of the stair, y 5160); no wall there, open to the living area behind it."
   },
   {
    "id": "R_storage",
    "zone": "storage",
    "name_en": "Storage (shrunk to the garden end of the stair)",
-   "polygon": [[-1993, 2466], [-380, 2466], [-380, 5043], [-2420.5, 5043]]
+   "polygon": [[-1993, 2471], [-388, 2471], [-388, 5043], [-2420.5, 5043]]
   },
   {
    "id": "R_kast",
    "name_en": "Old shed: L of tall cabinets (open to the living strip, X_right and X_dining_kast removed)",
    "zone": "storage",
    "polygon": [
-    [5180, 8665],
-    [5405, 8665],
+    [5180, 8677],
+    [5405, 8677],
     [5405, 8792],
     [6090, 8792],
     [6090, 11512],
     [4350, 11512],
-    [4350, 10835],
-    [5180, 10835]
+    [4350, 10847],
+    [5180, 10847]
    ],
    "note": "Owner 2026-12-09: lined interior of the old shed (150 mm W_shed_insul, as in optie_1-3/5)."
   },
@@ -399,8 +399,8 @@
   {
    "id": "P_cab_outer",
    "type": "kitchen_run_tall",
-   "x": 5780.0,
-   "y": 9842.0,
+   "x": 5780,
+   "y": 9854,
    "rotation": 270,
    "w": 2100,
    "h": 2000,

@@ -14,14 +14,14 @@
 ## Clearance zones
 
 - **warning**: K_island (kitchen_island): front clearance (1200 mm) 10% blocked by K_run `K_island, K_run`
-- **warning**: K_island (kitchen_island): back clearance (1000 mm) 47% blocked by W_left, W_rear_orig `K_island, W_left, W_rear_orig`
+- **warning**: K_island (kitchen_island): back clearance (1000 mm) 46% blocked by W_left, W_rear_orig `K_island, W_left, W_rear_orig`
 - **warning**: P_cab_rear (kitchen_run_tall): front clearance (900 mm) 35% blocked by P_cab_outer `P_cab_rear, P_cab_outer`
 
 ## Walkway widths
 
 - **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living_ext, R_living_back`
 - **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run, K_island`
-- **info**: front door -> garden door O_dining_doors: narrowest free width 1100 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
+- **info**: front door -> garden door O_dining_doors: narrowest free width 1110 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
 - **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
 - **info**: front door -> door O_toilet (wc/bathroom): narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_toilet`
@@ -44,10 +44,10 @@
 
 ## Drains and soil stack
 
-- **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 642 mm to the soil stack (orthogonal run ~812 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
-- **info**: I_wc_fontein_walnut (hand_basin): 1186 mm to the soil stack (orthogonal run ~1660 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein_walnut, W_shaft`
-- **info**: K_run (kitchen_run, sink): 10010 mm to the soil stack (orthogonal run ~13911 mm); 40 mm pipe at 1:100-1:50 fall needs 139-278 mm drop `K_run, W_shaft`
-- **info**: K_run (kitchen_run, dishwasher): 10649 mm to the soil stack (orthogonal run ~14716 mm); 50 mm pipe at 1:100-1:50 fall needs 147-294 mm drop `K_run, W_shaft`
+- **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 644 mm to the soil stack (orthogonal run ~818 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
+- **info**: I_wc_fontein_walnut (hand_basin): 1189 mm to the soil stack (orthogonal run ~1666 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein_walnut, W_shaft`
+- **info**: K_run (kitchen_run, sink): 10006 mm to the soil stack (orthogonal run ~13905 mm); 40 mm pipe at 1:100-1:50 fall needs 139-278 mm drop `K_run, W_shaft`
+- **info**: K_run (kitchen_run, dishwasher): 10645 mm to the soil stack (orthogonal run ~14710 mm); 50 mm pipe at 1:100-1:50 fall needs 147-294 mm drop `K_run, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
@@ -68,7 +68,7 @@
 
 ## Metrics
 
-- Room area: 89.9 m2 (hall 4.5, kitchen_dining 29.7, living 26.7, stair 2.1, storage 7.8, study 17.8, technical 0.3, wc 1.1)
+- Room area: 89.9 m2 (hall 4.5, kitchen_dining 29.7, living 26.7, stair 2.1, storage 7.7, study 17.8, technical 0.3, wc 1.1)
 - Counts: items 20, walls_removed 3, walls_added 3, openings_removed 4, openings_added 3, openings_modified 1, rooms_removed 1, rooms_added 3
 - Counter length: 4920 mm
 - Work triangle: sink-hob 1400 mm, hob-fridge 1250 mm, fridge-sink 2650 mm, sum 5300 mm
@@ -77,22 +77,22 @@
 |---|---:|
 | living | 1210 |
 | kitchen work zone | 1210 |
-| garden door O_dining_doors | 1100 |
+| garden door O_dining_doors | 1110 |
 | garden door O_kitchen_doors | 1210 |
 | stair foot F_stair | 1210 |
 | door O_toilet (wc/bathroom) | 1210 |
 
-Soil stack (W_shaft centre) at (2836.5, 1080.0)
+Soil stack (W_shaft centre) at (2830.5, 1080.0)
 
 | Item | Type | Role | Straight (mm) | Orthogonal (mm) | Pipe | Drop 1:100-1:50 (mm) |
 |---|---|---|---:|---:|---:|---:|
-| I_wc_toilet_new | toilet_bowl_wall_hung |  | 642 | 812 | 110 | 8-16 |
-| I_wc_fontein_walnut | hand_basin |  | 1186 | 1660 | 40 | 17-33 |
-| K_run | kitchen_run | sink | 10010 | 13911 | 40 | 139-278 |
-| K_run | kitchen_run | dishwasher | 10649 | 14716 | 50 | 147-294 |
+| I_wc_toilet_new | toilet_bowl_wall_hung |  | 644 | 818 | 110 | 8-16 |
+| I_wc_fontein_walnut | hand_basin |  | 1189 | 1666 | 40 | 17-33 |
+| K_run | kitchen_run | sink | 10006 | 13905 | 40 | 139-278 |
+| K_run | kitchen_run | dishwasher | 10645 | 14710 | 50 | 147-294 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|
 | R_toilet | wc | 940 x 1120 | 1.05 | 630 |
 
-- Clear height after floor build-up: R_living 2450, R_hall 2450, R_toilet 2450, R_meterkast 2450, R_stair 2450, R_storage 2350, R_kast 2130, R_kitchen 2350, R_living_ext 2350, R_living_back 2450
+- Clear height after floor build-up: R_living 2450, R_hall 2471, R_toilet 2471, R_meterkast 2471, R_stair 2450, R_storage 2469, R_kast 2130, R_kitchen 2350, R_living_ext 2350, R_living_back 2450

@@ -13,7 +13,7 @@
 - **warning**: K_tall_col (kitchen_run_tall) top at 2340 mm is built to the 2350 mm ceiling of R_kitchen (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_tall_col, R_kitchen`
 - **info**: I_wc_cabinet (wc_wall_cabinet) is built around W_wc_koof on purpose (0.141 m2 of wall inside it) `I_wc_cabinet, W_wc_koof`
 - **info**: K_tall_col (kitchen_run_tall) is built around X_berging_kitchen_new on purpose (0.031 m2 of wall inside it) `K_tall_col, X_berging_kitchen_new`
-- **info**: K_counter (kitchen_counter_through_wall) is built around W_left, W_rear_orig on purpose (0.326 m2 of wall inside it) `K_counter, W_left, W_rear_orig`
+- **info**: K_counter (kitchen_counter_through_wall) is built around W_left, W_rear_orig on purpose (0.331 m2 of wall inside it) `K_counter, W_left, W_rear_orig`
 
 ## Clearance zones
 
@@ -42,10 +42,10 @@
 
 ## Drains and soil stack
 
-- **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 642 mm to the soil stack (orthogonal run ~812 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
-- **info**: I_wc_fontein_walnut (hand_basin): 1186 mm to the soil stack (orthogonal run ~1660 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein_walnut, W_shaft`
-- **info**: K_counter (kitchen_counter_through_wall, dishwasher): 8045 mm to the soil stack (orthogonal run ~9442 mm); 50 mm pipe at 1:100-1:50 fall needs 94-189 mm drop `K_counter, W_shaft`
-- **info**: K_counter (kitchen_counter_through_wall, sink): 8208 mm to the soil stack (orthogonal run ~10142 mm); 40 mm pipe at 1:100-1:50 fall needs 101-203 mm drop `K_counter, W_shaft`
+- **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 644 mm to the soil stack (orthogonal run ~818 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
+- **info**: I_wc_fontein_walnut (hand_basin): 1189 mm to the soil stack (orthogonal run ~1666 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein_walnut, W_shaft`
+- **info**: K_counter (kitchen_counter_through_wall, dishwasher): 8044 mm to the soil stack (orthogonal run ~9436 mm); 50 mm pipe at 1:100-1:50 fall needs 94-189 mm drop `K_counter, W_shaft`
+- **info**: K_counter (kitchen_counter_through_wall, sink): 8207 mm to the soil stack (orthogonal run ~10136 mm); 40 mm pipe at 1:100-1:50 fall needs 101-203 mm drop `K_counter, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
@@ -66,7 +66,7 @@
 
 ## Metrics
 
-- Room area: 90.0 m2 (dining 13.1, hall 5.2, kitchen 28.4, living 30.7, stair 2.1, storage 9.2, technical 0.3, wc 1.1)
+- Room area: 89.9 m2 (dining 13.1, hall 5.2, kitchen 28.4, living 30.7, stair 2.1, storage 9.1, technical 0.3, wc 1.1)
 - Counts: items 24, walls_removed 3, walls_added 5, openings_removed 3, openings_added 3, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3730 mm
 - Work triangle: sink-hob 1575 mm, hob-fridge 4965 mm, fridge-sink 3392 mm, sum 9932 mm
@@ -80,17 +80,17 @@
 | stair foot F_stair | 1210 |
 | door O_toilet (wc/bathroom) | 1210 |
 
-Soil stack (W_shaft centre) at (2836.5, 1080.0)
+Soil stack (W_shaft centre) at (2830.5, 1080.0)
 
 | Item | Type | Role | Straight (mm) | Orthogonal (mm) | Pipe | Drop 1:100-1:50 (mm) |
 |---|---|---|---:|---:|---:|---:|
-| I_wc_toilet_new | toilet_bowl_wall_hung |  | 642 | 812 | 110 | 8-16 |
-| I_wc_fontein_walnut | hand_basin |  | 1186 | 1660 | 40 | 17-33 |
-| K_counter | kitchen_counter_through_wall | dishwasher | 8045 | 9442 | 50 | 94-189 |
-| K_counter | kitchen_counter_through_wall | sink | 8208 | 10142 | 40 | 101-203 |
+| I_wc_toilet_new | toilet_bowl_wall_hung |  | 644 | 818 | 110 | 8-16 |
+| I_wc_fontein_walnut | hand_basin |  | 1189 | 1666 | 40 | 17-33 |
+| K_counter | kitchen_counter_through_wall | dishwasher | 8044 | 9436 | 50 | 94-189 |
+| K_counter | kitchen_counter_through_wall | sink | 8207 | 10136 | 40 | 101-203 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|
 | R_toilet | wc | 940 x 1120 | 1.05 | 630 |
 
-- Clear height after floor build-up: R_living 2450, R_hall 2450, R_toilet 2450, R_meterkast 2450, R_stair 2450, R_storage 2350, R_kast 2130, R_kitchen 2350, R_kitchen_strip 2450, R_dining 2350
+- Clear height after floor build-up: R_living 2450, R_hall 2471, R_toilet 2471, R_meterkast 2471, R_stair 2450, R_storage 2469, R_kast 2130, R_kitchen 2350, R_kitchen_strip 2450, R_dining 2350

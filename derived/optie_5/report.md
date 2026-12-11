@@ -43,8 +43,8 @@
 
 ## Drains and soil stack
 
-- **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 642 mm to the soil stack (orthogonal run ~812 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
-- **info**: I_wc_fontein_walnut (hand_basin): 1186 mm to the soil stack (orthogonal run ~1660 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein_walnut, W_shaft`
+- **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 644 mm to the soil stack (orthogonal run ~818 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
+- **info**: I_wc_fontein_walnut (hand_basin): 1189 mm to the soil stack (orthogonal run ~1666 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein_walnut, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
@@ -69,7 +69,7 @@
 
 ## Metrics
 
-- Room area: 89.4 m2 (dining 24.5, hall 16.5, kitchen 20.2, living 24.9, stair 2.1, technical 0.3, wc 1.1)
+- Room area: 89.4 m2 (dining 24.6, hall 16.4, kitchen 20.2, living 24.8, stair 2.1, technical 0.3, wc 1.1)
 - Counts: items 16, walls_removed 3, walls_added 6, openings_removed 8, openings_added 9, openings_modified 1, rooms_removed 1, rooms_added 3
 - Counter length: 8860 mm
 - Work triangle: sink-hob 2467 mm, hob-fridge 4169 mm, fridge-sink 2814 mm, sum 9451 mm
@@ -81,15 +81,15 @@
 | stair foot F_stair | 1210 |
 | door O_toilet (wc/bathroom) | 1210 |
 
-Soil stack (W_shaft centre) at (2836.5, 1080.0)
+Soil stack (W_shaft centre) at (2830.5, 1080.0)
 
 | Item | Type | Role | Straight (mm) | Orthogonal (mm) | Pipe | Drop 1:100-1:50 (mm) |
 |---|---|---|---:|---:|---:|---:|
-| I_wc_toilet_new | toilet_bowl_wall_hung |  | 642 | 812 | 110 | 8-16 |
-| I_wc_fontein_walnut | hand_basin |  | 1186 | 1660 | 40 | 17-33 |
+| I_wc_toilet_new | toilet_bowl_wall_hung |  | 644 | 818 | 110 | 8-16 |
+| I_wc_fontein_walnut | hand_basin |  | 1189 | 1666 | 40 | 17-33 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|
 | R_toilet | wc | 940 x 1120 | 1.05 | 630 |
 
-- Clear height after floor build-up: R_living 2450, R_hall 2450, R_toilet 2450, R_meterkast 2450, R_stair 2450, R_storage 2350, R_kast 2130, R_dining_o5 2350, R_dining_strip_o5 2450, R_kitchen_o5 2350
+- Clear height after floor build-up: R_living 2450, R_hall 2471, R_toilet 2471, R_meterkast 2471, R_stair 2450, R_storage 2469, R_kast 2130, R_dining_o5 2350, R_dining_strip_o5 2450, R_kitchen_o5 2350

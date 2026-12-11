@@ -5,6 +5,7 @@ from __future__ import annotations
 from tirol.design.apply import apply_variant
 from tirol.design.checks import Report, check_variant
 from tirol.design.model import Variant
+from tirol.plan import Plan
 
 BASE_ITEMS = ["I_wc_toilet", "I_wc_fontein"]  # existing WC fittings in plan.json; dropped so tests start empty
 
@@ -52,9 +53,14 @@ def test_sofa_in_party_wall_is_error():
     assert finding.where == (5150, 6500)
 
 
+def storage_ceiling() -> int:
+    """Ceiling of the storage (x = -1000, y = 3000 lies in it): site-measured, so read it, don't hard-code it."""
+    return next(r for r in Plan.load().rooms if r["id"] == "R_storage")["ceiling_height"]
+
+
 def test_item_overlap_and_ceiling():
     r = run(items=[
-        {"id": "pax", "type": "wardrobe", "x": -1000, "y": 3000, "rotation": 90, "h": 2360},
+        {"id": "pax", "type": "wardrobe", "x": -1000, "y": 3000, "rotation": 90, "h": storage_ceiling() + 10},
         {"id": "a1", "type": "armchair", "x": 1000, "y": 4000},
         {"id": "a2", "type": "armchair", "x": 1400, "y": 4000},
     ])  # fmt: skip
@@ -63,12 +69,13 @@ def test_item_overlap_and_ceiling():
 
 
 def test_floor_to_ceiling_cabinet_warns_while_taller_errors():
-    r_fit = run(items=[{"id": "cab", "type": "wardrobe", "x": -1000, "y": 3000, "rotation": 90, "h": 2350}])
+    c = storage_ceiling()
+    r_fit = run(items=[{"id": "cab", "type": "wardrobe", "x": -1000, "y": 3000, "rotation": 90, "h": c}])
     assert r_fit.ok, r_fit.to_text()
     assert has(r_fit, "items", "warning", "cab", text="ceiling")
     assert not has(r_fit, "items", "error", "cab", text="ceiling")
 
-    r_tall = run(items=[{"id": "cab", "type": "wardrobe", "x": -1000, "y": 3000, "rotation": 90, "h": 2360}])
+    r_tall = run(items=[{"id": "cab", "type": "wardrobe", "x": -1000, "y": 3000, "rotation": 90, "h": c + 10}])
     assert not r_tall.ok
     assert has(r_tall, "items", "error", "cab", text="ceiling")
 
@@ -161,9 +168,12 @@ def test_door_swing_blocked_by_item():
     )
     assert has(r, "door_swings", "error", "O_living_hall", "chair")
     r2 = run(openings_modify=[{"id": "O_living_hall", "swing": {"into": "right", "hinge": "start"}}])
-    # only the (real) clash with the meterkast door, which also swings into the hall, may remain
+    # only the (real) clashes with the meterkast may remain: its door also swings into the hall, and the measured
+    # 823 opening (M11, 2026-12-10) lets a right-swinging leaf reach the meterkast wall W_mk
     others = [
-        f for f in r2.findings if f.check == "door_swings" and f.severity != "info" and "O_meterkast" not in f.ids
+        f
+        for f in r2.findings
+        if f.check == "door_swings" and f.severity != "info" and not {"O_meterkast", "W_mk"} & set(f.ids)
     ]
     assert not others, r2.to_text()
 

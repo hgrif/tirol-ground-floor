@@ -6,7 +6,7 @@
   {
    "id": "X_berging_kitchen_new",
    "name": "Storage partition, moved 500 towards the street",
-   "path": [[-2754.4, 7057], [-380, 7057]],
+   "path": [[-2754.4, 7057], [-388, 7057]],
    "thickness": 117,
    "grow": "left",
    "height": 2350,
@@ -32,7 +32,7 @@
   {
    "id": "R_storage",
    "name_en": "Storage (reduced by 500 towards the street)",
-   "polygon": [[-1993, 2466], [-380, 2466], [-380, 7057], [-2754.4, 7057]]
+   "polygon": [[-1993, 2471], [-388, 2471], [-388, 7057], [-2754.4, 7057]]
   }
  ]
 }
