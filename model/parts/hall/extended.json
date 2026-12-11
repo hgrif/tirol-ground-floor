@@ -6,7 +6,7 @@
   {
    "id": "W_entree_solid",
    "name": "Hall wall, solid part (old hall door closed up; TV on its living side)",
-   "path": [[3030, 1150], [3030, 2825]],
+   "path": [[3018, 1150], [3018, 2819]],
    "thickness": 70,
    "grow": "right",
    "height": 2450,
@@ -17,7 +17,7 @@
   {
    "id": "G_hall",
    "name": "Hall wall alongside the stair (solid since 2026-12-04; was glass), across the hall's garden end with the hall door",
-   "path": [[3030, 2825], [3030, 3950], [4210, 3950]],
+   "path": [[3018, 2819], [3018, 3950], [4210, 3950]],
    "thickness": 70,
    "grow": "right",
    "height": 2450,
@@ -28,7 +28,7 @@
   {
    "id": "W_stair_kast_o3",
    "name": "Under-stair cupboard (trapkast) enclosure, thin solid wall",
-   "path": [[4210, 3950], [4210, 5160], [5200, 5160]],
+   "path": [[4210, 3950], [4210, 5160], [5202, 5160]],
    "thickness": 70,
    "grow": "right",
    "height": 2450,
@@ -65,7 +65,7 @@
   {
    "id": "R_hall",
    "name_en": "Hall (extended alongside the stair)",
-   "polygon": [[3983, 0], [5200, 0], [5200, 2825], [4280, 2825], [4280, 3880], [3100, 3880], [3100, 1435], [3983, 1435]]
+   "polygon": [[3983, 0], [5202, 0], [5202, 2819], [4280, 2819], [4280, 3880], [3088, 3880], [3088, 1435], [3983, 1435]]
   },
   {"id": "R_stair", "name_en": "Stair (lower half open to the hall, trapkast under the upper half)"}
  ],

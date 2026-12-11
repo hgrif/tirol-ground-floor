@@ -1,40 +1,13 @@
 {
  "$schema": "../part.schema.json",
  "description": "optie_2 only (forked from sitting_nook 2026-12-08): the kitchen run wraps around the corner into the old shed (K_run_wrap on the dining side of the 1985 rear wall + K_shed_run along the shed's south lining, floor to ceiling since 2026-12-09), wall cabinets to the ceiling above the wrap (2026-12-10), one lounge chair in the shed's rear corner; room zone living, no lamps.",
- "requires": [
-  "shed_structure"
- ],
+ "requires": ["shed_structure"],
  "rooms_modify": [
   {
    "id": "R_kast",
    "name_en": "Sitting nook (insulated old shed)",
    "zone": "living",
-   "polygon": [
-    [
-     5200,
-     8792
-    ],
-    [
-     6090,
-     8792
-    ],
-    [
-     6090,
-     11512
-    ],
-    [
-     4350,
-     11512
-    ],
-    [
-     4350,
-     10835
-    ],
-    [
-     5200,
-     10835
-    ]
-   ],
+   "polygon": [[5202, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10847], [5202, 10847]],
    "note": "Lined interior of the old shed (150 mm W_shed_insul, 2130 mm ceiling), open to the kitchen / dining along the house-wall line x 5200 and along y 10835. Since 2026-12-08: base run K_shed_run along the south lining (y 8792-9412), lounge chair in the rear corner."
   }
  ],
@@ -43,7 +16,7 @@
    "id": "K_run_wrap",
    "type": "kitchen_run",
    "x": 4890,
-   "y": 9038.5,
+   "y": 9050.5,
    "rotation": 270,
    "w": 747,
    "d": 620,
@@ -64,7 +37,7 @@
    "id": "K_shed_run",
    "type": "kitchen_run_tall",
    "x": 5645,
-   "y": 9102,
+   "y": 9114,
    "rotation": 180,
    "w": 890,
    "d": 620,
@@ -76,7 +49,7 @@
    "id": "K_wall_cab_wrap",
    "type": "wall_cabinets",
    "x": 5015,
-   "y": 9038.5,
+   "y": 9050.5,
    "rotation": 270,
    "w": 747,
    "h": 890,
@@ -90,10 +63,7 @@
    "id": "O_shed_west_window",
    "wall": "X_kast",
    "kind": "window",
-   "y_range": [
-    11262,
-    11512
-   ],
+   "y_range": [11262, 11512],
    "height": 1800,
    "sill": 200,
    "segment": 3,
@@ -103,10 +73,7 @@
    "id": "O_shed_west_lining",
    "wall": "W_shed_insul",
    "kind": "opening",
-   "y_range": [
-    11262,
-    11512
-   ],
+   "y_range": [11262, 11512],
    "height": 1800,
    "sill": 200,
    "segment": 0,

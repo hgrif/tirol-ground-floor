@@ -18,15 +18,15 @@ Checks: 0 errors · 5 warnings · 3 info
 | room | zone | m² | lm | lm/m² | target | ~lux |
 |---|---|--:|--:|--:|--:|--:|
 | R_living Living room | living | 26.8 | 4750 | 177 | 150 | 71 |
-| R_hall Hall (1985: cross partition at y 3265) | hall | 5.2 | 1200 | 231 | 100 | 93 |
+| R_hall Hall (1985: cross partition at y 3265) | hall | 5.2 | 1200 | 230 | 100 | 92 |
 | R_toilet WC | wc | 1.1 | 600 | 570 | 150 | 228 |
-| R_meterkast Meter cupboard | technical | 0.3 | 300 | 1039 | 50 | 416 |
-| R_stair Stair + under-stair cupboard | stair | 2.1 | 400 | 193 | 100 | 77 |
-| R_storage Storage / mudroom (door to the living room) | hall | 11.3 | 1500 | 133 | 100 | 53 |
-| R_kast Old shed (insulated, cabinet alcove) | kitchen | 3.0 | 400 | 134 | 150 | 53 |
-| R_kitchen Kitchen (extension strip, counter on the 1985 rear-wall line) | kitchen | 9.9 | 5140 | 521 | 300 | 208 |
+| R_meterkast Meter cupboard | technical | 0.3 | 300 | 1024 | 50 | 410 |
+| R_stair Stair + under-stair cupboard | stair | 2.1 | 400 | 192 | 100 | 77 |
+| R_storage Storage / mudroom (door to the living room) | hall | 11.2 | 1500 | 134 | 100 | 53 |
+| R_kast Old shed (insulated, cabinet alcove) | kitchen | 3.0 | 400 | 134 | 150 | 54 |
+| R_kitchen Kitchen (extension strip, counter on the 1985 rear-wall line) | kitchen | 9.9 | 5140 | 520 | 300 | 208 |
 | R_dining Dining (kitchen bay of the extension) | dining | 23.1 | 4700 | 203 | 200 | 81 |
-| R_kitchen_strip Kitchen strip (open to the living room) | kitchen | 7.3 | 1350 | 185 | 200 | 74 |
+| R_kitchen_strip Kitchen strip (open to the living room) | kitchen | 7.3 | 1350 | 184 | 200 | 74 |
 
 ## Switching groups
 

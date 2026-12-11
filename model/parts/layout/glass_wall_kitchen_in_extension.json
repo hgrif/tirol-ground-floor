@@ -17,21 +17,21 @@
    "id": "R_kitchen",
    "name_en": "Kitchen (extension: bay in front of the reduced storage + strip behind the 1985 rear wall)",
    "zone": "kitchen",
-   "polygon": [[-2773.8, 7174], [-380, 7174], [-380, 8665], [5200, 8665], [5200, 10835], [650, 10835], [-3377.0, 10835]],
+   "polygon": [[-2773.8, 7174], [-388, 7174], [-388, 8677], [5202, 8677], [5202, 10847], [650, 10847], [-3377.0, 10847]],
    "ceiling_height": 2350
   },
   {
    "id": "R_kitchen_strip",
    "name_en": "Kitchen strip in the house (open to the living room, up to the 1985 rear wall)",
    "zone": "kitchen",
-   "polygon": [[0, 7174], [5200, 7174], [5200, 8400], [0, 8400]],
+   "polygon": [[0, 7174], [5202, 7174], [5202, 8410], [0, 8410]],
    "ceiling_height": 2450
   },
   {
    "id": "R_dining",
    "name_en": "Dining (rear-left bay)",
    "zone": "dining",
-   "polygon": [[-3377.0, 10835], [650, 10835], [610, 11530], [30, 13320], [-1640, 14340], [-2600, 14450], [-3953, 14287]],
+   "polygon": [[-3377.0, 10847], [650, 10847], [610, 11530], [30, 13320], [-1640, 14340], [-2600, 14450], [-3953, 14287]],
    "ceiling_height": 2350
   }
  ],
@@ -43,12 +43,12 @@
     [0, 0],
     [2573, 0],
     [2573, 1150],
-    [3030, 1150],
-    [3030, 3335],
+    [3018, 1150],
+    [3018, 3335],
     [4200, 3335],
     [4200, 5160],
-    [5200, 5160],
-    [5200, 7174],
+    [5202, 5160],
+    [5202, 7174],
     [0, 7174]
    ],
    "note": "Open to the kitchen strip at y 7174 (owner 2026-12-08: glass wall G_living removed; zone boundary only, no wall). 2026-12-08 (owner: hallway as optie_2/3): optie_1 uses the extended hall part, so the living room follows the hall's glass wall G_hall and the stair-cupboard wall (x 3030-4210, y 3950-5160), as R_living in optie_2/3."

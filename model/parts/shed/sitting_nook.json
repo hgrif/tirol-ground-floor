@@ -7,7 +7,7 @@
    "id": "R_kast",
    "name_en": "Sitting nook (insulated old shed)",
    "zone": "living",
-   "polygon": [[5200, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10835], [5200, 10835]],
+   "polygon": [[5202, 8792], [6090, 8792], [6090, 11512], [4350, 11512], [4350, 10847], [5202, 10847]],
    "note": "Lined interior of the old shed (150 mm W_shed_insul, 2130 mm ceiling), open to the kitchen / dining along the house-wall line x 5200 (main leg, y 8792..10835) and along y 10835 (rear leg, x 4350..5200); the corner (5200, 10835) is open floor, the end pillars sit flush with the lining. Main leg = two lounge chairs, rear leg = floor lamp."
   }
  ],

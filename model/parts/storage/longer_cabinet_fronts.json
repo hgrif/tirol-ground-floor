@@ -6,7 +6,7 @@
   {
    "id": "X_berging_kitchen_o2",
    "name": "Storage partition, moved towards the garden (cabinet fronts in line with the 1985 rear wall)",
-   "path": [[-2898.0, 7923], [-380, 7923]],
+   "path": [[-2898.0, 7923], [-388, 7923]],
    "thickness": 117,
    "grow": "left",
    "height": 2350,
@@ -28,7 +28,7 @@
    "note": "NEW opening in the load-bearing concrete end wall from the kitchen side into the storage; standard 900 door (owner, 2026-12-03), leaf opens into the storage, hinges on the partition side; drawn as a closed interior door in 3D (owner, 2026-12-04). Structural engineer."
   }
  ],
- "rooms_modify": [{"id": "R_storage", "zone": "storage", "polygon": [[-1993, 2466], [-380, 2466], [-380, 7923], [-2898.0, 7923]]}],
+ "rooms_modify": [{"id": "R_storage", "zone": "storage", "polygon": [[-1993, 2471], [-388, 2471], [-388, 7923], [-2898.0, 7923]]}],
  "items": [
   {
    "id": "S_cab_1",

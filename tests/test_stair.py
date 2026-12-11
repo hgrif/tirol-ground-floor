@@ -90,9 +90,13 @@ def test_pascal_scene_has_a_native_stair(name):
     assert sum(s["stepCount"] for s in segs) == st["stepCount"] == 13
     assert sum(s["height"] for s in segs) == pytest.approx(st["totalRise"], abs=1e-4) == pytest.approx(2.7)
     assert [s["stepCount"] for s in segs] == [8, 5]
-    # footprint box: starts at the front edge (y0 = 2825) in the middle of the width, travelling towards +y
-    assert st["position"] == [4.74, 0, -2.825] and st["rotation"] == pytest.approx(math.pi, abs=1e-5)
-    assert segs[0]["length"] + segs[1]["length"] == pytest.approx(2.255)
+    # footprint box: starts at the front edge (y0, site-measured ≈ 2819) in the middle of the width, towards +y
+    xs = [p[0] for p in next(f for f in plan.raw["fixtures"] if f["id"] == "F_stair")["polygon"]]
+    ys = [p[1] for p in next(f for f in plan.raw["fixtures"] if f["id"] == "F_stair")["polygon"]]
+    expected = [round((min(xs) + max(xs)) / 2000, 3), 0, -round(min(ys) / 1000, 3)]
+    assert st["position"] == pytest.approx(expected, abs=0.002)
+    assert st["rotation"] == pytest.approx(math.pi, abs=1e-5)
+    assert segs[0]["length"] + segs[1]["length"] == pytest.approx((max(ys) - min(ys)) / 1000, abs=0.002)
     # plan-left turn: Pascal's winder exit lies on the living-room side (plan x below the stair's centre line)
     winder = segs[1]["winder"]
     sign = -1 if winder["turn"] == "left" else 1

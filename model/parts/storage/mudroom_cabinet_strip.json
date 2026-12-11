@@ -6,7 +6,7 @@
   {
    "id": "X_berging_kitchen_o3",
    "name": "Storage partition, moved towards the garden (cabinet fronts in line with the 1985 rear wall)",
-   "path": [[-2898.0, 7923], [-380, 7923]],
+   "path": [[-2898.0, 7923], [-388, 7923]],
    "thickness": 117,
    "grow": "left",
    "height": 2350,
@@ -20,7 +20,7 @@
    "id": "R_storage",
    "name_en": "Storage / mudroom (door to the living room)",
    "zone": "hall",
-   "polygon": [[-1993, 2466], [-380, 2466], [-380, 7923], [-2898, 7923]],
+   "polygon": [[-1993, 2471], [-388, 2471], [-388, 7923], [-2898, 7923]],
    "note": "Owner 2026-12-08: the cabinet strip and its door are gone; the storage is reached from the street door O_berging_front and from the living room through the new door O_storage_living in W_left. The partition X_berging_kitchen_o3 (y 7923) is solid now."
   }
  ],

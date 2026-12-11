@@ -547,8 +547,9 @@ def _field(fig, name: str, x, y, w, h, multiline: bool = False) -> None:
     fig.tirol_fields.append((name, x, y - h + 0.002, w, h - 0.004, multiline))
 
 
-def add_form_fields(pdf_path: Path, page_fields: list[list[tuple]]) -> int:
-    """Turn the remembered boxes into AcroForm text fields (pymupdf), one list of fields per PDF page."""
+def add_form_fields(pdf_path: Path, page_fields: list[list[tuple]], values: dict[str, str] | None = None) -> int:
+    """Turn the remembered boxes into AcroForm text fields (pymupdf), one list of fields per PDF page.
+    ``values``: field name -> prefilled text (editable)."""
     import pymupdf as fitz
 
     doc = fitz.open(pdf_path)
@@ -566,6 +567,8 @@ def add_form_fields(pdf_path: Path, page_fields: list[list[tuple]]) -> int:
             wd.border_width = 0
             if multiline:
                 wd.field_flags |= fitz.PDF_TX_FIELD_IS_MULTILINE
+            if values and name in values:
+                wd.field_value = values[name]
             page.add_widget(wd)
             n += 1
     tmp = pdf_path.with_suffix(".tmp.pdf")
@@ -977,15 +980,23 @@ def build_pages(
     return pages
 
 
-def write_blank_pdf(raw: dict, path: Path, only: set[str] | None = None, hints: dict[str, str] | None = None) -> Path:
-    """Blank fillable sheets (form fields over every empty box), optionally only for some readings."""
+def write_blank_pdf(
+    raw: dict,
+    path: Path,
+    only: set[str] | None = None,
+    hints: dict[str, str] | None = None,
+    notes: dict[str, str] | None = None,
+) -> Path:
+    """Blank fillable sheets (form fields over every empty box), optionally only for some readings.
+    ``notes``: reading id -> text prefilled in its (still editable) notitie field, e.g. the earlier readings."""
     page_fields = []
     with PdfPages(path) as pdf:
         for _, fig in build_pages(raw, blank=True, only=only, hints=hints):
             pdf.savefig(fig)
             page_fields.append(getattr(fig, "tirol_fields", []))
             plt.close(fig)
-    add_form_fields(path, page_fields)
+    values = {f"{rid}_notitie": text for rid, text in (notes or {}).items()}
+    add_form_fields(path, page_fields, values)
     return path
 
 

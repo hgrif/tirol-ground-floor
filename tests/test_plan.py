@@ -1,3 +1,5 @@
+import pytest
+
 from tirol.export import export_geometry, opening_boxes
 from tirol.plan import Plan, footprint, room_table
 from tirol.validate import validate
@@ -9,8 +11,9 @@ def test_plan_validates():
 
 def test_original_house_matches_1985_drawing():
     rows = {r["id"]: r for r in room_table(Plan.load())}
-    assert rows["R_living"]["bbox_w_m"] == 5.2
-    assert rows["R_living"]["bbox_d_m"] == 8.4
+    # site-measured (2026-12-10: 5201 x 8414) within 2 cm of the 1985 drawing's 5200 x 8400
+    assert rows["R_living"]["bbox_w_m"] == pytest.approx(5.2, abs=0.02)
+    assert rows["R_living"]["bbox_d_m"] == pytest.approx(8.4, abs=0.02)
 
 
 def test_every_opening_resolves():

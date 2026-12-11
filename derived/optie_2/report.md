@@ -17,14 +17,14 @@
 - **warning**: K_wall_cab (wall_cabinets) top at 2440 mm is built to the 2450 mm ceiling of R_kitchen_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_wall_cab, R_kitchen_o2`
 - **info**: I_wc_cabinet (wc_wall_cabinet) is built around W_wc_koof on purpose (0.141 m2 of wall inside it) `I_wc_cabinet, W_wc_koof`
 - **info**: S_cab_1 (wardrobe) is built around X_slant on purpose (0.030 m2 of wall inside it) `S_cab_1, X_slant`
-- **info**: K_run_sink (kitchen_run) is built around W_rear_orig on purpose (0.095 m2 of wall inside it) `K_run_sink, W_rear_orig`
+- **info**: K_run_sink (kitchen_run) is built around W_rear_orig on purpose (0.092 m2 of wall inside it) `K_run_sink, W_rear_orig`
 - **info**: K_island (kitchen_island) is built around W_rear_orig on purpose (0.167 m2 of wall inside it) `K_island, W_rear_orig`
 
 ## Walkway widths
 
 - **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_kast, R_living_o2`
 - **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run_wrap, K_run_sink, K_island`
-- **info**: front door -> garden door O_dining_doors: narrowest free width 1120 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
+- **info**: front door -> garden door O_dining_doors: narrowest free width 1130 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
 - **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
 - **info**: front door -> door O_toilet (wc/bathroom): narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_toilet`
@@ -45,10 +45,10 @@
 
 ## Drains and soil stack
 
-- **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 642 mm to the soil stack (orthogonal run ~812 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
-- **info**: I_wc_fontein_walnut (hand_basin): 1186 mm to the soil stack (orthogonal run ~1660 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein_walnut, W_shaft`
-- **info**: K_run_sink (kitchen_run, sink): 6519 mm to the soil stack (orthogonal run ~8234 mm); 40 mm pipe at 1:100-1:50 fall needs 82-165 mm drop `K_run_sink, W_shaft`
-- **info**: K_run_sink (kitchen_run, dishwasher): 7091 mm to the soil stack (orthogonal run ~8834 mm); 50 mm pipe at 1:100-1:50 fall needs 88-177 mm drop `K_run_sink, W_shaft`
+- **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 644 mm to the soil stack (orthogonal run ~818 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
+- **info**: I_wc_fontein_walnut (hand_basin): 1189 mm to the soil stack (orthogonal run ~1666 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein_walnut, W_shaft`
+- **info**: K_run_sink (kitchen_run, sink): 6520 mm to the soil stack (orthogonal run ~8240 mm); 40 mm pipe at 1:100-1:50 fall needs 82-165 mm drop `K_run_sink, W_shaft`
+- **info**: K_run_sink (kitchen_run, dishwasher): 7093 mm to the soil stack (orthogonal run ~8840 mm); 50 mm pipe at 1:100-1:50 fall needs 88-177 mm drop `K_run_sink, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
@@ -71,7 +71,7 @@
 
 ## Metrics
 
-- Room area: 90.0 m2 (dining 33.0, hall 5.2, kitchen 16.9, living 20.2, stair 2.1, storage 11.3, technical 0.3, wc 1.1)
+- Room area: 89.9 m2 (dining 33.0, hall 5.2, kitchen 16.9, living 20.2, stair 2.1, storage 11.2, technical 0.3, wc 1.1)
 - Counts: items 37, walls_removed 3, walls_added 5, openings_removed 3, openings_added 4, openings_modified 0, rooms_removed 2, rooms_added 3
 - Counter length: 6242 mm
 - Work triangle: sink-hob 1820 mm, hob-fridge 2539 mm, fridge-sink 1800 mm, sum 6159 mm
@@ -80,22 +80,22 @@
 |---|---:|
 | living | 1210 |
 | kitchen work zone | 1210 |
-| garden door O_dining_doors | 1120 |
+| garden door O_dining_doors | 1130 |
 | garden door O_kitchen_doors | 1210 |
 | stair foot F_stair | 1210 |
 | door O_toilet (wc/bathroom) | 1210 |
 
-Soil stack (W_shaft centre) at (2836.5, 1080.0)
+Soil stack (W_shaft centre) at (2830.5, 1080.0)
 
 | Item | Type | Role | Straight (mm) | Orthogonal (mm) | Pipe | Drop 1:100-1:50 (mm) |
 |---|---|---|---:|---:|---:|---:|
-| I_wc_toilet_new | toilet_bowl_wall_hung |  | 642 | 812 | 110 | 8-16 |
-| I_wc_fontein_walnut | hand_basin |  | 1186 | 1660 | 40 | 17-33 |
-| K_run_sink | kitchen_run | sink | 6519 | 8234 | 40 | 82-165 |
-| K_run_sink | kitchen_run | dishwasher | 7091 | 8834 | 50 | 88-177 |
+| I_wc_toilet_new | toilet_bowl_wall_hung |  | 644 | 818 | 110 | 8-16 |
+| I_wc_fontein_walnut | hand_basin |  | 1189 | 1666 | 40 | 17-33 |
+| K_run_sink | kitchen_run | sink | 6520 | 8240 | 40 | 82-165 |
+| K_run_sink | kitchen_run | dishwasher | 7093 | 8840 | 50 | 88-177 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|
 | R_toilet | wc | 940 x 1120 | 1.05 | 630 |
 
-- Clear height after floor build-up: R_hall 2450, R_toilet 2450, R_meterkast 2450, R_stair 2450, R_storage 2350, R_kast 2130, R_living_o2 2450, R_kitchen_o2 2450, R_dining_o2 2350
+- Clear height after floor build-up: R_hall 2471, R_toilet 2471, R_meterkast 2471, R_stair 2450, R_storage 2469, R_kast 2130, R_living_o2 2450, R_kitchen_o2 2450, R_dining_o2 2350
