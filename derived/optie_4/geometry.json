@@ -4170,19 +4170,6 @@
    "product": "track_lights_colour_rails"
   },
   {
-   "id": "LF_din_pendant",
-   "type": "pendant",
-   "mount": "pendant",
-   "points": [
-    [
-     -2260.0,
-     12900.0
-    ]
-   ],
-   "ceiling": 2350.0,
-   "z": 1450.0
-  },
-  {
    "id": "LF_din_dl_1",
    "type": "downlight",
    "mount": "recessed",
