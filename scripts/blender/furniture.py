@@ -363,9 +363,10 @@ def _add_kitchen_features(f: StyledItemFrame, mats: dict, y_top: float, ly_cente
             f.box(lx, ly_center_feat, y_top - 0.002, 0.48, 0.34, 0.012, mats["hob_glass"])
             # Tap stem + curved spout on back edge of sink
             ty = ly_center_feat + 0.22
-            f.cyl(lx, ty, y_top, 0.032, 0.032, 0.28, mats["rvs_fittings"], segments=16)
-            f.box(lx, ty - 0.075, y_top + 0.265, 0.026, 0.16, 0.026, mats["rvs_fittings"])
-            f.cyl(lx, ty - 0.14, y_top + 0.21, 0.024, 0.024, 0.07, mats["rvs_fittings"], segments=16)
+            tap = mats.get("kitchen_tap", mats["rvs_fittings"])
+            f.cyl(lx, ty, y_top, 0.032, 0.032, 0.28, tap, segments=16)
+            f.box(lx, ty - 0.075, y_top + 0.265, 0.026, 0.16, 0.026, tap)
+            f.cyl(lx, ty - 0.14, y_top + 0.21, 0.024, 0.024, 0.07, tap, segments=16)
         elif role == "hob":
             # Flush black glass induction hob (760 x 520 mm)
             hw = min(0.76, f.w * 0.45)
@@ -392,6 +393,9 @@ def _module_seams(it: dict) -> list[float] | None:
     if not mods:
         return None
     return [float(m["x0"]) * MM for m in mods[1:]]
+
+
+WALL_CABINET_Z0 = 1.45  # m: underside of the wall units (library wall_cabinets z0 = 1450), top of the backsplash
 
 
 def _add_cabinet_seams(
@@ -1771,11 +1775,15 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         front_mat = accent_mat or (
             mats["kitchen_island_fronts"] if t == "kitchen_peninsula" else mats["kitchen_fronts"]
         )
-        f.box(0, 0.03, 0.0, w - 0.02, d - 0.08, plinth, mats["metal_hardware"])  # recessed plinth
+        f.box(0, 0.03, 0.0, w - 0.02, d - 0.08, plinth, mats.get("kitchen_plinth", mats["metal_hardware"]))  # recessed
         f.box(0, 0.01, plinth, w, d - 0.02, h - plinth - top, front_mat, bevel=0.008)  # carcass/fronts
         _add_cabinet_seams(f, -d / 2 + 0.004, plinth, h - plinth - top, mats)
         top_mat = mats["kitchen_island_worktop"] if t == "kitchen_peninsula" else mats["kitchen_worktop"]
         f.box(0, 0, h - top, w + 0.01, d + 0.01, top, top_mat, bevel=0.008)
+        if t == "kitchen_run" and "kitchen_backsplash" in mats:  # tiled band from worktop to wall-unit height
+            z_wall = WALL_CABINET_Z0 - f.z0
+            if z_wall > h + 0.1:
+                f.box(0, d / 2 - 0.006, h, w, 0.012, z_wall - h, mats["kitchen_backsplash"])
         _add_kitchen_features(f, mats, h)
 
     elif t in ("kitchen_island", "kitchen_counter_through_wall") and it.get("back_cabinets"):
@@ -1824,13 +1832,13 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
     elif t in ("kitchen_run_tall", "oven_column", "fridge_tall", "fridge_american"):
         plinth = 0.10
         front_mat = accent_mat or mats["kitchen_fronts"]
-        f.box(0, 0.03, 0.0, w - 0.02, d - 0.08, plinth, mats["metal_hardware"])
+        f.box(0, 0.03, 0.0, w - 0.02, d - 0.08, plinth, mats.get("kitchen_plinth", mats["metal_hardware"]))
         f.box(0, 0, plinth, w, d, h - plinth, front_mat, bevel=0.006)
         _add_cabinet_seams(f, -d / 2 - 0.001, plinth, h - plinth, mats)
         _add_built_in_ovens(f, mats, plinth)
 
     elif t == "wall_cabinets":
-        front_mat = accent_mat or mats["kitchen_fronts"]
+        front_mat = accent_mat or mats.get("kitchen_wall_fronts", mats["kitchen_fronts"])
         f.box(0, 0, 0.0, w, d, h, front_mat, bevel=0.006)
         _add_cabinet_seams(f, -d / 2 - 0.001, 0.0, h, mats)
 

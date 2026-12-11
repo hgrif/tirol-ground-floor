@@ -380,6 +380,17 @@ def _image_tile(nt, bsdf, spec: dict, rough: float, bump_s: float) -> None:
     if spec.get("mapping") == "object":  # tiled in the object's own frame (rugs: real-size meshes, scale 1)
         coord = nt.nodes.new("ShaderNodeTexCoord")
         src_sock = coord.outputs["Object"]
+    elif spec.get("mapping") == "wall":  # vertical faces (backsplash): world (x + y, z), as _tile_grid does
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(nt.nodes.new("ShaderNodeNewGeometry").outputs["Position"], sep.inputs["Vector"])
+        add = nt.nodes.new("ShaderNodeMath")
+        add.operation = "ADD"
+        nt.links.new(sep.outputs["X"], add.inputs[0])
+        nt.links.new(sep.outputs["Y"], add.inputs[1])
+        comb = nt.nodes.new("ShaderNodeCombineXYZ")
+        nt.links.new(add.outputs["Value"], comb.inputs["X"])
+        nt.links.new(sep.outputs["Z"], comb.inputs["Y"])
+        src_sock = comb.outputs["Vector"]
     else:
         src_sock = nt.nodes.new("ShaderNodeNewGeometry").outputs["Position"]
     sx = 1000.0 / float(spec["tile_size_mm"])  # world metres -> tile repeats
@@ -569,6 +580,13 @@ def build_style_palette(style: dict) -> dict[str, bpy.types.Material]:
     }
     out: dict[str, bpy.types.Material] = {}
     defaults["kitchen_island_worktop"] = {**defaults["kitchen_worktop"], **mats_spec.get("kitchen_worktop", {})}
+    # Optional kitchen slots (style 2026-12-11): unset = same as the slot they split off from, so older styles render
+    # as before. kitchen_wall_fronts = wall units, kitchen_plinth = recessed kitchen plinths, kitchen_tap = sink tap.
+    for key, base in (("kitchen_wall_fronts", "kitchen_fronts"), ("kitchen_plinth", "metal_hardware"),
+                      ("kitchen_tap", "rvs_fittings")):  # fmt: skip
+        defaults[key] = {**defaults[base], **mats_spec.get(base, {})}
+    if "kitchen_backsplash" in mats_spec:  # only styles that define it get a backsplash panel (furniture.py)
+        defaults["kitchen_backsplash"] = {}
     for key, dspec in defaults.items():
         merged = {**dspec, **mats_spec.get(key, {})}
         out[key] = build_pbr_material(f"style_{key}", merged)

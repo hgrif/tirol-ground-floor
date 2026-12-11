@@ -377,7 +377,8 @@
      "default": "world",
      "enum": [
       "world",
-      "object"
+      "object",
+      "wall"
      ],
      "title": "Mapping",
      "type": "string"
@@ -465,6 +466,18 @@
   "title": {
    "title": "Title",
    "type": "string"
+  },
+  "extends": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Extends"
   },
   "status": {
    "default": "draft",

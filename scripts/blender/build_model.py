@@ -161,7 +161,14 @@ def load_style_json(style_arg: str | None) -> dict | None:
             p = cand
     if not p.exists():
         raise SystemExit(f"style profile not found: {style_arg}")
-    return json.loads(p.read_text())
+    raw = json.loads(p.read_text())
+    if raw.get("extends"):  # same merge as tirol.style.model.resolve_style_json
+        parent = load_style_json(raw["extends"])
+        merged = {**parent, **raw}
+        for key in ("materials", "furniture_assets", "reference_boards"):
+            merged[key] = {**parent.get(key, {}), **raw.get(key, {})}
+        return merged
+    return raw
 
 
 def reset_scene() -> None:

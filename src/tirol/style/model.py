@@ -7,6 +7,7 @@ It never overrides geometry or dimensions — those live strictly in `model/plan
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 from typing import Literal
@@ -83,8 +84,9 @@ class MaterialSpec(_Strict):
     tile_size_y_mm: float | None = Field(default=None, gt=0.0)
     rotation_deg: float = 0.0  # image_tile: rotate the tile grid about Z (45 = laid diagonally to the house grid)
     # image_tile: "world" = one grid through all rooms (floors); "object" = tiled in each object's own frame from its
-    # centre, so it turns with the item and a round item shows the image clipped to its outline (rugs)
-    mapping: Literal["world", "object"] = "world"
+    # centre, so it turns with the item and a round item shows the image clipped to its outline (rugs); "wall" = world
+    # (x + y, z) on vertical faces (backsplash tiles)
+    mapping: Literal["world", "object", "wall"] = "world"
     note: str = ""
     # Layer-2 AI mood: binding wording for this material; with `texture` the image is attached as a sample
     ai_prompt: str | None = None
@@ -162,6 +164,7 @@ class StyleProfile(_Strict):
     schema_ref: str | None = Field(default=None, alias="$schema")
     name: str
     title: str
+    extends: str | None = None  # parent style: its fields, with `materials` / `furniture_assets` merged per key
     status: StyleStatus = "draft"
     description: str = ""
     inspiration_dir: str | None = None
@@ -191,10 +194,33 @@ def load_style(name_or_path: str | Path) -> StyleProfile:
     path = style_path(name_or_path)
     if not path.exists():
         raise FileNotFoundError(f"style profile not found: {path}")
-    s = StyleProfile.model_validate_json(path.read_text())
+    s = StyleProfile.model_validate(resolve_style_json(path))
     if s.name != path.stem:
         raise ValueError(f"style name {s.name!r} must equal its file name {path.stem!r}")
     return s
+
+
+MERGED_KEYS = ("materials", "furniture_assets", "reference_boards")
+
+
+def resolve_style_json(path: Path, _seen: tuple[str, ...] = ()) -> dict:
+    """Raw style JSON with its `extends` chain applied: the child's top-level fields win, and `materials`,
+    `furniture_assets` and `reference_boards` merge key by key (a child material replaces the parent's whole spec).
+    Mirrored in scripts/blender/build_model.py (`load_style_json`), which cannot import tirol."""
+    raw = json.loads(path.read_text())
+    parent_name = raw.get("extends")
+    if not parent_name:
+        return raw
+    if parent_name in _seen or parent_name == path.stem:
+        raise ValueError(f"style {path.stem!r}: circular extends via {parent_name!r}")
+    parent_path = style_path(parent_name)
+    if not parent_path.exists():
+        raise FileNotFoundError(f"style {path.stem!r} extends missing style {parent_name!r}")
+    parent = resolve_style_json(parent_path, (*_seen, path.stem))
+    merged = {**parent, **raw}
+    for key in MERGED_KEYS:
+        merged[key] = {**parent.get(key, {}), **raw.get(key, {})}
+    return merged
 
 
 def list_styles() -> list[str]:
