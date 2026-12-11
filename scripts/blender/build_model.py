@@ -39,6 +39,7 @@ if str(ROOT / "src") not in sys.path:  # pure-Python plan helpers (tirol.stair) 
     sys.path.append(str(ROOT / "src"))
 
 import furniture as styled_furniture
+import light_fittings
 import materials as styled_materials
 import wall_art
 
@@ -1137,6 +1138,12 @@ def build(geo: dict, style: dict | None = None) -> dict:
         else:
             build_items(geo["items"], cols["Items"], scale_coll=cols["ScaleFigures"])
 
+    if geo.get("lighting"):  # the variant's light fittings (model/lighting/<variant>.json via geometry.json)
+        cols["Fittings"] = collection("Fittings")  # ceiling-hung: shown only in views with ceilings
+        room_coll = cols.get("Items") or collection("Items")
+        n_fit = light_fittings.build_fittings(geo["lighting"], cols["Fittings"], room_coll)
+        print(f"[build_model] {n_fit} light fittings from the lighting plan")
+
     bounds = footprint_bounds(geo)
     if styled:
         cols["Exterior"] = collection("Exterior")
@@ -1475,6 +1482,12 @@ def build_item(it: dict, coll) -> None:
         f.box(0, -0.02, 0.30, w - 0.04, d - 0.08, max(h - 0.30, 0.15), white)  # mattress
         f.box(0, d / 2 - 0.04, 0.0, w, 0.08, 0.95, item_mat("bedroom"))  # headboard (head end = local +y)
         f.box(0, d / 2 - 0.35, h, w - 0.2, 0.40, 0.08, item_mat("_pillow", (0.88, 0.88, 0.92)))
+    elif t == "curtain":  # linen panel on a ceiling rail, same builder as the styled mode
+        styled_furniture.build_curtain(
+            styled_furniture.StyledItemFrame(it, coll),
+            styled_furniture.linen_material(it.get("color")),
+            item_mat("_chrome", (0.75, 0.75, 0.78), roughness=0.15),
+        )
     elif t == "wall_light":  # owner's pick: opal-glass pebble sconce, same builder as the styled mode
         styled_furniture.build_wall_light(
             styled_furniture.StyledItemFrame(it, coll), styled_furniture.opal_glass_material()
@@ -2559,6 +2572,8 @@ def render_all(
         for name in wall_sets:
             lc[name].exclude = name != wall_set
         lc["Ceilings"].exclude = not ceilings
+        if "Fittings" in lc:  # ceiling-hung light fittings float in the air in open-top views
+            lc["Fittings"].exclude = not ceilings
         lc["Labels"].exclude = label_z is None  # variant perspective views: no labels inside furniture
         if "Exterior" in lc:
             lc["Exterior"].exclude = not show_ext

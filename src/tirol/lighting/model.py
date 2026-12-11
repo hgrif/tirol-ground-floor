@@ -103,6 +103,9 @@ class Fixture(_Strict):
     z: float | None = None  # wall lights: centre height; pendants: underside of the shade; default from type / item
     lumens: float | None = None  # override (per fixture, per metre for led_strip, per spot for track)
     kelvin: int = 2700
+    # finish for the Blender model (sRGB hex): rail / shade / body colour, and the spots' colour on a track
+    color: str | None = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
+    accent: str | None = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
     outdoor: bool = False
     label: str = ""
     note: str = ""
@@ -251,4 +254,48 @@ def place_fixtures(lp: LightingPlan, items_by_id: dict) -> list[PlacedFixture]:
         if z is None and lt.mount == "wall":
             z = 1800.0
         out.append(PlacedFixture(f, lt, [(float(x), float(y))], z, per))
+    return out
+
+
+def fixtures_geometry(lp: LightingPlan, items_by_id: dict, geo: dict) -> list[dict]:
+    """geometry.json "lighting" entries: the fittings the Blender build draws (scripts/blender/light_fittings.py).
+
+    Skips fittings that *are* a variant item (``item``: the item is drawn already) and outdoor fittings. Adds what the
+    3D build needs and the plan does not say: ``ceiling`` (mm, the ceiling height of the room the fitting hangs in)
+    and, for wall-mounted types, ``rotation_deg`` facing away from the nearest wall (item convention: front = local -y).
+    """
+    from shapely.geometry import Point, Polygon
+    from shapely.ops import nearest_points
+
+    rooms = [(Polygon(r["polygon"]), float(r.get("ceiling_height") or 2350)) for r in geo.get("rooms", [])]
+    walls = [Polygon(w["polygon"]) for w in geo.get("walls", []) if len(w.get("polygon", [])) >= 3]
+    out: list[dict] = []
+    for pf in place_fixtures(lp, items_by_id):
+        f = pf.spec
+        if f.item is not None or f.outdoor:
+            continue
+        ax, ay = pf.anchor
+        pt = Point(ax, ay)
+        ceiling = next((h for poly, h in rooms if poly.covers(pt)), None)
+        if ceiling is None and rooms:
+            ceiling = min(rooms, key=lambda r: r[0].distance(pt))[1]
+        e = {
+            "id": f.id,
+            "type": f.type,
+            "mount": pf.type.mount,
+            "points": [[round(x, 1), round(y, 1)] for x, y in pf.points],
+            "ceiling": ceiling or 2350.0,
+            **({"path": [[round(x, 1), round(y, 1)] for x, y in f.path]} if f.path else {}),
+            **({"z": pf.z} if pf.z is not None else {}),
+            **({"color": f.color} if f.color else {}),
+            **({"accent": f.accent} if f.accent else {}),
+            **({"product": f.product} if f.product else {}),
+        }
+        if pf.type.mount == "wall" and walls:
+            wall = min(walls, key=lambda w: w.distance(pt))
+            near = nearest_points(wall, pt)[0]
+            nx, ny = ax - near.x, ay - near.y
+            if math.hypot(nx, ny) > 1e-6:
+                e["rotation_deg"] = round(math.degrees(math.atan2(nx, -ny)) % 360, 1)
+        out.append(e)
     return out

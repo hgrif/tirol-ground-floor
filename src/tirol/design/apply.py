@@ -243,6 +243,7 @@ def items_geometry(items: list[PlacedItem]) -> list[dict]:
             **({"style_tag": it.spec.style_tag} if it.spec.style_tag else {}),
             **({"color": it.spec.color} if it.spec.color else {}),
             **({"art": it.spec.art} if it.spec.art else {}),
+            **({"asset": it.spec.asset} if it.spec.asset else {}),
             **({"l_leg": min(it.lib.l_leg, it.w, it.d)} if it.lib.l_leg else {}),
         }
         for it in items
@@ -383,6 +384,10 @@ def variant_geometry(av: AppliedVariant) -> dict:
         geo["variant"]["camera"] = av.variant.camera.model_dump(exclude_none=True)
     if av.variant.cameras:
         geo["variant"]["cameras"] = {k: c.model_dump(exclude_none=True) for k, c in av.variant.cameras.items()}
+    from tirol.lighting.model import fixtures_geometry, lighting_path, load_lighting
+
+    if lighting_path(av.name).is_file():  # the variant's light fittings, drawn by the Blender build
+        geo["lighting"] = fixtures_geometry(load_lighting(av.name), {it.id: it for it in av.items}, geo)
     return geo
 
 

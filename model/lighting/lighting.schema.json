@@ -178,6 +178,32 @@
      "title": "Kelvin",
      "type": "integer"
     },
+    "color": {
+     "anyOf": [
+      {
+       "pattern": "^#[0-9A-Fa-f]{6}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Color"
+    },
+    "accent": {
+     "anyOf": [
+      {
+       "pattern": "^#[0-9A-Fa-f]{6}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Accent"
+    },
     "outdoor": {
      "default": false,
      "title": "Outdoor",

@@ -14,7 +14,8 @@
   "layout": "glass_wall_kitchen_in_extension",
   "kitchen": "island_parallel",
   "dining": "organic_table",
-  "living": "sofa_tv_unit_desk"
+  "living": "sofa_tv_unit_desk",
+  "decor": "optie_1_dressed"
  },
  "structural_notes": [
   "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230, lintels): no structural work there.",

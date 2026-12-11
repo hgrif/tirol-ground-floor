@@ -132,6 +132,10 @@ _ITEMS = [
     _i("wall_art", "Framed wall art", "living", 1000, 40, 1100, z0=1000, soft=True, resizable=True,
        min_w=100, max_w=2000, note="Wall-hung art frame or panel; does not block floor. `art` names the artwork "
        "(assets/art/<set>/manifest.json: image, shape, colour)."),
+    _i("curtain", "Curtain (linen on a ceiling rail, stacked open beside the glazing)", "living", 400, 120, 2330,
+       soft=True, resizable=True, min_w=150, max_w=4000,
+       note="Decor: a ceiling-to-floor (or sill) curtain panel, drawn open; w = stack width along the wall, d = depth "
+            "off the wall incl. the pleats, h = rail to hem (z0 = hem). Does not block the floor."),
     _i("stove", "Wood/pellet stove (if any)", "living", 600, 500, 1100, clearance={"front": 800}),
     # --- study / bedroom (ground-floor flexibility, e.g. future bedroom) ---------------------------------------
     _i("desk", "Desk (chair zone in front)", "study", 1400, 700, 750, clearance={"front": 900},

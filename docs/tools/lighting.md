@@ -12,8 +12,12 @@ uv run tirol lighting --schema         # rewrite model/lighting/lighting.schema.
 ## Where it lives and why
 
 - `model/lighting/<variant>.json` is the source of truth (format: `src/tirol/lighting/model.py`).
-- It sits **next to** the variant, not in a parts slot. Lights are not furniture: the furniture checks, the
-  Blender model and Pascal never see them, so a lighting edit changes no render.
+- It sits **next to** the variant, not in a parts slot. Lights are not furniture: the furniture checks and Pascal
+  never see them. The Blender build does (2026-12-11): `tirol render-variant` writes the resolved fittings into
+  `derived/<variant>/geometry.json` (`"lighting"`, `fixtures_geometry()`: spot points, ceiling height, wall facing) and
+  `scripts/blender/light_fittings.py` draws them, so a lighting edit needs `tirol render-variant <name>`
+  (`check-derived` says so) and invalidates that variant's render stamp. Optional `color` / `accent` (sRGB hex) give a
+  fitting its rail/shade and spot colour in the model.
 - It reads the composed variant for rooms, walls, doors and furniture. A fitting can be the variant's own pendant or
   floor lamp (`"item": "V_pendant_dining"`); it then takes that item's position. Its `z` is the *planned* hang
   height, and the check notes when the item is modelled at a different height.
@@ -66,8 +70,10 @@ item, duplicate ids).
 
 ## Not yet
 
-- Fittings are not in Blender: the evening render with real fittings as lights is the next step (asks first, like
-  every render). Exception: the owner's pebble wall lights (`wall_light` items, `model/products/wall_light_pebble_opal.json`)
+- Fittings are in Blender as **objects only** (rails + spots, pendant domes, ceiling discs, downlights, picture bars,
+  pebble sconces, floor lamps; lenses glow faintly but light nothing; ceiling-hung ones only in views with ceilings;
+  fittings linked to an `item` and outdoor ones are not drawn). Making them real lights for an evening render is the
+  next step (asks first, like every render). LED strips are not drawn yet. Separately: the owner's pebble wall lights (`wall_light` items, `model/products/wall_light_pebble_opal.json`)
   are furniture items, three on the pier in the 1985 rear wall in optie_1–3 (2026-12-11), with a practical light each.
 - optie_1–5 each have a first-draft plan (optie_3 2026-12-08, the others 2026-12-11), none agreed. Kitchen ceiling
   lights use the owner's coloured rail family (`model/products/track_lights_colour_rails.json`); other rooms ordinary fittings.

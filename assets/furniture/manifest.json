@@ -8,7 +8,9 @@
     "modern_wooden_cabinet": {"use_for": ["tv_unit", "sideboard"], "front_axis": "-y"},
     "modern_arm_chair_01": {"use_for": ["armchair"], "front_axis": "-y"},
     "coffee_table_round_01": {"use_for": ["coffee_table"], "front_axis": "-y"},
-    "throw_pillows_01": {"use_for": ["sofa_pillows"], "front_axis": "-y"}
+    "throw_pillows_01": {"use_for": ["sofa_pillows"], "front_axis": "-y"},
+    "potted_plant_01": {"use_for": ["plant (item asset: tall floor plant)"], "front_axis": "-y"},
+    "potted_plant_04": {"use_for": ["plant (item asset: small succulent)"], "front_axis": "-y"}
   },
   "hdris": {
     "kloofendal_48d_partly_cloudy_puresky": {"resolution": "2k"}

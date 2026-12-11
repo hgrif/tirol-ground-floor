@@ -246,6 +246,8 @@
    ],
    "count": 5,
    "product": "track_lights_colour_rails",
+   "color": "#B9888E",
+   "accent": "#9DB8CF",
    "note": "Pink surface-mounted rail (owner photo 2026-12-11) on the concrete slab of the kitchen strip, 350 mm in front of the counter's house side; light-blue spots on the counter and the strip. Fed from one ceiling point."
   },
   {
@@ -266,6 +268,8 @@
    "count": 5,
    "z": 2100,
    "product": "track_lights_colour_rails",
+   "color": "#BC7231",
+   "accent": "#579B64",
    "note": "Orange rail on two wires (owner photo 2026-12-11) where a pendant over the counter would go; the counter's garden half is under the lichtstraat, so the rail hangs from the extension ceiling just garden side of the lightwell edge (y 9490), 365 mm from the counter front, underside ~2100 (ceiling 2350); green spots tilted back onto hob, sink and dishwasher. Check joist direction for the wire fixings."
   },
   {
@@ -285,6 +289,8 @@
    ],
    "count": 6,
    "product": "track_lights_colour_rails",
+   "color": "#1E1C1A",
+   "accent": "#A25222",
    "note": "Black rail recessed flush in the plasterboard ceiling (owner photo 2026-12-11); rust spots for general light between counter and garden glazing and onto the shed nook. Needs a ~50-80 mm void, like a downlight."
   },
   {
@@ -304,6 +310,8 @@
    ],
    "count": 4,
    "product": "track_lights_colour_rails",
+   "color": "#1E1C1A",
+   "accent": "#A25222",
    "note": "Second black flush rail, parallel to the tall units on X_slant (~600 mm in front of them): spots on the oven, fridge and freezer fronts. Plasterboard ceiling of the extension."
   },
   {
@@ -315,7 +323,8 @@
    "y": 12035,
    "z": 1450,
    "lumens": 1200,
-   "note": "Ceiling point over the centre of the organic 2500 table; underside 700 above the table."
+   "color": "#B5651D",
+   "note": "Ceiling point over the centre of the organic 2500 table; underside 700 above the table. Blender: amber glass dome (colour from data/inspiratie/tirol-meubels/01, an amber mushroom pendant over a dining table)."
   },
   {
    "id": "LF_din_dl_1",

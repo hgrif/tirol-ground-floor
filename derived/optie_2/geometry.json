@@ -4665,5 +4665,468 @@
     "orientation": "portrait"
    }
   }
- }
+ },
+ "lighting": [
+  {
+   "id": "LF_liv_track",
+   "type": "track",
+   "mount": "track",
+   "points": [
+    [
+     1900.0,
+     1060.0
+    ],
+    [
+     1900.0,
+     1780.0
+    ],
+    [
+     1900.0,
+     2500.0
+    ],
+    [
+     1900.0,
+     3220.0
+    ],
+    [
+     1900.0,
+     3940.0
+    ]
+   ],
+   "ceiling": 2450.0,
+   "path": [
+    [
+     1900.0,
+     700.0
+    ],
+    [
+     1900.0,
+     4300.0
+    ]
+   ]
+  },
+  {
+   "id": "LF_liv_picture",
+   "type": "picture_light",
+   "mount": "wall",
+   "points": [
+    [
+     20.0,
+     2250.0
+    ]
+   ],
+   "ceiling": 2450.0,
+   "z": 2150.0,
+   "rotation_deg": 90.0
+  },
+  {
+   "id": "LF_liv_wall_1",
+   "type": "wall_light",
+   "mount": "wall",
+   "points": [
+    [
+     20.0,
+     4350.0
+    ]
+   ],
+   "ceiling": 2450.0,
+   "z": 1700.0,
+   "rotation_deg": 90.0
+  },
+  {
+   "id": "LF_liv_wall_2",
+   "type": "wall_light",
+   "mount": "wall",
+   "points": [
+    [
+     3010.0,
+     1700.0
+    ]
+   ],
+   "ceiling": 2450.0,
+   "z": 1700.0,
+   "rotation_deg": 270.0
+  },
+  {
+   "id": "LF_liv_floor",
+   "type": "floor_lamp",
+   "mount": "plug",
+   "points": [
+    [
+     300.0,
+     4050.0
+    ]
+   ],
+   "ceiling": 2450.0
+  },
+  {
+   "id": "LF_kit_track_surface",
+   "type": "track",
+   "mount": "track",
+   "points": [
+    [
+     4200.0,
+     5683.3
+    ],
+    [
+     4200.0,
+     6150.0
+    ],
+    [
+     4200.0,
+     6616.7
+    ],
+    [
+     4200.0,
+     7083.3
+    ],
+    [
+     4200.0,
+     7550.0
+    ],
+    [
+     4200.0,
+     8016.7
+    ]
+   ],
+   "ceiling": 2450.0,
+   "path": [
+    [
+     4200.0,
+     5450.0
+    ],
+    [
+     4200.0,
+     8250.0
+    ]
+   ],
+   "product": "track_lights_colour_rails"
+  },
+  {
+   "id": "LF_kit_track_susp",
+   "type": "track",
+   "mount": "track",
+   "points": [
+    [
+     2760.0,
+     6981.2
+    ],
+    [
+     2760.0,
+     7343.8
+    ],
+    [
+     2760.0,
+     7706.2
+    ],
+    [
+     2760.0,
+     8068.8
+    ]
+   ],
+   "ceiling": 2450.0,
+   "path": [
+    [
+     2760.0,
+     6800.0
+    ],
+    [
+     2760.0,
+     8250.0
+    ]
+   ],
+   "z": 2100.0,
+   "product": "track_lights_colour_rails"
+  },
+  {
+   "id": "LF_kit_track_flush",
+   "type": "track",
+   "mount": "track",
+   "points": [
+    [
+     1800.0,
+     10000.0
+    ],
+    [
+     2400.0,
+     10000.0
+    ],
+    [
+     3000.0,
+     10000.0
+    ],
+    [
+     3600.0,
+     10000.0
+    ],
+    [
+     4200.0,
+     10000.0
+    ]
+   ],
+   "ceiling": 2350.0,
+   "path": [
+    [
+     1500.0,
+     10000.0
+    ],
+    [
+     4500.0,
+     10000.0
+    ]
+   ],
+   "product": "track_lights_colour_rails"
+  },
+  {
+   "id": "LF_kit_task_run",
+   "type": "led_strip",
+   "mount": "linear",
+   "points": [
+    [
+     4840.0,
+     6400.0
+    ],
+    [
+     4840.0,
+     8380.0
+    ]
+   ],
+   "ceiling": 2450.0,
+   "path": [
+    [
+     4840.0,
+     6400.0
+    ],
+    [
+     4840.0,
+     8380.0
+    ]
+   ],
+   "z": 1450.0
+  },
+  {
+   "id": "LF_kit_task_wrap",
+   "type": "led_strip",
+   "mount": "linear",
+   "points": [
+    [
+     4840.0,
+     8700.0
+    ],
+    [
+     4840.0,
+     9400.0
+    ]
+   ],
+   "ceiling": 2350.0,
+   "path": [
+    [
+     4840.0,
+     8700.0
+    ],
+    [
+     4840.0,
+     9400.0
+    ]
+   ],
+   "z": 1450.0
+  },
+  {
+   "id": "LF_din_pendant",
+   "type": "pendant",
+   "mount": "pendant",
+   "points": [
+    [
+     -1850.0,
+     11600.0
+    ]
+   ],
+   "ceiling": 2350.0,
+   "z": 1450.0
+  },
+  {
+   "id": "LF_din_dl_1",
+   "type": "downlight",
+   "mount": "recessed",
+   "points": [
+    [
+     -2500.0,
+     9050.0
+    ]
+   ],
+   "ceiling": 2350.0
+  },
+  {
+   "id": "LF_din_dl_2",
+   "type": "downlight",
+   "mount": "recessed",
+   "points": [
+    [
+     -900.0,
+     9050.0
+    ]
+   ],
+   "ceiling": 2350.0
+  },
+  {
+   "id": "LF_din_dl_3",
+   "type": "downlight",
+   "mount": "recessed",
+   "points": [
+    [
+     -3000.0,
+     10600.0
+    ]
+   ],
+   "ceiling": 2350.0
+  },
+  {
+   "id": "LF_din_dl_4",
+   "type": "downlight",
+   "mount": "recessed",
+   "points": [
+    [
+     -500.0,
+     10500.0
+    ]
+   ],
+   "ceiling": 2350.0
+  },
+  {
+   "id": "LF_din_dl_5",
+   "type": "downlight",
+   "mount": "recessed",
+   "points": [
+    [
+     -3200.0,
+     12700.0
+    ]
+   ],
+   "ceiling": 2350.0
+  },
+  {
+   "id": "LF_din_dl_6",
+   "type": "downlight",
+   "mount": "recessed",
+   "points": [
+    [
+     -500.0,
+     12300.0
+    ]
+   ],
+   "ceiling": 2350.0
+  },
+  {
+   "id": "LF_din_dl_7",
+   "type": "downlight",
+   "mount": "recessed",
+   "points": [
+    [
+     -2300.0,
+     13800.0
+    ]
+   ],
+   "ceiling": 2350.0
+  },
+  {
+   "id": "LF_mud_1",
+   "type": "downlight",
+   "mount": "recessed",
+   "points": [
+    [
+     -1250.0,
+     3500.0
+    ]
+   ],
+   "ceiling": 2469.0
+  },
+  {
+   "id": "LF_mud_2",
+   "type": "downlight",
+   "mount": "recessed",
+   "points": [
+    [
+     -1400.0,
+     5200.0
+    ]
+   ],
+   "ceiling": 2469.0
+  },
+  {
+   "id": "LF_mud_3",
+   "type": "downlight",
+   "mount": "recessed",
+   "points": [
+    [
+     -1550.0,
+     6900.0
+    ]
+   ],
+   "ceiling": 2469.0
+  },
+  {
+   "id": "LF_hall",
+   "type": "ceiling_light",
+   "mount": "surface",
+   "points": [
+    [
+     4500.0,
+     1600.0
+    ]
+   ],
+   "ceiling": 2471.0
+  },
+  {
+   "id": "LF_stair",
+   "type": "wall_light",
+   "mount": "wall",
+   "points": [
+    [
+     5190.0,
+     4000.0
+    ]
+   ],
+   "ceiling": 2450.0,
+   "z": 2100.0,
+   "rotation_deg": 270.0
+  },
+  {
+   "id": "LF_wc",
+   "type": "ceiling_light",
+   "mount": "surface",
+   "points": [
+    [
+     3350.0,
+     470.0
+    ]
+   ],
+   "ceiling": 2471.0
+  },
+  {
+   "id": "LF_mk",
+   "type": "ceiling_light",
+   "mount": "surface",
+   "points": [
+    [
+     3500.0,
+     1190.0
+    ]
+   ],
+   "ceiling": 2471.0
+  },
+  {
+   "id": "LF_nook_wall",
+   "type": "wall_light",
+   "mount": "wall",
+   "points": [
+    [
+     6080.0,
+     10000.0
+    ]
+   ],
+   "ceiling": 2130.0,
+   "z": 1600.0,
+   "rotation_deg": 270.0
+  }
+ ]
 }
