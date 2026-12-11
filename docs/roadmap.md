@@ -153,6 +153,12 @@ milling for underfloor heating; permit check for any footprint change.
     parquet floor (new `image_tile` pattern: real-size tile texture `assets/textures/floor_versailles_oak_600.jpg`),
     khaki-sand cabinet fronts and dusty-rose velvet sofa (colours pixel-measured from the two `tirol-woonkamer` pins).
     Styled renders not yet refreshed.
+  - Kitchen look changed (owner, 2026-12-11, `tirol_main`, all options; pin `tirol-keuken/05_…338.jpg`): handleless
+    walnut-veneer wall units, matte greige base/tall fronts (replace the khaki-sand of 2026-12-04) on a near-black plinth,
+    thin matte greige worktop, bronze tap, and a fluted cream tile backsplash with an olive/caramel ikat blot
+    (`scripts/make_ikat_tile_texture.py`, ~150 mm tiles read from the photo). New optional style slots
+    `kitchen_wall_fronts`, `kitchen_backsplash`, `kitchen_tap`, `kitchen_plinth`; styles can `extends` a parent.
+    The island stays RVS. Pin has wall units to the ceiling; the options' wall units are still 900–990 mm high.
   - Floor changed (owner, 2026-12-08, `tirol_main`, all options): natural oak "kubus" (tumbling-blocks) parquet,
     Dutz Floors Kubusvloer, rhombus side ~140 mm (owner, indicative), cube edges along the front-to-garden axis.
     Seamless tile `assets/textures/floor_kubus_oak_140.jpg` built from the real rhombi of

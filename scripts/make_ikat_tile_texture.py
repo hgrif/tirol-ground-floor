@@ -1,6 +1,6 @@
 """Seamless texture of a fluted 'ikat' wall tile for the kitchen backsplash (assets/textures/tile_ikat_fluted_150.png).
 
-Reference: data/inspiratie/tirol-keuken/05_504121752063000338.jpg (owner pin): square glossy cream tiles with fine
+Kitchen backsplash of tirol_main. Reference: data/inspiratie/tirol-keuken/05_504121752063000338.jpg (owner pin): square glossy cream tiles with fine
 vertical fluting and a soft-edged, stepped ikat blot in olive and caramel; the blot turns from tile to tile, so the
 wall reads as a loose zigzag. Tile size ~150 mm is read from the photo (about 3.5 rows between worktop and wall units),
 not measured: indicative only.

@@ -24,7 +24,7 @@ def _geo(variant: str) -> dict:
 
 def test_strip_decor_keeps_materials_drops_decor_and_furniture():
     out = strip_decor(load_style("tirol_main").ai_prompt_style)
-    assert "travertine" in out and "limewash" in out and "RVS" in out
+    assert "walnut" in out and "ikat" in out and "limewash" in out and "RVS" in out
     for word in ("gallery", "pendant", "plants", "ceramics", "sofa", "rug", "chairs", "lived-in"):
         assert word not in out.lower(), word
     assert ". " in out and out.endswith(".")
