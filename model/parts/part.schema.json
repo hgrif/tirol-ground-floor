@@ -235,6 +235,19 @@
      "default": null,
      "title": "Art"
     },
+    "asset": {
+     "anyOf": [
+      {
+       "pattern": "^[a-z0-9_]+$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Asset"
+    },
     "note": {
      "default": "",
      "title": "Note",

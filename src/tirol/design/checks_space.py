@@ -23,6 +23,7 @@ from tirol.design.checks_common import (
 from tirol.validate import validate
 
 CEILING_MARGIN = 50.0
+CEILING_HUNG = {"curtain"}  # hung from a ceiling rail on purpose: reaching the ceiling is no filler problem
 ROUTE_WARN, ROUTE_ERROR = 900.0, 800.0
 ROUTE_MIN, ROUTE_MAX, ROUTE_STEP = 400.0, 1500.0, 10.0
 
@@ -76,7 +77,7 @@ def check_items(ctx: Ctx) -> list[Finding]:
                 out.append(Finding("items", "error", f"{it.id} ({it.lib.key}) top at {top:.0f} mm exceeds "
                                    f"the {ceiling:.0f} mm ceiling of {rid}",
                                    [it.id, rid], where))  # fmt: skip
-            elif top > ceiling - CEILING_MARGIN:
+            elif top > ceiling - CEILING_MARGIN and it.lib.key not in CEILING_HUNG:
                 out.append(Finding("items", "warning", f"{it.id} ({it.lib.key}) top at {top:.0f} mm is built to "
                                    f"the {ceiling:.0f} mm ceiling of {rid} (< {CEILING_MARGIN:.0f} mm margin; "
                                    f"custom/scribed ceiling filler needed, verify site ceiling height)",

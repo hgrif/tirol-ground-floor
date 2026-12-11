@@ -212,6 +212,9 @@ class ItemSpec(_Strict):
     )  # finish colour (sRGB hex), overrides category/style colour in Blender
     # wall_art: which artwork it shows, "<set>/<piece>" in assets/art/<set>/manifest.json (image, shape, colour)
     art: str | None = Field(default=None, pattern=r"^[a-z0-9_]+/[a-z0-9_]+$")
+    # Blender styled mode: model this item with assets/furniture/<asset>.glb (assets/furniture/manifest.json) instead of
+    # the style's binding for its type (e.g. a different plant species per plant item)
+    asset: str | None = Field(default=None, pattern=r"^[a-z0-9_]+$")
     note: str = ""
 
 

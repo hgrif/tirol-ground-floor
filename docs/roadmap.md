@@ -226,6 +226,12 @@ milling for underfloor heating; permit check for any footprint change.
     Pascal GLB); neighbour 106's garden shed (`plan.json` `neighbours`, now in geometry.json) drawn behind the old shed in
     perspective renders. Full neutral refresh still to run.
 
+  - 2026-12-11: **render dressing** (owner: "renders feel empty"), deterministic, no AI: optional `decor` slot
+    (`model/parts/decor/optie_1_dressed.json`: 3 generated cut-out prints `assets/art/tirol_cutouts`, 6 linen curtains
+    (new library type `curtain`), 4 CC0 plants via the new per-item `asset`), and the lighting plan's fittings drawn
+    in Blender (`scripts/blender/light_fittings.py`). optie_1 only so far; living_front + dining_wide rendered.
+    Next: decor parts for optie_2–5 (owner's call), evening render with the fittings as real lights. [tools/decor.md](tools/decor.md)
+
 ## 6. Hand-off — not started
 - Per chosen variant: dimensioned plan (PNG/PDF), DXF, optionally IFC (Bonsai/ifcopenshell), wall demolition/new-build plan,
   wet-room and services positions; inputs for kitchen supplier, installer (underfloor heating, heat pump) and contractor.

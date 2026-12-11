@@ -24,6 +24,7 @@ optie_1–3 are recipes; optie_4 is still one monolithic file — both formats l
 | `storage` | berging (+ its cabinet strip) | storage partition, doors, cabinet fronts |
 | `layout` | main floor, structural | room split of living / kitchen / dining, glass walls, openings |
 | `kitchen`, `dining`, `living` | main floor | furniture and fittings |
+| `decor` | main floor, optional | render dressing: wall art, curtains, plants (soft items only; [decor.md](decor.md)) |
 
 **Rules when composing** (errors name both parts):
 - an id is owned by one part: added, modified or removed by two parts → error;

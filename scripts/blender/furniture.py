@@ -192,6 +192,18 @@ def _binding(style: dict, key: str) -> dict | None:
     return {**b, "_path": str(p)}
 
 
+def _item_binding(style: dict, it: dict) -> dict | None:
+    """The item's own `asset` (assets/furniture/<asset>.glb, fitted by aspect) if it names one, else the style's
+    binding for its type."""
+    asset = it.get("asset")
+    if asset:
+        p = ROOT / "assets/furniture" / f"{asset}.glb"
+        if p.exists():
+            return {"glb": str(p), "fit_mode": "fit_aspect", "_path": str(p)}
+        print(f"[furniture] WARNING item {it.get('id')}: asset {p} missing (run scripts/fetch_assets.py)")
+    return _binding(style, it.get("type", ""))
+
+
 def _load_glb_mesh(path: str, front_axis: str) -> tuple[bpy.types.Mesh, tuple[float, float, float]]:
     """Import a .glb once: join its meshes, turn its front to local -y, origin at bottom-centre. Cached."""
     key = (path, front_axis)
@@ -306,7 +318,7 @@ def try_import_glb(it: dict, coll: bpy.types.Collection, style: dict) -> bool:
 
     `repeat: "auto"` turns a long item (w > 1.4 d, e.g. a twin pendant over an island) into round(w/d) copies.
     """
-    binding = _binding(style, it.get("type", ""))
+    binding = _item_binding(style, it)
     if binding is None:
         return False
     f = StyledItemFrame(it, coll)
@@ -1796,6 +1808,87 @@ def build_wall_light(f: StyledItemFrame, glass) -> None:
     ob.visible_shadow = False  # the practical light inside lights the wall through it
 
 
+# --------------------------------------------------------------------------- curtain (library curtain)
+CURTAIN_COLOUR = "#E6DCCB"  # oatmeal linen
+CURTAIN_PLEAT = 0.09  # m: width of one fold of a curtain stacked open
+CURTAIN_RAIL_H = 0.025
+
+
+def linen_material(hex_color: str | None = None) -> bpy.types.Material:
+    """Matte woven linen that glows a little when back-lit (Principled mixed with a translucent BSDF)."""
+    from materials import hex_to_linear
+
+    hex_color = hex_color or CURTAIN_COLOUR
+    key = f"linen_{hex_color.lstrip('#').lower()}"
+    m = bpy.data.materials.get(key)
+    if m:
+        return m
+    rgb = hex_to_linear(hex_color)
+    m = bpy.data.materials.new(key)
+    m.use_nodes = True
+    m.diffuse_color = (*rgb, 1.0)
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    out = nt.nodes.get("Material Output")
+    bsdf.inputs["Base Color"].default_value = (*rgb, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.92
+    if "Sheen Weight" in bsdf.inputs:
+        bsdf.inputs["Sheen Weight"].default_value = 0.4
+    weave = nt.nodes.new("ShaderNodeTexWave")  # fine vertical weave read as a bump, not as colour
+    weave.inputs["Scale"].default_value = 180.0
+    weave.wave_type = "BANDS"
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.08
+    nt.links.new(weave.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    tr = nt.nodes.new("ShaderNodeBsdfTranslucent")
+    tr.inputs["Color"].default_value = (*[min(1.0, c * 1.1) for c in rgb], 1.0)
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    mix.inputs["Fac"].default_value = 0.3
+    nt.links.new(bsdf.outputs["BSDF"], mix.inputs[1])
+    nt.links.new(tr.outputs["BSDF"], mix.inputs[2])
+    nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    return m
+
+
+def build_curtain(f: StyledItemFrame, fabric, rail_mat) -> None:
+    """Curtain stacked open on a ceiling rail: a thin rail along the top at the wall side (local +y), and a pleated
+    fabric sheet hanging from it to the hem (item z0). Folds are vertical sine waves (one per CURTAIN_PLEAT), a bit
+    deeper towards the hem; every vertex stays inside the item's w x d x h box."""
+    w, d, h = f.w, f.d, f.h
+    rail_y = d / 2 - 0.02
+    f.box(0, rail_y, h - CURTAIN_RAIL_H, w, 0.025, CURTAIN_RAIL_H, rail_mat, bevel=0.003)
+    n_pleat = max(3, round(w / CURTAIN_PLEAT))
+    amp = (d - 0.045) / 2  # fold half-depth at the hem
+    yc = rail_y - 0.0125 - amp  # sheet centre line, so the deepest fold stops at the rail's front face
+    cols, rows = n_pleat * 10, 8
+    top = h - CURTAIN_RAIL_H
+    name = f"{f.it['id']}_fabric"
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    grid = []
+    for r in range(rows + 1):
+        z = top * r / rows
+        a = amp * (1.0 - 0.25 * z / top)  # folds relax a little towards the rail
+        row = []
+        for c in range(cols + 1):
+            u = c / cols
+            x = -w / 2 + w * u
+            y = yc + a * math.sin(2 * math.pi * n_pleat * u)
+            row.append(bm.verts.new((x, y, z)))
+        grid.append(row)
+    for r in range(rows):
+        for c in range(cols):
+            bm.faces.new((grid[r][c], grid[r][c + 1], grid[r + 1][c + 1], grid[r + 1][c]))
+    bm.to_mesh(me)
+    bm.free()
+    for poly in me.polygons:
+        poly.use_smooth = True
+    ob = f._place(name, me, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, fabric)
+    ob.location.z = f.z0
+    ob.scale = (1.0, 1.0, 1.0)
+
+
 def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.types.Material], style: dict) -> None:
     """Build an enriched procedural (or GLB-backed) furniture item in Blender styled mode."""
     global _ACTIVE_STYLE
@@ -2159,6 +2252,8 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
             f.cyl(0, 0, 0.06, w * 0.92, d * 0.92, h * 0.55, shade_mat, segments=32)
             f.sphere(0, 0, 0.0, w * 0.32, d * 0.32, 0.12, mats["bulb_glow"])
 
+    elif t == "curtain":  # linen panel stacked open on a ceiling rail (the item colour is the fabric's)
+        build_curtain(f, linen_material(it.get("color")), mats["metal_hardware"])
     elif t == "wall_light":  # owner's pick: opal-glass pebble sconce
         build_wall_light(f, opal_glass_material())
     elif t == "floor_lamp":  # owner's pick: oxblood dome + twisted bobbin stem (a variant colour wins)

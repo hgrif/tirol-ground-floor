@@ -38,6 +38,7 @@
   },
   {"name": "kitchen", "description": "Kitchen runs, island or counter, appliances, stools, pendant over the worktop."},
   {"name": "dining", "description": "Dining table, its pendant and loose dining-room furniture."},
-  {"name": "living", "description": "Living-room furniture, TV, rugs, art, desk."}
+  {"name": "living", "description": "Living-room furniture, TV, rugs, art, desk."},
+  {"name": "decor", "description": "Render dressing on the main floor: wall art, curtains, plants (soft items only; optional)."}
  ]
 }
