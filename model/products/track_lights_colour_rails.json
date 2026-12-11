@@ -1,0 +1,49 @@
+{
+  "$schema": "product.schema.json",
+  "id": "track_lights_colour_rails",
+  "name": "Track lighting in coloured rails: black flush rail, pink surface profile, orange suspended rail, with spots in contrasting colours",
+  "kind": "lighting",
+  "status": "owner_pick",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "2026-12-11",
+  "retrieved": "2026-12-11",
+  "library_keys": [],
+  "implied_by": [],
+  "dimensions_mm": {
+    "estimated": {
+      "rail_surface_w": 60,
+      "rail_surface_h": 40,
+      "rail_flush_w": 25,
+      "spot_d_small": 60,
+      "spot_d_large": 90,
+      "suspension_drop": 250
+    },
+    "source": "Estimated from the owner's photo (render, brand unknown, no listing): the pink profile is ~2.5x the width of the large spot's mounting adapter, the black rail sits flush in the ceiling, the orange rail hangs on two wires. Confidence: estimate."
+  },
+  "colour": {
+    "name": "Rails: black (flush), dusty pink (surface), orange (suspended); spots: rust on black, light blue on pink, green on orange",
+    "hex": "#B9888E",
+    "source": "pixel mean of the pink rail's lit face at (1170..1180, 822..826) in data/products/track_lights_colour_rails/01_three_quarter.jpg = #B9888E (shaded render); orange rail face (1392..1408, 1318..1326) = #BC7231; green spot (1192..1208, 1440..1456) = #579B64; rust spot (730..760, 860..890) = #A25222"
+  },
+  "model3d": {
+    "kind": "none",
+    "builder": "",
+    "glb": "",
+    "note": "Lighting is not in Blender yet (docs/tools/lighting.md, 'Not yet')."
+  },
+  "photos": [
+    {
+      "path": "data/products/track_lights_colour_rails/01_three_quarter.jpg",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-11",
+      "note": "Owner's tirol-keuken board (data/inspiratie/tirol-keuken/19_504121752062333892.jpg), sent 2026-12-11 with 'add these lamps to the kitchen'."
+    }
+  ],
+  "notes": "One rail family in three mountings. Used in model/lighting/optie_3.json (fixtures with \"product\": \"track_lights_colour_rails\"): pink surface rail on the concrete slab of the kitchen strip, suspended orange rail along the garden edge of the lichtstraat, black flush rail in the extension's plasterboard ceiling. Spots ~60 and ~90 mm, round heads, tiltable; mixed sizes on each rail."
+}

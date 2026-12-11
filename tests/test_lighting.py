@@ -52,7 +52,14 @@ def test_recessed_in_concrete_slab_warns(av, lp):
 
 
 def test_fitting_under_the_lichtstraat_warns(av, lp):
-    assert any("LF_kit_pendant" in m and "lichtstraat" in m for m in _msgs(check_lighting(av, lp), "ceiling"))
+    lp.fixtures.append(Fixture(id="LF_l", type="pendant", group="G_kit_pendant", circuit="C3", x=2100, y=8960, z=1600))
+    assert any("LF_l" in m and "lichtstraat" in m for m in _msgs(check_lighting(av, lp), "ceiling"))
+
+
+def test_unknown_product_is_an_error(av, lp):
+    assert any(f.product == "track_lights_colour_rails" for f in lp.fixtures)
+    lp.fixtures[0].product = "no_such_product"
+    assert any("unknown product" in m for m in _msgs(check_lighting(av, lp), "refs", "error"))
 
 
 def test_low_pendant_over_open_floor_warns(av, lp):

@@ -17,7 +17,7 @@ It moves the style from a mood board towards fixed choices, one step at a time:
 ```json
 {
   "id": "armchair_plump",                 // = file name
-  "name": "Fauteuil Plump", "kind": "furniture",      // furniture | material
+  "name": "Fauteuil Plump", "kind": "furniture",      // furniture | material | lighting (fittings, linked from model/lighting/<v>.json `product`)
   "status": "owner_pick",                 // owner_pick | candidate | rejected (only owner_pick is used)
   "brand": "Nous Living", "retailer": "wehkamp.nl", "article": "17484875", "url": "", "price_eur": null,
   "picked": "2026-12-08", "retrieved": "2026-12-08",

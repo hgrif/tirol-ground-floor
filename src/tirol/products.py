@@ -33,7 +33,7 @@ from tirol.plan import ROOT
 PRODUCTS_DIR = ROOT / "model" / "products"
 PHOTO_DIR = ROOT / "data" / "products"  # photos added with `add-photo` (raw inputs: never edited afterwards)
 
-KINDS = ("furniture", "material")
+KINDS = ("furniture", "material", "lighting")  # lighting: fittings used by model/lighting/<v>.json (`product`)
 STATUSES = ("owner_pick", "candidate", "rejected")
 VIEWS = ("front", "three_quarter", "side", "back", "top", "detail")
 CONTEXTS = ("cutout", "in_situ")

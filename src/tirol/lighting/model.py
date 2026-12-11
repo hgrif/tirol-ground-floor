@@ -99,6 +99,7 @@ class Fixture(_Strict):
     path: list[tuple[float, float]] | None = None  # linear types (track, led_strip)
     count: int = 1  # spots on a track
     item: str | None = None  # variant item id this fixture *is* (pendant / floor lamp drawn by the variant)
+    product: str | None = None  # model/products/<id>.json (kind "lighting") the owner picked for this fitting
     z: float | None = None  # wall lights: centre height; pendants: underside of the shade; default from type / item
     lumens: float | None = None  # override (per fixture, per metre for led_strip, per spot for track)
     kelvin: int = 2700

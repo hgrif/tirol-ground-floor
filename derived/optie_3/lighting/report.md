@@ -2,7 +2,7 @@
 
 Lighting & electrical plan, option III: first draft (draft)
 
-Checks: 0 errors · 5 warnings · 3 info
+Checks: 0 errors · 4 warnings · 3 info
 
 ## Notes
 
@@ -12,6 +12,7 @@ Checks: 0 errors · 5 warnings · 3 info
 - Extractor: a ceiling hood is impossible under the lichtstraat. Assumed: a venting hob (hob with built-in extraction) on the perilex circuit.
 - Stair light: two-way with a switch at the top of the stair on the 1st floor (outside this plan).
 - Wall chasing: in 1985 walls keep 25 cm clear on either side of existing vertical conduits above old sockets/switches (HL p.6). Confirm routes with the installer. Party wall: no chasing without checking the neighbour side.
+- Kitchen fittings (owner 2026-12-11): one coloured rail family (model/products/track_lights_colour_rails.json) in three mountings: pink surface rail on the strip's slab, orange suspended rail at the lightwell edge, black flush rail in the extension ceiling.
 
 ## Light per room
 
@@ -24,9 +25,9 @@ Checks: 0 errors · 5 warnings · 3 info
 | R_stair Stair + under-stair cupboard | stair | 2.1 | 400 | 192 | 100 | 77 |
 | R_storage Storage / mudroom (door to the living room) | hall | 11.2 | 1500 | 134 | 100 | 53 |
 | R_kast Old shed (insulated, cabinet alcove) | kitchen | 3.0 | 400 | 134 | 150 | 54 |
-| R_kitchen Kitchen (extension strip, counter on the 1985 rear-wall line) | kitchen | 9.9 | 5140 | 520 | 300 | 208 |
+| R_kitchen Kitchen (extension strip, counter on the 1985 rear-wall line) | kitchen | 9.9 | 6890 | 698 | 300 | 279 |
 | R_dining Dining (kitchen bay of the extension) | dining | 23.1 | 4700 | 203 | 200 | 81 |
-| R_kitchen_strip Kitchen strip (open to the living room) | kitchen | 7.3 | 1350 | 184 | 200 | 74 |
+| R_kitchen_strip Kitchen strip (open to the living room) | kitchen | 7.3 | 2250 | 307 | 200 | 123 |
 
 ## Switching groups
 
@@ -35,10 +36,10 @@ Checks: 0 errors · 5 warnings · 3 info
 | G_liv_main | Living: track over sofa + play zone | 1 | 2700 | yes | SW_living |
 | G_liv_mood | Living: wall lights, picture light, sofa floor lamp | 4 | 1650 | yes | SW_living |
 | G_desk | Desk lamp | 1 | 400 |  | on the fitting |
-| G_strip | Kitchen strip: spots over the bar side | 3 | 1350 | yes | SW_kitchen_house |
+| G_strip | Kitchen strip: pink surface rail with spots | 1 | 2250 | yes | SW_kitchen_house |
 | G_kit_task | Kitchen: worktop LED profile | 1 | 2840 | yes | SW_kitchen_house |
-| G_kit_general | Kitchen: downlights | 3 | 1500 | yes | SW_kitchen_house, SW_kitchen_garden |
-| G_kit_pendant | Kitchen: pendant over the counter | 1 | 800 | yes | SW_kitchen_house |
+| G_kit_general | Kitchen: black flush rail with spots | 1 | 2250 | yes | SW_kitchen_house, SW_kitchen_garden |
+| G_kit_pendant | Kitchen: orange suspended rail over the counter edge | 1 | 1800 | yes | SW_kitchen_house |
 | G_din_table | Dining: pendant over the table | 1 | 1200 | yes | SW_dining_garden, SW_dining_strip |
 | G_din_general | Dining: downlights | 7 | 3500 | yes | SW_dining_garden, SW_dining_strip |
 | G_mud | Mudroom / side entrance | 3 | 1500 |  | SW_mud_front, SW_mud_back |
@@ -55,9 +56,9 @@ Checks: 0 errors · 5 warnings · 3 info
 
 | circuit | name | kind | points |
 |---|---|---|--:|
-| C1 | Lighting: living + kitchen strip | lighting | 7 |
+| C1 | Lighting: living + kitchen strip | lighting | 5 |
 | C2 | Lighting: hall, WC, stair, meter cupboard, front outdoor | lighting | 5 |
-| C3 | Lighting: kitchen, mudroom, sitting nook, side-entrance outdoor | lighting | 10 |
+| C3 | Lighting: kitchen, mudroom, sitting nook, side-entrance outdoor | lighting | 8 |
 | C4 | Lighting: dining + garden outdoor | lighting | 10 |
 | C5 | Sockets: living + desk | sockets | 7 |
 | C6 | Sockets: kitchen worktop + Quooker | sockets | 4 |
@@ -70,11 +71,10 @@ Checks: 0 errors · 5 warnings · 3 info
 
 ## Findings
 
-1. **warning** [lighting_ceiling] LF_kit_pendant (Pendant (hanglamp)) hangs under the lichtstraat: no ceiling to fix it to and no cable route through the translucent roof. Move it, or hang it from the lightwell edge / a beam.
-2. **info** [lighting_ceiling] 7 fittings on the concrete slab (LF_liv_track, LF_strip_1, LF_strip_2, LF_strip_3, LF_hall, LF_wc, LF_mk): feed each from an existing ceiling point or a surface cable duct, no new chases in the slab.
-3. **info** [lighting_task_light] K_counter: 4990 lm of task light within 400 mm of the worktop (1080 needed for 3.6 m)
-4. **warning** [lighting_switches] SW_hall_glass: not on a wall (> 200 mm from any wall face)
-5. **warning** [lighting_switches] SW_dining_strip: not on a wall (> 200 mm from any wall face)
-6. **warning** [lighting_appliances] K_shed_tall: oven has no socket on a dedicated circuit nearby
-7. **warning** [lighting_appliances] K_shed_tall: oven_compact has no socket on a dedicated circuit nearby
-8. **info** [lighting_appliances] S_shed_cab_rear: freezer has no socket marked for it nearby
+1. **info** [lighting_ceiling] 5 fittings on the concrete slab (LF_liv_track, LF_strip_track, LF_hall, LF_wc, LF_mk): feed each from an existing ceiling point or a surface cable duct, no new chases in the slab.
+2. **info** [lighting_task_light] K_counter: 5090 lm of task light within 400 mm of the worktop (1080 needed for 3.6 m)
+3. **warning** [lighting_switches] SW_hall_glass: not on a wall (> 200 mm from any wall face)
+4. **warning** [lighting_switches] SW_dining_strip: not on a wall (> 200 mm from any wall face)
+5. **warning** [lighting_appliances] K_shed_tall: oven has no socket on a dedicated circuit nearby
+6. **warning** [lighting_appliances] K_shed_tall: oven_compact has no socket on a dedicated circuit nearby
+7. **info** [lighting_appliances] S_shed_cab_rear: freezer has no socket marked for it nearby

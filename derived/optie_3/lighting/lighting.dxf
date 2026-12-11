@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461386.8331944444
+2461386.881458333
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461386.8331944444
+2461386.881458333
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{7E579066-5DAE-4F17-9C4F-4B6316AB4428}
+{C6A1A3DC-6649-4707-8B50-09DD6791A0E5}
   9
 $VERSIONGUID
   2
-{61195AC9-8835-432E-90A8-C0BD83F8FC1B}
+{B14577AE-3A83-49D3-BFBD-356A73E1E06F}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -15319,7 +15319,7 @@ LF_desk L3 plug
 100
 AcDbText
   0
-CIRCLE
+LWPOLYLINE
   5
 199
 330
@@ -15329,17 +15329,21 @@ AcDbEntity
   8
 E-LIGHT
 100
-AcDbCircle
+AcDbPolyline
+ 90
+2
+ 70
+0
  10
-1840.0
+1500.0
  20
 7650.0
- 30
-0.0
- 40
-110.0
+ 10
+4500.0
+ 20
+7650.0
   0
-TEXT
+CIRCLE
   5
 19A
 330
@@ -15347,27 +15351,17 @@ TEXT
 100
 AcDbEntity
   8
-E-TEXT
+E-LIGHT
 100
-AcDbText
+AcDbCircle
  10
-1980.0
+1800.0
  20
-7680.0
+7650.0
  30
 0.0
  40
-90.0
-  1
-LF_strip_1 L4 C1
- 11
-1980.0
- 21
-7680.0
- 31
-0.0
-100
-AcDbText
+66.0
   0
 CIRCLE
   5
@@ -15381,15 +15375,15 @@ E-LIGHT
 100
 AcDbCircle
  10
-2840.0
+2400.0
  20
 7650.0
  30
 0.0
  40
-110.0
+66.0
   0
-TEXT
+CIRCLE
   5
 19C
 330
@@ -15397,31 +15391,41 @@ TEXT
 100
 AcDbEntity
   8
-E-TEXT
+E-LIGHT
 100
-AcDbText
+AcDbCircle
  10
-2980.0
+3000.0
  20
-7680.0
+7650.0
  30
 0.0
  40
-90.0
-  1
-LF_strip_2 L4 C1
- 11
-2980.0
- 21
-7680.0
- 31
-0.0
-100
-AcDbText
+66.0
   0
 CIRCLE
   5
 19D
+330
+17
+100
+AcDbEntity
+  8
+E-LIGHT
+100
+AcDbCircle
+ 10
+3600.0
+ 20
+7650.0
+ 30
+0.0
+ 40
+66.0
+  0
+CIRCLE
+  5
+19E
 330
 17
 100
@@ -15437,11 +15441,11 @@ AcDbCircle
  30
 0.0
  40
-110.0
+66.0
   0
 TEXT
   5
-19E
+19F
 330
 17
 100
@@ -15451,19 +15455,19 @@ E-TEXT
 100
 AcDbText
  10
-4340.0
+3060.0
  20
-7680.0
+7730.0
  30
 0.0
  40
 90.0
   1
-LF_strip_3 L4 C1
+LF_strip_track L4 C1
  11
-4340.0
+3060.0
  21
-7680.0
+7730.0
  31
 0.0
 100
@@ -15471,7 +15475,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-19F
+1A0
 330
 17
 100
@@ -15495,7 +15499,7 @@ AcDbPolyline
   0
 TEXT
   5
-1A0
+1A1
 330
 17
 100
@@ -15523,27 +15527,7 @@ LF_kit_task L5 C3 z2380
 100
 AcDbText
   0
-CIRCLE
-  5
-1A1
-330
-17
-100
-AcDbEntity
-  8
-E-LIGHT
-100
-AcDbCircle
- 10
-1500.0
- 20
-10050.0
- 30
-0.0
- 40
-110.0
-  0
-CIRCLE
+LWPOLYLINE
   5
 1A2
 330
@@ -15553,17 +15537,21 @@ AcDbEntity
   8
 E-LIGHT
 100
-AcDbCircle
+AcDbPolyline
+ 90
+2
+ 70
+0
  10
-1500.0
+1300.0
  20
-10050.0
- 30
-0.0
- 40
-38.5
+10350.0
+ 10
+4500.0
+ 20
+10350.0
   0
-TEXT
+CIRCLE
   5
 1A3
 330
@@ -15571,27 +15559,17 @@ TEXT
 100
 AcDbEntity
   8
-E-TEXT
+E-LIGHT
 100
-AcDbText
+AcDbCircle
  10
-1640.0
+1620.0
  20
-10080.0
+10350.0
  30
 0.0
  40
-90.0
-  1
-LF_kit_dl_1 L6 C3
- 11
-1640.0
- 21
-10080.0
- 31
-0.0
-100
-AcDbText
+66.0
   0
 CIRCLE
   5
@@ -15605,13 +15583,13 @@ E-LIGHT
 100
 AcDbCircle
  10
-2900.0
+2260.0
  20
-10050.0
+10350.0
  30
 0.0
  40
-110.0
+66.0
   0
 CIRCLE
   5
@@ -15627,13 +15605,13 @@ AcDbCircle
  10
 2900.0
  20
-10050.0
+10350.0
  30
 0.0
  40
-38.5
+66.0
   0
-TEXT
+CIRCLE
   5
 1A6
 330
@@ -15641,27 +15619,17 @@ TEXT
 100
 AcDbEntity
   8
-E-TEXT
+E-LIGHT
 100
-AcDbText
+AcDbCircle
  10
-3040.0
+3540.0
  20
-10080.0
+10350.0
  30
 0.0
  40
-90.0
-  1
-LF_kit_dl_2 L6 C3
- 11
-3040.0
- 21
-10080.0
- 31
-0.0
-100
-AcDbText
+66.0
   0
 CIRCLE
   5
@@ -15675,37 +15643,17 @@ E-LIGHT
 100
 AcDbCircle
  10
-4300.0
+4180.0
  20
-10050.0
+10350.0
  30
 0.0
  40
-110.0
-  0
-CIRCLE
-  5
-1A8
-330
-17
-100
-AcDbEntity
-  8
-E-LIGHT
-100
-AcDbCircle
- 10
-4300.0
- 20
-10050.0
- 30
-0.0
- 40
-38.5
+66.0
   0
 TEXT
   5
-1A9
+1A8
 330
 17
 100
@@ -15715,23 +15663,47 @@ E-TEXT
 100
 AcDbText
  10
-4440.0
+2960.0
  20
-10080.0
+10430.0
  30
 0.0
  40
 90.0
   1
-LF_kit_dl_3 L6 C3
+LF_kit_track_flush L6 C3
  11
-4440.0
+2960.0
  21
-10080.0
+10430.0
  31
 0.0
 100
 AcDbText
+  0
+LWPOLYLINE
+  5
+1A9
+330
+17
+100
+AcDbEntity
+  8
+E-LIGHT
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+1300.0
+ 20
+9700.0
+ 10
+4500.0
+ 20
+9700.0
   0
 CIRCLE
   5
@@ -15745,15 +15717,15 @@ E-LIGHT
 100
 AcDbCircle
  10
-2100.0
+1700.0
  20
-8960.0
+9700.0
  30
 0.0
  40
-110.0
+66.0
   0
-LINE
+CIRCLE
   5
 1AB
 330
@@ -15763,21 +15735,17 @@ AcDbEntity
   8
 E-LIGHT
 100
-AcDbLine
+AcDbCircle
  10
-2023.0
+2500.0
  20
-8883.0
+9700.0
  30
 0.0
- 11
-2177.0
- 21
-9037.0
- 31
-0.0
+ 40
+66.0
   0
-LINE
+CIRCLE
   5
 1AC
 330
@@ -15787,19 +15755,15 @@ AcDbEntity
   8
 E-LIGHT
 100
-AcDbLine
+AcDbCircle
  10
-2023.0
+3300.0
  20
-9037.0
+9700.0
  30
 0.0
- 11
-2177.0
- 21
-8883.0
- 31
-0.0
+ 40
+66.0
   0
 CIRCLE
   5
@@ -15813,13 +15777,13 @@ E-LIGHT
 100
 AcDbCircle
  10
-2100.0
+4100.0
  20
-8960.0
+9700.0
  30
 0.0
  40
-176.0
+66.0
   0
 TEXT
   5
@@ -15833,19 +15797,19 @@ E-TEXT
 100
 AcDbText
  10
-2240.0
+2960.0
  20
-8990.0
+9780.0
  30
 0.0
  40
 90.0
   1
-LF_kit_pendant L7 C3 z1600
+LF_kit_track_susp L7 C3 z2100
  11
-2240.0
+2960.0
  21
-8990.0
+9780.0
  31
 0.0
 100
@@ -17893,7 +17857,7 @@ AcDbLine
  30
 0.0
  11
-1840.0
+3000.0
  21
 7650.0
  31
@@ -17917,9 +17881,9 @@ AcDbLine
  30
 0.0
  11
-1500.0
+2900.0
  21
-10050.0
+10350.0
  31
 0.0
   0
@@ -17965,9 +17929,9 @@ AcDbLine
  30
 0.0
  11
-2100.0
+2900.0
  21
-8960.0
+9700.0
  31
 0.0
   0
@@ -18063,9 +18027,9 @@ AcDbLine
  30
 0.0
  11
-1500.0
+2900.0
  21
-10050.0
+10350.0
  31
 0.0
   0
@@ -23281,7 +23245,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-11T18:59:48.535344+00:00
+1.4.5 @ 2026-12-11T20:09:18.908334+00:00
   0
 VISUALSTYLE
   5
@@ -23993,7 +23957,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-11T18:59:48.549307+00:00
+1.4.5 @ 2026-12-11T20:09:18.922759+00:00
   0
 ENDSEC
   0

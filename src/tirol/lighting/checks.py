@@ -29,6 +29,7 @@ from tirol.design.checks_common import BASE_ZONES, Finding
 from tirol.export import opening_boxes
 from tirol.lighting.model import LIGHT_TYPES, LightingPlan, PlacedFixture, place_fixtures
 from tirol.plan import footprint, room_polygon, wall_solid
+from tirol.products import PRODUCTS_DIR
 
 HOUSE_SLAB = box(0, 0, 5200, 8400)  # 1985 house inner 5200 x 8400 (1985 drawing p.16): concrete 1st-floor slab
 LM_PER_M2 = {  # target light output per zone (lm/m2), residential rule of thumb
@@ -136,6 +137,8 @@ def check_lighting(av: AppliedVariant, lp: LightingPlan) -> LightingReport:
     for f in lp.fixtures:
         if f.group not in groups:
             add("refs", "error", f"{f.id}: unknown group {f.group}", [f.id])
+        if f.product and not (PRODUCTS_DIR / f"{f.product}.json").exists():
+            add("refs", "error", f"{f.id}: unknown product {f.product} (model/products/)", [f.id])
         if f.circuit is not None and f.circuit not in circuits:
             add("refs", "error", f"{f.id}: unknown circuit {f.circuit}", [f.id])
         if f.circuit is None and LIGHT_TYPES[f.type].mount != "plug":

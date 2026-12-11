@@ -26,7 +26,7 @@ uv run tirol lighting --schema         # rewrite model/lighting/lighting.schema.
 |---|---|---|
 | `circuits` | groepen in the meter cupboard | `kind`: lighting / sockets / dedicated, `phases` |
 | `groups` | switching groups (one switch gang each) | `dimmable`, `control`: switch / local (switch on the fitting) |
-| `fixtures` | light fittings | `type` (below), `group`, `circuit`, `x,y` or `path` (track / LED), `z`, `lumens`, `item` |
+| `fixtures` | light fittings | `type` (below), `group`, `circuit`, `x,y` or `path` (track / LED), `z`, `lumens`, `item`, `product` (a `model/products/<id>.json` of kind `lighting`) |
 | `switches` | switch boxes | `controls`: group ids, `kind`: switch / dimmer / sensor, `z` (1050) |
 | `sockets` | socket boxes | `gangs`, `kind` (wall / worktop / floor / under_counter / outdoor / perilex / data), `circuit`, `appliance`, `switched_by` |
 | `targets` | per-room lm/m² override | room id → lm/m² |
