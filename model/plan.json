@@ -28,276 +28,98 @@
     "value_mm": 2420.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "R_storage:polygon.0.1": [
-      2466,
-      2471
-     ],
-     "R_storage:polygon.1.1": [
-      2466,
-      2471
-     ],
-     "X_berging_front:path.0.1": [
-      2465,
-      2470
-     ],
-     "X_berging_front:path.1.1": [
-      2465,
-      2470
-     ],
-     "X_slant:path.0.1": [
-      2145,
-      2150
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M04",
     "value_mm": 196.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "O_front_door:x_range.1": [
-      5010,
-      5006
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M05",
     "value_mm": 1221.0,
     "measured_on": "2026-12-10",
     "note": "[laser] Owner 2026-12-11: the earlier tape reading (1050) was wrong; 1221 is the opening MET kozijn.",
-    "fields": {
-     "O_front_door:x_range.0": [
-      3960,
-      3785
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M06",
     "value_mm": 2382.0,
     "measured_on": "2026-12-10",
     "note": "[laser] Dit is niet de hoogte gang",
-    "fields": {
-     "O_front_door:height": [
-      2380,
-      2382
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M07",
     "value_mm": 2114.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "R_hall:polygon.3.0": [
-      3100,
-      3088
-     ],
-     "R_hall:polygon.4.0": [
-      3100,
-      3088
-     ],
-     "R_living:polygon.3.0": [
-      3030,
-      3018
-     ],
-     "R_living:polygon.4.0": [
-      3030,
-      3018
-     ],
-     "R_meterkast:polygon.0.0": [
-      3100,
-      3088
-     ],
-     "R_meterkast:polygon.3.0": [
-      3100,
-      3088
-     ],
-     "W_entree:path.0.0": [
-      3030,
-      3018
-     ],
-     "W_entree:path.1.0": [
-      3030,
-      3018
-     ],
-     "W_mk:path.2.0": [
-      3100,
-      3088
-     ],
-     "W_shaft:path.1.0": [
-      3100,
-      3088
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M08",
     "value_mm": 2749.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "F_stair:polygon.0.1": [
-      2825,
-      2819
-     ],
-     "F_stair:polygon.1.1": [
-      2825,
-      2819
-     ],
-     "R_hall:polygon.2.1": [
-      2735,
-      2729
-     ],
-     "R_hall:polygon.3.1": [
-      2735,
-      2729
-     ],
-     "R_living:polygon.4.1": [
-      2825,
-      2819
-     ],
-     "R_living:polygon.5.1": [
-      2825,
-      2819
-     ],
-     "R_stair:polygon.0.1": [
-      2825,
-      2819
-     ],
-     "R_stair:polygon.1.1": [
-      2825,
-      2819
-     ],
-     "W_entree:path.1.1": [
-      2825,
-      2819
-     ],
-     "W_entree:path.2.1": [
-      2825,
-      2819
-     ],
-     "W_stair:path.0.1": [
-      2825,
-      2819
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M10",
     "value_mm": 525.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "O_living_hall:y_range.1": [
-      2235,
-      2224
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M11",
     "value_mm": 823.0,
     "measured_on": "2026-12-10",
     "note": "[laser] Owner 2026-12-11: the earlier tape reading (700) was wrong; 823 is the opening MET kozijn.",
-    "fields": {
-     "O_living_hall:y_range.0": [
-      1535,
-      1401
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M12",
     "value_mm": 2048.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "O_living_hall:height": [
-      1990,
-      2048
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M13",
     "value_mm": 185.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "O_toilet:y_range.0": [
-      160,
-      185
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M14",
     "value_mm": 725.0,
     "measured_on": "2026-12-04",
     "note": "[2026-12-10 laser 809: not used — opening width: laser can't hook the jamb (frame/hinge side included?)]",
-    "fields": {
-     "O_toilet:y_range.1": [
-      885,
-      910
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M15",
     "value_mm": 60.0,
     "measured_on": "2026-12-04",
     "note": "Basically the door frame.",
-    "fields": {
-     "O_meterkast:x_range.0": [
-      3160,
-      3148
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M16",
     "value_mm": 740.0,
     "measured_on": "2026-12-04",
     "note": "Right frame (kozijn) 35 mm; from the left jamb to the corner 115 mm. [2026-12-10 laser 809 (980 is hele wand): not used — opening width: laser can't hook the jamb (frame/hinge side included?)]",
-    "fields": {
-     "O_meterkast:x_range.1": [
-      3900,
-      3888
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M21",
     "value_mm": 2471.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "F_wc_ceiling_koof:z0": [
-      2150,
-      2261
-     ],
-     "F_wc_ceiling_koof:z1": [
-      2450,
-      2471
-     ],
-     "R_hall:ceiling_height": [
-      2450,
-      2471
-     ],
-     "R_meterkast:ceiling_height": [
-      2450,
-      2471
-     ],
-     "R_toilet:ceiling_height": [
-      2450,
-      2471
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M22",
@@ -311,310 +133,71 @@
     "value_mm": 5201.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "F_stair:polygon.1.0": [
-      5200,
-      5202
-     ],
-     "F_stair:polygon.2.0": [
-      5200,
-      5202
-     ],
-     "R_hall:polygon.1.0": [
-      5200,
-      5202
-     ],
-     "R_hall:polygon.2.0": [
-      5200,
-      5202
-     ],
-     "R_living:polygon.7.0": [
-      5200,
-      5202
-     ],
-     "R_living:polygon.8.0": [
-      5200,
-      5202
-     ],
-     "R_stair:polygon.1.0": [
-      5200,
-      5202
-     ],
-     "R_stair:polygon.2.0": [
-      5200,
-      5202
-     ],
-     "W_front:path.1.0": [
-      5400,
-      5402
-     ],
-     "W_party:path.0.0": [
-      5200,
-      5202
-     ],
-     "W_party:path.1.0": [
-      5200,
-      5202
-     ],
-     "W_rear_orig:path.0.0": [
-      5200,
-      5202
-     ],
-     "W_stair:path.2.0": [
-      5200,
-      5202
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M25",
     "value_mm": 5203.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "F_stair:polygon.1.0": [
-      5200,
-      5202
-     ],
-     "F_stair:polygon.2.0": [
-      5200,
-      5202
-     ],
-     "R_hall:polygon.1.0": [
-      5200,
-      5202
-     ],
-     "R_hall:polygon.2.0": [
-      5200,
-      5202
-     ],
-     "R_living:polygon.7.0": [
-      5200,
-      5202
-     ],
-     "R_living:polygon.8.0": [
-      5200,
-      5202
-     ],
-     "R_stair:polygon.1.0": [
-      5200,
-      5202
-     ],
-     "R_stair:polygon.2.0": [
-      5200,
-      5202
-     ],
-     "W_front:path.1.0": [
-      5400,
-      5402
-     ],
-     "W_party:path.0.0": [
-      5200,
-      5202
-     ],
-     "W_party:path.1.0": [
-      5200,
-      5202
-     ],
-     "W_rear_orig:path.0.0": [
-      5200,
-      5202
-     ],
-     "W_stair:path.2.0": [
-      5200,
-      5202
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M26",
     "value_mm": 8414.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "R_kast:polygon.0.1": [
-      8642,
-      8654
-     ],
-     "R_kast:polygon.1.1": [
-      8642,
-      8654
-     ],
-     "R_kitchen_dining:polygon.2.1": [
-      8665,
-      8677
-     ],
-     "R_kitchen_dining:polygon.3.1": [
-      8665,
-      8677
-     ],
-     "R_living:polygon.8.1": [
-      8400,
-      8410
-     ],
-     "R_living:polygon.9.1": [
-      8400,
-      8410
-     ],
-     "W_left:path.1.1": [
-      8665,
-      8677
-     ],
-     "W_party:path.0.1": [
-      8665,
-      8677
-     ],
-     "W_rear_orig:path.0.1": [
-      8400,
-      8410
-     ],
-     "W_rear_orig:path.1.1": [
-      8400,
-      8410
-     ],
-     "X_kast:path.0.1": [
-      8642,
-      8654
-     ],
-     "X_kast:path.1.1": [
-      8642,
-      8654
-     ],
-     "X_right:path.1.1": [
-      8665,
-      8677
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M27",
     "value_mm": 7257.0,
     "measured_on": "2026-12-11",
     "note": "[tape 2026-12-11] Confirms 7250 (2026-12-04); laser 5690 on 2026-12-10 hit the hall wall.",
-    "fields": {
-     "R_kast:polygon.0.1": [
-      8642,
-      8654
-     ],
-     "R_kast:polygon.1.1": [
-      8642,
-      8654
-     ],
-     "R_kitchen_dining:polygon.2.1": [
-      8665,
-      8677
-     ],
-     "R_kitchen_dining:polygon.3.1": [
-      8665,
-      8677
-     ],
-     "R_living:polygon.8.1": [
-      8400,
-      8410
-     ],
-     "R_living:polygon.9.1": [
-      8400,
-      8410
-     ],
-     "W_left:path.1.1": [
-      8665,
-      8677
-     ],
-     "W_party:path.0.1": [
-      8665,
-      8677
-     ],
-     "W_rear_orig:path.0.1": [
-      8400,
-      8410
-     ],
-     "W_rear_orig:path.1.1": [
-      8400,
-      8410
-     ],
-     "X_kast:path.0.1": [
-      8642,
-      8654
-     ],
-     "X_kast:path.1.1": [
-      8642,
-      8654
-     ],
-     "X_right:path.1.1": [
-      8665,
-      8677
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M29",
     "value_mm": 267.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "R_kast:polygon.0.1": [
-      8642,
-      8654
-     ],
-     "R_kast:polygon.1.1": [
-      8642,
-      8654
-     ],
-     "R_kitchen_dining:polygon.2.1": [
-      8665,
-      8677
-     ],
-     "R_kitchen_dining:polygon.3.1": [
-      8665,
-      8677
-     ],
-     "W_left:path.1.1": [
-      8665,
-      8677
-     ],
-     "W_party:path.0.1": [
-      8665,
-      8677
-     ],
-     "W_rear_orig:thickness": [
-      265,
-      267
-     ],
-     "X_kast:path.0.1": [
-      8642,
-      8654
-     ],
-     "X_kast:path.1.1": [
-      8642,
-      8654
-     ],
-     "X_right:path.1.1": [
-      8665,
-      8677
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M30",
     "value_mm": 212.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "O_rear_1:x_range.0": [
-      220,
-      212
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M31",
     "value_mm": 2606.0,
     "measured_on": "2026-12-11",
     "note": "[tape 2026-12-11] Laser 2483 (2026-12-10) was ~120 short: skirting in the laser line.",
+    "fields": {}
+   },
+   {
+    "id": "M32",
+    "value_mm": 3202.0,
+    "measured_on": "2026-12-11",
+    "note": "[tape 2026-12-11] Laser 3080 (2026-12-10) was 122 short: the 12 cm laser length.",
     "fields": {
-     "O_rear_1:x_range.1": [
-      2600,
-      2606
+     "O_rear_2:x_range.0": [
+      3230,
+      3202
+     ]
+    }
+   },
+   {
+    "id": "M33",
+    "value_mm": 4853.0,
+    "measured_on": "2026-12-11",
+    "note": "[tape 2026-12-11] Slightly on the diagonal (can't measure square there): a few mm long at most. Laser 4728 (2026-12-10) was 125 short.",
+    "fields": {
+     "O_rear_2:x_range.1": [
+      4830,
+      4853
      ]
     }
    },
@@ -623,37 +206,27 @@
     "value_mm": 2346.0,
     "measured_on": "2026-12-11",
     "note": "[tape 2026-12-11] To the underside of the lintel. Laser 2226 (2026-12-10) hit the ceiling; tape 2300 (2026-12-04) superseded. Just above the living ceiling (2337, mid-room): opening reaches the ceiling / light strip. [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]",
-    "fields": {
-     "O_rear_1:height": [
-      2300,
-      2346
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M35",
     "value_mm": 2346.0,
     "measured_on": "2026-12-11",
     "note": "[tape 2026-12-11] To the underside of the lintel. Laser 2226 hit the ceiling; tape 2300 (2026-12-04) superseded. [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]",
-    "fields": {
-     "O_rear_2:height": [
-      2300,
-      2346
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M36",
     "value_mm": 190.0,
     "measured_on": "2026-12-04",
-    "note": "[2026-12-10 laser 2307: not used — impossible with M37 (window would be 97 wide)]",
+    "note": "[2026-12-10 laser 2307: not used — impossible with M37 (window would be 97 wide)] [2026-12-11 owner: maybe measured from the wrong side. Fits: M36 2307 from the RIGHT wall (2490 − 2307 = 183 from the left), M37 2404 from the left (86 pier to the WC wall; inner width 2490 per note vs model 2573). Laser, so the 12 cm question applies too: re-measure with tape, all from the left wall.]",
     "fields": {}
    },
    {
     "id": "M37",
     "value_mm": 2570.0,
     "measured_on": "2026-12-04",
-    "note": "[2026-12-10 laser 2404: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 2524. Re-measure with tape or laser reference at the back.]",
+    "note": "[2026-12-10 laser 2404: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 2524. Re-measure with tape or laser reference at the back.] [2026-12-11 owner: maybe measured from the wrong side. Fits: M36 2307 from the RIGHT wall (2490 − 2307 = 183 from the left), M37 2404 from the left (86 pier to the WC wall; inner width 2490 per note vs model 2573). Laser, so the 12 cm question applies too: re-measure with tape, all from the left wall.]",
     "fields": {}
    },
    {
@@ -676,64 +249,14 @@
     "value_mm": 600.0,
     "measured_on": "2026-12-04",
     "note": "[2026-12-10 laser 476: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 596. Re-measure with tape or laser reference at the back.]",
-    "fields": {
-     "R_kitchen_dining:polygon.1.0": [
-      -380,
-      -388
-     ],
-     "R_kitchen_dining:polygon.2.0": [
-      -380,
-      -388
-     ],
-     "R_storage:polygon.1.0": [
-      -380,
-      -388
-     ],
-     "R_storage:polygon.2.0": [
-      -380,
-      -388
-     ],
-     "W_front:path.0.0": [
-      -380,
-      -388
-     ],
-     "W_left:thickness": [
-      380,
-      388
-     ],
-     "X_berging_front:path.0.0": [
-      -380,
-      -388
-     ],
-     "X_berging_kitchen:path.1.0": [
-      -380,
-      -388
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M54",
     "value_mm": 2170.0,
     "measured_on": "2026-12-04",
     "note": "[2026-12-10 laser 2039 (moeilijk meten): not used — systematic ~-110 vs model: check skirting in the laser line first] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]",
-    "fields": {
-     "R_kitchen_dining:polygon.5.1": [
-      10835,
-      10847
-     ],
-     "X_rear_dining:path.0.1": [
-      10835,
-      10847
-     ],
-     "X_rear_dining:path.1.1": [
-      10835,
-      10847
-     ],
-     "X_rear_kitchen:path.5.1": [
-      10835,
-      10847
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M69",
@@ -747,52 +270,14 @@
     "value_mm": 3020.0,
     "measured_on": "2026-12-04",
     "note": "[2026-12-10 laser 2900: not used — cupboard: M69+M112 ≠ M72 (101 off), laser short in a narrow space] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]",
-    "fields": {
-     "R_kast:polygon.2.1": [
-      11662,
-      11674
-     ],
-     "R_kast:polygon.3.1": [
-      11662,
-      11674
-     ],
-     "X_kast:path.2.1": [
-      11662,
-      11674
-     ],
-     "X_kast:path.3.1": [
-      11662,
-      11674
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M71",
     "value_mm": 510.0,
     "measured_on": "2026-12-04",
     "note": "[2026-12-10 laser 390: not used — cupboard: M69+M112 ≠ M72 (101 off), laser short in a narrow space] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]",
-    "fields": {
-     "R_kast:polygon.4.1": [
-      11152,
-      11164
-     ],
-     "R_kast:polygon.5.1": [
-      11152,
-      11164
-     ],
-     "X_dining_kast:thickness": [
-      332,
-      344
-     ],
-     "X_kast:path.4.1": [
-      11152,
-      11164
-     ],
-     "X_right:path.0.1": [
-      11152,
-      11164
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M72",
@@ -813,96 +298,42 @@
     "value_mm": 5113.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "R_kitchen_dining:polygon.0.1": [
-      7674,
-      7700
-     ],
-     "R_kitchen_dining:polygon.1.1": [
-      7674,
-      7700
-     ],
-     "R_storage:polygon.2.1": [
-      7557,
-      7583
-     ],
-     "R_storage:polygon.3.1": [
-      7557,
-      7583
-     ],
-     "X_berging_kitchen:path.0.1": [
-      7557,
-      7583
-     ],
-     "X_berging_kitchen:path.1.1": [
-      7557,
-      7583
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M106",
     "value_mm": 2469.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "R_storage:ceiling_height": [
-      2350,
-      2469
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M107",
     "value_mm": 2453.0,
     "measured_on": "2026-12-10",
     "note": "[laser] Owner 2026-12-11: the transom (bovenlicht) runs to the ceiling, so the opening height = ceiling. Door will be replaced anyway.",
-    "fields": {
-     "O_toilet:height": [
-      2300,
-      2453
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M108",
     "value_mm": 2464.0,
     "measured_on": "2026-12-10",
     "note": "[laser] Owner 2026-12-11: the transom (bovenlicht) runs to the ceiling, so the opening height = ceiling. Door will be replaced anyway.",
-    "fields": {
-     "O_meterkast:height": [
-      2100,
-      2464
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M109",
     "value_mm": 431.0,
     "measured_on": "2026-12-10",
     "note": "[laser] diepte wc is 1160",
-    "fields": {
-     "F_wc_ceiling_koof:polygon.1.0": [
-      3043,
-      3074
-     ],
-     "F_wc_ceiling_koof:polygon.2.0": [
-      3043,
-      3074
-     ]
-    }
+    "fields": {}
    },
    {
     "id": "M110",
     "value_mm": 210.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {
-     "F_wc_ceiling_koof:z0": [
-      2150,
-      2261
-     ]
-    }
+    "fields": {}
    }
   ]
  },
@@ -1467,17 +898,19 @@
    "wall": "W_rear_orig",
    "kind": "opening",
    "x_range": [
-    3230,
-    4830
+    3202,
+    4853
    ],
    "height": 2346,
    "sill": 0,
-   "confidence": "funda_indicative",
+   "confidence": "measured_on_site",
    "note": "Pier 2600–3230 between the openings: likely structural.",
    "measured_by": {
+    "M32": "2026-12-11",
+    "M33": "2026-12-11",
     "M35": "2026-12-11"
    },
-   "source": "site: M35 2026-12-11",
+   "source": "site: M32 2026-12-11, M33 2026-12-11, M35 2026-12-11",
    "confidence_before_site": "funda_indicative"
   },
   {

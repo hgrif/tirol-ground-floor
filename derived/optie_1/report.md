@@ -13,7 +13,7 @@
 - **warning**: K_tall_col (kitchen_run_tall) top at 2340 mm is built to the 2350 mm ceiling of R_kitchen (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_tall_col, R_kitchen`
 - **info**: I_wc_cabinet (wc_wall_cabinet) is built around W_wc_koof on purpose (0.141 m2 of wall inside it) `I_wc_cabinet, W_wc_koof`
 - **info**: K_tall_col (kitchen_run_tall) is built around X_berging_kitchen_new on purpose (0.031 m2 of wall inside it) `K_tall_col, X_berging_kitchen_new`
-- **info**: K_counter (kitchen_counter_through_wall) is built around W_left, W_rear_orig on purpose (0.331 m2 of wall inside it) `K_counter, W_left, W_rear_orig`
+- **info**: K_counter (kitchen_counter_through_wall) is built around W_left, W_rear_orig on purpose (0.323 m2 of wall inside it) `K_counter, W_left, W_rear_orig`
 
 ## Clearance zones
 

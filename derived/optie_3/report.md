@@ -16,7 +16,7 @@
 - **warning**: D_table and D_chair_e3: soft item overlaps a hard body (tucked under? check) (0.014 m2) `D_table, D_chair_e3`
 - **warning**: D_table and D_chair_e4: soft item overlaps a hard body (tucked under? check) (0.001 m2) `D_table, D_chair_e4`
 - **info**: I_wc_cabinet (wc_wall_cabinet) is built around W_wc_koof on purpose (0.141 m2 of wall inside it) `I_wc_cabinet, W_wc_koof`
-- **info**: K_counter (kitchen_counter_through_wall) is built around W_rear_orig on purpose (0.263 m2 of wall inside it) `K_counter, W_rear_orig`
+- **info**: K_counter (kitchen_counter_through_wall) is built around W_rear_orig on purpose (0.249 m2 of wall inside it) `K_counter, W_rear_orig`
 
 ## Clearance zones
 

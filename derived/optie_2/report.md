@@ -17,8 +17,8 @@
 - **warning**: K_wall_cab (wall_cabinets) top at 2440 mm is built to the 2450 mm ceiling of R_kitchen_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_wall_cab, R_kitchen_o2`
 - **info**: I_wc_cabinet (wc_wall_cabinet) is built around W_wc_koof on purpose (0.141 m2 of wall inside it) `I_wc_cabinet, W_wc_koof`
 - **info**: S_cab_1 (wardrobe) is built around X_slant on purpose (0.030 m2 of wall inside it) `S_cab_1, X_slant`
-- **info**: K_run_sink (kitchen_run) is built around W_rear_orig on purpose (0.092 m2 of wall inside it) `K_run_sink, W_rear_orig`
-- **info**: K_island (kitchen_island) is built around W_rear_orig on purpose (0.167 m2 of wall inside it) `K_island, W_rear_orig`
+- **info**: K_run_sink (kitchen_run) is built around W_rear_orig on purpose (0.086 m2 of wall inside it) `K_run_sink, W_rear_orig`
+- **info**: K_island (kitchen_island) is built around W_rear_orig on purpose (0.159 m2 of wall inside it) `K_island, W_rear_orig`
 
 ## Walkway widths
 

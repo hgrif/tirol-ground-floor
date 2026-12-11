@@ -942,10 +942,10 @@
    "id": "O_rear_2",
    "kind": "opening",
    "center": [
-    4030.0,
+    4027.5,
     8543.5
    ],
-   "length": 1600,
+   "length": 1651,
    "depth": 307,
    "angle_rad": 3.14159,
    "z0": 0,
