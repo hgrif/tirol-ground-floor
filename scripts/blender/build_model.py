@@ -2017,7 +2017,7 @@ def _setup_styled_lighting(cols, geo: dict, style: dict, lighting_override: str 
                 z = (it.get("z0", 0.0) + styled_furniture.floor_lamp_light_z_mm(it.get("h", 1550.0))) * MM
             loc = (it["center"][0] * MM, it["center"][1] * MM, z)
             if it.get("type") == "wall_light":  # inside the glass (no shadow): washes the wall around it
-                pl.energy = (6.0 if preset == "evening" else 2.5) * boost
+                pl.energy = (1.6 if preset == "evening" else 1.0) * boost
                 pl.shadow_soft_size = 0.10
                 a = math.radians(it.get("rotation_deg", 0.0))
                 out = it.get("d", 110.0) * MM / 2 + styled_furniture.WALL_LIGHT_LIGHT_OUT  # front = local -y
