@@ -1,0 +1,19 @@
+# Mood gallery (claude.ai artifact)
+
+Published (public link): <https://claude.ai/artifact/RjEKHmASipfqpXwXXAkSq5> (slug `c840c5a4-8843-4510-a553-b13151516cf0`).
+
+A contact sheet of the Layer-2 AI mood renders (`derived/optie_N/views/tirol_main/mood/<cam>_mood.png`): one row per
+option (optie_1–5), one column per view (living → kitchen, living front, back room → street, dining wide,
+dining → living — the rows of `derived/_compare/tirol_main_mood.png`). Each cell toggles to its Blender base render
+(`views/tirol_main/eye/<cam>.png`); a lightbox steps through views (← →) and options (↑ ↓). Badges come from the
+`<cam>_mood.check.json` sidecars (strict structure check); moods without a sidecar show "not checked", missing moods
+"not rendered".
+
+## Update after new moods
+
+```bash
+uv run python scripts/build_mood_gallery.py   # -> site_mood/index.html (gitignored; JPEG data: URIs, ~4 MB)
+```
+
+Then republish `site_mood/index.html` to the artifact with `publish_files` (slug above, `shared_live: "public"`,
+`artifact_title: "Tirol 104 mood renders"`). To add a view, extend `VIEWS` in the script.
