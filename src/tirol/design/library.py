@@ -125,6 +125,10 @@ _ITEMS = [
        note="Owner pick 2026-12-10: oxblood dome shade on a twisted bobbin stem (model/products/"
             "floor_lamp_bobbin_dome_oxblood.json); footprint = shade Ø, dims estimated from the photo."),
     _i("plant", "Indoor potted plant", "living", 450, 450, 1450, soft=True, resizable=True, min_w=250, max_w=800),
+    _i("wall_light", "Wall light (opal glass pebble sconce)", "living", 220, 110, 190, z0=1165, soft=True,
+       resizable=True, min_w=120, max_w=600,
+       note="Owner pick 2026-12-11: irregular opal-glass pebble sconce, hung in a vertical trio on a plain pier "
+            "(model/products/wall_light_pebble_opal.json); wall-hung, does not block the floor. z0 = underside."),
     _i("wall_art", "Framed wall art", "living", 1000, 40, 1100, z0=1000, soft=True, resizable=True,
        min_w=100, max_w=2000, note="Wall-hung art frame or panel; does not block floor. `art` names the artwork "
        "(assets/art/<set>/manifest.json: image, shape, colour)."),

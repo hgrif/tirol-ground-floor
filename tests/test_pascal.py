@@ -587,8 +587,10 @@ def test_wall_items_hang_on_the_wall_face_behind_them(exported):
 
 
 def test_hosted_items_in_the_variants():
-    """optie_2/3 have wall art and a wall TV; no lamps in either since 2026-12-08: all exported, none skipped."""
-    for name, expected in (("optie_2", HOSTED - {"pendant_light"}), ("optie_3", HOSTED - {"pendant_light"})):
+    """optie_2/3 have wall art, a wall TV and the pebble wall lights on the pier (2026-12-11); no pendants since
+    2026-12-08: all exported, none skipped."""
+    expected = (HOSTED - {"pendant_light"}) | {"wall_light"}
+    for name in ("optie_2", "optie_3"):
         plan, items = PLANS[name]
         scene = build_scene(plan, items, name)
         hosted = [n for n in scene["nodes"].values() if n["type"] == "item" and n["asset"].get("attachTo")]

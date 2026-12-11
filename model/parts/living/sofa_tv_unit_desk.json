@@ -76,6 +76,39 @@
    "rotation": 315,
    "label": "Fauteuil Plump",
    "note": "Owner 2026-12-10: the generic armchair becomes a second Nous Living Fauteuil Plump (900 x 900, bronze), same spot and 315 angle facing the sofa/TV; the kids'-corner Plump (L_plump) stays. Earlier: owner 2026-12-08 moved the armchair closer to the sofa, (2700, 4500) -> (2000, 3900)."
+  },
+  {
+   "id": "L_pebble_low",
+   "type": "wall_light",
+   "x": 2904,
+   "y": 8345,
+   "rotation": 0,
+   "w": 220,
+   "h": 215,
+   "label": "Pebble wall light (pier, low)",
+   "z0": 1165
+  },
+  {
+   "id": "L_pebble_mid",
+   "type": "wall_light",
+   "x": 2904,
+   "y": 8345,
+   "rotation": 0,
+   "w": 200,
+   "h": 195,
+   "label": "Pebble wall light (pier, middle)",
+   "z0": 1580
+  },
+  {
+   "id": "L_pebble_top",
+   "type": "wall_light",
+   "x": 2904,
+   "y": 8345,
+   "rotation": 0,
+   "w": 230,
+   "h": 200,
+   "label": "Pebble wall light (pier, top)",
+   "z0": 1975
   }
  ]
 }

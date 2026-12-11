@@ -1,0 +1,50 @@
+{
+  "$schema": "product.schema.json",
+  "id": "wall_light_pebble_opal",
+  "name": "Pebble wall light (irregular opal glass, hung as a vertical trio)",
+  "kind": "furniture",
+  "status": "owner_pick",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "2026-12-11",
+  "retrieved": "2026-12-11",
+  "library_keys": [
+    "wall_light"
+  ],
+  "implied_by": [],
+  "dimensions_mm": {
+    "estimated": {
+      "w": 220,
+      "h": 200,
+      "d": 110,
+      "trio_pitch": 400,
+      "gap_above_base": 260
+    },
+    "source": "Estimated from the owner's in-situ photo (brand unknown, no listing). Pixel extents: pebbles ~97-115 px wide / 100-110 px high, centres 168/380/582 px (pitch ~207 px = 1.8 x width), pier 428 px wide, stone base top 138 px under the lowest pebble (1.2 x width). Scale ASSUMED: pebble width ~220 mm (typical for this sconce type); the photo pier is then ~820 mm wide (ours: 596). Depth guessed. Confidence: estimate (+-50 mm)."
+  },
+  "colour": {
+    "name": "Opal (milk) glass, warm-white when lit",
+    "hex": "#FBEFE2",
+    "source": "visual: lit glass in the photo, no measured median (blown-out highlights)"
+  },
+  "model3d": {
+    "kind": "procedural",
+    "builder": "scripts/blender/furniture.py:build_wall_light",
+    "glb": "",
+    "note": "irregular blob (two low harmonics seeded by the item id, so each of the trio differs), flat back, domed front; emissive opal glass + a warm practical point light 160 mm in front of each"
+  },
+  "photos": [
+    {
+      "path": "data/products/wall_light_pebble_opal/01_front.jpg",
+      "view": "front",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-11",
+      "note": "Owner's living-room board: three pebble lights on a plastered pier above a travertine base"
+    }
+  ],
+  "notes": "Owner's living-room inspiration: three soft, irregular pebble-shaped opal-glass wall lights stacked vertically on a narrow plastered (tadelakt-like) pier above a pink travertine base, warm glow and a halo on the plaster. In Tirol: the pier in the 1985 rear wall (x 2606-3202), house-side face, above the counter/island (optie_1-3). optie_4/5 remove that pier."
+}

@@ -3888,6 +3888,111 @@
    "h": 800,
    "features": {},
    "feature_offsets": []
+  },
+  {
+   "id": "L_pebble_low",
+   "type": "wall_light",
+   "name": "Pebble wall light (pier, low)",
+   "category": "living",
+   "polygon": [
+    [
+     3014.0,
+     8290.0
+    ],
+    [
+     3014.0,
+     8400.0
+    ],
+    [
+     2794.0,
+     8400.0
+    ],
+    [
+     2794.0,
+     8290.0
+    ]
+   ],
+   "center": [
+    2904.0,
+    8345.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 220.0,
+   "d": 110,
+   "z0": 1165.0,
+   "h": 215.0,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "L_pebble_mid",
+   "type": "wall_light",
+   "name": "Pebble wall light (pier, middle)",
+   "category": "living",
+   "polygon": [
+    [
+     3004.0,
+     8290.0
+    ],
+    [
+     3004.0,
+     8400.0
+    ],
+    [
+     2804.0,
+     8400.0
+    ],
+    [
+     2804.0,
+     8290.0
+    ]
+   ],
+   "center": [
+    2904.0,
+    8345.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 200.0,
+   "d": 110,
+   "z0": 1580.0,
+   "h": 195.0,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "L_pebble_top",
+   "type": "wall_light",
+   "name": "Pebble wall light (pier, top)",
+   "category": "living",
+   "polygon": [
+    [
+     3019.0,
+     8290.0
+    ],
+    [
+     3019.0,
+     8400.0
+    ],
+    [
+     2789.0,
+     8400.0
+    ],
+    [
+     2789.0,
+     8290.0
+    ]
+   ],
+   "center": [
+    2904.0,
+    8345.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 230.0,
+   "d": 110,
+   "z0": 1975.0,
+   "h": 200.0,
+   "features": {},
+   "feature_offsets": []
   }
  ],
  "variant": {

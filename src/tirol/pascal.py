@@ -1032,7 +1032,7 @@ ITEM_MAP = {
     "dining_table_round": "dining-table", "dining_table_round_d140": "dining-table",
     "dining_chair": "dining-chair",
     "tv_unit": "tv-stand", "tv_wall": "television",  # wall-hung own model (WALL_GLBS); catalogue TV only as fallback
-    "pendant_light": "ceiling-lamp", "wall_art": "picture",  # hosted: add_ceiling_item / add_wall_item
+    "pendant_light": "ceiling-lamp", "wall_art": "picture", "wall_light": "picture",  # hosted: add_ceiling_item / add_wall_item
     "bookcase": "bookshelf", "shelving": "bookshelf", "wardrobe": "closet", "sideboard": "dresser",
     "rug": "rectangular-carpet", "rug_round": "round-carpet",
     "floor_lamp": "floor-lamp", "plant": "indoor-plant", "plant_floor": "indoor-plant",
