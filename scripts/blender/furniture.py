@@ -1725,6 +1725,77 @@ def build_floor_lamp(f: StyledItemFrame, lacquer, bulb) -> None:
     f.sphere(0, 0, h - gap - holder_h - bulb_h, 0.075, 0.075, bulb_h, bulb)
 
 
+# --------------------------------------------------------------------------- owner's wall light (library wall_light)
+# Owner pick 2026-12-11 (model/products/wall_light_pebble_opal.json): photo
+# data/inspiratie/tirol-woonkamer/03_504121752062912311.jpg - three irregular opal-glass pebbles stacked on a plastered
+# pier above a stone base. Each pebble is a slightly different rounded blob (the photo's three are each turned).
+WALL_LIGHT_LIGHT_OUT = 0.0  # m in front of the item centre: the practical light sits inside the glass (which casts no
+# shadow), so it washes the pier around the pebble without blowing out the glass the camera sees
+
+
+def wall_light_shape(item_id: str) -> tuple[float, float, float, float]:
+    """Stable per-item pebble irregularity (a1, phi1, a2, phi2) from the item id: no two lights the same."""
+    import hashlib
+
+    hb = hashlib.md5(item_id.encode()).digest()
+    return (0.08 + 0.07 * hb[0] / 255, 2 * math.pi * hb[1] / 255, 0.04 + 0.05 * hb[2] / 255, math.pi * hb[3] / 255)
+
+
+def opal_glass_material(strength: float = 1.6) -> bpy.types.Material:
+    """Lit opal (milk) glass: warm-white emissive, matte-satin, emission_sampling off (the practical light lights)."""
+    key = f"opal_glass_lit_{strength:g}"
+    m = bpy.data.materials.get(key)
+    if m:
+        return m
+    m = bpy.data.materials.new(key)
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (0.92, 0.86, 0.78, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.22  # satin sheen shows the pebble's dome
+    if "Emission Color" in bsdf.inputs:
+        bsdf.inputs["Emission Color"].default_value = (1.0, 0.86, 0.68, 1.0)
+        bsdf.inputs["Emission Strength"].default_value = strength
+    if hasattr(m, "cycles") and hasattr(m.cycles, "emission_sampling"):
+        m.cycles.emission_sampling = "NONE"
+    m.diffuse_color = (1.0, 0.93, 0.82, 1.0)
+    return m
+
+
+def build_wall_light(f: StyledItemFrame, glass) -> None:
+    """Pebble sconce: an irregular rounded blob of opal glass, flat back on the wall (local +y), domed front (local
+    -y), outline wobbling with two low harmonics from the item id. Fills the item box (w x h in the wall plane,
+    d proud of the wall)."""
+    a1, p1, a2, p2 = wall_light_shape(str(f.it.get("id", "")))
+    w, d, h = f.w, f.d, f.h
+    me = bpy.data.meshes.new(f"{f.it['id']}_pebble")
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=24, radius=1.0)
+    for v in bm.verts:
+        x, y, z = v.co  # unit sphere; pole axis = z -> turn it so the pole points out of the wall (-y)
+        px, pz, depth = x, y, z  # wall-plane (px, pz), depth along the pole
+        th = math.atan2(pz, px)
+        r = 1 + a1 * math.cos(th - p1) + a2 * math.cos(2 * (th - p2))
+        # flatten the back half onto the wall, soft-dome the front
+        out = -depth if depth < 0 else -0.12 * depth
+        v.co = (px * r, out, pz * r)
+    bm.to_mesh(me)
+    bm.free()
+    xs = [v.co.x for v in me.vertices]
+    zs = [v.co.z for v in me.vertices]
+    ys = [v.co.y for v in me.vertices]
+    sx, sz = w / (max(xs) - min(xs)), h / (max(zs) - min(zs))
+    sy = d / (max(ys) - min(ys))
+    cx, cz, y1 = (max(xs) + min(xs)) / 2, (max(zs) + min(zs)) / 2, max(ys)
+    for v in me.vertices:
+        v.co = ((v.co.x - cx) * sx, d / 2 + (v.co.y - y1) * sy, (v.co.z - cz) * sz + h / 2)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    ob = f._place(f"{f.it['id']}_pebble", me, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, glass)
+    ob.location.z = f.z0
+    ob.scale = (1.0, 1.0, 1.0)
+    ob.visible_shadow = False  # the practical light inside lights the wall through it
+
+
 def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.types.Material], style: dict) -> None:
     """Build an enriched procedural (or GLB-backed) furniture item in Blender styled mode."""
     global _ACTIVE_STYLE
@@ -2088,6 +2159,8 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
             f.cyl(0, 0, 0.06, w * 0.92, d * 0.92, h * 0.55, shade_mat, segments=32)
             f.sphere(0, 0, 0.0, w * 0.32, d * 0.32, 0.12, mats["bulb_glow"])
 
+    elif t == "wall_light":  # owner's pick: opal-glass pebble sconce
+        build_wall_light(f, opal_glass_material())
     elif t == "floor_lamp":  # owner's pick: oxblood dome + twisted bobbin stem (a variant colour wins)
         build_floor_lamp(f, lamp_lacquer_material(it.get("color")), mats["bulb_glow"])
 

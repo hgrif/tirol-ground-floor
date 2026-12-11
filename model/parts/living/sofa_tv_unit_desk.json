@@ -202,6 +202,39 @@
    "z0": 1155,
    "art": "colour_block/red_small",
    "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left"
+  },
+  {
+   "id": "L_pebble_low",
+   "type": "wall_light",
+   "x": 2904,
+   "y": 8345,
+   "rotation": 0,
+   "w": 220,
+   "h": 215,
+   "label": "Pebble wall light (pier, low)",
+   "z0": 1165
+  },
+  {
+   "id": "L_pebble_mid",
+   "type": "wall_light",
+   "x": 2904,
+   "y": 8345,
+   "rotation": 0,
+   "w": 200,
+   "h": 195,
+   "label": "Pebble wall light (pier, middle)",
+   "z0": 1580
+  },
+  {
+   "id": "L_pebble_top",
+   "type": "wall_light",
+   "x": 2904,
+   "y": 8345,
+   "rotation": 0,
+   "w": 230,
+   "h": 200,
+   "label": "Pebble wall light (pier, top)",
+   "z0": 1975
   }
  ]
 }

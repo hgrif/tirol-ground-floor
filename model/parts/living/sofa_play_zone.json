@@ -181,6 +181,39 @@
    "z0": 1155,
    "art": "colour_block/red_small",
    "note": "Owner 2026-12-10: colour-block group from data/inspiratie/tirol-woonkamer/16_504121752062056105.jpg (9 frameless panels, group 1141 x 1247 mm centred at y 3050, bottom z 950); Small brick-red square, 130 x 130 mm (estimated, scale from the photo)."
+  },
+  {
+   "id": "L_pebble_low",
+   "type": "wall_light",
+   "x": 2904,
+   "y": 8345,
+   "rotation": 0,
+   "w": 220,
+   "h": 215,
+   "label": "Pebble wall light (pier, low)",
+   "z0": 1165
+  },
+  {
+   "id": "L_pebble_mid",
+   "type": "wall_light",
+   "x": 2904,
+   "y": 8345,
+   "rotation": 0,
+   "w": 200,
+   "h": 195,
+   "label": "Pebble wall light (pier, middle)",
+   "z0": 1580
+  },
+  {
+   "id": "L_pebble_top",
+   "type": "wall_light",
+   "x": 2904,
+   "y": 8345,
+   "rotation": 0,
+   "w": 230,
+   "h": 200,
+   "label": "Pebble wall light (pier, top)",
+   "z0": 1975
   }
  ]
 }
