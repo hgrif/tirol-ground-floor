@@ -3420,6 +3420,330 @@
    "features": {},
    "feature_offsets": [],
    "l_leg": 1050
+  },
+  {
+   "id": "L_wall_art_1",
+   "type": "wall_art",
+   "name": "Large pale-pink square",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     3480.0
+    ],
+    [
+     0.0,
+     3480.0
+    ],
+    [
+     0.0,
+     2980.0
+    ],
+    [
+     30.0,
+     2980.0
+    ]
+   ],
+   "center": [
+    15.0,
+    3230.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 500.0,
+   "d": 30.0,
+   "z0": 1685.0,
+   "h": 510.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/pink_large"
+  },
+  {
+   "id": "L_wall_art_2",
+   "type": "wall_art",
+   "name": "Terracotta portrait panel",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     2930.0
+    ],
+    [
+     0.0,
+     2930.0
+    ],
+    [
+     0.0,
+     2630.0
+    ],
+    [
+     30.0,
+     2630.0
+    ]
+   ],
+   "center": [
+    15.0,
+    2780.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 300.0,
+   "d": 30.0,
+   "z0": 1635.0,
+   "h": 370.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/terracotta"
+  },
+  {
+   "id": "L_wall_art_3",
+   "type": "wall_art",
+   "name": "Pale-yellow portrait panel",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     3390.0
+    ],
+    [
+     0.0,
+     3390.0
+    ],
+    [
+     0.0,
+     3090.0
+    ],
+    [
+     30.0,
+     3090.0
+    ]
+   ],
+   "center": [
+    15.0,
+    3240.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 300.0,
+   "d": 30.0,
+   "z0": 1260.0,
+   "h": 380.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/yellow"
+  },
+  {
+   "id": "L_wall_art_4",
+   "type": "wall_art",
+   "name": "Ochre square",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     3775.0
+    ],
+    [
+     0.0,
+     3775.0
+    ],
+    [
+     0.0,
+     3445.0
+    ],
+    [
+     30.0,
+     3445.0
+    ]
+   ],
+   "center": [
+    15.0,
+    3610.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 330.0,
+   "d": 30.0,
+   "z0": 1050.0,
+   "h": 320.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/ochre"
+  },
+  {
+   "id": "L_wall_art_5",
+   "type": "wall_art",
+   "name": "Peach square",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     3045.0
+    ],
+    [
+     0.0,
+     3045.0
+    ],
+    [
+     0.0,
+     2795.0
+    ],
+    [
+     30.0,
+     2795.0
+    ]
+   ],
+   "center": [
+    15.0,
+    2920.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 250.0,
+   "d": 30.0,
+   "z0": 1345.0,
+   "h": 250.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/peach"
+  },
+  {
+   "id": "L_wall_art_6",
+   "type": "wall_art",
+   "name": "Dark olive disc",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     3720.0
+    ],
+    [
+     0.0,
+     3720.0
+    ],
+    [
+     0.0,
+     3460.0
+    ],
+    [
+     30.0,
+     3460.0
+    ]
+   ],
+   "center": [
+    15.0,
+    3590.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 260.0,
+   "d": 30.0,
+   "z0": 1410.0,
+   "h": 260.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/olive_disc"
+  },
+  {
+   "id": "L_wall_art_7",
+   "type": "wall_art",
+   "name": "Navy disc",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     3230.0
+    ],
+    [
+     0.0,
+     3230.0
+    ],
+    [
+     0.0,
+     2970.0
+    ],
+    [
+     30.0,
+     2970.0
+    ]
+   ],
+   "center": [
+    15.0,
+    3100.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 260.0,
+   "d": 30.0,
+   "z0": 950.0,
+   "h": 260.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/navy_disc"
+  },
+  {
+   "id": "L_wall_art_8",
+   "type": "wall_art",
+   "name": "Small blue portrait panel",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     3395.0
+    ],
+    [
+     0.0,
+     3395.0
+    ],
+    [
+     0.0,
+     3265.0
+    ],
+    [
+     30.0,
+     3265.0
+    ]
+   ],
+   "center": [
+    15.0,
+    3330.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 130.0,
+   "d": 30.0,
+   "z0": 1035.0,
+   "h": 190.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/blue"
+  },
+  {
+   "id": "L_wall_art_9",
+   "type": "wall_art",
+   "name": "Small brick-red square",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     2865.0
+    ],
+    [
+     0.0,
+     2865.0
+    ],
+    [
+     0.0,
+     2735.0
+    ],
+    [
+     30.0,
+     2735.0
+    ]
+   ],
+   "center": [
+    15.0,
+    2800.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 130.0,
+   "d": 30.0,
+   "z0": 1155.0,
+   "h": 130.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "colour_block/red_small"
   }
  ],
  "variant": {
