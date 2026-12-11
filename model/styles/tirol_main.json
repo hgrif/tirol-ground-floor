@@ -6,6 +6,7 @@
  "description": "Owner-curated style profile synthesized from 196 Pinterest pins across six Tirol boards (tirol-keuken, tirol-woonkamer, tirol-hal, tirol-speelruimte, tirol-tuin, tirol-wc-beneden) paired with real front-street and back-garden site photos (data/tuin/). Warm golden/smoked European oak cabinetry and built-ins over a seamless warm sand-putty cast floor, grounded by warm chalk-greige plaster walls and lifted with joyful Dutch-eclectic colour pops: terracotta/dusty-rose velvet modular seating, warm olive-moss tall/built-in units, ochre/mustard study & play accents, colourful mix-and-match dining chairs, patterned rugs, and playful framed art.",
  "inspiration_dir": "data/inspiratie",
  "source_images": [
+  "data/inspiratie/tirol-keuken/05_504121752063000338.jpg",
   "data/inspiratie/tirol-keuken/01_504121752063002250.jpg",
   "data/inspiratie/tirol-keuken/02_504121752063002249.jpg",
   "data/inspiratie/tirol-keuken/10_504121752062875065.png",
@@ -160,11 +161,11 @@
    "pattern": "solid"
   },
   "kitchen_fronts": {
-   "color": "#B9A47B",
-   "secondary_color": "#A88F63",
-   "roughness": 0.55,
+   "color": "#CBBDB5",
+   "secondary_color": "#BCAEA6",
+   "roughness": 0.62,
    "pattern": "solid",
-   "note": "Owner choice 2026-12-04: warm khaki / sand-olive matte lacquer like data/inspiratie/tirol-woonkamer/22_504121752061991027.png (pixel median of the lit tall-door area x350-480 y260-480 = #BAA57C; shaded doors #A5824C)."
+   "note": "Matte greige (slightly pink-warm) handleless base and tall fronts. Pin 05 pixel median of the lit doors #D9CBC7 under flash, toned down ~3% for the render light. Owner choice 2026-12-11 (pin data/inspiratie/tirol-keuken/05_504121752063000338.jpg), replaces the warm khaki matte lacquer #B9A47B of 2026-12-04."
   },
   "kitchen_island_fronts": {
    "color": "#C9C3BA",
@@ -183,13 +184,45 @@
    "note": "Owner choice 2026-12-04: brushed stainless steel (RVS) island top with integrated sink - all-RVS island. Base colour slightly warm so the metal does not read blue from the reflected sky (render check 2026-12-04)."
   },
   "kitchen_worktop": {
-   "color": "#ECE5DA",
-   "secondary_color": "#CBBFA9",
-   "roughness": 0.26,
-   "pattern": "veined_stone",
-   "scale": 2.0,
-   "bump_strength": 0.03,
-   "note": "Warm honed travertine / Taj Mahal veined quartz worktop with brushed stainless steel (RVS) sink & Quooker"
+   "color": "#BEAEA3",
+   "secondary_color": "#AE9E93",
+   "roughness": 0.5,
+   "pattern": "solid",
+   "note": "Thin matte greige worktop in the tone of the fronts (compact laminate / Fenix-like). Pin 05 edge median #B6A599. Owner choice 2026-12-11 (pin data/inspiratie/tirol-keuken/05_504121752063000338.jpg), replaces the honed travertine / veined quartz worktop."
+  },
+  "kitchen_wall_fronts": {
+   "color": "#9A6244",
+   "secondary_color": "#6E4329",
+   "roughness": 0.5,
+   "pattern": "oak_veneer",
+   "bump_strength": 0.02,
+   "note": "Walnut veneer wall units with vertical grain, handleless (dark shadow gaps). Pin 05 pixel median #C08767 (lit) / #996549 (shaded): render colour between them; secondary = darker grain streaks. Owner choice 2026-12-11 (pin 05).",
+   "scale": 2.5
+  },
+  "kitchen_backsplash": {
+   "color": "#E3D9C8",
+   "roughness": 0.18,
+   "pattern": "image_tile",
+   "texture": "assets/textures/tile_ikat_fluted_150.png",
+   "tile_size_mm": 900,
+   "tile_size_y_mm": 600,
+   "mapping": "wall",
+   "bump_strength": 0.12,
+   "note": "Glossy fluted cream wall tile ~150 x 150 mm (size read from the photo, indicative) with a soft-edged olive and caramel ikat blot turned per tile, light grout. Texture: scripts/make_ikat_tile_texture.py (6 x 4 tiles = 900 x 600 mm repeat). Band from the worktop to the wall-unit underside (1450 mm). Owner choice 2026-12-11 (pin 05)."
+  },
+  "kitchen_tap": {
+   "color": "#86684F",
+   "secondary_color": "#6E5541",
+   "roughness": 0.3,
+   "metallic": 0.9,
+   "pattern": "brushed_metal",
+   "note": "Bronze / gunmetal boiling-water tap (Quooker Fusion Square style in the pin). Pin 05 median #554237. Owner choice 2026-12-11 (pin 05)."
+  },
+  "kitchen_plinth": {
+   "color": "#1E1517",
+   "roughness": 0.6,
+   "pattern": "solid",
+   "note": "Recessed near-black plinth under the base run (pin 05 #190E12). Owner choice 2026-12-11 (pin 05)."
   },
   "sofa_fabric": {
    "color": "#B4726C",
@@ -339,7 +372,7 @@
  },
  "motifs": [
   {
-   "name": "Brushed stainless steel (RVS) kitchen island (body and top) set against warm khaki-sand matte cabinetry",
+   "name": "Brushed stainless steel (RVS) kitchen island (body and top) set against handleless walnut wall units over matte greige base units with a fluted olive/caramel ikat tile backsplash",
    "frequency": "recurring",
    "applies_to": [
     "kitchen_island",
@@ -348,7 +381,7 @@
    ]
   },
   {
-   "name": "Warm khaki-sand matte tall units / built-in storage on a natural oak Versailles parquet floor (600 x 600 panels) with warm plaster walls",
+   "name": "Matte greige handleless tall units / built-in storage on a natural oak Versailles parquet floor (600 x 600 panels) with warm plaster walls",
    "frequency": "recurring",
    "applies_to": [
     "kitchen_tall",
@@ -384,6 +417,6 @@
    ]
   }
  ],
- "ai_prompt_style": "Warm Dutch eclectic-modern architectural interior inspired by the owner's Tirol Pinterest boards: a sleek all-brushed-stainless-steel (RVS) kitchen island with integrated sink, warm khaki / sand-olive matte handleless kitchen cabinetry with honed warm travertine-veined worktop and brushed stainless steel (RVS) Quooker tap, natural light oak Versailles parquet floor in 60 x 60 cm panels running continuously across living room and extension, warm beige limewash plaster walls, plush dusty-rose / old-pink crushed velvet modular family sofa, high-pile orchid-pink wool shag rug, polished-nickel tubular dining chairs with cognac leather seats and rolled back cushions, colourful framed gallery wall art, warm ochre/mustard ceramics and desk-nook accents, sculptural warm-glow pendant lamps, and lush indoor plants. Real editorial Dutch residential photography (vtwonen / Eigen Huis & Interieur), warm dappled natural daylight, crisp 24mm tilt-shift verticals, lived-in yet uncluttered warmth.",
+ "ai_prompt_style": "Warm Dutch eclectic-modern architectural interior inspired by the owner's Tirol Pinterest boards: a sleek all-brushed-stainless-steel (RVS) kitchen island with integrated sink, handleless walnut-veneer wall units with vertical grain over handleless matte greige base and tall cabinets on a recessed black plinth, a thin matte greige worktop, a backsplash of glossy fluted cream square tiles with a soft olive and caramel ikat pattern, and a bronze Quooker tap, natural light oak Versailles parquet floor in 60 x 60 cm panels running continuously across living room and extension, warm beige limewash plaster walls, plush dusty-rose / old-pink crushed velvet modular family sofa, high-pile orchid-pink wool shag rug, polished-nickel tubular dining chairs with cognac leather seats and rolled back cushions, colourful framed gallery wall art, warm ochre/mustard ceramics and desk-nook accents, sculptural warm-glow pendant lamps, and lush indoor plants. Real editorial Dutch residential photography (vtwonen / Eigen Huis & Interieur), warm dappled natural daylight, crisp 24mm tilt-shift verticals, lived-in yet uncluttered warmth.",
  "ai_prompt_negative": "herringbone or chevron parquet, long-plank or strip floorboards, furniture or objects that are not in the base render, new windows or doors in plain plastered walls, changed wall layout, missing structural pier when present in Blender render, altered window or door positions, extra rooms, generic suburban wooden backyard fence or brick rowhouses behind the back garden, sterile cold grey minimalism, all-beige hotel look, fisheye distortion, text overlays, watermarks"
 }
