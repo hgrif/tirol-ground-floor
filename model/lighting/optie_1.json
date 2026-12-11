@@ -1,0 +1,815 @@
+{
+ "$schema": "lighting.schema.json",
+ "variant": "optie_1",
+ "title": "Lighting & electrical plan, option I: first draft",
+ "status": "draft",
+ "notes": [
+  "First draft (2026-12-11) for discussion, not agreed. Every position is a design proposal; heights are Dutch practice (switch 1050, socket 300, worktop 1100). Started from the optie_3 plan, re-placed for optie_1's own rooms, counter and tall units.",
+  "House (x 0-5200, y 0-8400): the ceiling is the concrete 1st-floor slab with cast-in cables at unknown positions (1985 HL p.6/p.40), so surface-mounted fittings and tracks fed from a ceiling point only. No recessed spots unless a lowered ceiling / koof is accepted.",
+  "Extension: plasterboard on timber joists (1995 drawing), so recessed downlights and flush rails are possible. The lichtstraat (x 155-4960, y 8650-9490) has no ceiling to fix to, and in optie_1 the whole garden half of the counter (hob, sink, dishwasher) sits under it: worktop task light comes from the orange suspended rail just garden side of the lightwell (y 9650, within 400 mm of the counter front) and the pink surface rail on the house side.",
+  "Kitchen fittings (owner 2026-12-11): one coloured rail family (model/products/track_lights_colour_rails.json) in three mountings: pink surface rail on the strip's slab (house side of the counter), orange suspended rail just outside the lichtstraat over the cook's side of the counter, black flush rails in the extension ceiling (garden zone, and along the tall units on X_slant). Everything else uses ordinary fittings.",
+  "Extractor: a ceiling hood is impossible under the lichtstraat. Assumed: a venting hob (hob with built-in extraction) on the perilex circuit.",
+  "Stair light: two-way with a switch at the top of the stair on the 1st floor (outside this plan).",
+  "Wall chasing: in 1985 walls keep 25 cm clear on either side of existing vertical conduits above old sockets/switches (HL p.6). Confirm routes with the installer. Party wall: no chasing without checking the neighbour side. Sockets and switches on W_left / X_slant are on load-bearing walls: surface boxes or engineer's OK.",
+  "Kept warning (2026-12-11): R_kast counts as a living zone (aim >= 5 socket boxes), but it is a 3 m2 storage wall + reading chair; one double socket for the floor lamp / charging is enough."
+ ],
+ "targets": {
+  "R_kast": 150,
+  "R_kitchen_strip": 200
+ },
+ "circuits": [
+  {
+   "id": "C1",
+   "name": "Lighting: living",
+   "kind": "lighting"
+  },
+  {
+   "id": "C2",
+   "name": "Lighting: hall, WC, stair, meter cupboard, front outdoor",
+   "kind": "lighting"
+  },
+  {
+   "id": "C3",
+   "name": "Lighting: kitchen rails + strip",
+   "kind": "lighting"
+  },
+  {
+   "id": "C4",
+   "name": "Lighting: dining + garden outdoor",
+   "kind": "lighting"
+  },
+  {
+   "id": "C5",
+   "name": "Sockets: living",
+   "kind": "sockets"
+  },
+  {
+   "id": "C6",
+   "name": "Sockets: kitchen worktop + Quooker",
+   "kind": "sockets"
+  },
+  {
+   "id": "C7",
+   "name": "Sockets: kitchen strip, dining, fridge, freezer",
+   "kind": "sockets"
+  },
+  {
+   "id": "C8",
+   "name": "Sockets: hall, storage, nook, garden",
+   "kind": "sockets"
+  },
+  {
+   "id": "C9",
+   "name": "Hob (perilex, venting hob)",
+   "kind": "dedicated",
+   "phases": 2
+  },
+  {
+   "id": "C10",
+   "name": "Oven",
+   "kind": "dedicated"
+  },
+  {
+   "id": "C11",
+   "name": "Combi microwave",
+   "kind": "dedicated"
+  },
+  {
+   "id": "C12",
+   "name": "Dishwasher",
+   "kind": "dedicated"
+  },
+  {
+   "id": "C13",
+   "name": "Lighting: storage, sitting nook, side-entrance outdoor",
+   "kind": "lighting"
+  }
+ ],
+ "groups": [
+  {
+   "id": "G_liv_main",
+   "name": "Living: track over the sofa + ceiling light at the play end",
+   "dimmable": true
+  },
+  {
+   "id": "G_liv_mood",
+   "name": "Living: wall lights, picture light, sofa floor lamp",
+   "dimmable": true
+  },
+  {
+   "id": "G_strip",
+   "name": "Kitchen strip: pink surface rail with spots",
+   "dimmable": true
+  },
+  {
+   "id": "G_kit_pendant",
+   "name": "Kitchen: orange suspended rail at the cook's side of the counter",
+   "dimmable": true
+  },
+  {
+   "id": "G_kit_general",
+   "name": "Kitchen: black flush rail, garden zone",
+   "dimmable": true
+  },
+  {
+   "id": "G_kit_column",
+   "name": "Kitchen: black flush rail along the tall units",
+   "dimmable": true
+  },
+  {
+   "id": "G_din_table",
+   "name": "Dining: pendant over the table",
+   "dimmable": true
+  },
+  {
+   "id": "G_din_general",
+   "name": "Dining: downlights",
+   "dimmable": true
+  },
+  {
+   "id": "G_store",
+   "name": "Storage / side entrance"
+  },
+  {
+   "id": "G_hall",
+   "name": "Hall"
+  },
+  {
+   "id": "G_stair",
+   "name": "Stair (two-way, top switch on the 1st floor)"
+  },
+  {
+   "id": "G_wc",
+   "name": "WC"
+  },
+  {
+   "id": "G_mk",
+   "name": "Meter cupboard",
+   "control": "local"
+  },
+  {
+   "id": "G_nook",
+   "name": "Sitting nook: wall light + floor lamp",
+   "control": "local"
+  },
+  {
+   "id": "G_out_front",
+   "name": "Outdoor: front door"
+  },
+  {
+   "id": "G_out_side",
+   "name": "Outdoor: side entrance"
+  },
+  {
+   "id": "G_out_garden",
+   "name": "Outdoor: garden doors"
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "LF_liv_track",
+   "type": "track",
+   "group": "G_liv_main",
+   "circuit": "C1",
+   "path": [
+    [
+     1900,
+     700
+    ],
+    [
+     1900,
+     4300
+    ]
+   ],
+   "count": 5,
+   "note": "Surface rail (ordinary, not the kitchen rail family) over the sofa and rug, fed from one ceiling point; spots on the seating, the TV wall and the art wall."
+  },
+  {
+   "id": "LF_liv_ceiling",
+   "type": "ceiling_light",
+   "group": "G_liv_main",
+   "circuit": "C1",
+   "x": 2600,
+   "y": 5900,
+   "note": "Surface ceiling light over the open back half (play zone / reading chair), from an existing slab point if one is near."
+  },
+  {
+   "id": "LF_liv_wall_1",
+   "type": "wall_light",
+   "group": "G_liv_mood",
+   "circuit": "C1",
+   "x": 20,
+   "y": 4700,
+   "z": 1700
+  },
+  {
+   "id": "LF_liv_wall_2",
+   "type": "wall_light",
+   "group": "G_liv_mood",
+   "circuit": "C1",
+   "x": 20,
+   "y": 6300,
+   "z": 1700
+  },
+  {
+   "id": "LF_liv_picture",
+   "type": "picture_light",
+   "group": "G_liv_mood",
+   "circuit": "C1",
+   "x": 20,
+   "y": 1640,
+   "z": 2150,
+   "note": "Wall-washer over the wall art above the sofa (L_wall_art_*)."
+  },
+  {
+   "id": "LF_liv_floor",
+   "type": "floor_lamp",
+   "group": "G_liv_mood",
+   "x": 300,
+   "y": 3450,
+   "note": "Reading lamp at the end of the sofa, on switched socket SK_liv_sofa."
+  },
+  {
+   "id": "LF_strip_track",
+   "type": "track",
+   "group": "G_strip",
+   "circuit": "C3",
+   "path": [
+    [
+     600,
+     7750
+    ],
+    [
+     3800,
+     7750
+    ]
+   ],
+   "count": 5,
+   "product": "track_lights_colour_rails",
+   "note": "Pink surface-mounted rail (owner photo 2026-12-11) on the concrete slab of the kitchen strip, 350 mm in front of the counter's house side; light-blue spots on the counter and the strip. Fed from one ceiling point."
+  },
+  {
+   "id": "LF_kit_track_susp",
+   "type": "track",
+   "group": "G_kit_pendant",
+   "circuit": "C3",
+   "path": [
+    [
+     -300,
+     9650
+    ],
+    [
+     3100,
+     9650
+    ]
+   ],
+   "count": 5,
+   "z": 2100,
+   "product": "track_lights_colour_rails",
+   "note": "Orange rail on two wires (owner photo 2026-12-11) where a pendant over the counter would go; the counter's garden half is under the lichtstraat, so the rail hangs from the extension ceiling just garden side of the lightwell edge (y 9490), 365 mm from the counter front, underside ~2100 (ceiling 2350); green spots tilted back onto hob, sink and dishwasher. Check joist direction for the wire fixings."
+  },
+  {
+   "id": "LF_kit_track_flush",
+   "type": "track",
+   "group": "G_kit_general",
+   "circuit": "C3",
+   "path": [
+    [
+     -1400,
+     10300
+    ],
+    [
+     4400,
+     10300
+    ]
+   ],
+   "count": 6,
+   "product": "track_lights_colour_rails",
+   "note": "Black rail recessed flush in the plasterboard ceiling (owner photo 2026-12-11); rust spots for general light between counter and garden glazing and onto the shed nook. Needs a ~50-80 mm void, like a downlight."
+  },
+  {
+   "id": "LF_kit_track_col",
+   "type": "track",
+   "group": "G_kit_column",
+   "circuit": "C3",
+   "path": [
+    [
+     -1600,
+     7550
+    ],
+    [
+     -2050,
+     10150
+    ]
+   ],
+   "count": 4,
+   "product": "track_lights_colour_rails",
+   "note": "Second black flush rail, parallel to the tall units on X_slant (~600 mm in front of them): spots on the oven, fridge and freezer fronts. Plasterboard ceiling of the extension."
+  },
+  {
+   "id": "LF_din_pendant",
+   "type": "pendant",
+   "group": "G_din_table",
+   "circuit": "C4",
+   "x": -1650,
+   "y": 12035,
+   "z": 1450,
+   "lumens": 1200,
+   "note": "Ceiling point over the centre of the organic 2500 table; underside 700 above the table."
+  },
+  {
+   "id": "LF_din_dl_1",
+   "type": "downlight",
+   "group": "G_din_general",
+   "circuit": "C4",
+   "x": -2800,
+   "y": 11400
+  },
+  {
+   "id": "LF_din_dl_2",
+   "type": "downlight",
+   "group": "G_din_general",
+   "circuit": "C4",
+   "x": -300,
+   "y": 11500
+  },
+  {
+   "id": "LF_din_dl_3",
+   "type": "downlight",
+   "group": "G_din_general",
+   "circuit": "C4",
+   "x": -3200,
+   "y": 13400
+  },
+  {
+   "id": "LF_din_dl_4",
+   "type": "downlight",
+   "group": "G_din_general",
+   "circuit": "C4",
+   "x": -600,
+   "y": 13200
+  },
+  {
+   "id": "LF_store_1",
+   "type": "ceiling_light",
+   "group": "G_store",
+   "circuit": "C13",
+   "x": -1250,
+   "y": 3800,
+   "lumens": 600
+  },
+  {
+   "id": "LF_store_2",
+   "type": "ceiling_light",
+   "group": "G_store",
+   "circuit": "C13",
+   "x": -1450,
+   "y": 5900,
+   "lumens": 600
+  },
+  {
+   "id": "LF_hall",
+   "type": "ceiling_light",
+   "group": "G_hall",
+   "circuit": "C2",
+   "x": 4550,
+   "y": 1700
+  },
+  {
+   "id": "LF_stair",
+   "type": "wall_light",
+   "group": "G_stair",
+   "circuit": "C2",
+   "x": 5190,
+   "y": 4300,
+   "z": 2100,
+   "note": "On the party-wall side above the first treads; check the neighbour side before chasing the party wall."
+  },
+  {
+   "id": "LF_wc",
+   "type": "ceiling_light",
+   "group": "G_wc",
+   "circuit": "C2",
+   "x": 3400,
+   "y": 470,
+   "lumens": 600
+  },
+  {
+   "id": "LF_mk",
+   "type": "ceiling_light",
+   "group": "G_mk",
+   "circuit": "C2",
+   "x": 3500,
+   "y": 1190,
+   "lumens": 300
+  },
+  {
+   "id": "LF_nook_wall",
+   "type": "wall_light",
+   "group": "G_nook",
+   "circuit": "C13",
+   "x": 6080,
+   "y": 9400,
+   "z": 1600,
+   "note": "Reading light beside the Evani chair, switch on the fitting; ceiling construction of the old shed unknown."
+  },
+  {
+   "id": "LF_nook_floor",
+   "type": "floor_lamp",
+   "group": "G_nook",
+   "x": 5900,
+   "y": 10300,
+   "note": "On socket SK_nook."
+  },
+  {
+   "id": "LF_out_front",
+   "type": "outdoor_wall",
+   "group": "G_out_front",
+   "circuit": "C2",
+   "x": 5150,
+   "y": -300,
+   "z": 2000,
+   "outdoor": true
+  },
+  {
+   "id": "LF_out_side",
+   "type": "outdoor_wall",
+   "group": "G_out_side",
+   "circuit": "C13",
+   "x": -900,
+   "y": 2110,
+   "z": 2000,
+   "outdoor": true
+  },
+  {
+   "id": "LF_out_garden_1",
+   "type": "outdoor_wall",
+   "group": "G_out_garden",
+   "circuit": "C4",
+   "x": 900,
+   "y": 11130,
+   "z": 2000,
+   "outdoor": true
+  },
+  {
+   "id": "LF_out_garden_2",
+   "type": "outdoor_wall",
+   "group": "G_out_garden",
+   "circuit": "C4",
+   "x": 260,
+   "y": 13760,
+   "z": 2000,
+   "outdoor": true
+  }
+ ],
+ "switches": [
+  {
+   "id": "SW_front",
+   "x": 5190,
+   "y": 300,
+   "controls": [
+    "G_hall",
+    "G_out_front"
+   ],
+   "note": "Inside the front door on the party wall; check the door's hinge side."
+  },
+  {
+   "id": "SW_hall_glass",
+   "x": 3100,
+   "y": 3150,
+   "controls": [
+    "G_hall"
+   ],
+   "note": "Hall side of the glass door O_living_hall_1985; two-way with SW_front."
+  },
+  {
+   "id": "SW_stair",
+   "x": 5190,
+   "y": 2700,
+   "controls": [
+    "G_stair"
+   ],
+   "note": "Foot of the stair; two-way with the 1st floor."
+  },
+  {
+   "id": "SW_wc",
+   "x": 3995,
+   "y": 1100,
+   "controls": [
+    "G_wc"
+   ],
+   "note": "In the hall beside the WC door."
+  },
+  {
+   "id": "SW_living",
+   "x": 4080,
+   "y": 3345,
+   "controls": [
+    "G_liv_main",
+    "G_liv_mood"
+   ],
+   "kind": "dimmer",
+   "note": "Living side of the glass hall door, between the door and W_stair."
+  },
+  {
+   "id": "SW_kitchen_party",
+   "x": 5190,
+   "y": 7350,
+   "controls": [
+    "G_strip",
+    "G_kit_pendant",
+    "G_kit_general",
+    "G_kit_column"
+   ],
+   "kind": "dimmer",
+   "note": "Party wall where the living room opens into the kitchen strip: one panel for the kitchen scenes (check the neighbour side before chasing)."
+  },
+  {
+   "id": "SW_kitchen_store",
+   "x": -500,
+   "y": 7185,
+   "controls": [
+    "G_kit_column",
+    "G_kit_general",
+    "G_kit_pendant",
+    "G_strip"
+   ],
+   "kind": "dimmer",
+   "note": "Kitchen face of the new storage wall, between the storage door and the end-wall opening."
+  },
+  {
+   "id": "SW_kitchen_garden",
+   "x": 960,
+   "y": 10840,
+   "controls": [
+    "G_kit_general",
+    "G_out_garden"
+   ],
+   "note": "Pier between the dining-side glazing corner and window O_dining_window_l, beside the garden doors."
+  },
+  {
+   "id": "SW_dining_garden",
+   "x": 45,
+   "y": 13220,
+   "controls": [
+    "G_din_general",
+    "G_din_table",
+    "G_out_garden"
+   ],
+   "kind": "dimmer",
+   "note": "Beside the dining garden doors."
+  },
+  {
+   "id": "SW_dining_slant",
+   "x": -3305,
+   "y": 10500,
+   "controls": [
+    "G_din_general",
+    "G_din_table"
+   ],
+   "kind": "dimmer",
+   "note": "On X_slant past the end of the tall units, where the kitchen meets the dining bay."
+  },
+  {
+   "id": "SW_store_front",
+   "x": -400,
+   "y": 2600,
+   "controls": [
+    "G_store",
+    "G_out_side"
+   ],
+   "note": "Inside the side entrance."
+  },
+  {
+   "id": "SW_store_back",
+   "x": -560,
+   "y": 7045,
+   "controls": [
+    "G_store"
+   ],
+   "note": "Storage side of the new storage door; two-way with SW_store_front."
+  }
+ ],
+ "sockets": [
+  {
+   "id": "SK_tv",
+   "x": 3010,
+   "y": 2500,
+   "gangs": 3,
+   "note": "TV wall (behind the TV, z 300; add a cable duct up to the TV).",
+   "circuit": "C5"
+  },
+  {
+   "id": "SK_tv_data",
+   "x": 3010,
+   "y": 2000,
+   "kind": "data",
+   "gangs": 2
+  },
+  {
+   "id": "SK_liv_front",
+   "x": 2400,
+   "y": 10,
+   "gangs": 2,
+   "circuit": "C5"
+  },
+  {
+   "id": "SK_liv_sofa",
+   "x": 10,
+   "y": 3450,
+   "gangs": 2,
+   "switched_by": "G_liv_mood",
+   "circuit": "C5"
+  },
+  {
+   "id": "SK_liv_back",
+   "x": 10,
+   "y": 6500,
+   "gangs": 2,
+   "circuit": "C5"
+  },
+  {
+   "id": "SK_liv_play",
+   "x": 5190,
+   "y": 6900,
+   "gangs": 2,
+   "note": "Beside the reading chair / play corner.",
+   "circuit": "C5"
+  },
+  {
+   "id": "SK_liv_stairwall",
+   "x": 4210,
+   "y": 4000,
+   "gangs": 2,
+   "note": "Living face of W_stair.",
+   "circuit": "C5"
+  },
+  {
+   "id": "SK_strip_1",
+   "x": 5190,
+   "y": 7800,
+   "gangs": 2,
+   "circuit": "C7"
+  },
+  {
+   "id": "SK_strip_2",
+   "x": 5190,
+   "y": 8300,
+   "gangs": 2,
+   "note": "House side of the counter, end at the party wall.",
+   "circuit": "C7"
+  },
+  {
+   "id": "SK_work_1",
+   "x": -200,
+   "y": 9050,
+   "z": 920,
+   "kind": "worktop",
+   "gangs": 2,
+   "note": "Pop-up socket in the worktop left of the sink (no wall behind the worktop).",
+   "circuit": "C6"
+  },
+  {
+   "id": "SK_work_2",
+   "x": 1750,
+   "y": 9050,
+   "z": 920,
+   "kind": "worktop",
+   "gangs": 2,
+   "note": "Pop-up socket between dishwasher and hob.",
+   "circuit": "C6"
+  },
+  {
+   "id": "SK_work_3",
+   "x": 2900,
+   "y": 9050,
+   "z": 920,
+   "kind": "worktop",
+   "gangs": 2,
+   "note": "Pop-up socket on the landing east of the hob.",
+   "circuit": "C6"
+  },
+  {
+   "id": "SK_quooker",
+   "x": 590,
+   "y": 8950,
+   "z": 400,
+   "kind": "under_counter",
+   "gangs": 1,
+   "appliance": "quooker",
+   "circuit": "C6"
+  },
+  {
+   "id": "SK_hob",
+   "x": 2165,
+   "y": 8950,
+   "z": 200,
+   "kind": "perilex",
+   "gangs": 1,
+   "appliance": "hob",
+   "circuit": "C9"
+  },
+  {
+   "id": "SK_dishwasher",
+   "x": 1290,
+   "y": 8950,
+   "z": 200,
+   "kind": "under_counter",
+   "gangs": 1,
+   "appliance": "dishwasher",
+   "circuit": "C12"
+  },
+  {
+   "id": "SK_oven",
+   "x": -2700,
+   "y": 7400,
+   "z": 1300,
+   "gangs": 1,
+   "appliance": "oven",
+   "note": "In the tall unit behind the oven.",
+   "circuit": "C10"
+  },
+  {
+   "id": "SK_combi",
+   "x": -2700,
+   "y": 7550,
+   "z": 1900,
+   "gangs": 1,
+   "appliance": "oven_compact",
+   "circuit": "C11"
+  },
+  {
+   "id": "SK_freezer",
+   "x": -2900,
+   "y": 8600,
+   "z": 300,
+   "gangs": 1,
+   "appliance": "freezer",
+   "circuit": "C7"
+  },
+  {
+   "id": "SK_fridge",
+   "x": -3000,
+   "y": 9200,
+   "z": 1800,
+   "gangs": 1,
+   "appliance": "fridge",
+   "circuit": "C7"
+  },
+  {
+   "id": "SK_din_floor",
+   "x": -1650,
+   "y": 12035,
+   "z": 0,
+   "kind": "floor",
+   "gangs": 2,
+   "note": "Floor box under the table: keep it out of the underfloor-heating loops.",
+   "circuit": "C7"
+  },
+  {
+   "id": "SK_din_wall",
+   "x": -3725,
+   "y": 13000,
+   "gangs": 2,
+   "circuit": "C7"
+  },
+  {
+   "id": "SK_hall",
+   "x": 5190,
+   "y": 1700,
+   "gangs": 2,
+   "circuit": "C8"
+  },
+  {
+   "id": "SK_store_1",
+   "x": -400,
+   "y": 3200,
+   "gangs": 2,
+   "note": "Charging (bikes / phones).",
+   "circuit": "C8"
+  },
+  {
+   "id": "SK_store_2",
+   "x": -400,
+   "y": 6500,
+   "gangs": 2,
+   "circuit": "C8"
+  },
+  {
+   "id": "SK_nook",
+   "x": 6080,
+   "y": 10300,
+   "gangs": 2,
+   "circuit": "C8"
+  },
+  {
+   "id": "SK_garden",
+   "x": 1000,
+   "y": 11130,
+   "kind": "outdoor",
+   "gangs": 2,
+   "note": "IP44, switchable from inside.",
+   "circuit": "C8"
+  }
+ ]
+}
