@@ -156,6 +156,8 @@ def item_geometry(spec: ItemSpec, lib: LibraryItem) -> tuple[float, float, float
     local = {"body": box(-w / 2, -d / 2, w / 2, d / 2)}
     if lib.shape == "organic":
         local["body"] = Polygon(organic_outline(w, d))
+    if spec.prop is not None and spec.prop.kind == "rug_round":
+        local["body"] = affinity.scale(ShpPoint(0, 0).buffer(1, quad_segs=16), w / 2, d / 2, origin=(0, 0))
     leg = min(lib.l_leg, w, d) if lib.l_leg else None
     u = bool(leg) and lib.shape == "u"
     if u:  # U footprint: run at the back, a leg at each end; the front-centre box is free floor

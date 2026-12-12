@@ -109,12 +109,97 @@ def kid_bird(d, w, h, r):
     d.line([(w * 0.10, h * 0.78), (w * 0.90, h * 0.78)], fill=rgb("#674A34"), width=int(w * 0.03))
 
 
+def sunburst(d, w, h, r):
+    """Dark dining print: a glowing disc in rings of amber rays."""
+    d.rectangle([0, 0, w, h], fill=rgb("#1E1714"))
+    cx, cy = w * 0.5, h * 0.47
+    for ring, (r0, r1, n, c) in enumerate(
+        [
+            (0.40, 0.47, 72, "#8A5E2A"),
+            (0.31, 0.385, 60, "#C8953D"),
+            (0.23, 0.295, 48, "#B5662B"),
+            (0.17, 0.215, 36, "#E3B567"),
+        ]
+    ):
+        for k in range(n):
+            a = 2 * math.pi * (k + 0.5 * (ring % 2)) / n
+            half = math.pi / n * (0.62 - 0.05 * ring)
+            o = r.uniform(-0.008, 0.008)
+            d.polygon([(cx + w * q * math.cos(b), cy + w * q * math.sin(b))
+                       for q, b in ((r0, a - half), (r1 + o, a - half), (r1 + o, a + half), (r0, a + half))], fill=rgb(c))  # fmt: skip
+    for q, c in ((0.145, "#D98A2B"), (0.115, "#C8752A"), (0.080, "#E0A040")):
+        d.ellipse([cx - w * q, cy - w * q, cx + w * q, cy + w * q], fill=rgb(c))
+
+
+def portrait(d, w, h, r):
+    """Cut-out style portrait of an invented figure: shapes only, nobody in particular."""
+    d.rectangle([0, 0, w, h], fill=rgb("#A9C0CC"))
+    d.polygon(blob(w * 0.50, h * 0.36, w * 0.33, r, amp=0.16), fill=rgb("#2F4A3B"))  # hair
+    d.polygon([(w * 0.08, h), (w * 0.16, h * 0.80), (w * 0.38, h * 0.71), (w * 0.62, h * 0.71), (w * 0.84, h * 0.80),
+               (w * 0.92, h)], fill=rgb("#D26A4C"))  # fmt: skip
+    d.rectangle([w * 0.42, h * 0.56, w * 0.58, h * 0.74], fill=rgb("#D99A7C"))
+    d.ellipse([w * 0.31, h * 0.22, w * 0.69, h * 0.62], fill=rgb("#EDB99A"))
+    d.polygon([(w * 0.31, h * 0.34), (w * 0.36, h * 0.22), (w * 0.64, h * 0.20), (w * 0.69, h * 0.34), (w * 0.50, h * 0.285)],
+              fill=rgb("#2F4A3B"))  # fmt: skip
+    for x in (0.41, 0.59):
+        d.ellipse([w * (x - 0.035), h * 0.395, w * (x + 0.035), h * 0.415], fill=rgb("#281B16"))
+        d.line([(w * (x - 0.05), h * 0.370), (w * (x + 0.05), h * 0.366)], fill=rgb("#2F4A3B"), width=int(w * 0.014))
+    d.line(
+        [(w * 0.50, h * 0.40), (w * 0.475, h * 0.485), (w * 0.51, h * 0.488)], fill=rgb("#B8704F"), width=int(w * 0.012)
+    )
+    d.ellipse([w * 0.445, h * 0.525, w * 0.555, h * 0.550], fill=rgb("#B23A3A"))
+    for x in (0.36, 0.64):
+        d.ellipse([w * (x - 0.04), h * 0.46, w * (x + 0.04), h * 0.46 + w * 0.08], fill=rgb("#E39A86"))
+    for k, c in enumerate(["#E8B84A", "#F2E3CB", "#E08A9A", "#E8B84A", "#F2E3CB"]):  # flower crown
+        x, y, s = w * (0.30 + 0.10 * k), h * (0.225 - 0.035 * math.sin(math.pi * k / 4)), w * 0.06
+        for p in range(6):
+            a = math.pi * p / 3
+            d.ellipse([x + s * 0.7 * math.cos(a) - s * 0.5, y + s * 0.7 * math.sin(a) - s * 0.5,
+                       x + s * 0.7 * math.cos(a) + s * 0.5, y + s * 0.7 * math.sin(a) + s * 0.5], fill=rgb(c))  # fmt: skip
+        d.ellipse([x - s * 0.35, y - s * 0.35, x + s * 0.35, y + s * 0.35], fill=rgb("#7F3040"))
+
+
+def vintage_vase(d, w, h, r):
+    d.rectangle([0, 0, w, h], fill=rgb("#CDBE9E"))
+    d.rectangle([0, h * 0.74, w, h], fill=rgb("#8E7A58"))
+    d.polygon(blob(w * 0.5, h * 0.66, w * 0.17, r, amp=0.10), fill=rgb("#5E6B5A"))
+    for k in range(9):
+        a = -math.pi / 2 + (k - 4) * 0.24
+        ln = h * r.uniform(0.30, 0.42)
+        x, y = w * 0.5 + ln * math.cos(a), h * 0.56 + ln * math.sin(a)
+        d.line([(w * 0.5, h * 0.56), (x, y)], fill=rgb("#5A5A3A"), width=max(2, int(w * 0.008)))
+        d.polygon(blob(x, y, w * 0.06, r, amp=0.3), fill=rgb(["#A9543F", "#E6D3B0", "#7A3A3A"][k % 3]))
+
+
+def vintage_hills(d, w, h, r):
+    d.rectangle([0, 0, w, h], fill=rgb("#D8C9A6"))
+    d.ellipse([w * 0.64, h * 0.16, w * 0.76, h * 0.16 + w * 0.12], fill=rgb("#E9DDBF"))
+    for y, amp, c, ph in ((0.50, 0.07, "#A9A27C", 0.4), (0.64, 0.06, "#7F8260", 2.0), (0.80, 0.05, "#565C42", 3.4)):
+        d.polygon(
+            [(0, h), *[(w * i / 60, h * (y + amp * math.sin(i / 11 + ph))) for i in range(61)], (w, h)], fill=rgb(c)
+        )
+
+
+def vintage_leaf(d, w, h, r):
+    d.rectangle([0, 0, w, h], fill=rgb("#E2D6BA"))
+    d.line([(w * 0.5, h * 0.90), (w * 0.5, h * 0.14)], fill=rgb("#5A5A3A"), width=max(2, int(w * 0.012)))
+    for k in range(7):
+        y, ln = h * (0.80 - 0.095 * k), w * (0.36 - 0.026 * k)
+        for a in (-0.62, math.pi + 0.62):
+            d.polygon(leaf(w * 0.5, y, ln, ln * 0.34, a), fill=rgb("#6A7350" if k % 2 else "#7C8460"))
+
+
 PIECES = {  # id: (name, w_mm, h_mm, seed, painter)
     "duo_a": ("Abstract pair, left", 900, 1100, 21, duo_a),
     "duo_b": ("Abstract pair, right", 900, 1100, 22, duo_b),
     "meadow": ("Blossoms on a sandy field", 1700, 1250, 31, meadow),
     "kid_fish": ("Kids' print: striped fish", 400, 500, 41, kid_fish),
     "kid_moon": ("Kids' print: moon and stars", 300, 400, 42, kid_moon),
+    "sunburst": ("Amber sunburst on black", 1100, 1500, 51, sunburst),
+    "portrait": ("Cut-out portrait with a flower crown (invented figure)", 900, 1200, 52, portrait),
+    "vintage_vase": ("Vintage-style still life", 400, 500, 53, vintage_vase),
+    "vintage_hills": ("Vintage-style landscape", 500, 400, 54, vintage_hills),
+    "vintage_leaf": ("Vintage-style botanical", 300, 400, 55, vintage_leaf),
     "kid_bird": ("Kids' print: blue bird", 300, 400, 43, kid_bird),
 }
 
@@ -216,6 +301,30 @@ def striped_rug() -> None:
     _save(Image.fromarray(arr.astype(np.uint8)), TEX / "rug_stripes.jpg", rng, 7.0)
 
 
+def shag_runner() -> None:
+    """800 x 2400 mm (one rug, no repeat): pink islands in an ochre field with dark brown tufts."""
+    rng = np.random.default_rng(111)
+    w, h = 400, 1200
+
+    def cloud(cell):
+        a = rng.random((h // cell + 2, w // cell + 2)) * 255
+        img = Image.fromarray(a.astype(np.uint8)).resize((w, h), Image.Resampling.BICUBIC)
+        return np.asarray(img, float) / 255
+
+    v, u = np.meshgrid(np.arange(h) / h, np.arange(w) / w, indexing="ij")
+    island = np.maximum(0, 1 - ((u - 0.5) / 0.36) ** 2) * (0.5 + 0.5 * np.cos(2 * math.pi * (3 * v - 0.5)))
+    f = island + 0.55 * (cloud(40) - 0.5) + 0.3 * (cloud(14) - 0.5)
+    dark = cloud(22) + 0.5 * cloud(8)
+    img = np.empty((h, w, 3))
+    img[:] = rgb("#D9A23C")
+    img[f > 0.42] = rgb("#D9829A")
+    img[f > 0.72] = rgb("#C75F80")
+    img[dark > 0.98] = rgb("#4A332A")
+    img *= (0.82 + 0.3 * rng.random((h, w)))[..., None]
+    out = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))
+    out.save(TEX / "rug_shag_multi.jpg", quality=90, optimize=True)
+
+
 if __name__ == "__main__":
     TEX.mkdir(parents=True, exist_ok=True)
     make_art()
@@ -223,4 +332,5 @@ if __name__ == "__main__":
     marbled_paper()
     terracotta_tiles()
     striped_rug()
-    print("wrote", len(PIECES), "prints and 4 surfaces")
+    shag_runner()
+    print("wrote", len(PIECES), "prints and 5 surfaces")

@@ -5,10 +5,11 @@ import json
 import pytest
 from PIL import Image
 
-from tirol.design.apply import apply_variant, load_variant, variant_geometry
+from tirol.design.apply import apply_variant, load_recipe, load_variant, variant_geometry, variant_path
 from tirol.design.art import art_pieces
 from tirol.design.checks import check_variant
 from tirol.design.model import ItemSpec
+from tirol.design.parts import compose
 from tirol.lighting.model import fixtures_geometry, load_lighting
 from tirol.plan import ROOT
 
@@ -52,7 +53,9 @@ def test_decor_adds_no_errors_and_curtains_need_no_ceiling_filler(av1):
 
 
 def test_decor_slot_is_optional():
-    av = apply_variant(load_variant("optie_2"))  # no decor part
+    recipe = load_recipe(variant_path("optie_2"))
+    bare = recipe.model_copy(update={"parts": {k: v for k, v in recipe.parts.items() if k != "decor"}})
+    av = apply_variant(compose(bare).variant)
     assert not [it for it in av.items if it.id.startswith("DE_")]
 
 
@@ -91,6 +94,38 @@ def test_optie_3_garden_curtains_and_window_seat():
         assert it.z0 == table.z0 + table.h and table.footprint.contains(it.footprint)
     props = {e["id"]: e["prop"] for e in variant_geometry(av)["items"] if e["type"] == "styling"}
     assert props["DE_seat_pad"]["kind"] == "mattress"
+
+
+@pytest.mark.parametrize("variant", ["optie_2", "optie_4", "optie_5"])
+def test_adopted_decor_sets_add_no_problems(variant):
+    """Owner 2026-12-12: the decor sets moved into options 2, 4 and 5."""
+    av = apply_variant(load_variant(variant))
+    decor = {it.id: it for it in av.items if it.id.startswith("DE_")}
+    assert decor and all(it.lib.soft for it in decor.values())
+    assert [f for f in check_variant(av).findings if f.severity != "info" and any(i in decor for i in f.ids)] == []
+
+
+def test_styling_in_a_wall_is_still_an_error():
+    """Only an opening over the piece's whole height is free: a bowl on the island passes, in the pier it does not."""
+    v = load_variant("optie_2")
+
+    def errors(**change):
+        items = [i.model_copy(update=change) if i.id == "DE_island_fruit" else i for i in v.items]
+        found = check_variant(apply_variant(v.model_copy(update={"items": items}))).findings
+        return [f for f in found if f.severity == "error" and "DE_island_fruit" in f.ids]
+
+    assert errors() == []
+    assert errors(x=2900, y=8520)  # the pier between the two openings
+    assert errors(h=1600)  # would stick into the lintel above the opening
+
+
+def test_glass_wall_frames_have_their_own_colour():
+    geo = variant_geometry(apply_variant(load_variant("optie_5")))
+    assert {o["id"] for o in geo["openings"] if o.get("frame_color")} == {
+        "O_glass_l_o5",
+        "O_glass_r_o5",
+        "O_glass_door_o5",
+    }
 
 
 def test_prop_belongs_to_styling_items_only():

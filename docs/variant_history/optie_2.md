@@ -83,3 +83,7 @@ Owner: "Option 2 and 5: use a couch from the catalog". The generic U-couch (sofa
 ## 2026-12-10 — Colour-block wall art
 
 - Wall art 2026-12-10 (owner: paintings as in data/inspiratie/tirol-woonkamer/16_504121752062056105.jpg): the two framed prints L_art_1/2 are replaced by the photo's colour-block group: nine frameless monochrome wrapped panels (seven squares/portrait rectangles + two discs, 30 deep), L_art_1..9, each with `art: colour_block/<piece>` (assets/art/colour_block/, cut and measured by scripts/make_wall_art.py; styled renders show the photo crop). Arrangement as in the photo, group 1140 x 1250 mm on the end wall W_left, centred at y 3050 (the old pair's centre; y 2480-3620), bottom z 950, top z 2200 (250 under the 2.45 m ceiling); only the top-left terracotta panel (z >= 1635) is above the U-sofa's end (y < 2550). Sizes are estimates: the photo has no reference, the large pink square is assumed 500 mm. Product: model/products/wall_art_colour_block_panels.json. Checks unchanged (0 errors, 15 warnings); `tirol fit item`: all nine fit.
+
+## 2026-12-12 — decor set
+
+Owner: "you choose" (decor sets shown side by side). New part `decor/optie_2_warm_stripes`; the colour-block group L_art_1..9 (living part) and LF_liv_picture (lighting plan) are replaced by the canvas pair. Cameras `dining_print` and `island_garden` added. Checks: 0 errors, 15 warnings (unchanged).

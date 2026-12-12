@@ -21,7 +21,7 @@ def test_manifest_pieces_have_images_and_sizes():
             assert p["w_mm"] == p["h_mm"]
 
 
-@pytest.mark.parametrize("variant", ["optie_2", "optie_3"])
+@pytest.mark.parametrize("variant", ["optie_3"])  # optie_2 has the canvas pair of its decor part instead
 def test_colour_block_group_hangs_on_the_end_wall(variant):
     av = apply_variant(load_variant(variant))
     art = [it for it in av.items if it.lib.key == "wall_art" and it.id.startswith("L_art_")]  # not the decor part

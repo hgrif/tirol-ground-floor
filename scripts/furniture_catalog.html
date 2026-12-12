@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tirol furniture catalog</title>
-<meta name="claude:search" content="A catalog of the furniture models drawn for a house redesign: each 3D render sits beside the shop's own product photos, the listed and modelled sizes and a link to the shop page. A true-scale line-up at the top shows every piece side by side on one floor line. Looks like a showroom catalogue or a furniture spec sheet.">
+<meta name="claude:search" content="A catalog of the furniture models drawn for a house redesign: each 3D render sits beside the shop's own product photos, the listed and modelled sizes and a link to the shop page. A Decor section lists the artworks, curtains, cushions, lamps, plants and trial pieces with their size, colours and the option that uses them. A true-scale line-up at the top shows every piece side by side on one floor line. Looks like a showroom catalogue or a furniture spec sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -72,9 +72,31 @@ td.d{font-variant-numeric:tabular-nums}
 .mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
 .mat figure{margin:0;background:var(--card);border-radius:6px;overflow:hidden}
 .mat img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.decor h2{margin-bottom:10px}
+.decor .jump{margin:18px 0 0}
+.pic.art .own{width:22%;right:4px;bottom:4px}
+.group{scroll-margin-top:16px;padding-top:34px}
+.group h3{display:flex;align-items:baseline;gap:10px;font-size:22px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.group h3 span{font:500 14px Inter,system-ui,sans-serif;letter-spacing:0;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 16px}
+.card{display:flex;flex-direction:column;gap:5px;font-size:13px;line-height:1.4;color:var(--mute)}
+.pic{position:relative;background:var(--card);border-radius:6px;overflow:hidden;margin-bottom:4px}
+.pic>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pic.art>img:not(.own){object-fit:contain;padding:12px}
+.pic .own{position:absolute;right:8px;bottom:8px;width:32%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;border:2px solid var(--bg)}
+.pic .wait{display:grid;place-items:center;aspect-ratio:4/3;padding:12px;text-align:center}
+.card h4{margin:0;font:600 15px/1.3 Inter,system-ui,sans-serif;color:var(--ink)}
+.card .d{font-variant-numeric:tabular-nums}
+.sw{display:flex;gap:4px;flex-wrap:wrap}
+.sw i{width:16px;height:16px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.use{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}
+.use span{padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-size:12px}
+.use .option{background:var(--sand);border-color:var(--sand)}
+.use .trial{border-style:dashed;border-color:var(--acc)}
+.use .unused,.use .dropped{color:var(--mute)}
 .foot{font-size:13px;color:var(--mute)}
 @media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.tally{justify-content:flex-start}.item{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.fig-n{font-size:32px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.fig-n{font-size:32px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.card h4{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.row img{transition:none}}
 </style>
 </head>
@@ -96,6 +118,13 @@ td.d{font-variant-numeric:tabular-nums}
 
 <main class="band"><div class="wrap" id="items"></div></main>
 
+<section class="band decor" id="decor"><div class="wrap">
+  <h2>Decor</h2>
+  <p class="lede">Art, curtains, cushions, lamps, plants and small pieces in the five options and the decor trials. Sizes are design assumptions, not measurements or shop sizes: width × depth × height in mm, as used in the 3D model; a range means the piece is used in several sizes. A trial is an idea tried on an option and not part of it.</p>
+  <nav class="jump" id="decor-jump" aria-label="Decor groups"></nav>
+  <div id="decor-groups"></div>
+</div></section>
+
 <section class="band" id="materials-band"><div class="wrap">
   <h2>Materials</h2>
   <div class="mat" id="materials"></div>
@@ -109,12 +138,14 @@ const D = /*DATA*/null;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mm = v => v == null ? "" : Math.round(v).toLocaleString("en-GB");
 const slug = it => "item-" + it.key.replace(/_/g, "-");
-const items = D.items, mats = D.materials;
+const items = D.items, mats = D.materials, decor = D.decor || [];
+const groupId = g => "decor-" + g.group.toLowerCase().replace(/[^a-z]+/g, "-");
 
 const shops = items.filter(i => i.url).length;
 const prices = items.filter(i => i.price_eur);
 document.getElementById("tally").innerHTML = [
-  [items.length, "models"], [shops, "shop pages"], [items.reduce((n, i) => n + i.photos.length, 0), "shop photos"]
+  [items.length, "models"], [shops, "shop pages"], [items.reduce((n, i) => n + i.photos.length, 0), "shop photos"],
+  [decor.reduce((n, g) => n + g.cards.length, 0), "decor pieces"]
 ].map(([n, l]) => `<div><span class="fig-n">${n}</span><span>${l}</span></div>`).join("");
 
 // line-up: one px-per-metre for all, fitted to the band (scrolls sideways below a minimum)
@@ -131,7 +162,7 @@ function lineup() {
 }
 const ro = new ResizeObserver(lineup); ro.observe(stage);
 
-document.getElementById("jump").innerHTML = items.map(i => `<a href="#${slug(i)}">${esc(i.name)}</a>`).join("");
+document.getElementById("jump").innerHTML = items.map(i => `<a href="#${slug(i)}">${esc(i.name)}</a>`).join("") + (decor.length ? `<a href="#decor">Decor ↓</a>` : "");
 
 function dimsTable(it) {
   const L = it.listed || {}, E = it.estimated || {}, M = it.model;
@@ -154,7 +185,7 @@ document.getElementById("items").innerHTML = items.map(it => `
   <div>
     <h2>${esc(it.name)}</h2>
     <p class="brand">${esc(it.brand)}${it.retailer && it.retailer !== it.brand ? " · via " + esc(it.retailer) : ""}${it.article ? " · art. " + esc(it.article) : ""}${it.price_eur ? ` · <span style="white-space:nowrap">€ ${it.price_eur.toFixed(2)}</span>` : ""}</p>
-    ${it.url ? `<a class="shop" href="${esc(it.url)}" target="_blank" rel="noopener">Open the shop page ↗</a>` : `<p class="noshop">No shop page: own design.</p>`}
+    ${it.url ? `<a class="shop" href="${esc(it.url)}" target="_blank" rel="noopener">Open the shop page ↗</a>` : `<p class="noshop">${it.product_id ? "Owner's pick from a photo, no shop found yet." : "No shop page: own design."}</p>`}
     ${dimsTable(it)}
     ${it.dims_source ? `<p class="src">Shop sizes: ${esc(it.dims_source)}${it.turned ? " · model footprint turned 90° to compare" : ""}</p>` : ""}
     ${it.colour ? `<p class="note"><b>Finish:</b> ${esc(it.colour)}</p>` : ""}
@@ -163,6 +194,19 @@ document.getElementById("items").innerHTML = items.map(it => `
   </div>
   <div class="photos">${it.photos.length ? it.photos.map(p => `<figure><img src="${esc(p.src)}" alt="${esc(it.name)}, ${esc(p.view)}" loading="lazy"><figcaption class="cap">${esc(p.view.replace("_", " "))} · ${esc(p.context === "in_situ" ? "in a room" : "studio")} · ${esc(p.method.replace(/_/g, " "))}</figcaption></figure>`).join("") : `<p class="none">No shop photos: this piece has no product picked yet.</p>`}</div>
 </article>`).join("");
+
+if (!decor.length) document.getElementById("decor").hidden = true;
+document.getElementById("decor-jump").innerHTML = decor.map(g => `<a href="#${groupId(g)}">${esc(g.group)}</a>`).join("");
+document.getElementById("decor-groups").innerHTML = decor.map(g => `
+<section class="group" id="${groupId(g)}"><h3>${esc(g.group)} <span>${g.cards.length}</span></h3><div class="cards">${g.cards.map(c => `
+  <article class="card">
+    <div class="pic${g.group === "Art" ? " art" : ""}">${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy">` : `<div class="wait">Picture not rendered yet</div>`}${c.photo ? `<img class="own" src="${esc(c.photo)}" alt="Owner's photo of the ${esc(c.name.toLowerCase())}" title="Owner's photo" loading="lazy">` : ""}</div>
+    <h4>${esc(c.name)}</h4>
+    <div class="d">${esc(c.size.replace(/(, .*)?$/, (m, extra) => " mm" + (extra || "")))}</div>
+    ${c.swatches.length ? `<div class="sw" role="img" aria-label="Colours ${esc(c.swatches.join(", "))}">${c.swatches.map(h => `<i style="background:${esc(h)}" title="${esc(h)}"></i>`).join("")}</div>` : ""}
+    <div class="use">${c.usage.map(u => `<span class="${esc(u.status)}"${u.title ? ` title="${esc(u.title)}"` : ""}>${esc(u.label)}</span>`).join("")}</div>
+    <div>${esc(c.what)}${c.note ? ". " + esc(c.note) : ""}${c.url ? ` · <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.link)}</a>` : ""}</div>
+  </article>`).join("")}</div></section>`).join("");
 
 if (!mats.length) document.getElementById("materials-band").hidden = true;
 document.getElementById("materials").innerHTML = mats.map(m => `

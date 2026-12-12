@@ -1,0 +1,233 @@
+{
+ "name": "optie_5_rust_lanterns",
+ "title": "Option 5: rust and paper lanterns",
+ "variant": "optie_5",
+ "inspiration": [
+  "data/inspiratie/tirol-woonkamer/40_504121752061752633.jpg",
+  "data/inspiratie/tirol-woonkamer/35_504121752061897492.jpg",
+  "data/inspiratie/tirol-woonkamer/05_504121752062875066.jpg",
+  "data/inspiratie/tirol-woonkamer/22_504121752061991027.png"
+ ],
+ "adopted": true,
+ "render": [
+  "living_lanterns",
+  "living_through_glass",
+  "dining_portrait"
+ ],
+ "frame_colors": {
+  "O_glass_l_o5": "#B4532A",
+  "O_glass_r_o5": "#B4532A",
+  "O_glass_door_o5": "#B4532A"
+ },
+ "items": [
+  {
+   "id": "T_plant_big",
+   "type": "plant",
+   "x": 420,
+   "y": 5560,
+   "rotation": 0,
+   "w": 640,
+   "d": 640,
+   "h": 1370,
+   "asset": "potted_plant_01"
+  },
+  {
+   "id": "T_plant_small",
+   "type": "plant",
+   "x": 1060,
+   "y": 5760,
+   "rotation": 0,
+   "w": 420,
+   "d": 420,
+   "h": 505,
+   "asset": "potted_plant_02"
+  },
+  {
+   "id": "T_plant_dining",
+   "type": "plant",
+   "x": 320,
+   "y": 7760,
+   "rotation": 0,
+   "w": 520,
+   "d": 520,
+   "h": 625,
+   "asset": "potted_plant_02"
+  },
+  {
+   "id": "T_portrait",
+   "type": "wall_art",
+   "x": 5187,
+   "y": 7280,
+   "rotation": 270,
+   "w": 900,
+   "d": 30,
+   "h": 1200,
+   "z0": 950,
+   "art": "trial_prints/portrait"
+  }
+ ],
+ "note": "Rust steel glass wall with a warm living room in front of it (lanterns, curtains, cushions) and a portrait on the party wall behind it, seen through the glass. No runner under the portrait (owner 2026-12-12: its place made no sense).",
+ "cameras": {
+  "living_lanterns": {
+   "location": [
+    2650,
+    5200,
+    1500
+   ],
+   "target": [
+    1080,
+    900,
+    1000
+   ],
+   "lens": 21
+  },
+  "living_through_glass": {
+   "location": [
+    1200,
+    5450,
+    1500
+   ],
+   "target": [
+    4150,
+    8550,
+    1200
+   ],
+   "lens": 20
+  },
+  "dining_portrait": {
+   "location": [
+    3500,
+    10700,
+    1550
+   ],
+   "target": [
+    1600,
+    2200,
+    1000
+   ],
+   "lens": 19
+  }
+ },
+ "props": [
+  {
+   "id": "T_curtain_l",
+   "kind": "curtain",
+   "x": 225,
+   "y": 70,
+   "rotation": 180,
+   "w": 420,
+   "d": 120,
+   "h": 2430,
+   "z0": 10,
+   "color": "#CE8664"
+  },
+  {
+   "id": "T_curtain_r",
+   "kind": "curtain",
+   "x": 2355,
+   "y": 70,
+   "rotation": 180,
+   "w": 420,
+   "d": 120,
+   "h": 2430,
+   "z0": 10,
+   "color": "#CE8664"
+  },
+  {
+   "id": "T_lanterns",
+   "kind": "lanterns",
+   "x": 2300,
+   "y": 680,
+   "rotation": 0,
+   "w": 420,
+   "d": 420,
+   "h": 1250,
+   "z0": 1000,
+   "drop": 200
+  },
+  {
+   "id": "T_branches",
+   "kind": "branches",
+   "x": 2465,
+   "y": 8810,
+   "rotation": 0,
+   "w": 460,
+   "d": 460,
+   "h": 850,
+   "z0": 750,
+   "color": "#A8492A",
+   "h_vase": 280,
+   "stems": 7
+  },
+  {
+   "id": "T_bowl",
+   "kind": "bowl",
+   "x": 2465,
+   "y": 8250,
+   "rotation": 0,
+   "w": 280,
+   "d": 280,
+   "h": 130,
+   "z0": 750,
+   "color": "#E9C9B4",
+   "fruit": true
+  },
+  {
+   "id": "T_cush_1",
+   "kind": "cushion",
+   "x": 420,
+   "y": 1200,
+   "rotation": 90,
+   "w": 450,
+   "d": 160,
+   "h": 420,
+   "z0": 415,
+   "color": "#B4532A",
+   "pattern": "plain",
+   "lean": 16
+  },
+  {
+   "id": "T_cush_2",
+   "kind": "cushion",
+   "x": 435,
+   "y": 1635,
+   "rotation": 86,
+   "w": 420,
+   "d": 160,
+   "h": 380,
+   "z0": 415,
+   "color": "#E3A3A0",
+   "pattern": "plain",
+   "lean": 16
+  },
+  {
+   "id": "T_cush_3",
+   "kind": "cushion",
+   "x": 420,
+   "y": 2790,
+   "rotation": 90,
+   "w": 450,
+   "d": 160,
+   "h": 420,
+   "z0": 415,
+   "color": "#F2E6CF",
+   "pattern": "check",
+   "lean": 16,
+   "color2": "#B4532A"
+  },
+  {
+   "id": "T_cush_4",
+   "kind": "cushion",
+   "x": 435,
+   "y": 3235,
+   "rotation": 94,
+   "w": 420,
+   "d": 160,
+   "h": 380,
+   "z0": 415,
+   "color": "#F0E2CB",
+   "pattern": "plain",
+   "lean": 16
+  }
+ ]
+}

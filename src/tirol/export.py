@@ -68,6 +68,7 @@ def opening_boxes(plan: Plan) -> list[dict]:
                 "z1": o.get("sill", 0) + o.get("height", 2100),
                 **({"swing": o["swing"]} if o.get("swing") else {}),
                 **({"leaf": o["leaf"]} if o.get("leaf") else {}),
+                **({"frame_color": o["frame_color"]} if o.get("frame_color") else {}),
             }
         )
     return boxes

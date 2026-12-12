@@ -14,7 +14,8 @@
   "layout": "glass_wall_pier_removed",
   "kitchen": "run_on_slant_island",
   "dining": "table_240_behind_rear_wall",
-  "living": "u_couch_end_wall"
+  "living": "u_couch_end_wall",
+  "decor": "optie_5_rust_lanterns"
  },
  "structural_notes": [
   "Pier x 2600-3230 of the 1985 rear wall W_rear_orig removed: O_rear_1 + O_rear_2 become one ~4.6 m opening O_rear_merged_o5 -> structural engineer (beam, bearings).",
@@ -32,7 +33,9 @@
   "front_to_garden": {"location": [2300, 1700, 1550], "target": [2500, 11800, 1150], "lens": 18},
   "entrance_to_stairs": {"location": [4600, 300, 1600], "target": [4750, 4000, 1350], "lens": 18},
   "dining_wide": {"location": [-500, 13400, 1550], "target": [-4144, 9977, 1050], "lens": 17.0},
-  "hall_to_toilet": {"location": [4950, 520, 1450], "target": [2793, 470, 1120], "lens": 18, "orientation": "portrait"}
+  "hall_to_toilet": {"location": [4950, 520, 1450], "target": [2793, 470, 1120], "lens": 18, "orientation": "portrait"},
+  "living_lanterns": {"location": [2650.0, 5200.0, 1500.0], "target": [1080.0, 900.0, 1000.0], "lens": 21.0},
+  "living_through_glass": {"location": [1200.0, 5450.0, 1500.0], "target": [4150.0, 8550.0, 1200.0], "lens": 20.0}
  },
  "tweaks": {
   "openings_add": [

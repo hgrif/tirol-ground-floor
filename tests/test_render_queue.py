@@ -87,6 +87,8 @@ def test_input_key_tracks_inputs_but_not_paths_or_runner(tmp_path):
     assert rq.input_key(geo, moved, "blender", root=tmp_path) == k
     (tmp_path / "scripts/blender/run.py").write_text("runner v2")
     assert rq.input_key(geo, args, "blender", root=tmp_path) == k
+    (tmp_path / "scripts/blender/render_catalog_decor.py").write_text("catalog studio")  # no variant render loads it
+    assert rq.input_key(geo, args, "blender", root=tmp_path) == k
     (tmp_path / "scripts/blender/build_model.py").write_text("v2")
     k2 = rq.input_key(geo, args, "blender", root=tmp_path)
     assert k2 != k

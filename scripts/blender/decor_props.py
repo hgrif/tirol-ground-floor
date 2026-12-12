@@ -10,9 +10,11 @@ from __future__ import annotations
 
 import math
 import random
+from pathlib import Path
 
 import bpy
 import furniture as fu
+import wall_art
 from materials import build_pbr_material
 
 TEX = "assets/textures/trials"
@@ -188,6 +190,59 @@ def rug(f, p, rng):
     ob["kind"] = "rug"
 
 
+def tufted(f, pts_uv, faces, pile, rng, material):
+    """Deep-pile surface: the (x, y, u, v, edge) points get a random height; edge 0..1 lowers the rim."""
+    v = [(x, y, 0.006 + pile * e * (0.35 + 0.65 * rng.random())) for x, y, _, _, e in pts_uv]
+    ob = mesh_object(f, v, faces, material, smooth=True)
+    uv = ob.data.uv_layers.new(name="UVMap")
+    for loop in ob.data.loops:
+        uv.data[loop.index].uv = pts_uv[loop.vertex_index][2:4]
+    ob["kind"] = "rug"
+
+
+def shag_rug(f, p, rng):
+    """Multicoloured deep-pile runner (texture rug_shag_multi: one rug, stretched to w x d; long side = d)."""
+    nx, ny = round(f.w / 0.011), round(f.d / 0.011)
+    pts = []
+    for i in range(nx + 1):
+        for j in range(ny + 1):
+            u, w = i / nx, j / ny
+            edge = min(1.0, min(i, nx - i, j, ny - j) / 3)
+            jit = 0.006 if edge else 0.014
+            pts.append(((u - 0.5) * f.w + rng.uniform(-jit, jit), (w - 0.5) * f.d + rng.uniform(-jit, jit), u, w, edge))
+    q = ny + 1
+    faces = [(i * q + j, (i + 1) * q + j, (i + 1) * q + j + 1, i * q + j + 1) for i in range(nx) for j in range(ny)]
+    m = bpy.data.materials.get("prop_shag_multi") or bpy.data.materials.new("prop_shag_multi")
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Roughness"].default_value = 1.0
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(str(fu_root() / TEX / "rug_shag_multi.jpg"), check_existing=True)
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    tufted(f, pts, faces, max(f.h, 0.03), rng, m)
+
+
+def rug_round(f, p, rng):
+    """Round plain rug with a short tufted pile."""
+    rings, seg = round(f.w / 2 / 0.014), 220
+    pts = [(0.0, 0.0, 0.5, 0.5, 1.0)]
+    for r in range(1, rings + 1):
+        for k in range(seg):
+            a = 2 * math.pi * k / seg
+            rr = r / rings / 2
+            pts.append((rr * f.w * math.cos(a), rr * f.d * math.sin(a), 0.5, 0.5, min(1.0, (rings - r) / 2)))
+    faces = [(0, 1 + k, 1 + (k + 1) % seg) for k in range(seg)]
+    for r in range(rings - 1):
+        o = 1 + r * seg
+        faces += [(o + k, o + seg + k, o + seg + (k + 1) % seg, o + (k + 1) % seg) for k in range(seg)]
+    tufted(f, pts, faces, max(f.h, 0.012), rng, mat(p["color"], 1.0, "boucle"))
+
+
+def fu_root():
+    return Path(__file__).resolve().parents[2]
+
+
 # ------------------------------------------------------------------ wall finishes
 def wall_panel(f, p, rng):
     """Thin layer on a wall face: a tiled `surface` or a plain `color`."""
@@ -229,6 +284,23 @@ def mirror(f, p, rng):
         extrude_xz(f, out, -f.d / 2 + y0, f.d / 2 + y0, m)
 
 
+def framed(f, p, rng):
+    """Framed print: frame in `color`, off-white mount, the artwork `art` (assets/art) inside."""
+    fr = 0.022
+    m = mat(p.get("color", "#6B4A30"), 0.45)
+    for sx in (-1, 1):
+        f.box(sx * (f.w / 2 - fr / 2), 0, 0, fr, f.d, f.h, m, bevel=0.002)
+    for z in (0.0, f.h - fr):
+        f.box(0, 0, z, f.w - 2 * fr, f.d, fr, m, bevel=0.002)
+    f.box(0, f.d * 0.25, fr, f.w - 2 * fr, f.d * 0.4, f.h - 2 * fr, mat("#EFE8DA", 0.9))
+    mount = min(f.w, f.h) * 0.11 + fr
+    art = {"id": f"{p['id']}_print", "art": p["art"], "center": p["center"], "rotation_deg": p.get("rotation_deg", 0),
+           "w": (f.w - 2 * mount) * 1000, "d": f.d * 0.6 * 1000, "h": (f.h - 2 * mount) * 1000,
+           "z0": (f.z0 + mount) * 1000}  # fmt: skip
+    if not wall_art.build_art_item(art, f.coll, textured=True):
+        raise ValueError(f"{p['id']}: unknown artwork {p['art']}")
+
+
 # ------------------------------------------------------------------ things on tables and shelves
 def vase(f, p, rng):
     """Ceramic vase (h_vase) with loose blossoms filling the rest of the box."""
@@ -254,6 +326,126 @@ def vase(f, p, rng):
         if k % 2:
             lx, ly, lz = pts[4]
             f.sphere(lx, ly, lz, 0.055, 0.018, 0.028, leafm, segments=10)
+
+
+def branches(f, p, rng):
+    """Tall vase with loose blossom branches (flowering quince / magnolia idea); the box = vase + branches."""
+    hv = p.get("h_vase", 280) / 1000
+    r = min(0.08, hv * 0.3)
+    lathe(f, [(0, 0), (r * 0.75, 0), (r, hv * 0.4), (r * 0.9, hv * 0.75), (r * 0.5, hv * 0.93), (r * 0.55, hv), (r * 0.4, hv),
+              (r * 0.35, hv * 0.8)], mat(p["color"], 0.35))  # fmt: skip
+    wood, rad = mat("#5B4433", 0.8), min(f.w, f.d) / 2
+    bloom = [mat(p.get("color2") or "#F1D9D2", 0.8), mat("#F6EBDD", 0.8)]
+    for k in range(p.get("stems", 7)):
+        a, tilt = k * 2.4, rad * rng.uniform(0.45, 0.95)
+        top = f.h - hv * 0.7 - rng.uniform(0, 0.25) * (f.h - hv)
+        pts = []
+        for i in range(13):
+            t = i / 12
+            wob = 0.018 * math.sin(5 * t + k)
+            pts.append((tilt * t**1.5 * math.cos(a) + wob, tilt * t**1.5 * math.sin(a) - wob, hv * 0.7 + top * t))
+        tube(f, pts, 0.0035, wood)
+        for i in range(4, 13):
+            for _ in range(2):
+                x, y, z = pts[i]
+                b, o = rng.uniform(0, 6.3), rng.uniform(0.01, 0.045)
+                s = rng.uniform(0.016, 0.032)
+                f.sphere(
+                    x + o * math.cos(b),
+                    y + o * math.sin(b),
+                    z + rng.uniform(-0.01, 0.02),
+                    s,
+                    s,
+                    s * 0.8,
+                    bloom[i % 2],
+                    segments=8,
+                )
+
+
+def fig_tree(f, p, rng):
+    """Fiddle-leaf fig: thin trunk, a few branches, big upright leaves; basket pot in `color`."""
+    hp = min(0.34, f.h * 0.2)
+    rp = min(f.w, f.d) * 0.24
+    lathe(f, [(0, 0), (rp * 0.85, 0), (rp, hp * 0.5), (rp * 0.95, hp), (rp * 0.86, hp), (rp * 0.84, hp - 0.03), (0, hp - 0.03)],
+          mat(p.get("color", "#7A4E35"), 0.85))  # fmt: skip
+    wood = mat("#7A6248", 0.85)
+    greens = [mat("#3F5E33", 0.45), mat("#4F7040", 0.45), mat("#5F8048", 0.45)]
+    reach = min(f.w, f.d) / 2
+    for s in range(4):
+        a = s * 1.75 + rng.uniform(-0.3, 0.3)
+        out = reach * (0.18 if s == 0 else 0.55)
+        z1 = f.h * (0.93 if s == 0 else rng.uniform(0.66, 0.86))
+        split = 0.0 if s == 0 else 0.42
+        pts = []
+        for i in range(15):
+            t = i / 14
+            k = max(0.0, (t - split) / (1 - split))
+            pts.append(
+                (
+                    out * k**1.2 * math.cos(a) + 0.02 * math.sin(4 * t),
+                    out * k**1.2 * math.sin(a),
+                    hp - 0.04 + (z1 - hp) * t,
+                )
+            )
+        tube(f, pts, 0.011 if s == 0 else 0.007, wood)
+        for i in range(6 if s else 5, 15):
+            for q in range(2):
+                b = i * 2.4 + q * math.pi + s
+                x, y, z = pts[i]
+                big_leaf(
+                    f, x, y, z, b, rng.uniform(0.35, 1.05), rng.uniform(0.17, 0.26), reach, greens[(i + q + s) % 3]
+                )
+
+
+def big_leaf(f, x, y, z, az, lift, ln, reach, material):
+    """Fiddle-shaped leaf, slightly folded along the midrib, kept inside the tree's box."""
+    ln = min(ln, max(0.08, reach - math.hypot(x, y)) / max(0.3, math.cos(lift)))
+    v, faces = [], []
+    for i in range(9):
+        t = i / 8
+        half = ln * 0.36 * (math.sin(math.pi * min(1, t * 0.95 + 0.05)) ** 0.7) * (0.72 + 0.42 * t)
+        run, rise = ln * t * math.cos(lift), ln * t * math.sin(lift) - 0.35 * ln * t * t * 0.6
+        for s in (-1, 0, 1):
+            side = s * half
+            v.append((x + run * math.cos(az) - side * math.sin(az), y + run * math.sin(az) + side * math.cos(az),
+                      z + rise + abs(s) * half * 0.28))  # fmt: skip
+    for i in range(8):
+        for s in range(2):
+            q = i * 3 + s
+            faces.append((q, q + 3, q + 4, q + 1))
+    mesh_object(f, v, faces, material, smooth=True)
+
+
+def lanterns(f, p, rng):
+    """Column of four ribbed paper lanterns hanging from the ceiling (box = the column; the cord runs 1 m up at most)."""
+    paper = bpy.data.materials.get("prop_paper_lantern")
+    if paper is None:
+        paper = bpy.data.materials.new("prop_paper_lantern")
+        paper.use_nodes = True
+        b = next(n for n in paper.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        b.inputs["Base Color"].default_value = (0.86, 0.52, 0.22, 1)
+        b.inputs["Roughness"].default_value = 0.9
+        b.inputs["Emission Color"].default_value = (1.0, 0.50, 0.16, 1)
+        b.inputs["Emission Strength"].default_value = 0.28
+    z = 0.0
+    for share, rr in ((0.20, 1.0), (0.29, 0.97), (0.32, 0.74), (0.19, 0.84)):  # bottom to top
+        h = f.h * share
+        prof = []
+        for i in range(49):
+            t = i / 48
+            bulge = 0.36 + 0.64 * math.sin(math.pi * t) ** 0.6
+            prof.append((f.w / 2 * rr * bulge * (1 - 0.035 * (i % 3 == 0)), z + h * t))
+        lathe(f, prof, paper, seg=40)
+        z += h
+    cord = p.get("drop", 100) / 1000  # mm from the top lantern to the ceiling
+    f.cyl(0, 0, f.h, 0.006, 0.006, cord, mat("#3A2E28", 0.6), segments=8)
+    li = bpy.data.lights.new(f"{p['id']}_light", "POINT")
+    li.energy, li.color, li.shadow_soft_size = p.get("watt", 12.0), (1.0, 0.72, 0.42), 0.25
+    ob = bpy.data.objects.new(f"{p['id']}_light", li)
+    ob.location = (f.cx, f.cy, f.z0 + f.h * 0.5)
+    ob.visible_shadow = False
+    li.use_shadow = False
+    f.coll.objects.link(ob)
 
 
 def tube(f, pts, r, material, seg=8):
@@ -538,7 +730,7 @@ def pot(f, x, y, z, r, h, color):
 BUILDERS = {
     fn.__name__: fn
     for fn in (curtain, cushion, mattress, throw, rug, wall_panel, mountains, pinboard, mirror, vase, candles, bowl, books_flat,
-               mushroom_lamp, trailing_plant, kidney_table, stool, blocks, slat_bench, toilet_bowl, library)
+               mushroom_lamp, trailing_plant, kidney_table, stool, blocks, slat_bench, toilet_bowl, library, shag_rug, rug_round, framed, branches, fig_tree, lanterns)
 }  # fmt: skip
 
 

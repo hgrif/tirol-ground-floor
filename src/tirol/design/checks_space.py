@@ -24,6 +24,9 @@ from tirol.validate import validate
 
 CEILING_MARGIN = 50.0
 CEILING_HUNG = {"curtain"}  # hung from a ceiling rail on purpose: reaching the ceiling is no filler problem
+CEILING_HUNG_PROPS = {"curtain", "lanterns"}  # `styling` items hung from the ceiling
+SEAT_H = 300.0  # mm: a styling piece from this height up lies on furniture (cushion on a sofa), not on the floor
+BACK_H = 500.0  # mm: how far a sofa back may rise above a cushion's underside
 ROUTE_WARN, ROUTE_ERROR = 900.0, 800.0
 ROUTE_MIN, ROUTE_MAX, ROUTE_STEP = 400.0, 1500.0, 10.0
 
@@ -33,6 +36,31 @@ def check_geometry(ctx: Ctx) -> list[Finding]:
     out = [Finding("geometry", "error", f"plan validation: {msg}") for msg in validate(ctx.plan, check_1985=False)]
     out += [Finding("geometry", "info", note) for note in ctx.av.notes]
     return out
+
+
+def _wall_hits(ctx: Ctx, it) -> list[str]:
+    """Walls the item's footprint runs into. Loose styling pieces may stand on furniture that passes through an opening
+    (a bowl on an island): for them an opening over the piece's whole height is not wall."""
+    fp = it.footprint.buffer(-TOL)
+    hits = [wid for wid, ws in ctx.wall_solids.items() if fp.intersects(ws)]
+    if it.lib.key != "styling" or not hits:
+        return hits
+    gaps = {wid: [] for wid in hits}
+    for d in ctx.doors.values():
+        sill = float(d.opening.get("sill") or 0)
+        if d.wall["id"] in gaps and sill <= it.z0 and it.z0 + it.h <= sill + float(d.opening.get("height") or 2100):
+            gaps[d.wall["id"]].append(d.box)
+    return [wid for wid in hits if fp.intersection(ctx.wall_solids[wid].difference(unary_union(gaps[wid]))).area > 1]
+
+
+def _ceiling_hung(it) -> bool:
+    return it.lib.key in CEILING_HUNG or (it.spec.prop is not None and it.spec.prop.kind in CEILING_HUNG_PROPS)
+
+
+def _rests_on(a, b) -> bool:
+    """One is a loose styling piece lying on the other: at seat height or up, and the other's top (a sofa's back) is at
+    most BACK_H above its underside."""
+    return any(i.lib.key == "styling" and i.z0 >= SEAT_H and o.z0 + o.h <= i.z0 + BACK_H for i, o in ((a, b), (b, a)))
 
 
 # --- 2. items in rooms ----------------------------------------------------------------------------------------
@@ -54,7 +82,7 @@ def check_items(ctx: Ctx) -> list[Finding]:
                 out.append(Finding("items", "error", f"{it.id} ({it.lib.key}) lies partly outside the rooms "
                                    f"({outside / 1e6:.3f} m2 outside)", [it.id], where))  # fmt: skip
         if not is_rug(it):
-            hits = [wid for wid, ws in ctx.wall_solids.items() if fp.buffer(-TOL).intersects(ws)]
+            hits = _wall_hits(ctx, it)
             built_around = [w for w in hits if w in it.spec.encloses]
             if built_around:
                 ov = fp.intersection(ctx.enclosed_walls(it).difference(ctx.enclosed_gaps(it))).area / 1e6
@@ -77,7 +105,7 @@ def check_items(ctx: Ctx) -> list[Finding]:
                 out.append(Finding("items", "error", f"{it.id} ({it.lib.key}) top at {top:.0f} mm exceeds "
                                    f"the {ceiling:.0f} mm ceiling of {rid}",
                                    [it.id, rid], where))  # fmt: skip
-            elif top > ceiling - CEILING_MARGIN and it.lib.key not in CEILING_HUNG:
+            elif top > ceiling - CEILING_MARGIN and not _ceiling_hung(it):
                 out.append(Finding("items", "warning", f"{it.id} ({it.lib.key}) top at {top:.0f} mm is built to "
                                    f"the {ceiling:.0f} mm ceiling of {rid} (< {CEILING_MARGIN:.0f} mm margin; "
                                    f"custom/scribed ceiling filler needed, verify site ceiling height)",
@@ -96,6 +124,8 @@ def check_items(ctx: Ctx) -> list[Finding]:
                 if "styling" in (a.lib.key, b.lib.key):  # cushions on a pad, books beside a lamp: on purpose
                     continue
                 sev, why = "info", "two soft items overlap"
+            elif _rests_on(a, b):  # cushion on a sofa
+                continue
             elif a.lib.soft or b.lib.soft:
                 sev, why = "warning", "soft item overlaps a hard body (tucked under? check)"
             else:
