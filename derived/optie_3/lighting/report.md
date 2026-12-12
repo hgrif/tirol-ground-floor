@@ -21,7 +21,7 @@ Checks: 0 errors · 0 warnings · 2 info
 
 | room | zone | m² | lm | lm/m² | target | ~lux |
 |---|---|--:|--:|--:|--:|--:|
-| R_living Living room | living | 26.8 | 4750 | 177 | 150 | 71 |
+| R_living Living room | living | 26.8 | 4350 | 162 | 150 | 65 |
 | R_hall Hall (1985: cross partition at y 3265) | hall | 5.2 | 1200 | 230 | 100 | 92 |
 | R_toilet WC | wc | 1.1 | 600 | 570 | 150 | 228 |
 | R_meterkast Meter cupboard | technical | 0.3 | 300 | 1024 | 50 | 410 |
@@ -38,7 +38,6 @@ Checks: 0 errors · 0 warnings · 2 info
 |---|---|--:|--:|---|---|
 | G_liv_main | Living: track over sofa + play zone | 1 | 2700 | yes | SW_living |
 | G_liv_mood | Living: wall lights, picture light, sofa floor lamp | 4 | 1650 | yes | SW_living |
-| G_desk | Desk lamp | 1 | 400 |  | on the fitting |
 | G_strip | Kitchen strip: pink surface rail with spots | 1 | 2250 | yes | SW_kitchen_house |
 | G_kit_task | Kitchen: worktop LED profile | 1 | 2840 | yes | SW_kitchen_house |
 | G_kit_general | Kitchen: black flush rail with spots | 1 | 2250 | yes | SW_kitchen_house, SW_kitchen_garden |

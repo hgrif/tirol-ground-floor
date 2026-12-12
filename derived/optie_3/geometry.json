@@ -5412,18 +5412,6 @@
    "ceiling": 2450.0
   },
   {
-   "id": "LF_desk",
-   "type": "desk_lamp",
-   "mount": "plug",
-   "points": [
-    [
-     4950.0,
-     6600.0
-    ]
-   ],
-   "ceiling": 2450.0
-  },
-  {
    "id": "LF_strip_track",
    "type": "track",
    "mount": "track",

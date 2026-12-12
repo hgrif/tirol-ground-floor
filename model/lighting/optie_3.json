@@ -99,11 +99,6 @@
    "dimmable": true
   },
   {
-   "id": "G_desk",
-   "name": "Desk lamp",
-   "control": "local"
-  },
-  {
    "id": "G_strip",
    "name": "Kitchen strip: pink surface rail with spots",
    "dimmable": true
@@ -226,13 +221,6 @@
    "x": 300,
    "y": 5150,
    "note": "Reading lamp at the end of the sofa, on switched socket SK_liv_sofa."
-  },
-  {
-   "id": "LF_desk",
-   "type": "desk_lamp",
-   "group": "G_desk",
-   "x": 4950,
-   "y": 6600
   },
   {
    "id": "LF_strip_track",
