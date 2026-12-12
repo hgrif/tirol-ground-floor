@@ -10,6 +10,7 @@ from __future__ import annotations
 import importlib.util
 import itertools
 import math
+import random
 from pathlib import Path
 
 import bmesh
@@ -2289,13 +2290,18 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         f.box(0, d / 2 - 0.01, h + 0.05, 0.06, 0.02, 0.16, mats["metal_hardware"], bevel=0.004)
         f.cyl(0, 0, h, 0.012, 0.012, 0.15, mats["metal_hardware"], segments=8)
         f.cyl(0, 0, h - 0.20, pot, pot, 0.20, mats["walls"], segments=24)
-        crown_r = min(w, d) * 0.42
-        f.sphere(0, 0, h - 0.24, crown_r * 2, crown_r * 2, 0.22, mats["foliage"])
-        for sx, sy, ln in ((1, 0, 1.0), (-1, 0.3, 0.75), (0.2, 1, 0.9), (-0.3, -1, 0.6), (0.7, -0.7, 0.8)):
-            r = crown_r * 0.8
-            for k in range(4):  # strand = a chain of small leaf clusters
-                z = (h - 0.3) * (1 - ln * (k + 1) / 4)
-                f.sphere(sx * r, sy * r, z, 0.10, 0.10, 0.12, mats["foliage"])
+        leaf, rim = random.Random(it["id"]), h - 0.02
+        for k in range(46):  # crown: overlapping leaves on and over the rim
+            a, rr = k * 2.4, pot * 0.62 * math.sqrt((k + 0.5) / 46)
+            f.sphere(rr * math.cos(a), rr * math.sin(a), rim - 0.05 * rr / pot + 0.05 * leaf.random(), 0.085, 0.06, 0.05,
+                     mats["foliage"], segments=10)  # fmt: skip
+        for k in range(9):  # strands from the rim down past the pot: small leaves turned left and right of the stem
+            a = 2 * math.pi * k / 9 + leaf.uniform(-0.2, 0.2)
+            x, y = pot * 0.58 * math.cos(a), pot * 0.58 * math.sin(a)
+            for n in range(int(rim * leaf.uniform(0.35, 0.95) / 0.026)):
+                side = 0.022 * (-1) ** n
+                f.sphere(x - side * math.sin(a) + leaf.uniform(-0.008, 0.008), y + side * math.cos(a) + leaf.uniform(-0.008, 0.008),
+                         rim - 0.026 * (n + 1), 0.044, 0.044, 0.026, mats["foliage"], segments=8)  # fmt: skip
 
     elif t == "slat_screen":
         sw, pitch = SLAT_W * MM, SLAT_PITCH * MM
