@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 
 import bpy
+import garden_photo
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -540,6 +541,80 @@ def art_canvas(name: str, primary_hex: str, secondary_hex: str, bg_hex: str = "#
     return m
 
 
+def _noise(nt, vec, scale: float, detail: float = 3.0):
+    n = nt.nodes.new("ShaderNodeTexNoise")
+    n.inputs["Scale"].default_value = scale
+    n.inputs["Detail"].default_value = detail
+    nt.links.new(vec, n.inputs["Vector"])
+    return n.outputs["Fac"]
+
+
+def _range(nt, sock, lo: float, hi: float, to_lo: float = 0.0, to_hi: float = 1.0):
+    """Map lo..hi -> to_lo..to_hi, clamped with soft ends."""
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.interpolation_type = "SMOOTHSTEP"
+    for key, v in (("From Min", lo), ("From Max", hi), ("To Min", to_lo), ("To Max", to_hi)):
+        mr.inputs[key].default_value = v
+    nt.links.new(sock, mr.inputs["Value"])
+    return mr.outputs["Result"]
+
+
+def _blend(nt, fac, col_a, hex_b: str):
+    """Colour socket col_a -> hex_b by fac."""
+    mix, out = _mix_rgba(nt, fac, (0, 0, 0), hex_to_linear(hex_b))
+    nt.links.new(col_a, next(i for i in mix.inputs if i.name == "A" and i.type == "RGBA"))
+    return out
+
+
+def _ground_material(name: str, base_hex: str):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    c = hex_to_linear(base_hex)
+    m.diffuse_color = (*c, 1.0)
+    bsdf.inputs["Base Color"].default_value = (*c, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.95
+    bsdf.inputs["Specular IOR Level"].default_value = 0.15
+    return m, nt, bsdf, nt.nodes.new("ShaderNodeNewGeometry").outputs["Position"]  # world metres
+
+
+def garden_lawn(name: str = "style_garden_lawn") -> bpy.types.Material:
+    """Mown grass: blade-scale grain, clumps and dappled sun, darker in the hedge's shade so the photo plane stands on
+    the ground. Colours = shade / mid / sunlit medians of the grass in data/converted/tuin/back_2.png."""
+    m, nt, bsdf, pos = _ground_material(name, "#7C843F")
+    blades = _noise(nt, pos, 45.0, 4.0)
+    _, col = _mix_rgba(nt, _range(nt, blades, 0.35, 0.65), hex_to_linear("#52562E"), hex_to_linear("#7F873F"))
+    clumps = _noise(nt, pos, 4.0)
+    col = _blend(nt, _range(nt, clumps, 0.45, 0.75, 0.0, 0.6), col, "#99A14E")
+    col = _blend(nt, _range(nt, _noise(nt, pos, 0.9), 0.5, 0.64, 0.0, 0.6), col, "#BEC46F")  # sun through the trees
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(pos, sep.inputs["Vector"])
+    hedge = garden_photo.HEDGE_Y
+    col = _blend(nt, _range(nt, sep.outputs["Y"], hedge - 1.8, hedge, 0.0, 0.8), col, "#2A3018")
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    _add_bump(nt, bsdf, blades, 0.6, 0.03)
+    return m
+
+
+def garden_paving(name: str = "style_garden_paving") -> bpy.types.Material:
+    """Weathered brown clinkers, courses parallel to the facade as in the photo, with moss in the joints and dappled
+    sun. Colours from the paving in data/converted/tuin/back_2.png; the 200 x 65 mm brick is an assumption."""
+    m, nt, bsdf, pos = _ground_material(name, "#6A5C4D")
+    brick = nt.nodes.new("ShaderNodeTexBrick")
+    for key, v in (("Scale", 1.0), ("Brick Width", 0.2), ("Row Height", 0.065), ("Mortar Size", 0.004),
+                   ("Mortar Smooth", 0.3)):  # fmt: skip
+        brick.inputs[key].default_value = v
+    for key, hx in (("Color1", "#5A4F40"), ("Color2", "#7D6D5B"), ("Mortar", "#3A3424")):
+        brick.inputs[key].default_value = (*hex_to_linear(hx), 1.0)
+    nt.links.new(pos, brick.inputs["Vector"])
+    col = _blend(nt, _range(nt, _noise(nt, pos, 2.2), 0.5, 0.75, 0.0, 0.5), brick.outputs["Color"], "#443824")
+    col = _blend(nt, _range(nt, _noise(nt, pos, 0.8), 0.5, 0.64, 0.0, 0.5), col, "#A08B70")
+    nt.links.new(col, bsdf.inputs["Base Color"])
+    _add_bump(nt, bsdf, _range(nt, brick.outputs["Fac"], 0.0, 1.0, 1.0, 0.0), 0.4, 0.004)
+    return m
+
+
 def build_style_palette(style: dict) -> dict[str, bpy.types.Material]:
     """Build all named Blender materials from a loaded StyleProfile JSON dict."""
     mats_spec = style.get("materials", {})
@@ -601,9 +676,8 @@ def build_style_palette(style: dict) -> dict[str, bpy.types.Material]:
     out["terrace"] = build_pbr_material(
         "style_terrace", {"color": "#B8B0A2", "secondary_color": "#A39B8D", "pattern": "microcement", "roughness": 0.85}
     )
-    out["garden_green"] = build_pbr_material(
-        "style_garden_green", {"color": "#5C7847", "secondary_color": "#476035", "pattern": "boucle", "roughness": 0.9}
-    )
+    out["garden_lawn"] = garden_lawn()
+    out["garden_paving"] = garden_paving()
     out["neighbour_brick"] = build_pbr_material(
         "style_neighbour_brick",
         {"color": "#9C5A45", "secondary_color": "#84483A", "pattern": "boucle", "roughness": 0.88},
