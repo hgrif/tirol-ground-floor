@@ -362,3 +362,97 @@ def test_measure_sheet_labels_do_not_overlap(raw):
     finally:
         for _, fig in pages:
             plt.close(fig)
+
+
+def test_apply_preserves_log_fields_on_cumulative_rerun(raw):
+    # First run changes M24/M25 -> records non-empty fields in measurement_log
+    r1 = apply(raw, rows(M24=5185, M25=5195))
+    log1 = {e["id"]: e for e in r1.raw["meta"]["measurement_log"]}
+    assert log1["M24"]["fields"]["W_party:path.0.0"][1] == 5190
+
+    # Identical cumulative rerun (empty res.changes) preserves historical fields
+    r2 = apply(r1.raw, rows(M24=5185, M25=5195))
+    assert r2.changes == {}
+    log2 = {e["id"]: e for e in r2.raw["meta"]["measurement_log"]}
+    assert log2["M24"]["fields"] == log1["M24"]["fields"]
+
+    # Cumulative rerun adding a new reading (M26) still preserves M24's historical fields
+    r3 = apply(r1.raw, rows(M24=5185, M25=5195, M26=8400))
+    log3 = {e["id"]: e for e in r3.raw["meta"]["measurement_log"]}
+    assert log3["M24"]["fields"] == log1["M24"]["fields"]
+    assert log3["M26"]["fields"]
+
+    # Live plan.json keeps M32/M33 historical fields after M21 re-apply
+    live_log = {e["id"]: e for e in raw["meta"]["measurement_log"]}
+    assert live_log["M32"]["fields"]
+    assert live_log["M33"]["fields"]
+
+
+def test_multisession_element_completeness(raw):
+    # Reset W_party to pre-site state
+    w0 = next(w for w in raw["walls"] if w["id"] == "W_party")
+    w0["confidence"] = w0.pop("confidence_before_site", w0["confidence"])
+    w0.pop("measured_by", None)
+    w0["source"] = w0["source"].split(" | site:")[0]
+
+    # Session 1: only width (M24/M25) -> W_party is partial
+    s1 = apply(raw, rows(M24=5185, M25=5195))
+    assert "W_party" in s1.partial
+    assert next(w for w in s1.raw["walls"] if w["id"] == "W_party")["confidence"] == "original_drawing"
+
+    # Session 2: ONLY depth + thickness (M26, M29), WITHOUT repeating M24/M25 -> W_party becomes complete
+    s2 = apply(s1.raw, rows(M26=8400, M29=267))
+    assert "W_party" in s2.complete
+    assert "W_party" not in s2.partial
+    party = next(w for w in s2.raw["walls"] if w["id"] == "W_party")
+    assert party["confidence"] == "measured_on_site"
+    assert {"M24", "M25", "M26", "M29"} <= set(party["measured_by"])
+
+    # Session 3: touching just one reading again keeps W_party complete
+    s3 = apply(s2.raw, rows(M24=5186))
+    assert "W_party" in s3.complete
+    assert "W_party" not in s3.partial
+
+
+def test_slant_wall_stateless_no_residual_leak(raw):
+    # First, force large slant-wall residuals (> 30 mm) with 3 non-collinear widths
+    noisy = apply(raw, rows(M95=1600, M96=2800, M92=2000))
+    assert any("slanted wall:" in w for w in noisy.warnings)
+
+    # SlantWall singleton in SPECS must not hold leaked residual state
+    slant_spec = next(s for s in SPECS if isinstance(s, SlantWall))
+    assert not hasattr(slant_spec, "residuals")
+
+    # Subsequent apply with < 2 slant-wall readings must NOT emit any slanted-wall warning
+    clean = apply(raw, rows(M24=5201))
+    assert not any("slanted wall:" in w for w in clean.warnings)
+
+
+def test_slant_wall_zero_syy_raises_measurement_error(raw):
+    # Degenerate geometry where storage front and partition share the exact same y -> syy == 0
+    bad = copy.deepcopy(raw)
+    bf = next(w for w in bad["walls"] if w["id"] == "X_berging_front")
+    bk = next(w for w in bad["walls"] if w["id"] == "X_berging_kitchen")
+    bk["path"][0][1] = bf["path"][0][1]
+    bk["path"][1][1] = bf["path"][0][1]
+    slant_spec = next(s for s in SPECS if isinstance(s, SlantWall))
+    with pytest.raises(MeasurementError, match="same y coordinate"):
+        slant_spec.apply(bad, {"M95": 1600.0, "M96": 2400.0})
+
+
+def test_m21_links_wc_and_mk_wall_heights(raw):
+    # Live plan.json has W_toilet and W_mk updated by M21 to 2471
+    assert get(raw, "W_toilet:height") == 2471
+    assert get(raw, "W_mk:height") == 2471
+
+    # M21 updates W_toilet & W_mk heights; M47 does not
+    r_m21 = apply(raw, rows(M21=2480))
+    assert get(r_m21.raw, "W_toilet:height") == 2480
+    assert get(r_m21.raw, "W_mk:height") == 2480
+    assert validate(Plan(r_m21.raw)) == []
+
+    r_m47 = apply(raw, rows(M47=2440))
+    assert get(r_m47.raw, "W_toilet:height") == 2471
+    assert get(r_m47.raw, "W_mk:height") == 2471
+    assert get(r_m47.raw, "W_entree:height") == 2440
+    assert validate(Plan(r_m47.raw)) == []

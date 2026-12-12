@@ -20,9 +20,9 @@
 ## Walkway widths
 
 - **info**: front door -> living: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, R_living_ext, R_living_back`
-- **info**: front door -> kitchen work zone: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run, K_island`
-- **info**: front door -> garden door O_dining_doors: narrowest free width 1110 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
-- **info**: front door -> garden door O_kitchen_doors: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
+- **info**: front door -> kitchen work zone: narrowest free width 920 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, K_run, K_island`
+- **info**: front door -> garden door O_dining_doors: narrowest free width 920 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_dining_doors`
+- **info**: front door -> garden door O_kitchen_doors: narrowest free width 920 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_kitchen_doors`
 - **info**: front door -> stair foot F_stair: narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, F_stair`
 - **info**: front door -> door O_toilet (wc/bathroom): narrowest free width 1210 mm (guidance >= 900, minimum 800; doorways excluded) `O_front_door, O_toilet`
 
@@ -55,7 +55,7 @@
 - **warning**: X_berging_kitchen (partition) removed: load-bearing status unknown - needs structural engineer `X_berging_kitchen`
 - **warning**: X_dining_kast (partition) removed: load-bearing status unknown - needs structural engineer `X_dining_kast`
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
-- **warning**: O_rear_merged (added) extends into the pier x 2600-3230 of W_rear_orig: pier + lintels: structural engineer `O_rear_merged, W_rear_orig`
+- **warning**: O_rear_merged (added) extends into the pier x 2606-3202 of W_rear_orig: pier + lintels: structural engineer `O_rear_merged, W_rear_orig`
 - **warning**: O_rear_merged (added) in load-bearing wall W_rear_orig: lintel / structural engineer `O_rear_merged, W_rear_orig`
 - **warning**: O_endwall_wide (added) in load-bearing wall W_left: lintel / structural engineer `O_endwall_wide, W_left`
 - **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_tall (X_slant); K_run (X_slant); K_wall_cab (X_slant); K_island (W_left); S_sofabed (W_left); S_armchair (W_front); L_sofa (W_rear_orig) `I_wc_cabinet, W_front, I_wc_fontein_walnut, K_tall, X_slant, K_run, K_wall_cab, K_island, W_left, S_sofabed, S_armchair, L_sofa, W_rear_orig`
@@ -76,9 +76,9 @@
 | Route from front door | Narrowest width (mm) |
 |---|---:|
 | living | 1210 |
-| kitchen work zone | 1210 |
-| garden door O_dining_doors | 1110 |
-| garden door O_kitchen_doors | 1210 |
+| kitchen work zone | 920 |
+| garden door O_dining_doors | 920 |
+| garden door O_kitchen_doors | 920 |
 | stair foot F_stair | 1210 |
 | door O_toilet (wc/bathroom) | 1210 |
 

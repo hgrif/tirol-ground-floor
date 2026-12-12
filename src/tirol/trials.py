@@ -133,9 +133,11 @@ def trial_geometry(t: Trial) -> dict:
 def wall_support(it, walls: list[tuple], openings: list[tuple]) -> float:
     """Share (0..1) of a wall-hung piece's width that has solid wall right behind it over its whole height: openings
     (doors, windows) at the piece's height count as holes, and so does a piece sticking out past a wall's end."""
+    if it.w <= 0:
+        return 0.0
     strip = box(-it.w / 2, it.d / 2 + 20, it.w / 2, it.d / 2 + BEHIND)  # 20: paint, tiles or a slight gap
     strip = affinity.translate(affinity.rotate(strip, it.rotation, origin=(0, 0)), it.x, it.y)
-    solid = unary_union([g for _, g, height in walls if height > it.z0])
+    solid = unary_union([g for _, g, height in walls if height >= it.z0 + it.h])
     holes = [g for o, g in openings if o["z0"] < it.z0 + it.h and o["z1"] > it.z0]
     behind = strip.intersection(solid.difference(unary_union(holes)))
     return behind.area / strip.area
@@ -189,15 +191,25 @@ def check_trial(t: Trial) -> list[str]:
         b = affinity.rotate(b, math.degrees(o["angle_rad"]), origin=(0, 0))
         openings.append((o, affinity.translate(b, *o["center"])))
     doors = [(o, g) for o, g in openings if o["z0"] <= 0]
+    wall_of = {o["id"]: o["wall"] for o in av.plan.openings}
+    openings_by_wall: dict[str, list[tuple]] = {}
+    for o, og in openings:
+        openings_by_wall.setdefault(wall_of.get(o["id"], ""), []).append((o, og))
     walls = [(w["id"], wall_solid(w), w["height"]) for w in av.plan.walls]
     solid = unary_union([g for _, g, _ in walls]).difference(unary_union([g for _, g in doors]))
     out += check_wall_art(t, av, walls, openings) + check_rugs(t, av)
     hard = [i for i in av.items if not i.lib.soft]
     for p in t.props:
         fp = p.footprint
+        p_z0, p_z1 = p.z0, p.z0 + p.h
         for wid, g, height in walls:
-            if p.z0 < height and fp.intersection(g).area > 500 and fp.intersection(solid).area > 500:
-                out.append(f"prop {p.id} is {fp.intersection(g).area / 1e6:.3f} m2 inside wall {wid}")
+            if p_z0 >= height:
+                continue
+            holes = [og for o, og in openings_by_wall.get(wid, ()) if o["z0"] < p_z1 and o["z1"] > p_z0]
+            g_solid = g.difference(unary_union(holes)) if holes else g
+            ov = fp.intersection(g_solid).area
+            if ov > 500:
+                out.append(f"prop {p.id} is {ov / 1e6:.3f} m2 inside wall {wid}")
         if p.kind in WALL_PROPS and p.kind != "curtain" and fp.distance(solid) > 30:
             out.append(f"prop {p.id} hangs {fp.distance(solid):.0f} mm off the nearest wall")
         if p.kind not in FLOOR_PROPS:

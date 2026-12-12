@@ -22,7 +22,7 @@ from matplotlib.ticker import FuncFormatter, MultipleLocator
 from shapely.geometry import Point, Polygon
 from shapely.ops import polylabel, unary_union
 
-from tirol.design.apply import AppliedVariant, PlacedItem, soil_stack_point
+from tirol.design.apply import DRAIN_ROLES, AppliedVariant, PlacedItem, soil_stack_point
 from tirol.design.checks import Finding, Report
 from tirol.design.kitchen import expand as expand_kitchen
 from tirol.design.library import is_person
@@ -132,7 +132,7 @@ def _mm_per_pt(ax) -> float:
 
 def _drain_point(it: PlacedItem) -> tuple[float, float]:
     fp = it.feature_points()
-    return fp.get("sink") or fp.get("tap") or (it.spec.x, it.spec.y)
+    return next((fp[r] for r in ("sink", "tap", *DRAIN_ROLES) if r in fp), (it.spec.x, it.spec.y))
 
 
 def plan_bounds(av: AppliedVariant, margin: float = 700) -> tuple[float, float, float, float]:

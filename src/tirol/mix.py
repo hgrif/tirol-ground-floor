@@ -12,27 +12,49 @@ tirol pascal --mix <variant> --<slot> <part> … [--open]   push a mix to the lo
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
 from tirol.design.parts import CompositionError, compose, dump_json, list_parts, load_slots, mix_recipe, recipes_using
-from tirol.paths import COMPARE_DIR, outputs
+from tirol.paths import COMPARE_DIR, is_reserved, outputs
 from tirol.plan import ROOT
+
+VALUE_FLAGS = frozenset({"--save", "--style", "--only"})
 
 
 def _usage(msg: str = "") -> SystemExit:
     return SystemExit((msg + "\n\n" if msg else "") + (__doc__ or ""))
 
 
-def parse_choices(args: list[str]) -> tuple[str, dict[str, str], list[str]]:
+def parse_choices(
+    args: list[str], value_flags: frozenset[str] | set[str] = VALUE_FLAGS
+) -> tuple[str, dict[str, str], list[str]]:
     """`<variant> --<slot> <part> …` -> (variant, {slot: part}, leftover args)."""
     slots = {s.name for s in load_slots()}
     names, choices, rest = [], {}, []
     i = 0
     while i < len(args):
         a = args[i]
-        if a.startswith("--") and a[2:].replace("-", "_") in slots and i + 1 < len(args):
+        if a.startswith("--") and "=" in a:
+            flag, val = a.split("=", 1)
+            key = flag[2:].replace("-", "_")
+            if key in slots:
+                choices[key] = val
+            else:
+                rest.append(a)
+            i += 1
+            continue
+        if a.startswith("--") and a[2:].replace("-", "_") in slots:
+            if i + 1 >= len(args) or args[i + 1].startswith("-"):
+                raise _usage(f"slot flag {a} requires a part name")
             choices[a[2:].replace("-", "_")] = args[i + 1]
+            i += 2
+            continue
+        if a in value_flags:
+            if i + 1 >= len(args) or args[i + 1].startswith("-"):
+                raise _usage(f"flag {a} requires a value")
+            rest.extend((a, args[i + 1]))
             i += 2
             continue
         (rest if a.startswith("-") else names).append(a)
@@ -87,9 +109,25 @@ def cmd_parts(args: list[str]) -> None:
 
 def cmd_mix(args: list[str]) -> None:
     variant, choices, rest = parse_choices(args)
-    save = rest[rest.index("--save") + 1] if "--save" in rest and rest.index("--save") + 1 < len(rest) else None
+    save = None
+    for idx, tok in enumerate(rest):
+        if tok == "--save" and idx + 1 < len(rest):
+            save = rest[idx + 1]
+        elif tok.startswith("--save="):
+            save = tok.split("=", 1)[1]
     if not choices:
         raise _usage("name at least one slot to swap, e.g. --shed tall_cabinets")
+    dest = None
+    if save is not None:
+        if not re.fullmatch(r"[a-z0-9_]+", save) or is_reserved(save):
+            raise SystemExit(
+                f"mix: invalid --save name {save!r} (use lowercase letters, digits, underscores; not 'current' or '_*')"
+            )
+        from tirol.design.apply import VARIANTS_DIR
+
+        dest = VARIANTS_DIR / f"{save}.json"
+        if dest.exists():
+            raise SystemExit(f"mix: {dest.relative_to(ROOT)} exists; pick another --save name")
     try:
         name = make_mix(variant, choices)
     except CompositionError as e:
@@ -100,12 +138,9 @@ def cmd_mix(args: list[str]) -> None:
         f"mix {name}: {errors} errors, {warnings} warnings -> {rel}/report.md"
         + (f", {png.relative_to(ROOT)}" if png else "")
     )
-    if save:
-        from tirol.design.apply import VARIANTS_DIR, load_recipe
+    if save is not None and dest is not None:
+        from tirol.design.apply import load_recipe
 
-        dest = VARIANTS_DIR / f"{save}.json"
-        if dest.exists():
-            raise SystemExit(f"mix: {dest.relative_to(ROOT)} exists; pick another --save name")
         base = load_recipe(variant)
         data = json.loads((outputs(name).root / "recipe.json").read_text())
         data |= {"name": save, "status": "draft", "title": f"{base.title} — with " +
@@ -159,10 +194,25 @@ def cmd_compare_slot(args: list[str]) -> Path:
     return out
 
 
+def _normalize_pascal_rest(rest: list[str]) -> list[str]:
+    """Normalize `--style <name>` to `--style=<name>` as expected by `tirol.pascal.main()`."""
+    out: list[str] = []
+    i = 0
+    while i < len(rest):
+        if rest[i] == "--style" and i + 1 < len(rest):
+            out.append(f"--style={rest[i + 1]}")
+            i += 2
+        else:
+            out.append(rest[i])
+            i += 1
+    return out
+
+
 def pascal_mix_args(args: list[str]) -> list[str]:
     """`tirol pascal --mix <variant> --<slot> <part> … [pascal flags]` -> pascal args naming the new mix."""
     args = [a for a in args if a != "--mix"]
     variant, choices, rest = parse_choices(args)
+    rest = _normalize_pascal_rest(rest)
     if "--pull" in rest:  # the mix already exists: re-writing its recipe would drop the tweaks a pull applied
         from tirol.design.apply import load_recipe
 

@@ -349,11 +349,16 @@ class _Differ:
                 self.note(f"{iid}: removed, but {len(left)} of its other nodes are still in Pascal ({left[0]} …)")
             return
         b = self.e[ref]
-        pa, _pb = self.p.get(a.get("parentId") or ""), self.e.get(b.get("parentId") or "")
-        if (pa or {}).get("type") == "wall" and a.get("parentId") != b.get("parentId"):
-            self.note(f"{iid}: re-hung on another wall ({a.get('parentId')} -> {b.get('parentId')}) — not mapped; "
-                      "`tirol op move-item` by hand")  # fmt: skip
-            return
+        pa, pb = self.p.get(a.get("parentId") or ""), self.e.get(b.get("parentId") or "")
+        if (pa or {}).get("type") == "wall":
+            if a.get("parentId") != b.get("parentId"):
+                self.note(f"{iid}: re-hung on another wall ({a.get('parentId')} -> {b.get('parentId')}) — not mapped; "
+                          "`tirol op move-item` by hand")  # fmt: skip
+                return
+            if pb is None or pb.get("type") != "wall":
+                self.note(f"{iid}: host wall {a.get('parentId')} deleted in Pascal — not mapped; "
+                          "`tirol op move-item` / `remove-item` by hand")  # fmt: skip
+                return
         (c0, r0), (c1, r1) = self._item_ref(self.p, ref), self._item_ref(self.e, ref)
         d, dr = _sub(c1, c0), _dangle(r0, r1)
         if (pa or {}).get("type") == "wall":
@@ -491,6 +496,7 @@ class _Differ:
     def modules(self, iid, a, runs, modules, left0, r0, left1, r1, feat_shift, resized) -> None:
         """Appliance modules of a run's front row: moved / swapped / resized / deleted -> move-appliance."""
         seen: dict[str, int] = {}
+        deletes: list[tuple[str, int]] = []
         moves: list[tuple] = []
         feats = _md(a).get("features") or []
         u0, u1 = _u(r0), _u(r1)
@@ -504,9 +510,7 @@ class _Differ:
             b = self.e.get(m)
             if b is None:
                 for r in roles:
-                    self.op(["move-appliance", self.v, iid, r, "--remove"]
-                            + (["--nth", str(nth[r])] if nth[r] else []) + _part_args(a),
-                            f"{iid}: {r} module deleted in Pascal")  # fmt: skip
+                    deletes.append((r, nth[r]))
                 continue
             types0 = [c.get("type") for c in self.p[m].get("stack", [])]
             types1 = [c.get("type") for c in b.get("stack", [])]
@@ -534,6 +538,18 @@ class _Differ:
                 push = {r: f - (md["x0_mm"] + md["w_mm"] / 2) for r in roles
                         if (f := _feature(feats, r, nth[r])) is not None}  # fmt: skip
                 moves.append((roles, nth, by if abs(by) > TOL_MM else 0.0, argv_w, new_w, offset1, push))
+        # emit same-role deletions in descending --nth order so earlier removals do not shift later indices
+        for r, idx in sorted(deletes, key=lambda x: -x[1]):
+            self.op(["move-appliance", self.v, iid, r, "--remove"]
+                    + (["--nth", str(idx)] if idx else []) + _part_args(a),
+                    f"{iid}: {r} module deleted in Pascal")  # fmt: skip
+        deleted_by_role: dict[str, list[int]] = {}
+        for r, idx in deletes:
+            deleted_by_role.setdefault(r, []).append(idx)
+
+        def adj_nth(role: str, orig_idx: int) -> int:
+            return orig_idx - sum(1 for d_idx in deleted_by_role.get(role, ()) if d_idx < orig_idx)
+
         if resized and moves and not any(m[3] for m in moves) and max(m[2] for m in moves) - min(m[2] for m in moves) \
                 <= TOL_MM:  # fmt: skip
             self.note(f"{iid}: after the resize every module shifted by the same {moves[0][2]:.0f} mm — taken as the "
@@ -542,18 +558,25 @@ class _Differ:
         if len(moves) == 1:
             roles, nth, by, argv_w, new_w, _o, _p = moves[0]
             for r in roles:
+                idx = adj_nth(r, nth[r])
                 self.op(["move-appliance", self.v, iid, r, "--by", _fmt(by), *argv_w]
-                        + (["--nth", str(nth[r])] if nth[r] else []) + _part_args(a),
+                        + (["--nth", str(idx)] if idx else []) + _part_args(a),
                         f"{iid}: {r} module moved {by:.0f} mm" + (f", now {new_w:.0f} wide" if argv_w else ""))  # fmt: skip
         elif moves:  # several modules moved (a swap): one by one they would collide, so take them out, then re-add
-            for roles, *_ in moves:
-                for r in roles:
-                    self.op(["move-appliance", self.v, iid, r, "--remove"] + _part_args(a),
-                            f"{iid}: {r} module moved together with others (swap): taken out first")  # fmt: skip
+            swap_removes = [(r, adj_nth(r, nth[r])) for roles, nth, *_ in moves for r in roles]
+            for r, idx in sorted(swap_removes, key=lambda x: -x[1]):
+                self.op(["move-appliance", self.v, iid, r, "--remove"]
+                        + (["--nth", str(idx)] if idx else []) + _part_args(a),
+                        f"{iid}: {r} module moved together with others (swap): taken out first")  # fmt: skip
+            present = {
+                r: seen[r] - len(deleted_by_role.get(r, ())) - sum(1 for sr, _ in swap_removes if sr == r) for r in seen
+            }
             for roles, _nth, by, argv_w, _nw, offset1, push in moves:
                 for r in roles:
+                    extra = ["--allow-second"] if present.get(r, 0) > 0 else []
+                    present[r] = present.get(r, 0) + 1
                     self.op(["add-appliance", self.v, iid, r, "--offset", _fmt(offset1 + push.get(r, 0.0)), *argv_w]
-                            + _part_args(a), f"{iid}: {r} back in at its new place ({by:+.0f} mm)",
+                            + extra + _part_args(a), f"{iid}: {r} back in at its new place ({by:+.0f} mm)",
                             "review: re-added, so extra feature fields (e.g. depth) are reset")  # fmt: skip
         new = [i for i, n in self.e.items() if n["type"] == "cabinet-module" and i not in self.p
                and n.get("parentId") in runs]  # fmt: skip
@@ -640,8 +663,10 @@ class _Differ:
                 continue
             ka, kb = _strip(a), _strip(b)
             changed = sorted(
-                k for k in ka.keys() & kb.keys()
-                if k not in IGNORED_KEYS and k not in handled and not _same(ka[k], kb[k])
+                k for k in ka.keys() | kb.keys()
+                if k not in IGNORED_KEYS and k not in handled
+                and not (a["type"] == "zone" and k == "floor" and not ka.get(k) and not kb.get(k))
+                and not (k in ka and k in kb and _same(ka[k], kb[k]))
                 and not (a["type"] == "wall" and k in ("thickness", "height"))
                 and not (a["type"] in ("door", "window") and k in ("width", "height"))
                 and not (a["type"] == "cabinet" and k in ("depth", "carcassHeight"))
@@ -735,7 +760,7 @@ def apply(d: PullDiff, root: Path | None = None) -> list[Op]:
     for o in d.ops:
         print(f"\n$ {o.command()}")
         try:
-            rc = op_run(list(o.argv))
+            rc = op_run(list(o.argv), root=root) if root is not None else op_run(list(o.argv))
         except (OpError, CompositionError, FileNotFoundError, SystemExit) as e:
             print(f"op: {e}")
             rc = 2
@@ -771,15 +796,30 @@ def pull_ops(name: str, do_apply: bool = False, fetch: bool = True) -> int:
             print(f"dry run: `tirol pascal {name} --pull --apply` applies the ops above")
         return 0
     if not d.ops:
+        if d.unmapped:
+            print(f"warning: {len(d.unmapped)} unmapped edit(s) were not applied; baseline unchanged")
         return 0
     failed = apply(d)
-    # the edits are in the variant now: diff later pulls against this graph, so the same edit is not applied twice
     base = outputs(name).pascal_pushed_scene
-    base.parent.mkdir(parents=True, exist_ok=True)
-    base.write_text(json.dumps(copy.deepcopy(edited), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"\npull {name}: applied {len(d.ops) - len(failed)} of {len(d.ops)} op(s); baseline -> {base.name}")
-    for o in failed:
-        print(f"  rejected (run by hand once fixed): {o.command()}")
+    if failed:
+        print(
+            f"\npull {name}: applied {len(d.ops) - len(failed)} of {len(d.ops)} op(s); "
+            f"baseline NOT updated ({len(failed)} rejected)"
+        )
+        for o in failed:
+            print(f"  rejected (run by hand once fixed): {o.command()}")
+        if d.unmapped:
+            print(f"warning: {len(d.unmapped)} unmapped edit(s) were also not applied (see above)")
+    else:
+        # the edits are in the variant now: diff later pulls against this graph, so the same edit is not applied twice
+        base.parent.mkdir(parents=True, exist_ok=True)
+        base.write_text(json.dumps(copy.deepcopy(edited), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"\npull {name}: applied {len(d.ops)} of {len(d.ops)} op(s); baseline -> {base.name}")
+        if d.unmapped:
+            print(
+                f"warning: {len(d.unmapped)} unmapped edit(s) were NOT applied (see above) and will not appear in "
+                "later pulls; apply them by hand if wanted"
+            )
     print(git_diff_stat(ROOT))
     print(f"next: `tirol pascal {name} --open` pushes the updated variant back (re-export)")
     return 1 if failed else 0

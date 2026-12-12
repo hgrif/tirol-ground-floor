@@ -9,7 +9,7 @@ from shapely import affinity, maximum_inscribed_circle
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-from tirol.design.apply import PlacedItem, soil_stack_point
+from tirol.design.apply import DRAIN_ROLES, PlacedItem, soil_stack_point
 from tirol.design.checks_common import (
     HABITABLE_ZONES,
     PARTY_END_WALLS,
@@ -299,7 +299,7 @@ def check_drains(ctx: Ctx, metrics: dict) -> list[Finding]:
     for it in ctx.av.items:
         if not it.has_drain:
             continue
-        feats = {r: p for r, p in it.feature_points().items() if r in ("sink", "dishwasher", "tap")}
+        feats = {r: p for r, p in it.feature_points().items() if r in DRAIN_ROLES}
         if it.spec.features and not feats:
             continue  # e.g. a kitchen run that only holds the hob
         points = list(feats.items()) or [(it.lib.role, (it.spec.x, it.spec.y))]
@@ -329,18 +329,30 @@ def check_drains(ctx: Ctx, metrics: dict) -> list[Finding]:
 
 
 # --- 9. structure ---------------------------------------------------------------------------------------------
-PIER = (2600.0, 3230.0)
+PIER = (2600.0, 3230.0)  # fallback if base plan lacks O_rear_1 / O_rear_2
+
+
+def _rear_pier(base) -> tuple[float, float]:
+    ops = {o["id"]: o for o in base.openings if o.get("wall") == "W_rear_orig" and "x_range" in o}
+    o1, o2 = ops.get("O_rear_1"), ops.get("O_rear_2")
+    if o1 and o2:
+        a, b = float(o1["x_range"][1]), float(o2["x_range"][0])
+        if a < b:
+            return (a, b)
+    return PIER
 
 
 def check_structure(ctx: Ctx) -> list[Finding]:
     out: list[Finding] = []
     av = ctx.av
+    pier = _rear_pier(av.base)
     for w in av.removed_walls:
         state = load_bearing_state(w)
         where = centre_of(wall_solid(w))
         if w["id"] == "W_rear_orig":
             out.append(Finding("structure", "warning", "W_rear_orig removed: the 1985 rear wall carries the facade "
                                "above; pier + lintels: structural engineer", [w["id"]], where))  # fmt: skip
+            continue
         if state == "no":
             continue
         if w["id"] in PARTY_END_WALLS:
@@ -352,6 +364,27 @@ def check_structure(ctx: Ctx) -> list[Finding]:
             out.append(Finding("structure", "warning", f"{w['id']} ({w.get('type')}) removed: {txt} - needs "
                                "structural engineer", [w["id"]], where))  # fmt: skip
 
+    for m in av.modified_walls:
+        before, after = m["before"], m["after"]
+        if all(before.get(k) == after.get(k) for k in ("path", "thickness", "grow", "height")):
+            continue
+        state = load_bearing_state(before)
+        where = centre_of(wall_solid(after))
+        if before["id"] == "W_rear_orig":
+            out.append(Finding("structure", "warning", "W_rear_orig modified: the 1985 rear wall carries the facade "
+                               "above; pier + lintels: structural engineer", [before["id"]], where))  # fmt: skip
+            continue
+        if state == "no":
+            continue
+        if before["id"] in PARTY_END_WALLS:
+            out.append(Finding("structure", "error", f"{before['id']} ({before.get('type')}) modified: party/end wall "
+                               "is load-bearing - needs structural engineer (and cannot be moved/thinned freely)",
+                               [before["id"]], where))  # fmt: skip
+        else:
+            txt = "load-bearing" if state == "yes" else "load-bearing status unknown"
+            out.append(Finding("structure", "warning", f"{before['id']} ({before.get('type')}) modified: {txt} - needs "
+                               "structural engineer", [before["id"]], where))  # fmt: skip
+
     changed = [(o, "added") for o in av.added_openings] + [(m["after"], "modified") for m in av.modified_openings]
     for o, how in changed:
         if o["wall"] not in ctx.wall_solids:
@@ -361,9 +394,9 @@ def check_structure(ctx: Ctx) -> list[Finding]:
         where = pt(d.centre) if d else None
         if o["wall"] == "W_rear_orig" and "x_range" in o:
             a, b = o["x_range"]
-            if a < PIER[1] and b > PIER[0]:
-                out.append(Finding("structure", "warning", f"{o['id']} ({how}) extends into the pier x {PIER[0]:.0f}-"
-                                   f"{PIER[1]:.0f} of W_rear_orig: pier + lintels: structural engineer",
+            if a < pier[1] and b > pier[0]:
+                out.append(Finding("structure", "warning", f"{o['id']} ({how}) extends into the pier x {pier[0]:.0f}-"
+                                   f"{pier[1]:.0f} of W_rear_orig: pier + lintels: structural engineer",
                                    [o["id"], "W_rear_orig"], where))  # fmt: skip
         state = load_bearing_state(wall)
         if state == "no":

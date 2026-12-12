@@ -21,7 +21,6 @@ import copy
 import itertools
 import json
 import math
-import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -43,6 +42,27 @@ from tirol.design.parts import (
 )
 from tirol.paths import is_mix, outputs
 from tirol.plan import ROOT, Plan, wall_solid
+
+_DEFAULT_ROOT = ROOT
+
+
+def _rel(p: Path, root: Path) -> Path:
+    try:
+        return p.relative_to(root)
+    except ValueError:
+        return p
+
+
+def _variant_path(name_or_path: str | Path, root: Path) -> Path:
+    p = Path(name_or_path)
+    if p.suffix == ".json" and p.exists():
+        return p
+    if is_mix(p.stem):
+        return outputs(p.stem).root / "recipe.json"
+    if root != _DEFAULT_ROOT:
+        return root / "model/variants" / f"{p.stem}.json"
+    return variant_path(name_or_path)
+
 
 KINDS = {"wall": ("walls_add", "walls_modify", "walls_remove"),
          "opening": ("openings_add", "openings_modify", "openings_remove"),
@@ -70,7 +90,7 @@ class Workspace:
     """A variant plus every file it is made of, held in memory until `save()`."""
 
     variant: str
-    root: Path = ROOT
+    root: Path = field(default_factory=lambda: ROOT)
     recipe_path: Path = field(init=False)
     recipe: dict = field(init=False)
     parts: dict[str, dict] = field(default_factory=dict)  # "slot/part" -> raw part JSON
@@ -79,12 +99,19 @@ class Workspace:
     log: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
-        self.recipe_path = variant_path(self.variant)
+        if not self.variant:
+            self.recipe_path = self.root
+            self.recipe = {}
+            return
+        self.recipe_path = _variant_path(self.variant, self.root)
         if not self.recipe_path.exists():
             raise OpError(f"variant not found: {self.variant}")
         self.recipe = json.loads(self.recipe_path.read_text())
         for slot, part in self.recipe.get("parts", {}).items():
             self.parts[f"{slot}/{part}"] = json.loads(part_path(slot, part, self.root).read_text())
+
+    def base_plan(self) -> Plan:
+        return Plan.load(self.root / self.recipe.get("base", "model/plan.json"))
 
     @property
     def is_recipe(self) -> bool:
@@ -208,10 +235,10 @@ def _item_entry(ws: Workspace, item_id: str, part_slot: str | None = None) -> tu
     hit = ws.find("item", item_id)
     if hit:
         return hit[0], hit[1]
-    plan = Plan.load(ws.root / ws.recipe.get("base", "model/plan.json"))
+    plan = ws.base_plan()
     base = next((i for i in plan.items if i["id"] == item_id), None)
     if base is None:
-        known = sorted(it.id for it in apply_variant(ws.compose().variant).items)
+        known = sorted(it.id for it in apply_variant(ws.compose().variant, base=plan).items)
         raise OpError(f"no item {item_id!r} in {ws.variant}; items: {', '.join(known)}")
     label = ws.default_label(part_slot)
     doc = ws.doc(label)
@@ -255,22 +282,30 @@ def _check_features(e: dict) -> None:
                           f"the {w:.0f} run")  # fmt: skip
     # the shared kitchen model (kitchen.layout_modules) pushes a module aside when it collides with its neighbour and
     # stacks modules at the same offset (oven + compact oven, hob over oven); refuse only real displacements
-    from tirol.design.kitchen import kitchen_tier, layout_modules
+    from tirol.design.kitchen import kitchen_tier, layout_modules, roles_for
 
     tier = kitchen_tier(e["type"])
     if not tier:
         return
+    table = roles_for(tier)
+    groups: dict[float, list[dict]] = {}
+    for f in sorted(e.get("features", []), key=lambda f: f["offset"]):
+        if f["role"] in table:
+            groups.setdefault(f["offset"], []).append(f)
+    sorted_groups = sorted(groups.items())
     feats = [(f["role"], f["offset"], f.get("w")) for f in e.get("features", [])]
-    for mod in layout_modules(w, feats, tier):
-        if not mod["roles"]:
-            continue
-        asked = next(f for f in e.get("features", []) if f["role"] in mod["roles"])
-        want = max(_module_w(r, asked) for r in mod["roles"] if r not in ("hob",)) if set(mod["roles"]) - {"hob"} \
-            else _module_w("hob", asked)  # fmt: skip
-        moved = abs(mod["x0"] + mod["w"] / 2 - asked["offset"])
+    role_mods = [mod for mod in layout_modules(w, feats, tier) if mod["roles"]]
+    if len(role_mods) < len(sorted_groups):
+        off, grp = sorted_groups[len(role_mods)]
+        roles_str = " + ".join(f["role"] for f in grp)
+        raise OpError(f"{e['id']}: no room for the {roles_str} module at offset {off}; its neighbours are in the way")
+    for (off, grp), mod in zip(sorted_groups, role_mods, strict=True):
+        ovens = [_module_w(f["role"], f) for f in grp if f["role"] in ("oven", "oven_compact")]
+        want = max(ovens or [_module_w(f["role"], f) for f in grp])
+        moved = abs(mod["x0"] + mod["w"] / 2 - off)
         if moved > MAX_PUSH or mod["w"] < want - 1:
             raise OpError(f"{e['id']}: no room for the {' + '.join(mod['roles'])} module at offset "
-                          f"{asked['offset']}: the run layout puts it at {mod['x0'] + mod['w'] / 2:.0f} "
+                          f"{off}: the run layout puts it at {mod['x0'] + mod['w'] / 2:.0f} "
                           f"({mod['w']:.0f} wide); its neighbours are in the way")  # fmt: skip
 
 
@@ -302,7 +337,7 @@ def op_place(ws: Workspace, a) -> None:
         close = [k for k in LIBRARY if a.type.split("_")[0] in k][:8]
         raise OpError(f"unknown library type {a.type!r}" + (f"; similar: {', '.join(close)}" if close else ""))
     lib = get(a.type)
-    existing = {it.id for it in apply_variant(ws.compose().variant).items}
+    existing = {it.id for it in apply_variant(ws.compose().variant, base=ws.base_plan()).items}
     item_id = a.id
     if not item_id:
         prefix = {"kitchen": "K", "dining": "D", "living": "L", "storage": "S", "sanitary": "W"}.get(lib.category, "X")
@@ -409,8 +444,18 @@ def op_resize_run(ws: Workspace, a) -> None:
     feat_shift = {"left": 0.0, "right": w1 - w0, "centre": (w1 - w0) / 2}[a.anchor]
     for f in e.get("features", []):
         f["offset"] = _r(f["offset"] + feat_shift)
-    for b in e.get("back_cabinets", []):
-        b["start"], b["end"] = _r(max(0, b["start"] + feat_shift)), _r(min(w1, b["end"] + feat_shift))
+    if "back_cabinets" in e:
+        kept = []
+        for b in e["back_cabinets"]:
+            s = _r(min(w1, max(0.0, b["start"] + feat_shift)))
+            end = _r(min(w1, max(0.0, b["end"] + feat_shift)))
+            if s < end:
+                b["start"], b["end"] = s, end
+                kept.append(b)
+        if kept:
+            e["back_cabinets"] = kept
+        else:
+            del e["back_cabinets"]
     _check_features(e)
     ws.touch(label)
     ws.log.append(f"{a.id}: width {w0:.0f} -> {w1:.0f} ({a.anchor} end fixed), centre ({e['x']}, {e['y']}) in {label}")
@@ -418,7 +463,7 @@ def op_resize_run(ws: Workspace, a) -> None:
 
 def _wall_entry(ws: Workspace, wall_id: str, part_slot: str | None) -> tuple[str, dict, dict]:
     """(label, editable wall dict, composed wall before the edit). Base walls get a `walls_modify` entry."""
-    av = apply_variant(ws.compose().variant)
+    av = apply_variant(ws.compose().variant, base=ws.base_plan())
     wall = next((w for w in av.plan.walls if w["id"] == wall_id), None)
     if wall is None:
         raise OpError(f"no wall {wall_id!r} in {ws.variant}")
@@ -444,32 +489,35 @@ def _edit_entry(ws: Workspace, kind: str, node_id: str, fallback: str) -> tuple[
     return fallback, e
 
 
-def _face_lines(w: dict) -> list[tuple[tuple[float, float], tuple[float, float]]]:
-    """Both faces of every segment of a wall: (point, unit direction)."""
+def _face_lines(w: dict) -> list[tuple[tuple[float, float], tuple[float, float], float]]:
+    """Both faces of every segment of a wall: (start point, unit direction, segment length)."""
     out = []
     pts = w["path"]
     for (x1, y1), (x2, y2) in itertools.pairwise(pts):
-        L = math.hypot(x2 - x1, y2 - y1) or 1.0
+        L = math.hypot(x2 - x1, y2 - y1)
+        if L <= 1e-6:
+            continue
         ux, uy = (x2 - x1) / L, (y2 - y1) / L
         nx, ny = (-uy, ux) if w["grow"] == "left" else (uy, -ux)
         t = w["thickness"]
-        out += [((x1, y1), (ux, uy)), ((x1 + nx * t, y1 + ny * t), (ux, uy))]
+        out += [((x1, y1), (ux, uy), L), ((x1 + nx * t, y1 + ny * t), (ux, uy), L)]
     return out
 
 
-def _slide(p, d, along, walls: list[dict]) -> tuple[list[float], str | None]:
+def _slide(p, d, along, walls: list[dict], tol: float = 5.0) -> tuple[list[float], str | None]:
     """Move point `p` by `d`; if it sits on the face of a wall that crosses the moved wall (e.g. the slanted wall),
     keep it on that face: the intersection of the moved wall's line with that face. Returns (point, wall id)."""
     tx, ty = p[0] + d[0], p[1] + d[1]
     best = None
     for w in walls:
-        for (fx, fy), (ux, uy) in _face_lines(w):
+        for (fx, fy), (ux, uy), seg_len in _face_lines(w):
             cross = along[0] * uy - along[1] * ux
             if abs(cross) < 0.1:  # parallel to the moved wall: not a crossing wall
                 continue
-            dist = abs((p[0] - fx) * uy - (p[1] - fy) * ux)  # distance to the infinite face line
-            seg_ok = w["thickness"] > 0
-            if dist < 5 and seg_ok and (best is None or dist < best[0]):
+            dist = abs((p[0] - fx) * uy - (p[1] - fy) * ux)  # distance to the face line
+            proj = (p[0] - fx) * ux + (p[1] - fy) * uy
+            seg_ok = -tol <= proj <= seg_len + tol
+            if dist < tol and seg_ok and (best is None or dist < best[0]):
                 # line through (tx, ty) along `along` ∩ face line
                 s_ = ((fx - tx) * uy - (fy - ty) * ux) / cross
                 best = (dist, [tx + along[0] * s_, ty + along[1] * s_], w["id"])
@@ -484,7 +532,7 @@ def _near_wall_end(p, w: dict, tol: float = 5) -> bool:
 
 def op_move_wall(ws: Workspace, a) -> None:
     dx, dy = a.dx or 0.0, a.dy or 0.0
-    av = apply_variant(ws.compose().variant)
+    av = apply_variant(ws.compose().variant, base=ws.base_plan())
     label, e, old = _wall_entry(ws, a.id, a.part)
     others = [w for w in av.plan.walls if w["id"] != a.id]
     pts = old["path"]
@@ -506,12 +554,13 @@ def op_move_wall(ws: Workspace, a) -> None:
     ws.log.append(f"{a.id}: moved ({_r(dx)}, {_r(dy)}) in {label}")
     # openings in this wall keep their place along it
     for o in av.plan.openings:
-        if o["wall"] != a.id or ("x_range" not in o and "y_range" not in o):
+        if o["wall"] != a.id:
+            continue
+        updates = {k: [_r(v + d) for v in o[k]] for k, d in (("x_range", dx), ("y_range", dy)) if k in o and d}
+        if not updates:
             continue
         ol, oe = _edit_entry(ws, "opening", o["id"], label)
-        for k, d in (("x_range", dx), ("y_range", dy)):
-            if k in o and d:
-                oe[k] = [_r(v + d) for v in o[k]]
+        oe.update(updates)
         ws.touch(ol)
         ws.log.append(f"  opening {o['id']} follows ({ol})")
     # room corners on the wall's faces move with it
@@ -578,7 +627,7 @@ def op_add_opening(ws: Workspace, a) -> None:
 
 
 def op_move_opening(ws: Workspace, a) -> None:
-    av = apply_variant(ws.compose().variant)
+    av = apply_variant(ws.compose().variant, base=ws.base_plan())
     o = next((o for o in av.plan.openings if o["id"] == a.id), None)
     if o is None:
         raise OpError(f"no opening {a.id!r} in {ws.variant}")
@@ -598,7 +647,8 @@ def op_paint(ws: Workspace, a) -> None:
     if a.style:
         from tirol.style import STYLES_DIR
 
-        p = STYLES_DIR / f"{a.style}.json"
+        styles_dir = ws.root / "model/styles" if ws.root != _DEFAULT_ROOT else STYLES_DIR
+        p = styles_dir / f"{a.style}.json"
         data = json.loads(p.read_text())
         mats = data.get("materials", {})
         if a.target not in mats:
@@ -640,7 +690,7 @@ def wall_side_towards(wall: dict, room: dict) -> str:
 
 def op_paint_wall(ws: Workspace, a) -> None:
     """Accent colour on one face of a wall (`walls_paint`); `none` removes it (back to the style's plaster)."""
-    av = apply_variant(ws.compose().variant)
+    av = apply_variant(ws.compose().variant, base=ws.base_plan())
     wall = next((w for w in av.plan.walls if w["id"] == a.wall), None)
     if wall is None:
         raise OpError(f"no wall {a.wall!r} in {ws.variant}")
@@ -685,14 +735,14 @@ def op_paint_wall(ws: Workspace, a) -> None:
 
 
 def op_fork(ws: Workspace, a) -> None:
-    dest = variant_path(a.new)
+    dest = _variant_path(a.new, ws.root)
     if dest.exists():
-        raise OpError(f"{dest.relative_to(ws.root)} exists")
+        raise OpError(f"{_rel(dest, ws.root)} exists")
     data = copy.deepcopy(ws.recipe) | {"name": a.new, "status": "draft",
                                         "title": a.title or f"{ws.recipe['title']} (fork of {ws.variant})"}  # fmt: skip
     ws.created[a.new] = dest
     ws.fork_data = data  # type: ignore[attr-defined]
-    ws.log.append(f"fork {ws.variant} -> {dest.relative_to(ws.root)} (status draft; shares the same part files)")
+    ws.log.append(f"fork {ws.variant} -> {_rel(dest, ws.root)} (status draft; shares the same part files)")
 
 
 def op_fork_part(ws: Workspace, a) -> None:
@@ -701,12 +751,21 @@ def op_fork_part(ws: Workspace, a) -> None:
     if not src.exists():
         raise OpError(f"no part {a.slot}/{a.part}")
     if dest.exists():
-        raise OpError(f"{dest.relative_to(ws.root)} exists")
-    data = json.loads(src.read_text())
-    data["description"] = (a.description or f"Fork of {a.slot}/{a.part}: " + data.get("description", "")).strip()
+        raise OpError(f"{_rel(dest, ws.root)} exists")
+    raw = src.read_text()
+    Part.model_validate_json(raw)
+    data = json.loads(raw)
+    if ws.variant or a.description:
+        data["description"] = (a.description or f"Fork of {a.slot}/{a.part}: " + data.get("description", "")).strip()
     ws.created[f"{a.slot}/{a.new}"] = dest
     ws.parts[f"{a.slot}/{a.new}"] = data
     ws.touch(f"{a.slot}/{a.new}")
+    if not ws.variant:
+        ws.log.append(
+            f"fork-part: {_rel(src, ws.root)} -> {_rel(dest, ws.root)}"
+            f"{' (dry run)' if a.dry_run else ''}; use it with: tirol mix <variant> --{a.slot} {a.new}"
+        )
+        return
     ws.log.append(f"fork-part {a.slot}/{a.part} -> {a.slot}/{a.new}")
     if ws.is_recipe and ws.recipe["parts"].get(a.slot) == a.part:
         ws.recipe["parts"][a.slot] = a.new
@@ -719,7 +778,7 @@ def op_fork_part(ws: Workspace, a) -> None:
 
 def op_show(ws: Workspace, a) -> None:
     comp = ws.compose()
-    av = apply_variant(comp.variant)
+    av = apply_variant(comp.variant, base=ws.base_plan())
     own = {i: lbl for (_, i), lbl in comp.owner.items()}
     r = ws.recipe
     print(f"{r['name']} — {r['title']}")
@@ -764,12 +823,28 @@ def op_show(ws: Workspace, a) -> None:
 # ---------------------------------------------------------------- run
 
 
-def _findings(variant: Variant):
+def _findings(variant: Variant, root: Path | None = None):
     from tirol.design.checks import check_variant
 
-    av = apply_variant(variant)
+    base = Plan.load((root or ROOT) / variant.base)
+    av = apply_variant(variant, base=base)
     rep = check_variant(av)
     return av, rep, {(f.severity, f.check, f.message) for f in rep.findings if f.severity != "info"}
+
+
+def _validate_lighting(av, root: Path) -> None:
+    from tirol.lighting.model import lighting_path, load_lighting, place_fixtures
+
+    lp_path = root / "model/lighting" / f"{av.name}.json"
+    if not lp_path.is_file() and root == _DEFAULT_ROOT:
+        lp_path = lighting_path(av.name)
+    if lp_path.is_file():
+        lp = load_lighting(lp_path)
+        try:
+            place_fixtures(lp, {it.id: it for it in av.items})
+        except KeyError as e:
+            msg = e.args[0] if e.args else str(e)
+            raise ValueError(f"{av.name}: lighting plan {lp_path.name} references missing item ({msg})") from e
 
 
 def _affected(ws: Workspace) -> list[str]:
@@ -782,7 +857,7 @@ def _affected(ws: Workspace) -> list[str]:
 def _composed_for(ws: Workspace, name: str) -> Variant:
     if name == ws.variant:
         return ws.compose().variant
-    return compose(load_recipe(name), root=ws.root, part_loader=ws.loader).variant
+    return compose(load_recipe(_variant_path(name, ws.root)), root=ws.root, part_loader=ws.loader).variant
 
 
 COMMANDS = {
@@ -904,31 +979,25 @@ def parser() -> argparse.ArgumentParser:
     return p
 
 
-def prepare(argv: list[str]) -> tuple[Workspace, argparse.Namespace]:
+def prepare(argv: list[str], root: Path | None = None) -> tuple[Workspace, argparse.Namespace]:
     """Parse and apply an op in memory (nothing written)."""
     a = parser().parse_args(argv)
-    if a.cmd == "fork-part" and not a.variant:  # a bare copy, no variant repointed
-        src, dest = part_path(a.slot, a.part), part_path(a.slot, a.new)
-        if not src.exists() or dest.exists():
-            raise OpError(f"fork-part: need an existing {src.relative_to(ROOT)} and a free {dest.relative_to(ROOT)}")
-        Part.model_validate_json(src.read_text())
-        if not a.dry_run:
-            shutil.copyfile(src, dest)
-        raise SystemExit(
-            f"fork-part: {src.relative_to(ROOT)} -> {dest.relative_to(ROOT)}"
-            f"{' (dry run)' if a.dry_run else ''}; use it with: tirol mix <variant> --{a.slot} {a.new}"
-        )
-    ws = Workspace(a.variant)
+    ws = Workspace(a.variant or "", root=root or ROOT)
     COMMANDS[a.cmd](ws, a)
     return ws, a
 
 
-def run(argv: list[str]) -> int:
-    ws, a = prepare(argv)
+def run(argv: list[str], root: Path | None = None) -> int:
+    ws, a = prepare(argv, root=root)
     if a.cmd == "show":
         return 0
     for line in ws.log:
         print(line)
+    if a.cmd == "fork-part" and not a.variant:
+        if not a.dry_run:
+            for p in ws.save():
+                print(f"wrote {_rel(p, ws.root)}")
+        return 0
     if a.cmd == "fork":
         if not a.dry_run:
             ws.fork_data and ws.created[a.new].write_text(dump_json(ws.fork_data))  # type: ignore[attr-defined]
@@ -940,19 +1009,20 @@ def run(argv: list[str]) -> int:
                 p.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
         print("style changed: re-render in Blender only when asked (`scripts/blender/run.py --style …`)")
         return 0
-    # validate: every affected variant must compose + apply, before anything is written
+    # validate: every affected variant must compose + apply (+ lighting refs), before anything is written
     names = _affected(ws)
     after = {}
     try:
         for n in names:
-            after[n] = _findings(_composed_for(ws, n))
+            after[n] = _findings(_composed_for(ws, n), ws.root)
+            _validate_lighting(after[n][0], ws.root)
     except (CompositionError, KeyError, ValueError) as e:
         print(f"op {a.cmd}: rejected, nothing written:\n  {e}")
         return 2
     before = {}
     for n in names:
         try:
-            before[n] = _load_disk(n)
+            before[n] = _load_disk(n, ws.root)
         except Exception:  # noqa: BLE001 - a broken on-disk state only loses the comparison
             before[n] = None
     for label, others in ws.using().items():
@@ -972,19 +1042,19 @@ def run(argv: list[str]) -> int:
         print("dry run: nothing written")
         return 0
     for p in ws.save():
-        print(f"wrote {p.relative_to(ROOT)}")
+        print(f"wrote {_rel(p, ws.root)}")
     for n in names:
-        _refresh(n, after[n][0], after[n][1], a.render)
+        _refresh(n, after[n][0], after[n][1], a.render, root=ws.root)
     return 0 if all(after[n][1].ok for n in names) else 1
 
 
-def _load_disk(name: str):
-    from tirol.design.apply import load_variant
+def _load_disk(name: str, root: Path | None = None):
+    r = root or ROOT
+    recipe = load_recipe(_variant_path(name, r))
+    return _findings(compose(recipe, root=r).variant, r)
 
-    return _findings(load_variant(name))
 
-
-def _refresh(name: str, av, report, render: bool) -> None:
+def _refresh(name: str, av, report, render: bool, root: Path | None = None) -> None:
     from tirol.design.apply import export_variant_geometry
 
     out = outputs(name)
@@ -997,7 +1067,7 @@ def _refresh(name: str, av, report, render: bool) -> None:
         from tirol.design.render_plan import render_variant_plan
 
         export_variant_dxf(av)
-        print(f"render: {render_variant_plan(av, report).relative_to(ROOT)}")
+        print(f"render: {_rel(render_variant_plan(av, report), root or ROOT)}")
 
 
 def main(cmd: str, argv: list[str]) -> int:

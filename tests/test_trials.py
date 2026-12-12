@@ -64,3 +64,44 @@ def test_round_rug_has_a_round_footprint():
     rug = Prop(id="X_rug", kind="rug_round", x=1000, y=2000, w=2000, d=2000, h=14)
     assert rug.footprint.area == pytest.approx(3.1416e6, rel=0.01)
     assert rug.footprint.bounds == pytest.approx((0, 1000, 2000, 3000))
+
+
+def test_wall_support_checks_full_height_and_zero_width():
+    from shapely.geometry import box
+
+    from tirol.trials import wall_support
+
+    # Wall along y = 100..200, x = 0..2000, half-height 1200 mm (koof); art back at y=95 (x=1000, y=80, d=30)
+    koof = [("W_koof", box(0, 100, 2000, 200), 1200)]
+    # Art hanging from z0=1000 to z1=1600 sticks 400 mm above the 1200 mm koof -> unsupported
+    art = Prop(id="X_art", kind="framed", x=1000, y=80, rotation=0, w=500, d=30, h=600, z0=1000)
+    assert wall_support(art, koof, []) == 0.0
+    # Lower art wholly within the koof height (z0=500, h=600 -> z1=1100 <= 1200) -> supported
+    low = Prop(id="X_low", kind="framed", x=1000, y=80, rotation=0, w=500, d=30, h=600, z0=500)
+    assert wall_support(low, koof, []) == pytest.approx(1.0)
+    # Zero-width prop does not raise ZeroDivisionError
+    zero = Prop(id="X_zero", kind="framed", x=1000, y=80, rotation=0, w=0, d=30, h=600, z0=500)
+    assert wall_support(zero, koof, []) == 0.0
+
+
+def test_check_trial_window_height_and_per_wall_openings():
+    t = load_trial("play_corner")
+    geo = trial_geometry(t)
+    win = next(o for o in geo["openings"] if o["kind"] == "window" and o["z0"] > 0)
+    wx, wy = win["center"]
+    # Prop sitting inside the window opening at window height: no "inside wall" false positive
+    in_win = Prop(id="X_win_ok", kind="lanterns", x=wx, y=wy, w=200, d=200, h=300, z0=win["z0"] + 100)
+    probs_ok = check_trial(t.model_copy(update={"props": [in_win]}))
+    assert not any("X_win_ok" in p and "inside wall" in p for p in probs_ok)
+    # Prop at floor height below the window sill: must be reported as inside wall
+    below_win = Prop(id="X_win_low", kind="stool", x=wx, y=wy, w=200, d=200, h=300, z0=0)
+    probs_low = check_trial(t.model_copy(update={"props": [below_win]}))
+    assert any("X_win_low" in p and "inside wall" in p for p in probs_low)
+    # Cross-wall check: a prop passing through O_rear_2 (opening in W_rear_orig) along +y into X_rear_dining must
+    # report only X_rear_dining, not W_rear_orig (whose opening removes W_rear_orig's solid at the prop).
+    rear_op = next(o for o in geo["openings"] if o["id"] == "O_rear_2")
+    rx, ry = rear_op["center"]
+    span = Prop(id="X_span", kind="lanterns", x=rx, y=(ry + 11100) / 2, w=300, d=11100 - ry + 200, h=400, z0=1200)
+    probs_span = check_trial(t.model_copy(update={"props": [span]}))
+    assert any("X_span" in p and "inside wall X_rear_dining" in p for p in probs_span)
+    assert not any("X_span" in p and "inside wall W_rear_orig" in p for p in probs_span)

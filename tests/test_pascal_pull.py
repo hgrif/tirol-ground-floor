@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import copy
+import json
 import math
-from pathlib import Path
+import shutil
 
 import pytest
 
@@ -203,36 +204,46 @@ def test_ops_parse_as_tirol_op(optie_2):
         prepare([*o.argv, "--dry-run"])
 
 
-# ---------------------------------------------------------------- apply round trip (throwaway mix, files restored)
+# ---------------------------------------------------------------- apply round trip (isolated tmp_path copy of model/)
 
 
 @pytest.fixture
 def sandbox(monkeypatch, tmp_path):
-    """derived/ -> tmp; model/ files snapshot and restored, so applying ops leaves the repo untouched."""
+    """Copy model/ into tmp_path and redirect derived/ + path constants so tests never touch repo model/ files."""
     from tirol import mix, paths
+    from tirol import plan as plan_mod
+    from tirol import style as style_mod
     from tirol.design import apply as apply_mod
     from tirol.design import ops
-    from tirol.plan import ROOT
+    from tirol.design import parts as parts_mod
+    from tirol.lighting import model as lighting_model
+    from tirol.style import model as style_model
 
-    def out(name=None):
-        return paths.outputs(name, derived=tmp_path)
+    real_root = plan_mod.ROOT
+    shutil.copytree(real_root / "model", tmp_path / "model")
+    if (real_root / "assets").exists():
+        (tmp_path / "assets").symlink_to(real_root / "assets")
+    tmp_derived = tmp_path / "derived"
+    orig_outputs = paths.outputs
 
-    for mod in (mix, apply_mod, ops, pascal_pull):
+    def out(name=None, derived=None):
+        return orig_outputs(name, derived=tmp_derived if derived is None else derived)
+
+    for mod in (paths, mix, apply_mod, ops, pascal_pull):
         monkeypatch.setattr(mod, "outputs", out)
-    monkeypatch.setattr(ops, "ROOT", Path("/"))  # only used to print written paths; the tmp mix is outside the repo
-    snap = {p: p.read_bytes() for p in (ROOT / "model").rglob("*.json")}
-    yield out
-    for p in (ROOT / "model").rglob("*.json"):
-        if p not in snap:
-            p.unlink()
-    for p, data in snap.items():
-        if p.read_bytes() != data:
-            p.write_bytes(data)
+    for mod in (paths, plan_mod, apply_mod, parts_mod, ops, mix):
+        monkeypatch.setattr(mod, "ROOT", tmp_path)
+    monkeypatch.setattr(paths, "DERIVED", tmp_derived)
+    monkeypatch.setattr(apply_mod, "VARIANTS_DIR", tmp_path / "model/variants")
+    monkeypatch.setattr(parts_mod, "PARTS_DIR", tmp_path / "model/parts")
+    monkeypatch.setattr(style_mod, "STYLES_DIR", tmp_path / "model/styles")
+    monkeypatch.setattr(style_model, "STYLES_DIR", tmp_path / "model/styles")
+    monkeypatch.setattr(lighting_model, "LIGHTING_DIR", tmp_path / "model/lighting")
+    monkeypatch.setattr(pascal_pull, "git_diff_stat", lambda _root: "(sandbox)")
+    return out
 
 
 def test_apply_round_trip(sandbox, capsys):
-    import json
-
     from tirol import mix
 
     name = mix.make_mix("optie_2", {"wc": "original"})
@@ -263,3 +274,135 @@ def test_apply_round_trip(sandbox, capsys):
     # the baseline moved on, so a second pull finds nothing
     assert pascal_pull.pull_ops(name, do_apply=True, fetch=False) == 0
     assert "no edits" in capsys.readouterr().out
+
+
+def test_deleted_host_wall_of_wall_item_is_unmapped(optie_2):
+    e = copy.deepcopy(optie_2)
+    tv = e["nodes"]["item_l-tv"]
+    host_id = tv["parentId"]
+    assert optie_2["nodes"][host_id]["type"] == "wall"
+    del e["nodes"][host_id]
+    d = diff(optie_2, e, "optie_2")
+    assert not any(o.argv[0] == "move-item" and "L_tv" in o.argv for o in d.ops)
+    assert any("L_tv" in u and "host wall" in u for u in d.unmapped)
+
+
+def _tall_two_ovens_scene(sandbox):
+    """Build a sandboxed variant whose tall run has [oven@300, fridge@900, oven@1500]."""
+    from tirol import mix
+    from tirol.design import ops
+
+    name = mix.make_mix("optie_2", {"wc": "original"})
+    assert ops.run(["resize-run", name, "K_tall", "--w", "1800", "--anchor", "left"]) in (0, 1)
+    assert ops.run(["move-appliance", name, "K_tall", "freezer", "--remove"]) in (0, 1)
+    assert ops.run(["add-appliance", name, "K_tall", "oven", "--offset", "300"]) in (0, 1)
+    assert ops.run(["add-appliance", name, "K_tall", "oven", "--offset", "1500", "--allow-second"]) in (0, 1)
+    return name, graph(name)
+
+
+def test_multi_appliance_deletions_emit_descending_nth(sandbox):
+    name, pushed = _tall_two_ovens_scene(sandbox)
+    edited = copy.deepcopy(pushed)
+    ovens = [
+        nid
+        for nid, n in pushed["nodes"].items()
+        if n["type"] == "cabinet-module"
+        and n["metadata"].get("tirol_id") == "K_tall"
+        and "oven" in (n["metadata"].get("roles") or [])
+    ]
+    assert len(ovens) == 2
+    for nid in ovens:
+        del edited["nodes"][nid]
+    d = diff(pushed, edited, name)
+    rem_ops = [o.argv for o in d.ops if o.argv[0] == "move-appliance" and "--remove" in o.argv]
+    assert len(rem_ops) == 2
+    assert "--nth" in rem_ops[0] and rem_ops[0][rem_ops[0].index("--nth") + 1] == "1"
+    assert "--nth" not in rem_ops[1]
+    assert pascal_pull.apply(d) == []
+    tall = next(it for it in apply_variant(load_variant(name)).items if it.id == "K_tall")
+    assert [f.role for f in tall.spec.features if f.role == "oven"] == []
+
+
+def test_multi_appliance_swap_emits_nth_and_allow_second(sandbox):
+    name, pushed = _tall_two_ovens_scene(sandbox)
+    edited = copy.deepcopy(pushed)
+    mods = sorted(
+        (
+            nid
+            for nid, n in pushed["nodes"].items()
+            if n["type"] == "cabinet-module" and n["metadata"].get("tirol_id") == "K_tall"
+        ),
+        key=lambda nid: pushed["nodes"][nid]["metadata"].get("module", 0),
+    )
+    oven0, fridge, oven1 = mods[0], mods[1], mods[2]
+    assert "oven" in pushed["nodes"][oven0]["metadata"]["roles"]
+    assert "fridge" in pushed["nodes"][fridge]["metadata"]["roles"]
+    assert "oven" in pushed["nodes"][oven1]["metadata"]["roles"]
+    # swap fridge (centre 900) and second oven (centre 1500), leaving first oven (300) untouched
+    pos_f = copy.deepcopy(edited["nodes"][fridge]["position"])
+    pos_o1 = copy.deepcopy(edited["nodes"][oven1]["position"])
+    edited["nodes"][fridge]["position"] = pos_o1
+    edited["nodes"][oven1]["position"] = pos_f
+    d = diff(pushed, edited, name)
+    got = cmds(d)
+    # oven removal must target --nth 1 (the second oven, not oven0)
+    oven_rem = [c for c in got if c[0] == "move-appliance" and "oven" in c and "--remove" in c]
+    assert len(oven_rem) == 1 and "--nth" in oven_rem[0] and oven_rem[0][oven_rem[0].index("--nth") + 1] == "1"
+    # oven re-add must pass --allow-second since oven0 is still on the run
+    oven_add = [c for c in got if c[0] == "add-appliance" and "oven" in c]
+    assert len(oven_add) == 1 and "--allow-second" in oven_add[0]
+    assert pascal_pull.apply(d) == []
+    tall = next(it for it in apply_variant(load_variant(name)).items if it.id == "K_tall")
+    assert sorted((f.role, round(f.offset)) for f in tall.spec.features) == [
+        ("fridge", 1500),
+        ("oven", 300),
+        ("oven", 900),
+    ]
+
+
+def test_leftovers_detects_added_and_removed_fields_without_double_reporting_zone_floor(optie_2):
+    e = copy.deepcopy(optie_2)
+    rug = e["nodes"]["item_l-rug"]
+    rug["customAddedFlag"] = True
+    del rug["visible"]
+    zone = next(n for n in e["nodes"].values() if n["type"] == "zone")
+    zone["floor"] = {"finish": "#AA8855"}  # paint-only: handled by pascal_paint, not leftovers
+    d = diff(optie_2, e, "optie_2", paint=False)
+    assert any("L_rug" in u and "customAddedFlag" in u and "visible" in u for u in d.unmapped)
+    assert not any(zone["id"] in u and "floor" in u for u in d.unmapped)
+
+
+def test_pull_ops_preserves_baseline_on_failed_op_and_warns_on_unmapped(sandbox, capsys):
+    from tirol import mix
+
+    name = mix.make_mix("optie_2", {"wc": "original"})
+    pushed = graph(name)
+    edited = copy.deepcopy(pushed)
+    # 1. an op that will fail: move sink -300 mm into the dishwasher (rejected by _check_features)
+    edited["nodes"]["cabinet-module_k-run-sink-m2"]["position"][0] -= 0.3
+    # 2. an unmapped edit: drag one end of a wall
+    edited["nodes"]["wall_x-berging-kitchen-o2"]["end"][0] += 0.3
+    out = sandbox(name)
+    out.pascal_dir.mkdir(parents=True, exist_ok=True)
+    baseline_text = json.dumps(pushed)
+    out.pascal_pushed_scene.write_text(baseline_text)
+    out.pascal_edited_dir.mkdir(parents=True, exist_ok=True)
+    (out.pascal_edited_dir / "latest.json").write_text(json.dumps(edited))
+
+    rc = pascal_pull.pull_ops(name, do_apply=True, fetch=False)
+    text = capsys.readouterr().out
+    assert rc == 1
+    assert "baseline NOT updated" in text
+    assert "warning:" in text and "unmapped" in text
+    assert out.pascal_pushed_scene.read_text() == baseline_text
+
+    # now make only a valid edit + an unmapped edit: baseline advances AND unmapped warning is printed
+    edited2 = copy.deepcopy(pushed)
+    edited2["nodes"]["item_l-rug"]["position"][0] += 0.1
+    edited2["nodes"]["wall_x-berging-kitchen-o2"]["end"][0] += 0.3
+    (out.pascal_edited_dir / "latest.json").write_text(json.dumps(edited2))
+    rc2 = pascal_pull.pull_ops(name, do_apply=True, fetch=False)
+    text2 = capsys.readouterr().out
+    assert rc2 == 0
+    assert "warning:" in text2 and "unmapped" in text2
+    assert json.loads(out.pascal_pushed_scene.read_text()) == edited2

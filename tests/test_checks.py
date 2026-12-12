@@ -286,3 +286,144 @@ def test_feature_depth_moves_point_towards_front():
     hx, hy = island.feature_points()["hob"]
     # rotation 90: the front faces +x
     assert abs(hx - 3160) < 1e-6 and abs(hy - 9700) < 1e-6
+
+
+def test_island_and_peninsula_drains_and_drain_point():
+    from tirol.design.render_plan import _drain_point
+
+    items = [
+        {
+            "id": "isl_wet",
+            "type": "kitchen_island",
+            "x": 2860,
+            "y": 9700,
+            "rotation": 90,
+            "w": 2000,
+            "features": [{"role": "sink", "offset": 500}, {"role": "dishwasher", "offset": 1400}],
+        },
+        {
+            "id": "pen_dw",
+            "type": "kitchen_peninsula",
+            "x": 1000,
+            "y": 9700,
+            "rotation": 0,
+            "w": 1500,
+            "features": [{"role": "dishwasher", "offset": 400}],
+        },
+        {
+            "id": "isl_dry",
+            "type": "kitchen_island",
+            "x": 2860,
+            "y": 6500,
+            "rotation": 90,
+            "w": 1600,
+            "features": [{"role": "hob", "offset": 800}],
+        },
+        {
+            "id": "pen_tap",
+            "type": "kitchen_peninsula",
+            "x": 1200,
+            "y": 6500,
+            "rotation": 0,
+            "w": 1200,
+            "features": [{"role": "tap", "offset": 300}],
+        },
+    ]
+    av = apply_variant(
+        Variant.model_validate(
+            {"name": "t", "title": "test", "status": "draft", "items_remove": BASE_ITEMS, "items": items}
+        )
+    )
+    by_id = {it.id: it for it in av.items}
+    assert by_id["isl_wet"].has_drain is True
+    assert by_id["pen_dw"].has_drain is True
+    assert by_id["pen_tap"].has_drain is True
+    assert by_id["isl_dry"].has_drain is False
+    assert _drain_point(by_id["isl_wet"]) == by_id["isl_wet"].feature_points()["sink"]
+    assert _drain_point(by_id["pen_tap"]) == by_id["pen_tap"].feature_points()["tap"]
+    assert _drain_point(by_id["pen_dw"]) == by_id["pen_dw"].feature_points()["dishwasher"]
+
+    r = check_variant(av)
+    drains = {(d["id"], d["role"]) for d in r.metrics["drains"]}
+    assert {("isl_wet", "sink"), ("isl_wet", "dishwasher"), ("pen_dw", "dishwasher"), ("pen_tap", "tap")} <= drains
+    assert all(d["id"] != "isl_dry" for d in r.metrics["drains"])
+
+
+def test_serving_hatch_not_passable_and_narrow_opening_measured():
+    from tirol.design.checks_common import Ctx
+
+    # Replace O_living_hall with a raised serving hatch (sill 900) and close O_stair_kast: must not connect hall->living
+    v_hatch = Variant.model_validate(
+        {
+            "name": "t",
+            "title": "test",
+            "status": "draft",
+            "items_remove": BASE_ITEMS,
+            "openings_remove": ["O_living_hall", "O_stair_kast"],
+            "openings_add": [
+                {
+                    "id": "O_hatch",
+                    "wall": "W_entree",
+                    "kind": "opening",
+                    "y_range": [1600, 2400],
+                    "sill": 900,
+                    "height": 1000,
+                }
+            ],
+        }
+    )
+    av_hatch = apply_variant(v_hatch)
+    assert all(d.id != "O_hatch" for d in Ctx(av_hatch).passable)
+    r_hatch = check_variant(av_hatch)
+    assert r_hatch.metrics["routes_mm"]["living"] == 0
+    assert has(r_hatch, "walkways", "error", "O_front_door", text="living")
+
+    # Narrow 550 mm wall opening (kind='opening') must be measured by erosion (~550 mm), not bridged to 1210 mm
+    r_narrow = run(
+        openings_remove=["O_rear_2"],
+        openings_modify=[{"id": "O_rear_1", "x_range": [1200, 1750]}],
+    )
+    assert 500 <= r_narrow.metrics["routes_mm"]["garden door O_dining_doors"] <= 560
+    assert has(r_narrow, "walkways", "error", "O_front_door", text="O_dining_doors")
+
+
+def test_shallow_cabinet_blocking_door_breaks_walkway():
+    # O_living_hall is on W_entree (x ~ 3018, y ~ 1538..2361); with O_stair_kast closed, it is the sole route to living.
+    # A shallow 300 mm deep bookcase across its living-room face (flush or 80 mm off) must block the doorway instead
+    # of being jumped over by the 400 mm doorway bridge.
+    assert run(openings_remove=["O_stair_kast"]).metrics["routes_mm"]["living"] >= 1200
+    for x in (2860, 2780):
+        r = run(
+            openings_remove=["O_stair_kast"],
+            items=[{"id": "blk", "type": "bookcase", "x": x, "y": 1950, "rotation": 90}],
+        )
+        assert r.metrics["routes_mm"]["living"] == 0
+        assert has(r, "walkways", "error", "O_front_door", text="living")
+
+
+def test_structure_modified_walls_no_duplicate_rear_and_dynamic_pier():
+    # Removing W_rear_orig emits exactly one structural warning (no duplicate)
+    r_rm = run(walls_remove=["W_rear_orig"])
+    rear_warns = [f for f in r_rm.findings if f.check == "structure" and "W_rear_orig" in f.ids]
+    assert len(rear_warns) == 1
+    assert "pier + lintels" in rear_warns[0].message
+
+    # Modifying load-bearing walls triggers structural checks; metadata-only or partition edits do not
+    r_party = run(walls_modify=[{"id": "W_party", "thickness": 150}])
+    assert has(r_party, "structure", "error", "W_party", text="modified")
+    r_meta = run(walls_modify=[{"id": "W_party", "note": "note only"}])
+    assert not has(r_meta, "structure", "error", "W_party")
+    assert not has(r_meta, "structure", "warning", "W_party")
+    r_rear_mod = run(walls_modify=[{"id": "W_rear_orig", "thickness": 200}])
+    rear_mod = [f for f in r_rear_mod.findings if f.check == "structure" and "W_rear_orig" in f.ids]
+    assert len(rear_mod) == 1 and rear_mod[0].severity == "warning" and "modified" in rear_mod[0].message
+    r_ext = run(walls_modify=[{"id": "X_rear_dining", "thickness": 200}])
+    assert has(r_ext, "structure", "warning", "X_rear_dining", text="modified")
+    r_part = run(walls_modify=[{"id": "W_entree", "thickness": 80}])
+    assert not any(f.check == "structure" and "W_entree" in f.ids for f in r_part.findings)
+
+    # Dynamic pier from base plan (2606..3202, not stale hardcoded 2600..3230)
+    r_clear = run(openings_modify=[{"id": "O_rear_2", "x_range": [3210, 4853]}])
+    assert not has(r_clear, "structure", "warning", "O_rear_2", text="pier")
+    r_hit = run(openings_modify=[{"id": "O_rear_1", "x_range": [212, 2700]}])
+    assert has(r_hit, "structure", "warning", "O_rear_1", "W_rear_orig", text="x 2606-3202")

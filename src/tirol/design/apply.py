@@ -30,6 +30,7 @@ from tirol.plan import ROOT, Plan, room_polygon, wall_solid
 
 VARIANTS_DIR = ROOT / "model/variants"
 SIDES = ("front", "back", "left", "right")
+DRAIN_ROLES = ("sink", "dishwasher", "tap")
 
 
 @dataclass
@@ -68,12 +69,10 @@ class PlacedItem:
 
     @property
     def has_drain(self) -> bool:
-        """Needs a drain: a drain fixture, or a counter run/island with a sink or dishwasher feature."""
-        if not self.lib.drain:
-            return False
+        """Needs a drain: a drain fixture, or a counter run/island with a sink, dishwasher or tap feature."""
         if self.lib.counter and self.lib.role is None:
-            return any(f.role in ("sink", "dishwasher") for f in self.spec.features)
-        return True
+            return any(f.role in DRAIN_ROLES for f in self.spec.features)
+        return self.lib.drain
 
     def front_direction(self) -> tuple[float, float]:
         a = math.radians(self.spec.rotation)

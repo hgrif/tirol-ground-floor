@@ -2,14 +2,15 @@
 
 import json
 import math
+import shutil
 
 import pytest
 
 from tirol.design.apply import apply_variant, load_variant, variant_path
 from tirol.design.fit import evaluate, readings_for
-from tirol.design.ops import OpError, prepare
+from tirol.design.ops import OpError, _check_features, _slide, prepare, run
 from tirol.design.parts import TWEAKS
-from tirol.plan import Plan
+from tirol.plan import ROOT, Plan
 
 
 def _item(ws, label, item_id):
@@ -95,14 +96,20 @@ def test_move_wall_slides_along_the_slanted_wall_and_drags_rooms():
 
 
 def test_move_base_wall_uses_walls_modify_and_openings_follow():
+    # perpendicular move (--dy on horizontal wall): openings have only x_range, so no no-op openings_modify
     ws, _ = prepare(["move-wall", "optie_1", "X_rear_dining", "--dy", "50"])
     tw = ws.recipe["tweaks"]
     assert tw["walls_modify"][0]["id"] == "X_rear_dining"
-    assert {o["id"] for o in tw["openings_modify"]} == {"O_dining_window_l", "O_dining_doors", "O_dining_window_r"}
+    assert "openings_modify" not in tw
     av = apply_variant(ws.compose().variant)
     base = Plan.load()
     y0 = next(w for w in base.walls if w["id"] == "X_rear_dining")["path"][0][1]
     assert next(w for w in av.plan.walls if w["id"] == "X_rear_dining")["path"][0][1] == y0 + 50
+    # along-wall move (--dx): x_range actually changes, so openings follow
+    ws_x, _ = prepare(["move-wall", "optie_1", "X_rear_dining", "--dx", "50"])
+    tw_x = ws_x.recipe["tweaks"]
+    assert {o["id"] for o in tw_x["openings_modify"]} == {"O_dining_window_l", "O_dining_doors", "O_dining_window_r"}
+    assert all("x_range" in o for o in tw_x["openings_modify"])
 
 
 def test_fork_part_in_variant_repoints_the_recipe():
@@ -129,3 +136,164 @@ def test_fit_verdicts():
 def test_readings_for_a_wall():
     todo, done = readings_for("W_party")
     assert "M04" in done and set(todo).isdisjoint(done)
+
+
+def _isolated_root(tmp_path):
+    shutil.copytree(ROOT / "model", tmp_path / "model")
+    return tmp_path
+
+
+def test_pre_save_lighting_check_rejects_without_writing(tmp_path, monkeypatch, capsys):
+    from tirol import paths
+    from tirol.design import apply as apply_mod
+    from tirol.design import ops
+
+    iso = _isolated_root(tmp_path)
+
+    def out(name=None):
+        return paths.outputs(name, derived=iso / "derived")
+
+    monkeypatch.setattr(ops, "outputs", out)
+    monkeypatch.setattr(apply_mod, "outputs", out)
+    # optie_4 lighting plan references V_pendant_dining via "item"
+    before = {p: p.read_bytes() for p in (iso / "model").rglob("*.json")}
+    rc = run(["remove-item", "optie_4", "V_pendant_dining"], root=iso)
+    out = capsys.readouterr().out
+    assert rc == 2
+    assert "rejected, nothing written" in out
+    assert "V_pendant_dining" in out
+    after = {p: p.read_bytes() for p in (iso / "model").rglob("*.json")}
+    assert after == before
+
+
+def test_check_features_duplicate_roles_and_custom_widths():
+    # two ovens in one tall run (add-appliance --allow-second) match their own offsets
+    tall = {
+        "id": "K_tall_test",
+        "type": "kitchen_run_tall",
+        "w": 1800,
+        "features": [
+            {"role": "oven", "offset": 300},
+            {"role": "fridge", "offset": 900},
+            {"role": "oven", "offset": 1500},
+        ],
+    }
+    _check_features(tall)
+    # custom w on first oven does not bleed into second oven
+    tall_custom = {
+        "id": "K_tall_custom",
+        "type": "kitchen_run_tall",
+        "w": 1300,
+        "features": [
+            {"role": "oven", "offset": 350, "w": 700},
+            {"role": "oven", "offset": 1000},
+        ],
+    }
+    _check_features(tall_custom)
+    # hob (custom w=900) stacked over oven (default w=600) uses oven's 600 width, matching kitchen.layout_modules
+    stacked = {
+        "id": "K_base_stack",
+        "type": "kitchen_run",
+        "w": 1800,
+        "features": [
+            {"role": "hob", "offset": 900, "w": 900},
+            {"role": "oven", "offset": 900},
+        ],
+    }
+    _check_features(stacked)
+    # colliding duplicate roles still rejected
+    colliding = {
+        "id": "K_tall_bad",
+        "type": "kitchen_run_tall",
+        "w": 1800,
+        "features": [
+            {"role": "oven", "offset": 300},
+            {"role": "oven", "offset": 500},
+        ],
+    }
+    with pytest.raises(OpError, match="no room for the oven"):
+        _check_features(colliding)
+
+
+def test_add_appliance_allow_second_succeeds():
+    ws, _ = prepare(["resize-run", "optie_2", "K_tall", "--w", "1800", "--anchor", "left"])
+    # verify adding a second oven to a tall run via op_add_appliance works end-to-end
+    e = _item(ws, "kitchen/island_perpendicular", "K_tall")
+    e["features"].append({"role": "oven", "offset": 1500})
+    _check_features(e)
+
+
+def test_slide_checks_finite_wall_segment_span():
+    # distant vertical wall at x=1000 only spans y=0..1000
+    distant = [{"id": "W_distant", "path": [[1000, 0], [1000, 1000]], "thickness": 100, "grow": "left"}]
+    # point at (1000, 5000) is on W_distant's infinite line, but 4000 mm past its segment end -> must NOT snap
+    pt, hit = _slide((1000, 5000), (100, 200), (1.0, 0.0), distant)
+    assert hit is None
+    assert pt == [1100, 5200]
+    # point at (1000, 500) IS on W_distant's finite segment -> MUST slide along x=1000
+    pt2, hit2 = _slide((1000, 500), (100, 200), (1.0, 0.0), distant)
+    assert hit2 == "W_distant"
+    assert pt2 == [1000, 700]
+
+
+def test_resize_run_clamps_and_drops_inverted_back_cabinets():
+    ws, _ = prepare(["show", "optie_2", "items"])
+    e = _item(ws, "kitchen/island_perpendicular", "K_island")
+    assert e.get("back_cabinets")  # optie_2's K_island has back_cabinets
+    # shrink K_island from the right (anchor=left) past the upper back_cabinets stretch while keeping oven_compact
+    ws_s, _ = prepare(["resize-run", "optie_2", "K_island", "--w", "1600", "--anchor", "left"])
+    e_s = _item(ws_s, "kitchen/island_perpendicular", "K_island")
+    for b in e_s.get("back_cabinets", []):
+        assert 0 <= b["start"] < b["end"] <= 1600
+
+
+def test_resize_run_drops_fully_outside_back_cabinet(tmp_path):
+    iso = _isolated_root(tmp_path)
+    part_file = iso / "model/parts/kitchen/island_perpendicular.json"
+    data = json.loads(part_file.read_text())
+    island = next(i for i in data["items"] if i["id"] == "K_island")
+    # place a back cabinet only in [2000, 2600] and clear features so shrinking to 1500 is legal
+    island["back_cabinets"] = [{"start": 2000, "end": 2600, "depth": 370}]
+    island["features"] = []
+    part_file.write_text(json.dumps(data))
+    ws, _ = prepare(["resize-run", "optie_2", "K_island", "--w", "1500", "--anchor", "left"], root=iso)
+    e = _item(ws, "kitchen/island_perpendicular", "K_island")
+    assert "back_cabinets" not in e
+
+
+def test_bare_fork_part_does_not_write_in_prepare_and_exits_zero(tmp_path, capsys):
+    iso = _isolated_root(tmp_path)
+    dest = iso / "model/parts/shed/my_nook.json"
+    # prepare() must be strictly read-only
+    ws, _ = prepare(["fork-part", "shed", "nook_cabinets", "my_nook"], root=iso)
+    assert not dest.exists()
+    assert ws.dirty == {"shed/my_nook"}
+    # dry-run exits 0 and writes nothing
+    assert run(["fork-part", "shed", "nook_cabinets", "my_nook", "--dry-run"], root=iso) == 0
+    assert not dest.exists()
+    # real run exits 0 (not SystemExit(1)) and writes dest inside iso
+    assert run(["fork-part", "shed", "nook_cabinets", "my_nook"], root=iso) == 0
+    assert dest.exists()
+    assert not (ROOT / "model/parts/shed/my_nook.json").exists()
+    assert "tirol mix" in capsys.readouterr().out
+
+
+def test_workspace_root_propagation_isolates_fork_and_edits(tmp_path, monkeypatch):
+    from tirol import paths
+    from tirol.design import apply as apply_mod
+    from tirol.design import ops
+
+    iso = _isolated_root(tmp_path)
+
+    def out(name=None):
+        return paths.outputs(name, derived=iso / "derived")
+
+    monkeypatch.setattr(ops, "outputs", out)
+    monkeypatch.setattr(apply_mod, "outputs", out)
+    assert run(["fork", "optie_2", "optie_iso_fork"], root=iso) == 0
+    assert (iso / "model/variants/optie_iso_fork.json").exists()
+    assert not (ROOT / "model/variants/optie_iso_fork.json").exists()
+    # editing a shared part in iso validates optie_iso_fork in iso too and writes only under iso
+    assert run(["move-item", "optie_2", "K_island", "--dy", "10"], root=iso) in (0, 1)
+    assert (iso / "derived/optie_2/report.md").exists()
+    assert (iso / "derived/optie_iso_fork/report.md").exists()
