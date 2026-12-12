@@ -118,6 +118,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--out", default=str(root / "derived/current"), help="plan output folder (src/tirol/paths.py)")
     p.add_argument("--no-render", action="store_true", help="build + save .blend/.glb only")
     p.add_argument("--samples", type=int, default=32, help="EEVEE/Cycles render samples")
+    p.add_argument("--exposure", type=float, default=0.0, help="stops added to the pictures (Cycles interiors: 0.6)")
     p.add_argument("--engine", choices=["eevee", "cycles", "workbench"], default="eevee")
     p.add_argument(
         "--device",
@@ -2825,8 +2826,8 @@ def main() -> None:
         threads=args.threads,
     )
 
-    if geo.get("trial"):  # Cycles interiors come out a little dark next to the EEVEE views of the options
-        bpy.context.scene.view_settings.exposure += float(geo["trial"].get("exposure", 0.0))
+    # Cycles interiors come out a little dark next to the EEVEE views: --exposure, or a decor trial's own value
+    bpy.context.scene.view_settings.exposure += args.exposure + float(geo.get("trial", {}).get("exposure", 0.0))
 
     for w in report["warnings"]:
         print(f"[build_model] WARNING {w}")
