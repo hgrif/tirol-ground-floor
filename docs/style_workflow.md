@@ -136,7 +136,8 @@ Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edg
     - `--add "<item>"` adds a decor item that is not in the plan, written as `mood/<cam>_<tag>.png` (`--tag`, default
       `decor`), so `<cam>_mood.png` stays true to the plan. Stack items with `--from decor`.
     - `--box x0,y0,x1,y1` (fractions, top left = 0,0; repeatable) or `--box diff:N` limits the edit: a binary mask goes
-      to the model and the result is pasted back through it locally, so pixels away from the box stay the originals.
+      to the model (Interactions API: with an API key `generate_content` rejects masks) and the result is pasted back
+      through it locally, so pixels away from the box stay the originals.
       The dry run writes a free preview to `_work/mood_edit/<style>/<cam>.jpg`. Include the item's shadow in the box.
       Without `--box` it is a text edit of the whole picture: better blending, but anything may shift a little.
     - `--ref <photo>` = the product to show; `--ref base` = the Blender render, for repairs of shapes and positions.

@@ -58,7 +58,7 @@ def _fake_client(calls, *, with_image=True):
             return resp
 
     class Client:
-        def __init__(self, api_key):
+        def __init__(self, api_key, **_):
             assert api_key == "test-key"
             self.models = Models()
 

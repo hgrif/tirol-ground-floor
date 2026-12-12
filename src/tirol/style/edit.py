@@ -15,6 +15,7 @@ to the plan. Every result passes the structure judge first, which is told what w
 
 from __future__ import annotations
 
+import base64
 import io
 import shutil
 from dataclasses import dataclass, field
@@ -164,6 +165,14 @@ def estimate(job: EditJob) -> float:
         return gemini.estimate_cost(MODEL, _tier(im.size), job.n_images, len(instruction(job)))
 
 
+def _item(data: bytes, mime: str, role: str | None = None) -> dict:
+    """An input picture for the Interactions API; `role` = base_image or mask."""
+    item: dict = {"type": "image", "mime_type": mime, "data": base64.b64encode(data).decode()}
+    if role:
+        item["annotations"] = [{"type": "image_metadata", "reference_type": role}]
+    return item
+
+
 def generate_edit(job: EditJob, dest: Path, *, budget: float | None = None) -> dict:
     """One paid edit call -> `dest`. Same budget guard and ledger as a full mood."""
     from google.genai import types
@@ -173,29 +182,37 @@ def generate_edit(job: EditJob, dest: Path, *, budget: float | None = None) -> d
     size = _send_size(source.size)
     sent = source if size == source.size else source.resize(size, Image.Resampling.LANCZOS)
 
-    def part(data: bytes, mime: str, role: str | None = None):
-        meta = types.ImageMetadata(reference_type=role) if role else None
-        return types.Part(inline_data=types.Blob(data=data, mime_type=mime), image_metadata=meta)
-
-    parts: list = [part(_png(sent), "image/png", "BASE_IMAGE" if job.boxes else None)]
-    if job.boxes:
-        parts.append(part(_png(box_mask(size, job.boxes)), "image/png", "MASK"))
-    if job.use_base:
-        parts += [types.Part(text="3D render:"), part(gemini._image_bytes(job.mood.base_render), "image/jpeg")]
-    for i, ref in enumerate(job.refs, 1):
-        parts += [types.Part(text=f"Reference photo {i}:"), part(gemini._image_bytes(ref), "image/jpeg")]
-    parts.append(types.Part(text=instruction(job)))
-
+    refs = [("3D render:", job.mood.base_render)] if job.use_base else []
+    refs += [(f"Reference photo {i}:", ref) for i, ref in enumerate(job.refs, 1)]
     tier = _tier(source.size)
-    # a masked result always has the size of the base image; image_size / aspect_ratio would be ignored
-    shape = None if job.boxes else types.ImageConfig(image_size=tier, aspect_ratio=gemini._aspect_ratio(job.source))
+    if job.boxes:  # only the Interactions API takes a mask; the result has the size of the base image
+        parts = [_item(_png(sent), "image/png", "base_image")]
+        parts.append(_item(_png(box_mask(size, job.boxes)), "image/png", "mask"))
+        for title, path in refs:
+            parts += [{"type": "text", "text": title}, _item(gemini._image_bytes(path), "image/jpeg")]
+        parts.append({"type": "text", "text": instruction(job)})
+        config = {
+            "response_modalities": ["text", "image"],
+            "response_format": {"type": "image", "mime_type": "image/png"},
+            "generation_config": {"thinking_level": job.thinking.lower()},
+        }
+        send = gemini.send_interaction
+    else:
+        parts = [types.Part.from_bytes(data=_png(sent), mime_type="image/png")]
+        for title, path in refs:
+            photo = types.Part.from_bytes(data=gemini._image_bytes(path), mime_type="image/jpeg")
+            parts += [types.Part(text=title), photo]
+        parts.append(types.Part(text=instruction(job)))
+        config = types.GenerateContentConfig(
+            response_modalities=["IMAGE"],
+            thinking_config=types.ThinkingConfig(thinking_level=job.thinking),
+            image_config=types.ImageConfig(image_size=tier, aspect_ratio=gemini._aspect_ratio(job.source)),
+        )
+        send = gemini.send_content
     image, entry = gemini.paid_image_call(
         parts,
-        types.GenerateContentConfig(
-            response_modalities=["TEXT", "IMAGE"] if job.boxes else ["IMAGE"],
-            thinking_config=types.ThinkingConfig(thinking_level=job.thinking),
-            image_config=shape,
-        ),
+        config,
+        send=send,
         model=MODEL,
         image_size=tier,
         estimate=estimate(job),
