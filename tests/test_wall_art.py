@@ -24,7 +24,7 @@ def test_manifest_pieces_have_images_and_sizes():
 @pytest.mark.parametrize("variant", ["optie_2", "optie_3"])
 def test_colour_block_group_hangs_on_the_end_wall(variant):
     av = apply_variant(load_variant(variant))
-    art = [it for it in av.items if it.lib.key == "wall_art"]
+    art = [it for it in av.items if it.lib.key == "wall_art" and it.id.startswith("L_art_")]  # not the decor part
     assert sorted(it.spec.art for it in art) == sorted(k for k in art_pieces() if k.startswith("colour_block/"))
     pieces = art_pieces()
     for it in art:

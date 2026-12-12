@@ -1061,6 +1061,7 @@ HANGING_PLANT_H = 600  # mm: catalogue plant scaled to this height
 # left out, with the reason (listed in the scene's site metadata and in docs/tools/pascal_editor.md)
 SKIPPED = {
     "slat_screen": "slatted screen on a counter: no Pascal equivalent",
+    "styling": "loose styling piece: Blender renders only",
     "bike_parking": "parking place, not an object",
 }
 

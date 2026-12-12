@@ -136,6 +136,9 @@ _ITEMS = [
        soft=True, resizable=True, min_w=150, max_w=4000,
        note="Decor: a ceiling-to-floor (or sill) curtain panel, drawn open; w = stack width along the wall, d = depth "
             "off the wall incl. the pleats, h = rail to hem (z0 = hem). Does not block the floor."),
+    _i("styling", "Loose styling piece (cushion, vase, books, small lamp)", "living", 400, 400, 300, soft=True,
+       resizable=True, note="Decor: render only; `prop` says what it is (scripts/blender/decor_props.py). Lies on "
+       "furniture, never blocks the floor; outlined without a label on the plan, not exported to Pascal."),
     _i("stove", "Wood/pellet stove (if any)", "living", 600, 500, 1100, clearance={"front": 800}),
     # --- study / bedroom (ground-floor flexibility, e.g. future bedroom) ---------------------------------------
     _i("desk", "Desk (chair zone in front)", "study", 1400, 700, 750, clearance={"front": 900},

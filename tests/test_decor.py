@@ -8,6 +8,7 @@ from PIL import Image
 from tirol.design.apply import apply_variant, load_variant, variant_geometry
 from tirol.design.art import art_pieces
 from tirol.design.checks import check_variant
+from tirol.design.model import ItemSpec
 from tirol.lighting.model import fixtures_geometry, load_lighting
 from tirol.plan import ROOT
 
@@ -73,3 +74,27 @@ def test_item_linked_fittings_are_not_drawn_twice(av1, geo1):
     item = next(it for it in av1.items if it.lib.key == "plant")
     linked = lp.model_copy(update={"fixtures": [first.model_copy(update={"item": item.id})]})
     assert fixtures_geometry(linked, {it.id: it for it in av1.items}, geo1) == []
+
+
+def test_optie_3_garden_curtains_and_window_seat():
+    av = apply_variant(load_variant("optie_3"))
+    decor = {it.id: it for it in av.items if it.id.startswith("DE_")}
+    assert all(it.lib.soft for it in decor.values())
+    bad = [f for f in check_variant(av).findings if f.severity != "info" and any(i in decor for i in f.ids)]
+    assert bad == []
+    bench = next(it for it in av.items if it.id == "L_bench")
+    assert decor["DE_seat_pad"].z0 == bench.z0 + bench.h  # lies on the bench, inside its outline
+    assert bench.footprint.contains(decor["DE_seat_pad"].footprint)
+    table = next(it for it in av.items if it.id == "D_table")
+    for k in ("vase", "candles", "bowl"):
+        it = decor[f"DE_table_{k}"]
+        assert it.z0 == table.z0 + table.h and table.footprint.contains(it.footprint)
+    props = {e["id"]: e["prop"] for e in variant_geometry(av)["items"] if e["type"] == "styling"}
+    assert props["DE_seat_pad"]["kind"] == "mattress"
+
+
+def test_prop_belongs_to_styling_items_only():
+    with pytest.raises(ValueError, match="styling"):
+        ItemSpec(id="X", type="plant", x=0, y=0, prop={"kind": "vase"})
+    with pytest.raises(ValueError, match="styling"):
+        ItemSpec(id="X", type="styling", x=0, y=0)

@@ -55,12 +55,15 @@ def main() -> int:
     ap.add_argument("--samples", type=int, default=64)
     ap.add_argument("--resolution", default="1200x800")
     a = ap.parse_args()
-    names = list_trials() if a.all else a.names
+    names = [n for n in list_trials() if not load_trial(n).adopted] if a.all else a.names
     if not names:
         ap.error("name a trial or use --all: " + ", ".join(list_trials()))
     failed = []
     for name in names:
         t = load_trial(name)
+        if t.adopted:
+            print(f"## {name}: adopted in {t.variant}, not rendered as a trial")
+            continue
         geometry = export_trial(t)
         problems = check_trial(t)
         print(f"## {name} ({t.variant}): {t.title}")

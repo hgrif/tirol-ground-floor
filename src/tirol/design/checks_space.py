@@ -93,6 +93,8 @@ def check_items(ctx: Ctx) -> list[Finding]:
                 continue
             ids = [a.id, b.id]
             if a.lib.soft and b.lib.soft:
+                if "styling" in (a.lib.key, b.lib.key):  # cushions on a pad, books beside a lamp: on purpose
+                    continue
                 sev, why = "info", "two soft items overlap"
             elif a.lib.soft or b.lib.soft:
                 sev, why = "warning", "soft item overlaps a hard body (tucked under? check)"

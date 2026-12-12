@@ -457,6 +457,17 @@
      "default": null,
      "title": "Asset"
     },
+    "prop": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/PropFinish"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
     "note": {
      "default": "",
      "title": "Note",
@@ -749,6 +760,206 @@
     "kind"
    ],
    "title": "OpeningSpec",
+   "type": "object"
+  },
+  "PropFinish": {
+   "additionalProperties": false,
+   "description": "What a render-only styling piece looks like: `kind` = the builder in scripts/blender/decor_props.py, the rest\nare its finishes. Used by `styling` items (decor part) and by the props of a decor trial (tirol.trials).",
+   "properties": {
+    "kind": {
+     "pattern": "^[a-z_]+$",
+     "title": "Kind",
+     "type": "string"
+    },
+    "color": {
+     "anyOf": [
+      {
+       "pattern": "^#[0-9A-Fa-f]{6}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Color"
+    },
+    "color2": {
+     "anyOf": [
+      {
+       "pattern": "^#[0-9A-Fa-f]{6}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Color2"
+    },
+    "colors": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Colors"
+    },
+    "surface": {
+     "anyOf": [
+      {
+       "enum": [
+        "patchwork",
+        "marbled",
+        "terracotta"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Surface"
+    },
+    "pattern": {
+     "anyOf": [
+      {
+       "enum": [
+        "plain",
+        "stripe",
+        "check",
+        "band"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Pattern"
+    },
+    "lean": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Lean"
+    },
+    "drop": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Drop"
+    },
+    "stripe": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Stripe"
+    },
+    "stems": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Stems"
+    },
+    "h_vase": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "H Vase"
+    },
+    "phase": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Phase"
+    },
+    "fruit": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Fruit"
+    },
+    "n": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "N"
+    },
+    "watt": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Watt"
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "title": "PropFinish",
    "type": "object"
   },
   "RoomModify": {

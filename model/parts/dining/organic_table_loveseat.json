@@ -15,11 +15,14 @@
   {
    "id": "V_plant_bay",
    "type": "plant",
-   "x": -400.0,
-   "y": 13100.0,
-   "rotation": 0,
-   "w": 500,
-   "note": "Indoor potted plant near the faceted garden glazing."
+   "x": -3500,
+   "y": 13720,
+   "rotation": 30,
+   "w": 560,
+   "d": 560,
+   "h": 1300,
+   "asset": "potted_plant_01",
+   "note": "Indoor potted plant. 2026-12-12 (decor trial coral_dining adopted): moved from the garden doors (-400, 13100) to the corner at the slanted wall, clear of the curtains."
   },
   {
    "id": "H_dining",

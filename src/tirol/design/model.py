@@ -188,6 +188,27 @@ class BackCabinet(_Strict):
     offset: float = 0
 
 
+class PropFinish(_Strict):
+    """What a render-only styling piece looks like: `kind` = the builder in scripts/blender/decor_props.py, the rest
+    are its finishes. Used by `styling` items (decor part) and by the props of a decor trial (tirol.trials)."""
+
+    kind: str = Field(pattern=r"^[a-z_]+$")
+    color: str | None = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
+    color2: str | None = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
+    colors: list[str] | None = None
+    surface: Literal["patchwork", "marbled", "terracotta"] | None = None
+    pattern: Literal["plain", "stripe", "check", "band"] | None = None
+    lean: float | None = None  # cushion: degrees leaning back
+    drop: float | None = None  # throw: overhang (mm)
+    stripe: float | None = None  # curtain: stripe width (mm)
+    stems: int | None = None
+    h_vase: float | None = None
+    phase: float | None = None
+    fruit: bool | None = None
+    n: int | None = None
+    watt: float | None = None
+
+
 class ItemSpec(_Strict):
     id: str
     type: str  # key in tirol.design.library.LIBRARY
@@ -215,7 +236,14 @@ class ItemSpec(_Strict):
     # Blender styled mode: model this item with assets/furniture/<asset>.glb (assets/furniture/manifest.json) instead of
     # the style's binding for its type (e.g. a different plant species per plant item)
     asset: str | None = Field(default=None, pattern=r"^[a-z0-9_]+$")
+    prop: PropFinish | None = None  # `styling` items: what it is and its finishes (render only)
     note: str = ""
+
+    @model_validator(mode="after")
+    def _prop_only_on_styling(self) -> ItemSpec:
+        if (self.type == "styling") != (self.prop is not None):
+            raise ValueError(f"item {self.id}: `prop` goes with type 'styling', and only with it")
+        return self
 
 
 class FloorBuildup(_Strict):
