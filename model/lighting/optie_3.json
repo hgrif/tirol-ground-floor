@@ -12,7 +12,8 @@
   "Wall chasing: in 1985 walls keep 25 cm clear on either side of existing vertical conduits above old sockets/switches (HL p.6). Confirm routes with the installer. Party wall: no chasing without checking the neighbour side.",
   "Kitchen fittings (owner 2026-12-11): one coloured rail family (model/products/track_lights_colour_rails.json) in three mountings: pink surface rail on the strip's slab, orange suspended rail at the lightwell edge, black flush rail in the extension ceiling.",
   "Socket review 2026-12-12 (owner OK): boxes moved out of doorways, glazing and tall cabinets; added a meter-cupboard double (modem / router), an under-stair double (vacuum) and a dedicated Quooker circuit (a COMBI reservoir draws 2200 W, too much to share with the worktop sockets).",
-  "Still to place, not in the circuits list: a socket for the underfloor-heating manifold (location unknown) and the heat pump's own supply to the roof above the storage (1- or 3-phase: decide before ordering the fuse box). Circuits and RCDs (usually max. 4 circuits per 30 mA RCD): installer to confirm."
+  "Still to place, not in the circuits list: a socket for the underfloor-heating manifold (location unknown) and the heat pump's own supply to the roof above the storage (1- or 3-phase: decide before ordering the fuse box). Circuits and RCDs (usually max. 4 circuits per 30 mA RCD): installer to confirm.",
+  "Switch review 2026-12-12 (owner OK): moved off doorways, glazing and removed walls: SW_hall_glass, SW_dining_strip, SW_mud_back."
  ],
  "targets": {
   "R_kast": 150,
@@ -503,8 +504,8 @@
   },
   {
    "id": "SW_hall_glass",
-   "x": 3110,
-   "y": 3700,
+   "x": 3098,
+   "y": 3150,
    "controls": [
     "G_hall"
    ],
@@ -576,14 +577,14 @@
   },
   {
    "id": "SW_dining_strip",
-   "x": -1560,
-   "y": 8680,
+   "x": -200,
+   "y": 8687,
    "kind": "dimmer",
    "controls": [
     "G_din_general",
     "G_din_table"
    ],
-   "note": "In the side panel of the tall unit beside the mudroom door."
+   "note": "Garden end of the end wall W_left, where the kitchen opens into the dining bay; two-way with SW_dining_garden."
   },
   {
    "id": "SW_mud_front",
@@ -597,12 +598,12 @@
   },
   {
    "id": "SW_mud_back",
-   "x": -1500,
-   "y": 7910,
+   "x": -398,
+   "y": 5650,
    "controls": [
     "G_mud"
    ],
-   "note": "Mudroom side of the dining passage; two-way with SW_mud_front."
+   "note": "Mudroom side of the door to the living room (O_storage_living); two-way with SW_mud_front."
   }
  ],
  "sockets": [

@@ -18,6 +18,7 @@ Checks: 0 errors · 1 warnings · 5 info
 - Socket review 2026-12-12 (owner OK): boxes moved out of doorways, glazing and tall cabinets; added a meter-cupboard double (modem / router), an under-stair double (vacuum) and a dedicated Quooker circuit (a COMBI reservoir draws 2200 W, too much to share with the worktop sockets).
 - Still to place, not in the circuits list: a socket for the underfloor-heating manifold (location unknown) and the heat pump's own supply to the roof above the storage (1- or 3-phase: decide before ordering the fuse box). Circuits and RCDs (usually max. 4 circuits per 30 mA RCD): installer to confirm.
 - Kept warning (2026-12-12): R_living_ext has 4 socket boxes (aim >= 5); enough, because this 10 m2 strip is open to the living room behind the stair, which has its own.
+- Switch review 2026-12-12 (owner OK): moved off doorways, glazing and removed walls: SW_living_stair, SW_kitchen_garden.
 
 ## Light per room
 

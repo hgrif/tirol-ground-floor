@@ -17,6 +17,7 @@ Checks: 0 errors · 1 warnings · 3 info
 - Kept warning (2026-12-11): R_kast (sitting nook, zone 'living') asks for 5 socket boxes like a living room; a 3 m2 nook with two chairs and a floor lamp gets 3 (SK_nook_1, SK_nook_2 and SK_din_2 on the shed pillar, counted to the nook).
 - Socket review 2026-12-12 (owner OK): boxes moved out of doorways, glazing and tall cabinets; added a meter-cupboard double (modem / router), an under-stair double (vacuum) and a dedicated Quooker circuit (a COMBI reservoir draws 2200 W, too much to share with the worktop sockets).
 - Still to place, not in the circuits list: a socket for the underfloor-heating manifold (location unknown) and the heat pump's own supply to the roof above the storage (1- or 3-phase: decide before ordering the fuse box). Circuits and RCDs (usually max. 4 circuits per 30 mA RCD): installer to confirm.
+- Switch review 2026-12-12 (owner OK): moved off doorways, glazing and removed walls: SW_kitchen_garden.
 
 ## Light per room
 

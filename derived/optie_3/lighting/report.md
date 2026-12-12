@@ -2,7 +2,7 @@
 
 Lighting & electrical plan, option III: first draft (draft)
 
-Checks: 0 errors · 2 warnings · 2 info
+Checks: 0 errors · 0 warnings · 2 info
 
 ## Notes
 
@@ -15,6 +15,7 @@ Checks: 0 errors · 2 warnings · 2 info
 - Kitchen fittings (owner 2026-12-11): one coloured rail family (model/products/track_lights_colour_rails.json) in three mountings: pink surface rail on the strip's slab, orange suspended rail at the lightwell edge, black flush rail in the extension ceiling.
 - Socket review 2026-12-12 (owner OK): boxes moved out of doorways, glazing and tall cabinets; added a meter-cupboard double (modem / router), an under-stair double (vacuum) and a dedicated Quooker circuit (a COMBI reservoir draws 2200 W, too much to share with the worktop sockets).
 - Still to place, not in the circuits list: a socket for the underfloor-heating manifold (location unknown) and the heat pump's own supply to the roof above the storage (1- or 3-phase: decide before ordering the fuse box). Circuits and RCDs (usually max. 4 circuits per 30 mA RCD): installer to confirm.
+- Switch review 2026-12-12 (owner OK): moved off doorways, glazing and removed walls: SW_hall_glass, SW_dining_strip, SW_mud_back.
 
 ## Light per room
 
@@ -76,5 +77,3 @@ Checks: 0 errors · 2 warnings · 2 info
 
 1. **info** [lighting_ceiling] 5 fittings on the concrete slab (LF_liv_track, LF_strip_track, LF_hall, LF_wc, LF_mk): feed each from an existing ceiling point or a surface cable duct, no new chases in the slab.
 2. **info** [lighting_task_light] K_counter: 5090 lm of task light within 400 mm of the worktop (1080 needed for 3.6 m)
-3. **warning** [lighting_switches] SW_hall_glass: not on a wall (> 200 mm from any wall face)
-4. **warning** [lighting_switches] SW_dining_strip: not on a wall (> 200 mm from any wall face)
