@@ -29,7 +29,7 @@ Checks: 0 errors · 1 warnings · 4 info
 | R_stair Stair + under-stair cupboard | stair | 2.1 | 400 | 192 | 100 | 77 |
 | R_storage Storage (extension) | storage | 11.2 | 1500 | 134 | 75 | 53 |
 | R_kast Sitting nook (insulated old shed) | living | 3.0 | 400 | 134 | 150 | 54 |
-| R_living_o2 Living (front of the house) | living | 17.2 | 3900 | 227 | 150 | 91 |
+| R_living_o2 Living (front of the house) | living | 17.2 | 3650 | 212 | 150 | 85 |
 | R_kitchen_o2 Kitchen (rear half of the house) | kitchen | 16.9 | 6084 | 360 | 300 | 144 |
 | R_dining_o2 Dining + extension strip (behind the 1985 rear wall) | dining | 33.0 | 7510 | 228 | 200 | 91 |
 
@@ -38,7 +38,7 @@ Checks: 0 errors · 1 warnings · 4 info
 | group | name | fixtures | lm | dim | switched from |
 |---|---|--:|--:|---|---|
 | G_liv_main | Living: track over sofa + play zone | 1 | 2250 | yes | SW_living |
-| G_liv_mood | Living: wall light, picture light, sofa floor lamp | 4 | 1650 | yes | SW_living |
+| G_liv_mood | Living: wall light, sofa floor lamp | 3 | 1400 | yes | SW_living |
 | G_kit_general | Kitchen: pink surface rail over the aisle | 1 | 2700 | yes | SW_kitchen_stair, SW_kitchen_rear |
 | G_kit_island | Kitchen: orange suspended rail over the island | 1 | 1800 | yes | SW_kitchen_stair, SW_kitchen_rear |
 | G_kit_ext | Kitchen / extension: black flush rail at the island's garden end | 1 | 2250 | yes | SW_kitchen_rear, SW_dining_garden |
@@ -59,7 +59,7 @@ Checks: 0 errors · 1 warnings · 4 info
 
 | circuit | name | kind | points |
 |---|---|---|--:|
-| C1 | Lighting: living + sitting nook | lighting | 5 |
+| C1 | Lighting: living + sitting nook | lighting | 4 |
 | C2 | Lighting: hall, WC, stair, meter cupboard, front outdoor | lighting | 5 |
 | C3 | Lighting: kitchen, storage, side-entrance outdoor | lighting | 9 |
 | C4 | Lighting: dining + garden outdoor | lighting | 10 |

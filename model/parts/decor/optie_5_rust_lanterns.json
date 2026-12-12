@@ -1,0 +1,220 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Render dressing for optie_5 (2026-12-12, decor set \"rust and paper lanterns\"): rust front curtains, cushions and a paper-lantern column in the living room, floor plants at the glass wall, portrait on the party wall, blossom branches and fruit on the dining table. The rust frames of the glass wall are in layout/glass_wall_pier_removed (frame_color). Soft items only.",
+ "requires": [
+  "layout:glass_wall_pier_removed",
+  "dining:table_240_behind_rear_wall",
+  "living:u_couch_end_wall"
+ ],
+ "items": [
+  {
+   "id": "DE_plant_big",
+   "type": "plant",
+   "x": 420.0,
+   "y": 5560.0,
+   "w": 640.0,
+   "d": 640.0,
+   "h": 1370.0,
+   "asset": "potted_plant_01",
+   "label": "Potted plant",
+   "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_plant_small",
+   "type": "plant",
+   "x": 1060.0,
+   "y": 5760.0,
+   "w": 420.0,
+   "d": 420.0,
+   "h": 505.0,
+   "asset": "potted_plant_02",
+   "label": "Potted plant",
+   "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_plant_dining",
+   "type": "plant",
+   "x": 320.0,
+   "y": 7760.0,
+   "w": 520.0,
+   "d": 520.0,
+   "h": 625.0,
+   "asset": "potted_plant_02",
+   "label": "Potted plant",
+   "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_portrait",
+   "type": "wall_art",
+   "x": 5187.0,
+   "y": 7280.0,
+   "rotation": 270.0,
+   "w": 900.0,
+   "d": 30.0,
+   "h": 1200.0,
+   "z0": 950.0,
+   "art": "trial_prints/portrait",
+   "label": "Canvas",
+   "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_curtain_l",
+   "type": "curtain",
+   "x": 225.0,
+   "y": 70.0,
+   "rotation": 180.0,
+   "w": 420.0,
+   "d": 120.0,
+   "h": 2430.0,
+   "z0": 10.0,
+   "color": "#CE8664",
+   "label": "Linen curtain",
+   "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_curtain_r",
+   "type": "curtain",
+   "x": 2355.0,
+   "y": 70.0,
+   "rotation": 180.0,
+   "w": 420.0,
+   "d": 120.0,
+   "h": 2430.0,
+   "z0": 10.0,
+   "color": "#CE8664",
+   "label": "Linen curtain",
+   "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_lanterns",
+   "type": "styling",
+   "x": 2300.0,
+   "y": 680.0,
+   "rotation": 0.0,
+   "w": 420.0,
+   "d": 420.0,
+   "h": 1250.0,
+   "z0": 1000.0,
+   "label": "Paper lantern column",
+   "prop": {
+    "kind": "lanterns",
+    "drop": 200.0
+   },
+   "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_branches",
+   "type": "styling",
+   "x": 2465.0,
+   "y": 8810.0,
+   "rotation": 0.0,
+   "w": 460.0,
+   "d": 460.0,
+   "h": 850.0,
+   "z0": 750.0,
+   "label": "Vase with blossom branches",
+   "prop": {
+    "kind": "branches",
+    "color": "#A8492A",
+    "stems": 7,
+    "h_vase": 280.0
+   },
+   "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_bowl",
+   "type": "styling",
+   "x": 2465.0,
+   "y": 8250.0,
+   "rotation": 0.0,
+   "w": 280.0,
+   "d": 280.0,
+   "h": 130.0,
+   "z0": 750.0,
+   "label": "Fruit bowl",
+   "prop": {
+    "kind": "bowl",
+    "color": "#E9C9B4",
+    "fruit": true
+   },
+   "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_cush_1",
+   "type": "styling",
+   "x": 420.0,
+   "y": 1200.0,
+   "rotation": 90.0,
+   "w": 450.0,
+   "d": 160.0,
+   "h": 420.0,
+   "z0": 415.0,
+   "label": "Scatter cushion",
+   "prop": {
+    "kind": "cushion",
+    "color": "#B4532A",
+    "pattern": "plain",
+    "lean": 16.0
+   },
+   "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_cush_2",
+   "type": "styling",
+   "x": 435.0,
+   "y": 1635.0,
+   "rotation": 86.0,
+   "w": 420.0,
+   "d": 160.0,
+   "h": 380.0,
+   "z0": 415.0,
+   "label": "Scatter cushion",
+   "prop": {
+    "kind": "cushion",
+    "color": "#E3A3A0",
+    "pattern": "plain",
+    "lean": 16.0
+   },
+   "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_cush_3",
+   "type": "styling",
+   "x": 420.0,
+   "y": 2790.0,
+   "rotation": 90.0,
+   "w": 450.0,
+   "d": 160.0,
+   "h": 420.0,
+   "z0": 415.0,
+   "label": "Scatter cushion",
+   "prop": {
+    "kind": "cushion",
+    "color": "#F2E6CF",
+    "color2": "#B4532A",
+    "pattern": "check",
+    "lean": 16.0
+   },
+   "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_cush_4",
+   "type": "styling",
+   "x": 435.0,
+   "y": 3235.0,
+   "rotation": 94.0,
+   "w": 420.0,
+   "d": 160.0,
+   "h": 380.0,
+   "z0": 415.0,
+   "label": "Scatter cushion",
+   "prop": {
+    "kind": "cushion",
+    "color": "#F0E2CB",
+    "pattern": "plain",
+    "lean": 16.0
+   },
+   "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  }
+ ]
+}

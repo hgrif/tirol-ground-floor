@@ -6,6 +6,7 @@
   "data/inspiratie/tirol-woonkamer/40_504121752061752633.jpg",
   "data/inspiratie/tirol-woonkamer/35_504121752061897492.jpg"
  ],
+ "adopted": true,
  "render": [
   "living_to_kitchen"
  ],
@@ -48,5 +49,6 @@
    "h": 1350,
    "asset": "potted_plant_02"
   }
- ]
+ ],
+ "note": "Part of the set optie_5_rust_lanterns, adopted 2026-12-12."
 }

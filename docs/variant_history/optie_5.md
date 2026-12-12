@@ -86,3 +86,7 @@ Read from the sketch pad (`sketches` collection) and confirmed with the owner in
 ## 2026-12-10 — Fat Joe U-couch from the catalog
 
 Owner: "Option 2 and 5: use a couch from the catalog". The generic U-couch (sofa_l 2500 x 3100 + sofa_chaise_end) is replaced by the catalog Fat Joe U (`sofa_fat_joe_u`, 3200 x 1700, a backless chaise at each end; our own design from the Loods 5 Fat Joe parts). Rotation 90: backed run on W_left (x 10-1010), chaises to x 1710, y 643-3843 centred on the wall TV (y 2243); the rug is re-centred on the open side (x 900-2900, y 1243-3243). The Blender variant build now draws the U (and the chaise-right Fat Joe) instead of a plain L.
+
+## 2026-12-12 — decor set
+
+Owner: "you choose", after "the place of the rug doesn't make sense" (the runner under the portrait was dropped). New part `decor/optie_5_rust_lanterns`; the glass wall's openings get `frame_color` #B4532A. Cameras `living_lanterns` and `living_through_glass` added. Checks: 0 errors, 22 warnings (unchanged).

@@ -41,10 +41,26 @@ identical files. They are made *in the spirit of* the owner's living-room boards
 
 Owner 2026-12-12, picked from the [decor trials](decor_trials.md) (`coral_dining`, `window_seat`):
 
-- Garden side: eight coral linen stacks along the bay, the garden doors and the dining strip; blossom canvas
+- Garden side: six coral linen stacks beside the bay glazing and the dining strip, clear of the garden doors and the light
+  switches (owner 2026-12-12: two stacks at the bay doors removed, two moved off the switches); blossom canvas
   (1700 x 1250) on X_slant; vase, candles and fruit bowl on the table. The bay plant moved to the slanted-wall corner.
 - Window seat: pad, four cushions, mushroom lamp and books on the front bench `L_bench`, with sill-length oatmeal
   curtains. The owner's hanging plant `L_plant` stays (the trial picture showed a shelf plant instead).
+
+## optie_2, optie_4, optie_5 (decor sets, 2026-12-12)
+
+From the [decor trials](decor_trials.md); the owner left the choice to us.
+
+- **optie_2** `decor/optie_2_warm_stripes`: striped front curtains, canvas pair, five cushions, throw, kidney table;
+  sunburst print on X_slant, linen at the garden glazing, candles; flowers and fruit on the island. Replaces the
+  colour-block group `L_art_1..9` and its picture light `LF_liv_picture`.
+- **optie_4** (monolithic: `DE_*` items in the variant file): fig tree, plant in the bay corner (replaces `V_plant_bay`),
+  three framed prints on W_stair, olive cushions and curtains, round red rug, candles, fruit bowl. No library or bench.
+- **optie_5** `decor/optie_5_rust_lanterns`: rust front curtains, cushions, lantern column, three floor plants, portrait on
+  the party wall, branches and fruit on the table; rust steel frames via `frame_color` on the glass wall's openings.
+
+Design checks for `styling` items: an opening over the piece's whole height is not wall (a bowl on an island that passes
+through the 1985 wall), pieces lying on furniture do not count as overlap, round rugs have a round footprint.
 
 Styling pieces get a thin outline without a label on the 2D plan and are not exported to Pascal.
 

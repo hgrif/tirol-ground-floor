@@ -4099,330 +4099,6 @@
    "l_leg": 1000
   },
   {
-   "id": "L_art_1",
-   "type": "wall_art",
-   "name": "Large pale-pink square",
-   "category": "living",
-   "polygon": [
-    [
-     30.0,
-     2523.0
-    ],
-    [
-     0.0,
-     2523.0
-    ],
-    [
-     0.0,
-     2023.0
-    ],
-    [
-     30.0,
-     2023.0
-    ]
-   ],
-   "center": [
-    15.0,
-    2273.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 500.0,
-   "d": 30.0,
-   "z0": 1685.0,
-   "h": 510.0,
-   "features": {},
-   "feature_offsets": [],
-   "art": "colour_block/pink_large"
-  },
-  {
-   "id": "L_art_2",
-   "type": "wall_art",
-   "name": "Terracotta portrait panel",
-   "category": "living",
-   "polygon": [
-    [
-     30.0,
-     1973.0
-    ],
-    [
-     0.0,
-     1973.0
-    ],
-    [
-     0.0,
-     1673.0
-    ],
-    [
-     30.0,
-     1673.0
-    ]
-   ],
-   "center": [
-    15.0,
-    1823.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 300.0,
-   "d": 30.0,
-   "z0": 1635.0,
-   "h": 370.0,
-   "features": {},
-   "feature_offsets": [],
-   "art": "colour_block/terracotta"
-  },
-  {
-   "id": "L_art_3",
-   "type": "wall_art",
-   "name": "Pale-yellow portrait panel",
-   "category": "living",
-   "polygon": [
-    [
-     30.0,
-     2433.0
-    ],
-    [
-     0.0,
-     2433.0
-    ],
-    [
-     0.0,
-     2133.0
-    ],
-    [
-     30.0,
-     2133.0
-    ]
-   ],
-   "center": [
-    15.0,
-    2283.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 300.0,
-   "d": 30.0,
-   "z0": 1260.0,
-   "h": 380.0,
-   "features": {},
-   "feature_offsets": [],
-   "art": "colour_block/yellow"
-  },
-  {
-   "id": "L_art_4",
-   "type": "wall_art",
-   "name": "Ochre square",
-   "category": "living",
-   "polygon": [
-    [
-     30.0,
-     2818.0
-    ],
-    [
-     0.0,
-     2818.0
-    ],
-    [
-     0.0,
-     2488.0
-    ],
-    [
-     30.0,
-     2488.0
-    ]
-   ],
-   "center": [
-    15.0,
-    2653.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 330.0,
-   "d": 30.0,
-   "z0": 1050.0,
-   "h": 320.0,
-   "features": {},
-   "feature_offsets": [],
-   "art": "colour_block/ochre"
-  },
-  {
-   "id": "L_art_5",
-   "type": "wall_art",
-   "name": "Peach square",
-   "category": "living",
-   "polygon": [
-    [
-     30.0,
-     2088.0
-    ],
-    [
-     0.0,
-     2088.0
-    ],
-    [
-     0.0,
-     1838.0
-    ],
-    [
-     30.0,
-     1838.0
-    ]
-   ],
-   "center": [
-    15.0,
-    1963.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 250.0,
-   "d": 30.0,
-   "z0": 1345.0,
-   "h": 250.0,
-   "features": {},
-   "feature_offsets": [],
-   "art": "colour_block/peach"
-  },
-  {
-   "id": "L_art_6",
-   "type": "wall_art",
-   "name": "Dark olive disc",
-   "category": "living",
-   "polygon": [
-    [
-     30.0,
-     2763.0
-    ],
-    [
-     0.0,
-     2763.0
-    ],
-    [
-     0.0,
-     2503.0
-    ],
-    [
-     30.0,
-     2503.0
-    ]
-   ],
-   "center": [
-    15.0,
-    2633.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 260.0,
-   "d": 30.0,
-   "z0": 1410.0,
-   "h": 260.0,
-   "features": {},
-   "feature_offsets": [],
-   "art": "colour_block/olive_disc"
-  },
-  {
-   "id": "L_art_7",
-   "type": "wall_art",
-   "name": "Navy disc",
-   "category": "living",
-   "polygon": [
-    [
-     30.0,
-     2273.0
-    ],
-    [
-     0.0,
-     2273.0
-    ],
-    [
-     0.0,
-     2013.0
-    ],
-    [
-     30.0,
-     2013.0
-    ]
-   ],
-   "center": [
-    15.0,
-    2143.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 260.0,
-   "d": 30.0,
-   "z0": 950.0,
-   "h": 260.0,
-   "features": {},
-   "feature_offsets": [],
-   "art": "colour_block/navy_disc"
-  },
-  {
-   "id": "L_art_8",
-   "type": "wall_art",
-   "name": "Small blue portrait panel",
-   "category": "living",
-   "polygon": [
-    [
-     30.0,
-     2438.0
-    ],
-    [
-     0.0,
-     2438.0
-    ],
-    [
-     0.0,
-     2308.0
-    ],
-    [
-     30.0,
-     2308.0
-    ]
-   ],
-   "center": [
-    15.0,
-    2373.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 130.0,
-   "d": 30.0,
-   "z0": 1035.0,
-   "h": 190.0,
-   "features": {},
-   "feature_offsets": [],
-   "art": "colour_block/blue"
-  },
-  {
-   "id": "L_art_9",
-   "type": "wall_art",
-   "name": "Small brick-red square",
-   "category": "living",
-   "polygon": [
-    [
-     30.0,
-     1908.0
-    ],
-    [
-     0.0,
-     1908.0
-    ],
-    [
-     0.0,
-     1778.0
-    ],
-    [
-     30.0,
-     1778.0
-    ]
-   ],
-   "center": [
-    15.0,
-    1843.0
-   ],
-   "rotation_deg": 90.0,
-   "w": 130.0,
-   "d": 30.0,
-   "z0": 1155.0,
-   "h": 130.0,
-   "features": {},
-   "feature_offsets": [],
-   "art": "colour_block/red_small"
-  },
-  {
    "id": "L_pebble_low",
    "type": "wall_light",
    "name": "Pebble wall light (pier, low)",
@@ -4526,6 +4202,938 @@
    "h": 200.0,
    "features": {},
    "feature_offsets": []
+  },
+  {
+   "id": "DE_art_a",
+   "type": "wall_art",
+   "name": "Canvas",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     2150.0
+    ],
+    [
+     0.0,
+     2150.0
+    ],
+    [
+     0.0,
+     1250.0
+    ],
+    [
+     30.0,
+     1250.0
+    ]
+   ],
+   "center": [
+    15.0,
+    1700.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 900.0,
+   "d": 30.0,
+   "z0": 920.0,
+   "h": 1100.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/duo_a"
+  },
+  {
+   "id": "DE_art_b",
+   "type": "wall_art",
+   "name": "Canvas",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     3230.0
+    ],
+    [
+     0.0,
+     3230.0
+    ],
+    [
+     0.0,
+     2330.0
+    ],
+    [
+     30.0,
+     2330.0
+    ]
+   ],
+   "center": [
+    15.0,
+    2780.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 900.0,
+   "d": 30.0,
+   "z0": 920.0,
+   "h": 1100.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/duo_b"
+  },
+  {
+   "id": "DE_art_sunburst",
+   "type": "wall_art",
+   "name": "Canvas",
+   "category": "living",
+   "polygon": [
+    [
+     -3523.4,
+     11879.9
+    ],
+    [
+     -3553.0,
+     11875.0
+    ],
+    [
+     -3373.0,
+     10789.9
+    ],
+    [
+     -3343.4,
+     10794.8
+    ]
+   ],
+   "center": [
+    -3448.2,
+    11334.9
+   ],
+   "rotation_deg": 99.42,
+   "w": 1100.0,
+   "d": 30.0,
+   "z0": 700.0,
+   "h": 1500.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/sunburst"
+  },
+  {
+   "id": "DE_plant",
+   "type": "plant",
+   "name": "Potted plant",
+   "category": "living",
+   "polygon": [
+    [
+     -3117.5,
+     13617.5
+    ],
+    [
+     -3397.5,
+     14102.5
+    ],
+    [
+     -3882.5,
+     13822.5
+    ],
+    [
+     -3602.5,
+     13337.5
+    ]
+   ],
+   "center": [
+    -3500.0,
+    13720.0
+   ],
+   "rotation_deg": 30.0,
+   "w": 560.0,
+   "d": 560.0,
+   "z0": 0,
+   "h": 1300.0,
+   "features": {},
+   "feature_offsets": [],
+   "asset": "potted_plant_01"
+  },
+  {
+   "id": "DE_curtain_l",
+   "type": "styling",
+   "name": "Striped curtain",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     130.0
+    ],
+    [
+     30.0,
+     10.0
+    ],
+    [
+     550.0,
+     10.0
+    ],
+    [
+     550.0,
+     130.0
+    ]
+   ],
+   "center": [
+    290.0,
+    70.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 520.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2430.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "curtain",
+    "color": "#F0E4D0",
+    "color2": "#B5402F",
+    "stripe": 45.0
+   }
+  },
+  {
+   "id": "DE_curtain_r",
+   "type": "styling",
+   "name": "Striped curtain",
+   "category": "living",
+   "polygon": [
+    [
+     2045.0,
+     130.0
+    ],
+    [
+     2045.0,
+     10.0
+    ],
+    [
+     2565.0,
+     10.0
+    ],
+    [
+     2565.0,
+     130.0
+    ]
+   ],
+   "center": [
+    2305.0,
+    70.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 520.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2430.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "curtain",
+    "color": "#F0E4D0",
+    "color2": "#B5402F",
+    "stripe": 45.0
+   }
+  },
+  {
+   "id": "DE_cush_1",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     555.0,
+     1495.0
+    ],
+    [
+     385.0,
+     1495.0
+    ],
+    [
+     385.0,
+     1025.0
+    ],
+    [
+     555.0,
+     1025.0
+    ]
+   ],
+   "center": [
+    470.0,
+    1260.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 470.0,
+   "d": 170.0,
+   "z0": 415.0,
+   "h": 440.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#E8713C",
+    "color2": "#F6EBD8",
+    "pattern": "check",
+    "lean": 14.0
+   }
+  },
+  {
+   "id": "DE_cush_2",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     565.0,
+     1975.0
+    ],
+    [
+     395.0,
+     1975.0
+    ],
+    [
+     395.0,
+     1505.0
+    ],
+    [
+     565.0,
+     1505.0
+    ]
+   ],
+   "center": [
+    480.0,
+    1740.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 470.0,
+   "d": 170.0,
+   "z0": 415.0,
+   "h": 440.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#D07C8C",
+    "pattern": "plain",
+    "lean": 14.0
+   }
+  },
+  {
+   "id": "DE_cush_3",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     555.0,
+     2525.0
+    ],
+    [
+     385.0,
+     2525.0
+    ],
+    [
+     385.0,
+     2055.0
+    ],
+    [
+     555.0,
+     2055.0
+    ]
+   ],
+   "center": [
+    470.0,
+    2290.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 470.0,
+   "d": 170.0,
+   "z0": 415.0,
+   "h": 440.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#F2E6CF",
+    "color2": "#9C2F35",
+    "pattern": "stripe",
+    "lean": 14.0
+   }
+  },
+  {
+   "id": "DE_cush_4",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     565.0,
+     2995.0
+    ],
+    [
+     395.0,
+     2995.0
+    ],
+    [
+     395.0,
+     2525.0
+    ],
+    [
+     565.0,
+     2525.0
+    ]
+   ],
+   "center": [
+    480.0,
+    2760.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 470.0,
+   "d": 170.0,
+   "z0": 415.0,
+   "h": 440.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#6E7238",
+    "color2": "#E9DCC0",
+    "pattern": "band",
+    "lean": 14.0
+   }
+  },
+  {
+   "id": "DE_cush_5",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     555.0,
+     3465.0
+    ],
+    [
+     385.0,
+     3465.0
+    ],
+    [
+     385.0,
+     2995.0
+    ],
+    [
+     555.0,
+     2995.0
+    ]
+   ],
+   "center": [
+    470.0,
+    3230.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 470.0,
+   "d": 170.0,
+   "z0": 415.0,
+   "h": 440.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#E7B9A4",
+    "pattern": "plain",
+    "lean": 14.0
+   }
+  },
+  {
+   "id": "DE_throw",
+   "type": "styling",
+   "name": "Throw",
+   "category": "living",
+   "polygon": [
+    [
+     1710.0,
+     3640.0
+    ],
+    [
+     1030.0,
+     3640.0
+    ],
+    [
+     1030.0,
+     3020.0
+    ],
+    [
+     1710.0,
+     3020.0
+    ]
+   ],
+   "center": [
+    1370.0,
+    3330.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 620.0,
+   "d": 680.0,
+   "z0": 425.0,
+   "h": 20.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "throw",
+    "color": "#F2E8D8",
+    "color2": "#2E2624",
+    "drop": 280.0
+   }
+  },
+  {
+   "id": "DE_table",
+   "type": "styling",
+   "name": "Kidney coffee table",
+   "category": "living",
+   "polygon": [
+    [
+     1750.0,
+     1793.0
+    ],
+    [
+     2270.0,
+     1793.0
+    ],
+    [
+     2270.0,
+     2693.0
+    ],
+    [
+     1750.0,
+     2693.0
+    ]
+   ],
+   "center": [
+    2010.0,
+    2243.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 900.0,
+   "d": 520.0,
+   "z0": 5.0,
+   "h": 380.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "kidney_table",
+    "color": "#EFE4D2"
+   }
+  },
+  {
+   "id": "DE_vase",
+   "type": "styling",
+   "name": "Vase with flowers",
+   "category": "living",
+   "polygon": [
+    [
+     2205.0,
+     2275.0
+    ],
+    [
+     2205.0,
+     2605.0
+    ],
+    [
+     1875.0,
+     2605.0
+    ],
+    [
+     1875.0,
+     2275.0
+    ]
+   ],
+   "center": [
+    2040.0,
+    2440.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 330.0,
+   "d": 330.0,
+   "z0": 385.0,
+   "h": 520.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "vase",
+    "color": "#D98A2B",
+    "h_vase": 220.0
+   }
+  },
+  {
+   "id": "DE_books",
+   "type": "styling",
+   "name": "Books",
+   "category": "living",
+   "polygon": [
+    [
+     1985.0,
+     1859.7
+    ],
+    [
+     2181.9,
+     1894.4
+    ],
+    [
+     2135.0,
+     2160.3
+    ],
+    [
+     1938.1,
+     2125.6
+    ]
+   ],
+   "center": [
+    2060.0,
+    2010.0
+   ],
+   "rotation_deg": 280.0,
+   "w": 270.0,
+   "d": 200.0,
+   "z0": 385.0,
+   "h": 95.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "books_flat"
+   }
+  },
+  {
+   "id": "DE_linen_1",
+   "type": "curtain",
+   "name": "Linen curtain",
+   "category": "living",
+   "polygon": [
+    [
+     -2561.4,
+     14315.3
+    ],
+    [
+     -2575.6,
+     14434.4
+    ],
+    [
+     -2992.6,
+     14384.7
+    ],
+    [
+     -2978.4,
+     14265.6
+    ]
+   ],
+   "center": [
+    -2777.0,
+    14350.0
+   ],
+   "rotation_deg": 6.8,
+   "w": 420.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#EADFCB"
+  },
+  {
+   "id": "DE_linen_2",
+   "type": "curtain",
+   "name": "Linen curtain",
+   "category": "living",
+   "polygon": [
+    [
+     -1725.8,
+     14214.4
+    ],
+    [
+     -1712.2,
+     14333.6
+    ],
+    [
+     -2010.2,
+     14367.6
+    ],
+    [
+     -2023.8,
+     14248.4
+    ]
+   ],
+   "center": [
+    -1868.0,
+    14291.0
+   ],
+   "rotation_deg": 353.5,
+   "w": 300.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#EADFCB"
+  },
+  {
+   "id": "DE_linen_3",
+   "type": "curtain",
+   "name": "Linen curtain",
+   "category": "living",
+   "polygon": [
+    [
+     10.9,
+     12940.5
+    ],
+    [
+     125.1,
+     12977.6
+    ],
+    [
+     23.1,
+     13291.5
+    ],
+    [
+     -91.1,
+     13254.4
+    ]
+   ],
+   "center": [
+    17.0,
+    13116.0
+   ],
+   "rotation_deg": 288.0,
+   "w": 330.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#EADFCB"
+  },
+  {
+   "id": "DE_linen_4",
+   "type": "curtain",
+   "name": "Linen curtain",
+   "category": "living",
+   "polygon": [
+    [
+     473.9,
+     11512.5
+    ],
+    [
+     588.1,
+     11549.6
+    ],
+    [
+     486.1,
+     11863.5
+    ],
+    [
+     371.9,
+     11826.4
+    ]
+   ],
+   "center": [
+    480.0,
+    11688.0
+   ],
+   "rotation_deg": 288.0,
+   "w": 330.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#EADFCB"
+  },
+  {
+   "id": "DE_linen_5",
+   "type": "curtain",
+   "name": "Linen curtain",
+   "category": "living",
+   "polygon": [
+    [
+     1370.0,
+     10717.0
+    ],
+    [
+     1370.0,
+     10837.0
+    ],
+    [
+     1020.0,
+     10837.0
+    ],
+    [
+     1020.0,
+     10717.0
+    ]
+   ],
+   "center": [
+    1195.0,
+    10777.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 350.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#EADFCB"
+  },
+  {
+   "id": "DE_linen_6",
+   "type": "curtain",
+   "name": "Linen curtain",
+   "category": "living",
+   "polygon": [
+    [
+     4190.0,
+     10717.0
+    ],
+    [
+     4190.0,
+     10837.0
+    ],
+    [
+     3790.0,
+     10837.0
+    ],
+    [
+     3790.0,
+     10717.0
+    ]
+   ],
+   "center": [
+    3990.0,
+    10777.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 400.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#EADFCB"
+  },
+  {
+   "id": "DE_island_flowers",
+   "type": "styling",
+   "name": "Vase with flowers",
+   "category": "living",
+   "polygon": [
+    [
+     2760.0,
+     9010.0
+    ],
+    [
+     2760.0,
+     9490.0
+    ],
+    [
+     2280.0,
+     9490.0
+    ],
+    [
+     2280.0,
+     9010.0
+    ]
+   ],
+   "center": [
+    2520.0,
+    9250.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 480.0,
+   "d": 480.0,
+   "z0": 900.0,
+   "h": 640.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "vase",
+    "color": "#B5402F",
+    "stems": 24,
+    "h_vase": 260.0
+   }
+  },
+  {
+   "id": "DE_island_fruit",
+   "type": "styling",
+   "name": "Fruit bowl",
+   "category": "living",
+   "polygon": [
+    [
+     2550.0,
+     8130.0
+    ],
+    [
+     2550.0,
+     8430.0
+    ],
+    [
+     2250.0,
+     8430.0
+    ],
+    [
+     2250.0,
+     8130.0
+    ]
+   ],
+   "center": [
+    2400.0,
+    8280.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 300.0,
+   "d": 300.0,
+   "z0": 900.0,
+   "h": 130.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "bowl",
+    "color": "#F0E4D0",
+    "fruit": true
+   }
+  },
+  {
+   "id": "DE_candles",
+   "type": "styling",
+   "name": "Candles",
+   "category": "living",
+   "polygon": [
+    [
+     -1831.8,
+     11734.8
+    ],
+    [
+     -1910.7,
+     11721.7
+    ],
+    [
+     -1868.2,
+     11465.2
+    ],
+    [
+     -1789.3,
+     11478.3
+    ]
+   ],
+   "center": [
+    -1850.0,
+    11600.0
+   ],
+   "rotation_deg": 99.4,
+   "w": 260.0,
+   "d": 80.0,
+   "z0": 750.0,
+   "h": 290.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "candles",
+    "colors": [
+     "#9C2F35",
+     "#E7B9A4",
+     "#D98A2B"
+    ]
+   }
   }
  ],
  "variant": {
@@ -4663,6 +5271,32 @@
     ],
     "lens": 18.0,
     "orientation": "portrait"
+   },
+   "dining_print": {
+    "location": [
+     300.0,
+     9900.0,
+     1500.0
+    ],
+    "target": [
+     -2900.0,
+     12250.0,
+     1150.0
+    ],
+    "lens": 20.0
+   },
+   "island_garden": {
+    "location": [
+     1000.0,
+     6600.0,
+     1500.0
+    ],
+    "target": [
+     2350.0,
+     9900.0,
+     1120.0
+    ],
+    "lens": 20.0
    }
   }
  },
@@ -4704,20 +5338,6 @@
      4300.0
     ]
    ]
-  },
-  {
-   "id": "LF_liv_picture",
-   "type": "picture_light",
-   "mount": "wall",
-   "points": [
-    [
-     20.0,
-     2250.0
-    ]
-   ],
-   "ceiling": 2450.0,
-   "z": 2150.0,
-   "rotation_deg": 90.0
   },
   {
    "id": "LF_liv_wall_1",

@@ -14,7 +14,8 @@
   "layout": "kitchen_in_house",
   "kitchen": "island_perpendicular",
   "dining": "organic_table_centre",
-  "living": "sofa_play_zone"
+  "living": "sofa_play_zone",
+  "decor": "optie_2_warm_stripes"
  },
  "structural_notes": [
   "1985 rear wall W_rear_orig kept as it is (openings, pier x 2600-3230 and lintels unchanged): no structural work there.",
@@ -37,6 +38,8 @@
   "front_to_garden": {"location": [1500, 1300, 1550], "target": [1600, 11800, 1150], "lens": 18},
   "entrance_to_stairs": {"location": [4600, 300, 1600], "target": [4750, 4000, 1350], "lens": 18},
   "dining_wide": {"location": [-500, 13400, 1550], "target": [-3202, 9193, 1050], "lens": 20.0},
-  "hall_to_toilet": {"location": [4950, 520, 1450], "target": [2793, 470, 1120], "lens": 18, "orientation": "portrait"}
+  "hall_to_toilet": {"location": [4950, 520, 1450], "target": [2793, 470, 1120], "lens": 18, "orientation": "portrait"},
+  "dining_print": {"location": [300.0, 9900.0, 1500.0], "target": [-2900.0, 12250.0, 1150.0], "lens": 20.0},
+  "island_garden": {"location": [1000.0, 6600.0, 1500.0], "target": [2350.0, 9900.0, 1120.0], "lens": 20.0}
  }
 }

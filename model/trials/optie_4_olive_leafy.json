@@ -1,0 +1,329 @@
+{
+ "name": "optie_4_olive_leafy",
+ "title": "Option 4: olive and leafy",
+ "variant": "optie_4",
+ "inspiration": [
+  "data/inspiratie/tirol-woonkamer/09_504121752062373355.jpg",
+  "data/inspiratie/tirol-woonkamer/23_504121752061990999.jpg",
+  "data/inspiratie/tirol-woonkamer/27_504121752061968349.jpg",
+  "data/inspiratie/tirol-keuken/34_504121752062030336.jpg",
+  "data/inspiratie/tirol-keuken/28_504121752062056092.jpg"
+ ],
+ "adopted": true,
+ "note": "Olive library, plants and olive linen. More than decor: the library is 3.2 m of 350 mm deep built-in furniture on the party wall. Adopted 2026-12-12 WITHOUT the library, its trailing plants, the bench and its books: built-in furniture that covers two planned sockets; still open as the trial olive_library.",
+ "render": [
+  "living_front",
+  "sofa_garden",
+  "round_table"
+ ],
+ "cameras": {
+  "sofa_garden": {
+   "location": [
+    1050,
+    5700,
+    1550
+   ],
+   "target": [
+    2250,
+    9800,
+    900
+   ],
+   "lens": 19
+  },
+  "round_table": {
+   "location": [
+    -700,
+    9700,
+    1550
+   ],
+   "target": [
+    -2080,
+    13100,
+    950
+   ],
+   "lens": 20
+  }
+ },
+ "hide_lights": [
+  "LF_back_wall"
+ ],
+ "props": [
+  {
+   "id": "T_library",
+   "kind": "library",
+   "x": 5026,
+   "y": 6770,
+   "rotation": 270,
+   "w": 3200,
+   "d": 350,
+   "h": 2200,
+   "z0": 0,
+   "color": "#85793A",
+   "color2": "#6F6530"
+  },
+  {
+   "id": "T_trail_1",
+   "kind": "trailing_plant",
+   "x": 4975,
+   "y": 5750,
+   "rotation": 270,
+   "w": 360,
+   "d": 360,
+   "h": 620,
+   "z0": 1790
+  },
+  {
+   "id": "T_trail_2",
+   "kind": "trailing_plant",
+   "x": 4975,
+   "y": 7900,
+   "rotation": 270,
+   "w": 360,
+   "d": 360,
+   "h": 560,
+   "z0": 1850,
+   "color": "#E9DCC3"
+  },
+  {
+   "id": "T_bench",
+   "kind": "slat_bench",
+   "x": 3405,
+   "y": 6375,
+   "rotation": 0,
+   "w": 1050,
+   "d": 380,
+   "h": 430,
+   "z0": 0,
+   "color": "#C2527F"
+  },
+  {
+   "id": "T_books",
+   "kind": "books_flat",
+   "x": 3650,
+   "y": 6375,
+   "rotation": 10,
+   "w": 260,
+   "d": 190,
+   "h": 90,
+   "z0": 430
+  },
+  {
+   "id": "T_cushion_1",
+   "kind": "cushion",
+   "x": 3558,
+   "y": 8215,
+   "rotation": 270,
+   "w": 460,
+   "d": 170,
+   "h": 440,
+   "z0": 435,
+   "color": "#6E7238"
+  },
+  {
+   "id": "T_cushion_2",
+   "kind": "cushion",
+   "x": 3558,
+   "y": 7795,
+   "rotation": 270,
+   "w": 400,
+   "d": 160,
+   "h": 400,
+   "z0": 435,
+   "color": "#8A8A4A"
+  },
+  {
+   "id": "T_cushion_3",
+   "kind": "cushion",
+   "x": 2085,
+   "y": 9358,
+   "rotation": 0,
+   "w": 400,
+   "d": 160,
+   "h": 400,
+   "z0": 435,
+   "color": "#6E7238",
+   "color2": "#E9DCC3",
+   "pattern": "check"
+  },
+  {
+   "id": "T_fig",
+   "kind": "fig_tree",
+   "x": 175,
+   "y": 11080,
+   "rotation": 0,
+   "w": 860,
+   "d": 860,
+   "h": 2050,
+   "z0": 0,
+   "color": "#7A4E35"
+  },
+  {
+   "id": "T_frame_vase",
+   "kind": "framed",
+   "x": 4185,
+   "y": 3653,
+   "rotation": 270,
+   "w": 550,
+   "d": 30,
+   "h": 646,
+   "z0": 1227,
+   "art": "trial_prints/vintage_vase",
+   "color": "#6B4A30"
+  },
+  {
+   "id": "T_frame_leaf",
+   "kind": "framed",
+   "x": 4185,
+   "y": 3172,
+   "rotation": 270,
+   "w": 280,
+   "d": 30,
+   "h": 338,
+   "z0": 1227,
+   "art": "trial_prints/vintage_leaf",
+   "color": "#A8823F"
+  },
+  {
+   "id": "T_frame_hills",
+   "kind": "framed",
+   "x": 4185,
+   "y": 3172,
+   "rotation": 270,
+   "w": 280,
+   "d": 30,
+   "h": 243,
+   "z0": 1630,
+   "art": "trial_prints/vintage_hills",
+   "color": "#6B4A30"
+  },
+  {
+   "id": "T_curtain_1",
+   "kind": "curtain",
+   "x": -2777,
+   "y": 14350,
+   "rotation": 6.8,
+   "w": 420,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#7C7E45"
+  },
+  {
+   "id": "T_curtain_2",
+   "kind": "curtain",
+   "x": -1808,
+   "y": 14284,
+   "rotation": 353.5,
+   "w": 300,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#7C7E45"
+  },
+  {
+   "id": "T_curtain_3",
+   "kind": "curtain",
+   "x": 39,
+   "y": 13050,
+   "rotation": 288,
+   "w": 300,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#7C7E45"
+  },
+  {
+   "id": "T_curtain_4",
+   "kind": "curtain",
+   "x": 480,
+   "y": 11688,
+   "rotation": 288,
+   "w": 330,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#7C7E45"
+  },
+  {
+   "id": "T_curtain_5",
+   "kind": "curtain",
+   "x": 840,
+   "y": 10777,
+   "rotation": 0,
+   "w": 340,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#7C7E45"
+  },
+  {
+   "id": "T_curtain_6",
+   "kind": "curtain",
+   "x": 3930,
+   "y": 10777,
+   "rotation": 0,
+   "w": 320,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#7C7E45"
+  },
+  {
+   "id": "T_candles",
+   "kind": "candles",
+   "x": -2430,
+   "y": 12880,
+   "rotation": 10,
+   "w": 260,
+   "d": 80,
+   "h": 290,
+   "z0": 750,
+   "colors": [
+    "#8C2F39",
+    "#E0A33B",
+    "#6E7238"
+   ]
+  },
+  {
+   "id": "T_bowl",
+   "kind": "bowl",
+   "x": -2060,
+   "y": 12930,
+   "rotation": 0,
+   "w": 280,
+   "d": 280,
+   "h": 130,
+   "z0": 750,
+   "color": "#E9DCC3",
+   "fruit": true
+  },
+  {
+   "id": "T_rug",
+   "kind": "rug_round",
+   "x": -2260,
+   "y": 12900,
+   "rotation": 0,
+   "w": 2620,
+   "d": 2620,
+   "h": 14,
+   "z0": 0,
+   "color": "#B5402F"
+  }
+ ],
+ "hide_items": [
+  "V_plant_bay"
+ ],
+ "items": [
+  {
+   "id": "T_plant",
+   "type": "plant",
+   "x": -3570,
+   "y": 13990,
+   "rotation": 9.4,
+   "w": 520,
+   "d": 520,
+   "h": 1300,
+   "asset": "potted_plant_01"
+  }
+ ]
+}

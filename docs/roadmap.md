@@ -17,7 +17,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 5b | Lighting & electrical plan (fittings, switching, sockets, circuits) | 🟡 tooling + optie_3 first draft 2026-12-08 (not agreed with the owner) | `model/lighting/optie_3.json`, `src/tirol/lighting/`, `uv run tirol lighting optie_3`, `docs/tools/lighting.md`; next: owner review, other variants, evening render |
 | 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | 🟡 CAD pipeline ready (`tirol cad` / `tirol render-all`) | `docs/tools/cad.md`, `src/tirol/cad/`, `scripts/cad/build_freecad.py` |
 
-2026-12-12: eight decor trials from the inspiration boards rendered (`docs/tools/decor_trials.md`, `derived/_trials/overview.jpg`); `coral_dining` and `window_seat` adopted in optie_3 (`decor/optie_3_garden_seat`); the other six are open.
+2026-12-12: eight decor trials from the inspiration boards rendered (`docs/tools/decor_trials.md`, `derived/_trials/overview.jpg`); `coral_dining` and `window_seat` adopted in optie_3 (`decor/optie_3_garden_seat`); decor sets adopted in optie_2, optie_4 (without library and bench) and optie_5 (`docs/tools/decor.md`, `derived/_compare/decor_sets.jpg`); still open: `olive_library`, `play_corner`, `bold_wc`, `tiled_hall`.
 
 2026-12-08: Sweet Home 3D export removed (owner); Pascal Editor (3c) is the hand-editing route.
 
@@ -232,7 +232,7 @@ milling for underfloor heating; permit check for any footprint change.
     (`model/parts/decor/optie_1_dressed.json`: 3 generated cut-out prints `assets/art/tirol_cutouts`, 6 linen curtains
     (new library type `curtain`), 4 CC0 plants via the new per-item `asset`), and the lighting plan's fittings drawn
     in Blender (`scripts/blender/light_fittings.py`). optie_1 only so far; living_front + dining_wide rendered.
-    Next: decor parts for optie_2–5 (owner's call), evening render with the fittings as real lights. [tools/decor.md](tools/decor.md)
+    Next: evening render with the fittings as real lights. [tools/decor.md](tools/decor.md)
 
 ## 6. Hand-off — not started
 - Per chosen variant: dimensioned plan (PNG/PDF), DXF, optionally IFC (Bonsai/ifcopenshell), wall demolition/new-build plan,

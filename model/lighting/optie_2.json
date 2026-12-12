@@ -94,7 +94,7 @@
   },
   {
    "id": "G_liv_mood",
-   "name": "Living: wall light, picture light, sofa floor lamp",
+   "name": "Living: wall light, sofa floor lamp",
    "dimmable": true
   },
   {
@@ -184,16 +184,6 @@
    ],
    "count": 5,
    "note": "3.6 m surface track (ordinary, not the kitchen rail family) over the rug/play zone in front of the U-couch, fed from one ceiling point; spots on the play zone, the couch and the art wall."
-  },
-  {
-   "id": "LF_liv_picture",
-   "type": "picture_light",
-   "group": "G_liv_mood",
-   "circuit": "C1",
-   "x": 20,
-   "y": 2250,
-   "z": 2150,
-   "note": "Wall-washer over the colour-block art above the couch (L_art_*)."
   },
   {
    "id": "LF_liv_wall_1",

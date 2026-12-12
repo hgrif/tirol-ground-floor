@@ -36,6 +36,7 @@
     0,
     3200
    ],
+   "frame_color": "#B4532A",
    "height": 2450,
    "sill": 0,
    "note": "Fixed floor-to-ceiling glass, end wall to the glass door."
@@ -48,6 +49,7 @@
     4100,
     5200
    ],
+   "frame_color": "#B4532A",
    "height": 2450,
    "sill": 0,
    "note": "Fixed floor-to-ceiling glass, glass door to the party wall."
@@ -72,6 +74,7 @@
     3200,
     4100
    ],
+   "frame_color": "#B4532A",
    "height": 2300,
    "sill": 0,
    "leaf": "glass",

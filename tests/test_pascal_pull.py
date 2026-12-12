@@ -240,7 +240,7 @@ def test_apply_round_trip(sandbox, capsys):
     edited = copy.deepcopy(pushed)
     edited["nodes"]["item_i-wc-fontein"]["position"][2] -= 0.04  # base item: goes to the mix's tweaks
     edited["nodes"]["item_l-rug"]["position"][0] += 0.1  # living part
-    del edited["nodes"]["item_l-art-2"]
+    del edited["nodes"]["item_de-art-b"]  # decor part
     half = edited["nodes"]["cabinet_k-run-sink"]["width"] * 500  # swap dishwasher and sink (kitchen part)
     edited["nodes"]["cabinet-module_k-run-sink-m2"]["position"][0] = (220 + 400 - half) / 1000
     edited["nodes"]["cabinet-module_k-run-sink-m1"]["position"][0] = (1020 + 300 - half) / 1000

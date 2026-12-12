@@ -28,7 +28,7 @@ def test_trial_sources_cameras_and_kinds(name):
 
 
 def test_trial_leaves_its_variant_unchanged():
-    t = load_trial("striped_living")
+    t = load_trial("play_corner")
     before = variant_geometry(apply_variant(load_variant(t.variant)))
     assert "props" in trial_geometry(t)
     assert variant_geometry(apply_variant(load_variant(t.variant))) == before
@@ -57,3 +57,10 @@ def test_art_over_a_door_and_overlapping_rugs_are_reported():
     found = "\n".join(check_trial(t.model_copy(update={"props": bad})))
     assert "X_print has solid wall behind only" in found
     assert "rugs X_rug_1 and X_rug_2 overlap" in found
+
+
+def test_round_rug_has_a_round_footprint():
+    """Its bounding square's corners must not count as rug (they reached into the slanted wall of optie_4's bay)."""
+    rug = Prop(id="X_rug", kind="rug_round", x=1000, y=2000, w=2000, d=2000, h=14)
+    assert rug.footprint.area == pytest.approx(3.1416e6, rel=0.01)
+    assert rug.footprint.bounds == pytest.approx((0, 1000, 2000, 3000))

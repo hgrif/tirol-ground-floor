@@ -1,0 +1,414 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Render dressing for optie_2 (2026-12-12, decor set \"warm and striped\"): striped front curtains, two canvases, cushions, throw and a small table in the living room; sunburst print, linen curtains and candles in the dining room; flowers and fruit on the island. Soft items only.",
+ "requires": [
+  "dining:organic_table_centre",
+  "living:sofa_play_zone",
+  "kitchen:island_perpendicular"
+ ],
+ "items": [
+  {
+   "id": "DE_art_a",
+   "type": "wall_art",
+   "x": 15.0,
+   "y": 1700.0,
+   "rotation": 90.0,
+   "w": 900.0,
+   "d": 30.0,
+   "h": 1100.0,
+   "z0": 920.0,
+   "art": "trial_prints/duo_a",
+   "label": "Canvas",
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_art_b",
+   "type": "wall_art",
+   "x": 15.0,
+   "y": 2780.0,
+   "rotation": 90.0,
+   "w": 900.0,
+   "d": 30.0,
+   "h": 1100.0,
+   "z0": 920.0,
+   "art": "trial_prints/duo_b",
+   "label": "Canvas",
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_art_sunburst",
+   "type": "wall_art",
+   "x": -3448.2,
+   "y": 11334.9,
+   "rotation": 99.42,
+   "w": 1100.0,
+   "d": 30.0,
+   "h": 1500.0,
+   "z0": 700.0,
+   "art": "trial_prints/sunburst",
+   "label": "Canvas",
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_plant",
+   "type": "plant",
+   "x": -3500.0,
+   "y": 13720.0,
+   "rotation": 30.0,
+   "w": 560.0,
+   "d": 560.0,
+   "h": 1300.0,
+   "asset": "potted_plant_01",
+   "label": "Potted plant",
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_curtain_l",
+   "type": "styling",
+   "x": 290.0,
+   "y": 70.0,
+   "rotation": 180.0,
+   "w": 520.0,
+   "d": 120.0,
+   "h": 2430.0,
+   "z0": 10.0,
+   "label": "Striped curtain",
+   "prop": {
+    "kind": "curtain",
+    "color": "#F0E4D0",
+    "color2": "#B5402F",
+    "stripe": 45.0
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_curtain_r",
+   "type": "styling",
+   "x": 2305.0,
+   "y": 70.0,
+   "rotation": 180.0,
+   "w": 520.0,
+   "d": 120.0,
+   "h": 2430.0,
+   "z0": 10.0,
+   "label": "Striped curtain",
+   "prop": {
+    "kind": "curtain",
+    "color": "#F0E4D0",
+    "color2": "#B5402F",
+    "stripe": 45.0
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_cush_1",
+   "type": "styling",
+   "x": 470.0,
+   "y": 1260.0,
+   "rotation": 90.0,
+   "w": 470.0,
+   "d": 170.0,
+   "h": 440.0,
+   "z0": 415.0,
+   "label": "Scatter cushion",
+   "prop": {
+    "kind": "cushion",
+    "color": "#E8713C",
+    "color2": "#F6EBD8",
+    "pattern": "check",
+    "lean": 14.0
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_cush_2",
+   "type": "styling",
+   "x": 480.0,
+   "y": 1740.0,
+   "rotation": 90.0,
+   "w": 470.0,
+   "d": 170.0,
+   "h": 440.0,
+   "z0": 415.0,
+   "label": "Scatter cushion",
+   "prop": {
+    "kind": "cushion",
+    "color": "#D07C8C",
+    "pattern": "plain",
+    "lean": 14.0
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_cush_3",
+   "type": "styling",
+   "x": 470.0,
+   "y": 2290.0,
+   "rotation": 90.0,
+   "w": 470.0,
+   "d": 170.0,
+   "h": 440.0,
+   "z0": 415.0,
+   "label": "Scatter cushion",
+   "prop": {
+    "kind": "cushion",
+    "color": "#F2E6CF",
+    "color2": "#9C2F35",
+    "pattern": "stripe",
+    "lean": 14.0
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_cush_4",
+   "type": "styling",
+   "x": 480.0,
+   "y": 2760.0,
+   "rotation": 90.0,
+   "w": 470.0,
+   "d": 170.0,
+   "h": 440.0,
+   "z0": 415.0,
+   "label": "Scatter cushion",
+   "prop": {
+    "kind": "cushion",
+    "color": "#6E7238",
+    "color2": "#E9DCC0",
+    "pattern": "band",
+    "lean": 14.0
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_cush_5",
+   "type": "styling",
+   "x": 470.0,
+   "y": 3230.0,
+   "rotation": 90.0,
+   "w": 470.0,
+   "d": 170.0,
+   "h": 440.0,
+   "z0": 415.0,
+   "label": "Scatter cushion",
+   "prop": {
+    "kind": "cushion",
+    "color": "#E7B9A4",
+    "pattern": "plain",
+    "lean": 14.0
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_throw",
+   "type": "styling",
+   "x": 1370.0,
+   "y": 3330.0,
+   "rotation": 90.0,
+   "w": 620.0,
+   "d": 680.0,
+   "h": 20.0,
+   "z0": 425.0,
+   "label": "Throw",
+   "prop": {
+    "kind": "throw",
+    "color": "#F2E8D8",
+    "color2": "#2E2624",
+    "drop": 280.0
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_table",
+   "type": "styling",
+   "x": 2010.0,
+   "y": 2243.0,
+   "rotation": 270.0,
+   "w": 900.0,
+   "d": 520.0,
+   "h": 380.0,
+   "z0": 5.0,
+   "label": "Kidney coffee table",
+   "prop": {
+    "kind": "kidney_table",
+    "color": "#EFE4D2"
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_vase",
+   "type": "styling",
+   "x": 2040.0,
+   "y": 2440.0,
+   "rotation": 0.0,
+   "w": 330.0,
+   "d": 330.0,
+   "h": 520.0,
+   "z0": 385.0,
+   "label": "Vase with flowers",
+   "prop": {
+    "kind": "vase",
+    "color": "#D98A2B",
+    "h_vase": 220.0
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_books",
+   "type": "styling",
+   "x": 2060.0,
+   "y": 2010.0,
+   "rotation": 280.0,
+   "w": 270.0,
+   "d": 200.0,
+   "h": 95.0,
+   "z0": 385.0,
+   "label": "Books",
+   "prop": {
+    "kind": "books_flat"
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_linen_1",
+   "type": "curtain",
+   "x": -2777.0,
+   "y": 14350.0,
+   "rotation": 6.8,
+   "w": 420.0,
+   "d": 120.0,
+   "h": 2320.0,
+   "z0": 10.0,
+   "color": "#EADFCB",
+   "label": "Linen curtain",
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_linen_2",
+   "type": "curtain",
+   "x": -1868.0,
+   "y": 14291.0,
+   "rotation": 353.5,
+   "w": 300.0,
+   "d": 120.0,
+   "h": 2320.0,
+   "z0": 10.0,
+   "color": "#EADFCB",
+   "label": "Linen curtain",
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_linen_3",
+   "type": "curtain",
+   "x": 17.0,
+   "y": 13116.0,
+   "rotation": 288.0,
+   "w": 330.0,
+   "d": 120.0,
+   "h": 2320.0,
+   "z0": 10.0,
+   "color": "#EADFCB",
+   "label": "Linen curtain",
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_linen_4",
+   "type": "curtain",
+   "x": 480.0,
+   "y": 11688.0,
+   "rotation": 288.0,
+   "w": 330.0,
+   "d": 120.0,
+   "h": 2320.0,
+   "z0": 10.0,
+   "color": "#EADFCB",
+   "label": "Linen curtain",
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_linen_5",
+   "type": "curtain",
+   "x": 1195.0,
+   "y": 10777.0,
+   "rotation": 0.0,
+   "w": 350.0,
+   "d": 120.0,
+   "h": 2320.0,
+   "z0": 10.0,
+   "color": "#EADFCB",
+   "label": "Linen curtain",
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_linen_6",
+   "type": "curtain",
+   "x": 3990.0,
+   "y": 10777.0,
+   "rotation": 0.0,
+   "w": 400.0,
+   "d": 120.0,
+   "h": 2320.0,
+   "z0": 10.0,
+   "color": "#EADFCB",
+   "label": "Linen curtain",
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_island_flowers",
+   "type": "styling",
+   "x": 2520.0,
+   "y": 9250.0,
+   "rotation": 0.0,
+   "w": 480.0,
+   "d": 480.0,
+   "h": 640.0,
+   "z0": 900.0,
+   "label": "Vase with flowers",
+   "prop": {
+    "kind": "vase",
+    "color": "#B5402F",
+    "stems": 24,
+    "h_vase": 260.0
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_island_fruit",
+   "type": "styling",
+   "x": 2400.0,
+   "y": 8280.0,
+   "rotation": 0.0,
+   "w": 300.0,
+   "d": 300.0,
+   "h": 130.0,
+   "z0": 900.0,
+   "label": "Fruit bowl",
+   "prop": {
+    "kind": "bowl",
+    "color": "#F0E4D0",
+    "fruit": true
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_candles",
+   "type": "styling",
+   "x": -1850.0,
+   "y": 11600.0,
+   "rotation": 99.4,
+   "w": 260.0,
+   "d": 80.0,
+   "h": 290.0,
+   "z0": 750.0,
+   "label": "Candles",
+   "prop": {
+    "kind": "candles",
+    "colors": [
+     "#9C2F35",
+     "#E7B9A4",
+     "#D98A2B"
+    ]
+   },
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  }
+ ]
+}

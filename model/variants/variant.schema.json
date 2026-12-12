@@ -607,6 +607,19 @@
      "default": null,
      "title": "Leaf"
     },
+    "frame_color": {
+     "anyOf": [
+      {
+       "pattern": "^#[0-9A-Fa-f]{6}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Frame Color"
+    },
     "note": {
      "anyOf": [
       {
@@ -742,6 +755,19 @@
      ],
      "default": null,
      "title": "Leaf"
+    },
+    "frame_color": {
+     "anyOf": [
+      {
+       "pattern": "^#[0-9A-Fa-f]{6}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Frame Color"
     },
     "confidence": {
      "default": "design",

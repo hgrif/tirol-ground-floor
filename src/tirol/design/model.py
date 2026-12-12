@@ -116,6 +116,7 @@ class OpeningSpec(_Strict):
     # "fluted_oak": oak-veneer leaf with a tall rounded-rectangle reeded (fluted) glass vision panel, oak casing,
     #               black square pull (owner reference photo 2026-12-10, hall -> living door)
     leaf: Literal["closed", "glass", "cabinet", "fluted_oak"] | None = None
+    frame_color: str | None = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")  # this frame only (styled renders)
     confidence: str = "design"
     note: str = ""
 
@@ -141,6 +142,7 @@ class OpeningModify(_Strict):
     swing: Swing | None = None
     # "closed" | "glass" | "cabinet" | "fluted_oak" (see OpeningSpec.leaf)
     leaf: Literal["closed", "glass", "cabinet", "fluted_oak"] | None = None
+    frame_color: str | None = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
     note: str | None = None
 
 

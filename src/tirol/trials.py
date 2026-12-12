@@ -13,7 +13,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 from shapely import affinity
-from shapely.geometry import Polygon, box
+from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 from tirol.design.apply import AppliedVariant, apply_variant, load_variant, variant_geometry
@@ -47,7 +47,10 @@ class Prop(PropFinish):
 
     @property
     def footprint(self) -> Polygon:
-        b = box(-self.w / 2, -self.d / 2, self.w / 2, self.d / 2)
+        if self.kind == "rug_round":
+            b = affinity.scale(Point(0, 0).buffer(1, quad_segs=32), self.w / 2, self.d / 2, origin=(0, 0))
+        else:
+            b = box(-self.w / 2, -self.d / 2, self.w / 2, self.d / 2)
         return affinity.translate(affinity.rotate(b, self.rotation, origin=(0, 0)), self.x, self.y)
 
 
@@ -90,7 +93,8 @@ def _need(ids, known, what: str, trial: str) -> None:
 def apply_trial(t: Trial) -> AppliedVariant:
     v = load_variant(t.variant)
     known = {i.id for i in v.items}
-    _need([*t.hide_items, *t.items_modify], known, "item", t.name)
+    if not t.adopted:  # what an adopted trial hid may be gone from its option by now
+        _need([*t.hide_items, *t.items_modify], known, "item", t.name)
     items = [
         ItemSpec.model_validate({**i.model_dump(), **t.items_modify.get(i.id, {})})
         for i in v.items
@@ -107,7 +111,8 @@ def apply_trial(t: Trial) -> AppliedVariant:
 
 def trial_geometry(t: Trial) -> dict:
     geo = variant_geometry(apply_trial(t))
-    _need(t.hide_lights, [e["id"] for e in geo.get("lighting", [])], "light", t.name)
+    if not t.adopted:
+        _need(t.hide_lights, [e["id"] for e in geo.get("lighting", [])], "light", t.name)
     geo["lighting"] = [e for e in geo.get("lighting", []) if e["id"] not in t.hide_lights]
     _need(t.frame_colors, [o["id"] for o in geo["openings"]], "opening", t.name)
     for o in geo["openings"]:
