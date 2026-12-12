@@ -219,7 +219,8 @@ milling for underfloor heating; permit check for any footprint change.
     the backroom alcove still reads as stairs; style prose says Versailles/dark-steel where Blender has kubus/white.
   - 2026-12-12: **mood edits** (`tirol mood --fix / --add`, docs/style_workflow.md §5): repair one area or add a decor
     item instead of regenerating the picture, with a mask, local paste-back and the judge. Ledger prices corrected
-    (thinking tokens). Open: first paid try.
+    (thinking tokens). First paid repair the same day: the missing wall print in optie_1 dining_to_living (€0.054 incl.
+    judge, one attempt, judge 7/10); masks need the Interactions API. Not tried yet: `--add`, and edits without `--box`.
   - Added the portrait eye camera `hall_to_toilet` for optie_1-3 (`orientation` field on `CameraSpec`; hall/toilet lights in the Blender build) (2026-12-04); Layer-1 renders in `views/tirol_main/eye/hall_to_toilet.png`.
   - Owner product picks (2026-12-06) in optie_1, optie_2 and optie_3: living sofa = Loods 5 Fat Joe corner sofa, chaise left
     (`sofa_fat_joe`, 320 x 170, ochre velvet, tufted), shed nook = Bronx71 Luca armless chenille chair in peach
