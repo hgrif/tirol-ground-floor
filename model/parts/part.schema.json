@@ -638,6 +638,19 @@
      "default": null,
      "title": "Pattern"
     },
+    "art": {
+     "anyOf": [
+      {
+       "pattern": "^[a-z0-9_]+/[a-z0-9_]+$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Art"
+    },
     "lean": {
      "anyOf": [
       {

@@ -198,6 +198,7 @@ class PropFinish(_Strict):
     colors: list[str] | None = None
     surface: Literal["patchwork", "marbled", "terracotta"] | None = None
     pattern: Literal["plain", "stripe", "check", "band"] | None = None
+    art: str | None = Field(default=None, pattern=r"^[a-z0-9_]+/[a-z0-9_]+$")  # framed: the print behind the glass
     lean: float | None = None  # cushion: degrees leaning back
     drop: float | None = None  # throw: overhang (mm)
     stripe: float | None = None  # curtain: stripe width (mm)

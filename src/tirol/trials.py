@@ -26,8 +26,8 @@ TRIALS_DIR = ROOT / "model/trials"
 OUT_DIR = DERIVED / "_trials"
 
 # props that stand on the floor and block it; the rest lies on furniture, hangs on a wall or is walked over
-FLOOR_PROPS = {"kidney_table", "stool", "slat_bench", "library", "toilet_bowl"}
-WALL_PROPS = {"wall_panel", "mountains", "pinboard", "mirror", "curtain"}
+FLOOR_PROPS = {"kidney_table", "stool", "slat_bench", "library", "toilet_bowl", "fig_tree", "lanterns"}
+WALL_PROPS = {"wall_panel", "mountains", "pinboard", "mirror", "curtain", "framed"}
 PASSAGE = 600  # mm: smallest free gap we accept between a floor prop and the next hard thing it does not touch
 
 

@@ -50,6 +50,51 @@
    "h_mm": 400,
    "seed": 42
   },
+  "sunburst": {
+   "name": "Amber sunburst on black",
+   "shape": "rect",
+   "image": "assets/art/trial_prints/sunburst.jpg",
+   "color": "#46311C",
+   "w_mm": 1100,
+   "h_mm": 1500,
+   "seed": 51
+  },
+  "portrait": {
+   "name": "Cut-out portrait with a flower crown (invented figure)",
+   "shape": "rect",
+   "image": "assets/art/trial_prints/portrait.jpg",
+   "color": "#AC9F98",
+   "w_mm": 900,
+   "h_mm": 1200,
+   "seed": 52
+  },
+  "vintage_vase": {
+   "name": "Vintage-style still life",
+   "shape": "rect",
+   "image": "assets/art/trial_prints/vintage_vase.jpg",
+   "color": "#B09E80",
+   "w_mm": 400,
+   "h_mm": 500,
+   "seed": 53
+  },
+  "vintage_hills": {
+   "name": "Vintage-style landscape",
+   "shape": "rect",
+   "image": "assets/art/trial_prints/vintage_hills.jpg",
+   "color": "#A8A280",
+   "w_mm": 500,
+   "h_mm": 400,
+   "seed": 54
+  },
+  "vintage_leaf": {
+   "name": "Vintage-style botanical",
+   "shape": "rect",
+   "image": "assets/art/trial_prints/vintage_leaf.jpg",
+   "color": "#CAC3A5",
+   "w_mm": 300,
+   "h_mm": 400,
+   "seed": 55
+  },
   "kid_bird": {
    "name": "Kids' print: blue bird",
    "shape": "rect",
