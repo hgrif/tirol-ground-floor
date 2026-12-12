@@ -28,6 +28,7 @@ OUT_DIR = DERIVED / "_trials"
 # props that stand on the floor and block it; the rest lies on furniture, hangs on a wall or is walked over
 FLOOR_PROPS = {"kidney_table", "stool", "slat_bench", "library", "toilet_bowl", "fig_tree", "lanterns"}
 WALL_PROPS = {"wall_panel", "mountains", "pinboard", "mirror", "curtain", "framed"}
+BEHIND = 60  # mm: wall looked for behind a hung piece
 PASSAGE = 600  # mm: smallest free gap we accept between a floor prop and the next hard thing it does not touch
 
 
@@ -124,6 +125,47 @@ def trial_geometry(t: Trial) -> dict:
     return geo
 
 
+def wall_support(it, walls: list[tuple], openings: list[tuple]) -> float:
+    """Share (0..1) of a wall-hung piece's width that has solid wall right behind it over its whole height: openings
+    (doors, windows) at the piece's height count as holes, and so does a piece sticking out past a wall's end."""
+    strip = box(-it.w / 2, it.d / 2 + 20, it.w / 2, it.d / 2 + BEHIND)  # 20: paint, tiles or a slight gap
+    strip = affinity.translate(affinity.rotate(strip, it.rotation, origin=(0, 0)), it.x, it.y)
+    solid = unary_union([g for _, g, height in walls if height > it.z0])
+    holes = [g for o, g in openings if o["z0"] < it.z0 + it.h and o["z1"] > it.z0]
+    behind = strip.intersection(solid.difference(unary_union(holes)))
+    return behind.area / strip.area
+
+
+def check_wall_art(t: Trial, av: AppliedVariant, walls: list[tuple], openings: list[tuple]) -> list[str]:
+    """Art, mirrors and frames hang fully on solid wall and clear of each other."""
+    hung = [p for p in t.props if p.kind in {"framed", "mirror", "pinboard"}]
+    hung += [
+        Prop(id=i.id, kind="framed", x=i.spec.x, y=i.spec.y, rotation=i.spec.rotation, w=i.w, d=i.d, h=i.h, z0=i.z0)
+        for i in av.items
+        if i.lib.key == "wall_art"
+    ]
+    out = []
+    for n, p in enumerate(hung):
+        if (share := wall_support(p, walls, openings)) < 0.98:
+            out.append(f"{p.id} has solid wall behind only {share:.0%} of it (door, window or wall end)")
+        for q in hung[n + 1 :]:
+            if p.z0 < q.z0 + q.h and q.z0 < p.z0 + p.h and p.footprint.intersects(q.footprint):
+                out.append(f"{p.id} and {q.id} hang over each other")
+    return out
+
+
+def check_rugs(t: Trial, av: AppliedVariant) -> list[str]:
+    """No rug lies on another one."""
+    rugs = [(p.id, p.footprint) for p in t.props if p.kind in {"rug", "shag_rug", "rug_round"}]
+    rugs += [(i.id, i.footprint) for i in av.items if i.lib.key.startswith("rug")]
+    return [
+        f"rugs {a} and {b} overlap ({fa.intersection(fb).area / 1e6:.2f} m2)"
+        for n, (a, fa) in enumerate(rugs)
+        for b, fb in rugs[n + 1 :]
+        if fa.intersection(fb).area > 1e4
+    ]
+
+
 def check_trial(t: Trial) -> list[str]:
     """Problems: new design errors against the plain variant, props in walls / hard items / door openings, tight gaps."""
     av = apply_trial(t)
@@ -136,14 +178,15 @@ def check_trial(t: Trial) -> list[str]:
     ]
     # openings are free floor below their head: cut them out of the walls
     geo = variant_geometry(av)
-    doors = []
+    openings = []
     for o in geo["openings"]:
-        if o["z0"] <= 0:
-            b = box(-o["length"] / 2, -o["depth"] / 2 - 50, o["length"] / 2, o["depth"] / 2 + 50)
-            b = affinity.rotate(b, math.degrees(o["angle_rad"]), origin=(0, 0))
-            doors.append((o, affinity.translate(b, *o["center"])))
+        b = box(-o["length"] / 2, -o["depth"] / 2 - 50, o["length"] / 2, o["depth"] / 2 + 50)
+        b = affinity.rotate(b, math.degrees(o["angle_rad"]), origin=(0, 0))
+        openings.append((o, affinity.translate(b, *o["center"])))
+    doors = [(o, g) for o, g in openings if o["z0"] <= 0]
     walls = [(w["id"], wall_solid(w), w["height"]) for w in av.plan.walls]
     solid = unary_union([g for _, g, _ in walls]).difference(unary_union([g for _, g in doors]))
+    out += check_wall_art(t, av, walls, openings) + check_rugs(t, av)
     hard = [i for i in av.items if not i.lib.soft]
     for p in t.props:
         fp = p.footprint

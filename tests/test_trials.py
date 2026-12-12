@@ -39,3 +39,21 @@ def test_prop_inside_a_wall_is_reported():
     t = load_trial("play_corner")
     bad = Prop(id="X_bad", kind="stool", x=5300, y=6000, w=300, d=300, h=300)
     assert any("X_bad" in p and "inside wall" in p for p in check_trial(t.model_copy(update={"props": [bad]})))
+
+
+def test_art_over_a_door_and_overlapping_rugs_are_reported():
+    """Owner 2026-12-12: prints hung partly over the hall door, two rugs on top of each other."""
+    t = load_trial("olive_library")
+    geo = trial_geometry(t)
+    door = next(o for o in geo["openings"] if o["id"] == "O_living_hall")
+    x, y = door["center"]
+    art = {"kind": "framed", "rotation": 270, "w": 500, "d": 30, "h": 600, "art": "trial_prints/vintage_vase"}
+    rug = {"kind": "rug_round", "w": 1200, "d": 1200, "h": 14, "color": "#B5402F"}
+    bad = [
+        Prop(id="X_print", x=x - 60, y=y, z0=1100, **art),
+        Prop(id="X_rug_1", x=2000, y=3500, **rug),
+        Prop(id="X_rug_2", x=2600, y=3500, **rug),
+    ]
+    found = "\n".join(check_trial(t.model_copy(update={"props": bad})))
+    assert "X_print has solid wall behind only" in found
+    assert "rugs X_rug_1 and X_rug_2 overlap" in found
