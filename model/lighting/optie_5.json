@@ -12,7 +12,9 @@
   "Island: no wall, so the dishwasher, Quooker and pop-up sockets are fed through the floor (milled underfloor heating: route the conduits before the UFH loops are milled).",
   "Stair light: two-way with a switch at the top of the stair on the 1st floor (outside this plan).",
   "Wall chasing: in 1985 walls keep 25 cm clear on either side of existing vertical conduits above old sockets/switches (HL p.6). Confirm routes with the installer. Party wall: no chasing without checking the neighbour side. The glass wall (y 6050-6150) takes no switches: they sit on the party wall and the end wall beside it.",
-  "Kept warning (2026-12-11): R_kast (sitting nook, zone 'living') asks for 5 socket boxes like a living room; a 3 m2 nook with two chairs and a floor lamp gets 3 (SK_nook_1, SK_nook_2 and SK_din_2 on the shed pillar, counted to the nook)."
+  "Kept warning (2026-12-11): R_kast (sitting nook, zone 'living') asks for 5 socket boxes like a living room; a 3 m2 nook with two chairs and a floor lamp gets 3 (SK_nook_1, SK_nook_2 and SK_din_2 on the shed pillar, counted to the nook).",
+  "Socket review 2026-12-12 (owner OK): boxes moved out of doorways, glazing and tall cabinets; added a meter-cupboard double (modem / router), an under-stair double (vacuum) and a dedicated Quooker circuit (a COMBI reservoir draws 2200 W, too much to share with the worktop sockets).",
+  "Still to place, not in the circuits list: a socket for the underfloor-heating manifold (location unknown) and the heat pump's own supply to the roof above the storage (1- or 3-phase: decide before ordering the fuse box). Circuits and RCDs (usually max. 4 circuits per 30 mA RCD): installer to confirm."
  ],
  "targets": {
   "R_kast": 150
@@ -45,7 +47,7 @@
   },
   {
    "id": "C6",
-   "name": "Sockets: kitchen worktop + Quooker",
+   "name": "Sockets: kitchen worktop",
    "kind": "sockets"
   },
   {
@@ -55,7 +57,7 @@
   },
   {
    "id": "C8",
-   "name": "Sockets: hall, mudroom, nook, garden",
+   "name": "Sockets: hall, mudroom, nook, garden, meter + under-stair cupboard",
    "kind": "sockets"
   },
   {
@@ -77,6 +79,11 @@
   {
    "id": "C12",
    "name": "Dishwasher",
+   "kind": "dedicated"
+  },
+  {
+   "id": "C13",
+   "name": "Quooker",
    "kind": "dedicated"
   }
  ],
@@ -678,7 +685,7 @@
   },
   {
    "id": "SK_din_1",
-   "x": 4160,
+   "x": 4250,
    "y": 10830,
    "gangs": 2,
    "circuit": "C7",
@@ -759,7 +766,7 @@
    "z": 400,
    "kind": "under_counter",
    "gangs": 1,
-   "circuit": "C6",
+   "circuit": "C13",
    "appliance": "quooker"
   },
   {
@@ -859,12 +866,40 @@
   },
   {
    "id": "SK_garden",
-   "x": 3950,
-   "y": 11140,
+   "x": 900,
+   "y": 11130,
    "kind": "outdoor",
    "gangs": 2,
    "circuit": "C8",
    "note": "IP44, switchable from inside."
+  },
+  {
+   "id": "SK_din_floor",
+   "x": 2465,
+   "y": 7950,
+   "z": 0,
+   "kind": "floor",
+   "gangs": 2,
+   "circuit": "C7",
+   "note": "Floor box under the table, clear of the 1985 rear wall line: keep it out of the underfloor-heating loops."
+  },
+  {
+   "id": "SK_meter",
+   "x": 3905,
+   "y": 1190,
+   "z": 1300,
+   "gangs": 2,
+   "circuit": "C8",
+   "note": "Meter cupboard: modem / router."
+  },
+  {
+   "id": "SK_understair",
+   "x": 4700,
+   "y": 5080,
+   "z": 1100,
+   "gangs": 2,
+   "circuit": "C8",
+   "note": "Under-stair cupboard: cordless vacuum. Height depends on the stair above."
   }
  ]
 }

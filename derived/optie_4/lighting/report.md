@@ -2,7 +2,7 @@
 
 Lighting & electrical plan, option IV: first draft (draft)
 
-Checks: 0 errors · 0 warnings · 5 info
+Checks: 0 errors · 1 warnings · 5 info
 
 ## Notes
 
@@ -15,6 +15,9 @@ Checks: 0 errors · 0 warnings · 5 info
 - Stair light: two-way with a switch at the top of the stair on the 1st floor (outside this plan).
 - Old shed cabinets (R_kast): one ceiling light with a door/sensor switch on the fitting; ceiling construction of the shed unknown (finding kept as info).
 - Wall chasing: in 1985 walls keep 25 cm clear on either side of existing vertical conduits above old sockets/switches (HL p.6). Confirm routes with the installer. Party wall: no chasing without checking the neighbour side. W_left (1985 end wall) is load-bearing: the switches/sockets beside O_endwall_wide need the engineer's OK on chases near the new lintel.
+- Socket review 2026-12-12 (owner OK): boxes moved out of doorways, glazing and tall cabinets; added a meter-cupboard double (modem / router), an under-stair double (vacuum) and a dedicated Quooker circuit (a COMBI reservoir draws 2200 W, too much to share with the worktop sockets).
+- Still to place, not in the circuits list: a socket for the underfloor-heating manifold (location unknown) and the heat pump's own supply to the roof above the storage (1- or 3-phase: decide before ordering the fuse box). Circuits and RCDs (usually max. 4 circuits per 30 mA RCD): installer to confirm.
+- Kept warning (2026-12-12): R_living_ext has 4 socket boxes (aim >= 5); enough, because this 10 m2 strip is open to the living room behind the stair, which has its own.
 
 ## Light per room
 
@@ -64,13 +67,14 @@ Checks: 0 errors · 0 warnings · 5 info
 | C3 | Lighting: kitchen rails + worktop profile, shed cabinets | lighting | 4 |
 | C4 | Lighting: dining, extension strip, garden outdoor | lighting | 10 |
 | C5 | Sockets: front room + living behind the stair | sockets | 10 |
-| C6 | Sockets: kitchen worktop, island, Quooker | sockets | 5 |
+| C6 | Sockets: kitchen worktop, island | sockets | 4 |
 | C7 | Sockets: fridge, freezer, dining, kitchen | sockets | 6 |
-| C8 | Sockets: extension strip, hall, storage, garden | sockets | 7 |
+| C8 | Sockets: extension strip, hall, storage, garden, shed cabinets, meter + under-stair cupboard | sockets | 10 |
 | C9 | Hob (perilex, venting hob) | dedicated, 2-phase | 1 |
 | C10 | Oven | dedicated | 1 |
 | C11 | Combi microwave | dedicated | 1 |
 | C12 | Dishwasher | dedicated | 1 |
+| C13 | Quooker | dedicated | 1 |
 
 ## Findings
 
@@ -79,3 +83,4 @@ Checks: 0 errors · 0 warnings · 5 info
 3. **info** [lighting_pendants] LF_din_pendant: planned underside 1450, but item V_pendant_dining is modelled at 1820 (library default): the renders show it at that height.
 4. **info** [lighting_task_light] K_run: 2676 lm of task light within 400 mm of the worktop (1020 needed for 3.4 m)
 5. **info** [lighting_task_light] K_island: 1350 lm of task light within 400 mm of the worktop (456 needed for 1.5 m)
+6. **warning** [lighting_sockets] R_living_ext: 4 socket boxes (aim >= 5)

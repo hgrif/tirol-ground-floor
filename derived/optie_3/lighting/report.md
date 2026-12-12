@@ -2,7 +2,7 @@
 
 Lighting & electrical plan, option III: first draft (draft)
 
-Checks: 0 errors · 4 warnings · 3 info
+Checks: 0 errors · 2 warnings · 2 info
 
 ## Notes
 
@@ -13,6 +13,8 @@ Checks: 0 errors · 4 warnings · 3 info
 - Stair light: two-way with a switch at the top of the stair on the 1st floor (outside this plan).
 - Wall chasing: in 1985 walls keep 25 cm clear on either side of existing vertical conduits above old sockets/switches (HL p.6). Confirm routes with the installer. Party wall: no chasing without checking the neighbour side.
 - Kitchen fittings (owner 2026-12-11): one coloured rail family (model/products/track_lights_colour_rails.json) in three mountings: pink surface rail on the strip's slab, orange suspended rail at the lightwell edge, black flush rail in the extension ceiling.
+- Socket review 2026-12-12 (owner OK): boxes moved out of doorways, glazing and tall cabinets; added a meter-cupboard double (modem / router), an under-stair double (vacuum) and a dedicated Quooker circuit (a COMBI reservoir draws 2200 W, too much to share with the worktop sockets).
+- Still to place, not in the circuits list: a socket for the underfloor-heating manifold (location unknown) and the heat pump's own supply to the roof above the storage (1- or 3-phase: decide before ordering the fuse box). Circuits and RCDs (usually max. 4 circuits per 30 mA RCD): installer to confirm.
 
 ## Light per room
 
@@ -60,14 +62,15 @@ Checks: 0 errors · 4 warnings · 3 info
 | C2 | Lighting: hall, WC, stair, meter cupboard, front outdoor | lighting | 5 |
 | C3 | Lighting: kitchen, mudroom, sitting nook, side-entrance outdoor | lighting | 8 |
 | C4 | Lighting: dining + garden outdoor | lighting | 10 |
-| C5 | Sockets: living + desk | sockets | 7 |
-| C6 | Sockets: kitchen worktop + Quooker | sockets | 4 |
+| C5 | Sockets: living | sockets | 8 |
+| C6 | Sockets: kitchen worktop | sockets | 3 |
 | C7 | Sockets: kitchen strip, dining, fridge, freezer | sockets | 7 |
-| C8 | Sockets: hall, mudroom, nook, garden | sockets | 5 |
+| C8 | Sockets: hall, mudroom, garden, meter + under-stair cupboard | sockets | 6 |
 | C9 | Hob (perilex, venting hob) | dedicated, 2-phase | 1 |
 | C10 | Oven | dedicated | 1 |
 | C11 | Combi microwave | dedicated | 1 |
 | C12 | Dishwasher | dedicated | 1 |
+| C13 | Quooker | dedicated | 1 |
 
 ## Findings
 
@@ -75,6 +78,3 @@ Checks: 0 errors · 4 warnings · 3 info
 2. **info** [lighting_task_light] K_counter: 5090 lm of task light within 400 mm of the worktop (1080 needed for 3.6 m)
 3. **warning** [lighting_switches] SW_hall_glass: not on a wall (> 200 mm from any wall face)
 4. **warning** [lighting_switches] SW_dining_strip: not on a wall (> 200 mm from any wall face)
-5. **warning** [lighting_appliances] K_shed_tall: oven has no socket on a dedicated circuit nearby
-6. **warning** [lighting_appliances] K_shed_tall: oven_compact has no socket on a dedicated circuit nearby
-7. **info** [lighting_appliances] S_shed_cab_rear: freezer has no socket marked for it nearby

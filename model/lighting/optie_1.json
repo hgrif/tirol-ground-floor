@@ -11,7 +11,10 @@
   "Extractor: a ceiling hood is impossible under the lichtstraat. Assumed: a venting hob (hob with built-in extraction) on the perilex circuit.",
   "Stair light: two-way with a switch at the top of the stair on the 1st floor (outside this plan).",
   "Wall chasing: in 1985 walls keep 25 cm clear on either side of existing vertical conduits above old sockets/switches (HL p.6). Confirm routes with the installer. Party wall: no chasing without checking the neighbour side. Sockets and switches on W_left / X_slant are on load-bearing walls: surface boxes or engineer's OK.",
-  "Kept warning (2026-12-11): R_kast counts as a living zone (aim >= 5 socket boxes), but it is a 3 m2 storage wall + reading chair; one double socket for the floor lamp / charging is enough."
+  "Kept warning (2026-12-11): R_kast counts as a living zone (aim >= 5 socket boxes), but it is a 3 m2 storage wall + reading chair; one double socket for the floor lamp / charging is enough.",
+  "Socket review 2026-12-12 (owner OK): boxes moved out of doorways, glazing and tall cabinets; added a meter-cupboard double (modem / router), an under-stair double (vacuum) and a dedicated Quooker circuit (a COMBI reservoir draws 2200 W, too much to share with the worktop sockets).",
+  "Still to place, not in the circuits list: a socket for the underfloor-heating manifold (location unknown) and the heat pump's own supply to the roof above the storage (1- or 3-phase: decide before ordering the fuse box). Circuits and RCDs (usually max. 4 circuits per 30 mA RCD): installer to confirm.",
+  "Kept warning (2026-12-12): K_counter has 2 worktop boxes (aim >= 3); the third double is in the house-side front, because the stretch between sink and hob has no spot clear of both."
  ],
  "targets": {
   "R_kast": 150,
@@ -45,7 +48,7 @@
   },
   {
    "id": "C6",
-   "name": "Sockets: kitchen worktop + Quooker",
+   "name": "Sockets: kitchen worktop",
    "kind": "sockets"
   },
   {
@@ -55,7 +58,7 @@
   },
   {
    "id": "C8",
-   "name": "Sockets: hall, storage, nook, garden",
+   "name": "Sockets: hall, storage, nook, garden, meter + under-stair cupboard",
    "kind": "sockets"
   },
   {
@@ -83,6 +86,11 @@
    "id": "C13",
    "name": "Lighting: storage, sitting nook, side-entrance outdoor",
    "kind": "lighting"
+  },
+  {
+   "id": "C14",
+   "name": "Quooker",
+   "kind": "dedicated"
   }
  ],
  "groups": [
@@ -680,12 +688,12 @@
   },
   {
    "id": "SK_work_2",
-   "x": 1750,
-   "y": 9050,
-   "z": 920,
-   "kind": "worktop",
+   "x": 1300,
+   "y": 8110,
+   "z": 750,
+   "kind": "under_counter",
    "gangs": 2,
-   "note": "Pop-up socket between dishwasher and hob.",
+   "note": "House-side front of the counter (charging / mixer). Was a pop-up 15 mm from the hob edge.",
    "circuit": "C6"
   },
   {
@@ -706,7 +714,7 @@
    "kind": "under_counter",
    "gangs": 1,
    "appliance": "quooker",
-   "circuit": "C6"
+   "circuit": "C14"
   },
   {
    "id": "SK_hob",
@@ -813,12 +821,30 @@
   },
   {
    "id": "SK_garden",
-   "x": 1000,
+   "x": 900,
    "y": 11130,
    "kind": "outdoor",
    "gangs": 2,
    "note": "IP44, switchable from inside.",
    "circuit": "C8"
+  },
+  {
+   "id": "SK_meter",
+   "x": 3905,
+   "y": 1190,
+   "z": 1300,
+   "gangs": 2,
+   "circuit": "C8",
+   "note": "Meter cupboard: modem / router."
+  },
+  {
+   "id": "SK_understair",
+   "x": 4700,
+   "y": 5080,
+   "z": 1100,
+   "gangs": 2,
+   "circuit": "C8",
+   "note": "Under-stair cupboard: cordless vacuum. Height depends on the stair above."
   }
  ]
 }

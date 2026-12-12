@@ -2,7 +2,7 @@
 
 Lighting & electrical plan, option I: first draft (draft)
 
-Checks: 0 errors · 1 warnings · 2 info
+Checks: 0 errors · 2 warnings · 2 info
 
 ## Notes
 
@@ -14,6 +14,9 @@ Checks: 0 errors · 1 warnings · 2 info
 - Stair light: two-way with a switch at the top of the stair on the 1st floor (outside this plan).
 - Wall chasing: in 1985 walls keep 25 cm clear on either side of existing vertical conduits above old sockets/switches (HL p.6). Confirm routes with the installer. Party wall: no chasing without checking the neighbour side. Sockets and switches on W_left / X_slant are on load-bearing walls: surface boxes or engineer's OK.
 - Kept warning (2026-12-11): R_kast counts as a living zone (aim >= 5 socket boxes), but it is a 3 m2 storage wall + reading chair; one double socket for the floor lamp / charging is enough.
+- Socket review 2026-12-12 (owner OK): boxes moved out of doorways, glazing and tall cabinets; added a meter-cupboard double (modem / router), an under-stair double (vacuum) and a dedicated Quooker circuit (a COMBI reservoir draws 2200 W, too much to share with the worktop sockets).
+- Still to place, not in the circuits list: a socket for the underfloor-heating manifold (location unknown) and the heat pump's own supply to the roof above the storage (1- or 3-phase: decide before ordering the fuse box). Circuits and RCDs (usually max. 4 circuits per 30 mA RCD): installer to confirm.
+- Kept warning (2026-12-12): K_counter has 2 worktop boxes (aim >= 3); the third double is in the house-side front, because the stretch between sink and hob has no spot clear of both.
 
 ## Light per room
 
@@ -61,17 +64,19 @@ Checks: 0 errors · 1 warnings · 2 info
 | C3 | Lighting: kitchen rails + strip | lighting | 4 |
 | C4 | Lighting: dining + garden outdoor | lighting | 7 |
 | C5 | Sockets: living | sockets | 6 |
-| C6 | Sockets: kitchen worktop + Quooker | sockets | 4 |
+| C6 | Sockets: kitchen worktop | sockets | 3 |
 | C7 | Sockets: kitchen strip, dining, fridge, freezer | sockets | 6 |
-| C8 | Sockets: hall, storage, nook, garden | sockets | 5 |
+| C8 | Sockets: hall, storage, nook, garden, meter + under-stair cupboard | sockets | 7 |
 | C9 | Hob (perilex, venting hob) | dedicated, 2-phase | 1 |
 | C10 | Oven | dedicated | 1 |
 | C11 | Combi microwave | dedicated | 1 |
 | C12 | Dishwasher | dedicated | 1 |
 | C13 | Lighting: storage, sitting nook, side-entrance outdoor | lighting | 4 |
+| C14 | Quooker | dedicated | 1 |
 
 ## Findings
 
 1. **info** [lighting_ceiling] 6 fittings on the concrete slab (LF_liv_track, LF_liv_ceiling, LF_strip_track, LF_hall, LF_wc, LF_mk): feed each from an existing ceiling point or a surface cable duct, no new chases in the slab.
 2. **info** [lighting_task_light] K_counter: 4277 lm of task light within 400 mm of the worktop (1119 needed for 3.7 m)
 3. **warning** [lighting_sockets] R_kast: 1 socket boxes (aim >= 5)
+4. **warning** [lighting_sockets] K_counter: 2 worktop socket boxes (aim >= 3)

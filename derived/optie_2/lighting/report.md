@@ -15,6 +15,8 @@ Checks: 0 errors · 1 warnings · 4 info
 - Stair light: two-way with a switch at the top of the stair on the 1st floor (outside this plan).
 - Wall chasing: in 1985 walls keep 25 cm clear on either side of existing vertical conduits above old sockets/switches (HL p.6). Confirm routes with the installer. Party wall (kitchen run, fridge column, stair): no chasing without checking the neighbour side; surface ducts behind the units where possible.
 - Kept warning: R_kast (the 3 m² sitting nook in the old shed) is zoned 'living', so the check aims for 5 socket boxes; two double boxes (SK_nook, SK_nook_2) are plenty for a reading chair.
+- Socket review 2026-12-12 (owner OK): boxes moved out of doorways, glazing and tall cabinets; added a meter-cupboard double (modem / router), an under-stair double (vacuum) and a dedicated Quooker circuit (a COMBI reservoir draws 2200 W, too much to share with the worktop sockets).
+- Still to place, not in the circuits list: a socket for the underfloor-heating manifold (location unknown) and the heat pump's own supply to the roof above the storage (1- or 3-phase: decide before ordering the fuse box). Circuits and RCDs (usually max. 4 circuits per 30 mA RCD): installer to confirm.
 
 ## Light per room
 
@@ -61,13 +63,14 @@ Checks: 0 errors · 1 warnings · 4 info
 | C3 | Lighting: kitchen, storage, side-entrance outdoor | lighting | 9 |
 | C4 | Lighting: dining + garden outdoor | lighting | 10 |
 | C5 | Sockets: living | sockets | 6 |
-| C6 | Sockets: kitchen worktop + Quooker | sockets | 7 |
+| C6 | Sockets: kitchen worktop | sockets | 6 |
 | C7 | Sockets: kitchen, fridge, freezer, dining | sockets | 7 |
-| C8 | Sockets: hall, storage, nook, garden | sockets | 6 |
+| C8 | Sockets: hall, storage, nook, garden, meter + under-stair cupboard | sockets | 8 |
 | C9 | Hob (perilex, venting hob) | dedicated, 2-phase | 1 |
 | C10 | Oven | dedicated | 1 |
 | C11 | Combi microwave | dedicated | 1 |
 | C12 | Dishwasher | dedicated | 1 |
+| C13 | Quooker | dedicated | 1 |
 
 ## Findings
 

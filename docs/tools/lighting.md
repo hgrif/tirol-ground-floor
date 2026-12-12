@@ -75,7 +75,7 @@ item, duplicate ids).
   fittings linked to an `item` and outdoor ones are not drawn). Making them real lights for an evening render is the
   next step (asks first, like every render). LED strips are not drawn yet. Separately: the owner's pebble wall lights (`wall_light` items, `model/products/wall_light_pebble_opal.json`)
   are furniture items, three on the pier in the 1985 rear wall in optie_1–3 (2026-12-11), with a practical light each.
-- optie_1–5 each have a first-draft plan (optie_3 2026-12-08, the others 2026-12-11), none agreed. Kitchen ceiling
+- optie_1–5 each have a first-draft plan (optie_3 2026-12-08, the others 2026-12-11), none agreed. Socket positions reviewed in all five on 2026-12-12 (owner OK on the socket changes). Kitchen ceiling
   lights use the owner's coloured rail family (`model/products/track_lights_colour_rails.json`); other rooms ordinary fittings.
 - No cable routes and no fuse-box sizing: that's the installer's job. The plan gives them points, groups and
   circuits.
