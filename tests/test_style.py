@@ -240,3 +240,19 @@ def test_tirol_main_owner_material_choices():
     assert (
         m["rvs_fittings"].pattern == "brushed_metal" and m["rvs_fittings"].metallic >= 0.8
     )  # brushed RVS faucets and kitchen sink (WC flush plate is white)
+
+
+def test_rear_garden_photo_stands_at_the_hedge_at_true_scale():
+    import pytest
+
+    sys.path.insert(0, str(ROOT / "scripts/blender"))
+    import garden_photo as gp
+
+    size = Image.open(ROOT / "data/converted/tuin/rear_garden_backdrop.png").size
+    assert size == (gp.CROP_W, gp.CROP_H)
+    x0, x1, z0, z1 = gp.backdrop_rect()
+    assert (x1 - x0) / (z1 - z0) == pytest.approx(size[0] / size[1])  # not stretched
+    m_per_px = (z1 - z0) / size[1]
+    assert z1 - (gp.HORIZON_PX - gp.CROP_Y) * m_per_px == pytest.approx(gp.EYE_Z)  # horizon at eye height
+    assert z1 - (gp.HEDGE_FOOT_PX - gp.CROP_Y) * m_per_px == pytest.approx(0)  # hedge stands on the ground
+    assert 14.7 < gp.TERRACE_EDGE_Y < gp.HEDGE_Y  # beyond the extension (y 14 702)

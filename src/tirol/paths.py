@@ -15,6 +15,7 @@
           birdseye.png, eye_level.png, eye/<camera>.png, shots.json
         _work/                  intermediates (gitignored): passes/<style>/<camera>/{clay,depth,edges}.png, prompt.txt;
                                 mood_attempts/<style>/<camera>_<n>.png (+ .check.json): every paid mood attempt
+                                mood_edit/<style>/<camera>.jpg: area a masked mood edit may touch
       _compare/                 sheets comparing all options: <style>.png, <style>_mood.png; slot_<slot>_on_<variant>.png
       _mix/<_mix_name>/         throwaway mix-and-match variants (`tirol mix`): recipe.json, report.md, plan/ (gitignored)
 

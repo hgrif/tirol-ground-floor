@@ -48,7 +48,7 @@ def _fake_client(calls, *, with_image=True):
     Image.new("RGB", (1024, 683), (180, 140, 110)).save(buf, format="PNG")
     part = SimpleNamespace(inline_data=SimpleNamespace(data=buf.getvalue()) if with_image else None)
     resp = SimpleNamespace(
-        usage_metadata=SimpleNamespace(prompt_token_count=3000, candidates_token_count=1120, thoughts_token_count=0),
+        usage_metadata=SimpleNamespace(prompt_token_count=3000, candidates_token_count=1120, thoughts_token_count=600),
         candidates=[SimpleNamespace(content=SimpleNamespace(parts=[part]), finish_reason="STOP")],
     )
 
@@ -58,7 +58,7 @@ def _fake_client(calls, *, with_image=True):
             return resp
 
     class Client:
-        def __init__(self, api_key):
+        def __init__(self, api_key, **_):
             assert api_key == "test-key"
             self.models = Models()
 
@@ -68,8 +68,8 @@ def _fake_client(calls, *, with_image=True):
 def test_estimates_are_conservative_and_ordered():
     flash = gemini.estimate_cost("flash", "1K", 4, 6000)
     pro = gemini.estimate_cost("pro", "2K", 4, 6000)
-    assert 0.11 < flash < 0.20  # measured: €0.105 for a Flash 1K shot (2026-12-04)
-    assert 0.20 < pro < 0.35
+    assert 0.067 < flash < 0.10  # price page: $0.067 for the 1K image alone
+    assert 0.134 < pro < 0.25  # price page: $0.134 for the 2K image alone
     assert gemini.estimate_cost("pro", "4K", 4, 6000) > pro
     # €20 buys at least ~60 Pro 2K shots and ~100 Flash 1K shots at these worst-case prices
     assert 20 / pro > 60 and 20 / flash > 100
@@ -86,7 +86,8 @@ def test_generate_writes_mood_and_ledger(tmp_path, ledger, monkeypatch):
     assert not (job.out_mood.parent / "living_to_kitchen_compare.png").exists()
     assert len(calls) == 1 and calls[0]["model"] == "gemini-3.1-flash-image"
     assert len(calls[0]["contents"]) == 1 + 3  # instruction + base + 2 site photos
-    assert entry["ok"] and entry["cost_eur"] == gemini.usage_cost("flash", 3000, 1120)
+    assert entry["ok"] and entry["cost_eur"] == gemini.usage_cost("flash", 3000, 1120, 600)
+    assert entry["output_tokens"] == 1720 and entry["thinking_tokens"] == 600
     assert gemini.spent_eur() == entry["cost_eur"]
 
 
@@ -168,9 +169,16 @@ def test_cli_defaults_to_nano_banana_3_2k(ledger, monkeypatch, capsys):
 
 def test_nano_banana_3_estimate_is_cheaper_than_pro():
     nb3 = gemini.estimate_cost("nb3", "2K", 6, 9000)
-    assert 0.15 < nb3 < 0.20  # measured 2026-12-10: €0.09-0.15 per 2K image; the estimate covers the worst case
+    assert nb3 >= gemini.usage_cost("nb3", 13026, 1680, 4319 - 1680) - 0.005  # largest call measured 2026-12-10
+    assert nb3 < 0.12
     assert nb3 < gemini.estimate_cost("pro", "2K", 6, 9000)
     assert gemini.MODELS["nb3"].model_id == "gemini-nano-banana-3"
+
+
+def test_thinking_is_priced_below_image_output():
+    # price page 2026-12-12: $1.50 input, $30 image output, $7.50 thinking per M; a 2K image is 1680 tokens
+    assert gemini.usage_cost("nb3", 0, 1680) == 0.0504
+    assert gemini.usage_cost("nb3", 8444, 1680, 1082) == pytest.approx(0.0712, abs=1e-4)
 
 
 def test_parse_check_forces_fail_on_any_hard_difference():

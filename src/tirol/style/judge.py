@@ -26,9 +26,10 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 JUDGE_MODEL = "gemini-3.8-flash"
-# conservative price (EUR = USD, rounded up); measured 2026-12-10: ~2.5k input + ~0.5k output tokens per check
-JUDGE_IN_PER_MTOK = 1.0
-JUDGE_OUT_PER_MTOK = 5.0
+# EUR = USD, the rates from 2027-01-01 (half of this until then, so checks are over-counted by < €0.005 in 2026;
+# https://aistudio.google.com/docs/pricing, read 2026-12-12); ~2.5-2.9k input + ~0.5k output tokens per check
+JUDGE_IN_PER_MTOK = 1.5
+JUDGE_OUT_PER_MTOK = 7.5
 JUDGE_EST_EUR = 0.01
 JUDGE_SIDE = 1024  # both images are downscaled to this longest side
 
@@ -64,15 +65,27 @@ glow or shadows. Also list objects of image 1 missing from image 2.
 table or sofa (vases, cushions, throws, books); garden furniture outside the glass is not an addition."""
 
 
-def judge_prompt(expected: list[str] | None = None) -> str:
-    """The judge prompt: architecture checks + the additions checklist (expected = plan items the camera sees)."""
+def judge_prompt(expected: list[str] | None = None, request: str = "", request_adds: bool = False) -> str:
+    """The judge prompt: architecture checks + the additions checklist (expected = plan items the camera sees).
+    `request` = the edit that was asked for (`tirol.style.edit`); with `request_adds` its item is a wanted addition."""
     exp = (
         "The plan has these items in view (some may be rendered faintly in image 1, e.g. built-in cabinets that look "
         f"like plain wall; they are not additions): {', '.join(dict.fromkeys(expected))}.\n"
         if expected
         else ""
     )
-    return PROMPT + ADDITIONS.format(expected=exp)
+    prompt = PROMPT + ADDITIONS.format(expected=exp)
+    if request:
+        prompt += (
+            f'\nImage 2 was edited on request: <<{request}>>. Add to the JSON: "request_done": true if image 2 clearly '
+            "shows the requested result, else false."
+        )
+        if request_adds:
+            prompt += (
+                " The requested item itself is wanted: do not list it as added and do not fail for it. Anything else "
+                "that image 1 lacks, a second copy of it included, still counts."
+            )
+    return prompt
 
 
 @dataclass
@@ -86,6 +99,7 @@ class StructureCheck:
     differences: list[str] = field(default_factory=list)
     added: list[dict] = field(default_factory=list)
     removed: list[str] = field(default_factory=list)
+    request_done: bool | None = None  # only for edits: is the requested result visible?
     model: str = JUDGE_MODEL
     cost_eur: float = 0.0
 
@@ -99,7 +113,8 @@ class StructureCheck:
 
     def summary(self) -> str:
         adds = [f"added {a.get('what', '?')} ({a.get('where', '')})" for a in self.failing_additions]
-        diffs = "; ".join([*self.differences, *adds])
+        undone = ["requested edit not visible"] if self.request_done is False else []
+        diffs = "; ".join([*undone, *self.differences, *adds])
         return f"{self.verdict.upper()} {self.score}/10" + (f" — {diffs}" if diffs and not self.passed else "")
 
     def save(self, path: Path) -> None:
@@ -121,9 +136,10 @@ def parse_check(text: str) -> StructureCheck:
         differences=[str(x) for x in d.get("differences", [])],
         added=[a if isinstance(a, dict) else {"what": str(a), "kind": "furniture"} for a in d.get("added", []) or []],
         removed=[str(x) for x in d.get("removed", []) or []],
+        request_done=d["request_done"] if isinstance(d.get("request_done"), bool) else None,
     )
     hard = chk.camera == "different" or "different" in (chk.walls_openings, chk.windows_glazing, chk.kitchen)
-    if hard or chk.failing_additions or chk.verdict not in ("pass", "fail"):
+    if hard or chk.failing_additions or chk.request_done is False or chk.verdict not in ("pass", "fail"):
         chk.verdict = "fail"
     return chk
 
@@ -145,6 +161,8 @@ def check_structure(
     camera: str = "",
     style: str = "",
     expected: list[str] | None = None,
+    request: str = "",
+    request_adds: bool = False,
 ) -> StructureCheck:
     """One paid judge call (~€0.005); recorded in the spend ledger. Budget is checked by the caller."""
     from google import genai
@@ -167,7 +185,7 @@ def check_structure(
         resp = client.models.generate_content(
             model=JUDGE_MODEL,
             contents=[
-                judge_prompt(expected),
+                judge_prompt(expected, request, request_adds),
                 types.Part.from_bytes(data=_jpeg(base), mime_type="image/jpeg"),
                 types.Part.from_bytes(data=_jpeg(mood), mime_type="image/jpeg"),
             ],

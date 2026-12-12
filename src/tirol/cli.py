@@ -15,6 +15,7 @@ Styles:        styles                        list model/styles/*.json
                style-validate <name>         validate a style profile + check any referenced GLB assets
                style-status [variant ...]    check age/staleness (> 24h) of styled & AI mood renders
                mood <variant> [options]      Layer-2 AI mood renders via Gemini (dry run unless --yes; budget cap)
+               mood <variant> --cam <c> --fix|--add "…" [--box …]   repair one mood / add a decor item (paid, dry run)
                mood --spend                  show the Gemini spend ledger vs. GEMINI_BUDGET_EUR
                style-schema                  write model/styles/style.schema.json
 Products:      products                      check the product registry model/products/*.json (exit 1 on errors)

@@ -61,6 +61,7 @@ uv run python scripts/blender/run.py --variant <name>   # Blender top/bird's-eye
 uv run python scripts/variant_discussion.py [name]      # sketch | render discussion sheets (docs/figures/variant_discussion/)
 uv run tirol mood <name> [--cam a,b] [--yes]   # Layer-2 AI mood via Gemini (Pro 2K): dry run unless --yes;
                                                                    # €20 cap (GEMINI_BUDGET_EUR), `tirol mood --spend` = ledger
+uv run tirol mood <name> --cam <c> --fix "…" | --add "…" [--box x0,y0,x1,y1|diff:N] [--ref photo|base] [--yes]   # repair one mood area / add decor (paid)
 uv run tirol products [<name> | angles <id> | add-photo <id> <file|url> --view V]   # product registry model/products/ (docs/tools/products.md)
 uv run tirol style-status [<name>]                     # check age (>24h) of styled & AI mood renders before rerunning
 uv run tirol cad [--variant <name> | --all-variants | --all]        # LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM in parallel (opt-in)

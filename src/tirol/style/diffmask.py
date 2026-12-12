@@ -29,6 +29,13 @@ class DiffResult:
     new_edge_share: float  # new-edge pixels / all pixels
     region_share: float  # boxed region area / image area
     boxes: list[tuple[int, int, int, int]] = field(default_factory=list)  # x, y, w, h at WIDTH scale, largest first
+    height: int = 0  # image height at WIDTH scale
+
+    @property
+    def fractions(self) -> list[tuple[float, float, float, float]]:
+        """The boxes as x0, y0, x1, y1 fractions of the image (`tirol mood --fix … --box diff:N`)."""
+        h = self.height
+        return [(x / WIDTH, y / h, (x + w) / WIDTH, (y + bh) / h) for x, y, w, bh in self.boxes]
 
     def summary(self) -> str:
         return (
@@ -83,7 +90,7 @@ def diff_arrays(b, m) -> DiffResult:
     kept = np.zeros_like(mask)
     for x, y, w, h in boxes:
         kept[y : y + h, x : x + w] |= mask[y : y + h, x : x + w]
-    return DiffResult(float(new.mean()), float(kept.mean()), boxes)
+    return DiffResult(float(new.mean()), float(kept.mean()), boxes, b.shape[0])
 
 
 def diff_mood(base: Path, mood: Path, overlay: Path | None = None) -> DiffResult:
@@ -94,8 +101,9 @@ def diff_mood(base: Path, mood: Path, overlay: Path | None = None) -> DiffResult
     res = diff_arrays(b, m)
     if overlay is not None:
         vis = m.copy()
-        for x, y, w, h in res.boxes:
+        for n, (x, y, w, h) in enumerate(res.boxes, 1):
             cv2.rectangle(vis, (x, y), (x + w, y + h), (0, 0, 255), 2)
+            cv2.putText(vis, str(n), (x + 5, y + 22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
         overlay.parent.mkdir(parents=True, exist_ok=True)
         cv2.imwrite(str(overlay), np.hstack([b, vis]), [cv2.IMWRITE_JPEG_QUALITY, 85])
     return res
