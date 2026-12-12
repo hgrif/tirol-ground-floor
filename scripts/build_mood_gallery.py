@@ -1,16 +1,19 @@
 """Build the "Tirol 104 mood renders" gallery page (claude.ai artifact) from derived/ mood renders.
 
-One row per option (optie_1–5), one column per view; each image can be swapped for its Blender base render
+One section per option (optie_1–5): the shared views first, then the option's own views (EXTRA_VIEWS); each image can be swapped for its Blender base render
 (views/tirol_main/eye/<cam>.png). Images are inlined as JPEG data: URIs, so the page is a single index.html.
 
     uv run python scripts/build_mood_gallery.py        # -> site_mood/index.html
+    uv run python scripts/build_mood_gallery.py --title "Tirol 104 mood renders, 12 December" --out site_mood/2026-12-12
 
-Republish site_mood/index.html to the artifact (slug in docs/tools/mood_gallery.md, patch mode, keep the slug).
+Republish the index.html to its artifact (slugs in docs/tools/mood_gallery.md, patch mode, keep the slug).
 """
 
 from __future__ import annotations
 
+import argparse
 import base64
+import html
 import io
 import json
 from pathlib import Path
@@ -19,7 +22,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 DERIVED = ROOT / "derived"
-OUT = ROOT / "site_mood" / "index.html"
+OUT = ROOT / "site_mood"
+TITLE = "Tirol 104 mood renders"
 STYLE = "tirol_main"
 OPTS = [1, 2, 3, 4, 5]
 VIEWS = [
@@ -29,6 +33,13 @@ VIEWS = [
     ("dining_wide", "Dining (wide)"),
     ("dining_to_living", "Dining → living"),
 ]
+# Views only one option has (its own `cameras` in model/variants/), shown after the shared ones.
+EXTRA_VIEWS = {
+    2: [("dining_print", "Dining print")],
+    3: [("garden_side", "Garden side"), ("window_seat", "Window seat")],
+    4: [("round_table", "Round table"), ("sofa_garden", "Sofa → garden")],
+    5: [("living_lanterns", "Living, lanterns"), ("living_through_glass", "Living → dining, through the glass")],
+}
 WIDTH = 1200
 QUALITY = 80
 
@@ -67,6 +78,10 @@ LEGACY_CHECKS = {
 }
 
 
+def option_views(o: int) -> list[tuple[str, str]]:
+    return VIEWS + EXTRA_VIEWS.get(o, [])
+
+
 def views_dir(o: int) -> Path:
     return DERIVED / f"optie_{o}" / "views" / STYLE
 
@@ -93,7 +108,7 @@ def check_entry(sidecar: Path) -> dict:
 def collect() -> tuple[dict, dict]:
     img, checks = {}, {}
     for o in OPTS:
-        for v, _ in VIEWS:
+        for v, _ in option_views(o):
             mood = views_dir(o) / "mood" / f"{v}_mood.png"
             base = views_dir(o) / "eye" / f"{v}.png"
             if not mood.exists():
@@ -117,10 +132,10 @@ HEAD = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tirol 104 mood renders</title>
-<meta name="claude:search" content="Side-by-side comparison of AI photoreal mood renders for five ground-floor renovation options of a Utrecht terraced house. Five eye-level views per option, a toggle to swap each image for its Blender base render, and a lightbox with arrow-key navigation. Looks like a design review contact sheet.">
+<title>__TITLE__</title>
+<meta name="claude:search" content="Side-by-side comparison of AI photoreal mood renders for five ground-floor renovation options of a Utrecht terraced house. Five shared eye-level views per option plus extra views of its own, a toggle to swap each image for its Blender base render, and a lightbox with arrow-key navigation. Looks like a design review contact sheet.">
 <style>
-/* Layout idea: one row per option, one column per view; each row scrolls sideways on small screens. */
+/* Layout idea: one section per option, five columns of shared views, its own views below; each row scrolls sideways on small screens. */
 :root{
   --bg:#f3f4f2; --panel:#ffffff; --ink:#1d2421; --muted:#5d6a64; --line:#d9ded9; --accent:#1f6f5c; --accent-ink:#ffffff;
   --font-display:"Fraunces", Georgia, serif; --font-body:"IBM Plex Sans", system-ui, sans-serif;
@@ -153,7 +168,7 @@ h2{font:600 19px/1.2 var(--font-display);margin:0 0 8px}
 .badge.new{border-color:var(--muted);color:var(--muted)}
 @media (max-width:1300px){
   .scroller{overflow-x:auto;padding-bottom:8px}
-  .row{grid-template-columns:repeat(5,min(70vw,320px))}
+  .row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(70vw,320px)}
 }
 #lb{position:fixed;inset:0;background:rgba(8,12,10,.94);display:none;flex-direction:column;z-index:10;color:#eef3f0}
 #lb.open{display:flex}
@@ -174,8 +189,8 @@ h2{font:600 19px/1.2 var(--font-display);margin:0 0 8px}
 <body>
 <header>
   <div>
-    <h1>Tirol 104 mood renders</h1>
-    <p>Five ground-floor options, five eye-level views each (blank where not rendered yet). Click an image to enlarge it; ← → step through the option's views, ↑ ↓ switch option.</p>
+    <h1>__TITLE__</h1>
+    <p>Five ground-floor options, five shared eye-level views each, followed by views only that option has. Click an image to enlarge it; ← → step through the option's views, ↑ ↓ switch option.</p>
   </div>
   <div class="seg" role="group" aria-label="Image source">
     <button id="t-mood" type="button" aria-pressed="true">Mood</button>
@@ -214,7 +229,7 @@ const grid=document.getElementById("grid");
 OPTS.forEach(o=>{
   const sec=document.createElement("section");
   let h=`<h2>optie_${o}</h2><div class="scroller"><div class="row">`;
-  VIEWS.forEach(([v,name],vi)=>{
+  VIEWS[o].forEach(([v,name],vi)=>{
     if(!has(o,v)){h+=`<div class="cell empty"><div class="ph">not rendered</div><div class="cap"><b>${name}</b></div></div>`;return;}
     const c=CHECKS[o+"_"+v];
     const b=c?`<span class="badge${c.verdict==="fail"?" warn":""}">${badge(c)}</span>`:`<span class="badge new">not checked</span>`;
@@ -226,11 +241,11 @@ function press(ids,on){ids.forEach(([id,m])=>document.getElementById(id).setAttr
 function setMode(m){
   mode=m;
   press([["t-mood","mood"],["t-base","base"],["l-mood","mood"],["l-base","base"]],m);
-  document.querySelectorAll("button.cell").forEach(c=>{c.querySelector("img").src=src(c.dataset.o,VIEWS[c.dataset.v][0],m)});
+  document.querySelectorAll("button.cell").forEach(c=>{c.querySelector("img").src=src(c.dataset.o,VIEWS[c.dataset.o][c.dataset.v][0],m)});
   if(lb)showLb();
 }
 function showLb(){
-  const [v,name]=[VIEWS[lb.v][0],VIEWS[lb.v][1]];
+  const [v,name]=VIEWS[lb.o][lb.v];
   const c=CHECKS[lb.o+"_"+v];
   const t=document.getElementById("lbtitle");
   t.textContent=`optie_${lb.o} · ${name} · ${mode==="mood"?"Mood":"Blender render"}`;
@@ -240,8 +255,19 @@ function showLb(){
 function open_(vi,o){lb={v:+vi,o:+o};document.getElementById("lb").classList.add("open");showLb();document.getElementById("lbclose").focus();}
 function close_(){lb=null;document.getElementById("lb").classList.remove("open");}
 // step to the next/previous view (or option) that has a render
-function step(d){if(!lb)return;for(let i=0;i<VIEWS.length;i++){lb.v=(lb.v+d+VIEWS.length)%VIEWS.length;if(has(lb.o,VIEWS[lb.v][0]))break;}showLb();}
-function stepOpt(d){if(!lb)return;const n=OPTS.length;for(let i=0;i<n;i++){lb.o=((lb.o-1+d+n)%n)+1;if(has(lb.o,VIEWS[lb.v][0]))break;}showLb();}
+function step(d){if(!lb)return;const V=VIEWS[lb.o],n=V.length;for(let i=0;i<n;i++){lb.v=(lb.v+d+n)%n;if(has(lb.o,V[lb.v][0]))break;}showLb();}
+// same view in the next option; for a view only this option has, the next option's first render
+function stepOpt(d){
+  if(!lb)return;
+  const n=OPTS.length,id=VIEWS[lb.o][lb.v][0];
+  const shared=OPTS.some(o=>o!==lb.o&&VIEWS[o].some(([v])=>v===id));
+  for(let i=0;i<n;i++){
+    lb.o=((lb.o-1+d+n)%n)+1;
+    const k=VIEWS[lb.o].findIndex(([v])=>(!shared||v===id)&&has(lb.o,v));
+    if(k>=0){lb.v=k;break;}
+  }
+  showLb();
+}
 grid.addEventListener("click",e=>{const c=e.target.closest("button.cell");if(c)open_(c.dataset.v,c.dataset.o)});
 document.getElementById("t-mood").onclick=()=>setMode("mood");
 document.getElementById("t-base").onclick=()=>setMode("base");
@@ -266,17 +292,22 @@ document.addEventListener("keydown",e=>{
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--title", default=TITLE, help="page title and heading")
+    ap.add_argument("--out", type=Path, default=OUT, help="output folder (default: site_mood/)")
+    args = ap.parse_args()
+    out = args.out.resolve() / "index.html"
     img, checks = collect()
     js = (
         f"const OPTS={json.dumps(OPTS)};\n"
-        f"const VIEWS={json.dumps([list(v) for v in VIEWS], ensure_ascii=False)};\n"
+        f"const VIEWS={json.dumps({o: option_views(o) for o in OPTS}, ensure_ascii=False)};\n"
         f"const CHECKS={json.dumps(checks, ensure_ascii=False)};\n"
         f"const IMG={json.dumps(img)};"
     )
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(HEAD + js + SCRIPT)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(HEAD.replace("__TITLE__", html.escape(args.title)) + js + SCRIPT)
     n_mood = sum(k.endswith("_mood") for k in img)
-    print(f"{OUT.relative_to(ROOT)}: {n_mood} mood images, {OUT.stat().st_size / 1e6:.1f} MB")
+    print(f"{out}: {n_mood} mood images, {out.stat().st_size / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":
