@@ -127,7 +127,23 @@ Each `passes/<cam>/` folder contains pixel-aligned `clay.png`, `depth.png`, `edg
        items the camera sees (with vertical framing, `tirol.style.visibility`) and ends with a binding NOTHING ADDED
        block; no reference board is sent. `--loose` restores the old prompt and boards.
     5. **Free diff map:** `tirol mood <v> --cam <c> --diff` boxes the regions where the published mood has edges the
-       base lacks (`_work/mood_diff/<style>/<cam>.jpg`); a triage aid, not a gate.
+       base lacks (`_work/mood_diff/<style>/<cam>.jpg`); a triage aid, not a gate. It numbers the regions and prints
+       each as a `--box` for an edit.
+  - **Edit one mood instead of regenerating it (2026-12-12, `src/tirol/style/edit.py`)** — one `--cam`, Nano Banana 3,
+    dry run unless `--yes`, ~€0.06–0.09 incl. the check; same budget cap and ledger.
+    - `--fix "<what it should look like>"` repairs a wrong area. A passing result replaces the picture; the previous
+      one is kept as `_work/mood_attempts/<style>/<cam>_<n>_before.png`.
+    - `--add "<item>"` adds a decor item that is not in the plan, written as `mood/<cam>_<tag>.png` (`--tag`, default
+      `decor`), so `<cam>_mood.png` stays true to the plan. Stack items with `--from decor`.
+    - `--box x0,y0,x1,y1` (fractions, top left = 0,0; repeatable) or `--box diff:N` limits the edit: a binary mask goes
+      to the model and the result is pasted back through it locally, so pixels away from the box stay the originals.
+      The dry run writes a free preview to `_work/mood_edit/<style>/<cam>.jpg`. Include the item's shadow in the box.
+      Without `--box` it is a text edit of the whole picture: better blending, but anything may shift a little.
+    - `--ref <photo>` = the product to show; `--ref base` = the Blender render, for repairs of shapes and positions.
+    - Word it positively ("the ceiling is bare white plaster", not "no lamp").
+    - The structure judge is told the request: it fails when the result is not visible, and accepts the added item.
+      It still judges the whole picture, so an older flaw elsewhere can block a good fix (`--keep-failed`).
+    - An item that should stay belongs in the plan's `decor` slot ([decor](tools/decor.md)), not only in a picture.
   - **Models:** `--model nb3` = Nano Banana 3 (`gemini-nano-banana-3`, released 2026-12-08, $0.0504 per 2K
     image plus thinking and input, about half of Pro), `nb21` = Nano Banana 2.1, `flash` = Nano Banana 2. nb3 is the default since 2026-12-10 (pilot in
     docs/roadmap.md).
@@ -138,6 +154,8 @@ uv run tirol mood optie_1 --yes                             # NB3 2K, the 4 hero
 uv run tirol mood optie_1 --cam living_to_kitchen --model nb3 --yes   # Nano Banana 3 (~€0.07-0.09 + <€0.01 check)
 uv run tirol mood optie_1 --cam living_to_kitchen --check-only --yes  # judge the published mood only
 uv run tirol mood optie_1 --cam living_to_kitchen --diff    # free: box what the mood added vs the base
+uv run tirol mood optie_1 --cam living_to_kitchen --fix "the ceiling is bare white plaster" --box diff:1   # repair (dry run)
+uv run tirol mood optie_1 --cam living_front --add "a round woven wall basket" --box 0.1,0.2,0.3,0.5 --ref basket.jpg
 uv run tirol mood optie_1 --cam dining_wide --yes           # just the dining-table view
 uv run tirol mood optie_1 --cam living_front --yes          # one shot (~€0.22)
 uv run tirol mood --spend
