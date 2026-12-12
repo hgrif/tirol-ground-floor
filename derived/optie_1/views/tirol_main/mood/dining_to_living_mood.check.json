@@ -6,6 +6,9 @@
  "windows_glazing": "same",
  "kitchen": "same",
  "differences": [],
+ "added": [],
+ "removed": [],
+ "request_done": true,
  "model": "gemini-3.8-flash",
- "cost_eur": 0.0037
+ "cost_eur": 0.0082
 }
