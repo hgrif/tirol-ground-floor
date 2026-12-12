@@ -116,7 +116,8 @@ A non-zero exit of `render-variant` (design-check errors) only prints a note: th
 as `geometry.json` was written. Outputs in `derived/<name>/`:
 
 - `model/model.blend`, `model/model.glb` (gitignored)
-- `views/neutral/top_ortho.png`: plan cut at 1.2 m with room labels (placed in free floor, away from furniture).
+- `views/neutral/top_ortho.png`: plan cut at 1.2 m with room labels (placed in free floor, away from furniture;
+  short name + area, without the "(…)" or ": …" explanation in the room's name).
 - `views/neutral/birdseye.png`: bird's-eye cut-away (walls at 2.25 m) with the furniture, no labels.
 - `views/neutral/eye_level.png`: 1.6 m eye height from the living room towards the kitchen/dining extension. Override
   per variant with an optional `variant.camera = {"location": [x, y, z], "target": [x, y, z], "lens": mm}`

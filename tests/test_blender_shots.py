@@ -15,11 +15,16 @@ CAMS = {
 
 
 @pytest.fixture(scope="module")
-def build():
+def shots():
     spec = importlib.util.spec_from_file_location("blender_shots", ROOT / "scripts/blender/shots.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.build_shots
+    return mod
+
+
+@pytest.fixture(scope="module")
+def build(shots):
+    return shots.build_shots
 
 
 def keys(shots):
@@ -50,3 +55,16 @@ def test_only_unknown_view_is_never_silent(build, capsys):
         build(CAMS, 0.7, variant=True, styled=True, only={"nope"})
     assert keys(build(CAMS, 0.7, variant=True, styled=True, only={"nope", "eye/a"})) == ["eye/a"]
     assert "nope" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    ("name", "label"),
+    [
+        ("Living room", "Living room\n5.2 m²"),
+        ("Kitchen (extension: bay + strip behind the 1985 rear wall)", "Kitchen\n5.2 m²"),
+        ("Front room: study / flex (TV) room (use open)", "Front room\n5.2 m²"),
+        ("Stair + under-stair cupboard", "Stair +\nunder-stair\ncupboard\n5.2 m²"),
+    ],
+)
+def test_labels_show_the_short_room_name(shots, name, label):
+    assert shots.label_text(name, 5.2) == label

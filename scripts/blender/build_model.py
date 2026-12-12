@@ -44,7 +44,7 @@ import garden_photo
 import light_fittings
 import materials as styled_materials
 import wall_art
-from shots import LABEL_Z_TOP, build_shots
+from shots import LABEL_Z_TOP, build_shots, label_text
 
 from tirol.stair import runner_strips
 
@@ -1006,7 +1006,14 @@ def build(geo: dict, style: dict | None = None) -> dict:
     ceiling_mat = smats["ceiling"] if styled else material("ceiling", (0.95, 0.95, 0.93), roughness=0.9)
     if styled and geo.get("footprint"):  # seamless subfloor under wall doorway thresholds
         prism("Floor_threshold_slab", geo["footprint"], -0.024, -0.002, cols["Floors"], smats["floor"])
-    item_rings = [clean_ring(it["polygon"]) for it in geo.get("items", []) if it.get("z0", 0) < 1000]
+    # everything the plan view shows from above: furniture, hanging items and floor lamps
+    item_rings = [clean_ring(it["polygon"]) for it in geo.get("items", [])]
+    for f in geo.get("lighting") or []:
+        if f.get("type") == "floor_lamp":
+            item_rings += [
+                [(x * MM + dx, y * MM + dy) for dx, dy in ((-0.2, -0.2), (0.2, -0.2), (0.2, 0.2), (-0.2, 0.2))]
+                for x, y in f["points"]
+            ]
     ceilings_objs = []
     for i, r in enumerate(geo["rooms"]):
         if styled:
@@ -1030,6 +1037,7 @@ def build(geo: dict, style: dict | None = None) -> dict:
         cu.materials.append(label_mat)
         lab = bpy.data.objects.new(f"{r['id']}_label", cu)
         lab.location = (x, y, 0.005)
+        lab.visible_shadow = False  # lifted above the furniture in the plan view: no ghost text on cabinets
         cols["Labels"].objects.link(lab)
         ceil_z = r["ceiling_height"] * MM
         c_ob = prism(f"{r['id']}_ceiling", r["polygon"], ceil_z, ceil_z + CEILING_T, cols["Ceilings"], ceiling_mat)
@@ -1561,13 +1569,6 @@ def sectioned_copy(w, z: float, coll, suffix: str):
     ob = bpy.data.objects.new(f"{w.name}{suffix}", me)
     coll.objects.link(ob)
     return ob
-
-
-def label_text(name: str, area: float) -> str:
-    name = name.replace(" (", "\n(") if len(name) > 14 else name
-    if len(name) > 18 and "\n" not in name:
-        name = name.replace(" + ", " +\n", 1)
-    return f"{name}\n{area:.1f} m²"
 
 
 def _poly_edges_with_inward(

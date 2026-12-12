@@ -1,11 +1,23 @@
-"""Which pictures build_model.render_all makes for a plan (pure Python, no bpy: tested in tests/test_blender_shots.py)."""
+"""Which pictures build_model.render_all makes for a plan, and their room labels (pure Python, no bpy: tested in tests/test_blender_shots.py)."""
 
 from __future__ import annotations
 
+import re
+import textwrap
+
+LABEL_WIDTH = 18  # characters per line: ~2.4 m on the floor at the large label size
 LABEL_Z_TOP = 2.9  # m, labels are lifted above all geometry for the top view
 
 # (key, resolution, visible wall collection, ceilings?, label z (None = no labels), exterior?)
 Shot = tuple[str, tuple[int, int], str, bool, "float | None", bool]
+
+
+def label_text(name: str, area: float) -> str:
+    """Floor label: the short room name (no "(…)" or ": …" explanation; those stay in the reports) and its area."""
+    short = re.sub(r"\s*\([^)]*\)", "", name).split(":")[0].strip() or name
+    return "\n".join(
+        [*textwrap.wrap(short, LABEL_WIDTH, break_long_words=False, break_on_hyphens=False), f"{area:.1f} m²"]
+    )
 
 
 def build_shots(
