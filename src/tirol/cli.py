@@ -32,6 +32,8 @@ Parts (mix):   parts [<slot>]                slots, parts and which variants use
                compare-slot <slot> --on <variant>   every part of a slot side by side (derived/_compare/)
 Edit ops:      op <command> <variant> ...    edit a variant / its parts and re-run the checks (`tirol op help`)
                fit <op command ...>          fits / does not fit / insufficient evidence for an op, without writing
+Dashboard:     dashboard [--text]            live page: what is up to date, what is behind (http://localhost:8770)
+               dashboard --mark-published <page> <version>   record a publish of a claude.ai page
 Share view:    share-view-status             is the published 3D viewer behind the Blender models? (exit 1 if so)
                share-view-status --mark-published <version>   record a publish (from site_share/source.json)
 CAD & All:     cad [options]                 LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM (.FCStd/.step/.ifc/SVG) in parallel
@@ -245,6 +247,10 @@ def main() -> None:
             print("WARNING missing GLB assets (will fall back to procedural meshes):")
             for m in missing_assets:
                 print(f"  - {m}")
+    elif cmd == "dashboard":
+        from tirol.dashboard.serve import main as dashboard
+
+        sys.exit(dashboard(args[1:]))
     elif cmd == "share-view-status":
         from tirol.share_view.status import main as share_view_status
 

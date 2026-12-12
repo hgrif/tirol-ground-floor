@@ -53,3 +53,5 @@ uv run python scripts/build_furniture_catalog.py --force       # render even whe
 - **Republish:** `publish_files` with the artifact slug from `derived/_compare/furniture_catalog/ARTIFACT` (one line:
   slug), `index.html` only. The page carries its images inline as data: URIs (~6 MB; decor pictures and artworks at 480 px): the claude.ai viewer did not
   load the artifact's own image files by relative path (2026-12-10). `renders/` and `photos/` stay on disk as sources.
+- **Record it:** `uv run tirol dashboard --mark-published furniture_catalog <new artifact version>` after committing the
+  sources, then commit `docs/tools/published.json` ([dashboard.md](dashboard.md)).
