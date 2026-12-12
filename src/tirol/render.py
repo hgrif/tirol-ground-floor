@@ -25,6 +25,82 @@ CONF_COLOURS = {
 }
 
 
+_CONF_TAG = {
+    "measured_on_site": "site",
+    "original_drawing": "1985",
+    "extension_drawing": "1995",
+    "funda_indicative": "Funda",
+    "estimate": "est.",
+}
+
+
+def _dim_label(val_mm: float, wall: dict, measured_ids: set[str]) -> str:
+    mb = set(wall.get("measured_by") or ())
+    conf = wall.get("confidence", "")
+    if conf == "measured_on_site" or bool(mb & measured_ids):
+        return f"{val_mm:.0f} (site)"
+    tag = _CONF_TAG.get(conf, conf or "model")
+    prefix = "" if conf == "original_drawing" else "≈"
+    return f"{prefix}{val_mm:.0f} ({tag})"
+
+
+def _default_title(plan: Plan) -> str:
+    meta = plan.raw.get("meta") or {}
+    parts: list[str] = ["current situation"]
+    if version := meta.get("version"):
+        parts.append(f"v{version}")
+    log = meta.get("measurement_log") or []
+    if log:
+        latest = max((e.get("measured_on", "") for e in log), default="")
+        parts.append(f"{len(log)} site readings" + (f", {latest}" if latest else ""))
+    elif updated := meta.get("updated"):
+        parts.append(str(updated))
+    return f"Tirol 104 — ground floor ({', '.join(parts)})"
+
+
+def _plan_dimensions(plan: Plan) -> list[tuple[tuple[float, float], tuple[float, float], float, str, bool]]:
+    """Compute the 5 key dimension annotations dynamically from ``plan``."""
+    walls = {w["id"]: w for w in plan.walls}
+    dims: list[tuple[tuple[float, float], tuple[float, float], float, str, bool]] = []
+    w_left = walls.get("W_left")
+    w_front = walls.get("W_front")
+    w_party = walls.get("W_party")
+    w_rear = walls.get("W_rear_orig")
+    w_dining = walls.get("X_rear_dining")
+    w_xright = walls.get("X_right")
+    w_bf = walls.get("X_berging_front")
+
+    lx = w_left["path"][0][0] if w_left else 0.0
+    fy = w_front["path"][0][1] if w_front else 0.0
+    if w_party:
+        px = w_party["path"][0][0]
+        dims.append(((lx, fy), (px, fy), -900, _dim_label(px - lx, w_party, {"M24", "M25"}), True))
+        if w_rear:
+            ry = w_rear["path"][0][1]
+            dims.append(((px, fy), (px, ry), 900, _dim_label(ry - fy, w_rear, {"M26", "M27"}), False))
+    if w_rear and w_dining and w_xright:
+        rear_outer_y = w_rear["path"][0][1] + w_rear["thickness"]
+        dining_y = w_dining["path"][0][1]
+        dining_x0 = w_dining["path"][0][0]
+        rx = w_xright["path"][0][0]
+        dims.append(
+            (
+                (rx, rear_outer_y),
+                (rx, dining_y),
+                900,
+                _dim_label(dining_y - rear_outer_y, w_dining, {"M54", "M55"}),
+                False,
+            )
+        )
+        dims.append(((dining_x0, dining_y), (rx, dining_y), 1300, _dim_label(rx - dining_x0, w_dining, {"M56"}), True))
+    if w_bf and len(w_bf["path"]) >= 2:
+        p0, p1 = w_bf["path"][0], w_bf["path"][-1]
+        x_lo, x_hi = min(p0[0], p1[0]), max(p0[0], p1[0])
+        y_bf = p0[1]
+        dims.append(((x_lo, y_bf), (x_hi, y_bf), -700, _dim_label(x_hi - x_lo, w_bf, {"M95"}), True))
+    return dims
+
+
 def _dim(ax, a, b, offset, text, horizontal=True):
     (x1, y1), (x2, y2) = a, b
     if horizontal:
@@ -37,7 +113,9 @@ def _dim(ax, a, b, offset, text, horizontal=True):
         ax.text(x + 80, (y1 + y2) / 2, text, ha="left", va="center", fontsize=7, rotation=90)
 
 
-def render(plan: Plan, out=None, title="Tirol 104 — ground floor (current situation, v0.2)") -> None:
+def render(plan: Plan, out=None, title: str | None = None) -> None:
+    if title is None:
+        title = _default_title(plan)
     fig, ax = plt.subplots(figsize=(11, 15))
     for r in plan.rooms:
         p = room_polygon(r)
@@ -94,11 +172,8 @@ def render(plan: Plan, out=None, title="Tirol 104 — ground floor (current situ
         ax.plot(*d["point"], "o", ms=4, color="#0369a1")
         ax.text(d["point"][0] + 120, d["point"][1], "hwa", fontsize=6, color="#0369a1", va="center")
 
-    _dim(ax, (0, 0), (5200, 0), -900, "5200 (1985: 301.5 + 7 + 211.5)")
-    _dim(ax, (5200, 0), (5200, 8400), 900, "8400 (1985: 326.5 + 7 + 506.5)", horizontal=False)
-    _dim(ax, (5180, 8650), (5180, 10820), 900, "≈2170 (Funda)", horizontal=False)
-    _dim(ax, (650, 10820), (5180, 10820), 1300, "≈4530 (Funda 4.49)")
-    _dim(ax, (-1993, 2491), (-371, 2491), -700, "≈1620 (Funda 1.61)")
+    for a, b, offset, text, horizontal in _plan_dimensions(plan):
+        _dim(ax, a, b, offset, text, horizontal=horizontal)
 
     handles = [plt.Rectangle((0, 0), 1, 1, fc=c) for c in CONF_COLOURS.values()]
     ax.legend(handles, [f"wall: {k}" for k in CONF_COLOURS], loc="upper right", fontsize=7)

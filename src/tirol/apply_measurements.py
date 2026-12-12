@@ -29,8 +29,10 @@ from tirol.measurements import (
     READINGS,
     SPECS,
     Check,
+    Coord,
     MeasurementError,
-    SlantWall,
+    PointFixture,
+    RectFixture,
     expected_all,
     readings_in_order,
 )
@@ -108,36 +110,49 @@ def read_csv(path: Path = CSV_PATH) -> tuple[dict[str, Row], list[Row]]:
 
 
 # ---------------------------------------------------------------------------------------------------------------
-def run_specs(raw: dict, vals: dict[str, float]) -> dict[str, set[str]]:
+def run_specs(raw: dict, vals: dict[str, float]) -> tuple[dict[str, set[str]], list[str]]:
     """Apply all specs repeatedly until the plan stops changing (resolves chains between specs)."""
     for _ in range(MAX_PASSES):
         before = json.dumps(raw, sort_keys=True)
-        touched = {}
+        touched: dict[str, set[str]] = {}
+        warnings: list[str] = []
         for s in SPECS:
-            t = s.apply(raw, vals)
-            if t:
-                touched[s.key] = t
+            r = s.apply(raw, vals)
+            if r.touched:
+                touched[s.key] = r.touched
+            if r.warnings:
+                warnings.extend(r.warnings)
         if json.dumps(raw, sort_keys=True) == before:
-            return touched
+            return touched, warnings
     raise MeasurementError("measurements did not converge — conflicting readings?")
+
+
+def _probe_vals(raw: dict) -> dict[str, float]:
+    vals = {k: (v if v is not None else 1.0) for k, v in expected_all(raw).items()}
+    vals.update({k: 600.0 for k in ("M17", "M18", "M19", "M20")})
+    vals.update({"M48": 2800.0, "M49": 70.0, "M50": 110.0})
+    return vals
 
 
 def _probe(raw: dict) -> tuple[dict, dict[str, set[str]]]:
     """Dry run with the model's own expected readings (placeholders where the model has no value yet)."""
     probe = copy.deepcopy(raw)
-    vals = {k: (v if v is not None else 1.0) for k, v in expected_all(probe).items()}
-    vals.update({k: 600.0 for k in ("M17", "M18", "M19", "M20")})
-    vals.update({"M48": 2800.0, "M49": 70.0, "M50": 110.0})
-    return probe, run_specs(probe, vals)
+    vals = _probe_vals(probe)
+    touched, _ = run_specs(probe, vals)
+    return probe, touched
+
+
+def _coverage_from(touched: dict[str, set[str]]) -> dict[str, set[str]]:
+    by_el: dict[str, set[str]] = {}
+    for refs in touched.values():
+        for ref in refs:
+            by_el.setdefault(ref.split(":")[0], set()).add(ref)
+    return by_el
 
 
 def coverage(raw: dict) -> dict[str, set[str]]:
     """Per element: every field the registry can measure."""
-    by_el: dict[str, set[str]] = {}
-    for refs in _probe(raw)[1].values():
-        for ref in refs:
-            by_el.setdefault(ref.split(":")[0], set()).add(ref)
-    return by_el
+    return _coverage_from(_probe(raw)[1])
 
 
 def mapping(raw: dict) -> dict[str, list[str]]:
@@ -162,12 +177,15 @@ def apply(raw: dict, rows: dict[str, Row], notes: list[Row] | None = None) -> Re
         if e is not None and READINGS[rid][0].unit == "mm" and abs(v - e) > SUSPICIOUS_MM:
             res.warnings.append(f"{rid}: reading {v:.0f} differs {v - e:+.0f} mm from the model ({e:.0f}) — misread?")
 
-    cover = coverage(raw)
+    probe_vals = _probe_vals(raw)
+    probe_touched, _ = run_specs(copy.deepcopy(raw), probe_vals)
+    cover = _coverage_from(probe_touched)
     before = copy.deepcopy(raw)
 
     # 2. geometry
-    touched = run_specs(raw, vals)
+    touched, spec_warnings = run_specs(raw, vals)
     res.touched = touched
+    res.warnings.extend(spec_warnings)
     all_refs = set().union(*touched.values()) if touched else set()
     old, new = _flatten(before, all_refs), _flatten(raw, all_refs)
     res.changes = {r: (old[r], new[r]) for r in sorted(all_refs) if old[r] != new[r]}
@@ -200,8 +218,28 @@ def apply(raw: dict, rows: dict[str, Row], notes: list[Row] | None = None) -> Re
         el["source"] = (
             (base + " | " if base else "") + "site: " + ", ".join(f"{i} {d}" for i, d in el["measured_by"].items())
         )
+        # Union of fields covered in this pass + fields covered by prior sessions in el["measured_by"].
+        covered_el = set(fields_el.get(eid, set()))
+        seen_specs: set[str] = set()
+        for rid in el["measured_by"]:
+            if rid not in READINGS:
+                continue
+            spec = READINGS[rid][1]
+            if spec.key in seen_specs:
+                continue
+            seen_specs.add(spec.key)
+            if isinstance(spec, Coord):
+                spec_refs = probe_touched.get(spec.key, set())
+            elif isinstance(spec, (RectFixture, PointFixture)):
+                spec_refs = (
+                    probe_touched.get(spec.key, set()) if all(i in el["measured_by"] for i in spec.ids) else set()
+                )
+            else:
+                sub_vals = {i: probe_vals[i] for i in el["measured_by"] if i in probe_vals}
+                spec_refs = spec.apply(copy.deepcopy(before), sub_vals).touched if sub_vals else set()
+            covered_el |= {ref for ref in spec_refs if ref.split(":")[0] == eid}
         prior = el.get("confidence_before_site", el.get("confidence", ""))
-        if (cover.get(eid, set()) - fields_el.get(eid, set())) and el.get("confidence") != "measured_on_site":
+        if (cover.get(eid, set()) - covered_el) and el.get("confidence") != "measured_on_site":
             el["confidence_before_site"] = prior
             res.partial.append(eid)
         else:
@@ -210,17 +248,11 @@ def apply(raw: dict, rows: dict[str, Row], notes: list[Row] | None = None) -> Re
             el["confidence"] = "measured_on_site"
             res.complete.append(eid)
 
-    # 4. checks (diagonals) and slant-wall fit residuals
+    # 4. checks (diagonals)
     exp_after = expected_all(raw)
     for s in SPECS:
         if isinstance(s, Check) and s.key in vals:
             res.checks.append((s.key, vals[s.key], exp_after[s.key]))
-        if isinstance(s, SlantWall) and getattr(s, "residuals", None):
-            for p, d in s.residuals:
-                if abs(d) > 30:
-                    res.warnings.append(
-                        f"slanted wall: point ({p[0]:.0f}, {p[1]:.0f}) is {d:+.0f} mm off the fitted line"
-                    )
 
     # 5. log
     meta = raw.setdefault("meta", {})
@@ -228,12 +260,22 @@ def apply(raw: dict, rows: dict[str, Row], notes: list[Row] | None = None) -> Re
     for key, refs in touched.items():
         for i in spec_of[key].ids:
             if i in rows:
+                prev = log.get(i)
+                new_fields = {r: list(res.changes[r]) for r in sorted(refs) if r in res.changes}
+                if (
+                    not new_fields
+                    and prev is not None
+                    and prev.get("value_mm") == rows[i].value
+                    and prev.get("measured_on") == rows[i].measured_on
+                    and "fields" in prev
+                ):
+                    new_fields = prev["fields"]
                 log[i] = {
                     "id": i,
                     "value_mm": rows[i].value,
                     "measured_on": rows[i].measured_on,
                     "note": rows[i].note,
-                    "fields": {r: list(res.changes[r]) for r in sorted(refs) if r in res.changes},
+                    "fields": new_fields,
                 }
     for c in res.checks:
         r = rows[c[0]]

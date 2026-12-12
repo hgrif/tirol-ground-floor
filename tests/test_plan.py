@@ -1,7 +1,11 @@
+import copy
+
 import pytest
 
+from tirol.design.apply import apply_variant, list_variants, load_variant
 from tirol.export import export_geometry, opening_boxes
 from tirol.plan import Plan, footprint, room_table
+from tirol.render import _default_title, _plan_dimensions, render
 from tirol.validate import validate
 
 
@@ -38,3 +42,63 @@ def test_site_bearing_is_data_and_reaches_geometry():
     bad = Plan({**plan.raw, "site": {"garden_azimuth_deg": 400, "confidence": "guess"}})
     issues = " ".join(validate(bad))
     assert "garden_azimuth_deg" in issues and "site.confidence" in issues and "no source" in issues
+
+
+def test_validate_opening_height_bounds():
+    base = Plan.load().raw
+
+    # Negative sill
+    raw_neg_sill = copy.deepcopy(base)
+    raw_neg_sill["openings"][0]["sill"] = -10
+    assert any("sill -10 < 0" in i for i in validate(Plan(raw_neg_sill)))
+
+    # Non-positive height
+    raw_zero_h = copy.deepcopy(base)
+    raw_zero_h["openings"][0]["height"] = 0
+    assert any("height 0 <= 0" in i for i in validate(Plan(raw_zero_h)))
+
+    # sill + height exceeds wall height
+    raw_tall = copy.deepcopy(base)
+    o = next(o for o in raw_tall["openings"] if o["id"] == "O_toilet")
+    o["height"] = 2500  # W_toilet is 2471
+    assert any("O_toilet" in i and "exceeds wall W_toilet height 2471" in i for i in validate(Plan(raw_tall)))
+
+    # Exact fit (sill + height == wall height) is valid
+    raw_exact = copy.deepcopy(base)
+    o = next(o for o in raw_exact["openings"] if o["id"] == "O_toilet")
+    o["sill"] = 0
+    o["height"] = 2471
+    assert validate(Plan(raw_exact)) == []
+
+
+@pytest.mark.parametrize("name", list_variants())
+def test_all_variants_pass_opening_height_validation(name):
+    av = apply_variant(load_variant(name))
+    assert validate(av.plan, check_1985=False) == []
+
+
+def test_render_dynamic_dimensions_and_title(tmp_path):
+    plan = Plan.load()
+    title = _default_title(plan)
+    assert "v0.2.0" in title
+    assert "site readings" in title
+
+    dims = {text for _, _, _, text, _ in _plan_dimensions(plan)}
+    assert "5202 (site)" in dims
+    assert "8410 (site)" in dims
+    assert "2170 (site)" in dims
+    assert "≈4530 (Funda)" in dims
+    assert "≈1605 (Funda)" in dims
+
+    # Mutating plan geometry dynamically changes rendered dimension labels
+    raw2 = copy.deepcopy(plan.raw)
+    party = next(w for w in raw2["walls"] if w["id"] == "W_party")
+    party["path"][0][0] = 5250
+    party["path"][1][0] = 5250
+    dims2 = {text for _, _, _, text, _ in _plan_dimensions(Plan(raw2))}
+    assert "5250 (site)" in dims2
+    assert "5202 (site)" not in dims2
+
+    out_png = tmp_path / "plan.png"
+    render(plan, out=out_png)
+    assert out_png.exists() and out_png.stat().st_size > 1000

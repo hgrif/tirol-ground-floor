@@ -1,6 +1,6 @@
 # check-variant optie_5: OK
 
-**0 errors, 22 warnings, 16 info**
+**0 errors, 22 warnings, 18 info**
 
 ## Geometry validity
 
@@ -45,6 +45,8 @@
 
 - **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 644 mm to the soil stack (orthogonal run ~818 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
 - **info**: I_wc_fontein_walnut (hand_basin): 1189 mm to the soil stack (orthogonal run ~1666 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein_walnut, W_shaft`
+- **info**: K_island_o5 (kitchen_island, dishwasher): 10079 mm to the soil stack (orthogonal run ~13123 mm); 50 mm pipe at 1:100-1:50 fall needs 131-262 mm drop `K_island_o5, W_shaft`
+- **info**: K_island_o5 (kitchen_island, sink): 10763 mm to the soil stack (orthogonal run ~13928 mm); 40 mm pipe at 1:100-1:50 fall needs 139-279 mm drop `K_island_o5, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
@@ -53,7 +55,7 @@
 - **warning**: X_dining_kast (partition) removed: load-bearing status unknown - needs structural engineer `X_dining_kast`
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_storage_living_o5 (added) in load-bearing wall W_left: lintel / structural engineer `O_storage_living_o5, W_left`
-- **warning**: O_rear_merged_o5 (added) extends into the pier x 2600-3230 of W_rear_orig: pier + lintels: structural engineer `O_rear_merged_o5, W_rear_orig`
+- **warning**: O_rear_merged_o5 (added) extends into the pier x 2606-3202 of W_rear_orig: pier + lintels: structural engineer `O_rear_merged_o5, W_rear_orig`
 - **warning**: O_rear_merged_o5 (added) in load-bearing wall W_rear_orig: lintel / structural engineer `O_rear_merged_o5, W_rear_orig`
 - **warning**: O_dining_slide_o5 (added) in load-bearing wall X_rear_dining: lintel / structural engineer `O_dining_slide_o5, X_rear_dining`
 - **warning**: O_shed_window_o5 (added) in possibly load-bearing (unknown) wall X_kast: lintel / structural engineer `O_shed_window_o5, X_kast`
@@ -87,6 +89,8 @@ Soil stack (W_shaft centre) at (2830.5, 1080.0)
 |---|---|---|---:|---:|---:|---:|
 | I_wc_toilet_new | toilet_bowl_wall_hung |  | 644 | 818 | 110 | 8-16 |
 | I_wc_fontein_walnut | hand_basin |  | 1189 | 1666 | 40 | 17-33 |
+| K_island_o5 | kitchen_island | dishwasher | 10079 | 13123 | 50 | 131-262 |
+| K_island_o5 | kitchen_island | sink | 10763 | 13928 | 40 | 139-279 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|

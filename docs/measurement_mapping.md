@@ -31,7 +31,7 @@ Specs are applied repeatedly until nothing changes, which resolves chains (e.g. 
 | M109 | coord | `F_wc_ceiling_koof:polygon.1.0` = `F_wc_ceiling_koof:polygon.0.0` + reading | `F_wc_ceiling_koof:polygon.1.0`<br>`F_wc_ceiling_koof:polygon.2.0` |
 | M110 | coord | `F_wc_ceiling_koof:z0` = `R_toilet:ceiling_height` − reading | `F_wc_ceiling_koof:z0` |
 | M17, M18, M19, M20 | fixture | `F_hatch` rectangle: x1 = party face − dx, y0 = dy, size sx × sy | `F_hatch:polygon` |
-| M21 | coord | `R_hall:ceiling_height` = reading | `F_wc_ceiling_koof:z0`<br>`F_wc_ceiling_koof:z1`<br>`R_hall:ceiling_height`<br>`R_meterkast:ceiling_height`<br>`R_toilet:ceiling_height` |
+| M21 | coord | `R_hall:ceiling_height` = reading | `F_wc_ceiling_koof:z0`<br>`F_wc_ceiling_koof:z1`<br>`R_hall:ceiling_height`<br>`R_meterkast:ceiling_height`<br>`R_toilet:ceiling_height`<br>`W_mk:height`<br>`W_toilet:height` |
 | M22 | coord | `F_stair:risers` = reading | `F_stair:risers` |
 | M23 | coord | `F_stair:going` = reading | `F_stair:going` |
 | M24, M25 | coord | `W_party:path.0.0` = reading (mean over 2 readings, each with its own base) | `F_stair:polygon.1.0`<br>`F_stair:polygon.2.0`<br>`R_hall:polygon.1.0`<br>`R_hall:polygon.2.0`<br>`R_living:polygon.7.0`<br>`R_living:polygon.8.0`<br>`R_stair:polygon.1.0`<br>`R_stair:polygon.2.0`<br>`W_front:path.1.0`<br>`W_party:path.0.0`<br>`W_party:path.1.0`<br>`W_rear_orig:path.0.0`<br>`W_stair:path.2.0` |
@@ -55,7 +55,7 @@ Specs are applied repeatedly until nothing changes, which resolves chains (e.g. 
 | M44 | coord | `O_stair_kast:y_range.0` = `O_stair_kast:y_range.1` − reading | `O_stair_kast:y_range.0` |
 | M45 | coord | `O_stair_kast:height` = reading | `O_stair_kast:height` |
 | M46 | coord | `W_stair:thickness` = reading | `W_stair:thickness` |
-| M47 | coord | `R_living:ceiling_height` = reading | `R_living:ceiling_height`<br>`R_stair:ceiling_height`<br>`W_entree:height`<br>`W_mk:height`<br>`W_shaft:height`<br>`W_stair:height`<br>`W_toilet:height`<br>`W_wc_living:height` |
+| M47 | coord | `R_living:ceiling_height` = reading | `R_living:ceiling_height`<br>`R_stair:ceiling_height`<br>`W_entree:height`<br>`W_shaft:height`<br>`W_stair:height`<br>`W_wc_living:height` |
 | M48, M49, M50 | fixture | `F_stack` octagon: centre x, y = shaft living face − depth, diameter | `F_stack:polygon` |
 | M51 | coord | `levels:extension_floor_offset` = reading | `levels:extension_floor_offset` |
 | M52 | coord | `W_left:thickness` = − `O_rear_1:x_range.0` + reading | `R_kitchen_dining:polygon.1.0`<br>`R_kitchen_dining:polygon.2.0`<br>`R_storage:polygon.1.0`<br>`R_storage:polygon.2.0`<br>`W_front:path.0.0`<br>`W_left:thickness`<br>`X_berging_front:path.0.0`<br>`X_berging_kitchen:path.1.0` |

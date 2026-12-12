@@ -167,8 +167,26 @@ def check_clearances(ctx: Ctx) -> list[Finding]:
 
 
 # --- 4. walkways ----------------------------------------------------------------------------------------------
+def _side_rect(d: DoorGeom, sign: int, depth: float, pad: float) -> Polygon:
+    """Rectangle on side `sign` of `d`, extending `depth` from the face and `pad` past each jamb."""
+    (ax, ay), (bx, by) = d.ends
+    ux, uy = (bx - ax) / d.length, (by - ay) / d.length
+    nx, ny = d.n[0] * sign, d.n[1] * sign
+    h0, h1 = d.thickness / 2, d.thickness / 2 + depth
+    ax2, ay2 = ax - ux * pad, ay - uy * pad
+    bx2, by2 = bx + ux * pad, by + uy * pad
+    return Polygon(
+        [
+            (ax2 + nx * h0, ay2 + ny * h0),
+            (bx2 + nx * h0, by2 + ny * h0),
+            (bx2 + nx * h1, by2 + ny * h1),
+            (ax2 + nx * h1, ay2 + ny * h1),
+        ]
+    )
+
+
 class _RouteGraph:
-    """Eroded free floor at a given route width; components linked through passable openings."""
+    """Eroded free floor at a given route width; components linked through passable doors."""
 
     def __init__(self, ctx: Ctx, free: BaseGeometry, width: float):
         r = width / 2
@@ -177,8 +195,34 @@ class _RouteGraph:
         self.depth = r + 400  # the free disk must come within 400 mm of the door face
         n = len(self.parts)
         self.parent = list(range(n))
+        r_door = min(r, ROUTE_MIN / 2)
         for d in ctx.passable:
-            sides = [self.touching(d.approach(+1, self.depth)), self.touching(d.approach(-1, self.depth))]
+            if d.kind == "opening" or d.length <= 0:
+                continue  # openings are merged into `_walk_free` so erosion measures their clear width
+            door_box = d.box.difference(ctx.hard_bodies)
+            if door_box.is_empty:
+                continue
+            sides: list[list[int]] = []
+            for s in (+1, -1):
+                app = d.approach(s, self.depth)
+                cand = self.touching(app)
+                if not cand:
+                    sides.append([])
+                    continue
+                # Ensure the doorway face is connected within `free` (at least `2 * r_door` clear) to the approach,
+                # so the bridge cannot jump over a shallow hard item directly blocking the doorway.
+                half_s = _side_rect(d, s, self.depth + r_door, self.depth + r_door)
+                side_free = unary_union([free.intersection(half_s), door_box, d.approach(-s, r_door)])
+                passable_s = side_free.buffer(-r_door, join_style="round")
+                if passable_s.is_empty:
+                    sides.append([])
+                    continue
+                comps = [g for g in getattr(passable_s, "geoms", [passable_s]) if g.intersects(door_box)]
+                if not comps:
+                    sides.append([])
+                    continue
+                reach = unary_union(comps).intersection(app)
+                sides.append([i for i in cand if self.parts[i].intersects(reach)])
             if sides[0] and sides[1]:
                 for j in sides[0] + sides[1]:
                     self._union(sides[0][0], j)

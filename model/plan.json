@@ -119,7 +119,16 @@
     "value_mm": 2471.0,
     "measured_on": "2026-12-10",
     "note": "[laser]",
-    "fields": {}
+    "fields": {
+     "W_mk:height": [
+      2450,
+      2471
+     ],
+     "W_toilet:height": [
+      2450,
+      2471
+     ]
+    }
    },
    {
     "id": "M22",
@@ -514,11 +523,14 @@
    ],
    "thickness": 70,
    "grow": "left",
-   "height": 2450,
+   "height": 2471,
    "type": "partition",
    "load_bearing": false,
    "confidence": "measured_on_site",
-   "source": "WC inside 1.27 m (door → far wall) × 0.94 m (from front wall) (owner 2026-12-02). Same arrangement as 1985 p16 (WC ≈1.13 × 0.82 there)."
+   "source": "WC inside 1.27 m (door → far wall) × 0.94 m (from front wall) (owner 2026-12-02). Same arrangement as 1985 p16 (WC ≈1.13 × 0.82 there). | site: M21 2026-12-10",
+   "measured_by": {
+    "M21": "2026-12-10"
+   }
   },
   {
    "id": "W_mk",
@@ -539,13 +551,14 @@
    ],
    "thickness": 70,
    "grow": "right",
-   "height": 2450,
+   "height": 2471,
    "type": "partition",
    "load_bearing": false,
    "confidence": "measured_on_site",
-   "source": "Block (WC + meterkast) extends 1.435 m from the front wall on the hall side (owner 2026-12-02). Meterkast inside depth derived 0.355 m (1985: ≈0.35). | site: M07 2026-12-10",
+   "source": "Block (WC + meterkast) extends 1.435 m from the front wall on the hall side (owner 2026-12-02). Meterkast inside depth derived 0.355 m (1985: ≈0.35). | site: M07 2026-12-10, M21 2026-12-10",
    "measured_by": {
-    "M07": "2026-12-10"
+    "M07": "2026-12-10",
+    "M21": "2026-12-10"
    }
   },
   {

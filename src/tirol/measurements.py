@@ -93,13 +93,23 @@ class Near:
 
 @dataclass
 class Fields:
-    """Link: explicit field references, moved by ``factor × delta``."""
+    """Link: explicit field references, moved by ``factor × delta`` (or set to ``new`` when ``absolute=True``)."""
 
     refs: list[str]
     factor: float = 1
+    absolute: bool = False
 
     def resolve(self, raw: dict) -> list[str]:
         return [r for r in self.refs if get(raw, r, None) is not None]
+
+
+@dataclass
+class ApplyResult:
+    """Stateless result returned by ``Spec.apply()`` (field refs touched + any fit residuals/warnings)."""
+
+    touched: set[str] = field(default_factory=set)
+    residuals: list[tuple[tuple[float, float], float]] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -122,8 +132,8 @@ class Spec:
     def expected(self, raw: dict) -> dict[str, float | None]:
         raise NotImplementedError
 
-    def apply(self, raw: dict, vals: dict[str, float]) -> set[str]:
-        """Apply the available readings; return the set of field refs this spec determines."""
+    def apply(self, raw: dict, vals: dict[str, float]) -> ApplyResult:
+        """Apply the available readings; return an ApplyResult with the field refs this spec determines."""
         raise NotImplementedError
 
 
@@ -141,25 +151,32 @@ class Coord(Spec):
             return {r.id: None for r in self.readings}
         return {r.id: (old - eval_expr(raw, r.base)) / r.sign for r in self.readings}
 
-    def apply(self, raw, vals):
+    def apply(self, raw, vals) -> ApplyResult:
         present = [r for r in self.readings if r.id in vals]
         if not present:
-            return set()
+            return ApplyResult()
         values = [eval_expr(raw, r.base) + r.sign * vals[r.id] for r in present]
         new = num(sum(values) / len(values))
         old = get(raw, self.target, None)
-        linked: dict[str, float] = {}
+        linked_delta: dict[str, float] = {}
+        linked_abs: set[str] = set()
         if old is not None:
             for link in self.links:
+                is_abs = isinstance(link, Fields) and link.absolute
                 for ref in link.resolve(raw):
                     if ref != self.target:
-                        linked.setdefault(ref, link.factor)
+                        if is_abs:
+                            linked_abs.add(ref)
+                        else:
+                            linked_delta.setdefault(ref, link.factor)
         set_(raw, self.target, new)
         if old is not None:
             delta = new - old
-            for ref, factor in linked.items():
+            for ref, factor in linked_delta.items():
                 set_(raw, ref, num(get(raw, ref) + factor * delta))
-        return {self.target, *linked}
+            for ref in linked_abs:
+                set_(raw, ref, new)
+        return ApplyResult(touched={self.target, *linked_delta, *linked_abs})
 
 
 @dataclass
@@ -173,8 +190,8 @@ class Check(Spec):
     def expected(self, raw):
         return {self.key: self.predict(raw)}
 
-    def apply(self, raw, vals):
-        return set()
+    def apply(self, raw, vals) -> ApplyResult:
+        return ApplyResult()
 
 
 def _xy(raw: dict, ref: str) -> tuple[float, float]:
@@ -232,7 +249,7 @@ class KitchenFacets(Spec):
             out[diag.id] = math.dist(A, p)
         return out
 
-    def apply(self, raw, vals):
+    def apply(self, raw, vals) -> ApplyResult:
         A = kitchen_anchor(raw)
         touched = set()
         for seg, diag, idx in self._pairs():
@@ -248,7 +265,7 @@ class KitchenFacets(Spec):
             if room_ref:
                 set_(raw, room_ref, list(new))
                 touched |= {f"{room_ref}.0", f"{room_ref}.1"}
-        return touched
+        return ApplyResult(touched=touched)
 
 
 @dataclass
@@ -297,7 +314,7 @@ class SlantWall(Spec):
             self._r("r").id: xe - (a + b * yP),
         }
 
-    def apply(self, raw, vals):
+    def apply(self, raw, vals) -> ApplyResult:
         xe, yF, yP, yK, ys = self._levels(raw)
         pts = []
         for name, y in (("f", yF), ("r", yP), ("k", yK)):
@@ -308,14 +325,21 @@ class SlantWall(Spec):
         if all(i in vals for i in self.p0_ids):
             pts.append(p0_old)
         touched: set[str] = set()
+        residuals: list[tuple[tuple[float, float], float]] = []
+        warnings: list[str] = []
         if len(pts) >= 2:
             n = len(pts)
             my = sum(p[1] for p in pts) / n
             mx = sum(p[0] for p in pts) / n
             syy = sum((p[1] - my) ** 2 for p in pts)
+            if abs(syy) < 1e-12:
+                raise MeasurementError("slanted wall: cannot fit line — measured points share the same y coordinate")
             b = sum((p[1] - my) * (p[0] - mx) for p in pts) / syy
             a = mx - b * my
-            self.residuals = [(p, p[0] - (a + b * p[1])) for p in pts]
+            residuals = [(p, p[0] - (a + b * p[1])) for p in pts]
+            for p, d in residuals:
+                if abs(d) > 30:
+                    warnings.append(f"slanted wall: point ({p[0]:.0f}, {p[1]:.0f}) is {d:+.0f} mm off the fitted line")
 
             def line(y):
                 return num(a + b * y)
@@ -359,7 +383,7 @@ class SlantWall(Spec):
             xo = xe - vals[out_id]
             set_(raw, "X_slant:thickness", num((xin - xo) * math.cos(math.atan(b))))
             touched.add("X_slant:thickness")
-        return touched
+        return ApplyResult(touched=touched, residuals=residuals, warnings=warnings)
 
 
 @dataclass
@@ -382,15 +406,15 @@ class RectFixture(Spec):
         dx, dy, sx, sy = self.ids
         return {dx: px - max(xs), dy: min(ys), sx: max(xs) - min(xs), sy: max(ys) - min(ys)}
 
-    def apply(self, raw, vals):
+    def apply(self, raw, vals) -> ApplyResult:
         if not all(i in vals for i in self.ids):
-            return set()
+            return ApplyResult()
         dx, dy, sx, sy = (vals[i] for i in self.ids)
         x1 = get(raw, "W_party:path.0.0") - dx
         x0, y0, y1 = x1 - sx, dy, dy + sy
         poly = [[num(x0), num(y0)], [num(x1), num(y0)], [num(x1), num(y1)], [num(x0), num(y1)]]
         _upsert_fixture(raw, self.fixture_id, self.kind, poly)
-        return {f"{self.fixture_id}:polygon"}
+        return ApplyResult(touched={f"{self.fixture_id}:polygon"})
 
 
 @dataclass
@@ -417,14 +441,14 @@ class PointFixture(Spec):
         ix, iy, idia = self.ids
         return {ix: cx, iy: self._face(raw) - cy, idia: max(xs) - min(xs)}
 
-    def apply(self, raw, vals):
+    def apply(self, raw, vals) -> ApplyResult:
         if not all(i in vals for i in self.ids):
-            return set()
+            return ApplyResult()
         x, depth, dia = (vals[i] for i in self.ids)
         cx, cy, r = x, self._face(raw) - depth, dia / 2
         poly = [[num(cx + r * math.cos(k * math.pi / 4)), num(cy + r * math.sin(k * math.pi / 4))] for k in range(8)]
         _upsert_fixture(raw, self.fixture_id, self.kind, poly)
-        return {f"{self.fixture_id}:polygon"}
+        return ApplyResult(touched={f"{self.fixture_id}:polygon"})
 
 
 def _upsert_fixture(raw, fid, kind, poly):
@@ -945,10 +969,13 @@ def build_specs() -> list[Spec]:
                 [
                     "R_toilet:ceiling_height",
                     "R_meterkast:ceiling_height",
+                    "W_toilet:height",
+                    "W_mk:height",
                     "F_wc_ceiling_koof:z1",
-                    "F_wc_ceiling_koof:z0",
-                ]
-            )
+                ],
+                absolute=True,
+            ),
+            Fields(["F_wc_ceiling_koof:z0"]),
         ],
     )
     coord(
@@ -1242,8 +1269,6 @@ def build_specs() -> list[Spec]:
                 [
                     "R_stair:ceiling_height",
                     "W_entree:height",
-                    "W_toilet:height",
-                    "W_mk:height",
                     "W_stair:height",
                     "W_wc_living:height",
                     "W_shaft:height",

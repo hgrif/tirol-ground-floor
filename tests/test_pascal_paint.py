@@ -187,3 +187,54 @@ def test_cli_paint_flag_is_gone():
     # paint comes back through the plain `--pull [--apply]` (pascal_pull.diff calls paint_ops)
     with pytest.raises(SystemExit):
         main([V, "--paint"])
+
+
+def test_hex_rejects_non_hex_int_forms():
+    for bad in ("#-12345", "#+12345", "#12_345", "#0x1234", "##123456", "#12345", "#gggggg"):
+        hexv, remark = resolve(bad, {})
+        assert hexv is None and remark
+
+
+def test_empty_population_does_not_trigger_style_op():
+    # a minimal scene with one frameless door (no slots at push time) -> _population(..., "window_frames") is empty
+    pushed_min = {
+        "nodes": {
+            "door_o1": {"id": "door_o1", "type": "door", "metadata": {"tirol_id": "O_pass"}},
+        }
+    }
+    edited_min = copy.deepcopy(pushed_min)
+    edited_min["nodes"]["door_o1"]["slots"] = {"frame": "#222222"}
+    ops, notes = paint_ops(pushed_min, edited_min, V)
+    assert ops == []
+    assert len(notes) == 1 and "window_frames" in notes[0] and "Not applied" in notes[0]
+
+
+def test_repainting_all_walls_and_accent_to_new_colour_removes_accent():
+    from tirol.design.model import Variant
+
+    v = load_variant(V)
+    data = v.model_dump(by_alias=True)
+    data["walls_paint"] = [{"wall": "W_left", "side": "right", "color": "#C26450"}]
+    with_accent = Variant.model_validate(data)
+    with_accent._part_owner = v._part_owner
+    av = apply_variant(with_accent)
+    base = build_scene(av.plan, av.items, av.name)
+    tag_parts(base, av.variant._part_owner)
+    ed = copy.deepcopy(base)
+    # repaint every interior wall face (both plaster faces AND the accented W_left face) to #EBE7DF
+    for w in _nodes(ed, "wall"):
+        for face, side in (("a", "frontSide"), ("b", "backSide")):
+            if w[side] == "interior":
+                _paint(w, face, SOFTWHITE)
+    ops, notes = paint_ops(base, ed, V)
+    assert ops == [
+        ["paint", V, "walls", "#EBE7DF", "--style", DEFAULT_STYLE],
+        ["paint-wall", V, "W_left", "none", "--side", "right"],
+    ]
+    assert notes == []
+
+
+def test_dead_run_removed():
+    from tirol import pascal_paint
+
+    assert not hasattr(pascal_paint, "run")

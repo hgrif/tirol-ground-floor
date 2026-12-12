@@ -31,6 +31,7 @@ one item, textured library materials (mapped to their preview colour, flagged), 
 from __future__ import annotations
 
 import json
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 from functools import cache
@@ -50,14 +51,10 @@ def library() -> dict[str, dict]:
 
 
 def _hex(v: str) -> str | None:
-    h = v.strip().lstrip("#")
+    h = v.strip().removeprefix("#")
     if len(h) == 3:
         h = "".join(c * 2 for c in h)
-    try:
-        int(h, 16)
-    except ValueError:
-        return None
-    return f"#{h.upper()}" if len(h) == 6 else None
+    return f"#{h.upper()}" if re.fullmatch(r"[0-9A-Fa-f]{6}", h) else None
 
 
 def resolve(value, graph: dict) -> tuple[str | None, str | None]:
@@ -214,11 +211,13 @@ def _accent(node: dict, face: str) -> bool:
 FACE_SIDE = {"a": "right", "b": "left"}  # tirol.pascal.PLAN_SIDE_FACE, reversed
 
 
-def _wall_face_ops(ps: list[Paint], pushed: dict, variant: str, style: str) -> tuple[list[list[str]], list[str]]:
+def _wall_face_ops(
+    ps: list[Paint], pushed: dict, variant: str, style: str, plaster: str | None = None
+) -> tuple[list[list[str]], list[str]]:
     """Paint on single wall faces -> `paint-wall` ops: every segment of one wall's face in one colour (the plaster
     colour removes an accent)."""
     ops, notes = [], []
-    plaster = (_style_colour(style, "walls") or "").upper()
+    plaster = (plaster if plaster is not None else (_style_colour(style, "walls") or "")).upper()
     by_face: dict[tuple[str, str], list[Paint]] = defaultdict(list)
     for p in ps:
         by_face[(p.tid, p.slot)].append(p)
@@ -309,13 +308,17 @@ def paint_ops(pushed: dict, edited: dict, variant: str) -> tuple[list[list[str]]
             faces.append(p)
             continue
         (by_class[cls] if cls else rest).append(p)
+    walls_colour: str | None = None
     for cls, ps in sorted(by_class.items()):
         colours = sorted({p.hex for p in ps})
         painted = {(p.node["id"], p.slot): p.hex for p in ps}
-        everywhere = cls == "stair" or all(painted.get(k) == colours[0] for k in _population(pushed, cls))
+        pop = _population(pushed, cls)
+        everywhere = cls == "stair" or (bool(pop) and all(painted.get(k) == colours[0] for k in pop))
         if len(colours) == 1 and everywhere:
             if colours[0] != _style_colour(style, cls):
                 ops.append(["paint", variant, cls, colours[0], "--style", style])
+                if cls == "walls":
+                    walls_colour = colours[0]
             continue
         if cls == "walls":
             faces += ps
@@ -323,12 +326,12 @@ def paint_ops(pushed: dict, edited: dict, variant: str) -> tuple[list[list[str]]
         for c in colours:
             some = [p for p in ps if p.hex == c]
             notes.append(
-                f"{cls}: {c} on {_where(some)} only ({len(some)} of {len(_population(pushed, cls)) or len(ps)} "
+                f"{cls}: {c} on {_where(some)} only ({len(some)} of {len(pop) or len(ps)} "
                 f"surfaces): the variant format has no per-wall / per-room finish (Blender draws every one with "
                 f"style `{cls}`); paint all of them one colour to change `{cls}` in style {style}. Not applied"
             )
 
-    face_ops, face_notes = _wall_face_ops(faces, pushed, variant, style)
+    face_ops, face_notes = _wall_face_ops(faces, pushed, variant, style, plaster=walls_colour)
     ops += face_ops
     notes += face_notes
 
@@ -400,29 +403,4 @@ def baseline(name: str) -> dict:
     raise FileNotFoundError(f"no {out.pascal_scene}: run `tirol pascal {name} --open` first")
 
 
-def run(name: str, apply: bool = False, edited_path: Path | None = None) -> int:
-    """Print the paint ops for `name` (dry run), or apply them through `tirol op` with `apply`."""
-    from tirol.design.ops import main as op_main
-    from tirol.paths import outputs
-
-    path = edited_path or outputs(name).pascal_edited_dir / "latest.json"
-    if not path.exists():
-        raise FileNotFoundError(f"no {path}: run `tirol pascal {name} --pull` first")
-    ops, notes = paint_ops(baseline(name), json.loads(path.read_text(encoding="utf-8")), name)
-    print(f"paint: {len(ops)} op(s), {len(notes)} note(s) for {name}")
-    for o in ops:
-        print("  uv run tirol op " + " ".join(o))
-    for n in notes:
-        print(f"  note: {n}")
-    if not apply:
-        if ops:
-            print("dry run: add --apply to write them")
-        return 0
-    rc = 0
-    for o in ops:
-        print(f"$ tirol op {' '.join(o)}")
-        rc = max(rc, op_main("op", o))
-    return rc
-
-
-__all__ = ["baseline", "changes", "library", "paint_ops", "resolve", "run"]
+__all__ = ["baseline", "changes", "library", "paint_ops", "resolve"]

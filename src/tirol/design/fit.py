@@ -21,6 +21,7 @@ Used by the check skills `.claude/skills/{kitchen-fit,clearance-fit,place-applia
 from __future__ import annotations
 
 import csv
+import re
 from collections import defaultdict
 
 from shapely.geometry import Polygon
@@ -134,8 +135,31 @@ def evaluate(av, subject: str, before_findings: set | None = None) -> dict:
                 n["u"] = n["u"] + shift
                 n["conf"] += f" + ±{shift:.0f} via {max(extra, key=lambda a: a['u'])['wall']}"
     wall_ids = {w["id"] for w in walls}
-    uncertain = [n for n in near if not n["anchor"] and abs(n["margin"]) < n["u"]]
+    near_by_wall = {n["wall"]: n for n in near}
+    uncertain = [n for n in near if not n["anchor"] and n["u"] > 0 and abs(n["margin"]) <= n["u"]]
     hard_errors = [f for f in errors if f.check in HARD_CHECKS or f.check == "kitchen"]
+
+    # `check_clearances` emits warnings only: escalate clearance findings on the candidate item when a blocking wall
+    # overlaps beyond its measurement uncertainty (margin < -u), or when non-wall blockers severely block the zone.
+    for f in mine:
+        if f.check != "clearances" or f in hard_errors:
+            continue
+        if (
+            f.ids
+            and f.ids[0] == subject
+            and any(
+                (n := near_by_wall.get(wid)) is not None and not n["anchor"] and n["margin"] < -n["u"]
+                for wid in f.ids[1:]
+                if wid in wall_ids
+            )
+        ):
+            hard_errors.append(f)
+            continue
+        non_walls = [i for i in f.ids[1:] if i not in wall_ids]
+        if non_walls or len(f.ids) == 1:
+            m = re.search(r"(\d+)% blocked", f.message)
+            if m and int(m.group(1)) >= 50:
+                hard_errors.append(f)
 
     # an error that only involves walls within their uncertainty could go away after measuring
     def _only_uncertain(f) -> bool:
@@ -166,7 +190,10 @@ def next_action(res: dict, op_argv: list[str] | None) -> str:
         return (f"measure the face of {n['measure']} on site (margin {n['margin']} mm vs ±{n['u']:.0f} mm, {n['conf']}); "
                 "no reading covers it yet: add one to docs/measurement_plan.md")  # fmt: skip
     if v == "does not fit":
-        f = next((f for f in res["findings"] if f.severity == "error"), res["findings"][0])
+        f = next(
+            (f for f in res["findings"] if f.severity == "error"),
+            next((f for f in res["findings"] if f.check == "clearances"), res["findings"][0]),
+        )
         it = res["item"]
         overlap = [n for n in res["near"] if n["margin"] < 0 and n["zone"] == "body"]
         if it is not None and overlap:

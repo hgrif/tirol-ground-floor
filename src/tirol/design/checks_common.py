@@ -262,7 +262,7 @@ class Ctx:
 
     @cached_property
     def passable(self) -> list[DoorGeom]:
-        return [d for d in self.doors.values() if d.kind in PASSABLE_KINDS]
+        return [d for d in self.doors.values() if d.kind in PASSABLE_KINDS and float(d.opening.get("sill") or 0) <= 0]
 
     def wall_line(self, wall_id: str) -> LineString:
         return LineString(self.plan.wall(wall_id)["path"])

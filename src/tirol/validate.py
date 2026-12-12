@@ -41,12 +41,24 @@ def validate(plan: Plan, check_1985: bool = True) -> list[str]:
         if o["wall"] not in wall_ids:
             issues.append(f"opening {o['id']}: unknown wall {o['wall']}")
             continue
-        line = LineString(plan.wall(o["wall"])["path"])
+        w = plan.wall(o["wall"])
+        line = LineString(w["path"])
         minx, miny, maxx, maxy = line.bounds
         if "x_range" in o and not (minx - 1 <= o["x_range"][0] < o["x_range"][1] <= maxx + 1):
             issues.append(f"opening {o['id']}: x_range {o['x_range']} outside wall span {minx:.0f}..{maxx:.0f}")
         if "y_range" in o and not (miny - 1 <= o["y_range"][0] < o["y_range"][1] <= maxy + 1):
             issues.append(f"opening {o['id']}: y_range {o['y_range']} outside wall span {miny:.0f}..{maxy:.0f}")
+        sill = o.get("sill", 0)
+        height = o.get("height", 2100)
+        if sill < 0:
+            issues.append(f"opening {o['id']}: sill {sill} < 0")
+        if height <= 0:
+            issues.append(f"opening {o['id']}: height {height} <= 0")
+        elif sill + height > w["height"]:
+            issues.append(
+                f"opening {o['id']}: top {sill + height} (sill {sill} + height {height}) "
+                f"exceeds wall {w['id']} height {w['height']}"
+            )
 
     site = plan.raw.get("site")
     if site is not None:
