@@ -1,4 +1,5 @@
 """Layer-2 AI mood renders through the Gemini API ("Nano Banana"), with a hard local spending cap.
+(Repairing a mood or adding a decor item to it: `tirol.style.edit`.)
 
 Inputs per shot (see docs/style_workflow.md §5):
   1. the Layer-1 styled Blender render `views/<style>/eye/<cam>.png`  (geometry lock)
@@ -419,6 +420,66 @@ class BudgetExceeded(RuntimeError):
     pass
 
 
+def paid_image_call(
+    parts: list,
+    config,
+    *,
+    model: str,
+    image_size: str,
+    estimate: float,
+    labels: dict,
+    budget: float | None = None,
+) -> tuple[Image.Image, dict]:
+    """One paid image call: budget check first, usage always in the ledger. Returns (RGB image, ledger entry).
+    `labels` = variant, style and camera of the ledger entry."""
+    from google import genai
+
+    load_dotenv()
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise SystemExit("GEMINI_API_KEY not set (add it to .env in the main checkout)")
+    cap = budget_eur() if budget is None else budget
+    spent = spent_eur()
+    if spent + estimate > cap:
+        raise BudgetExceeded(f"budget: spent €{spent:.2f} + estimate €{estimate:.2f} > cap €{cap:.2f}")
+
+    model_id = MODELS[model].model_id
+    entry = {
+        "time": dt.datetime.now().isoformat(timespec="seconds"),
+        "model": model_id,
+        "image_size": image_size,
+        **labels,
+        "estimate_eur": estimate,
+    }
+    client = genai.Client(api_key=key)
+    try:
+        resp = client.models.generate_content(model=model_id, contents=parts, config=config)
+    except Exception as exc:  # request rejected: normally not billed, but log it (counted at estimate, to be safe)
+        entry.update(ok=False, error=str(exc)[:300], cost_eur=estimate)
+        append_ledger(entry)
+        raise
+
+    um = resp.usage_metadata
+    p_tok = (um.prompt_token_count or 0) if um else 0
+    c_tok = (um.candidates_token_count or 0) if um else 0  # the image (any text in it is counted at the image rate)
+    t_tok = (getattr(um, "thoughts_token_count", 0) or 0) if um else 0
+    cost = usage_cost(model, p_tok, c_tok, t_tok) if um else estimate
+    image = None
+    for cand in resp.candidates or []:
+        for part in (cand.content.parts if cand.content else None) or []:
+            if part.inline_data and part.inline_data.data and not getattr(part, "thought", None):
+                image = part.inline_data.data
+    entry.update(
+        prompt_tokens=p_tok, output_tokens=c_tok + t_tok, thinking_tokens=t_tok, cost_eur=cost, ok=image is not None
+    )
+    append_ledger(entry)
+    if image is None:
+        reason = resp.candidates[0].finish_reason if resp.candidates else "no candidates"
+        raise RuntimeError(f"no image returned ({reason}); €{cost:.3f} recorded")
+    with Image.open(io.BytesIO(image)) as im:
+        return im.convert("RGB"), entry
+
+
 def generate(
     job: MoodJob,
     model: str = DEFAULT_MODEL,
@@ -429,71 +490,27 @@ def generate(
 ) -> dict:
     """One paid Gemini call, writing to `out` (default the published mood). Checks the budget first, always
     records usage in the ledger."""
-    from google import genai
     from google.genai import types
 
-    load_dotenv()
-    key = os.environ.get("GEMINI_API_KEY")
-    if not key:
-        raise SystemExit("GEMINI_API_KEY not set (add it to .env in the main checkout)")
-    cap = budget_eur() if budget is None else budget
     instruction = full_instruction(job)
-    est = estimate_cost(model, image_size, job.n_images, len(instruction))
-    spent = spent_eur()
-    if spent + est > cap:
-        raise BudgetExceeded(f"budget: spent €{spent:.2f} + estimate €{est:.2f} > cap €{cap:.2f}")
-
     parts: list = [instruction]
     for p in job.images:
         parts.append(types.Part.from_bytes(data=_image_bytes(p), mime_type="image/jpeg"))
-
-    client = genai.Client(api_key=key)
-    model_id = MODELS[model].model_id
-    entry = {
-        "time": dt.datetime.now().isoformat(timespec="seconds"),
-        "model": model_id,
-        "image_size": image_size,
-        "variant": job.variant,
-        "style": job.style,
-        "camera": job.camera,
-        "estimate_eur": est,
-    }
-    try:
-        resp = client.models.generate_content(
-            model=model_id,
-            contents=parts,
-            config=types.GenerateContentConfig(
-                response_modalities=["IMAGE"],
-                image_config=types.ImageConfig(aspect_ratio=_aspect_ratio(job.base_render), image_size=image_size),
-            ),
-        )
-    except Exception as exc:  # request rejected: normally not billed, but log it (counted at estimate, to be safe)
-        entry.update(ok=False, error=str(exc)[:300], cost_eur=est)
-        append_ledger(entry)
-        raise
-
-    um = resp.usage_metadata
-    p_tok = (um.prompt_token_count or 0) if um else 0
-    c_tok = (um.candidates_token_count or 0) if um else 0  # the image (any text in it is counted at the image rate)
-    t_tok = (getattr(um, "thoughts_token_count", 0) or 0) if um else 0
-    cost = usage_cost(model, p_tok, c_tok, t_tok) if um else est
-    image = None
-    for cand in resp.candidates or []:
-        for part in (cand.content.parts if cand.content else None) or []:
-            if part.inline_data and part.inline_data.data:
-                image = part.inline_data.data
-    entry.update(
-        prompt_tokens=p_tok, output_tokens=c_tok + t_tok, thinking_tokens=t_tok, cost_eur=cost, ok=image is not None
+    image, entry = paid_image_call(
+        parts,
+        types.GenerateContentConfig(
+            response_modalities=["IMAGE"],
+            image_config=types.ImageConfig(aspect_ratio=_aspect_ratio(job.base_render), image_size=image_size),
+        ),
+        model=model,
+        image_size=image_size,
+        estimate=estimate_cost(model, image_size, job.n_images, len(instruction)),
+        labels={"variant": job.variant, "style": job.style, "camera": job.camera},
+        budget=budget,
     )
-    append_ledger(entry)
-    if image is None:
-        reason = resp.candidates[0].finish_reason if resp.candidates else "no candidates"
-        raise RuntimeError(f"no image returned ({reason}); €{cost:.3f} recorded")
-
     dest = out or job.out_mood
     dest.parent.mkdir(parents=True, exist_ok=True)
-    with Image.open(io.BytesIO(image)) as im:
-        im.convert("RGB").save(dest, optimize=True)
+    image.save(dest, optimize=True)
     entry["path"] = str(dest)
     return entry
 
@@ -622,7 +639,10 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--spend", action="store_true", help="show the spend ledger and exit")
     ap.add_argument("--no-check", action="store_true", help="skip the structure judge (publish every image)")
     ap.add_argument(
-        "--retries", type=int, default=DEFAULT_RETRIES, help=f"extra attempts when the check fails ({DEFAULT_RETRIES})"
+        "--retries",
+        type=int,
+        default=None,
+        help=f"extra attempts when the check fails (default {DEFAULT_RETRIES}; 0 for --fix/--add)",
     )
     ap.add_argument("--keep-failed", action="store_true", help="publish the best attempt even if none passes")
     ap.add_argument("--no-passes", action="store_true", help="do not send the Blender edges pass")
@@ -641,6 +661,22 @@ def main(argv: list[str]) -> int:
         action="store_true",
         help="only judge the published moods (paid, ~€0.005 each); writes .check.json",
     )
+    ed = ap.add_argument_group("edit one existing mood (tirol.style.edit; one --cam)")
+    what = ed.add_mutually_exclusive_group()
+    what.add_argument("--fix", metavar="TEXT", help="repair: say what the area should look like; replaces the picture")
+    what.add_argument("--add", metavar="TEXT", help="add a decor item; written as mood/<cam>_<tag>.png")
+    ed.add_argument(
+        "--box", action="append", default=[], help="only edit here: x0,y0,x1,y1 (fractions, top left = 0,0) or diff:N"
+    )
+    ed.add_argument(
+        "--ref",
+        action="append",
+        default=[],
+        metavar="FILE",
+        help="product photo, or `base` = the Blender render of this view",
+    )
+    ed.add_argument("--tag", default="decor", help="name of the --add picture (default decor)")
+    ed.add_argument("--from", dest="source", default="mood", metavar="TAG", help="edit <cam>_<TAG>.png (default mood)")
     a = ap.parse_args(argv)
 
     load_dotenv()
@@ -649,6 +685,19 @@ def main(argv: list[str]) -> int:
         return 0
 
     cams = [c.strip() for c in a.cam.split(",") if c.strip()]
+    if a.fix or a.add:
+        if len(cams) != 1:
+            raise SystemExit("--fix / --add edit one picture: give exactly one --cam")
+        if a.model != DEFAULT_MODEL or a.diff or a.check_only:
+            raise SystemExit(
+                "--fix / --add use Nano Banana 3 and cannot be combined with --model, --diff or --check-only"
+            )
+        from tirol.style.edit import cli as edit_cli
+
+        return edit_cli(a, plan_job(a.variant, cams[0], a.style, use_passes=False))
+    if a.box or a.ref:
+        raise SystemExit("--box / --ref need --fix or --add")
+    retries = DEFAULT_RETRIES if a.retries is None else max(0, a.retries)
     if len(cams) > a.max_images:
         raise SystemExit(f"{len(cams)} shots > --max-images {a.max_images}; raise it explicitly if intended")
     jobs = [plan_job(a.variant, c, a.style, use_passes=not a.no_passes, strict=not a.loose) for c in cams]
@@ -663,7 +712,10 @@ def main(argv: list[str]) -> int:
                 print(f"  {j.camera}: no mood yet")
                 continue
             over = outputs(j.variant, derived=ROOT / "derived").work_dir / "mood_diff" / j.style / f"{j.camera}.jpg"
-            print(f"  {j.variant}/{j.camera}: {diff_mood(j.base_render, j.out_mood, over).summary()} -> {_rel(over)}")
+            res = diff_mood(j.base_render, j.out_mood, over)
+            print(f"  {j.variant}/{j.camera}: {res.summary()} -> {_rel(over)}")
+            for n, bx in enumerate(res.fractions, 1):
+                print(f"    diff:{n}  --box {','.join(f'{v:.2f}' for v in bx)}")
         return 0
     if a.check_only:
         est = JUDGE_EST_EUR * len(jobs)
@@ -677,7 +729,7 @@ def main(argv: list[str]) -> int:
         return 0 if all(c is None or c.passed for c in checks) else 1
 
     check = not a.no_check
-    tries = 1 + (max(0, a.retries) if check else 0)
+    tries = 1 + (retries if check else 0)
     total = 0.0
     for j in jobs:
         est = estimate_cost(a.model, a.size, j.n_images, len(full_instruction(j)))
@@ -715,9 +767,7 @@ def main(argv: list[str]) -> int:
     rc = 0
     for j in jobs:
         try:
-            r = run_job(
-                j, a.model, a.size, budget=cap, check=check, retries=max(0, a.retries), keep_failed=a.keep_failed
-            )
+            r = run_job(j, a.model, a.size, budget=cap, check=check, retries=retries, keep_failed=a.keep_failed)
             if r["passed"] is False:
                 rc = max(rc, 3)
         except BudgetExceeded as exc:
