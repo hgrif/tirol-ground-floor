@@ -225,17 +225,18 @@ def shag_rug(f, p, rng):
 
 def rug_round(f, p, rng):
     """Round plain rug with a short tufted pile."""
-    rings, seg = round(f.w / 2 / 0.014), 220
-    pts = [(0.0, 0.0, 0.5, 0.5, 1.0)]
-    for r in range(1, rings + 1):
-        for k in range(seg):
-            a = 2 * math.pi * k / seg
-            rr = r / rings / 2
-            pts.append((rr * f.w * math.cos(a), rr * f.d * math.sin(a), 0.5, 0.5, min(1.0, (rings - r) / 2)))
-    faces = [(0, 1 + k, 1 + (k + 1) % seg) for k in range(seg)]
-    for r in range(rings - 1):
-        o = 1 + r * seg
-        faces += [(o + k, o + seg + k, o + seg + (k + 1) % seg, o + (k + 1) % seg) for k in range(seg)]
+    n = max(24, round(f.w / 0.014))  # square grid bent onto the disc: even tufts, no pinch in the centre
+    pts = []
+    for j in range(n + 1):
+        for i in range(n + 1):
+            a, b = 2 * i / n - 1, 2 * j / n - 1
+            if abs(a) >= abs(b):
+                r, t = a, (math.pi / 4) * (b / a if a else 0.0)
+            else:
+                r, t = b, math.pi / 2 - (math.pi / 4) * (a / b)
+            edge = min(1.0, (1 - abs(r)) * n / 4)
+            pts.append((r * math.cos(t) * f.w / 2, r * math.sin(t) * f.d / 2, 0.5, 0.5, edge))
+    faces = [(o, o + 1, o + n + 2, o + n + 1) for o in (j * (n + 1) + i for j in range(n) for i in range(n))]
     tufted(f, pts, faces, max(f.h, 0.012), rng, mat(p["color"], 1.0, "boucle"))
 
 
@@ -519,11 +520,13 @@ def mushroom_lamp(f, p, rng):
     """Small table lamp: domed cap on a stem, lit from under the cap."""
     r, h = f.w / 2, f.h
     c = mat(p["color"], 0.28)
-    lathe(f, [(0, 0), (r * 0.55, 0), (r * 0.5, h * 0.05), (r * 0.17, h * 0.14), (r * 0.15, h * 0.62)], c)
+    lathe(f, [(0, 0), (r * 0.55, 0), (r * 0.5, h * 0.05), (r * 0.17, h * 0.14), (r * 0.15, h * 0.62)], c, seg=72)
     lathe(
         f,
-        [(r * 0.15, h * 0.58), (r * 0.96, h * 0.60), (r, h * 0.64), (r * 0.9, h * 0.80), (r * 0.6, h * 0.94), (0, h)],
+        [(r * 0.15, h * 0.58), (r * 0.96, h * 0.60)]
+        + [(r * math.cos(t * math.pi / 32), h * (0.63 + 0.37 * math.sin(t * math.pi / 32))) for t in range(17)],
         c,
+        seg=72,
     )
     ca, sa = math.cos(f.a), math.sin(f.a)
     li = bpy.data.lights.new(f"{p['id']}_light", "POINT")
@@ -661,15 +664,15 @@ def library(f, p, rng):
     bay = w / n
     f.box(0, 0.02, 0, w, d - 0.04, 0.07, inner)
     f.box(0, 0, 0.07, w, d, base - 0.07, m)
-    f.box(0, d / 2 - 0.008, base, w, 0.016, h - base, inner)  # back panel
+    f.box(0, d / 2 - 0.008, base + t, w - 2 * t, 0.016, h - base - 0.06 - t, inner)  # back panel
     f.box(0, 0, h - 0.06, w, d, 0.06, m)
     seam = mat("#23261A", 0.8)
     for k in range(2 * n + 1):
         f.box(-w / 2 + k * bay / 2, -d / 2 - 0.0008, 0.07, 0.004, 0.002, base - 0.07, seam)
-    f.box(0, -d / 2 - 0.004, base - 0.004, w, d + 0.008, t, m)
+    f.box(0, -0.004, base, w, d + 0.008, t, m)  # ledge; panels stand on it (overlapping flush faces render black)
     for k in range(n + 1):
         x = min(w / 2 - t / 2, max(-w / 2 + t / 2, -w / 2 + k * bay))
-        f.box(x, 0, base, t, d - 0.01, h - base - 0.06, m)
+        f.box(x, 0, base + t, t, d - 0.01, h - base - 0.06 - t, m)
     rows = 4
     step = (h - 0.06 - base) / rows
     glaze = ["#E9DCC3", "#C8553D", "#D58E86", "#C8953D", "#5B7FA8", "#F2E8D5"]
