@@ -44,6 +44,7 @@ import garden_photo
 import light_fittings
 import materials as styled_materials
 import wall_art
+from shots import LABEL_Z_TOP, build_shots
 
 from tirol.stair import runner_strips
 
@@ -94,7 +95,6 @@ REMOVED_WALL_H = 0.30  # m, low ghost prism so it never hides the interior
 CUTAWAY_Z = 2.25  # m, wall height in the cut-away renders: above 2.2 m tall units, below the 2.35 m ceilings
 PLAN_CUT_Z = 1.2  # m, horizontal section height for the top view (architectural plan convention)
 CEILING_T = 0.08  # m, ceiling slab thickness drawn on top of each room (full-height walls run up through it)
-LABEL_Z_TOP = 2.9  # m, labels are lifted above all geometry for the top view
 DEFAULT_EYE_RES = (960, 640)  # 3:2 default for fast Blender renders (override via --resolution WxH)
 
 
@@ -2509,63 +2509,13 @@ def render_all(
     rdir = out / renders_subdir
     rdir.mkdir(parents=True, exist_ok=True)
     lc = {c.name: c for c in bpy.context.view_layer.layer_collection.children}
-    rw, _rh = eye_res
-    birdseye_res = (rw, round(rw * 3 / 4))  # 4:3 -> 960x720 at default 960x640
-    orbit_res = (rw, round(rw * 3 / 4))
-    top_h = round(rw * 1.5)  # 1440 at default 960x640 (keeps room labels crisp)
-    # shot: (resolution, visible wall collection, ceilings?, label z, exterior?)
-    shots = [
-        ("top_ortho", (round(top_h * aspect_top), top_h), "WallsPlanCut", False, LABEL_Z_TOP, False),
-        ("living_to_garden", eye_res, "Walls", True, 0.005, styled),
-        ("birdseye_cutaway", birdseye_res, "WallsCutaway", False, 0.005, False),
-    ]
-    if variant:  # labels would float inside furniture in the perspective views: show them only on top
-        named_eyes = sorted(k for k in cams if k.startswith("eye/"))
-        if styled and named_eyes:
-            shots = [
-                ("birdseye", birdseye_res, "WallsCutaway", False, None, False),
-                *[
-                    (
-                        k,
-                        (eye_res[1], eye_res[0]) if cams[k].get("orientation") == "portrait" else eye_res,
-                        "Walls",
-                        True,
-                        None,
-                        True,
-                    )
-                    for k in named_eyes
-                ],
-            ]
-        else:
-            shots = [
-                ("top_ortho", (round(top_h * aspect_top), top_h), "WallsPlanCut", False, LABEL_Z_TOP, False),
-                ("birdseye", birdseye_res, "WallsCutaway", False, None, False),
-                ("eye_level", eye_res, "Walls", True, None, styled),
-            ]
-            if only and named_eyes:
-                shots += [
-                    (
-                        k,
-                        (eye_res[1], eye_res[0]) if cams[k].get("orientation") == "portrait" else eye_res,
-                        "Walls",
-                        True,
-                        None,
-                        False,
-                    )
-                    for k in named_eyes
-                ]
-    elif only:  # base plan: named eye cameras are rendered on request (--only), like in variants
-        shots += [(k, eye_res, "Walls", True, None, False) for k in sorted(cams) if k.startswith("eye/")]
-    orbit_label_z = None if variant else 0.005
+    shots = build_shots(cams, aspect_top, variant=variant, styled=styled, only=only, eye_res=eye_res)
     if not styled:
-        shots += [(k, orbit_res, "WallsCutaway", False, orbit_label_z, False) for k in cams if k.startswith("angles/")]
         angles_dir = rdir / "angles"
         if angles_dir.is_dir() and not only:  # drop views of an earlier run with a different --angles
             for old in angles_dir.glob("*.png"):
                 old.unlink()
         angles_dir.mkdir(exist_ok=True)
-    if only:  # quick iteration on a few cameras: skip the other shots (and don't wipe angles/)
-        shots = [sh for sh in shots if sh[0] in only or sh[0].split("/")[-1] in only]
     files = []
     wall_sets = ["Walls", "WallsPlanCut", "WallsCutaway"]
     for key, (rx, ry), wall_set, ceilings, label_z, show_ext in shots:

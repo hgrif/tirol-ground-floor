@@ -94,6 +94,10 @@ Renders use EEVEE with the AgX view transform. `--engine workbench` is a fallbac
 - `birdseye_cutaway.png`: perspective from the front-left and above, with walls cut at 2.25 m, no ceilings and glass
   hidden.
 
+Which views a run makes is decided in `scripts/blender/shots.py`. Every variant run, styled or neutral, includes
+`top_ortho` and `birdseye`. An `--only` name that does not exist in the run prints a warning; if none of the names
+exist the run fails, so it is never recorded as rendered.
+
 ## Variants
 
 A design variant (`model/variants/<name>.json`, see `src/tirol/design/`) is built with the same script.
