@@ -1,11 +1,7 @@
 # Mood gallery (claude.ai artifact)
 
-Two artifacts:
-
-- **Current, private:** "Tirol 104 mood renders, 12 December" <https://claude.ai/artifact/FVaCndNTkmhshrVj4ZUpep>
-  (slug `755d3aa0-6b0c-4e4d-badd-0a90ce04ccc5`), updated 2026-12-12.
-- **Public link:** <https://claude.ai/artifact/RjEKHmASipfqpXwXXAkSq5> (slug `c840c5a4-8843-4510-a553-b13151516cf0`),
-  still the 2026-12-11 moods.
+Published (public link): <https://claude.ai/artifact/RjEKHmASipfqpXwXXAkSq5> (slug `c840c5a4-8843-4510-a553-b13151516cf0`),
+updated 2026-12-12. This is the only gallery; update it in place.
 
 A contact sheet of the Layer-2 AI mood renders (`derived/optie_N/views/tirol_main/mood/<cam>_mood.png`): one row per
 option (optie_1–5), one column per view (living → kitchen, living front, back room → street, dining wide,
@@ -18,12 +14,9 @@ dining → living — the rows of `derived/_compare/tirol_main_mood.png`), then 
 ## Update after new moods
 
 ```bash
-# private, dated page
-uv run python scripts/build_mood_gallery.py --title "Tirol 104 mood renders, 12 December" --out site_mood/2026-12-12
-# public page -> site_mood/index.html
-uv run python scripts/build_mood_gallery.py
+uv run python scripts/build_mood_gallery.py   # -> site_mood/index.html (gitignored; JPEG data: URIs, ~7 MB)
 ```
 
-Output is gitignored (JPEG data: URIs, ~6 MB). Republish the `index.html` with `publish_files` to the matching slug above
-(public page: also `shared_live: "public"`, `artifact_title: "Tirol 104 mood renders"`). A view all options share goes in
-`VIEWS`, one option's own camera in `EXTRA_VIEWS`.
+Then republish `site_mood/index.html` to the artifact with `publish_files` (slug above, `shared_live: "public"`,
+`artifact_title: "Tirol 104 mood renders"`). A view all options share goes in `VIEWS`, one option's own camera in
+`EXTRA_VIEWS`. `--title` and `--out` build a separate page, only when asked for one.
