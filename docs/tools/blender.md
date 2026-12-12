@@ -32,6 +32,7 @@ uv run python scripts/blender/run.py --refresh       # first `tirol all`, then b
 uv run python scripts/blender/run.py --no-render     # .blend + .glb only
 uv run python scripts/blender/run.py --engine workbench   # fallback if EEVEE fails headless
 uv run python scripts/blender/run.py --samples 64    # smoother EEVEE/Cycles renders
+uv run python scripts/blender/run.py --engine cycles --samples 64 --exposure 0.6   # realistic interiors, as bright as the decor trials
 uv run python scripts/blender/run.py --resolution 1280x854  # override default 960x640 for high-res finals
 uv run python scripts/blender/run.py --engine cycles --device auto  # uses Metal/GPU when available, CPU fallback
 uv run python scripts/blender/run.py --all-variants --workers 2     # parallel only with TIROL_RENDER_SLOTS >= 2
