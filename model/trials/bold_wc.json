@@ -1,0 +1,137 @@
+{
+ "name": "bold_wc",
+ "title": "Marbled paper and terracotta WC",
+ "variant": "optie_1",
+ "inspiration": [
+  "data/inspiratie/tirol-wc-beneden/03_504121752062642325.jpg",
+  "data/inspiratie/tirol-wc-beneden/06_504121752062091431.jpg"
+ ],
+ "note": "The cabinet above the koof stays: its doors are papered along with the walls.",
+ "render": [
+  "hall_to_toilet",
+  "wc_basin"
+ ],
+ "cameras": {
+  "wc_basin": {
+   "location": [
+    3860,
+    880,
+    1500
+   ],
+   "target": [
+    3270,
+    60,
+    1060
+   ],
+   "lens": 17,
+   "orientation": "portrait"
+  }
+ },
+ "hide_items": [
+  "I_wc_tiles",
+  "I_wc_toilet_new"
+ ],
+ "items_modify": {
+  "I_wc_fontein_walnut": {
+   "style_tag": null
+  }
+ },
+ "props": [
+  {
+   "id": "T_tile_l",
+   "kind": "wall_panel",
+   "x": 3353,
+   "y": 4,
+   "rotation": 180,
+   "w": 1120,
+   "d": 8,
+   "h": 1200,
+   "z0": 0,
+   "surface": "terracotta"
+  },
+  {
+   "id": "T_paper_l",
+   "kind": "wall_panel",
+   "x": 3353,
+   "y": 4,
+   "rotation": 180,
+   "w": 1120,
+   "d": 8,
+   "h": 1270,
+   "z0": 1200,
+   "surface": "marbled"
+  },
+  {
+   "id": "T_tile_r",
+   "kind": "wall_panel",
+   "x": 3353,
+   "y": 936,
+   "rotation": 0,
+   "w": 1120,
+   "d": 8,
+   "h": 1200,
+   "z0": 0,
+   "surface": "terracotta"
+  },
+  {
+   "id": "T_paper_r",
+   "kind": "wall_panel",
+   "x": 3353,
+   "y": 936,
+   "rotation": 0,
+   "w": 1120,
+   "d": 8,
+   "h": 1270,
+   "z0": 1200,
+   "surface": "marbled"
+  },
+  {
+   "id": "T_tile_b",
+   "kind": "wall_panel",
+   "x": 2797,
+   "y": 470,
+   "rotation": 90,
+   "w": 940,
+   "d": 8,
+   "h": 1200,
+   "z0": 0,
+   "surface": "terracotta"
+  },
+  {
+   "id": "T_paper_b",
+   "kind": "wall_panel",
+   "x": 2797,
+   "y": 470,
+   "rotation": 90,
+   "w": 940,
+   "d": 8,
+   "h": 1060,
+   "z0": 1200,
+   "surface": "marbled"
+  },
+  {
+   "id": "T_toilet",
+   "kind": "toilet_bowl",
+   "x": 3047,
+   "y": 470,
+   "rotation": 90,
+   "w": 360,
+   "d": 490,
+   "h": 430,
+   "z0": 0,
+   "color": "#DD6B2C"
+  },
+  {
+   "id": "T_mirror",
+   "kind": "mirror",
+   "x": 3550,
+   "y": 18,
+   "rotation": 180,
+   "w": 400,
+   "d": 16,
+   "h": 640,
+   "z0": 1180,
+   "color": "#3E5C7E"
+  }
+ ]
+}

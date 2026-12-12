@@ -1,0 +1,197 @@
+{
+ "name": "coral_dining",
+ "title": "Coral linen on the garden side",
+ "variant": "optie_3",
+ "inspiration": [
+  "data/inspiratie/tirol-keuken/40_504121752061968342.jpg",
+  "data/inspiratie/tirol-meubels/cubu_chair_mondo.jpg"
+ ],
+ "render": [
+  "dining_wide",
+  "garden_side"
+ ],
+ "cameras": {
+  "garden_side": {
+   "location": [
+    -2750,
+    9450,
+    1550
+   ],
+   "target": [
+    -650,
+    13700,
+    1080
+   ],
+   "lens": 20
+  }
+ },
+ "hide_items": [
+  "V_plant_bay"
+ ],
+ "items": [
+  {
+   "id": "T_art_meadow",
+   "type": "wall_art",
+   "x": -3502,
+   "y": 11703,
+   "rotation": 99.42,
+   "w": 1700,
+   "d": 30,
+   "h": 1250,
+   "z0": 850,
+   "art": "trial_prints/meadow"
+  },
+  {
+   "id": "T_plant",
+   "type": "plant",
+   "x": -3500,
+   "y": 13720,
+   "rotation": 30,
+   "w": 560,
+   "d": 560,
+   "h": 1300,
+   "asset": "potted_plant_01"
+  }
+ ],
+ "props": [
+  {
+   "id": "T_curtain_1",
+   "kind": "curtain",
+   "x": -2777,
+   "y": 14350,
+   "rotation": 6.8,
+   "w": 420,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A"
+  },
+  {
+   "id": "T_curtain_2",
+   "kind": "curtain",
+   "x": -1808,
+   "y": 14284,
+   "rotation": 353.5,
+   "w": 300,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A"
+  },
+  {
+   "id": "T_curtain_3",
+   "kind": "curtain",
+   "x": -1517,
+   "y": 14177,
+   "rotation": 328.6,
+   "w": 330,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A"
+  },
+  {
+   "id": "T_curtain_4",
+   "kind": "curtain",
+   "x": -172,
+   "y": 13355,
+   "rotation": 328.6,
+   "w": 330,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A"
+  },
+  {
+   "id": "T_curtain_5",
+   "kind": "curtain",
+   "x": 17,
+   "y": 13116,
+   "rotation": 288,
+   "w": 330,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A"
+  },
+  {
+   "id": "T_curtain_6",
+   "kind": "curtain",
+   "x": 480,
+   "y": 11688,
+   "rotation": 288,
+   "w": 330,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A"
+  },
+  {
+   "id": "T_curtain_7",
+   "kind": "curtain",
+   "x": 785,
+   "y": 10777,
+   "rotation": 0,
+   "w": 250,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A"
+  },
+  {
+   "id": "T_curtain_8",
+   "kind": "curtain",
+   "x": 3990,
+   "y": 10777,
+   "rotation": 0,
+   "w": 400,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A"
+  },
+  {
+   "id": "T_vase",
+   "kind": "vase",
+   "x": -2060,
+   "y": 11870,
+   "rotation": 0,
+   "w": 380,
+   "d": 380,
+   "h": 560,
+   "z0": 750,
+   "color": "#F0E6D6",
+   "h_vase": 230,
+   "stems": 17
+  },
+  {
+   "id": "T_candles",
+   "kind": "candles",
+   "x": -2110,
+   "y": 11300,
+   "rotation": 99.4,
+   "w": 260,
+   "d": 80,
+   "h": 290,
+   "z0": 750,
+   "colors": [
+    "#8C2F39",
+    "#E6A09A",
+    "#D98A2B"
+   ]
+  },
+  {
+   "id": "T_bowl",
+   "kind": "bowl",
+   "x": -2190,
+   "y": 12420,
+   "rotation": 0,
+   "w": 280,
+   "d": 280,
+   "h": 130,
+   "z0": 750,
+   "color": "#C8553D",
+   "fruit": true
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "name": "striped_living",
+ "title": "Striped-curtain living room",
+ "variant": "optie_2",
+ "inspiration": [
+  "data/inspiratie/tirol-woonkamer/24_504121752061980084.jpg",
+  "data/inspiratie/tirol-woonkamer/26_504121752061980051.jpg"
+ ],
+ "note": "Colour-block group replaced by a pair of abstract canvases for this trial.",
+ "render": [
+  "living_front"
+ ],
+ "hide_items": [
+  "L_art_1",
+  "L_art_2",
+  "L_art_3",
+  "L_art_4",
+  "L_art_5",
+  "L_art_6",
+  "L_art_7",
+  "L_art_8",
+  "L_art_9"
+ ],
+ "hide_lights": [
+  "LF_liv_picture"
+ ],
+ "items": [
+  {
+   "id": "T_art_a",
+   "type": "wall_art",
+   "x": 15,
+   "y": 1700,
+   "rotation": 90,
+   "w": 900,
+   "d": 30,
+   "h": 1100,
+   "z0": 950,
+   "art": "trial_prints/duo_a"
+  },
+  {
+   "id": "T_art_b",
+   "type": "wall_art",
+   "x": 15,
+   "y": 2780,
+   "rotation": 90,
+   "w": 900,
+   "d": 30,
+   "h": 1100,
+   "z0": 950,
+   "art": "trial_prints/duo_b"
+  }
+ ],
+ "props": [
+  {
+   "id": "T_curtain_l",
+   "kind": "curtain",
+   "x": 290,
+   "y": 70,
+   "rotation": 180,
+   "w": 520,
+   "d": 120,
+   "h": 2430,
+   "z0": 10,
+   "color": "#F0E4D0",
+   "color2": "#B5402F",
+   "stripe": 45
+  },
+  {
+   "id": "T_curtain_r",
+   "kind": "curtain",
+   "x": 2305,
+   "y": 70,
+   "rotation": 180,
+   "w": 520,
+   "d": 120,
+   "h": 2430,
+   "z0": 10,
+   "color": "#F0E4D0",
+   "color2": "#B5402F",
+   "stripe": 45
+  },
+  {
+   "id": "T_cush_1",
+   "kind": "cushion",
+   "x": 470,
+   "y": 1260,
+   "rotation": 90,
+   "w": 470,
+   "d": 170,
+   "h": 440,
+   "z0": 415,
+   "color": "#E8713C",
+   "pattern": "check",
+   "lean": 14,
+   "color2": "#F6EBD8"
+  },
+  {
+   "id": "T_cush_2",
+   "kind": "cushion",
+   "x": 480,
+   "y": 1740,
+   "rotation": 90,
+   "w": 470,
+   "d": 170,
+   "h": 440,
+   "z0": 415,
+   "color": "#D07C8C",
+   "pattern": "plain",
+   "lean": 14
+  },
+  {
+   "id": "T_cush_3",
+   "kind": "cushion",
+   "x": 470,
+   "y": 2290,
+   "rotation": 90,
+   "w": 470,
+   "d": 170,
+   "h": 440,
+   "z0": 415,
+   "color": "#F2E6CF",
+   "pattern": "stripe",
+   "lean": 14,
+   "color2": "#9C2F35"
+  },
+  {
+   "id": "T_cush_4",
+   "kind": "cushion",
+   "x": 480,
+   "y": 2760,
+   "rotation": 90,
+   "w": 470,
+   "d": 170,
+   "h": 440,
+   "z0": 415,
+   "color": "#6E7238",
+   "pattern": "band",
+   "lean": 14,
+   "color2": "#E9DCC0"
+  },
+  {
+   "id": "T_cush_5",
+   "kind": "cushion",
+   "x": 470,
+   "y": 3230,
+   "rotation": 90,
+   "w": 470,
+   "d": 170,
+   "h": 440,
+   "z0": 415,
+   "color": "#E7B9A4",
+   "pattern": "plain",
+   "lean": 14
+  },
+  {
+   "id": "T_throw",
+   "kind": "throw",
+   "x": 1370,
+   "y": 3330,
+   "rotation": 90,
+   "w": 620,
+   "d": 680,
+   "h": 20,
+   "z0": 425,
+   "color": "#F2E8D8",
+   "color2": "#2E2624",
+   "drop": 280
+  },
+  {
+   "id": "T_table",
+   "kind": "kidney_table",
+   "x": 2010,
+   "y": 2243,
+   "rotation": 270,
+   "w": 900,
+   "d": 520,
+   "h": 380,
+   "z0": 5,
+   "color": "#EFE4D2"
+  },
+  {
+   "id": "T_vase",
+   "kind": "vase",
+   "x": 2040,
+   "y": 2440,
+   "rotation": 0,
+   "w": 330,
+   "d": 330,
+   "h": 520,
+   "z0": 385,
+   "color": "#D98A2B",
+   "h_vase": 220
+  },
+  {
+   "id": "T_books",
+   "kind": "books_flat",
+   "x": 2060,
+   "y": 2010,
+   "rotation": 280,
+   "w": 270,
+   "d": 200,
+   "h": 95,
+   "z0": 385
+  }
+ ]
+}

@@ -20,6 +20,7 @@ derived/*/model/*.step
 derived/*/model/*.ifc
 derived/*/pascal/
 derived/*/_work/
+derived/_trials/*/_work/
 # throwaway mix-and-match variants and slot comparisons (`tirol mix`, `tirol compare-slot`)
 derived/_mix/
 derived/_compare/slot_*

@@ -38,6 +38,7 @@ if str(SCRIPT_DIR) not in sys.path:
 if str(ROOT / "src") not in sys.path:  # pure-Python plan helpers (tirol.stair) shared with the 2D/Pascal side
     sys.path.append(str(ROOT / "src"))
 
+import decor_props
 import furniture as styled_furniture
 import light_fittings
 import materials as styled_materials
@@ -860,6 +861,12 @@ def accent_wall_material(style: dict, hexc: str) -> bpy.types.Material:
     return styled_materials.build_pbr_material(key, spec)
 
 
+def opening_frame_material(hexc: str) -> bpy.types.Material:
+    """Powder-coated steel in one opening's own frame colour (geometry.json openings[].frame_color, decor trials)."""
+    key = f"frame_{hexc.lstrip('#').lower()}"
+    return bpy.data.materials.get(key) or styled_materials.build_pbr_material(key, {"color": hexc, "roughness": 0.42})
+
+
 def build(geo: dict, style: dict | None = None) -> dict:
     assert geo.get("units", "mm") == "mm", "geometry.json is expected in mm"
     cols = {n: collection(n) for n in ["Walls", "Floors", "Openings", "Fixtures", "Labels", "Cameras", "Lights"]}
@@ -933,6 +940,9 @@ def build(geo: dict, style: dict | None = None) -> dict:
     door_mats = _door_materials(smats if styled else None)
     for o, cut, cx, cy, z0, z1 in cutters:
         hit = hits[o["id"]]
+        frame = smats["window_frames"] if styled else None
+        if styled and o.get("frame_color"):  # decor trial: coloured steel frames on single openings
+            frame = opening_frame_material(o["frame_color"])
         if not hit:
             report["warnings"].append(f"opening {o['id']} intersects no wall")
         in_glass_wall = bool(hit) and all(w.name in glass_walls for w in hit)
@@ -947,7 +957,7 @@ def build(geo: dict, style: dict | None = None) -> dict:
             apply_boolean(w, cut)
         cut.hide_set(True)  # keep the cutter in the .blend (Alt+H to show) but out of the .glb / renders
         if in_glass_wall and o["kind"] != "window":  # door/opening in a glass wall: glass transom up to the top
-            _add_glass_transom(o, top, cols["Openings"], smats["window_frames"] if styled else None, glass)
+            _add_glass_transom(o, top, cols["Openings"], frame, glass)
         if in_glass_wall and o["kind"] == "window":
             o = {**o, "z1": top / MM}
             z1 = top
@@ -957,8 +967,8 @@ def build(geo: dict, style: dict | None = None) -> dict:
             _add_door_leaf(o, cols["Openings"], door_mats["frame"], door_mats["handle"])
         elif leaf == "glass":
             if styled:
-                _add_door_frame(o, cols["Openings"], smats["window_frames"])
-                _add_glass_leaf(o, cols["Openings"], smats["window_frames"], glass, door_mats["handle"])
+                _add_door_frame(o, cols["Openings"], frame)
+                _add_glass_leaf(o, cols["Openings"], frame, glass, door_mats["handle"])
             else:
                 _add_door_frame(o, cols["Openings"], door_mats["frame"])
                 _add_glass_leaf(o, cols["Openings"], None, glass, None)
@@ -981,10 +991,10 @@ def build(geo: dict, style: dict | None = None) -> dict:
         elif o["kind"] == "door" and o.get("depth", 250.0) >= 200:  # exterior door: frame + closed solid leaf
             _add_exterior_door(o, cols["Openings"], door_mats)
         elif styled and o["kind"] in ("window", "door_pair", "sliding_door"):
-            _add_opening_frame(o, cols["Openings"], smats["window_frames"], glass)
+            _add_opening_frame(o, cols["Openings"], frame, glass)
         elif styled and o["kind"] == "door" and in_glass_wall:  # fallback; glass-wall doors carry leaf "glass"
-            _add_door_frame(o, cols["Openings"], smats["window_frames"])
-            _add_glass_leaf(o, cols["Openings"], smats["window_frames"], glass, door_mats["handle"])
+            _add_door_frame(o, cols["Openings"], frame)
+            _add_glass_leaf(o, cols["Openings"], frame, glass, door_mats["handle"])
         elif o["kind"] == "door" and in_glass_wall:  # diagnostic: glass leaf pane
             _add_glass_leaf(o, cols["Openings"], None, glass, None)
         elif o["kind"] == "window" or (o["kind"] in ("door_pair", "sliding_door") and o.get("leaf") == "glass"):
@@ -1143,6 +1153,10 @@ def build(geo: dict, style: dict | None = None) -> dict:
         room_coll = cols.get("Items") or collection("Items")
         n_fit = light_fittings.build_fittings(geo["lighting"], cols["Fittings"], room_coll)
         print(f"[build_model] {n_fit} light fittings from the lighting plan")
+
+    if styled and geo.get("props"):  # styling props of a decor trial (model/trials/, scripts/blender/render_trial.py)
+        n_props = decor_props.build_props(geo["props"], cols.get("Items") or collection("Items"))
+        print(f"[build_model] {n_props} decor-trial props")
 
     bounds = footprint_bounds(geo)
     if styled:
@@ -2808,6 +2822,9 @@ def main() -> None:
         device=args.device,
         threads=args.threads,
     )
+
+    if geo.get("trial"):  # Cycles interiors come out a little dark next to the EEVEE views of the options
+        bpy.context.scene.view_settings.exposure += float(geo["trial"].get("exposure", 0.0))
 
     for w in report["warnings"]:
         print(f"[build_model] WARNING {w}")
