@@ -25,6 +25,7 @@ ledger over-counts rather than under-counts; check the real bill in Google AI St
 
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import io
 import json
@@ -416,14 +417,62 @@ def _aspect_ratio(path: Path) -> str:
 # ---------------------------------------------------------------- generation
 
 
+# v1beta: the SDK sends interactions to v1 by default, masks are documented for v1beta. One attempt: a silent
+# retry could be billed twice while the ledger sees one call.
+HTTP_OPTIONS = {"api_version": "v1beta", "timeout": 300_000, "retry_options": {"attempts": 1}}
+
+
 class BudgetExceeded(RuntimeError):
     pass
+
+
+@dataclass
+class ImageReply:
+    """What one image call returned. `tokens` = prompt, image and thinking tokens; None if not reported."""
+
+    image: bytes | None
+    tokens: tuple[int, int, int] | None
+    reason: str = ""  # why there is no image
+
+
+def send_content(client, model_id: str, parts: list, config) -> ImageReply:
+    """`generate_content`: full moods and edits without a mask."""
+    resp = client.models.generate_content(model=model_id, contents=parts, config=config)
+    um, tokens, image = resp.usage_metadata, None, None
+    if um:  # candidates = the image (any text in it is counted at the image rate)
+        thinking = getattr(um, "thoughts_token_count", 0) or 0
+        tokens = (um.prompt_token_count or 0, um.candidates_token_count or 0, thinking)
+    for cand in resp.candidates or []:
+        for part in (cand.content.parts if cand.content else None) or []:
+            if part.inline_data and part.inline_data.data and not getattr(part, "thought", None):
+                image = part.inline_data.data
+    return ImageReply(image, tokens, str(resp.candidates[0].finish_reason) if resp.candidates else "no candidates")
+
+
+def send_interaction(client, model_id: str, parts: list, config: dict) -> ImageReply:
+    """Interactions API: the only one that takes a mask with an API key (`generate_content` rejects
+    `image_metadata`, 2026-12-12). `store=False`: Google does not keep the pictures as a conversation."""
+    try:
+        resp = client.interactions.create(model=model_id, input=parts, store=False, **config)
+    except Exception as exc:  # its error classes are private to the SDK and unrelated to genai's APIError
+        raise RuntimeError(f"{type(exc).__name__}: {exc}") from exc
+    u, tokens = resp.usage, None
+    if u:
+        prompt, thinking = u.total_input_tokens or 0, u.total_thought_tokens or 0
+        # the total settles whether the output count includes the thinking tokens
+        image_tokens = u.total_tokens - prompt - thinking if u.total_tokens else u.total_output_tokens or 0
+        tokens = (prompt, max(0, image_tokens), thinking)
+    out = resp.output_image
+    data = out.data if out else None
+    reason = "; ".join(str(x) for x in (resp.status, *(resp.errors or []), resp.output_text) if x)
+    return ImageReply(base64.b64decode(data) if isinstance(data, str) else data, tokens, reason)
 
 
 def paid_image_call(
     parts: list,
     config,
     *,
+    send=send_content,
     model: str,
     image_size: str,
     estimate: float,
@@ -431,7 +480,7 @@ def paid_image_call(
     budget: float | None = None,
 ) -> tuple[Image.Image, dict]:
     """One paid image call: budget check first, usage always in the ledger. Returns (RGB image, ledger entry).
-    `labels` = variant, style and camera of the ledger entry."""
+    `send` = the API used; `labels` = variant, style and camera of the ledger entry."""
     from google import genai
 
     load_dotenv()
@@ -451,32 +500,27 @@ def paid_image_call(
         **labels,
         "estimate_eur": estimate,
     }
-    client = genai.Client(api_key=key)
+    client = genai.Client(api_key=key, http_options=HTTP_OPTIONS)
     try:
-        resp = client.models.generate_content(model=model_id, contents=parts, config=config)
+        reply = send(client, model_id, parts, config)
     except Exception as exc:  # request rejected: normally not billed, but log it (counted at estimate, to be safe)
         entry.update(ok=False, error=str(exc)[:300], cost_eur=estimate)
         append_ledger(entry)
         raise
 
-    um = resp.usage_metadata
-    p_tok = (um.prompt_token_count or 0) if um else 0
-    c_tok = (um.candidates_token_count or 0) if um else 0  # the image (any text in it is counted at the image rate)
-    t_tok = (getattr(um, "thoughts_token_count", 0) or 0) if um else 0
-    cost = usage_cost(model, p_tok, c_tok, t_tok) if um else estimate
-    image = None
-    for cand in resp.candidates or []:
-        for part in (cand.content.parts if cand.content else None) or []:
-            if part.inline_data and part.inline_data.data and not getattr(part, "thought", None):
-                image = part.inline_data.data
+    p_tok, c_tok, t_tok = reply.tokens or (0, 0, 0)
+    cost = usage_cost(model, p_tok, c_tok, t_tok) if reply.tokens else estimate
     entry.update(
-        prompt_tokens=p_tok, output_tokens=c_tok + t_tok, thinking_tokens=t_tok, cost_eur=cost, ok=image is not None
+        prompt_tokens=p_tok,
+        output_tokens=c_tok + t_tok,
+        thinking_tokens=t_tok,
+        cost_eur=cost,
+        ok=reply.image is not None,
     )
     append_ledger(entry)
-    if image is None:
-        reason = resp.candidates[0].finish_reason if resp.candidates else "no candidates"
-        raise RuntimeError(f"no image returned ({reason}); €{cost:.3f} recorded")
-    with Image.open(io.BytesIO(image)) as im:
+    if reply.image is None:
+        raise RuntimeError(f"no image returned ({reply.reason}); €{cost:.3f} recorded")
+    with Image.open(io.BytesIO(reply.image)) as im:
         return im.convert("RGB"), entry
 
 

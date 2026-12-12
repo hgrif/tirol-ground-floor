@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import io
 from types import SimpleNamespace
 
@@ -42,7 +43,19 @@ def api(monkeypatch):
             candidates=[SimpleNamespace(content=SimpleNamespace(parts=[part]), finish_reason="STOP")],
         )
 
-    client = SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
+    def create(**kw):
+        calls.append(kw)
+        buf = io.BytesIO()
+        Image.new("RGB", (1248, 832), RED).save(buf, format="PNG")
+        usage = SimpleNamespace(
+            total_input_tokens=2500, total_output_tokens=1120, total_thought_tokens=400, total_tokens=4020
+        )
+        picture = SimpleNamespace(data=base64.b64encode(buf.getvalue()).decode())
+        return SimpleNamespace(usage=usage, output_image=picture, status="completed", errors=None, output_text=None)
+
+    client = SimpleNamespace(
+        models=SimpleNamespace(generate_content=generate_content), interactions=SimpleNamespace(create=create)
+    )
     monkeypatch.setattr(genai, "Client", lambda **_: client)
     return calls
 
@@ -86,11 +99,14 @@ def test_masked_fix_sends_base_and_mask_and_keeps_the_rest(mood, ledger, api, tm
     assert job.n_images == 3
     r = edit.run_edit(job, attempts_dir=tmp_path / "att", log=lambda *_: None)
     (call,) = api
-    roles = [p.image_metadata.reference_type.value for p in call["contents"] if p.image_metadata]
-    assert roles == ["BASE_IMAGE", "MASK"]
-    assert call["contents"][2].text == "3D render:"
-    assert all(p.inline_data.mime_type == "image/png" for p in call["contents"][:2])
-    assert call["config"].image_config is None and call["model"] == "gemini-nano-banana-3"
+    items = call["input"]
+    roles = [i["annotations"][0]["reference_type"] for i in items if "annotations" in i]
+    assert roles == ["base_image", "mask"] and call["store"] is False
+    assert items[2] == {"type": "text", "text": "3D render:"}
+    assert all(i["mime_type"] == "image/png" for i in items[:2])
+    with Image.open(io.BytesIO(base64.b64decode(items[1]["data"]))) as mask:
+        assert mask.size == (1248, 832)
+    assert "image_size" not in call["response_format"] and call["model"] == "gemini-nano-banana-3"
     # published over the mood: red inside the box, the very same pixels elsewhere; the old picture is kept
     assert r["published"] == mood.out_mood
     with Image.open(mood.out_mood) as im:
@@ -100,7 +116,10 @@ def test_masked_fix_sends_base_and_mask_and_keeps_the_rest(mood, ledger, api, tm
         assert old.getpixel((468, 312)) == GREY
     assert seen[0]["request"] == "bare white plaster" and seen[0]["request_adds"] is False
     (entry,) = gemini.read_ledger()
-    assert entry["camera"] == "living_to_kitchen [fix]" and entry["cost_eur"] > 0
+    assert entry["camera"] == "living_to_kitchen [fix]" and (entry["output_tokens"], entry["thinking_tokens"]) == (
+        1520,
+        400,
+    )
 
 
 def test_add_leaves_the_plan_true_mood_alone(mood, ledger, api, tmp_path, monkeypatch):  # noqa: F811
@@ -112,7 +131,7 @@ def test_add_leaves_the_plan_true_mood_alone(mood, ledger, api, tmp_path, monkey
     r = edit.run_edit(job, attempts_dir=tmp_path / "att", log=lambda *_: None)
     assert r["published"].name == "living_to_kitchen_decor.png" and mood.out_mood.read_bytes() == before
     assert seen[0]["request_adds"] is True
-    texts = [p.text for p in api[0]["contents"] if p.text]
+    texts = [i["text"] for i in api[0]["input"] if i["type"] == "text"]
     assert texts[0] == "Reference photo 1:" and "Add this one thing once" in texts[-1]
     # a second item can build on the first
     again = edit.plan_edit(mood, "a vase", add=True, source_tag="decor")
