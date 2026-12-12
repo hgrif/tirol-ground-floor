@@ -57,12 +57,14 @@ INPUT_MAX_SIDE = 1536  # downscale every input image (fewer input tokens, smalle
 
 @dataclass(frozen=True)
 class ModelPrice:
-    """Conservative price model, in EUR (= USD, rounded up)."""
+    """Price model in EUR (USD counted as EUR). Rates: https://aistudio.google.com/docs/pricing, read 2026-12-12."""
 
     model_id: str
     input_per_mtok: float  # text + image input
     output_per_mtok: float  # image output tokens
-    output_tokens: dict[str, int]  # image_size -> output tokens per image
+    thinking_per_mtok: float  # thinking + text output tokens (billed far below the image rate)
+    image_tokens: dict[str, int]  # image_size -> billed image tokens per image
+    output_tokens: dict[str, int]  # image_size -> worst-case output tokens per image, thinking included
     input_tokens_per_image: int = 1120
 
 
@@ -71,6 +73,8 @@ MODELS: dict[str, ModelPrice] = {
         "gemini-3.1-flash-image",
         input_per_mtok=0.50,
         output_per_mtok=60.0,
+        thinking_per_mtok=3.0,
+        image_tokens={"1K": 1120, "2K": 1680, "4K": 2520},
         # measured 2026-12-04: 1K call returned 1718 output tokens (image + thinking); keep headroom
         output_tokens={"1K": 2000, "2K": 2500, "4K": 3400},
     ),
@@ -78,21 +82,27 @@ MODELS: dict[str, ModelPrice] = {
         "gemini-3-pro-image",
         input_per_mtok=2.00,
         output_per_mtok=120.0,
+        thinking_per_mtok=12.0,
+        image_tokens={"1K": 1120, "2K": 1120, "4K": 2000},
         output_tokens={"1K": 1800, "2K": 1800, "4K": 2700},  # image tokens + thinking headroom
     ),
-    # Nano Banana 3 (released 2026-12-08) and 2.1: reported $1.50/M input, $30/M image output, ~$0.05 per 2K image
-    # (press, not yet checked against Google's price page). Measured 2026-12-10 over 13 NB3 2K calls: 2629-4319
-    # output tokens (image + thinking), i.e. €0.09-0.15 per image; the estimate now covers the worst case
+    # Nano Banana 3 (released 2026-12-08) and 2.1: $0.0504 per 2K image plus thinking. Measured 2026-12-10 over 15 NB3
+    # 2K calls: 2629-4319 output tokens (image + thinking), i.e. about €0.07-0.09 per image with the input; the
+    # estimate covers the worst case
     "nb3": ModelPrice(
         "gemini-nano-banana-3",
         input_per_mtok=1.50,
         output_per_mtok=30.0,
+        thinking_per_mtok=7.50,
+        image_tokens={"1K": 1120, "2K": 1680, "4K": 3780},
         output_tokens={"1K": 3000, "2K": 4500, "4K": 6500},
     ),
     "nb21": ModelPrice(
         "gemini-nano-banana-2.1",
         input_per_mtok=1.50,
         output_per_mtok=30.0,
+        thinking_per_mtok=7.50,
+        image_tokens={"1K": 1120, "2K": 1680, "4K": 3780},
         output_tokens={"1K": 1500, "2K": 2200, "4K": 4500},
     ),
 }
@@ -166,14 +176,19 @@ def estimate_cost(model: str, image_size: str, n_input_images: int, prompt_chars
     """Worst-case EUR estimate for one generate call (used *before* the call)."""
     p = MODELS[model]
     in_tok = n_input_images * p.input_tokens_per_image + prompt_chars // 3 + 200
-    out_tok = p.output_tokens[image_size] + 300  # + text tokens
-    return round(in_tok * p.input_per_mtok / 1e6 + out_tok * p.output_per_mtok / 1e6, 4)
+    img_tok = p.image_tokens[image_size]
+    think_tok = p.output_tokens[image_size] - img_tok + 300  # + text tokens
+    return usage_cost(model, in_tok, img_tok, think_tok)
 
 
-def usage_cost(model: str, prompt_tokens: int, output_tokens: int) -> float:
-    """EUR cost from the API's usage metadata (all output tokens priced at the image rate)."""
+def usage_cost(model: str, prompt_tokens: int, image_tokens: int, thinking_tokens: int = 0) -> float:
+    """EUR cost from the API's usage metadata: image output and thinking have their own rates."""
     p = MODELS[model]
-    return round(prompt_tokens * p.input_per_mtok / 1e6 + output_tokens * p.output_per_mtok / 1e6, 4)
+    return round(
+        (prompt_tokens * p.input_per_mtok + image_tokens * p.output_per_mtok + thinking_tokens * p.thinking_per_mtok)
+        / 1e6,
+        4,
+    )
 
 
 # ---------------------------------------------------------------- inputs
@@ -459,14 +474,17 @@ def generate(
 
     um = resp.usage_metadata
     p_tok = (um.prompt_token_count or 0) if um else 0
-    o_tok = ((um.candidates_token_count or 0) + (getattr(um, "thoughts_token_count", 0) or 0)) if um else 0
-    cost = usage_cost(model, p_tok, o_tok) if um else est
+    c_tok = (um.candidates_token_count or 0) if um else 0  # the image (any text in it is counted at the image rate)
+    t_tok = (getattr(um, "thoughts_token_count", 0) or 0) if um else 0
+    cost = usage_cost(model, p_tok, c_tok, t_tok) if um else est
     image = None
     for cand in resp.candidates or []:
         for part in (cand.content.parts if cand.content else None) or []:
             if part.inline_data and part.inline_data.data:
                 image = part.inline_data.data
-    entry.update(prompt_tokens=p_tok, output_tokens=o_tok, cost_eur=cost, ok=image is not None)
+    entry.update(
+        prompt_tokens=p_tok, output_tokens=c_tok + t_tok, thinking_tokens=t_tok, cost_eur=cost, ok=image is not None
+    )
     append_ledger(entry)
     if image is None:
         reason = resp.candidates[0].finish_reason if resp.candidates else "no candidates"

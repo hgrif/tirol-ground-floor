@@ -26,9 +26,10 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 JUDGE_MODEL = "gemini-3.8-flash"
-# conservative price (EUR = USD, rounded up); measured 2026-12-10: ~2.5k input + ~0.5k output tokens per check
-JUDGE_IN_PER_MTOK = 1.0
-JUDGE_OUT_PER_MTOK = 5.0
+# EUR = USD, the rates from 2027-01-01 (half of this until then, so checks are over-counted by < €0.005 in 2026;
+# https://aistudio.google.com/docs/pricing, read 2026-12-12); ~2.5-2.9k input + ~0.5k output tokens per check
+JUDGE_IN_PER_MTOK = 1.5
+JUDGE_OUT_PER_MTOK = 7.5
 JUDGE_EST_EUR = 0.01
 JUDGE_SIDE = 1024  # both images are downscaled to this longest side
 
