@@ -1,0 +1,215 @@
+{
+ "name": "play_corner",
+ "title": "Play corner with painted hills",
+ "variant": "optie_1",
+ "inspiration": [
+  "data/inspiratie/tirol-speelruimte/05_504121752062016432.jpg",
+  "data/inspiratie/tirol-speelruimte/06_504121752062016431.jpg"
+ ],
+ "render": [
+  "play_corner"
+ ],
+ "cameras": {
+  "play_corner": {
+   "location": [
+    1050,
+    6850,
+    1500
+   ],
+   "target": [
+    4800,
+    5800,
+    850
+   ],
+   "lens": 22
+  }
+ },
+ "hide_items": [
+  "DE_art_play"
+ ],
+ "items": [
+  {
+   "id": "T_print_fish",
+   "type": "wall_art",
+   "x": 5183,
+   "y": 6420,
+   "rotation": 270,
+   "w": 400,
+   "d": 30,
+   "h": 500,
+   "z0": 1420,
+   "art": "trial_prints/kid_fish"
+  },
+  {
+   "id": "T_print_moon",
+   "type": "wall_art",
+   "x": 5183,
+   "y": 6850,
+   "rotation": 270,
+   "w": 300,
+   "d": 30,
+   "h": 400,
+   "z0": 1500,
+   "art": "trial_prints/kid_moon"
+  },
+  {
+   "id": "T_print_bird",
+   "type": "wall_art",
+   "x": 4600,
+   "y": 5179,
+   "rotation": 180,
+   "w": 300,
+   "d": 30,
+   "h": 400,
+   "z0": 1380,
+   "art": "trial_prints/kid_bird"
+  }
+ ],
+ "props": [
+  {
+   "id": "T_hills_back",
+   "kind": "mountains",
+   "x": 5200,
+   "y": 6270,
+   "rotation": 270,
+   "w": 2220,
+   "d": 4,
+   "h": 1950,
+   "z0": 0,
+   "color": "#D9B27C",
+   "phase": 2.2
+  },
+  {
+   "id": "T_hills_front",
+   "kind": "mountains",
+   "x": 5197,
+   "y": 6270,
+   "rotation": 270,
+   "w": 2220,
+   "d": 4,
+   "h": 1500,
+   "z0": 0,
+   "color": "#B9803F",
+   "phase": 0.4
+  },
+  {
+   "id": "T_hills_side",
+   "kind": "mountains",
+   "x": 4701,
+   "y": 5163,
+   "rotation": 180,
+   "w": 1002,
+   "d": 4,
+   "h": 1500,
+   "z0": 0,
+   "color": "#B9803F",
+   "phase": 1.0
+  },
+  {
+   "id": "T_pinboard",
+   "kind": "pinboard",
+   "x": 5185,
+   "y": 5680,
+   "rotation": 270,
+   "w": 900,
+   "d": 20,
+   "h": 580,
+   "z0": 1330
+  },
+  {
+   "id": "T_rug",
+   "kind": "rug",
+   "x": 3320,
+   "y": 6020,
+   "rotation": 270,
+   "w": 1900,
+   "d": 1500,
+   "h": 14,
+   "z0": 0
+  },
+  {
+   "id": "T_table",
+   "kind": "kidney_table",
+   "x": 3400,
+   "y": 6000,
+   "rotation": 270,
+   "w": 1050,
+   "d": 600,
+   "h": 500,
+   "z0": 14,
+   "color": "#9DBBD0"
+  },
+  {
+   "id": "T_stool_1",
+   "kind": "stool",
+   "x": 2860,
+   "y": 6170,
+   "rotation": 0,
+   "w": 290,
+   "d": 290,
+   "h": 300,
+   "z0": 14,
+   "color": "#E3B04B"
+  },
+  {
+   "id": "T_stool_2",
+   "kind": "stool",
+   "x": 3000,
+   "y": 5330,
+   "rotation": 20,
+   "w": 290,
+   "d": 290,
+   "h": 300,
+   "z0": 14,
+   "color": "#C8553D"
+  },
+  {
+   "id": "T_blocks_table",
+   "kind": "blocks",
+   "x": 3480,
+   "y": 6230,
+   "rotation": 0,
+   "w": 300,
+   "d": 260,
+   "h": 90,
+   "z0": 514,
+   "n": 8
+  },
+  {
+   "id": "T_bowl",
+   "kind": "bowl",
+   "x": 3460,
+   "y": 5720,
+   "rotation": 0,
+   "w": 190,
+   "d": 190,
+   "h": 90,
+   "z0": 514,
+   "color": "#E3B04B"
+  },
+  {
+   "id": "T_blocks_floor",
+   "kind": "blocks",
+   "x": 2820,
+   "y": 6740,
+   "rotation": 0,
+   "w": 420,
+   "d": 300,
+   "h": 90,
+   "z0": 14,
+   "n": 7
+  },
+  {
+   "id": "T_blocks_cab",
+   "kind": "blocks",
+   "x": 4960,
+   "y": 5480,
+   "rotation": 0,
+   "w": 220,
+   "d": 200,
+   "h": 90,
+   "z0": 1000,
+   "n": 5
+  }
+ ]
+}

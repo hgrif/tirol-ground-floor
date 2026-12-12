@@ -1,0 +1,114 @@
+{
+ "name": "tiled_hall",
+ "exposure": 1.0,
+ "title": "Hall with a patchwork-tiled stair wall",
+ "variant": "optie_1",
+ "inspiration": [
+  "data/inspiratie/tirol-hal/02_504121752062897038.jpg",
+  "data/inspiratie/tirol-hal/21_504121752062564218.png"
+ ],
+ "note": "Aubergine stair and runner as agreed; sage plaster in the hall, hand-glazed tiles along and behind the flight.",
+ "render": [
+  "entrance_to_stairs",
+  "stair_tiles"
+ ],
+ "cameras": {
+  "stair_tiles": {
+   "location": [
+    4330,
+    1250,
+    1550
+   ],
+   "target": [
+    5000,
+    3900,
+    1480
+   ],
+   "lens": 22
+  }
+ },
+ "walls_paint": [
+  {
+   "wall": "W_entree",
+   "side": "right",
+   "color": "#B4B795"
+  },
+  {
+   "wall": "W_toilet",
+   "side": "left",
+   "color": "#B4B795"
+  },
+  {
+   "wall": "W_mk",
+   "side": "right",
+   "color": "#B4B795"
+  },
+  {
+   "wall": "W_stair",
+   "side": "right",
+   "color": "#B4B795"
+  }
+ ],
+ "props": [
+  {
+   "id": "T_tiles_side",
+   "kind": "wall_panel",
+   "x": 5198,
+   "y": 3955,
+   "rotation": 270,
+   "w": 2270,
+   "d": 8,
+   "h": 2690,
+   "z0": 0,
+   "surface": "patchwork"
+  },
+  {
+   "id": "T_tiles_end",
+   "kind": "wall_panel",
+   "x": 4732,
+   "y": 5086,
+   "rotation": 0,
+   "w": 924,
+   "d": 8,
+   "h": 2690,
+   "z0": 0,
+   "surface": "patchwork"
+  },
+  {
+   "id": "T_sage_post",
+   "kind": "wall_panel",
+   "x": 4235,
+   "y": 3332,
+   "rotation": 0,
+   "w": 70,
+   "d": 4,
+   "h": 2450,
+   "z0": 0,
+   "color": "#B4B795"
+  },
+  {
+   "id": "T_sage_party",
+   "kind": "wall_panel",
+   "x": 5200,
+   "y": 1410,
+   "rotation": 270,
+   "w": 2820,
+   "d": 4,
+   "h": 2690,
+   "z0": 0,
+   "color": "#B4B795"
+  },
+  {
+   "id": "T_mirror",
+   "kind": "mirror",
+   "x": 5190,
+   "y": 1500,
+   "rotation": 270,
+   "w": 520,
+   "d": 16,
+   "h": 820,
+   "z0": 1080,
+   "color": "#6B3A50"
+  }
+ ]
+}

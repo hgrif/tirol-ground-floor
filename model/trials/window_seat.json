@@ -1,0 +1,184 @@
+{
+ "name": "window_seat",
+ "title": "Window-seat reading corner",
+ "variant": "optie_3",
+ "inspiration": [
+  "data/inspiratie/tirol-woonkamer/19_504121752062049543.jpg",
+  "data/inspiratie/tirol-keuken/60_504121752061670746.jpg"
+ ],
+ "render": [
+  "window_seat"
+ ],
+ "cameras": {
+  "window_seat": {
+   "location": [
+    2180,
+    2500,
+    1430
+   ],
+   "target": [
+    1230,
+    60,
+    820
+   ],
+   "lens": 21
+  }
+ },
+ "hide_items": [
+  "L_plant"
+ ],
+ "props": [
+  {
+   "id": "T_shelf",
+   "kind": "wall_panel",
+   "x": 110,
+   "y": 840,
+   "rotation": 90,
+   "w": 340,
+   "d": 220,
+   "h": 26,
+   "z0": 1700,
+   "color": "#B98A55"
+  },
+  {
+   "id": "T_trail",
+   "kind": "trailing_plant",
+   "x": 155,
+   "y": 840,
+   "rotation": 90,
+   "w": 300,
+   "d": 300,
+   "h": 700,
+   "z0": 1236
+  },
+  {
+   "id": "T_pad",
+   "kind": "mattress",
+   "x": 1090,
+   "y": 262,
+   "rotation": 180,
+   "w": 2120,
+   "d": 470,
+   "h": 85,
+   "z0": 450,
+   "color": "#B5573F"
+  },
+  {
+   "id": "T_curtain_l",
+   "kind": "curtain",
+   "x": 180,
+   "y": 62,
+   "rotation": 180,
+   "w": 300,
+   "d": 110,
+   "h": 1640,
+   "z0": 790,
+   "color": "#EADFCB"
+  },
+  {
+   "id": "T_curtain_r",
+   "kind": "curtain",
+   "x": 2410,
+   "y": 62,
+   "rotation": 180,
+   "w": 300,
+   "d": 110,
+   "h": 1640,
+   "z0": 790,
+   "color": "#EADFCB"
+  },
+  {
+   "id": "T_cush_1",
+   "kind": "cushion",
+   "x": 300,
+   "y": 260,
+   "rotation": 180,
+   "w": 500,
+   "d": 170,
+   "h": 460,
+   "z0": 530,
+   "color": "#D58E86",
+   "pattern": "plain",
+   "lean": 14
+  },
+  {
+   "id": "T_cush_2",
+   "kind": "cushion",
+   "x": 720,
+   "y": 250,
+   "rotation": 180,
+   "w": 470,
+   "d": 170,
+   "h": 440,
+   "z0": 530,
+   "color": "#F2E6CF",
+   "pattern": "stripe",
+   "lean": 14,
+   "color2": "#B5402F"
+  },
+  {
+   "id": "T_cush_3",
+   "kind": "cushion",
+   "x": 1180,
+   "y": 255,
+   "rotation": 180,
+   "w": 430,
+   "d": 170,
+   "h": 400,
+   "z0": 530,
+   "color": "#C8953D",
+   "pattern": "plain",
+   "lean": 14
+  },
+  {
+   "id": "T_cush_4",
+   "kind": "cushion",
+   "x": 1880,
+   "y": 250,
+   "rotation": 180,
+   "w": 500,
+   "d": 170,
+   "h": 460,
+   "z0": 530,
+   "color": "#6E7238",
+   "pattern": "band",
+   "lean": 14,
+   "color2": "#E9DCC0"
+  },
+  {
+   "id": "T_books",
+   "kind": "books_flat",
+   "x": 2270,
+   "y": 330,
+   "rotation": 200,
+   "w": 230,
+   "d": 170,
+   "h": 100,
+   "z0": 450
+  },
+  {
+   "id": "T_book_open",
+   "kind": "books_flat",
+   "x": 1480,
+   "y": 330,
+   "rotation": 160,
+   "w": 210,
+   "d": 150,
+   "h": 32,
+   "z0": 537
+  },
+  {
+   "id": "T_lamp",
+   "kind": "mushroom_lamp",
+   "x": 2425,
+   "y": 240,
+   "rotation": 180,
+   "w": 240,
+   "d": 240,
+   "h": 340,
+   "z0": 450,
+   "color": "#C8452F",
+   "watt": 4
+  }
+ ]
+}

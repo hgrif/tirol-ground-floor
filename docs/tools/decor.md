@@ -37,3 +37,5 @@ identical files. They are made *in the spirit of* the owner's living-room boards
   a small succulent on the toy cabinet.
 
 Edit with `tirol op` like any part. Other variants get a decor part only when the owner asks.
+
+Styled ideas that are not (yet) part of an option: [decor_trials.md](decor_trials.md).

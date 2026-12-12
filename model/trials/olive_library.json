@@ -1,0 +1,93 @@
+{
+ "name": "olive_library",
+ "title": "Olive library wall",
+ "variant": "optie_4",
+ "inspiration": [
+  "data/inspiratie/tirol-woonkamer/09_504121752062373355.jpg",
+  "data/inspiratie/tirol-woonkamer/23_504121752061990999.jpg"
+ ],
+ "note": "Built-in furniture, not only decor: 3.2 m of 350 mm deep shelving on the party wall.",
+ "render": [
+  "living_front",
+  "library"
+ ],
+ "cameras": {
+  "library": {
+   "location": [
+    1300,
+    5350,
+    1500
+   ],
+   "target": [
+    5000,
+    6850,
+    1080
+   ],
+   "lens": 21
+  }
+ },
+ "hide_lights": [
+  "LF_back_wall"
+ ],
+ "props": [
+  {
+   "id": "T_library",
+   "kind": "library",
+   "x": 5026,
+   "y": 6770,
+   "rotation": 270,
+   "w": 3200,
+   "d": 350,
+   "h": 2200,
+   "z0": 0,
+   "color": "#85793A",
+   "color2": "#6F6530"
+  },
+  {
+   "id": "T_trail_1",
+   "kind": "trailing_plant",
+   "x": 4975,
+   "y": 5750,
+   "rotation": 270,
+   "w": 360,
+   "d": 360,
+   "h": 620,
+   "z0": 1790
+  },
+  {
+   "id": "T_trail_2",
+   "kind": "trailing_plant",
+   "x": 4975,
+   "y": 7900,
+   "rotation": 270,
+   "w": 360,
+   "d": 360,
+   "h": 560,
+   "z0": 1850,
+   "color": "#E9DCC3"
+  },
+  {
+   "id": "T_bench",
+   "kind": "slat_bench",
+   "x": 3450,
+   "y": 5650,
+   "rotation": 0,
+   "w": 1200,
+   "d": 380,
+   "h": 430,
+   "z0": 0,
+   "color": "#C2527F"
+  },
+  {
+   "id": "T_books",
+   "kind": "books_flat",
+   "x": 3750,
+   "y": 5650,
+   "rotation": 10,
+   "w": 260,
+   "d": 190,
+   "h": 90,
+   "z0": 430
+  }
+ ]
+}

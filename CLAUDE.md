@@ -86,7 +86,8 @@ Lighting & electrical plans live **next to** a variant in `model/lighting/<varia
 switches, sockets, circuits; not a furniture slot; Pascal ignores them, Blender draws the fittings); `tirol lighting <name>` checks them
 and draws `derived/<name>/lighting/`. Reference: `docs/tools/lighting.md`.
 Render dressing (art, curtains, plants) is the optional `decor` slot; the lighting plan's fittings are drawn in Blender
-from geometry.json. Deterministic, no AI: `docs/tools/decor.md`.
+from geometry.json. Deterministic, no AI: `docs/tools/decor.md`. **Decor trials** (`model/trials/`, `scripts/blender/render_trial.py`,
+`derived/_trials/`) try a board idea on top of an option without changing it: `docs/tools/decor_trials.md`.
 
 ## Key facts
 - Original house: inner 5200 × 8400 mm, facades 250, party wall 200, floor-to-floor 2700 (1985 drawing, p.16/p.15).

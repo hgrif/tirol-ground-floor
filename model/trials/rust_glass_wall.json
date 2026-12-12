@@ -1,0 +1,52 @@
+{
+ "name": "rust_glass_wall",
+ "title": "Rust-coloured steel glass wall",
+ "variant": "optie_5",
+ "inspiration": [
+  "data/inspiratie/tirol-woonkamer/40_504121752061752633.jpg",
+  "data/inspiratie/tirol-woonkamer/35_504121752061897492.jpg"
+ ],
+ "render": [
+  "living_to_kitchen"
+ ],
+ "frame_colors": {
+  "O_glass_l_o5": "#B4532A",
+  "O_glass_r_o5": "#B4532A",
+  "O_glass_door_o5": "#B4532A"
+ },
+ "items": [
+  {
+   "id": "T_plant_big",
+   "type": "plant",
+   "x": 420,
+   "y": 5560,
+   "rotation": 0,
+   "w": 720,
+   "d": 720,
+   "h": 1750,
+   "asset": "potted_plant_01"
+  },
+  {
+   "id": "T_plant_small",
+   "type": "plant",
+   "x": 1060,
+   "y": 5760,
+   "rotation": 0,
+   "w": 420,
+   "d": 420,
+   "h": 800,
+   "asset": "potted_plant_02"
+  },
+  {
+   "id": "T_plant_dining",
+   "type": "plant",
+   "x": 320,
+   "y": 7760,
+   "rotation": 0,
+   "w": 520,
+   "d": 520,
+   "h": 1350,
+   "asset": "potted_plant_02"
+  }
+ ]
+}

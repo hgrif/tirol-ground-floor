@@ -63,3 +63,9 @@ derived/<variant>/     one folder per design option
   views/neutral/         3D pictures
   views/pascal/          pictures from the local Pascal editor (`tirol pascal <name> --shots`)
 ```
+
+## Decor trials
+A board idea on top of an option, without changing it (reference: `docs/tools/decor_trials.md`):
+```bash
+uv run python scripts/blender/render_trial.py <name> [...] | --all [--check] [--engine eevee|cycles] [--samples N] [--resolution WxH]
+```
