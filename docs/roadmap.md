@@ -17,7 +17,7 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 | 5b | Lighting & electrical plan (fittings, switching, sockets, circuits) | 🟡 tooling + optie_3 first draft 2026-12-08 (not agreed with the owner) | `model/lighting/optie_3.json`, `src/tirol/lighting/`, `uv run tirol lighting optie_3`, `docs/tools/lighting.md`; next: owner review, other variants, evening render |
 | 6 | Hand-off package (drawings/DXF/IFC for contractor, installer, engineer) | 🟡 CAD pipeline ready (`tirol cad` / `tirol render-all`) | `docs/tools/cad.md`, `src/tirol/cad/`, `scripts/cad/build_freecad.py` |
 
-2026-12-12: eight decor trials from the inspiration boards rendered (`docs/tools/decor_trials.md`, `derived/_trials/overview.jpg`); owner still to pick which ones go into an option.
+2026-12-12: eight decor trials from the inspiration boards rendered (`docs/tools/decor_trials.md`, `derived/_trials/overview.jpg`); `coral_dining` and `window_seat` adopted in optie_3 (`decor/optie_3_garden_seat`); the other six are open.
 
 2026-12-08: Sweet Home 3D export removed (owner); Pascal Editor (3c) is the hand-editing route.
 

@@ -27,12 +27,13 @@ gaps under 600 mm next to floor props (notes). Prop sizes are design assumptions
 |---|---|---|---|
 | `striped_living` | optie_2 | Striped full-length curtains, pair of canvases, cushions, throw | no (replaces the colour-block group here) |
 | `tiled_hall` | optie_1 | Patchwork tiles along the stair, sage plaster | finish |
-| `coral_dining` | optie_3 | Coral linen at the garden glazing, blossom canvas, dressed table | no |
-| `window_seat` | optie_3 | Seat pad, cushions, lamp and books on the front bench | no |
+| `coral_dining` (**adopted 2026-12-12**) | optie_3 | Coral linen at the garden glazing, blossom canvas, dressed table | no |
+| `window_seat` (**adopted 2026-12-12**) | optie_3 | Seat pad, cushions, lamp and books on the front bench | no |
 | `play_corner` | optie_1 | Painted hills, cork board, kids' prints, low table, striped rug | paint + kids' furniture |
 | `bold_wc` | optie_1 | Marbled paper over terracotta tiles, orange bowl, pebble mirror | finish + sanitary colour |
 | `rust_glass_wall` | optie_5 | Rust-coloured steel frames, floor plants | frame colour |
 | `olive_library` | optie_4 | 3.2 m olive built-in library, pink bench | built-in furniture |
 
-To adopt one: move its items into the option's `decor` part (or the owning part) with `tirol op`; a prop needs a
-library item first.
+To adopt one: move its items into the option's `decor` part (or the owning part); loose props become `styling` items
+(`prop` = kind + finishes), other props need a library item first. Then set `"adopted": true` in the trial: it stays as a
+record with its pictures, but is no longer checked or rendered.

@@ -3316,33 +3316,34 @@
    "category": "living",
    "polygon": [
     [
-     -150.0,
-     12875.0
+     -3117.5,
+     13617.5
     ],
     [
-     -150.0,
-     13325.0
+     -3397.5,
+     14102.5
     ],
     [
-     -650.0,
-     13325.0
+     -3882.5,
+     13822.5
     ],
     [
-     -650.0,
-     12875.0
+     -3602.5,
+     13337.5
     ]
    ],
    "center": [
-    -400.0,
-    13100.0
+    -3500.0,
+    13720.0
    ],
-   "rotation_deg": 0.0,
-   "w": 500.0,
-   "d": 450,
+   "rotation_deg": 30.0,
+   "w": 560.0,
+   "d": 560.0,
    "z0": 0,
-   "h": 1450,
+   "h": 1300.0,
    "features": {},
-   "feature_offsets": []
+   "feature_offsets": [],
+   "asset": "potted_plant_01"
   },
   {
    "id": "H_dining",
@@ -4378,6 +4379,847 @@
    "h": 200.0,
    "features": {},
    "feature_offsets": []
+  },
+  {
+   "id": "DE_art_dining",
+   "type": "wall_art",
+   "name": "Blossom meadow canvas",
+   "category": "living",
+   "polygon": [
+    [
+     -3633.3,
+     12544.0
+    ],
+    [
+     -3662.9,
+     12539.1
+    ],
+    [
+     -3384.7,
+     10862.0
+    ],
+    [
+     -3355.1,
+     10866.9
+    ]
+   ],
+   "center": [
+    -3509.0,
+    11703.0
+   ],
+   "rotation_deg": 99.42,
+   "w": 1700.0,
+   "d": 30.0,
+   "z0": 850.0,
+   "h": 1250.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/meadow"
+  },
+  {
+   "id": "DE_curtain_garden_1",
+   "type": "curtain",
+   "name": "Linen curtain, coral (garden side)",
+   "category": "living",
+   "polygon": [
+    [
+     -2561.4,
+     14315.3
+    ],
+    [
+     -2575.6,
+     14434.4
+    ],
+    [
+     -2992.6,
+     14384.7
+    ],
+    [
+     -2978.4,
+     14265.6
+    ]
+   ],
+   "center": [
+    -2777.0,
+    14350.0
+   ],
+   "rotation_deg": 6.8,
+   "w": 420.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#D9776A"
+  },
+  {
+   "id": "DE_curtain_garden_2",
+   "type": "curtain",
+   "name": "Linen curtain, coral (garden side)",
+   "category": "living",
+   "polygon": [
+    [
+     -1665.8,
+     14207.4
+    ],
+    [
+     -1652.2,
+     14326.6
+    ],
+    [
+     -1950.2,
+     14360.6
+    ],
+    [
+     -1963.8,
+     14241.4
+    ]
+   ],
+   "center": [
+    -1808.0,
+    14284.0
+   ],
+   "rotation_deg": 353.5,
+   "w": 300.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#D9776A"
+  },
+  {
+   "id": "DE_curtain_garden_3",
+   "type": "curtain",
+   "name": "Linen curtain, coral (garden side)",
+   "category": "living",
+   "polygon": [
+    [
+     -1407.4,
+     14039.8
+    ],
+    [
+     -1344.9,
+     14142.2
+    ],
+    [
+     -1626.6,
+     14314.2
+    ],
+    [
+     -1689.1,
+     14211.8
+    ]
+   ],
+   "center": [
+    -1517.0,
+    14177.0
+   ],
+   "rotation_deg": 328.6,
+   "w": 330.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#D9776A"
+  },
+  {
+   "id": "DE_curtain_garden_4",
+   "type": "curtain",
+   "name": "Linen curtain, coral (garden side)",
+   "category": "living",
+   "polygon": [
+    [
+     -62.4,
+     13217.8
+    ],
+    [
+     0.1,
+     13320.2
+    ],
+    [
+     -281.6,
+     13492.2
+    ],
+    [
+     -344.1,
+     13389.8
+    ]
+   ],
+   "center": [
+    -172.0,
+    13355.0
+   ],
+   "rotation_deg": 328.6,
+   "w": 330.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#D9776A"
+  },
+  {
+   "id": "DE_curtain_garden_5",
+   "type": "curtain",
+   "name": "Linen curtain, coral (garden side)",
+   "category": "living",
+   "polygon": [
+    [
+     10.9,
+     12940.5
+    ],
+    [
+     125.1,
+     12977.6
+    ],
+    [
+     23.1,
+     13291.5
+    ],
+    [
+     -91.1,
+     13254.4
+    ]
+   ],
+   "center": [
+    17.0,
+    13116.0
+   ],
+   "rotation_deg": 288.0,
+   "w": 330.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#D9776A"
+  },
+  {
+   "id": "DE_curtain_garden_6",
+   "type": "curtain",
+   "name": "Linen curtain, coral (garden side)",
+   "category": "living",
+   "polygon": [
+    [
+     473.9,
+     11512.5
+    ],
+    [
+     588.1,
+     11549.6
+    ],
+    [
+     486.1,
+     11863.5
+    ],
+    [
+     371.9,
+     11826.4
+    ]
+   ],
+   "center": [
+    480.0,
+    11688.0
+   ],
+   "rotation_deg": 288.0,
+   "w": 330.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#D9776A"
+  },
+  {
+   "id": "DE_curtain_garden_7",
+   "type": "curtain",
+   "name": "Linen curtain, coral (garden side)",
+   "category": "living",
+   "polygon": [
+    [
+     910.0,
+     10717.0
+    ],
+    [
+     910.0,
+     10837.0
+    ],
+    [
+     660.0,
+     10837.0
+    ],
+    [
+     660.0,
+     10717.0
+    ]
+   ],
+   "center": [
+    785.0,
+    10777.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 250.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#D9776A"
+  },
+  {
+   "id": "DE_curtain_garden_8",
+   "type": "curtain",
+   "name": "Linen curtain, coral (garden side)",
+   "category": "living",
+   "polygon": [
+    [
+     4190.0,
+     10717.0
+    ],
+    [
+     4190.0,
+     10837.0
+    ],
+    [
+     3790.0,
+     10837.0
+    ],
+    [
+     3790.0,
+     10717.0
+    ]
+   ],
+   "center": [
+    3990.0,
+    10777.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 400.0,
+   "d": 120.0,
+   "z0": 10.0,
+   "h": 2320.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#D9776A"
+  },
+  {
+   "id": "DE_table_vase",
+   "type": "styling",
+   "name": "Vase with flowers",
+   "category": "living",
+   "polygon": [
+    [
+     -1870.0,
+     11680.0
+    ],
+    [
+     -1870.0,
+     12060.0
+    ],
+    [
+     -2250.0,
+     12060.0
+    ],
+    [
+     -2250.0,
+     11680.0
+    ]
+   ],
+   "center": [
+    -2060.0,
+    11870.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 380.0,
+   "d": 380.0,
+   "z0": 750.0,
+   "h": 560.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "vase",
+    "color": "#F0E6D6",
+    "stems": 17,
+    "h_vase": 230.0
+   }
+  },
+  {
+   "id": "DE_table_candles",
+   "type": "styling",
+   "name": "Candles",
+   "category": "living",
+   "polygon": [
+    [
+     -2091.8,
+     11434.8
+    ],
+    [
+     -2170.7,
+     11421.7
+    ],
+    [
+     -2128.2,
+     11165.2
+    ],
+    [
+     -2049.3,
+     11178.3
+    ]
+   ],
+   "center": [
+    -2110.0,
+    11300.0
+   ],
+   "rotation_deg": 99.4,
+   "w": 260.0,
+   "d": 80.0,
+   "z0": 750.0,
+   "h": 290.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "candles",
+    "colors": [
+     "#8C2F39",
+     "#E6A09A",
+     "#D98A2B"
+    ]
+   }
+  },
+  {
+   "id": "DE_table_bowl",
+   "type": "styling",
+   "name": "Fruit bowl",
+   "category": "living",
+   "polygon": [
+    [
+     -2050.0,
+     12280.0
+    ],
+    [
+     -2050.0,
+     12560.0
+    ],
+    [
+     -2330.0,
+     12560.0
+    ],
+    [
+     -2330.0,
+     12280.0
+    ]
+   ],
+   "center": [
+    -2190.0,
+    12420.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 280.0,
+   "d": 280.0,
+   "z0": 750.0,
+   "h": 130.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "bowl",
+    "color": "#C8553D",
+    "fruit": true
+   }
+  },
+  {
+   "id": "DE_seat_pad",
+   "type": "styling",
+   "name": "Window-seat pad",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     497.0
+    ],
+    [
+     30.0,
+     27.0
+    ],
+    [
+     2150.0,
+     27.0
+    ],
+    [
+     2150.0,
+     497.0
+    ]
+   ],
+   "center": [
+    1090.0,
+    262.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 2120.0,
+   "d": 470.0,
+   "z0": 450.0,
+   "h": 85.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "mattress",
+    "color": "#B5573F"
+   }
+  },
+  {
+   "id": "DE_curtain_front_l",
+   "type": "curtain",
+   "name": "Linen curtain, oatmeal (front window, sill length)",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     117.0
+    ],
+    [
+     30.0,
+     7.0
+    ],
+    [
+     330.0,
+     7.0
+    ],
+    [
+     330.0,
+     117.0
+    ]
+   ],
+   "center": [
+    180.0,
+    62.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 300.0,
+   "d": 110.0,
+   "z0": 790.0,
+   "h": 1640.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#EADFCB"
+  },
+  {
+   "id": "DE_curtain_front_r",
+   "type": "curtain",
+   "name": "Linen curtain, oatmeal (front window, sill length)",
+   "category": "living",
+   "polygon": [
+    [
+     2260.0,
+     117.0
+    ],
+    [
+     2260.0,
+     7.0
+    ],
+    [
+     2560.0,
+     7.0
+    ],
+    [
+     2560.0,
+     117.0
+    ]
+   ],
+   "center": [
+    2410.0,
+    62.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 300.0,
+   "d": 110.0,
+   "z0": 790.0,
+   "h": 1640.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#EADFCB"
+  },
+  {
+   "id": "DE_seat_cush_1",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     50.0,
+     345.0
+    ],
+    [
+     50.0,
+     175.0
+    ],
+    [
+     550.0,
+     175.0
+    ],
+    [
+     550.0,
+     345.0
+    ]
+   ],
+   "center": [
+    300.0,
+    260.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 500.0,
+   "d": 170.0,
+   "z0": 530.0,
+   "h": 460.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#D58E86",
+    "pattern": "plain",
+    "lean": 14.0
+   }
+  },
+  {
+   "id": "DE_seat_cush_2",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     485.0,
+     335.0
+    ],
+    [
+     485.0,
+     165.0
+    ],
+    [
+     955.0,
+     165.0
+    ],
+    [
+     955.0,
+     335.0
+    ]
+   ],
+   "center": [
+    720.0,
+    250.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 470.0,
+   "d": 170.0,
+   "z0": 530.0,
+   "h": 440.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#F2E6CF",
+    "color2": "#B5402F",
+    "pattern": "stripe",
+    "lean": 14.0
+   }
+  },
+  {
+   "id": "DE_seat_cush_3",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     965.0,
+     340.0
+    ],
+    [
+     965.0,
+     170.0
+    ],
+    [
+     1395.0,
+     170.0
+    ],
+    [
+     1395.0,
+     340.0
+    ]
+   ],
+   "center": [
+    1180.0,
+    255.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 430.0,
+   "d": 170.0,
+   "z0": 530.0,
+   "h": 400.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#C8953D",
+    "pattern": "plain",
+    "lean": 14.0
+   }
+  },
+  {
+   "id": "DE_seat_cush_4",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     1630.0,
+     335.0
+    ],
+    [
+     1630.0,
+     165.0
+    ],
+    [
+     2130.0,
+     165.0
+    ],
+    [
+     2130.0,
+     335.0
+    ]
+   ],
+   "center": [
+    1880.0,
+    250.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 500.0,
+   "d": 170.0,
+   "z0": 530.0,
+   "h": 460.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#6E7238",
+    "color2": "#E9DCC0",
+    "pattern": "band",
+    "lean": 14.0
+   }
+  },
+  {
+   "id": "DE_seat_books",
+   "type": "styling",
+   "name": "Books",
+   "category": "living",
+   "polygon": [
+    [
+     2132.9,
+     370.5
+    ],
+    [
+     2191.0,
+     210.8
+    ],
+    [
+     2407.1,
+     289.5
+    ],
+    [
+     2349.0,
+     449.2
+    ]
+   ],
+   "center": [
+    2270.0,
+    330.0
+   ],
+   "rotation_deg": 200.0,
+   "w": 230.0,
+   "d": 170.0,
+   "z0": 450.0,
+   "h": 100.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "books_flat"
+   }
+  },
+  {
+   "id": "DE_seat_book_open",
+   "type": "styling",
+   "name": "Books",
+   "category": "living",
+   "polygon": [
+    [
+     1407.0,
+     436.4
+    ],
+    [
+     1355.7,
+     295.4
+    ],
+    [
+     1553.0,
+     223.6
+    ],
+    [
+     1604.3,
+     364.6
+    ]
+   ],
+   "center": [
+    1480.0,
+    330.0
+   ],
+   "rotation_deg": 160.0,
+   "w": 210.0,
+   "d": 150.0,
+   "z0": 537.0,
+   "h": 32.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "books_flat"
+   }
+  },
+  {
+   "id": "DE_seat_lamp",
+   "type": "styling",
+   "name": "Mushroom table lamp",
+   "category": "living",
+   "polygon": [
+    [
+     2305.0,
+     360.0
+    ],
+    [
+     2305.0,
+     120.0
+    ],
+    [
+     2545.0,
+     120.0
+    ],
+    [
+     2545.0,
+     360.0
+    ]
+   ],
+   "center": [
+    2425.0,
+    240.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 240.0,
+   "d": 240.0,
+   "z0": 450.0,
+   "h": 340.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "mushroom_lamp",
+    "color": "#C8452F",
+    "watt": 4.0
+   }
   }
  ],
  "variant": {
@@ -4413,8 +5255,8 @@
    },
    "kitchen_to_dining": {
     "location": [
-     1500.0,
-     9950.0,
+     400.0,
+     9900.0,
      1550.0
     ],
     "target": [
@@ -4501,6 +5343,32 @@
      1050.0
     ],
     "lens": 19.0
+   },
+   "garden_side": {
+    "location": [
+     -2750.0,
+     9450.0,
+     1550.0
+    ],
+    "target": [
+     -650.0,
+     13700.0,
+     1080.0
+    ],
+    "lens": 20.0
+   },
+   "window_seat": {
+    "location": [
+     2180.0,
+     2500.0,
+     1430.0
+    ],
+    "target": [
+     1230.0,
+     60.0,
+     820.0
+    ],
+    "lens": 21.0
    },
    "hall_to_toilet": {
     "location": [

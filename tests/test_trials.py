@@ -8,7 +8,7 @@ from tirol.design.apply import apply_variant, load_variant, variant_geometry
 from tirol.plan import ROOT
 from tirol.trials import FLOOR_PROPS, WALL_PROPS, Prop, check_trial, list_trials, load_trial, trial_geometry
 
-NAMES = list_trials()
+NAMES = [n for n in list_trials() if not load_trial(n).adopted]
 
 
 @pytest.mark.parametrize("name", NAMES)

@@ -10,22 +10,20 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
-from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 from shapely import affinity
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
 from tirol.design.apply import AppliedVariant, apply_variant, load_variant, variant_geometry
 from tirol.design.checks import check_variant
-from tirol.design.model import CameraSpec, ItemSpec, WallPaint
+from tirol.design.model import CameraSpec, ItemSpec, PropFinish, WallPaint
 from tirol.paths import DERIVED
 from tirol.plan import ROOT, wall_solid
 
 TRIALS_DIR = ROOT / "model/trials"
 OUT_DIR = DERIVED / "_trials"
-Hex = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
 
 # props that stand on the floor and block it; the rest lies on furniture, hangs on a wall or is walked over
 FLOOR_PROPS = {"kidney_table", "stool", "slat_bench", "library", "toilet_bowl"}
@@ -33,12 +31,10 @@ WALL_PROPS = {"wall_panel", "mountains", "pinboard", "mirror", "curtain"}
 PASSAGE = 600  # mm: smallest free gap we accept between a floor prop and the next hard thing it does not touch
 
 
-class Prop(BaseModel):
+class Prop(PropFinish):
     """Render-only prop: item frame (centre x / y, rotation, w x d x h, z0) + a builder `kind` and its finishes."""
 
-    model_config = ConfigDict(extra="forbid")
     id: str
-    kind: str
     x: float
     y: float
     rotation: float = 0
@@ -46,20 +42,6 @@ class Prop(BaseModel):
     d: float
     h: float
     z0: float = 0
-    color: str | None = Hex
-    color2: str | None = Hex
-    colors: list[str] | None = None
-    surface: Literal["patchwork", "marbled", "terracotta"] | None = None
-    pattern: Literal["plain", "stripe", "check", "band"] | None = None
-    lean: float | None = None
-    drop: float | None = None
-    stripe: float | None = None
-    stems: int | None = None
-    h_vase: float | None = None
-    phase: float | None = None
-    fruit: bool | None = None
-    n: int | None = None
-    watt: float | None = None
     note: str = ""
 
     @property
@@ -74,6 +56,7 @@ class Trial(BaseModel):
     title: str
     variant: str
     inspiration: list[str]
+    adopted: bool = False  # now part of its option (decor part): kept for the record, no longer checked or rendered
     note: str = ""
     exposure: float = 0.6  # stops added to the (Cycles) picture
     render: list[str]  # camera names

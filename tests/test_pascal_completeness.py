@@ -20,6 +20,7 @@ EXPECTED_SKIPS = {
     "pendant_light": "hosted (ceiling item): needs a ceiling host, in progress elsewhere",
     "wall_art": "hosted (wall item): needs a wall host, in progress elsewhere",
     "slat_screen": "slatted screen on a counter: no Pascal equivalent (needs design judgement)",
+    "styling": "loose styling piece of the decor part (cushion, vase): Blender renders only",
     "bike_parking": "parking place, not an object",
     "ceiling_koof": "fixture (ceiling box): no clearly-right Pascal node for a 300 mm ceiling soffit box",
 }

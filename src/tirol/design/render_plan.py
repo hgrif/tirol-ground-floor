@@ -272,7 +272,9 @@ def _draw_items(ax, items: list[PlacedItem], mmpt: float) -> None:
     people = [it for it in items if is_person(it.lib.key)]
     for it in people:
         _draw_person(ax, it)
-    items = [it for it in items if not is_person(it.lib.key)]
+    for it in (i for i in items if i.lib.key == "styling"):  # cushions, vases: a thin outline, no label
+        ax.add_patch(_poly_patch(it.footprint, fc="none", ec="#6b7280", lw=0.3, zorder=9))
+    items = [it for it in items if not is_person(it.lib.key) and it.lib.key != "styling"]
     for it in items:
         col = CATEGORY_COLOURS.get(it.lib.category, "#9ca3af")
         for zone in it.clearances.values():

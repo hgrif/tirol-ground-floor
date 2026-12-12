@@ -1,0 +1,367 @@
+{
+ "$schema": "../part.schema.json",
+ "description": "Render dressing for optie_3 (owner 2026-12-12, picked from the decor trials): coral linen curtains and a blossom canvas on the garden side, a dressed dining table, and the front bench as a window seat (pad, cushions, small lamp, books, oatmeal curtains). Soft items only.",
+ "requires": [
+  "dining:organic_table_loveseat",
+  "living:sofa_play_zone_desk"
+ ],
+ "items": [
+  {
+   "id": "DE_art_dining",
+   "type": "wall_art",
+   "x": -3509,
+   "y": 11703,
+   "rotation": 99.42,
+   "w": 1700,
+   "d": 30,
+   "h": 1250,
+   "z0": 850,
+   "art": "trial_prints/meadow",
+   "label": "Blossom meadow canvas",
+   "note": "Trial coral_dining, adopted 2026-12-12. On the room face of X_slant beside the dining table."
+  },
+  {
+   "id": "DE_curtain_garden_1",
+   "type": "curtain",
+   "x": -2777,
+   "y": 14350,
+   "rotation": 6.8,
+   "w": 420,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A",
+   "label": "Linen curtain, coral (garden side)",
+   "note": "Trial coral_dining, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_curtain_garden_2",
+   "type": "curtain",
+   "x": -1808,
+   "y": 14284,
+   "rotation": 353.5,
+   "w": 300,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A",
+   "label": "Linen curtain, coral (garden side)",
+   "note": "Trial coral_dining, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_curtain_garden_3",
+   "type": "curtain",
+   "x": -1517,
+   "y": 14177,
+   "rotation": 328.6,
+   "w": 330,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A",
+   "label": "Linen curtain, coral (garden side)",
+   "note": "Trial coral_dining, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_curtain_garden_4",
+   "type": "curtain",
+   "x": -172,
+   "y": 13355,
+   "rotation": 328.6,
+   "w": 330,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A",
+   "label": "Linen curtain, coral (garden side)",
+   "note": "Trial coral_dining, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_curtain_garden_5",
+   "type": "curtain",
+   "x": 17,
+   "y": 13116,
+   "rotation": 288,
+   "w": 330,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A",
+   "label": "Linen curtain, coral (garden side)",
+   "note": "Trial coral_dining, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_curtain_garden_6",
+   "type": "curtain",
+   "x": 480,
+   "y": 11688,
+   "rotation": 288,
+   "w": 330,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A",
+   "label": "Linen curtain, coral (garden side)",
+   "note": "Trial coral_dining, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_curtain_garden_7",
+   "type": "curtain",
+   "x": 785,
+   "y": 10777,
+   "rotation": 0,
+   "w": 250,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A",
+   "label": "Linen curtain, coral (garden side)",
+   "note": "Trial coral_dining, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_curtain_garden_8",
+   "type": "curtain",
+   "x": 3990,
+   "y": 10777,
+   "rotation": 0,
+   "w": 400,
+   "d": 120,
+   "h": 2320,
+   "z0": 10,
+   "color": "#D9776A",
+   "label": "Linen curtain, coral (garden side)",
+   "note": "Trial coral_dining, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_table_vase",
+   "type": "styling",
+   "x": -2060,
+   "y": 11870,
+   "rotation": 0,
+   "w": 380,
+   "d": 380,
+   "h": 560,
+   "z0": 750,
+   "label": "Vase with flowers",
+   "prop": {
+    "kind": "vase",
+    "color": "#F0E6D6",
+    "h_vase": 230,
+    "stems": 17
+   },
+   "note": "Trial coral_dining, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_table_candles",
+   "type": "styling",
+   "x": -2110,
+   "y": 11300,
+   "rotation": 99.4,
+   "w": 260,
+   "d": 80,
+   "h": 290,
+   "z0": 750,
+   "label": "Candles",
+   "prop": {
+    "kind": "candles",
+    "colors": [
+     "#8C2F39",
+     "#E6A09A",
+     "#D98A2B"
+    ]
+   },
+   "note": "Trial coral_dining, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_table_bowl",
+   "type": "styling",
+   "x": -2190,
+   "y": 12420,
+   "rotation": 0,
+   "w": 280,
+   "d": 280,
+   "h": 130,
+   "z0": 750,
+   "label": "Fruit bowl",
+   "prop": {
+    "kind": "bowl",
+    "color": "#C8553D",
+    "fruit": true
+   },
+   "note": "Trial coral_dining, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_seat_pad",
+   "type": "styling",
+   "x": 1090,
+   "y": 262,
+   "rotation": 180,
+   "w": 2120,
+   "d": 470,
+   "h": 85,
+   "z0": 450,
+   "label": "Window-seat pad",
+   "prop": {
+    "kind": "mattress",
+    "color": "#B5573F"
+   },
+   "note": "Trial window_seat, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_curtain_front_l",
+   "type": "curtain",
+   "x": 180,
+   "y": 62,
+   "rotation": 180,
+   "w": 300,
+   "d": 110,
+   "h": 1640,
+   "z0": 790,
+   "color": "#EADFCB",
+   "label": "Linen curtain, oatmeal (front window, sill length)",
+   "note": "Trial window_seat, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_curtain_front_r",
+   "type": "curtain",
+   "x": 2410,
+   "y": 62,
+   "rotation": 180,
+   "w": 300,
+   "d": 110,
+   "h": 1640,
+   "z0": 790,
+   "color": "#EADFCB",
+   "label": "Linen curtain, oatmeal (front window, sill length)",
+   "note": "Trial window_seat, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_seat_cush_1",
+   "type": "styling",
+   "x": 300,
+   "y": 260,
+   "rotation": 180,
+   "w": 500,
+   "d": 170,
+   "h": 460,
+   "z0": 530,
+   "label": "Scatter cushion",
+   "prop": {
+    "kind": "cushion",
+    "color": "#D58E86",
+    "pattern": "plain",
+    "lean": 14
+   },
+   "note": "Trial window_seat, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_seat_cush_2",
+   "type": "styling",
+   "x": 720,
+   "y": 250,
+   "rotation": 180,
+   "w": 470,
+   "d": 170,
+   "h": 440,
+   "z0": 530,
+   "label": "Scatter cushion",
+   "prop": {
+    "kind": "cushion",
+    "color": "#F2E6CF",
+    "pattern": "stripe",
+    "lean": 14,
+    "color2": "#B5402F"
+   },
+   "note": "Trial window_seat, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_seat_cush_3",
+   "type": "styling",
+   "x": 1180,
+   "y": 255,
+   "rotation": 180,
+   "w": 430,
+   "d": 170,
+   "h": 400,
+   "z0": 530,
+   "label": "Scatter cushion",
+   "prop": {
+    "kind": "cushion",
+    "color": "#C8953D",
+    "pattern": "plain",
+    "lean": 14
+   },
+   "note": "Trial window_seat, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_seat_cush_4",
+   "type": "styling",
+   "x": 1880,
+   "y": 250,
+   "rotation": 180,
+   "w": 500,
+   "d": 170,
+   "h": 460,
+   "z0": 530,
+   "label": "Scatter cushion",
+   "prop": {
+    "kind": "cushion",
+    "color": "#6E7238",
+    "pattern": "band",
+    "lean": 14,
+    "color2": "#E9DCC0"
+   },
+   "note": "Trial window_seat, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_seat_books",
+   "type": "styling",
+   "x": 2270,
+   "y": 330,
+   "rotation": 200,
+   "w": 230,
+   "d": 170,
+   "h": 100,
+   "z0": 450,
+   "label": "Books",
+   "prop": {
+    "kind": "books_flat"
+   },
+   "note": "Trial window_seat, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_seat_book_open",
+   "type": "styling",
+   "x": 1480,
+   "y": 330,
+   "rotation": 160,
+   "w": 210,
+   "d": 150,
+   "h": 32,
+   "z0": 537,
+   "label": "Books",
+   "prop": {
+    "kind": "books_flat"
+   },
+   "note": "Trial window_seat, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_seat_lamp",
+   "type": "styling",
+   "x": 2425,
+   "y": 240,
+   "rotation": 180,
+   "w": 240,
+   "d": 240,
+   "h": 340,
+   "z0": 450,
+   "label": "Mushroom table lamp",
+   "prop": {
+    "kind": "mushroom_lamp",
+    "color": "#C8452F",
+    "watt": 4
+   },
+   "note": "Trial window_seat, adopted 2026-12-12."
+  }
+ ]
+}

@@ -2254,6 +2254,10 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
 
     elif t == "curtain":  # linen panel stacked open on a ceiling rail (the item colour is the fabric's)
         build_curtain(f, linen_material(it.get("color")), mats["metal_hardware"])
+    elif t == "styling":  # cushions, vases, books …: scripts/blender/decor_props.py
+        import decor_props  # (imports this module)
+
+        decor_props.build_item(it, coll)
     elif t == "wall_light":  # owner's pick: opal-glass pebble sconce
         build_wall_light(f, opal_glass_material())
     elif t == "floor_lamp":  # owner's pick: oxblood dome + twisted bobbin stem (a variant colour wins)

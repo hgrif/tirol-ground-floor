@@ -244,6 +244,7 @@ def items_geometry(items: list[PlacedItem]) -> list[dict]:
             **({"color": it.spec.color} if it.spec.color else {}),
             **({"art": it.spec.art} if it.spec.art else {}),
             **({"asset": it.spec.asset} if it.spec.asset else {}),
+            **({"prop": it.spec.prop.model_dump(exclude_none=True)} if it.spec.prop else {}),
             **({"l_leg": min(it.lib.l_leg, it.w, it.d)} if it.lib.l_leg else {}),
         }
         for it in items

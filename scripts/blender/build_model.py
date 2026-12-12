@@ -1502,6 +1502,8 @@ def build_item(it: dict, coll) -> None:
             styled_furniture.linen_material(it.get("color")),
             item_mat("_chrome", (0.75, 0.75, 0.78), roughness=0.15),
         )
+    elif t == "styling":  # loose styling piece, same builder as the styled mode
+        decor_props.build_item(it, coll)
     elif t == "wall_light":  # owner's pick: opal-glass pebble sconce, same builder as the styled mode
         styled_furniture.build_wall_light(
             styled_furniture.StyledItemFrame(it, coll), styled_furniture.opal_glass_material()

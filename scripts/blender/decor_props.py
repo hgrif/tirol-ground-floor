@@ -542,6 +542,12 @@ BUILDERS = {
 }  # fmt: skip
 
 
+def build_item(it: dict, coll) -> None:
+    """A `styling` item of a design variant (geometry.json items[].prop)."""
+    p = {**it, **it["prop"]}
+    BUILDERS[p["kind"]](fu.StyledItemFrame(it, coll), p, random.Random(p["id"]))
+
+
 def build_props(props: list[dict], coll) -> int:
     for p in props:
         BUILDERS[p["kind"]](fu.StyledItemFrame(p, coll), p, random.Random(p["id"]))
