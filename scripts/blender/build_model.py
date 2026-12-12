@@ -743,7 +743,7 @@ def _build_exterior_context(bounds, coll, mats: dict, style: dict | None = None)
         [(maxx + 3.0) / MM, garden_photo.TERRACE_EDGE_Y / MM],
         [(minx - 3.0) / MM, garden_photo.TERRACE_EDGE_Y / MM],
     ]
-    prism("Ext_terrace", terrace_poly, -0.08, -0.03, coll, mats["terrace"])
+    prism("Ext_terrace", terrace_poly, -0.08, -0.03, coll, mats["garden_paving"])
 
     lawn_poly = [
         [(minx - 8.0) / MM, (miny - 8.0) / MM],
@@ -751,7 +751,7 @@ def _build_exterior_context(bounds, coll, mats: dict, style: dict | None = None)
         [(maxx + 8.0) / MM, (maxy + 12.0) / MM],
         [(minx - 8.0) / MM, (maxy + 12.0) / MM],
     ]
-    prism("Ext_lawn", lawn_poly, -0.14, -0.09, coll, mats["garden_green"])
+    prism("Ext_lawn", lawn_poly, -0.14, -0.09, coll, mats["garden_lawn"])
 
     ext_cfg = (style or {}).get("exterior") or {}
     rear_img = _resolve_repo_path(ext_cfg.get("rear_view_backdrop"))
