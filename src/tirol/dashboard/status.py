@@ -128,6 +128,38 @@ def visible(geometry: str, view: str) -> str | None:
     return json.dumps(geo, sort_keys=True)
 
 
+SECTIONS = {"walls": "wall", "rooms": "room", "openings": "opening", "items": "furniture item", "lighting": "lamp",
+            "fixtures": "fixture", "removed_walls": "removed wall"}  # fmt: skip
+
+
+def changes(old: str, new: str) -> str:
+    """What differs between two `visible` geometries in a few words: '2 walls (height); 3 lamps added'."""
+    a, b = json.loads(old), json.loads(new)
+    out = []
+    for key in sorted(a.keys() | b.keys(), key=lambda k: (list(SECTIONS).index(k) if k in SECTIONS else 99, k)):
+        x, y = a.get(key), b.get(key)
+        if x == y:
+            continue
+        rows = [*(x or []), *(y or [])] if isinstance(x or [], list) and isinstance(y or [], list) else [None]
+        if key not in SECTIONS or not all(isinstance(r, dict) and "id" in r for r in rows):
+            out.append("camera moved" if key == "variant" else key.replace("_", " "))
+            continue
+        before, after = {r["id"]: r for r in x or []}, {r["id"]: r for r in y or []}
+        both = [i for i in before if i in after and before[i] != after[i]]
+        fields = sorted(
+            {f for i in both for f in before[i].keys() | after[i].keys() if before[i].get(f) != after[i].get(f)}
+        )
+        more = ", …" if len(fields) > 3 else ""
+        for n, what in (
+            (len(both), f" ({', '.join(fields[:3])}{more})"),
+            (len(after.keys() - before.keys()), " added"),
+            (len(before.keys() - after.keys()), " removed"),
+        ):
+            if n:
+                out.append(f"{n} {SECTIONS[key]}{'s' if n > 1 else ''}{what}")
+    return "; ".join(out)
+
+
 class History:
     """Which commit last wrote a file, and what the geometry.json next to it said in that commit."""
 
@@ -166,12 +198,31 @@ class History:
             return None
         if (by_clock := self._clock(made, geometry)) is not None:
             return by_clock
-        rel = self._rel(geometry)
-        spec = f"{self.commit[self._rel(made)]}:{rel}"
-        old_text = self._memo(("text", spec), lambda: _git(self.root, "show", spec))
-        old = self._memo(("then", spec, view), lambda: visible(old_text or "", view))
-        now = self._memo(("now", rel, view), lambda: visible(geometry.read_text(), view))
+        old, now = self._then_now(self.commit[self._rel(made)], geometry, view)
         return None if old is None else old == now
+
+    def _then_now(self, commit: str, geometry: Path, view: str) -> tuple[str | None, str | None]:
+        rel = self._rel(geometry)
+        spec = f"{commit}:{rel}"
+        text = self._memo(("text", spec), lambda: _git(self.root, "show", spec))
+        old = self._memo(("then", spec, view), lambda: visible(text or "", view))
+        return old, self._memo(("now", rel, view), lambda: visible(geometry.read_text(), view))
+
+    def why(self, made: Path, geometry: Path, view: str) -> str:
+        """What changed in the plan since `made`, for the reader of the page ('' when git cannot tell)."""
+        commit = self.commit.get(self._rel(made))
+        if commit is None or self._rel(made) in self.dirty:
+            return ""
+        old, now = self._then_now(commit, geometry, view)
+        return changes(old, now) if old and now else ""
+
+    def plan_since(self, when: float, geometry: Path) -> str | None:
+        """What changed in the committed plan since a moment in time ('' = nothing), for files git does not keep."""
+        commit = _git(
+            self.root, "log", "-1", f"--before=@{int(when)}", "--format=%H", "--", self._rel(geometry)
+        ).strip()
+        old, now = self._then_now(commit, geometry, "top") if commit else (None, None)
+        return None if old is None or now is None else changes(old, now)
 
     def same_file(self, made: Path, source: Path) -> bool | None:
         """Is `source` still the file it was in the commit that wrote `made`?"""
@@ -223,11 +274,12 @@ def find_blender() -> str | None:
         return None
 
 
-def _item(root: Path, name: str, state: str, file: Path) -> dict:
+def _item(root: Path, name: str, state: str, file: Path, why: str = "") -> dict:
     there = file.is_file()
     return {
         "name": name.split("/")[-1],
         "state": state,
+        "why": why,
         "file": file.relative_to(root).as_posix() if there else None,
         "made": int(file.stat().st_mtime) if there else None,
     }
@@ -245,15 +297,14 @@ def pictures(root: Path, o: PlanOutputs, style: str, names: list[str], keys: lis
     out = []
     for n in names:
         f = o.view_dir(style) / f"{n}.png"
+        view = n.split("/")[-1] if "/" in n else "top"
         if not f.is_file():
             state = "missing"
         elif any(covers(k, n) for k in keys):
             state = "ok"
         else:
-            state = {True: "old_look", False: "behind", None: "unknown"}[
-                hist.same_plan(f, o.geometry, n.split("/")[-1] if "/" in n else "top")
-            ]
-        out.append(_item(root, n, state, f))
+            state = {True: "old_look", False: "behind", None: "unknown"}[hist.same_plan(f, o.geometry, view)]
+        out.append(_item(root, n, state, f, hist.why(f, o.geometry, view) if state == "behind" else ""))
     return out
 
 
@@ -282,7 +333,10 @@ def plan_cells(root: Path, plan: str, hist: History, blender: str | None, issues
     mine = [i for i in issues if any(t in i for t in tags)]
     sheet = _item(root, "plan", "missing", o.plan_png)
     if o.plan_png.is_file():
-        sheet["state"] = "ok" if hist.same_plan(o.plan_png, o.geometry, "plan") else "behind"
+        # one run writes both files; a redrawn but identical PNG gets no new commit, the DXF (with its timestamp) does
+        fresh = any(f.is_file() and hist.same_plan(f, o.geometry, "plan") for f in (o.plan_png, o.dxf))
+        sheet["state"] = "ok" if fresh else "behind"
+        sheet["why"] = "" if fresh else hist.why(o.plan_png, o.geometry, "plan")
     design = _cell("design", "Checks + 2D plan", [sheet], note="; ".join(mine))
     if mine:
         design.state = "broken"
@@ -310,7 +364,7 @@ def plan_cells(root: Path, plan: str, hist: History, blender: str | None, issues
             state = {True: "ok", False: "behind", None: "unknown"}[same]
             if state == "ok" and hist.same_file(f, render) is False:
                 state = "old_look"
-            moods.append(_item(root, cam, state, f))
+            moods.append(_item(root, cam, state, f, hist.why(f, o.geometry, cam) if state == "behind" else ""))
         # paid: only redo pictures that show an older design, not the ones whose base render merely got a new look
         stale = [m["name"] for m in moods if m["state"] == "behind"] or _stale(moods)
         cells.append(
@@ -324,10 +378,11 @@ def plan_cells(root: Path, plan: str, hist: History, blender: str | None, issues
         )
 
     glb = o.model_dir / f"{o.MODEL_STEM}_{STYLE}.glb"
+    since = hist.plan_since(glb.stat().st_mtime, o.geometry) if glb.is_file() and o.geometry.is_file() else None
     if not glb.is_file():
         state = "missing"
     elif not render_queue.glb_stamp(glb).is_file() or blender is None or not o.geometry.is_file():
-        state = "unknown"
+        state = "behind" if since else "unknown"  # built before builds were recorded: only the plan can be compared
     else:
         key = render_queue.input_key(o.geometry, render_queue.glb_args(STYLE), blender, root=root)
         state = "ok" if render_queue.glb_is_current(glb, key) else "behind"
@@ -336,7 +391,7 @@ def plan_cells(root: Path, plan: str, hist: History, blender: str | None, issues
         _cell(
             "model",
             "3D model",
-            [{**_item(root, glb.name, state, glb), "file": None}],
+            [{**_item(root, glb.name, state, glb, (since or "") if state == "behind" else ""), "file": None}],
             command=f"uv run python scripts/blender/run.py {variant}--style {STYLE} --glb --no-render",
             ask="render",
         )
@@ -345,8 +400,8 @@ def plan_cells(root: Path, plan: str, hist: History, blender: str | None, issues
     s = {"current": "ok", "stale": "behind", "unpublished": "missing", "no model": "unknown"}[
         share.get(plan, "no model")
     ]
-    if s == "ok" and state in ("behind", "missing"):  # the page equals a model that is itself behind
-        s = "behind"
+    if s == "ok" and state != "ok":  # the page equals the local model, so it is as old as that one
+        s = "unknown" if state == "unknown" else "behind"
     cells.append(
         Cell(
             "share", "Online 3D viewer", s, total=1, command="uv run python scripts/build_share_view.py", ask="publish"

@@ -80,6 +80,16 @@ def test_git_hook_variables_do_not_redirect_to_another_repo(repo, monkeypatch, t
     assert _states(root, o) == ["old_look", "old_look", "missing"]
 
 
+def test_changes_says_what_moved():
+    def geo(walls, lamps):
+        return json.dumps({"walls": walls, "lighting": lamps})
+
+    old = geo([{"id": "a", "height": 2450}, {"id": "b", "height": 2450}], [])
+    new = geo([{"id": "a", "height": 2471}, {"id": "b", "height": 2471}], [{"id": "l"}])
+    assert ds.changes(old, new) == "2 walls (height); 1 lamp added"
+    assert ds.changes(old, old) == ""
+
+
 def test_covers():
     assert ds.covers("--style s --angles 0", "eye/dining_wide")
     assert ds.covers("--only top_ortho,dining_wide --angles 0", "eye/dining_wide")
