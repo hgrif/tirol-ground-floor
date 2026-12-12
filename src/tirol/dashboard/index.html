@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tirol 104: what is up to date</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f3f4f2,#141a18); --panel:light-dark(#fff,#1d2522); --ink:light-dark(#1d2421,#e8eeea);
+  --muted:light-dark(#56625c,#9aa9a1); --line:light-dark(#d9ded9,#2f3b36);
+  --ok:light-dark(#1f6f5c,#5fc3a6); --look:light-dark(#8a5a0b,#e0b25c); --bad:light-dark(#b3372b,#f08a7c);
+  --none:light-dark(#56625c,#9aa9a1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main,header{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:end}
+h1{font-size:26px;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:17px;margin:36px 0 10px}
+p{margin:4px 0}
+.muted{color:var(--muted)}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+button:disabled{opacity:.6;cursor:default}
+a{color:var(--ok)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.todo{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:12px 16px;border-top:1px solid var(--line);align-items:center}
+.todo:first-child{border-top:0}
+.todo b{font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:980px}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle;font-weight:400}
+thead th{border-top:0;color:var(--muted);font-size:13px;vertical-align:bottom}
+tbody th{font-weight:600;white-space:nowrap}
+tbody th img{width:84px;height:63px;object-fit:cover;border-radius:5px;display:block;margin-bottom:4px;background:var(--line)}
+.state{display:inline-flex;gap:7px;align-items:baseline;border:0;background:none;padding:4px 6px;margin:-4px -6px;border-radius:6px;text-align:left;white-space:nowrap}
+button.state:hover{background:var(--bg)}
+.state i{font-style:normal;font-weight:700;width:1em;text-align:center}
+.ok{color:var(--ok)} .old_look{color:var(--look)} .behind,.missing,.broken{color:var(--bad)} .unknown,.na{color:var(--none)}
+.state small{color:var(--muted);font-size:13px}
+.detail td{background:var(--bg);padding:14px 16px}
+.pics{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.pics a,.pics div{width:170px;text-decoration:none;color:inherit;font-size:13px;overflow-wrap:anywhere}
+.pics img{width:170px;height:113px;object-fit:cover;border-radius:5px;display:block;background:var(--line)}
+code{font:12.5px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+details{margin-top:28px}
+summary{cursor:pointer;font-weight:600}
+details .panel{margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px;font-size:13px}
+#error{border-color:var(--bad);padding:12px 16px;margin-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="verdict">Checking…</h1>
+    <p class="muted" id="when" role="status">Comparing every picture with the current design; takes a few seconds.</p>
+  </div>
+  <button id="refresh" type="button">Check again</button>
+</header>
+<main>
+  <div id="error" class="panel" hidden></div>
+  <div id="content" hidden>
+    <section id="todo-section"><h2>To update</h2><div class="panel" id="todo"></div></section>
+    <h2>Per option</h2>
+    <div class="panel scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+    <div class="legend">
+      <span><b class="ok">✓ Up to date</b> made from today's design</span>
+      <span><b class="old_look">~ Old look</b> same design, older materials, furniture models or light</span>
+      <span><b class="behind">! Behind</b> shows an older design</span>
+    </div>
+    <h2>Published pages</h2>
+    <div class="panel" id="pages"></div>
+    <details><summary>Other render styles (not kept up to date)</summary><div class="panel scroll"><table id="styles"></table></div></details>
+    <details><summary>Git</summary><div class="panel" id="git"></div></details>
+  </div>
+</main>
+<script>
+const WORD={ok:'Up to date',old_look:'Old look',behind:'Behind',missing:'Missing',broken:'Check fails',unknown:'Unknown'};
+const ICON={ok:'✓',old_look:'~',behind:'!',missing:'✕',broken:'✕',unknown:'?'};
+const ASK={render:'Blender render, needs your OK',paid:'AI render, costs money',publish:'republishing needs your OK'};
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null));return e};
+const day=s=>s?new Date(s*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+const src=i=>'/'+i.file+'?t='+i.made;
+let open=null, data=null, busy=false, last=0;
+
+function badge(state,extra,tag='span'){
+  return el(tag,{className:'state'},el('i',{className:state,textContent:ICON[state]}),el('span',{className:state,textContent:WORD[state]}),extra?el('small',{textContent:extra}):null);
+}
+function count(c){
+  if(c.total<2)return '';
+  if(c.state==='ok')return String(c.total);
+  return `${c.items.filter(i=>i.state===c.state).length} of ${c.total}`;
+}
+function copyButton(text,label='Copy for Claude'){
+  const b=el('button',{type:'button',textContent:label});
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch{b.textContent='Copy failed'}setTimeout(()=>b.textContent=label,1500)};
+  return b;
+}
+function todos(d){
+  const groups=new Map();
+  for(const p of d.plans)for(const c of p.cells)if(c.state!=='ok'){
+    if(!groups.has(c.key))groups.set(c.key,{label:c.label,ask:c.ask,rows:[]});
+    groups.get(c.key).rows.push({plan:p.label,c});
+  }
+  const out=[...groups.values()].map(g=>({
+    title:g.label, where:g.rows.map(r=>r.plan+(r.c.total>1?` (${count(r.c)})`:'')).join(', '), ask:g.ask, n:g.rows.length,
+    bad:g.rows.some(r=>!['old_look','unknown'].includes(r.c.state)),
+    copy:`Bring up to date: ${g.label}\n`+g.rows.map(r=>`- ${r.plan}: ${WORD[r.c.state].toLowerCase()}${r.c.note?' ('+r.c.note+')':''}\n  ${[...new Set([r.c.command])].join('')}`).join('\n')}));
+  for(const p of d.pages)if(p.state!=='ok')out.push({title:p.title,where:p.state==='unknown'?'no record of the last publish':`${p.changed.length} source file${p.changed.length===1?'':'s'} changed since it was published`,ask:'publish',n:1,bad:p.state!=='unknown',
+    copy:`Rebuild and republish the ${p.title.toLowerCase()} (${p.url}), then record it.\n${p.command}\nuv run tirol dashboard --mark-published ${p.key} <version>`});
+  for(const i of d.issues)out.push({title:'Check fails',where:i,n:1,bad:true,copy:'Fix: '+i});
+  return out;
+}
+function render(d){
+  data=d;
+  const list=todos(d), bad=list.filter(t=>t.bad).length;
+  $('verdict').textContent=!list.length?'Everything is up to date':bad?`${bad} thing${bad>1?'s':''} behind the current design`:'Designs are current, some pictures have an old look';
+  document.title=(list.length?`(${list.length}) `:'✓ ')+'Tirol 104: what is up to date';
+  $('when').textContent='Checked '+new Date(d.generated*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
+    +(d.rendering.length?` · rendering now: ${d.rendering.join(', ')}`:'')+(d.blender?'':' · Blender not found, so renders are judged by commit only');
+  $('todo-section').hidden=!list.length;
+  $('todo').replaceChildren(...list.map(t=>el('div',{className:'todo'},el('div',{},el('b',{textContent:t.title}),el('p',{className:'muted',textContent:t.where+(t.ask?' · '+ASK[t.ask]:'')})),copyButton(t.copy))));
+  const cols=[];for(const p of d.plans)for(const c of p.cells)if(!cols.some(x=>x.key===c.key))cols.push(c);
+  // keep the order of the fullest row
+  const order=d.plans.reduce((a,p)=>p.cells.length>a.length?p.cells:a,[]).map(c=>c.key);
+  cols.sort((a,b)=>order.indexOf(a.key)-order.indexOf(b.key));
+  $('head').replaceChildren(el('tr',{},el('th',{scope:'col',textContent:'Design'}),...cols.map(c=>el('th',{scope:'col',textContent:c.label}))));
+  const rows=[];
+  for(const p of d.plans){
+    const thumb=p.thumb?el('img',{src:'/'+p.thumb,alt:'',loading:'lazy'}):null;
+    rows.push(el('tr',{},el('th',{scope:'row'},thumb,p.label),...cols.map(col=>{
+      const c=p.cells.find(x=>x.key===col.key);
+      if(!c)return el('td',{},el('span',{className:'na',textContent:'n/a'}));
+      const id=p.plan+'/'+c.key, b=badge(c.state,count(c),'button');
+      b.type='button';b.setAttribute('aria-expanded',open===id);b.dataset.id=id;
+      b.onclick=()=>{open=open===id?null:id;render(data);document.querySelector(`[data-id="${id}"]`)?.focus()};
+      return el('td',{},b);
+    })));
+    const c=p.cells.find(x=>open===p.plan+'/'+x.key);
+    if(c)rows.push(el('tr',{className:'detail'},el('td',{colSpan:cols.length+1},detail(d,p,c))));
+  }
+  $('rows').replaceChildren(...rows);
+  $('pages').replaceChildren(...[{title:'Online 3D viewer',url:d.share.url,published:d.share.published,state:worst(d.plans.flatMap(p=>p.cells.filter(c=>c.key==='share').map(c=>c.state)))},...d.pages]
+    .map(p=>el('div',{className:'todo'},el('div',{},el('a',{href:p.url,target:'_blank',rel:'noopener',textContent:p.title}),el('p',{className:'muted',textContent:p.published?'Published '+new Date(p.published).toLocaleDateString('en-GB',{day:'numeric',month:'long'}):'No publish recorded'})),badge(p.state))));
+  $('styles').replaceChildren(...d.other_styles.map(s=>el('tr',{},el('td',{textContent:d.plans.find(p=>p.plan===s.plan).label}),el('td',{textContent:s.style.replaceAll('_',' ')}),el('td',{},badge(s.state)),el('td',{className:'muted',textContent:`${s.total} pictures, newest ${day(s.made)}`}))));
+  const g=d.git;
+  $('git').replaceChildren(el('div',{className:'todo'},el('div',{},el('b',{textContent:g.branch}),el('p',{className:'muted',textContent:`${g.commit} · ${g.uncommitted} uncommitted file${g.uncommitted===1?'':'s'}`}))),
+    ...g.unmerged.map(b=>el('div',{className:'todo'},el('div',{},el('b',{textContent:b.name+' (not merged)'}),el('p',{className:'muted',textContent:`${b.date}: ${b.subject}`})))));
+  $('content').hidden=false;
+}
+const SEV=['missing','broken','behind','old_look','unknown','ok'];
+const worst=s=>SEV.find(x=>s.includes(x))||'unknown';
+function detail(d,p,c){
+  const box=el('div',{},el('b',{textContent:`${p.label}: ${c.label}`}));
+  if(c.note)box.append(el('p',{className:'broken',textContent:c.note}));
+  if(c.state==='unknown'&&c.key==='model')box.append(el('p',{className:'muted',textContent:'Built before model builds were recorded. The next build records it.'}));
+  if(c.state!=='ok'&&c.command)box.append(el('p',{},el('code',{textContent:c.command})));
+  if(c.key==='share')box.append(el('p',{},el('a',{href:d.share.url,target:'_blank',rel:'noopener',textContent:'Open the 3D viewer'})));
+  const items=[...c.items].sort((a,b)=>SEV.indexOf(a.state)-SEV.indexOf(b.state));
+  box.append(el('div',{className:'pics'},...items.map(i=>i.file
+    ?el('a',{href:src(i),target:'_blank'},el('img',{src:src(i),alt:'',loading:'lazy'}),el('div',{textContent:`${i.name.replaceAll('_',' ')}, ${day(i.made)}`}),badge(i.state))
+    :el('div',{},el('div',{textContent:i.name+(i.made?', '+day(i.made):'')}),badge(i.state)))));
+  return box;
+}
+async function load(){
+  if(busy)return; busy=true; $('refresh').disabled=true; $('refresh').textContent='Checking…';
+  try{
+    const r=await fetch('/api/status'), d=await r.json();
+    if(d.error)throw new Error(d.error);
+    $('error').hidden=true; render(d); last=Date.now();
+  }catch(e){
+    $('error').hidden=false;
+    $('error').textContent=e instanceof TypeError?'The dashboard server is not running. Start it with: uv run tirol dashboard':'The check failed: '+e.message;
+    if(!data)$('verdict').textContent='Status not available';
+  }
+  busy=false; $('refresh').disabled=false; $('refresh').textContent='Check again';
+}
+$('refresh').onclick=load;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>15000)load()});
+setInterval(()=>{if(!document.hidden)load()},120000);
+load();
+</script>
+</body>
+</html>

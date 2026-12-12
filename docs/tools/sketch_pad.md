@@ -26,5 +26,6 @@ uv run tirol all && uv run tirol variant-all          # refresh derived/**/geome
 uv run python scripts/build_sketch_pad.py             # -> site_sketch/{index.html,plans.json}
 ```
 
-Then republish `site_sketch/index.html` + `plans.json` to the same artifact (patch mode, keep the slug). The page source
+Then republish `site_sketch/index.html` + `plans.json` to the same artifact (patch mode, keep the slug) and record it:
+`uv run tirol dashboard --mark-published sketch_pad <new artifact version>` (commit `docs/tools/published.json`). The page source
 is `src/tirol/sketch_pad/index.html`; existing sketches are kept (they live in the database, not in the page).

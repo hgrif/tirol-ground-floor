@@ -355,11 +355,22 @@ def main() -> None:
             print(f"[run] {job.name}: renders in {rdir.relative_to(ROOT)} are current (inputs unchanged); "
                   "skipping Blender (--force to render anyway)", flush=True)  # fmt: skip
             return job.name, 0
+        # a .glb export is stamped on its own (also with --no-render), so `tirol dashboard` can tell a stale 3D model
+        exports_glb = "--glb" in extra or (style_name is None and "--no-glb" not in extra)
+        default_name = not any(a.startswith(("--blend-name", "--model-subdir")) for a in extra)
+        glb = job.paths.model_dir / (f"{job.paths.MODEL_STEM}_{style_name}.glb" if style_name else "model.glb")
+        glb_key = (
+            render_queue.input_key(job.geometry, render_queue.glb_args(style_name), blender, root=ROOT)
+            if exports_glb and default_name
+            else None
+        )
         with render_queue.render_slot(f"{job.name} [{subdir}]", root=ROOT):
             print("+", " ".join(cmd), flush=True)
             rc = subprocess.run(cmd, check=False, cwd=ROOT).returncode
         if rc == 0 and key:
             render_queue.record(rdir, build_args, key)
+        if rc == 0 and glb_key and glb.is_file():
+            render_queue.record_glb(glb, glb_key)
         if rc == 0 and renders:
             title = f"Tirol 104 ground floor: {job.name}" + (f" ({style_name})" if style_name else "")
             sheet = contact_sheet(rdir, title=title)

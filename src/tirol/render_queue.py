@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import contextlib
 import fcntl
+import functools
 import hashlib
 import json
 import os
@@ -129,11 +130,18 @@ def render_slot(job: str, root: Path = ROOT, log=print) -> Iterator[int | None]:
 # input-hash skip
 
 
+@functools.lru_cache(maxsize=4096)
+def _sha(path: str, size: int, mtime_ns: int) -> bytes:
+    """Content hash, cached while size and mtime stay the same (the dashboard computes many keys in one process)."""
+    return hashlib.sha256(Path(path).read_bytes()).digest()
+
+
 def _hash_files(h, files: list[Path], root: Path) -> None:
     for f in sorted(files):
         if f.is_file():
+            st = f.stat()
             h.update(f.relative_to(root).as_posix().encode() + b"\0")
-            h.update(hashlib.sha256(f.read_bytes()).digest())
+            h.update(_sha(str(f), st.st_size, st.st_mtime_ns))
 
 
 def identity_args(build_args: list[str]) -> list[str]:
@@ -187,6 +195,26 @@ def is_current(views: Path, build_args: list[str], key: str) -> bool:
         return json.loads(stamp.read_text()).get(stamp_key(build_args)) == key
     except (OSError, ValueError):
         return False
+
+
+def glb_args(style: str | None) -> list[str]:
+    """The stamp identity of a .glb export: the model depends on the style, not on cameras or render settings."""
+    return ["--glb", *(["--style", style] if style else [])]
+
+
+def glb_stamp(glb: Path) -> Path:
+    return glb.with_suffix(".inputs.json")
+
+
+def glb_is_current(glb: Path, key: str) -> bool:
+    try:
+        return glb.is_file() and json.loads(glb_stamp(glb).read_text()).get("key") == key
+    except (OSError, ValueError):
+        return False
+
+
+def record_glb(glb: Path, key: str) -> None:
+    glb_stamp(glb).write_text(json.dumps({"key": key}) + "\n")
 
 
 def record(views: Path, build_args: list[str], key: str) -> None:

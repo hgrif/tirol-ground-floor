@@ -29,6 +29,7 @@ All flags: [tools/blender.md](tools/blender.md).
 
 | I want to… | Command | More |
 |---|---|---|
+| See what is up to date and what is behind (live page, http://localhost:8770) | `uv run tirol dashboard` (`--text` = in the terminal) | [tools/dashboard.md](tools/dashboard.md) |
 | Check a variant without plan pictures | `uv run tirol check-variant <name>` | [design_workflow.md](design_workflow.md) |
 | See a variant as a table (with the owning part) | `uv run tirol op show <name>` | [tools/ops.md](tools/ops.md) |
 | Edit a variant by command (move, place, resize, walls, paint) | `uv run tirol op <command> <name> …` | [tools/ops.md](tools/ops.md) |

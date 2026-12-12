@@ -19,4 +19,6 @@ uv run python scripts/build_mood_gallery.py   # -> site_mood/index.html (gitigno
 
 Then republish `site_mood/index.html` to the artifact with `publish_files` (slug above, `shared_live: "public"`,
 `artifact_title: "Tirol 104 mood renders"`). A view all options share goes in `VIEWS`, one option's own camera in
-`EXTRA_VIEWS`. `--title` and `--out` build a separate page, only when asked for one.
+`EXTRA_VIEWS`. Then record the publish (commit the moods first):
+`uv run tirol dashboard --mark-published mood_gallery <new artifact version>` and commit `docs/tools/published.json`.
+`--title` and `--out` build a separate page, only when asked for one.
