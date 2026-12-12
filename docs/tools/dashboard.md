@@ -25,9 +25,11 @@ It reports on the checkout it runs in (`--root <path>` for another one); 3D mode
 - **Plan view, bird's-eye, eye-level** (`tirol_main`): per camera. Up to date when a `render_inputs.json` stamp covering
   that camera matches the current inputs; otherwise `geometry.json` in the commit that last wrote the picture is compared
   with today's, only for what the picture can show (another camera that moved does not count).
+  Click a status for the pictures and what changed since, e.g. "2 walls (height)": decide there if a re-render is worth it.
 - **AI mood pictures**: the same commit comparison, plus: did the base render change since?
-- **3D model**: `run.py --glb` writes `model/model_<style>.inputs.json` next to the `.glb` (gitignored, like the model).
-- **Online 3D viewer**: `tirol share-view-status`.
+- **3D model**: `run.py --glb` writes `model/model_<style>.inputs.json` next to the `.glb` (gitignored, like the model). Without
+  that record the plan at the time of the build is compared: changed = behind, the same = unknown.
+- **Online 3D viewer**: `tirol share-view-status`; never better than the 3D model it was made from.
 - **Mood gallery, sketch pad, furniture catalog**: did their sources change since the commit in `docs/tools/published.json`?
 
 Other render styles are listed separately: they are not refreshed after changes (owner 2026-12-08).

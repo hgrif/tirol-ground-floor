@@ -156,6 +156,7 @@ function render(d){
 }
 const SEV=['missing','broken','behind','old_look','unknown','ok'];
 const worst=s=>SEV.find(x=>s.includes(x))||'unknown';
+const why=i=>i.why?el('div',{className:'muted',textContent:'Changed since: '+i.why}):null;
 function detail(d,p,c){
   const box=el('div',{},el('b',{textContent:`${p.label}: ${c.label}`}));
   if(c.note)box.append(el('p',{className:'broken',textContent:c.note}));
@@ -164,8 +165,8 @@ function detail(d,p,c){
   if(c.key==='share')box.append(el('p',{},el('a',{href:d.share.url,target:'_blank',rel:'noopener',textContent:'Open the 3D viewer'})));
   const items=[...c.items].sort((a,b)=>SEV.indexOf(a.state)-SEV.indexOf(b.state));
   box.append(el('div',{className:'pics'},...items.map(i=>i.file
-    ?el('a',{href:src(i),target:'_blank'},el('img',{src:src(i),alt:'',loading:'lazy'}),el('div',{textContent:`${i.name.replaceAll('_',' ')}, ${day(i.made)}`}),badge(i.state))
-    :el('div',{},el('div',{textContent:i.name+(i.made?', '+day(i.made):'')}),badge(i.state)))));
+    ?el('a',{href:src(i),target:'_blank'},el('img',{src:src(i),alt:'',loading:'lazy'}),el('div',{textContent:`${i.name.replaceAll('_',' ')}, ${day(i.made)}`}),badge(i.state),why(i))
+    :el('div',{},el('div',{textContent:i.name+(i.made?', '+day(i.made):'')}),badge(i.state),why(i)))));
   return box;
 }
 async function load(){
