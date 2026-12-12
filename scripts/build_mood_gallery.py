@@ -4,9 +4,8 @@ One section per option (optie_1–5): the shared views first, then the option's 
 (views/tirol_main/eye/<cam>.png). Images are inlined as JPEG data: URIs, so the page is a single index.html.
 
     uv run python scripts/build_mood_gallery.py        # -> site_mood/index.html
-    uv run python scripts/build_mood_gallery.py --title "Tirol 104 mood renders, 12 December" --out site_mood/2026-12-12
 
-Republish the index.html to its artifact (slugs in docs/tools/mood_gallery.md, patch mode, keep the slug).
+Republish the index.html to the artifact (slug in docs/tools/mood_gallery.md, patch mode, keep the slug).
 """
 
 from __future__ import annotations
