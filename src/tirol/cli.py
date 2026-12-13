@@ -2,6 +2,7 @@
 
 Base plan:     validate | export | render | rooms | all
 Measurements:  apply-measurements [--csv PATH] [--dry-run] [--force]
+               measure-app [--port 8771] [--session PATH] [--remeasure PATH] [--status]   phone Wi-Fi measurement app
                measure-docs                  regenerate measurement plan tables, mapping and A4 sheets
                measurement-template [--force]
 Variants:      variants                      list model/variants/*.json
@@ -138,6 +139,10 @@ def main() -> None:
 
         build_all()
         return
+    if cmd == "measure-app":
+        from tirol.measure_app.serve import main as measure_app
+
+        sys.exit(measure_app(args[1:]))
     if cmd in ("cad", "render-all"):
         from tirol.cad.parallel import ALL_BACKENDS, CAD_BACKENDS
         from tirol.cad.parallel import main as parallel_main
