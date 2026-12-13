@@ -37,3 +37,6 @@ derived/_compare/slot_*
 
 # local checkout of the Pascal Editor (third-party repo, docs/tools/pascal_editor.md)
 ext/
+
+# render stamp locks (scripts/blender/run.py)
+*.render_inputs.json.lock
