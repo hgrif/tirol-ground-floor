@@ -91,7 +91,7 @@ def test_render_dynamic_dimensions_and_title(tmp_path):
     assert "5202 (site)" in dims
     assert "8410 (site)" in dims
     assert "2170 (site)" in dims
-    assert "≈4530 (Funda)" in dims
+    assert "4535 (site)" in dims
     assert "≈1605 (Funda)" in dims
 
     # Mutating plan geometry dynamically changes rendered dimension labels

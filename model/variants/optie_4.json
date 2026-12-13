@@ -122,13 +122,13 @@
     [-388, 8677],
     [-388, 5160],
     [-2439.9, 5160],
-    [-3953, 14287],
-    [-2600, 14450],
-    [-1640, 14340],
-    [30, 13320],
-    [610, 11530],
-    [650, 10847],
-    [650, 8677]
+    [-3962, 14342],
+    [-2643, 14434],
+    [-1653, 14317],
+    [-26, 13363],
+    [463, 11461],
+    [645, 10847],
+    [645, 8677]
    ]
   },
   {
@@ -136,7 +136,7 @@
    "name_en": "Extension strip behind the old rear facade (open, towards the garden)",
    "zone": "living",
    "ceiling_height": 2350,
-   "polygon": [[650, 8677], [5180, 8677], [5180, 10847], [650, 10847]]
+   "polygon": [[645, 8677], [5180, 8677], [5180, 10847], [645, 10847]]
   },
   {
    "id": "R_living_back",
@@ -605,7 +605,7 @@
   {
    "id": "DE_fig",
    "type": "styling",
-   "x": 175.0,
+   "x": 10.0,
    "y": 11080.0,
    "rotation": 0.0,
    "w": 860.0,
@@ -689,30 +689,30 @@
   {
    "id": "DE_curtain_3",
    "type": "curtain",
-   "x": 39.0,
-   "y": 13050.0,
-   "rotation": 288.0,
+   "x": -25.0,
+   "y": 13079.0,
+   "rotation": 284.4,
    "w": 300.0,
    "d": 120.0,
    "h": 2320.0,
    "z0": 10.0,
    "color": "#7C7E45",
    "label": "Linen curtain",
-   "note": "Trial optie_4_olive_leafy, adopted 2026-12-12."
+   "note": "Trial optie_4_olive_leafy, adopted 2026-12-12 (refitted 2026-12-13 to measured X_rear_kitchen)."
   },
   {
    "id": "DE_curtain_4",
    "type": "curtain",
-   "x": 480.0,
-   "y": 11688.0,
-   "rotation": 288.0,
+   "x": 327.0,
+   "y": 11710.0,
+   "rotation": 284.4,
    "w": 330.0,
    "d": 120.0,
    "h": 2320.0,
    "z0": 10.0,
    "color": "#7C7E45",
    "label": "Linen curtain",
-   "note": "Trial optie_4_olive_leafy, adopted 2026-12-12."
+   "note": "Trial optie_4_olive_leafy, adopted 2026-12-12 (refitted 2026-12-13 to measured X_rear_kitchen)."
   },
   {
    "id": "DE_curtain_5",

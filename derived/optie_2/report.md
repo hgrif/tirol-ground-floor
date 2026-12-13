@@ -9,10 +9,10 @@
 ## Items in rooms
 
 - **warning**: K_shed_run (kitchen_run_tall) top at 2120 mm is built to the 2130 mm ceiling of R_kast (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_shed_run, R_kast`
-- **warning**: K_wall_cab_wrap (wall_cabinets) top at 2340 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_wall_cab_wrap, R_dining_o2`
-- **warning**: S_cab_1 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_1, R_dining_o2`
-- **warning**: S_cab_2 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_2, R_dining_o2`
-- **warning**: S_cab_3 (wardrobe) top at 2350 mm is built to the 2350 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_3, R_dining_o2`
+- **warning**: K_wall_cab_wrap (wall_cabinets) top at 2340 mm is built to the 2352 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_wall_cab_wrap, R_dining_o2`
+- **warning**: S_cab_1 (wardrobe) top at 2350 mm is built to the 2352 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_1, R_dining_o2`
+- **warning**: S_cab_2 (wardrobe) top at 2350 mm is built to the 2352 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_2, R_dining_o2`
+- **warning**: S_cab_3 (wardrobe) top at 2350 mm is built to the 2352 mm ceiling of R_dining_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `S_cab_3, R_dining_o2`
 - **warning**: K_tall (kitchen_run_tall) top at 2440 mm is built to the 2450 mm ceiling of R_kitchen_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_tall, R_kitchen_o2`
 - **warning**: K_wall_cab (wall_cabinets) top at 2440 mm is built to the 2450 mm ceiling of R_kitchen_o2 (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_wall_cab, R_kitchen_o2`
 - **info**: I_wc_cabinet (wc_wall_cabinet) is built around W_wc_koof on purpose (0.141 m2 of wall inside it) `I_wc_cabinet, W_wc_koof`
@@ -70,7 +70,7 @@
 
 ## Metrics
 
-- Room area: 89.9 m2 (dining 33.0, hall 5.2, kitchen 16.9, living 20.2, stair 2.1, storage 11.2, technical 0.3, wc 1.1)
+- Room area: 89.7 m2 (dining 32.7, hall 5.2, kitchen 16.9, living 20.2, stair 2.1, storage 11.2, technical 0.3, wc 1.1)
 - Counts: items 55, walls_removed 3, walls_added 5, openings_removed 3, openings_added 4, openings_modified 0, rooms_removed 2, rooms_added 3
 - Counter length: 6242 mm
 - Work triangle: sink-hob 1820 mm, hob-fridge 2539 mm, fridge-sink 1800 mm, sum 6159 mm
@@ -97,4 +97,4 @@ Soil stack (W_shaft centre) at (2830.5, 1080.0)
 |---|---|---|---:|---:|
 | R_toilet | wc | 940 x 1120 | 1.05 | 630 |
 
-- Clear height after floor build-up: R_hall 2471, R_toilet 2471, R_meterkast 2471, R_stair 2450, R_storage 2469, R_kast 2130, R_living_o2 2450, R_kitchen_o2 2450, R_dining_o2 2350
+- Clear height after floor build-up: R_hall 2471, R_toilet 2471, R_meterkast 2471, R_stair 2450, R_storage 2469, R_kast 2130, R_living_o2 2450, R_kitchen_o2 2450, R_dining_o2 2352

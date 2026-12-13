@@ -30,9 +30,9 @@ Checks: 0 errors · 1 warnings · 3 info
 | R_stair Stair + under-stair cupboard | stair | 2.1 | 400 | 192 | 100 | 77 |
 | R_storage Storage / mudroom (door to the dining strip) | hall | 11.2 | 1500 | 134 | 100 | 53 |
 | R_kast Sitting nook (insulated old shed) | living | 3.0 | 1000 | 335 | 150 | 134 |
-| R_dining_o5 Dining (strip behind the glass wall + extension strip behind the 1985 rear wall) | dining | 12.8 | 3000 | 234 | 200 | 94 |
+| R_dining_o5 Dining (strip behind the glass wall + extension strip behind the 1985 rear wall) | dining | 12.7 | 3000 | 236 | 200 | 94 |
 | R_dining_strip_o5 Dining strip in the house (behind the glass wall) | dining | 11.8 | 2800 | 238 | 200 | 95 |
-| R_kitchen_o5 Kitchen (extension bay along the slanted wall) | kitchen | 20.2 | 7322 | 363 | 300 | 145 |
+| R_kitchen_o5 Kitchen (extension bay along the slanted wall) | kitchen | 20.0 | 7322 | 366 | 300 | 146 |
 
 ## Switching groups
 

@@ -31,7 +31,7 @@ Checks: 0 errors · 2 warnings · 2 info
 | R_kast Storage wall + reading corner (insulated old shed) | living | 3.0 | 1000 | 335 | 150 | 134 |
 | R_kitchen Kitchen (extension: bay in front of the reduced storage + strip behind the 1985 rear wall) | kitchen | 22.0 | 6750 | 307 | 300 | 123 |
 | R_kitchen_strip Kitchen strip in the house (open to the living room, up to the 1985 rear wall) | kitchen | 6.4 | 2250 | 350 | 200 | 140 |
-| R_dining Dining (rear-left bay) | dining | 13.1 | 3200 | 244 | 200 | 98 |
+| R_dining Dining (rear-left bay) | dining | 12.8 | 3200 | 249 | 200 | 100 |
 
 ## Switching groups
 

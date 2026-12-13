@@ -299,30 +299,30 @@
   {
    "id": "DE_linen_3",
    "type": "curtain",
-   "x": 17.0,
-   "y": 13116.0,
-   "rotation": 288.0,
+   "x": -25.0,
+   "y": 13079.0,
+   "rotation": 284.4,
    "w": 330.0,
    "d": 120.0,
    "h": 2320.0,
    "z0": 10.0,
    "color": "#EADFCB",
    "label": "Linen curtain",
-   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12 (refitted 2026-12-13 to measured X_rear_kitchen)."
   },
   {
    "id": "DE_linen_4",
    "type": "curtain",
-   "x": 480.0,
-   "y": 11688.0,
-   "rotation": 288.0,
+   "x": 327.0,
+   "y": 11710.0,
+   "rotation": 284.4,
    "w": 330.0,
    "d": 120.0,
    "h": 2320.0,
    "z0": 10.0,
    "color": "#EADFCB",
    "label": "Linen curtain",
-   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12 (refitted 2026-12-13 to measured X_rear_kitchen)."
   },
   {
    "id": "DE_linen_5",

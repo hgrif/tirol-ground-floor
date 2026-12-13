@@ -2,7 +2,7 @@
 
 Lighting & electrical plan, option IV: first draft (draft)
 
-Checks: 0 errors · 1 warnings · 5 info
+Checks: 0 errors · 0 warnings · 5 info
 
 ## Notes
 
@@ -31,8 +31,8 @@ Checks: 0 errors · 1 warnings · 5 info
 | R_stair Stair + under-stair cupboard | stair | 2.1 | 400 | 192 | 100 | 77 |
 | R_storage Storage (shrunk to the garden end of the stair) | storage | 4.7 | 500 | 107 | 75 | 43 |
 | R_kast Old shed: L of tall cabinets (open to the living strip, X_right and X_dining_kast removed) | storage | 3.1 | 600 | 197 | 75 | 79 |
-| R_kitchen Kitchen + dining (extension, from the shrunk storage to the garden) | kitchen_dining | 29.7 | 9926 | 334 | 250 | 134 |
-| R_living_ext Extension strip behind the old rear facade (open, towards the garden) | living | 9.8 | 1500 | 153 | 150 | 61 |
+| R_kitchen Kitchen + dining (extension, from the shrunk storage to the garden) | kitchen_dining | 29.4 | 9926 | 337 | 250 | 135 |
+| R_living_ext Extension strip behind the old rear facade (open, towards the garden) | living | 9.8 | 1500 | 152 | 150 | 61 |
 | R_living_back Living (rear half of the original house) | living | 16.9 | 2650 | 157 | 150 | 63 |
 
 ## Switching groups
@@ -84,4 +84,3 @@ Checks: 0 errors · 1 warnings · 5 info
 3. **info** [lighting_pendants] LF_din_pendant: planned underside 1450, but item V_pendant_dining is modelled at 1820 (library default): the renders show it at that height.
 4. **info** [lighting_task_light] K_run: 2676 lm of task light within 400 mm of the worktop (1020 needed for 3.4 m)
 5. **info** [lighting_task_light] K_island: 1350 lm of task light within 400 mm of the worktop (456 needed for 1.5 m)
-6. **warning** [lighting_sockets] R_living_ext: 4 socket boxes (aim >= 5)
