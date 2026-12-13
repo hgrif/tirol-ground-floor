@@ -80,13 +80,13 @@ def test_style_status_parses_flags(monkeypatch, capsys):
     from tirol.style import mood as style_mood
 
     monkeypatch.setattr(style_mood, "styled_render_status", fake_status)
-    cli.main(["style-status", "optie_1", "optie_2", "--style", "warm_minimal_playful", "--max-age-hours", "12.5"])
+    cli.main(["style-status", "optie_1", "optie_2", "--style", "tirol_main", "--max-age-hours", "12.5"])
     assert seen == [
-        ("optie_1", "warm_minimal_playful", 12.5),
-        ("optie_2", "warm_minimal_playful", 12.5),
+        ("optie_1", "tirol_main", 12.5),
+        ("optie_2", "tirol_main", 12.5),
     ]
     out = capsys.readouterr().out
-    assert "optie_1" in out and "optie_2" in out and "warm_minimal_playful" in out
+    assert "optie_1" in out and "optie_2" in out and "tirol_main" in out
 
 
 def test_style_palette_parses_flags(tmp_path, monkeypatch, capsys):

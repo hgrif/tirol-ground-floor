@@ -23,10 +23,8 @@ from tirol.style.mood import (
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_starter_styles_load_and_validate():
+def test_styles_load_and_validate():
     names = list_styles()
-    assert "warm_minimal_playful" in names
-    assert "warm_oak_playful" in names
     assert "tirol_main" in names
     for name in names:
         s = load_style(name)
@@ -89,11 +87,11 @@ def test_variant_multi_cameras_and_mood_prompt():
     assert any(f["role"] == "sink" for f in island["feature_offsets"])
     assert any(f["role"] == "hob" for f in island["feature_offsets"])
 
-    style = load_style("warm_minimal_playful")
+    style = load_style("tirol_main")
     prompt = build_mood_prompt(geo, style, "living_to_kitchen")
     assert "STRICT GEOMETRY LOCK" in prompt
     assert style.title in prompt
-    assert "#D8CEC0" in prompt
+    assert style.materials["floor"].color in prompt
 
 
 def test_variant_grid_compositor(tmp_path):
@@ -117,13 +115,13 @@ def test_blender_run_styled_args():
     sys.modules[spec.name] = mod
     spec.loader.exec_module(mod)
 
-    _, jobs, extra = mod.parse(["--variant", "optie_1", "--style", "warm_minimal_playful", "--passes", "--compare"])
-    assert mod.extract_style_name(extra) == "warm_minimal_playful"
-    assert mod.renders_subdir_for(extra) == "views/warm_minimal_playful"
+    _, jobs, extra = mod.parse(["--variant", "optie_1", "--style", "tirol_main", "--passes", "--compare"])
+    assert mod.extract_style_name(extra) == "tirol_main"
+    assert mod.renders_subdir_for(extra) == "views/tirol_main"
     cmd = mod.blender_cmd("blender", jobs[0], extra)
-    assert "--style" in cmd and "warm_minimal_playful" in cmd
-    assert "--renders-subdir" in cmd and "views/warm_minimal_playful" in cmd
-    assert cmd[cmd.index("--passes-dir") + 1].endswith("derived/optie_1/_work/passes/warm_minimal_playful")
+    assert "--style" in cmd and "tirol_main" in cmd
+    assert "--renders-subdir" in cmd and "views/tirol_main" in cmd
+    assert cmd[cmd.index("--passes-dir") + 1].endswith("derived/optie_1/_work/passes/tirol_main")
     assert "--compare" not in cmd
 
 

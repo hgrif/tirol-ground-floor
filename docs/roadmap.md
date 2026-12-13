@@ -129,7 +129,8 @@ milling for underfloor heating; permit check for any footprint change.
 - Done (Phase 1, 2026-12-03):
   - Pixel-based CIE Lab palette extractor (`tirol style-palette`, `src/tirol/style/extract.py`), `StyleProfile` schema
     (`model/styles/style.schema.json`, `tirol style-validate`), starter profiles `warm_minimal_playful` (microcement)
-    , `warm_oak_playful` (oak herringbone) and `eighties_eclectic` (rose marble + Memphis pastels), and workflow guide (`docs/style_workflow.md`).
+    , `warm_oak_playful` (oak herringbone) and `eighties_eclectic` (rose marble + Memphis pastels) (all three removed
+    2026-12-13, with their renders; `tirol_main` is the only style), and workflow guide (`docs/style_workflow.md`).
   - Multi-camera support (`cameras` in `Variant`) + decor/lighting library items (`dining_table_oval`, `rug_round`,
     `pendant_light`, `floor_lamp`, `plant`, `wall_art`); added 4 consistent eye-level views + pendants/plant to
     `optie_1`, `optie_2`, `optie_3` (all 0 errors).
@@ -138,7 +139,7 @@ milling for underfloor heating; permit check for any footprint change.
     optional CC0 `.glb` asset loader (`assets/furniture/`), mullions/skylight cutout/garden backdrop, Cycles & EEVEE
     support, Utrecht sun lighting, and pixel-aligned `clay`/`depth`/`edges`/`prompt.txt` conditioning passes.
   - Generated styled Cycles renders, conditioning passes, Layer-2 AI mood renders, and side-by-side comparison matrices
-    across `optie_1`–`optie_4` (`derived/_compare/warm_minimal_playful*.png`); updated for owner feedback,
+    across `optie_1`–`optie_4` (`derived/_compare/warm_minimal_playful*.png`, removed 2026-12-13); updated for owner feedback,
     steel glass partitions, Poly Haven furniture, round D140 table, through-wall counter, and `optie_4` multi-camera set.
   - Realistic furniture (2026-12-03): 8 Poly Haven CC0 models in `assets/furniture/` (dining chair, bar stool,
     pendant, plant, TV cabinet/sideboard, armchair, coffee table, throw pillows) bound in both styles; the GLB loader

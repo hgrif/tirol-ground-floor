@@ -34,13 +34,12 @@ description: >-
      - If `fresh` (≤ 24 h old): skip stylized renders silently.
      - If `stale` (> 24 h old) or `missing` on a full rerun: **still check/confirm with the user first** before running Layer-1 styled or Layer-2 mood renders (do not auto-regenerate).
    - **Quota discipline when styling IS requested/confirmed:**
-     - Only render `tirol_main` unless the user names another style (`warm_minimal_playful`, `warm_oak_playful` are starter profiles).
+     - Only render `tirol_main` unless the user names another style.
      - Limit Layer-2 AI mood generation to the **4 hero shots** (`living_to_kitchen`, `living_front`, `dining_wide`, `dining_to_living`) of the target variant — never fan out across all variants at once without explicit confirmation (Pro image quota refreshes on a rolling 5-hour window, ~8–15 images/window).
 
 ## Style Profiles (`model/styles/`)
 
 - `tirol_main` — **default / primary owner profile** (Pinterest boards in `data/inspiratie/` + real exterior photos in `data/tuin/`).
-- `warm_minimal_playful`, `warm_oak_playful` — starter profiles (only render when explicitly requested).
 
 **Priority order ONLY when the user explicitly requests (or confirms) stylized renders for `<variant>`:**
 
@@ -89,7 +88,6 @@ MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python scripts/blender/run.py --angles 0 
 
 - **Standard mood shots** (max 4 hero shots per round unless asked otherwise):
   - `tirol_main` (default): `living_to_kitchen` (rear garden), `living_front` (front street), `dining_wide` (dining table + slanted wall + storage door, from the garden doors) and `dining_to_living` (dining bay looking back past the kitchen island/peninsula into the living room)
-  - `warm_minimal_playful` (only if explicitly requested): `living_to_kitchen`
 - **Inputs per shot**:
   - Base geometry lock: `derived/<name>/views/<style>/eye/<cam>.png`
   - Prompt: `derived/<name>/_work/passes/<style>/<cam>/prompt.txt`

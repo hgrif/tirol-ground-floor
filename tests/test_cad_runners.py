@@ -62,7 +62,7 @@ def test_parse_args_defaults_and_filters(monkeypatch):
             "--only",
             "blender",
             "--style",
-            "warm_minimal_playful",
+            "tirol_main",
             "--device",
             "gpu",
             "--resolution",
@@ -73,7 +73,7 @@ def test_parse_args_defaults_and_filters(monkeypatch):
     )
     assert cfg_styled.blender_extra == [
         "--style",
-        "warm_minimal_playful",
+        "tirol_main",
         "--device",
         "gpu",
         "--resolution",

@@ -27,9 +27,6 @@ This writes:
 
 Available profiles:
 - `tirol_main` (`owner_profile`) — Synthesized from the owner's 196 Pinterest pins in `data/inspiratie/` (6 Tirol boards) paired with real site front-street and back-garden photos in `data/tuin/`: seamless warm sand-putty cast floor, chalk-putty limewash plaster, honey-golden fluted oak island, warm olive-moss tall/wall cabinetry, terracotta velvet/corduroy modular seating, and playful Dutch-eclectic accents.
-- `warm_minimal_playful` (`starter`) — Warm Scandinavian / Modern Dutch seamless sand microcement floor + matte sage & fluted oak kitchen + playful terracotta/ochre accents
-- `warm_oak_playful` (`starter`) — Light oak herringbone floor + warm putty cabinetry + playful fluted slate-blue island & terracotta accents
-- `eighties_eclectic` (`starter`) — '80s eclectic / Memphis: pale rose-grey marble floor, high-gloss pastel mint cabinetry + glossy cobalt island, speckled terrazzo worktop, black lacquer, teal velvet, flamingo-pink & sunflower accents, polished chrome
 
 Real site exterior views (`data/tuin/front.avif`, `back.avif`, `back_2.avif`) are wired via `exterior` in the style profile:
 - Cropped outdoor backdrops in `data/converted/tuin/` (`front_street_backdrop.png`, `rear_garden_backdrop.png`) are mounted behind the front and rear glazing in Layer-1 Blender styled renders (visible through glass/camera without blocking sunlight). The rear photo stands at the real hedge line (y ≈ 22.0 m) at true scale with its horizon at eye height, computed in `scripts/blender/garden_photo.py` from the photo's own camera (calibrated on the dining doors and 106's shed); mirrored side wings continue the greenery. The lawn and terrace in front of it are procedural (`garden_lawn` / `garden_paving` in `materials.py`), with colours measured from the same photo.
@@ -38,7 +35,7 @@ Real site exterior views (`data/tuin/front.avif`, `back.avif`, `back_2.avif`) ar
 Validate any style profile (and check any optional `.glb` asset bindings):
 
 ```bash
-.venv/bin/tirol style-validate warm_minimal_playful
+.venv/bin/tirol style-validate tirol_main
 ```
 
 ## 3. Optional CC0 3D Furniture Assets (`assets/furniture/`)
