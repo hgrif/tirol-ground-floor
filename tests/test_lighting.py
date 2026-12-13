@@ -272,3 +272,15 @@ def test_render_sockets_colours_only_dedicated_circuits_red():
 
     assert to_hex(wedges[0].get_facecolor()) == "#374151"
     assert to_hex(wedges[1].get_facecolor()) == "#b91c1c"
+
+
+def test_ceiling_zones_shared_helper(av):
+    from tirol.lighting.model import ceiling_zones
+
+    cz = ceiling_zones(av)
+    kinds = [k for k, _ in cz.overlays()]
+    assert "concrete" in kinds and "rooflight" in kinds and "unknown" in kinds
+    assert cz.zone_at((2000, 4000)) == "concrete"
+    assert cz.zone_at((2100, 8960)) == "rooflight"
+    assert cz.zone_at((5700, 10000)) == "unknown"
+    assert cz.zone_at((-1000, 10500)) == "timber"

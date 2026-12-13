@@ -21,30 +21,25 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
 from tirol.design.apply import AppliedVariant
-from tirol.design.checks_common import BASE_ZONES, Finding
+from tirol.design.checks_common import BASE_ZONES, Finding, opening_polygon
 from tirol.export import opening_boxes
-from tirol.lighting.model import LIGHT_TYPES, LightingPlan, PlacedFixture, place_fixtures
-from tirol.plan import Plan, footprint, room_polygon, wall_solid
+from tirol.lighting.model import (
+    HOUSE_SLAB,
+    LIGHT_TYPES,
+    LightingPlan,
+    PlacedFixture,
+    ceiling_zones,
+    house_slab,
+    place_fixtures,
+)
+from tirol.plan import footprint, room_polygon, wall_solid
 from tirol.products import PRODUCTS_DIR
 
-HOUSE_SLAB = box(0, 0, 5200, 8400)  # fallback 1985 house inner 5200 x 8400 (1985 drawing p.16): concrete 1st-floor slab
-
-
-def house_slab(plan: Plan) -> Polygon:
-    """Derive the 1985 concrete 1st-floor slab polygon dynamically from plan walls (falling back to HOUSE_SLAB)."""
-    walls = {w["id"]: w for w in plan.walls}
-    if {"W_left", "W_party", "W_front", "W_rear_orig"} <= walls.keys():
-        x0 = float(walls["W_left"]["path"][0][0])
-        x1 = float(walls["W_party"]["path"][0][0])
-        y0 = float(walls["W_front"]["path"][0][1])
-        y1 = float(walls["W_rear_orig"]["path"][0][1])
-        if x1 > x0 and y1 > y0:
-            return box(x0, y0, x1, y1)
-    return HOUSE_SLAB
+__all__ = ["HOUSE_SLAB", "LightingReport", "RoomLight", "check_lighting", "house_slab", "report_text"]
 
 
 LM_PER_M2 = {  # target light output per zone (lm/m2), residential rule of thumb
@@ -107,7 +102,7 @@ class _Geo:
         for b in self.opening_boxes:
             wid = b.get("wall")
             if wid and wid in walls_by_id and b.get("z1", 2100) >= walls_by_id[wid].get("height", 2450) - 50:
-                by_wall_full.setdefault(wid, []).append(_box_poly(b))
+                by_wall_full.setdefault(wid, []).append(opening_polygon(b))
         ceil_solids = []
         for w in av.plan.walls:
             if w.get("height", 2450) < 2000:
@@ -119,12 +114,7 @@ class _Geo:
                 ceil_solids.append(sol)
         self.ceiling_walls = unary_union(ceil_solids) if ceil_solids else Polygon()
         self.building = unary_union([footprint(av.plan), *self.room_polys.values()])
-        self.house_slab = house_slab(av.base)
-        self.rooflights = [
-            Polygon(rf["polygon"]) for rf in av.plan.roof_features if rf.get("kind") == "rooflight_strip"
-        ]
-        base_shed = next((r for r in av.base.rooms if r["id"] == "R_kast"), None)
-        self.shed = room_polygon(base_shed) if base_shed else None
+        self.ceiling_zones = ceiling_zones(av)
         self.items = {it.id: it for it in av.items}
 
     def zone_of_room(self, rid: str) -> str | None:
@@ -140,14 +130,7 @@ class _Geo:
         return rid if d <= reach else None
 
     def ceiling(self, p: tuple[float, float]) -> str:
-        pt = Point(p)
-        if any(rl.buffer(1).contains(pt) for rl in self.rooflights):
-            return "rooflight"
-        if self.house_slab.buffer(1).contains(pt):
-            return "concrete"
-        if self.shed is not None and self.shed.buffer(1).contains(pt):
-            return "unknown"
-        return "timber"
+        return self.ceiling_zones.zone_at(p)
 
 
 def _fixture_room_lumens(f: PlacedFixture, g: _Geo) -> dict[str, float]:
@@ -177,7 +160,7 @@ def _fixture_room_lumens(f: PlacedFixture, g: _Geo) -> dict[str, float]:
 
 def _exterior_door_room(b: dict, g: _Geo) -> str | None:
     """Return the interior room an exterior door opens into (by inward approach), or None for interior doors."""
-    door = _box_poly(b)
+    door = opening_polygon(b)
     if g.building.buffer(-1).contains(door.buffer(200)):
         return None
     cx, cy = b["center"]
@@ -397,7 +380,7 @@ def check_lighting(av: AppliedVariant, lp: LightingPlan) -> LightingReport:
         rid = _exterior_door_room(b, g)
         if not rid:
             continue
-        door = _box_poly(b)
+        door = opening_polygon(b)
         rpoly = g.room_polys[rid]
         gids = room_switched_groups.get(rid, set())
         near = [
@@ -514,15 +497,6 @@ def _lumens_near(f: PlacedFixture, area) -> float:
         return f.lumens
     line = LineString(f.spec.path)
     return f.lumens * line.intersection(area.buffer(400)).length / line.length
-
-
-def _box_poly(b: dict) -> Polygon:
-    ca, sa = math.cos(b["angle_rad"]), math.sin(b["angle_rad"])
-    hl, hd = b["length"] / 2, b["depth"] / 2
-    cx, cy = b["center"]
-    return Polygon(
-        [(cx + ca * u - sa * v, cy + sa * u + ca * v) for u, v in [(-hl, -hd), (hl, -hd), (hl, hd), (-hl, hd)]]
-    )
 
 
 def _centre(poly) -> tuple[float, float]:

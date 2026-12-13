@@ -297,3 +297,32 @@ def test_workspace_root_propagation_isolates_fork_and_edits(tmp_path, monkeypatc
     assert run(["move-item", "optie_2", "K_island", "--dy", "10"], root=iso) in (0, 1)
     assert (iso / "derived/optie_2/report.md").exists()
     assert (iso / "derived/optie_iso_fork/report.md").exists()
+
+
+def test_ops_package_structure_and_typed_workspace_fields():
+    import tirol.design.ops as ops
+    from tirol.design.ops import COMMANDS, FEATURE_ROLES, OPENING_KINDS, OPENING_LEAVES, WALL_SIDES, Workspace
+    from tirol.design.ops import cli as ops_cli
+    from tirol.design.ops import commands as ops_commands
+    from tirol.design.ops import geometry as ops_geometry
+    from tirol.design.ops import workspace as ops_workspace
+
+    assert hasattr(ops, "__path__")
+    assert ops_workspace.Workspace is Workspace
+    assert ops_commands.COMMANDS is COMMANDS
+    assert ops_geometry._slide is _slide
+    assert ops_cli.prepare is prepare
+
+    ws = Workspace("optie_2")
+    assert ws.style_edits == []
+    assert ws.fork_data is None
+
+    assert set(FEATURE_ROLES) == {"sink", "hob", "fridge", "freezer", "oven", "oven_compact", "dishwasher", "tap"}
+    assert set(OPENING_KINDS) == {"door", "door_pair", "sliding_door", "window", "opening"}
+    assert set(OPENING_LEAVES) == {"closed", "glass", "cabinet", "fluted_oak"}
+    assert set(WALL_SIDES) == {"left", "right"}
+
+    # Zero monkey-patched `# type: ignore[attr-defined]` anywhere under tirol/design/ops/
+    ops_dir = ROOT / "src/tirol/design/ops"
+    for p in ops_dir.glob("*.py"):
+        assert "type: ignore[attr-defined]" not in p.read_text(), p.name

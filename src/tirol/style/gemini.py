@@ -26,24 +26,38 @@ ledger over-counts rather than under-counts; check the real bill in Google AI St
 from __future__ import annotations
 
 import base64
-import contextlib
 import datetime as dt
-import fcntl
 import io
 import json
 import os
-import re
-import subprocess
-import sys
-import time
-import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL import Image, UnidentifiedImageError
 
-from tirol.paths import outputs
-from tirol.plan import ROOT
+from tirol.paths import ROOT, outputs
+from tirol.style import ledger as _ledger
+from tirol.style.imaging import (
+    INPUT_MAX_SIDE,
+    aspect_ratio,
+    attempt_path,
+    check_path,
+    image_bytes,
+    rel_path,
+)
+from tirol.style.ledger import (
+    DEFAULT_BUDGET_EUR,
+    HTTP_OPTIONS,
+    RESERVATION_TTL_S,
+    BudgetExceeded,
+    BudgetReservation,
+    _reservations_path,
+    budget_eur,
+    ledger_path,
+    load_dotenv,
+    main_checkout_root,
+    scrub_secret,
+)
 from tirol.style.model import StyleProfile, load_style
 from tirol.style.mood import (
     FRONT_FACING_CAMERAS,
@@ -52,18 +66,54 @@ from tirol.style.mood import (
     camera_exterior_photos,
 )
 
-DEFAULT_BUDGET_EUR = 20.0
+# Backward-compatible private aliases (callers should prefer tirol.style.imaging directly).
+_rel = rel_path
+_image_bytes = image_bytes
+_aspect_ratio = aspect_ratio
+_attempt_path = attempt_path
+
+_ORIG_LEDGER_PATH = _ledger.ledger_path
+
 DEFAULT_MAX_IMAGES = 4  # project rule: max 4 hero shots per round
 MAX_PRODUCT_PHOTOS = 4  # product photos per mood call (largest in frame first; one photo per product)
 MAX_SITE_PHOTOS = (
     1  # per view direction (real house photos pull towards the existing layout; one per direction suffices)
 )
-RESERVATION_TTL_S = 600.0  # > HTTP_OPTIONS timeout (300s); prunes orphaned entries after a hard crash
 DEFAULT_RETRIES = 1  # extra attempts when the structure judge fails a mood
 DEFAULT_MODEL = "nb3"  # owner 2026-12-10, after the pilot: NB3 kept the structure 3/3, Pro 1/3
 HERO_CAMERAS = ("living_to_kitchen", "living_front", "dining_wide", "dining_to_living")
 DINING_CAMERAS = {"dining_wide", "dining_to_living"}  # look into the house, but get the kitchen/dining board
-INPUT_MAX_SIDE = 1536  # downscale every input image (fewer input tokens, smaller requests)
+
+
+def _effective_ledger_path(path: Path | None) -> Path | None:
+    """Honour both patches on ``tirol.style.ledger.ledger_path`` and legacy patches on ``gemini.ledger_path``."""
+    if path is not None:
+        return path
+    return ledger_path() if ledger_path is not _ORIG_LEDGER_PATH else None
+
+
+def read_ledger(path: Path | None = None) -> list[dict]:
+    return _ledger.read_ledger(_effective_ledger_path(path))
+
+
+def spent_eur(path: Path | None = None) -> float:
+    return _ledger.spent_eur(_effective_ledger_path(path))
+
+
+def reserved_eur(path: Path | None = None) -> float:
+    return _ledger.reserved_eur(_effective_ledger_path(path))
+
+
+def append_ledger(entry: dict, path: Path | None = None) -> None:
+    _ledger.append_ledger(entry, _effective_ledger_path(path))
+
+
+def reserve_budget(estimate: float, *, budget: float | None = None, path: Path | None = None):
+    return _ledger.reserve_budget(estimate, budget=budget, path=_effective_ledger_path(path))
+
+
+def print_spend(path: Path | None = None) -> None:
+    _ledger.print_spend(_effective_ledger_path(path))
 
 
 @dataclass(frozen=True)
@@ -118,281 +168,6 @@ MODELS: dict[str, ModelPrice] = {
     ),
 }
 IMAGE_SIZES = ("1K", "2K", "4K")
-
-
-# ---------------------------------------------------------------- environment & ledger
-
-
-def main_checkout_root() -> Path:
-    """Root of the main checkout (so worktrees share one .env and one spend ledger)."""
-    try:
-        common = subprocess.run(
-            ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
-            cwd=ROOT,
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.strip()
-        return Path(common).parent
-    except (OSError, subprocess.CalledProcessError):
-        return ROOT
-
-
-def _parse_dotenv_value(raw: str) -> str:
-    """Parse a `.env` value: strip matching outer quotes and any inline `# comment` outside quotes."""
-    val = raw.strip()
-    if not val:
-        return ""
-    if val[0] in ("'", '"'):
-        quote = val[0]
-        i = 1
-        chars: list[str] = []
-        while i < len(val):
-            ch = val[i]
-            if quote == '"' and ch == "\\" and i + 1 < len(val) and val[i + 1] in ('"', "\\"):
-                chars.append(val[i + 1])
-                i += 2
-                continue
-            if ch == quote:
-                rest = val[i + 1 :].strip()
-                if not rest or rest.startswith("#"):
-                    return "".join(chars)
-                break
-            chars.append(ch)
-            i += 1
-        # Unmatched/mismatched quotes (e.g. `"abc'`): keep quotes intact, still strip trailing ` # comment`.
-        if " #" in val:
-            val = val.split(" #", 1)[0].rstrip()
-        return val
-    if "#" in val:
-        val = val.split("#", 1)[0].rstrip()
-    return val
-
-
-def load_dotenv(path: Path | None = None) -> dict[str, str]:
-    """Minimal KEY=VALUE .env reader; values already in os.environ win."""
-    path = path or (main_checkout_root() / ".env")
-    found: dict[str, str] = {}
-    if path.is_file():
-        for raw in path.read_text().splitlines():
-            line = raw.strip()
-            if not line or line.startswith("#") or "=" not in line:
-                continue
-            if line.startswith("export") and len(line) > 6 and line[6].isspace():
-                line = line[6:].lstrip()
-            key, _, val = line.partition("=")
-            key = key.strip()
-            if not key:
-                continue
-            found[key] = _parse_dotenv_value(val)
-    for k, v in found.items():
-        os.environ.setdefault(k, v)
-    return found
-
-
-def scrub_secret(text: str, secret: str | None = None) -> str:
-    """Redact API key values and `key=...` query params before persisting error messages."""
-    out = text
-    if secret:
-        out = out.replace(secret, "[REDACTED]")
-    out = re.sub(r"(?i)([?&]key=)[^&\s\"'<>]+", r"\1[REDACTED]", out)
-    out = re.sub(r"(?i)(\bkey=)[^&\s\"'<>]+", r"\1[REDACTED]", out)
-    return out
-
-
-def ledger_path() -> Path:
-    return main_checkout_root() / ".tirol" / "gemini_spend.jsonl"
-
-
-def _ledger_lock_path(lp: Path) -> Path:
-    return lp.with_name(lp.name + ".lock")
-
-
-def _reservations_path(lp: Path) -> Path:
-    return lp.with_name(lp.name + ".reservations.json")
-
-
-@contextlib.contextmanager
-def _ledger_lock(path: Path | None = None):
-    lp = path or ledger_path()
-    lp.parent.mkdir(parents=True, exist_ok=True)
-    with _ledger_lock_path(lp).open("a+") as f:
-        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
-        try:
-            yield lp
-        finally:
-            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
-
-
-def _pid_alive(pid: int) -> bool:
-    if pid <= 0:
-        return False
-    try:
-        os.kill(pid, 0)
-    except ProcessLookupError:
-        return False
-    except PermissionError:
-        return True
-    except OSError:
-        return False
-    return True
-
-
-def _save_reservations_unlocked(lp: Path, reservations: dict[str, dict]) -> None:
-    rp = _reservations_path(lp)
-    if not reservations:
-        rp.unlink(missing_ok=True)
-        return
-    rp.parent.mkdir(parents=True, exist_ok=True)
-    tmp = rp.with_name(f".{rp.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp")
-    tmp.write_text(json.dumps(reservations))
-    os.replace(tmp, rp)
-
-
-def _load_reservations_unlocked(lp: Path) -> dict[str, dict]:
-    rp = _reservations_path(lp)
-    if not rp.is_file():
-        return {}
-    try:
-        raw = json.loads(rp.read_text())
-    except (OSError, json.JSONDecodeError) as exc:
-        print(f"warning: resetting corrupt reservations file {rp}: {exc}", file=sys.stderr)
-        return {}
-    if not isinstance(raw, dict):
-        return {}
-    now = time.time()
-    live: dict[str, dict] = {}
-    pruned = False
-    for token, info in raw.items():
-        if not isinstance(info, dict):
-            pruned = True
-            continue
-        pid = info.get("pid")
-        ts = info.get("time", 0.0)
-        try:
-            age = now - float(ts)
-            pid_ok = isinstance(pid, int) and _pid_alive(pid)
-        except (TypeError, ValueError):
-            pruned = True
-            continue
-        if pid_ok and age <= RESERVATION_TTL_S:
-            live[token] = info
-        else:
-            pruned = True
-    if pruned:
-        _save_reservations_unlocked(lp, live)
-    return live
-
-
-def _append_ledger_unlocked(entry: dict, lp: Path) -> None:
-    lp.parent.mkdir(parents=True, exist_ok=True)
-    with lp.open("a") as f:
-        f.write(json.dumps(entry) + "\n")
-        f.flush()
-
-
-def read_ledger(path: Path | None = None) -> list[dict]:
-    path = path or ledger_path()
-    if not path.is_file():
-        return []
-    entries: list[dict] = []
-    for lineno, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
-        stripped = line.strip()
-        if not stripped:
-            continue
-        try:
-            obj = json.loads(stripped)
-        except json.JSONDecodeError as exc:
-            print(f"warning: skipping corrupt ledger line {lineno} in {path}: {exc}", file=sys.stderr)
-            continue
-        if not isinstance(obj, dict):
-            print(f"warning: skipping non-object ledger line {lineno} in {path}", file=sys.stderr)
-            continue
-        entries.append(obj)
-    return entries
-
-
-def spent_eur(path: Path | None = None) -> float:
-    return round(sum(float(e.get("cost_eur") or 0.0) for e in read_ledger(path)), 4)
-
-
-def reserved_eur(path: Path | None = None) -> float:
-    lp = path or ledger_path()
-    if not _reservations_path(lp).is_file():
-        return 0.0
-    with _ledger_lock(lp):
-        reservations = _load_reservations_unlocked(lp)
-        return round(sum(float(r.get("estimate_eur") or 0.0) for r in reservations.values()), 4)
-
-
-def append_ledger(entry: dict, path: Path | None = None) -> None:
-    with _ledger_lock(path) as lp:
-        _append_ledger_unlocked(entry, lp)
-
-
-def budget_eur() -> float:
-    return float(os.environ.get("GEMINI_BUDGET_EUR", DEFAULT_BUDGET_EUR))
-
-
-@dataclass
-class BudgetReservation:
-    """An active locked budget reservation reconciled atomically when committed or released on exit."""
-
-    token: str
-    estimate_eur: float
-    cap_eur: float
-    ledger: Path
-    _settled: bool = False
-
-    def commit(self, entry: dict) -> None:
-        if self._settled:
-            return
-        with _ledger_lock(self.ledger) as lp:
-            _append_ledger_unlocked(entry, lp)
-            reservations = _load_reservations_unlocked(lp)
-            if self.token in reservations:
-                del reservations[self.token]
-                _save_reservations_unlocked(lp, reservations)
-            self._settled = True
-
-
-@contextlib.contextmanager
-def reserve_budget(
-    estimate: float,
-    *,
-    budget: float | None = None,
-    path: Path | None = None,
-):
-    """Reserve `estimate` EUR under an exclusive file lock before a paid API call.
-
-    Releases the file lock while the network call runs, then atomically reconciles the ledger entry on `commit()`
-    or cleans up the reservation in `finally` if the call aborts before committing.
-    """
-    cap = budget_eur() if budget is None else budget
-    token = uuid.uuid4().hex
-    with _ledger_lock(path) as lp:
-        spent = spent_eur(lp)
-        reservations = _load_reservations_unlocked(lp)
-        reserved = round(sum(float(r.get("estimate_eur") or 0.0) for r in reservations.values()), 4)
-        if spent + reserved + estimate > cap:
-            res_note = f" + reserved €{reserved:.2f}" if reserved > 0 else ""
-            raise BudgetExceeded(f"budget: spent €{spent:.2f}{res_note} + estimate €{estimate:.2f} > cap €{cap:.2f}")
-        reservations[token] = {
-            "pid": os.getpid(),
-            "estimate_eur": round(float(estimate), 4),
-            "time": time.time(),
-        }
-        _save_reservations_unlocked(lp, reservations)
-    reservation = BudgetReservation(token=token, estimate_eur=estimate, cap_eur=cap, ledger=lp)
-    try:
-        yield reservation
-    finally:
-        if not reservation._settled:
-            with _ledger_lock(lp):
-                reservations = _load_reservations_unlocked(lp)
-                if token in reservations:
-                    del reservations[token]
-                    _save_reservations_unlocked(lp, reservations)
 
 
 # ---------------------------------------------------------------- pricing
@@ -629,32 +404,7 @@ def full_instruction(job: MoodJob) -> str:
     return "\n".join(lines) + "\n" + job.prompt
 
 
-def _image_bytes(path: Path) -> bytes:
-    with Image.open(path) as im:
-        im = ImageOps.exif_transpose(im).convert("RGB")
-        im.thumbnail((INPUT_MAX_SIDE, INPUT_MAX_SIDE), Image.Resampling.LANCZOS)
-        buf = io.BytesIO()
-        im.save(buf, format="JPEG", quality=90)
-        return buf.getvalue()
-
-
-def _aspect_ratio(path: Path) -> str:
-    with Image.open(path) as im:
-        r = im.width / im.height
-    options = {"1:1": 1, "4:3": 4 / 3, "3:2": 1.5, "16:9": 16 / 9, "3:4": 0.75, "2:3": 2 / 3, "9:16": 9 / 16}
-    return min(options, key=lambda k: abs(options[k] - r))
-
-
 # ---------------------------------------------------------------- generation
-
-
-# v1beta: the SDK sends interactions to v1 by default, masks are documented for v1beta. One attempt: a silent
-# retry could be billed twice while the ledger sees one call.
-HTTP_OPTIONS = {"api_version": "v1beta", "timeout": 300_000, "retry_options": {"attempts": 1}}
-
-
-class BudgetExceeded(RuntimeError):
-    pass
 
 
 @dataclass
@@ -788,12 +538,12 @@ def generate(
     instruction = full_instruction(job)
     parts: list = [instruction]
     for p in job.images:
-        parts.append(types.Part.from_bytes(data=_image_bytes(p), mime_type="image/jpeg"))
+        parts.append(types.Part.from_bytes(data=image_bytes(p), mime_type="image/jpeg"))
     image, entry = paid_image_call(
         parts,
         types.GenerateContentConfig(
             response_modalities=["IMAGE"],
-            image_config=types.ImageConfig(aspect_ratio=_aspect_ratio(job.base_render), image_size=image_size),
+            image_config=types.ImageConfig(aspect_ratio=aspect_ratio(job.base_render), image_size=image_size),
         ),
         model=model,
         image_size=image_size,
@@ -806,25 +556,6 @@ def generate(
     image.save(dest, optimize=True)
     entry["path"] = str(dest)
     return entry
-
-
-def _rel(p: Path) -> str:
-    try:
-        return str(p.relative_to(ROOT))
-    except ValueError:
-        return str(p)
-
-
-def check_path(mood: Path) -> Path:
-    return mood.with_name(mood.stem + ".check.json")
-
-
-def _attempt_path(job: MoodJob, attempts_dir: Path | None = None) -> Path:
-    """Next free `<camera>_<n>.png` in the variant's `_work/mood_attempts/<style>/`."""
-    d = attempts_dir or outputs(job.variant, derived=ROOT / "derived").mood_attempts_dir(job.style)
-    d.mkdir(parents=True, exist_ok=True)
-    taken = [p.stem.rsplit("_", 1)[1] for p in d.glob(f"{job.camera}_*.png")]
-    return d / f"{job.camera}_{1 + max((int(n) for n in taken if n.isdigit()), default=0)}.png"
 
 
 def run_job(
@@ -852,11 +583,11 @@ def run_job(
     for _ in range(1 + (retries if check else 0)):
         if check and spent_eur() + reserved_eur() + gen_est + JUDGE_EST_EUR > cap:
             raise BudgetExceeded("budget: no room left for generation and its structure check")
-        dest = _attempt_path(job, attempts_dir) if check else job.out_mood
+        dest = attempt_path(job, attempts_dir) if check else job.out_mood
         entry = generate(job, model, image_size, budget=cap, out=dest)
         cost += entry["cost_eur"]
         if not check:
-            log(f"  wrote {_rel(dest)}  (€{entry['cost_eur']:.3f}, unchecked)")
+            log(f"  wrote {rel_path(dest)}  (€{entry['cost_eur']:.3f}, unchecked)")
             return {"published": dest, "passed": None, "cost": cost, "attempts": 1}
         chk = check_structure(
             job.base_render,
@@ -870,7 +601,7 @@ def run_job(
         cost += chk.cost_eur
         chk.save(check_path(dest))
         attempts.append((dest, chk))
-        log(f"  attempt {_rel(dest)}  (€{entry['cost_eur']:.3f}) -> {chk.summary()}")
+        log(f"  attempt {rel_path(dest)}  (€{entry['cost_eur']:.3f}) -> {chk.summary()}")
         if chk.passed:
             break
     best, chk = max(attempts, key=lambda a: (a[1].passed, a[1].score))
@@ -880,9 +611,9 @@ def run_job(
         shutil.copyfile(best, job.out_mood)
         chk.save(check_path(job.out_mood))
         published = job.out_mood
-        log(f"  published {_rel(job.out_mood)} ({'pass' if chk.passed else 'FAILED check, kept'})")
+        log(f"  published {rel_path(job.out_mood)} ({'pass' if chk.passed else 'FAILED check, kept'})")
     else:
-        log(f"  NOT published: no attempt passed; best is {_rel(best)} (existing mood unchanged)")
+        log(f"  NOT published: no attempt passed; best is {rel_path(best)} (existing mood unchanged)")
     return {"published": published, "passed": chk.passed, "cost": cost, "attempts": len(attempts), "best": best}
 
 
@@ -909,19 +640,6 @@ def check_existing(job: MoodJob, *, budget: float | None = None, log=print) -> o
 
 
 # ---------------------------------------------------------------- CLI
-
-
-def print_spend() -> None:
-    entries = read_ledger()
-    cap, spent = budget_eur(), spent_eur()
-    print(f"ledger: {ledger_path()}")
-    for e in entries[-15:]:
-        flag = "ok " if e.get("ok") else "ERR"
-        print(
-            f"  {e.get('time', '?')}  {flag} {e.get('model', '?')!s:<24} {e.get('image_size', '')!s:<3} "
-            f"{e.get('variant', '?')}/{e.get('camera', '?')!s:<18} €{float(e.get('cost_eur') or 0.0):.3f}"
-        )
-    print(f"spent €{spent:.2f} of €{cap:.2f} cap ({len(entries)} calls) — remaining €{cap - spent:.2f} (conservative)")
 
 
 def main(argv: list[str]) -> int:
@@ -1020,7 +738,7 @@ def main(argv: list[str]) -> int:
                 continue
             over = outputs(j.variant, derived=ROOT / "derived").work_dir / "mood_diff" / j.style / f"{j.camera}.jpg"
             res = diff_mood(j.base_render, j.out_mood, over)
-            print(f"  {j.variant}/{j.camera}: {res.summary()} -> {_rel(over)}")
+            print(f"  {j.variant}/{j.camera}: {res.summary()} -> {rel_path(over)}")
             for n, bx in enumerate(res.fractions, 1):
                 print(f"    diff:{n}  --box {','.join(f'{v:.2f}' for v in bx)}")
         return 0
@@ -1056,13 +774,13 @@ def main(argv: list[str]) -> int:
         est = estimate_cost(a.model, a.size, j.n_images, len(full_instruction(j)))
         total += tries * (est + (JUDGE_EST_EUR if check else 0.0))
         print(
-            f"{j.variant}/{j.camera}: base {_rel(j.base_render)}, prompt from {j.prompt_source}, "
+            f"{j.variant}/{j.camera}: base {rel_path(j.base_render)}, prompt from {j.prompt_source}, "
             f"edges pass {'yes' if j.edges else 'NO (' + j.passes_note + ')'}, "
             f"{len(j.references)} ref board(s), {len(j.samples)} material sample(s), {len(j.products)} product photo(s), "
             f"{len(j.exterior)} site photo(s) -> est. €{est:.3f} per attempt"
         )
         for desc, path in j.products:
-            print(f"    product: {desc} <- {_rel(path)}")
+            print(f"    product: {desc} <- {rel_path(path)}")
     missing = [j.camera for j in jobs if j.edges is None and not a.no_passes]
     if missing:
         # 2026-12-10: most published moods turned out to be made without a (current) edges pass; a paid run now
@@ -1101,3 +819,61 @@ def main(argv: list[str]) -> int:
             rc = 1
     print(f"spent €{spent_eur():.2f} of €{cap:.2f}")
     return rc
+
+
+__all__ = [
+    "DEFAULT_BUDGET_EUR",
+    "DEFAULT_MAX_IMAGES",
+    "DEFAULT_MODEL",
+    "DEFAULT_RETRIES",
+    "DINING_CAMERAS",
+    "HERO_CAMERAS",
+    "HTTP_OPTIONS",
+    "IMAGE_SIZES",
+    "INPUT_MAX_SIDE",
+    "MAX_PRODUCT_PHOTOS",
+    "MAX_SITE_PHOTOS",
+    "MODELS",
+    "RESERVATION_TTL_S",
+    "BudgetExceeded",
+    "BudgetReservation",
+    "ImageReply",
+    "ModelPrice",
+    "MoodJob",
+    "_aspect_ratio",
+    "_attempt_path",
+    "_image_bytes",
+    "_rel",
+    "_reservations_path",
+    "append_ledger",
+    "aspect_ratio",
+    "attempt_path",
+    "budget_eur",
+    "check_existing",
+    "check_path",
+    "edges_pass",
+    "estimate_cost",
+    "full_instruction",
+    "generate",
+    "image_bytes",
+    "ledger_path",
+    "load_dotenv",
+    "main",
+    "main_checkout_root",
+    "paid_image_call",
+    "plan_job",
+    "print_spend",
+    "product_refs",
+    "read_ledger",
+    "reference_boards",
+    "rel_path",
+    "reserve_budget",
+    "reserved_eur",
+    "run_job",
+    "scrub_secret",
+    "send_content",
+    "send_interaction",
+    "spent_eur",
+    "usage_cost",
+    "visible_names",
+]

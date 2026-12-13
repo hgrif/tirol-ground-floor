@@ -13,12 +13,12 @@ neighbour), +y towards the garden (rear).
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import cv2
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
+from tirol.paths import ROOT
+
 FUNDA_PNG = ROOT / "data/converted/funda_ground_floor.png"
 PX_PER_M = 94.35
 ORIGIN_PX = (552, 1615)
@@ -49,6 +49,8 @@ def _near(rgb: np.ndarray, colour: tuple[int, int, int], tol: int) -> np.ndarray
 
 def extract(epsilon_px: float = 3.0) -> dict:
     img = cv2.imread(str(FUNDA_PNG))
+    if img is None:
+        raise FileNotFoundError(f"could not read image: {FUNDA_PNG}")
     rgb = img[:, :, ::-1].astype(int)
     floor = np.zeros(rgb.shape[:2], bool)
     for c in FLOOR_COLOURS:

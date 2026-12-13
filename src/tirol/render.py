@@ -2,19 +2,19 @@
 
 from __future__ import annotations
 
-import math
+from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
-from pathlib import Path
-
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon as MplPolygon
 
+from tirol.design.checks_common import opening_corners
 from tirol.export import opening_boxes
 from tirol.paths import outputs
 from tirol.plan import Plan, room_polygon, wall_solid
+from tirol.render_common import draw_fixtures, draw_swing
 
 CONF_COLOURS = {
     "original_drawing": "#4b5563",
@@ -122,28 +122,19 @@ def render(plan: Plan, out=None, title: str | None = None) -> None:
         ax.add_patch(MplPolygon(r["polygon"], closed=True, fc="#f3ede4", ec="none"))
         c = p.representative_point()
         ax.text(c.x, c.y, f"{r['name_en']}\n{p.area / 1e6:.1f} m²", ha="center", va="center", fontsize=8)
-    for f in plan.fixtures:
-        if f.get("z0", 0) >= 1500:  # overhead ceiling koof / bulkhead: dashed outline only
-            ax.add_patch(MplPolygon(f["polygon"], closed=True, fc="none", ec="#6b7280", lw=0.7, ls="--"))
-        else:
-            ax.add_patch(MplPolygon(f["polygon"], closed=True, fc="#e5e7eb", ec="#6b7280", lw=0.5, hatch="///"))
+    draw_fixtures(ax, plan)
     for w in plan.walls:
         s = wall_solid(w)
         ax.add_patch(
             MplPolygon(list(s.exterior.coords), closed=True, fc=CONF_COLOURS.get(w["confidence"], "#888"), ec="none")
         )
+    openings_by_id = {o["id"]: o for o in plan.openings}
     for b in opening_boxes(plan):
-        ca, sa = math.cos(b["angle_rad"]), math.sin(b["angle_rad"])
-        hl, hd = b["length"] / 2, b["depth"] / 2
-        cx, cy = b["center"]
-        pts = [(cx + ca * u - sa * v, cy + sa * u + ca * v) for u, v in [(-hl, -hd), (hl, -hd), (hl, hd), (-hl, hd)]]
+        pts = opening_corners(b)
         colour = {"window": "#93c5fd", "door": "#fde68a", "door_pair": "#fde68a"}.get(b["kind"], "#ffffff")
         ax.add_patch(MplPolygon(pts, closed=True, fc=colour, ec="#1e3a8a" if b["kind"] == "window" else "none", lw=0.4))
         if b.get("swing"):
-            from tirol.design.render_plan import _draw_swing
-
-            _draw_swing(ax, b, plan.wall(next(o["wall"] for o in plan.openings if o["id"] == b["id"])), b["swing"],
-                        "#92400e")  # fmt: skip
+            draw_swing(ax, b, plan.wall(openings_by_id[b["id"]]["wall"]), b["swing"], "#92400e")
     if plan.items:  # existing fittings (toilet, hand basin)
         from tirol.design.apply import base_items
 

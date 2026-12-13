@@ -112,6 +112,11 @@ class PlanOutputs:
 
     MODEL_STEM = "model"
 
+    def glb(self, style: str | None = None) -> Path:
+        """Path to the exported GLB (``model.glb`` or ``model_<style>.glb``)."""
+        suffix = f"_{style}" if style else ""
+        return self.model_dir / f"{self.MODEL_STEM}{suffix}.glb"
+
     # Pascal Editor scene graph (docs/tools/pascal_editor.md)
     @property
     def pascal_dir(self) -> Path:
@@ -178,3 +183,14 @@ def outputs(name: str | None = None, derived: Path = DERIVED) -> PlanOutputs:
 def compare_sheet(style: str, mood: bool = False, derived: Path = DERIVED) -> Path:
     """Cross-variant contact sheet for one style."""
     return derived / "_compare" / f"{style}{'_mood' if mood else ''}.png"
+
+
+def trials_dir(name: str | None = None, derived: Path = DERIVED) -> Path:
+    """Output directory for decor trials (``derived/_trials/`` or ``derived/_trials/<name>/``)."""
+    base = derived / "_trials"
+    return base / name if name else base
+
+
+def plan_glb(name: str | None = None, style: str | None = None, derived: Path = DERIVED) -> Path:
+    """Path to a plan's exported GLB (neutral ``model.glb`` or styled ``model_<style>.glb``)."""
+    return outputs(name, derived=derived).glb(style)

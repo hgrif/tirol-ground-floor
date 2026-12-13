@@ -19,11 +19,11 @@ from shapely.ops import unary_union
 from tirol.design.apply import AppliedVariant, apply_variant, load_variant, variant_geometry
 from tirol.design.checks import check_variant
 from tirol.design.model import CameraSpec, ItemSpec, PropFinish, WallPaint
-from tirol.paths import DERIVED
-from tirol.plan import ROOT, wall_solid
+from tirol.paths import ROOT, trials_dir
+from tirol.plan import wall_solid
 
 TRIALS_DIR = ROOT / "model/trials"
-OUT_DIR = DERIVED / "_trials"
+OUT_DIR = trials_dir()
 
 # props that stand on the floor and block it; the rest lies on furniture, hangs on a wall or is walked over
 FLOOR_PROPS = {"kidney_table", "stool", "slat_bench", "library", "toilet_bowl", "fig_tree", "lanterns"}
@@ -229,7 +229,7 @@ def check_trial(t: Trial) -> list[str]:
 
 
 def out_dir(name: str) -> Path:
-    return OUT_DIR / name
+    return trials_dir(name)
 
 
 def export_trial(t: Trial) -> Path:

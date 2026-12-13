@@ -47,3 +47,11 @@ def test_committed_stamp_covers_every_shared_plan():
     stamp = sv.load_stamp()
     assert set(stamp["sources"]) == {p for p, _ in sv.PLANS}
     assert stamp["slug"] == sv.SLUG
+
+
+def test_cli_rejects_malformed_flags(tmp_path):
+    assert sv.main(["--mark-published"]) == 2
+    assert sv.main(["--mark-published", "--source", str(tmp_path / "src.json")]) == 2
+    assert sv.main(["--mark-published", "v3", "--source"]) == 2
+    assert sv.main(["--source", str(tmp_path / "src.json")]) == 2
+    assert sv.main(["--help"]) == 0

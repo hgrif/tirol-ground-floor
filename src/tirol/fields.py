@@ -10,10 +10,12 @@ sum. It is how measurement specs express "the party-wall face minus the reading"
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 ELEMENT_LISTS = ("walls", "rooms", "openings", "fixtures")
 TOP_LEVEL = ("levels", "meta")
+_INT_TOKEN = re.compile(r"-?\d+")
 
 Expr = list  # list[float | tuple[float, str]]
 
@@ -24,13 +26,18 @@ class FieldError(KeyError):
 
 def parse_ref(ref: str) -> tuple[str, list[str | int]]:
     eid, _, path = ref.partition(":")
-    keys: list[str | int] = [int(k) if k.lstrip("-").isdigit() else k for k in path.split(".")] if path else []
+    keys: list[str | int] = [int(k) if _INT_TOKEN.fullmatch(k) else k for k in path.split(".")] if path else []
     return eid, keys
 
 
-def element(raw: dict, eid: str) -> dict:
+def element(raw: dict, eid: str, *, create: bool = False) -> dict:
     if eid in TOP_LEVEL:
-        return raw.setdefault(eid, {})
+        if eid in raw:
+            return raw[eid]
+        if create:
+            raw[eid] = {}
+            return raw[eid]
+        raise FieldError(f"unknown element {eid!r}")
     for lst in ELEMENT_LISTS:
         for el in raw.get(lst, []):
             if el["id"] == eid:
@@ -61,10 +68,15 @@ def get(raw: dict, ref: str, default: Any = FieldError) -> Any:
 
 def set_(raw: dict, ref: str, value: Any) -> None:
     eid, keys = parse_ref(ref)
-    node: Any = element(raw, eid)
-    for k in keys[:-1]:
-        node = node[k]
-    node[keys[-1]] = value
+    if not keys:
+        raise FieldError(f"{ref}: missing field path")
+    try:
+        node: Any = element(raw, eid, create=True)
+        for k in keys[:-1]:
+            node = node[k]
+        node[keys[-1]] = value
+    except (KeyError, IndexError, TypeError) as e:
+        raise FieldError(f"{ref}: {e}") from None
 
 
 def eval_expr(raw: dict, expr: Expr) -> float:

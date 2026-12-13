@@ -32,7 +32,7 @@ from matplotlib.patches import FancyArrowPatch, Rectangle
 from matplotlib.patches import Polygon as MplPolygon
 from shapely.geometry import LineString, Polygon, box
 
-from tirol.apply_measurements import CSV_PATH
+from tirol.apply_measurements import CSV_PATH, read_csv
 from tirol.export import opening_boxes
 from tirol.fields import get
 from tirol.measurements import ZONE_VIEW, ZONES, expected_all, kitchen_anchor, readings_in_order
@@ -105,18 +105,25 @@ def read_recorded(csv_path: Path | None = CSV_PATH) -> dict[str, Recorded]:
     """Read recorded values and notes from ``model/measurements.csv`` (including notes on unmeasured rows)."""
     if csv_path is None or not csv_path.exists():
         return {}
-    out: dict[str, Recorded] = {}
+    readings, _ = read_csv(csv_path)
+    raw_dates: dict[str, str] = {}
+    unmeasured_notes: dict[str, tuple[str, str]] = {}
     with csv_path.open(newline="") as fh:
         for line in csv.DictReader(fh):
             rid = (line.get("id") or "").strip()
             if not rid or rid.startswith("N"):
                 continue
-            raw_val = (line.get("value_mm") or "").strip().replace(",", ".")
             date = (line.get("measured_on") or "").strip()
-            note = (line.get("note") or "").strip()
-            if not raw_val and not note:
-                continue
-            out[rid] = Recorded(float(raw_val) if raw_val else None, date, note)
+            raw_dates[rid] = date
+            if rid not in readings:
+                note = (line.get("note") or "").strip()
+                if note:
+                    unmeasured_notes[rid] = (date, note)
+    out: dict[str, Recorded] = {
+        rid: Recorded(row.value, raw_dates.get(rid, row.measured_on), row.note) for rid, row in readings.items()
+    }
+    for rid, (date, note) in unmeasured_notes.items():
+        out[rid] = Recorded(None, date, note)
     for rid, msg in HERCONTROLE.items():
         rec = out.get(rid)
         if rec is not None and rec.is_measured and "hercontrole" not in rec.note.lower():
@@ -419,6 +426,32 @@ def page_extent(raw: dict, items, zone: str, aspect: float, pad: float = 650, mi
     return cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
 
 
+def _format_id_group(ids: list[str]) -> str:
+    """Format co-located dot IDs; compress only strictly contiguous runs of >= 3 (e.g. M17–M20, never M06–M107)."""
+    if len(ids) <= 2:
+        return " ".join(ids)
+    parsed = [(rid, rid[:1], int(rid[1:]) if rid[1:].isdigit() else None) for rid in ids]
+    parts: list[str] = []
+    i = 0
+    while i < len(parsed):
+        j = i + 1
+        if parsed[i][2] is not None:
+            while (
+                j < len(parsed)
+                and parsed[j][1] == parsed[i][1]
+                and parsed[j][2] is not None
+                and parsed[j][2] == parsed[j - 1][2] + 1
+            ):
+                j += 1
+        run = [p[0] for p in parsed[i:j]]
+        if len(run) >= 3:
+            parts.append(f"{run[0]}–{run[-1]}")
+        else:
+            parts.extend(run)
+        i = j
+    return " ".join(parts)
+
+
 def draw_markers(ax, raw: dict, items, recorded: dict[str, Recorded] | None = None, placer=None) -> None:
     rec_map = recorded or {}
     placer = placer or LabelPlacer(ax)
@@ -472,7 +505,7 @@ def draw_markers(ax, raw: dict, items, recorded: dict[str, Recorded] | None = No
         dot_colour = COL_DONE if all_done else next(COL[sp.priority] for _, sp, s in lst if s != "done")
         ax.plot([x], [y], "o", ms=3, color=dot_colour, zorder=6)
         ids = [rd.id for rd, _, _ in lst]
-        text = f"{ids[0]}–{ids[-1]}" if len(ids) > 2 else " ".join(ids)
+        text = _format_id_group(ids)
         if all_done:
             text += " ✓"
         placer.label_at_point((x, y), text, dot_colour, FILL_DONE if all_done else "white", ids[0])
@@ -552,28 +585,27 @@ def add_form_fields(pdf_path: Path, page_fields: list[list[tuple]], values: dict
     ``values``: field name -> prefilled text (editable)."""
     import pymupdf as fitz
 
-    doc = fitz.open(pdf_path)
-    n = 0
-    for page, fields in zip(doc, page_fields, strict=True):
-        pw, ph = page.rect.width, page.rect.height
-        for name, x, y0, w, h, multiline in fields:
-            wd = fitz.Widget()
-            wd.field_type = fitz.PDF_WIDGET_TYPE_TEXT
-            wd.field_name = name
-            wd.rect = fitz.Rect(x * pw, (1 - y0 - h) * ph, (x + w) * pw, (1 - y0) * ph)
-            wd.text_font = "Helv"
-            wd.text_fontsize = 6 if multiline else 10  # small for notes: they wrap inside the box
-            wd.text_color = (0.02, 0.37, 0.27)
-            wd.border_width = 0
-            if multiline:
-                wd.field_flags |= fitz.PDF_TX_FIELD_IS_MULTILINE
-            if values and name in values:
-                wd.field_value = values[name]
-            page.add_widget(wd)
-            n += 1
-    tmp = pdf_path.with_suffix(".tmp.pdf")
-    doc.save(tmp, garbage=3, deflate=True)
-    doc.close()
+    with fitz.open(pdf_path) as doc:
+        n = 0
+        for page, fields in zip(doc, page_fields, strict=True):
+            pw, ph = page.rect.width, page.rect.height
+            for name, x, y0, w, h, multiline in fields:
+                wd = fitz.Widget()
+                wd.field_type = fitz.PDF_WIDGET_TYPE_TEXT
+                wd.field_name = name
+                wd.rect = fitz.Rect(x * pw, (1 - y0 - h) * ph, (x + w) * pw, (1 - y0) * ph)
+                wd.text_font = "Helv"
+                wd.text_fontsize = 6 if multiline else 10  # small for notes: they wrap inside the box
+                wd.text_color = (0.02, 0.37, 0.27)
+                wd.border_width = 0
+                if multiline:
+                    wd.field_flags |= fitz.PDF_TX_FIELD_IS_MULTILINE
+                if values and name in values:
+                    wd.field_value = values[name]
+                page.add_widget(wd)
+                n += 1
+        tmp = pdf_path.with_suffix(".tmp.pdf")
+        doc.save(tmp, garbage=3, deflate=True)
     tmp.replace(pdf_path)
     return n
 
@@ -729,6 +761,8 @@ def _blocks(items):
 
 
 def _greedy(blocks, heights, cap):
+    if not blocks:
+        return []
     chunks, cur, avail = [], [], cap
     for blk, h in zip(blocks, heights, strict=True):
         if cur and h > avail:

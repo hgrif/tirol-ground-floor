@@ -8,12 +8,14 @@ disk now: a plan is stale when its Blender model changed since the publish.
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import hashlib
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+from tirol.paths import ROOT, plan_glb
+
 STAMP = ROOT / "docs" / "tools" / "share_view_published.json"
 SLUG = "75c77520-d74c-4d16-abb3-5a8bd6695d71"
 URL = "https://claude.ai/artifact/FYYaQnCS8GEmXN89xSNGCY"
@@ -31,7 +33,7 @@ PLANS = [
 
 
 def source_glb(root: Path, plan: str) -> Path:
-    return root / "derived" / plan / "model" / f"model_{STYLE}.glb"
+    return plan_glb(plan, style=STYLE, derived=root / "derived")
 
 
 def sha256(path: Path) -> str:
@@ -89,14 +91,32 @@ def mark_published(version: str, source_json: Path, stamp: Path = STAMP) -> dict
 
 
 def main(args: list[str]) -> int:
-    if args[:1] == ["--mark-published"]:
-        if len(args) < 2:
-            print(
-                "usage: tirol share-view-status --mark-published <artifact version> [--source site_share/source.json]"
-            )
-            return 2
-        src = Path(args[args.index("--source") + 1]) if "--source" in args else ROOT / "site_share" / "source.json"
-        data = mark_published(args[1], src)
+    ap = argparse.ArgumentParser(
+        prog="tirol share-view-status",
+        description="Check whether the published 3D share view is behind the local Blender GLB models.",
+    )
+    ap.add_argument(
+        "--mark-published",
+        metavar="VERSION",
+        help="record a publish of <VERSION> (using --source, default site_share/source.json)",
+    )
+    ap.add_argument(
+        "--source",
+        type=Path,
+        default=None,
+        help="path to source.json (only with --mark-published; default site_share/source.json)",
+    )
+    try:
+        ns = ap.parse_args(args)
+    except SystemExit as exc:
+        return int(exc.code) if isinstance(exc.code, int) else 2
+    if ns.source is not None and ns.mark_published is None:
+        ap.print_usage()
+        print("tirol share-view-status: error: --source requires --mark-published")
+        return 2
+    if ns.mark_published is not None:
+        src = ns.source if ns.source is not None else ROOT / "site_share" / "source.json"
+        data = mark_published(ns.mark_published, src)
         print(f"stamp {STAMP.relative_to(ROOT)}: version {data['version']}, {len(data['sources'])} plans")
         return 0
     stamp = load_stamp()

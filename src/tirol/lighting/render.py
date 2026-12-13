@@ -10,6 +10,7 @@ Symbols are simplified NEN 5152-style installation symbols (legend on the sheet)
 from __future__ import annotations
 
 import math
+import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -22,18 +23,18 @@ from shapely.geometry import Point
 from shapely.ops import unary_union
 
 from tirol.design.apply import AppliedVariant
-from tirol.design.render_plan import (
-    SEVERITY_COLOURS,
-    _draw_openings,
-    _draw_rooms,
-    _draw_walls,
-    _Panel,
-    _setup_axes,
-    plan_bounds,
-)
-from tirol.lighting.checks import LightingReport, house_slab
-from tirol.lighting.model import LightingPlan, PlacedFixture
+from tirol.lighting.checks import LightingReport
+from tirol.lighting.model import LightingPlan, PlacedFixture, ceiling_zones
 from tirol.paths import outputs
+from tirol.render_common import (
+    SEVERITY_COLOURS,
+    Panel,
+    draw_openings,
+    draw_rooms,
+    draw_walls,
+    plan_bounds,
+    setup_axes,
+)
 
 DPI = 160
 PALETTE = ["#e11d48", "#2563eb", "#16a34a", "#d97706", "#7c3aed", "#0891b2", "#db2777", "#65a30d", "#ea580c",
@@ -51,22 +52,13 @@ def group_colours(lp: LightingPlan) -> dict[str, str]:
 
 
 def _draw_ceiling_zones(ax, av: AppliedVariant) -> None:
-    def patch(poly, key):
+    for key, poly in ceiling_zones(av).overlays():
         fc, hatch, _ = ZONE_STYLE[key]
-        ax.add_patch(MplPolygon(list(poly.exterior.coords), closed=True, fc=fc, ec="#9ca3af", hatch=hatch,
-                                lw=0.4, alpha=0.35, zorder=4))  # fmt: skip
-
-    patch(house_slab(av.base), "concrete")
-    for rf in av.plan.roof_features:
-        if rf.get("kind") == "rooflight_strip":
-            from shapely.geometry import Polygon
-
-            patch(Polygon(rf["polygon"]), "rooflight")
-    shed = next((r for r in av.base.rooms if r["id"] == "R_kast"), None)
-    if shed:
-        from tirol.plan import room_polygon
-
-        patch(room_polygon(shed), "unknown")
+        ax.add_patch(
+            MplPolygon(
+                list(poly.exterior.coords), closed=True, fc=fc, ec="#9ca3af", hatch=hatch, lw=0.4, alpha=0.35, zorder=4
+            )
+        )
 
 
 def _draw_items_faint(ax, av: AppliedVariant) -> None:
@@ -187,14 +179,14 @@ def render_lighting(av: AppliedVariant, lp: LightingPlan, rep: LightingReport, o
     fig = plt.figure(figsize=(19, 17))
     gs = fig.add_gridspec(1, 2, width_ratios=[3.0, 1.15], wspace=0.03, left=0.04, right=0.985, top=0.93, bottom=0.04)
     ax = fig.add_subplot(gs[0])
-    _setup_axes(ax, plan_bounds(av))
+    setup_axes(ax, plan_bounds(av))
     marks = [Point(q).buffer(250) for f in rep.fixtures for q in f.points]
     marks += [Point(o.x, o.y).buffer(250) for o in [*lp.switches, *lp.sockets]]
-    _draw_rooms(ax, av.plan, 6.5, unary_union(marks) if marks else None)
+    draw_rooms(ax, av.plan, 6.5, unary_union(marks) if marks else None)
     _draw_ceiling_zones(ax, av)
     _draw_items_faint(ax, av)
-    _draw_walls(ax, av.plan, set())
-    _draw_openings(ax, av.plan, set(), set())
+    draw_walls(ax, av.plan)
+    draw_openings(ax, av.plan)
     _draw_wiring(ax, lp, rep.fixtures, cols)
     for f in rep.fixtures:
         _fixture_symbol(ax, f, cols[f.spec.group])
@@ -218,43 +210,8 @@ def render_lighting(av: AppliedVariant, lp: LightingPlan, rep: LightingReport, o
     return out
 
 
-class _Compact(_Panel):
-    """_Panel with line steps derived from the font size and the real axes height (fits long lists)."""
-
-    def __init__(self, ax):
-        super().__init__(ax)
-        fig = ax.figure
-        self.h_in = ax.get_position().height * fig.get_figheight()
-
-    def _step(self, fs: float) -> float:
-        return fs * 1.32 / 72 / self.h_in
-
-    def heading(self, text: str) -> None:
-        self.y -= self._step(4)
-        self.ax.text(0, self.y, text, fontsize=8.5, fontweight="bold", va="top", color="#111827")
-        self.y -= self._step(8.5) + self._step(2)
-
-    def line(self, text: str, fs: float = 6.5, colour: str = "#1f2937", indent: float = 0.0, **kw) -> None:
-        self.ax.text(indent, self.y, text, fontsize=fs, va="top", color=colour, **kw)
-        self.y -= self._step(fs) * (text.count("\n") + 1)
-
-    def swatch(self, text: str, **style) -> None:
-        from matplotlib.patches import Rectangle
-
-        h = self._step(6.3) * 0.8
-        self.ax.add_patch(Rectangle((0, self.y - h), 0.09, h, **style))
-        self.ax.text(0.12, self.y - h / 2, text, fontsize=6.3, va="center", color="#1f2937")
-        self.y -= self._step(6.3) * 1.15
-
-    def line_swatch(self, text: str, **style) -> None:
-        h = self._step(6.1)
-        self.ax.plot([0, 0.09], [self.y - h / 2] * 2, **style)
-        self.ax.text(0.12, self.y - h / 2, text, fontsize=6.1, va="center", color="#1f2937")
-        self.y -= h * 1.05
-
-
 def _panel(ax, lp, rep: LightingReport, cols, codes, numbered) -> None:
-    p = _Compact(ax)
+    p = Panel(ax, compact=True)
     p.line(f"Checks: {rep.count('error')} errors · {rep.count('warning')} warnings · {rep.count('info')} info",
            fs=7.5, fontweight="bold")  # fmt: skip
     p.heading("Symbols")
@@ -275,11 +232,11 @@ def _panel(ax, lp, rep: LightingReport, cols, codes, numbered) -> None:
         ({"color": "#6b7280", "lw": 0.9, "ls": "--"}, "switch → fitting; dotted = fittings on one group"),
     ]
     for style, text in legend:
-        y = p.y - p._step(6.3) / 2
+        y = p.y - p.step(6.3) / 2
         xs = [0.05] if style.get("ls") == "" else [0.01, 0.09]
         ax.plot(xs, [y] * len(xs), **style)
         ax.text(0.12, y, text, fontsize=6.3, va="center")
-        p.y -= p._step(6.3) * 1.25
+        p.y -= p.step(6.3) * 1.25
     for _key, (fc, hatch, label) in [("concrete", ZONE_STYLE["concrete"]), ("rooflight", ZONE_STYLE["rooflight"]),
                                      ("unknown", ZONE_STYLE["unknown"])]:  # fmt: skip
         p.swatch(label, fc=fc, hatch=hatch, ec="#9ca3af")
@@ -302,8 +259,6 @@ def _panel(ax, lp, rep: LightingReport, cols, codes, numbered) -> None:
         p.line(f"{r.name.split(' (')[0][:30]:<30} {r.lm_per_m2:4.0f} / {r.target:.0f}{flag}", fs=6.0,
                family="monospace")  # fmt: skip
     p.heading(f"Findings ({len(numbered)} numbered; info in report.md)")
-    import textwrap
-
     for i, f in enumerate(numbered, 1):
         for j, ln in enumerate(textwrap.wrap(f"{i}. {f.message}", 78)):
             p.line(

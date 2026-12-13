@@ -16,12 +16,12 @@ Run: ``uv run python -m tirol.extension_drawing`` -> prints the points and write
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import cv2
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
+from tirol.paths import ROOT
+
 PHOTO = ROOT / "data/converted/uitbouw_documenten/top_view.jpg"
 OUT = ROOT / "data/extracted/extension_drawing_extract.json"
 

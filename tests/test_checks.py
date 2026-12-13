@@ -427,3 +427,78 @@ def test_structure_modified_walls_no_duplicate_rear_and_dynamic_pier():
     assert not has(r_clear, "structure", "warning", "O_rear_2", text="pier")
     r_hit = run(openings_modify=[{"id": "O_rear_1", "x_range": [212, 2700]}])
     assert has(r_hit, "structure", "warning", "O_rear_1", "W_rear_orig", text="x 2606-3202")
+
+
+def test_runs_transitive_connected_component_grouping():
+    from tirol.design.checks_common import Ctx
+    from tirol.design.checks_rooms import _runs
+
+    # Place left (A) and right (B) first, then middle bridge (C): transitive grouping must merge all 3 into 1 run.
+    v = Variant.model_validate(
+        {
+            "name": "t",
+            "title": "test",
+            "status": "draft",
+            "items_remove": BASE_ITEMS,
+            "items": [
+                {"id": "A", "type": "sink_unit", "x": 1400, "y": 9500, "rotation": 0},  # x: 1000..1800
+                {"id": "B", "type": "hob_unit", "x": 2800, "y": 9500, "rotation": 0},  # x: 2400..3200
+                {"id": "C", "type": "dishwasher", "x": 2100, "y": 9500, "rotation": 0},  # x: 1800..2400 (bridges A & B)
+            ],
+        }
+    )
+    groups = _runs(Ctx(apply_variant(v)))
+    assert len(groups) == 1
+    assert {it.id for it in groups[0]} == {"A", "B", "C"}
+
+
+def test_freestanding_and_tall_unit_traits_checked_for_aisles():
+    # kitchen_counter_through_wall facing an American fridge / oven column triggers facing-counter check;
+    # a perpendicular tall unit does not.
+    r = run(
+        items=[
+            {
+                "id": "ctw",
+                "type": "kitchen_counter_through_wall",
+                "x": 2500,
+                "y": 9500,
+                "rotation": 0,
+                "w": 2400,
+                "features": [{"role": "sink", "offset": 600}],
+            },
+            # facing ctw across an 800 mm gap (front faces +y toward ctw's front -y) -> error (< 900)
+            {"id": "af", "type": "fridge_american", "x": 2000, "y": 9500 - 625 - 800 - 370, "rotation": 180},
+            # facing ctw across a 1050 mm gap -> warning (< 1200)
+            {"id": "ov", "type": "oven_column", "x": 3100, "y": 9500 - 625 - 1050 - 310, "rotation": 180},
+            # perpendicular tall unit right behind ctw -> ignored by facing check
+            {"id": "perp", "type": "oven_column", "x": 3400, "y": 9500 + 625 + 600, "rotation": 270},
+        ]
+    )
+    assert has(r, "kitchen", "error", "ctw", "af", text="facing counters")
+    assert has(r, "kitchen", "warning", "ctw", "ov", text="facing counters")
+    assert not has(r, "kitchen", "error", "ctw", "perp", text="facing counters")
+    assert not has(r, "kitchen", "warning", "ctw", "perp", text="facing counters")
+
+
+def test_door_geom_hinge_ordering_matches_dominant_axis_on_tilted_wall():
+    import math
+
+    from tirol.design.checks_common import DoorGeom, door_swing_leaves
+
+    # Vertical wall with a tiny negative x-slant (like site-measured W_left): start hinge must stay at lower y (6500).
+    ang = math.atan2(900.0, -0.003)
+    b = {
+        "id": "O_v",
+        "wall": "W_v",
+        "kind": "door",
+        "center": [-194.0, 6950.0],
+        "length": 900.0,
+        "depth": 290.0,
+        "angle_rad": ang,
+    }
+    wall = {"id": "W_v", "thickness": 250.0}
+    swing = {"into": "right", "hinge": "start"}
+    dg = DoorGeom.from_box({"id": "O_v", "kind": "door", "swing": swing, "y_range": [6500, 7400]}, wall, b)
+    assert dg.ends[0][1] < dg.ends[1][1]
+    assert abs(dg.ends[0][1] - 6500.0) < 0.1
+    assert dg.swing_leaves() == door_swing_leaves(b, wall, swing)

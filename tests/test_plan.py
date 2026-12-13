@@ -106,3 +106,66 @@ def test_render_dynamic_dimensions_and_title(tmp_path):
     out_png = tmp_path / "plan.png"
     render(plan, out=out_png)
     assert out_png.exists() and out_png.stat().st_size > 1000
+
+
+def test_footprint_keeps_sharp_mitre_corners():
+    fp = footprint(Plan.load())
+    assert len(fp.exterior.coords) < 40
+
+
+def test_validate_schema_duplicates_and_missing_walls():
+    base = Plan.load().raw
+
+    # Invalid grow side, thickness, path length
+    raw_bad_wall = copy.deepcopy(base)
+    raw_bad_wall["walls"][0]["grow"] = "up"
+    raw_bad_wall["walls"][0]["thickness"] = -5
+    raw_bad_wall["walls"][0]["path"] = [[0, 0]]
+    issues = "\n".join(validate(Plan(raw_bad_wall)))
+    assert "grow" in issues and "thickness" in issues and "path" in issues
+
+    # Out-of-bounds segment index
+    raw_bad_seg = copy.deepcopy(base)
+    seg_op = next(o for o in raw_bad_seg["openings"] if "segment" in o)
+    seg_op["segment"] = 99
+    assert any("segment 99 out of range" in i for i in validate(Plan(raw_bad_seg)))
+
+    # Duplicate ID across walls and fixtures
+    raw_dupe = copy.deepcopy(base)
+    raw_dupe["fixtures"].append({"id": raw_dupe["walls"][0]["id"], "polygon": [[0, 0], [10, 0], [10, 10]]})
+    assert any("duplicate ids" in i for i in validate(Plan(raw_dupe)))
+
+    # Missing W_party / W_rear_orig must not raise StopIteration
+    raw_no_party = copy.deepcopy(base)
+    raw_no_party["walls"] = [w for w in raw_no_party["walls"] if w["id"] not in ("W_party", "W_rear_orig")]
+    raw_no_party["openings"] = [o for o in raw_no_party["openings"] if o["wall"] not in ("W_party", "W_rear_orig")]
+    assert isinstance(validate(Plan(raw_no_party)), list)
+
+
+def test_fields_readonly_and_strict_indices():
+    from tirol.fields import FieldError, get, has_element, parse_ref, set_
+
+    raw: dict = {"walls": [{"id": "W1", "path": [[0, 0], [100, 0]]}]}
+    assert not has_element(raw, "levels")
+    assert "levels" not in raw
+    assert get(raw, "meta:missing", None) is None
+    assert "meta" not in raw
+
+    set_(raw, "levels:offset", -10)
+    assert raw["levels"]["offset"] == -10
+
+    assert parse_ref("W1:path.0.-1") == ("W1", ["path", 0, -1])
+    assert parse_ref("W1:path.--1") == ("W1", ["path", "--1"])
+
+    with pytest.raises(FieldError):
+        set_(raw, "W1:path.99.0", 5)
+    with pytest.raises(FieldError):
+        set_(raw, "W1", 5)
+
+
+def test_funda_missing_image_raises(monkeypatch, tmp_path):
+    from tirol import funda
+
+    monkeypatch.setattr(funda, "FUNDA_PNG", tmp_path / "missing.png")
+    with pytest.raises(FileNotFoundError, match="could not read image"):
+        funda.extract()

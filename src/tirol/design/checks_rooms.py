@@ -33,7 +33,6 @@ HOB_W, SINK_W = rule("assumed_hob_w"), rule("assumed_sink_w")  # for landing / p
 HOB_LANDING = rule("hob_landing")
 SINK_HOB_GAP = rule("sink_hob_gap")
 ISLAND_WARN, ISLAND_ERROR = rule("island_warn"), rule("island_error")
-ISLAND_KEYS = ("kitchen_island", "kitchen_peninsula")
 # owner's appliance programme for every option (2026-12-04): large fridge + large freezer, each in a tall unit;
 # dishwasher; two ovens (one full-size, one compact combi-microwave); electric (induction) hob; sink with tap
 KITCHEN_PROGRAM = ("sink", "hob", "dishwasher", "fridge", "freezer", "oven", "oven_compact")
@@ -44,9 +43,7 @@ TALL_MIN_H = rule("tall_min_h")  # a 178 cm integrated niche + plinth needs a co
 WC_MIN = (850.0, 1200.0)
 BATH_MIN_AREA, BATH_MIN_W = 1.6e6, 800.0
 TURNING_D = 1500.0
-BATHING_KEYS = ("shower", "bathtub")
 KOOF_MAX_H = 1500  # walls up to this height count as a koof / voorzetwand (half-height, room continues above)
-TOILET_KEYS = ("toilet_wall_hung", "toilet_bowl_wall_hung", "toilet_floor")
 
 # drains
 TOILET_FAR = 4000.0
@@ -71,22 +68,30 @@ def _roles(ctx: Ctx) -> dict[str, list[tuple[PlacedItem, Pt]]]:
 
 # --- 6. kitchen -----------------------------------------------------------------------------------------------
 def _runs(ctx: Ctx) -> list[list[PlacedItem]]:
-    """Counter items grouped into runs: same rotation and touching (islands/peninsulas stay on their own)."""
+    """Counter items grouped into runs: same rotation and touching (freestanding counters stay on their own)."""
     items = [it for it in ctx.av.items if it.lib.counter]
     groups: list[list[PlacedItem]] = []
-    for it in items:
-        rot = it.spec.rotation % 360
-        joined = None
-        for g in groups:
-            if g[0].lib.key in ISLAND_KEYS or it.lib.key in ISLAND_KEYS:
-                continue
-            if g[0].spec.rotation % 360 == rot and any(o.footprint.distance(it.footprint) < 20 for o in g):
-                joined = g
-                break
-        if joined is None:
+    visited: set[int] = set()
+    for idx, it in enumerate(items):
+        if idx in visited:
+            continue
+        visited.add(idx)
+        if it.lib.freestanding:
             groups.append([it])
-        else:
-            joined.append(it)
+            continue
+        rot = it.spec.rotation % 360
+        comp = [it]
+        queue = [it]
+        while queue:
+            cur = queue.pop()
+            for j, cand in enumerate(items):
+                if j in visited or cand.lib.freestanding:
+                    continue
+                if cand.spec.rotation % 360 == rot and cur.footprint.distance(cand.footprint) < 20:
+                    visited.add(j)
+                    comp.append(cand)
+                    queue.append(cand)
+        groups.append(comp)
     return groups
 
 
@@ -98,7 +103,7 @@ def _axis(it: PlacedItem) -> tuple[float, float]:
 def check_kitchen(ctx: Ctx, metrics: dict) -> list[Finding]:
     out: list[Finding] = []
     roles = _roles(ctx)
-    islands = [it for it in ctx.av.items if it.lib.key in ISLAND_KEYS]
+    islands = [it for it in ctx.av.items if it.lib.freestanding]
     counters = [it for it in ctx.av.items if it.lib.counter]
     if not counters and not any(r in roles for r in ("sink", "hob", "fridge")):
         return out
@@ -187,13 +192,17 @@ def check_kitchen(ctx: Ctx, metrics: dict) -> list[Finding]:
     for isl in islands:
         ax, ay = math.cos(math.radians(isl.spec.rotation)), math.sin(math.radians(isl.spec.rotation))
         nx, ny = -ay, ax
+        fa = isl.front_direction()
         hw, reach = isl.w / 2, isl.d / 2 + 2000
         cx, cy = isl.spec.x, isl.spec.y
         strip = Polygon([(cx + ax * s * hw + nx * r * reach, cy + ay * s * hw + ny * r * reach)
                          for s, r in ((-1, -1), (1, -1), (1, 1), (-1, 1))])  # fmt: skip
-        for other in counters + [it for it in ctx.av.items if it.lib.key in ("kitchen_run_tall", "fridge_tall")]:
+        for other in counters + [it for it in ctx.av.items if it.lib.tall_unit and not it.lib.counter]:
             if other.id == isl.id or other.footprint.intersection(strip).area < 0.05 * other.footprint.area:
                 continue  # beside the island's ends, not facing it
+            fb = other.front_direction()
+            if abs(fa[0] * fb[0] + fa[1] * fb[1]) < 0.5:
+                continue  # perpendicular (e.g. an L-return cabinet run), not facing across an aisle
             dist = isl.footprint.distance(other.footprint)
             if dist >= 2000 or dist <= 20:
                 continue  # far away, or joined end to end into one continuous counter
@@ -217,8 +226,8 @@ def check_sanitary(ctx: Ctx, metrics: dict) -> list[Finding]:
     sizes = {}
     for rid, room in ctx.rooms_by_id.items():
         zone = ctx.zone(room)
-        keys = {it.lib.key for it in by_room[rid]}
-        has_toilet, has_bathing = bool(keys & set(TOILET_KEYS)), bool(keys & set(BATHING_KEYS))
+        kinds = {it.lib.sanitary_kind for it in by_room[rid]}
+        has_toilet, has_bathing = "toilet" in kinds, "bathing" in kinds
         poly = ctx.room_polys[rid]
         short, long_ = _sorted_dims(poly)
         where = centre_of(poly)
@@ -257,13 +266,12 @@ def check_sanitary(ctx: Ctx, metrics: dict) -> list[Finding]:
                                    f"circle D{TURNING_D:.0f} {ok} (Woonkeur, not required)", [rid],
                                    pt(circle.coords[0])))  # fmt: skip
 
-    zones = {"toilet": (800.0, 600.0), "washbasin": (None, 700.0), "shower": (900.0, 700.0)}
+    zones = {"toilet": (800.0, 600.0), "basin": (None, 700.0), "bathing": (900.0, 700.0)}
     for it in ctx.av.items:
-        k = it.lib.key
-        kind = "toilet" if k in TOILET_KEYS else "washbasin" if k.startswith("washbasin") or k == "hand_basin" else \
-            "shower" if k in BATHING_KEYS else None  # fmt: skip
+        kind = it.lib.sanitary_kind
         if kind is None:
             continue
+        k = it.lib.key
         want_w, want_d = zones[kind]
         w = max(want_w or it.w, it.w)
         if k == "hand_basin":
@@ -284,9 +292,9 @@ def check_sanitary(ctx: Ctx, metrics: dict) -> list[Finding]:
 # --- 8. drains / soil stack -----------------------------------------------------------------------------------
 def _pipe(it: PlacedItem, role: str | None) -> tuple[int, float]:
     """(pipe diameter mm, minimum fall as 1:x) - toilet 110 mm, other appliances 40-50 mm."""
-    if it.lib.key in TOILET_KEYS:
+    if it.lib.sanitary_kind == "toilet":
         return 110, 50
-    return (50, 50) if it.lib.key in BATHING_KEYS or role == "dishwasher" else (40, 50)
+    return (50, 50) if it.lib.sanitary_kind == "bathing" or role == "dishwasher" else (40, 50)
 
 
 def check_drains(ctx: Ctx, metrics: dict) -> list[Finding]:
@@ -313,7 +321,7 @@ def check_drains(ctx: Ctx, metrics: dict) -> list[Finding]:
             msg = (f"{it.id} ({it.lib.key}{', ' + role if role and role != it.lib.role else ''}): {e:.0f} mm to the "
                    f"soil stack (orthogonal run ~{m:.0f} mm); {dia} mm pipe at 1:100-1:50 fall needs "
                    f"{m / 100:.0f}-{m / 50:.0f} mm drop")  # fmt: skip
-            if it.lib.key in TOILET_KEYS and m > TOILET_FAR:
+            if it.lib.sanitary_kind == "toilet" and m > TOILET_FAR:
                 out.append(Finding("soil_stack", "warning", msg + f" - toilet > {TOILET_FAR / 1000:.0f} m from the "
                                    "stack: long 110 mm run in the crawl space, or a separate stack + vent, or a pump",
                                    [it.id, "W_shaft"], pt(p)))  # fmt: skip

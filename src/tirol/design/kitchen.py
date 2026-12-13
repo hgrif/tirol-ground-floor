@@ -15,6 +15,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from tirol.design.library import LIBRARY
+
 if TYPE_CHECKING:
     from tirol.design.apply import PlacedItem
 
@@ -44,24 +46,14 @@ APPLIANCES: dict[str, Appliance] = {a.role: a for a in [
 ]}
 # fmt: on
 
-# library item -> run tier ("base" under a worktop, "tall" columns, "wall" hung)
-RUN_TIERS = {
-    "kitchen_run": "base",
-    "kitchen_island": "base",
-    "kitchen_peninsula": "base",
-    "kitchen_counter_through_wall": "base",
-    "kitchen_run_tall": "tall",
-    "wall_cabinets": "wall",
+# Derived from tirol.design.library.LIBRARY traits (exported for backward compatibility)
+RUN_TIERS: dict[str, str] = {
+    k: it.kitchen_tier for k, it in LIBRARY.items() if it.kitchen_tier is not None and it.role is None
 }
-# single-unit library items -> (tier, role): one module filling the item
-SINGLE_UNITS = {
-    "sink_unit": ("base", "sink"),
-    "hob_unit": ("base", "hob"),
-    "dishwasher": ("base", "dishwasher"),
-    "oven_column": ("tall", "oven"),
-    "fridge_tall": ("tall", "fridge"),
+SINGLE_UNITS: dict[str, tuple[str, str]] = {
+    k: (it.kitchen_tier, it.role) for k, it in LIBRARY.items() if it.kitchen_tier is not None and it.role is not None
 }
-FREESTANDING_RUNS = {"kitchen_island", "kitchen_peninsula", "kitchen_counter_through_wall"}
+FREESTANDING_RUNS: set[str] = {k for k, it in LIBRARY.items() if it.freestanding}
 
 MODULE_W = 600.0  # target width of filler modules (METOD grid)
 FILLER_MIN = 150.0  # mm: a smaller leftover gap widens its neighbour instead of becoming a module

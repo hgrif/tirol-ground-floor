@@ -82,6 +82,35 @@ def z_overlap(a: PlacedItem, b: PlacedItem) -> bool:
     return a.z0 < b.z0 + b.h and b.z0 < a.z0 + a.h
 
 
+def opening_corners(b: dict) -> list[Pt]:
+    """Four world corners of an opening cutter box (from `tirol.export.opening_boxes`)."""
+    ca, sa = math.cos(b["angle_rad"]), math.sin(b["angle_rad"])
+    hl, hd = b["length"] / 2, b["depth"] / 2
+    cx, cy = b["center"]
+    return [(cx + ca * u - sa * v, cy + sa * u + ca * v) for u, v in ((-hl, -hd), (hl, -hd), (hl, hd), (-hl, hd))]
+
+
+def opening_polygon(b: dict) -> Polygon:
+    """Shapely polygon of an opening cutter box (from `tirol.export.opening_boxes`)."""
+    return Polygon(opening_corners(b))
+
+
+@dataclass(frozen=True)
+class SwingLeaf:
+    """One door leaf's swing geometry in plan coordinates (shared by checks, 2D render and DXF)."""
+
+    hinge: Pt
+    other: Pt  # closed-leaf direction target along the wall face
+    normal: Pt  # unit vector into the swing side (open-leaf direction)
+    radius: float
+    theta1: float  # arc start angle (deg, CCW from +x)
+    theta2: float  # arc end angle (deg, CCW from +x)
+
+    @property
+    def open_tip(self) -> Pt:
+        return (self.hinge[0] + self.normal[0] * self.radius, self.hinge[1] + self.normal[1] * self.radius)
+
+
 @dataclass
 class DoorGeom:
     """An opening resolved to plan geometry (from `tirol.export.opening_boxes`)."""
@@ -94,7 +123,21 @@ class DoorGeom:
     n: Pt  # unit normal to the wall's left side
     length: float
     thickness: float
-    ends: tuple[Pt, Pt]  # opening ends on the wall centre line, ordered start -> end (lower x/y first)
+    ends: tuple[Pt, Pt]  # opening ends on the wall centre line, ordered start -> end along the dominant axis
+
+    @classmethod
+    def from_box(cls, opening: dict, wall: dict, b: dict) -> DoorGeom:
+        ang = b["angle_rad"]
+        u = (math.cos(ang), math.sin(ang))
+        n = (-u[1], u[0])
+        cx, cy = b["center"]
+        hl = b["length"] / 2
+        e1 = (cx - u[0] * hl, cy - u[1] * hl)
+        e2 = (cx + u[0] * hl, cy + u[1] * hl)
+        axis = 0 if abs(u[0]) >= abs(u[1]) else 1
+        if e2[axis] < e1[axis]:
+            e1, e2 = e2, e1
+        return cls(opening, wall, opening_polygon(b), (cx, cy), u, n, b["length"], wall["thickness"], (e1, e2))
 
     @property
     def id(self) -> str:
@@ -121,8 +164,8 @@ class DoorGeom:
             ]
         )
 
-    def swing_polygons(self) -> list[Polygon]:
-        """Swept quarter circles of the leaves (door: one leaf; door_pair: two half-width leaves)."""
+    def swing_leaves(self) -> list[SwingLeaf]:
+        """Hinge, closed target, open normal, radius and arc angles of each swinging leaf."""
         sw = self.opening.get("swing")
         if not sw or self.kind not in SWING_KINDS:
             return []
@@ -131,10 +174,32 @@ class DoorGeom:
         a, b = self.ends
         a = (a[0] + n[0] * face_off, a[1] + n[1] * face_off)
         b = (b[0] + n[0] * face_off, b[1] + n[1] * face_off)
-        if self.kind == "door_pair":
-            return [_quarter(a, b, n, self.length / 2), _quarter(b, a, n, self.length / 2)]
-        hinge, other = (a, b) if sw.get("hinge", "start") == "start" else (b, a)
-        return [_quarter(hinge, other, n, self.length)]
+        pairs = (
+            [(a, b), (b, a)]
+            if self.kind == "door_pair"
+            else [(a, b) if sw.get("hinge", "start") == "start" else (b, a)]
+        )
+        radius = self.length / 2 if self.kind == "door_pair" else self.length
+        a_open = math.degrees(math.atan2(n[1], n[0]))
+        leaves: list[SwingLeaf] = []
+        for hinge, other in pairs:
+            a_closed = math.degrees(math.atan2(other[1] - hinge[1], other[0] - hinge[0]))
+            if round((a_open - a_closed) % 360) == 90:
+                t1, t2 = a_closed, a_open
+            else:
+                t1, t2 = a_open, a_closed
+            leaves.append(SwingLeaf(hinge, other, n, radius, t1, t2))
+        return leaves
+
+    def swing_polygons(self) -> list[Polygon]:
+        """Swept quarter circles of the leaves (door: one leaf; door_pair: two half-width leaves)."""
+        return [_quarter(lf.hinge, lf.other, lf.normal, lf.radius) for lf in self.swing_leaves()]
+
+
+def door_swing_leaves(b: dict, wall: dict, swing: dict) -> list[SwingLeaf]:
+    """Canonical swing-leaf geometry for an opening box dict (shared by checks, 2D render and DXF)."""
+    opening = {"id": b["id"], "kind": b["kind"], "swing": swing}
+    return DoorGeom.from_box(opening, wall, b).swing_leaves()
 
 
 def _quarter(hinge: Pt, towards: Pt, n: Pt, r: float, steps: int = 24) -> Polygon:
@@ -241,23 +306,7 @@ class Ctx:
         out: dict[str, DoorGeom] = {}
         boxes = {b["id"]: b for b in opening_boxes(self.plan)}
         for o in self.plan.openings:
-            b = boxes[o["id"]]
-            w = self.plan.wall(o["wall"])
-            ang = b["angle_rad"]
-            u = (math.cos(ang), math.sin(ang))
-            n = (-u[1], u[0])
-            cx, cy = b["center"]
-            hl = b["length"] / 2
-            e1 = (cx - u[0] * hl, cy - u[1] * hl)
-            e2 = (cx + u[0] * hl, cy + u[1] * hl)
-            if ("segment" not in o or "x_range" in o or "y_range" in o) and (e2[0], e2[1]) < (e1[0], e1[1]):
-                e1, e2 = e2, e1
-            hd = b["depth"] / 2
-            box = Polygon(
-                [(cx + u[0] * s * hl + n[0] * t * hd, cy + u[1] * s * hl + n[1] * t * hd)
-                 for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-            )  # fmt: skip
-            out[o["id"]] = DoorGeom(o, w, box, (cx, cy), u, n, b["length"], w["thickness"], (e1, e2))
+            out[o["id"]] = DoorGeom.from_box(o, self.plan.wall(o["wall"]), boxes[o["id"]])
         return out
 
     @cached_property

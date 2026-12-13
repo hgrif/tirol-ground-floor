@@ -1,6 +1,6 @@
 # check-variant optie_3: OK
 
-**0 errors, 18 warnings, 21 info**
+**0 errors, 18 warnings, 22 info**
 
 ## Geometry validity
 
@@ -37,6 +37,7 @@
 
 - **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1485, hob-fridge 3017, fridge-sink 1674, sum 6176 mm `K_counter, K_shed_tall`
 - **info**: kitchen programme complete: sink K_counter, hob K_counter, dishwasher K_counter, fridge K_shed_tall, freezer S_shed_cab_rear, oven K_shed_tall, oven_compact K_shed_tall
+- **info**: K_counter <-> S_shed_cab_rear: 1642 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_counter, S_shed_cab_rear`
 
 ## Sanitary
 

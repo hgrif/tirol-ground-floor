@@ -8,7 +8,6 @@ from types import SimpleNamespace
 
 import pytest
 from PIL import Image
-from test_gemini_mood import _job, ledger  # noqa: F401
 
 from tirol.style import edit, gemini, judge
 
@@ -17,8 +16,8 @@ BOX = (0.25, 0.25, 0.5, 0.5)
 
 
 @pytest.fixture
-def mood(tmp_path):
-    job = _job(tmp_path, n_ext=0)
+def mood(tmp_path, make_mood_job):
+    job = make_mood_job(tmp_path, n_ext=0)
     job.out_mood.parent.mkdir(parents=True)
     Image.new("RGB", (1248, 832), GREY).save(job.out_mood)
     return job
@@ -93,7 +92,7 @@ def test_send_size_stays_under_the_mask_limit():
         edit._send_size((800, 400))
 
 
-def test_masked_fix_sends_base_and_mask_and_keeps_the_rest(mood, ledger, api, tmp_path, monkeypatch):  # noqa: F811
+def test_masked_fix_sends_base_and_mask_and_keeps_the_rest(mood, ledger, api, tmp_path, monkeypatch):
     seen = _judge(monkeypatch, "pass")
     job = edit.plan_edit(mood, "bare white plaster", boxes=["0.25,0.25,0.5,0.5"], use_base=True)
     assert job.n_images == 3
@@ -122,7 +121,7 @@ def test_masked_fix_sends_base_and_mask_and_keeps_the_rest(mood, ledger, api, tm
     )
 
 
-def test_add_leaves_the_plan_true_mood_alone(mood, ledger, api, tmp_path, monkeypatch):  # noqa: F811
+def test_add_leaves_the_plan_true_mood_alone(mood, ledger, api, tmp_path, monkeypatch):
     seen = _judge(monkeypatch, "pass")
     before = mood.out_mood.read_bytes()
     ref = tmp_path / "basket.jpg"
@@ -140,7 +139,7 @@ def test_add_leaves_the_plan_true_mood_alone(mood, ledger, api, tmp_path, monkey
         edit.plan_edit(mood, "a vase", add=True, tag="mood")
 
 
-def test_failed_edit_is_not_published_unless_asked(mood, ledger, api, tmp_path, monkeypatch):  # noqa: F811
+def test_failed_edit_is_not_published_unless_asked(mood, ledger, api, tmp_path, monkeypatch):
     before = mood.out_mood.read_bytes()
     job = edit.plan_edit(mood, "bare wall")
     _judge(monkeypatch, "fail", "fail")
@@ -152,7 +151,7 @@ def test_failed_edit_is_not_published_unless_asked(mood, ledger, api, tmp_path, 
     assert r["published"] == mood.out_mood and mood.out_mood.read_bytes() != before
 
 
-def test_budget_blocks_an_edit_before_the_call(mood, ledger, api, tmp_path):  # noqa: F811
+def test_budget_blocks_an_edit_before_the_call(mood, ledger, api, tmp_path):
     gemini.append_ledger({"cost_eur": 19.95})
     with pytest.raises(gemini.BudgetExceeded):
         edit.run_edit(edit.plan_edit(mood, "x"), attempts_dir=tmp_path / "att", log=lambda *_: None)
@@ -169,7 +168,7 @@ def test_judge_knows_the_request():
     assert not undone.passed and "requested edit not visible" in undone.summary()
 
 
-def test_cli_dry_run_and_bad_combinations(mood, ledger, api, monkeypatch, capsys):  # noqa: F811
+def test_cli_dry_run_and_bad_combinations(mood, ledger, api, monkeypatch, capsys):
     monkeypatch.setattr(gemini, "plan_job", lambda *a, **k: mood)
     assert gemini.main(["optie_x", "--cam", "living_to_kitchen", "--fix", "bare ceiling"]) == 0
     out = capsys.readouterr().out
@@ -184,7 +183,7 @@ def test_cli_dry_run_and_bad_combinations(mood, ledger, api, monkeypatch, capsys
             gemini.main(["optie_x", *bad])
 
 
-def test_tier_handles_1k_2k_and_4k_images(tmp_path, ledger, api, monkeypatch):  # noqa: F811
+def test_tier_handles_1k_2k_and_4k_images(tmp_path, ledger, make_mood_job, api, monkeypatch):
     assert edit._tier((1248, 832)) == "1K"
     assert edit._tier((1600, 1067)) == "1K"
     assert edit._tier((2496, 1664)) == "2K"
@@ -194,7 +193,7 @@ def test_tier_handles_1k_2k_and_4k_images(tmp_path, ledger, api, monkeypatch):  
     assert edit._tier((4992, 3328)) == "4K"
 
     # A 4K source image estimates and requests 4K on unmasked text edits (no silent downscale to 2K)
-    job_4k = _job(tmp_path, n_ext=0)
+    job_4k = make_mood_job(tmp_path, n_ext=0)
     job_4k.out_mood.parent.mkdir(parents=True)
     Image.new("RGB", (3840, 2560), GREY).save(job_4k.out_mood)
     ed = edit.plan_edit(job_4k, "bare wall")

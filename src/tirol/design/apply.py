@@ -155,13 +155,18 @@ def item_geometry(spec: ItemSpec, lib: LibraryItem) -> tuple[float, float, float
     local = {"body": box(-w / 2, -d / 2, w / 2, d / 2)}
     if lib.shape == "organic":
         local["body"] = Polygon(organic_outline(w, d))
-    if spec.prop is not None and spec.prop.kind == "rug_round":
+    elif lib.shape == "circle":
+        r = min(w, d) / 2
+        body_c = ShpPoint(0, 0).buffer(r, quad_segs=16)
+        local["body"] = affinity.scale(body_c, w / (2 * r), d / (2 * r), origin=(0, 0)) if w != d else body_c
+    elif lib.shape == "oval" or (spec.prop is not None and spec.prop.kind == "rug_round"):
         local["body"] = affinity.scale(ShpPoint(0, 0).buffer(1, quad_segs=16), w / 2, d / 2, origin=(0, 0))
     leg = min(lib.l_leg, w, d) if lib.l_leg else None
-    u = bool(leg) and lib.shape == "u"
+    u = bool(leg) and lib.shape == "u" and w > 2 * leg and d > leg
+    l_shape = bool(leg) and lib.shape != "u" and w > leg and d > leg
     if u:  # U footprint: run at the back, a leg at each end; the front-centre box is free floor
         local["body"] = local["body"].difference(box(-w / 2 + leg, -d / 2, w / 2 - leg, d / 2 - leg))
-    elif leg:  # L footprint: the inner (front-left) corner of the bounding box is free floor
+    elif l_shape:  # L footprint: the inner (front-left) corner of the bounding box is free floor
         local["body"] = local["body"].difference(box(-w / 2, -d / 2, w / 2 - leg, d / 2 - leg))
     for side, c in lib.clearance.items():
         if c <= 0:
@@ -173,7 +178,7 @@ def item_geometry(spec: ItemSpec, lib: LibraryItem) -> tuple[float, float, float
                 box(w / 2 - leg - c, -d / 2, w / 2 - leg, d / 2 - leg),
             ])  # fmt: skip
             continue
-        if leg and side == "front":  # along both inner edges of the L
+        if l_shape and side == "front":  # along both inner edges of the L
             local[side] = box(-w / 2, d / 2 - leg - c, w / 2 - leg, d / 2 - leg).union(
                 box(w / 2 - leg - c, -d / 2, w / 2 - leg, d / 2 - leg)
             )

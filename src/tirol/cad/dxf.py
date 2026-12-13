@@ -19,7 +19,7 @@ from ezdxf.enums import TextEntityAlignment
 from shapely.geometry import Polygon
 from shapely.ops import polylabel, unary_union
 
-from tirol.design.checks_common import load_bearing_state
+from tirol.design.checks_common import door_swing_leaves, load_bearing_state, opening_polygon
 from tirol.design.seating import dining_chair_slots, has_own_chairs
 from tirol.export import opening_boxes
 from tirol.paths import outputs
@@ -65,7 +65,7 @@ LAYERS: list[tuple[str, int, str, int, bool]] = [
 ]
 
 
-def _setup_doc() -> ezdxf.document.Drawing:
+def setup_doc() -> ezdxf.document.Drawing:
     doc = ezdxf.new("R2010", setup=True)
     doc.units = ezdxf.units.MM
     doc.header["$INSUNITS"] = 4
@@ -91,15 +91,6 @@ def _setup_doc() -> ezdxf.document.Drawing:
     dim.dxf.dimclre = 7
     dim.dxf.dimclrt = 7
     return doc
-
-
-def _box_poly(b: dict) -> Polygon:
-    ca, sa = math.cos(b["angle_rad"]), math.sin(b["angle_rad"])
-    hl, hd = b["length"] / 2, b["depth"] / 2
-    cx, cy = b["center"]
-    return Polygon(
-        [(cx + ca * u - sa * v, cy + sa * u + ca * v) for u, v in [(-hl, -hd), (hl, -hd), (hl, hd), (-hl, hd)]]
-    )
 
 
 def _iter_polygons(geom) -> list[Polygon]:
@@ -154,12 +145,13 @@ def _wall_layer_and_hatch(wall: dict, added_ids: set[str]) -> tuple[str, str, fl
     return ("A-WALL-PART", "ANSI31", 28.0, 252)
 
 
-def _draw_walls(msp, plan: Plan, boxes: list[dict], added_ids: set[str]) -> None:
+def draw_walls(msp, plan: Plan, boxes: list[dict], added_ids: set[str] | None = None) -> None:
+    added_ids = added_ids or set()
     by_wall: dict[str, list[Polygon]] = {}
     unscoped: list[Polygon] = []
     for b in boxes:
         if b.get("z0", 0) <= PLAN_CUT_Z_MM and b.get("z1", 2100) >= PLAN_CUT_Z_MM:
-            poly = _box_poly(b)
+            poly = opening_polygon(b)
             wid = b.get("wall")
             if wid:
                 by_wall.setdefault(wid, []).append(poly)
@@ -179,7 +171,7 @@ def _draw_walls(msp, plan: Plan, boxes: list[dict], added_ids: set[str]) -> None
             _add_poly_with_hatch(msp, piece, layer, pat, scale, hcol)
 
 
-def _draw_removed_walls(msp, removed_walls: list[dict]) -> None:
+def draw_removed_walls(msp, removed_walls: list[dict]) -> None:
     for w in removed_walls:
         solid = wall_solid(w)
         for piece in _iter_polygons(solid):
@@ -200,41 +192,18 @@ def _draw_removed_walls(msp, removed_walls: list[dict]) -> None:
 
 
 def _draw_door_swing(msp, b: dict, wall: dict, swing: dict) -> None:
-    ang = b["angle_rad"]
-    d = (math.cos(ang), math.sin(ang))
-    n_left = (-math.sin(ang), math.cos(ang))
-    n = n_left if swing.get("into") == "left" else (-n_left[0], -n_left[1])
-    t = wall["thickness"]
-    cx, cy = b["center"][0] + n[0] * t / 2, b["center"][1] + n[1] * t / 2
-    L = b["length"]
-    e1 = (cx - d[0] * L / 2, cy - d[1] * L / 2)
-    e2 = (cx + d[0] * L / 2, cy + d[1] * L / 2)
-    axis = 0 if abs(d[0]) >= abs(d[1]) else 1
-    lo, hi = (e1, e2) if e1[axis] <= e2[axis] else (e2, e1)
-    leaves = (
-        [(lo, hi), (hi, lo)]
-        if b["kind"] == "door_pair"
-        else [(lo, hi) if swing.get("hinge", "start") == "start" else (hi, lo)]
-    )
-    radius = L / 2 if b["kind"] == "door_pair" else L
-    a_open = math.degrees(math.atan2(n[1], n[0]))
-    for hinge, other in leaves:
-        a_closed = math.degrees(math.atan2(other[1] - hinge[1], other[0] - hinge[0]))
-        if round((a_open - a_closed) % 360) == 90:
-            t1, t2 = a_closed, a_open
-        else:
-            t1, t2 = a_open, a_closed
-        # Open door leaf (thickened 40 mm double-line leaf or crisp single line)
-        tip = (hinge[0] + n[0] * radius, hinge[1] + n[1] * radius)
-        msp.add_line(hinge, tip, dxfattribs={"layer": "A-DOOR"})
-        msp.add_arc(hinge, radius=radius, start_angle=t1, end_angle=t2, dxfattribs={"layer": "A-DOOR-SWING"})
+    for lf in door_swing_leaves(b, wall, swing):
+        msp.add_line(lf.hinge, lf.open_tip, dxfattribs={"layer": "A-DOOR"})
+        msp.add_arc(
+            lf.hinge, radius=lf.radius, start_angle=lf.theta1, end_angle=lf.theta2, dxfattribs={"layer": "A-DOOR-SWING"}
+        )
 
 
 def _wpt(cx: float, cy: float, ca: float, sa: float, u: float, v: float) -> tuple[float, float]:
     return (round(cx + ca * u - sa * v, 1), round(cy + sa * u + ca * v, 1))
 
 
-def _draw_openings(msp, plan: Plan, boxes: list[dict]) -> None:
+def draw_openings(msp, plan: Plan, boxes: list[dict]) -> None:
     openings_by_id = {o["id"]: o for o in plan.openings}
     for b in boxes:
         o = openings_by_id[b["id"]]
@@ -280,7 +249,7 @@ def _draw_openings(msp, plan: Plan, boxes: list[dict]) -> None:
             msp.add_line(p_tl, p_tr, dxfattribs={"layer": "A-OPEN"})
 
 
-def _draw_rooms(msp, plan: Plan, avoid_geom=None) -> None:
+def draw_rooms(msp, plan: Plan, avoid_geom=None) -> None:
     for r in plan.rooms:
         p = room_polygon(r)
         msp.add_lwpolyline(r["polygon"], close=True, dxfattribs={"layer": "A-AREA"})
@@ -306,7 +275,7 @@ def _draw_rooms(msp, plan: Plan, avoid_geom=None) -> None:
         mt.set_location((round(c.x, 1), round(c.y, 1)), attachment_point=5)  # MIDDLE_CENTER
 
 
-def _draw_fixtures(msp, plan: Plan) -> None:
+def draw_fixtures(msp, plan: Plan) -> None:
     levels = plan.raw.get("levels")
     for f in plan.fixtures:
         poly = Polygon(f["polygon"])
@@ -348,7 +317,7 @@ def _draw_fixtures(msp, plan: Plan) -> None:
                 msp.add_line((midx + 140, maxy - 320), (midx, maxy - 150), dxfattribs={"layer": "A-FIXT"})
 
 
-def _draw_item(msp, it: PlacedItem, chair_centres: list[tuple[float, float]] | None = None) -> None:
+def draw_item(msp, it: PlacedItem, chair_centres: list[tuple[float, float]] | None = None) -> None:
     """Draw a clean architectural 2D CAD symbol for a placed furniture/fixture item."""
     w, d = it.w, it.d
     hw, hd = w / 2, d / 2
@@ -369,9 +338,9 @@ def _draw_item(msp, it: PlacedItem, chair_centres: list[tuple[float, float]] | N
         msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "A-FURN"})
 
     key = it.lib.key
-    if key.startswith("dining_table_round") or key == "rug_round":
+    if it.lib.shape == "circle" and math.isclose(w, d):
         msp.add_circle(wp(0, 0), radius=hw, dxfattribs={"layer": "A-FURN"})
-    elif key == "dining_table_oval":
+    elif it.lib.shape in ("oval", "circle"):
         pts = [wp(hw * math.cos(2 * math.pi * k / 32), hd * math.sin(2 * math.pi * k / 32)) for k in range(32)]
         msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "A-FURN"})
     elif it.lib.shape == "organic":
@@ -612,7 +581,7 @@ def _draw_dimensions(msp, plan: Plan, base: Plan | None = None) -> None:
     vdim(miny, maxy, minx, minx - 750.0)
 
 
-def _draw_sheet_and_title_block(
+def draw_sheet_and_title_block(
     msp,
     plan: Plan,
     title: str,
@@ -716,33 +685,54 @@ def _draw_sheet_and_title_block(
     return (x0, y0), (x1, y1)
 
 
-def _finalize_extents(doc: ezdxf.document.Drawing, pmin: tuple[float, float], pmax: tuple[float, float]) -> None:
+def finalize_extents(doc: ezdxf.document.Drawing, pmin: tuple[float, float], pmax: tuple[float, float]) -> None:
     doc.header["$EXTMIN"] = (pmin[0], pmin[1], 0.0)
     doc.header["$EXTMAX"] = (pmax[0], pmax[1], 0.0)
     doc.header["$LIMMIN"] = (pmin[0], pmin[1])
     doc.header["$LIMMAX"] = (pmax[0], pmax[1])
 
 
+def draw_base_plan(
+    msp,
+    plan: Plan,
+    *,
+    boxes: list[dict] | None = None,
+    added_wall_ids: set[str] | None = None,
+    removed_walls: list[dict] | None = None,
+    items: list[PlacedItem] | None = None,
+    avoid_geom=None,
+) -> list[dict]:
+    """Draw architectural base layers (rooms, fixtures, walls, openings, optional items) onto `msp`."""
+    boxes = opening_boxes(plan) if boxes is None else boxes
+    draw_rooms(msp, plan, avoid_geom=avoid_geom)
+    draw_fixtures(msp, plan)
+    if removed_walls:
+        draw_removed_walls(msp, removed_walls)
+    draw_walls(msp, plan, boxes, added_ids=added_wall_ids or set())
+    draw_openings(msp, plan, boxes)
+    if items:
+        chair_centres = [(it.spec.x, it.spec.y) for it in items if it.lib.key == "dining_chair"]
+        for it in items:
+            if not it.lib.key.startswith("person_"):  # scale figures are for the renders, not the CAD hand-off
+                draw_item(msp, it, chair_centres=chair_centres)
+    return boxes
+
+
 def export_plan_dxf(plan: Plan, out: Path | None = None) -> Path:
     """Export the base ground-floor Plan as an architectural R2010 DXF."""
-    doc = _setup_doc()
+    doc = setup_doc()
     msp = doc.modelspace()
-    boxes = opening_boxes(plan)
-
-    _draw_rooms(msp, plan)
-    _draw_fixtures(msp, plan)
-    _draw_walls(msp, plan, boxes, added_ids=set())
-    _draw_openings(msp, plan, boxes)
+    draw_base_plan(msp, plan)
     _draw_context_and_services(msp, plan, av=None)
     _draw_dimensions(msp, plan)
-    pmin, pmax = _draw_sheet_and_title_block(
+    pmin, pmax = draw_sheet_and_title_block(
         msp,
         plan,
         title="Current Situation (Base Model)",
         subtitle="Architectural plan — cut at z = 1200 mm",
         is_variant=False,
     )
-    _finalize_extents(doc, pmin, pmax)
+    finalize_extents(doc, pmin, pmax)
 
     out_path = Path(out) if out is not None else outputs().dxf
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -752,33 +742,37 @@ def export_plan_dxf(plan: Plan, out: Path | None = None) -> Path:
 
 def export_variant_dxf(av: AppliedVariant, out: Path | None = None) -> Path:
     """Export an AppliedVariant as an architectural R2010 DXF with demolition/new walls & furniture."""
-    doc = _setup_doc()
+    doc = setup_doc()
     msp = doc.modelspace()
-    boxes = opening_boxes(av.plan)
     added_wall_ids = {w["id"] for w in av.added_walls}
     avoid = unary_union([it.footprint for it in av.items if not it.lib.soft]) if av.items else None
 
-    _draw_rooms(msp, av.plan, avoid_geom=avoid)
-    _draw_fixtures(msp, av.plan)
-    _draw_removed_walls(msp, av.removed_walls)
-    _draw_walls(msp, av.plan, boxes, added_ids=added_wall_ids)
-    _draw_openings(msp, av.plan, boxes)
-    chair_centres = [(it.spec.x, it.spec.y) for it in av.items if it.lib.key == "dining_chair"]
-    for it in av.items:
-        if not it.lib.key.startswith("person_"):  # scale figures are for the renders, not the CAD hand-off
-            _draw_item(msp, it, chair_centres=chair_centres)
+    draw_base_plan(
+        msp,
+        av.plan,
+        added_wall_ids=added_wall_ids,
+        removed_walls=av.removed_walls,
+        items=av.items,
+        avoid_geom=avoid,
+    )
     _draw_context_and_services(msp, av.plan, av=av)
     _draw_dimensions(msp, av.plan, base=av.base)
-    pmin, pmax = _draw_sheet_and_title_block(
+    pmin, pmax = draw_sheet_and_title_block(
         msp,
         av.plan,
         title=f"Variant: {av.name} [{av.variant.status}]",
         subtitle=av.variant.title,
         is_variant=True,
     )
-    _finalize_extents(doc, pmin, pmax)
+    finalize_extents(doc, pmin, pmax)
 
     out_path = Path(out) if out is not None else outputs(av.name).dxf
     out_path.parent.mkdir(parents=True, exist_ok=True)
     doc.saveas(out_path)
     return out_path
+
+
+# Backward-compatible private aliases
+_setup_doc = setup_doc
+_draw_walls = draw_walls
+_draw_item = draw_item

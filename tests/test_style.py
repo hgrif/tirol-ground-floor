@@ -256,3 +256,36 @@ def test_rear_garden_photo_stands_at_the_hedge_at_true_scale():
     assert z1 - (gp.HORIZON_PX - gp.CROP_Y) * m_per_px == pytest.approx(gp.EYE_Z)  # horizon at eye height
     assert z1 - (gp.HEDGE_FOOT_PX - gp.CROP_Y) * m_per_px == pytest.approx(0)  # hedge stands on the ground
     assert 14.7 < gp.TERRACE_EDGE_Y < gp.HEDGE_Y  # beyond the extension (y 14 702)
+
+
+def test_shared_cameras_partial_override_and_fov():
+    import pytest
+
+    from tirol.cameras import (
+        DEFAULT_EYE_LEVEL,
+        birdseye_camera,
+        camera_spec,
+        vertical_fov,
+    )
+    from tirol.style import visibility
+
+    # Partial variant.camera override (only lens) must merge onto DEFAULT_EYE_LEVEL instead of returning None
+    geo = {"variant": {"camera": {"lens": 22.0}, "cameras": {}}}
+    spec = camera_spec(geo, "eye_level")
+    assert spec is not None
+    assert spec.lens == 22.0
+    assert spec.location == tuple(DEFAULT_EYE_LEVEL["location"][:2])
+    assert spec.target == tuple(DEFAULT_EYE_LEVEL["target"][:2])
+    assert visibility.camera_spec(geo, "eye_level") == spec
+
+    # Base-plan camera resolves when no variant dict is present
+    base_spec = camera_spec({}, "living_to_garden")
+    assert base_spec is not None and base_spec.lens == 18.0
+    assert camera_spec({}, "dining_to_shed") is not None
+    assert camera_spec({}, "unknown_camera") is None
+
+    # Bird's-eye and vertical FOV
+    be = birdseye_camera((0.0, 0.0, 5000.0, 10000.0), is_variant=True)
+    assert be["lens"] == 38.0 and be["location"][2] == 14000.0
+    assert vertical_fov(18.0, 960, 640) == pytest.approx(67.3801, abs=1e-3)
+    assert vertical_fov(18.0, 640, 960) == pytest.approx(90.0, abs=1e-3)

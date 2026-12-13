@@ -322,16 +322,16 @@ def test_blank_measure_sheets_are_a_fillable_form(raw, tmp_path):
     from tirol.measurements import readings_in_order
 
     build_sheets(raw, out_dir=tmp_path, csv_path=None)
-    doc = fitz.open(tmp_path / "measurement_sheets_blank.pdf")
-    names = [w.field_name for page in doc for w in page.widgets()]
-    assert len(names) == len(set(names))
-    ids = [rd.id for rd, _ in readings_in_order()]
-    assert {f"{i}_gemeten" for i in ids} | {f"{i}_notitie" for i in ids} <= set(names)
-    assert sum(n.endswith("_datum") for n in names) == len(doc) - 1  # every zone page, not the overview
-    # every field lies inside its page
-    for page in doc:
-        for w in page.widgets():
-            assert page.rect.contains(w.rect)
+    with fitz.open(tmp_path / "measurement_sheets_blank.pdf") as doc:
+        names = [w.field_name for page in doc for w in page.widgets()]
+        assert len(names) == len(set(names))
+        ids = [rd.id for rd, _ in readings_in_order()]
+        assert {f"{i}_gemeten" for i in ids} | {f"{i}_notitie" for i in ids} <= set(names)
+        assert sum(n.endswith("_datum") for n in names) == len(doc) - 1  # every zone page, not the overview
+        # every field lies inside its page
+        for page in doc:
+            for w in page.widgets():
+                assert page.rect.contains(w.rect)
 
 
 def test_every_reading_has_dutch_text():
@@ -456,3 +456,26 @@ def test_m21_links_wc_and_mk_wall_heights(raw):
     assert get(r_m47.raw, "W_mk:height") == 2471
     assert get(r_m47.raw, "W_entree:height") == 2440
     assert validate(Plan(r_m47.raw)) == []
+
+
+def test_open_mid_on_l_shaped_wall():
+    from tirol.measurements import _open_mid
+
+    synthetic = {
+        "walls": [{"id": "W_L", "path": [[0, 0], [0, 2000], [3000, 2000]]}],
+        "openings": [
+            {"id": "O_horiz", "wall": "W_L", "x_range": [1000, 2000]},
+            {"id": "O_vert", "wall": "W_L", "y_range": [500, 1500]},
+        ],
+    }
+    assert _open_mid(synthetic, "O_horiz") == (1500.0, 2000.0)
+    assert _open_mid(synthetic, "O_vert") == (0.0, 1000.0)
+
+
+def test_measure_sheet_greedy_empty_and_dot_id_formatting():
+    from tirol.measure_sheet import _format_id_group, _greedy
+
+    assert _greedy([], [], 1.0) == []
+    assert _format_id_group(["M17", "M18", "M19", "M20"]) == "M17–M20"
+    assert _format_id_group(["M06", "M12", "M107"]) == "M06 M12 M107"
+    assert _format_id_group(["M17", "M18", "M19", "M107"]) == "M17–M19 M107"

@@ -1,6 +1,6 @@
 # check-variant optie_2: OK
 
-**0 errors, 15 warnings, 28 info**
+**0 errors, 15 warnings, 27 info**
 
 ## Geometry validity
 
@@ -35,7 +35,6 @@
 - **info**: work triangle OK: sink-hob 1820, hob-fridge 2539, fridge-sink 1800, sum 6159 mm `K_run_sink, K_island, K_tall`
 - **info**: K_island <-> K_run_wrap: 1220 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_run_wrap`
 - **info**: K_island <-> K_run_sink: 1210 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_run_sink`
-- **info**: K_island <-> K_shed_run: 1840 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_island, K_shed_run`
 
 ## Sanitary
 

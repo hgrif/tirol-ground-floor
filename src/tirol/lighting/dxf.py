@@ -16,15 +16,11 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
-from shapely.geometry import Polygon
-
 from tirol.cad import dxf as cad
 from tirol.design.apply import AppliedVariant
-from tirol.export import opening_boxes
-from tirol.lighting.checks import LightingReport, house_slab
-from tirol.lighting.model import LightingPlan
+from tirol.lighting.checks import LightingReport
+from tirol.lighting.model import LightingPlan, ceiling_zones
 from tirol.paths import outputs
-from tirol.plan import room_polygon
 
 E_LAYERS = [  # (name, ACI colour, linetype, lineweight)
     ("E-LIGHT", 2, "Continuous", 35),
@@ -35,38 +31,29 @@ E_LAYERS = [  # (name, ACI colour, linetype, lineweight)
     ("E-ZONE", 8, "DASHED", 13),
     ("E-TEXT", 7, "Continuous", 18),
 ]
+ZONE_LABELS = {
+    "concrete": "CONCRETE SLAB - surface fittings only",
+    "rooflight": "LICHTSTRAAT - no ceiling",
+    "unknown": "OLD SHED - ceiling unknown",
+}
 R = 110.0
 TXT = 90.0
 
 
 def export_lighting_dxf(av: AppliedVariant, lp: LightingPlan, rep: LightingReport, out: Path | None = None) -> Path:
-    doc = cad._setup_doc()
+    doc = cad.setup_doc()
     for name, colour, lt, lw in E_LAYERS:
         doc.layers.add(name, color=colour, linetype=lt, lineweight=lw)
     msp = doc.modelspace()
-    boxes = opening_boxes(av.plan)
-    cad._draw_rooms(msp, av.plan)
-    cad._draw_fixtures(msp, av.plan)
-    cad._draw_walls(msp, av.plan, boxes, added_ids=set())
-    cad._draw_openings(msp, av.plan, boxes)
-    chair_centres = [(it.spec.x, it.spec.y) for it in av.items if it.lib.key == "dining_chair"]
-    for it in av.items:
-        if not it.lib.key.startswith("person_"):
-            cad._draw_item(msp, it, chair_centres=chair_centres)
+    cad.draw_base_plan(msp, av.plan, items=av.items)
 
     def text(s, x, y, h=TXT, layer="E-TEXT"):
         msp.add_text(s, height=h, dxfattribs={"layer": layer}).set_placement((x, y))
 
-    zones = [(house_slab(av.base), "CONCRETE SLAB - surface fittings only")]
-    zones += [(Polygon(rf["polygon"]), "LICHTSTRAAT - no ceiling") for rf in av.plan.roof_features
-              if rf.get("kind") == "rooflight_strip"]  # fmt: skip
-    shed = next((r for r in av.base.rooms if r["id"] == "R_kast"), None)
-    if shed:
-        zones.append((room_polygon(shed), "OLD SHED - ceiling unknown"))
-    for poly, label in zones:
+    for key, poly in ceiling_zones(av).overlays():
         msp.add_lwpolyline(list(poly.exterior.coords), close=True, dxfattribs={"layer": "E-ZONE"})
         x0, _, _, y1 = poly.bounds
-        text(label, x0 + 60, y1 - 160, 80, "E-ZONE")
+        text(ZONE_LABELS[key], x0 + 60, y1 - 160, 80, "E-ZONE")
 
     codes = {g.id: f"L{i + 1}" for i, g in enumerate(lp.groups)}
     for f in rep.fixtures:
@@ -117,10 +104,10 @@ def export_lighting_dxf(av: AppliedVariant, lp: LightingPlan, rep: LightingRepor
         ]
         text(" ".join(b for b in bits if b), k.x + R + 30, k.y - 120, 70)
 
-    pmin, pmax = cad._draw_sheet_and_title_block(
+    pmin, pmax = cad.draw_sheet_and_title_block(
         msp, av.plan, title=f"Lighting & electrical: {av.name} [{lp.status}]", subtitle=lp.title, is_variant=True
     )
-    cad._finalize_extents(doc, pmin, pmax)
+    cad.finalize_extents(doc, pmin, pmax)
     out_path = Path(out) if out is not None else outputs(av.name).lighting_dxf
     out_path.parent.mkdir(parents=True, exist_ok=True)
     doc.saveas(out_path)

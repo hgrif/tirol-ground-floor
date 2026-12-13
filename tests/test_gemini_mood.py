@@ -11,38 +11,6 @@ from PIL import Image
 from tirol.style import gemini
 
 
-@pytest.fixture
-def ledger(tmp_path, monkeypatch):
-    path = tmp_path / "spend.jsonl"
-    monkeypatch.setattr(gemini, "ledger_path", lambda: path)
-    monkeypatch.setattr(gemini, "load_dotenv", lambda path=None: {})
-    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
-    monkeypatch.setenv("GEMINI_BUDGET_EUR", "20")
-    return path
-
-
-def _job(tmp_path, n_ext=1):
-    base = tmp_path / "eye.png"
-    Image.new("RGB", (960, 640), (200, 190, 180)).save(base)
-    ext = []
-    for i in range(n_ext):
-        p = tmp_path / f"ext{i}.png"
-        Image.new("RGB", (400, 300), (40, 120, 40)).save(p)
-        ext.append(p)
-    return gemini.MoodJob(
-        variant="optie_x",
-        style="tirol_main",
-        camera="living_to_kitchen",
-        base_render=base,
-        prompt="STRICT GEOMETRY LOCK\n",
-        prompt_source="test",
-        references=[],
-        samples=[],
-        exterior=ext,
-        out_mood=tmp_path / "mood" / "living_to_kitchen_mood.png",
-    )
-
-
 def _fake_client(calls, *, with_image=True):
     buf = io.BytesIO()
     Image.new("RGB", (1024, 683), (180, 140, 110)).save(buf, format="PNG")
@@ -75,12 +43,12 @@ def test_estimates_are_conservative_and_ordered():
     assert 20 / pro > 60 and 20 / flash > 100
 
 
-def test_generate_writes_mood_and_ledger(tmp_path, ledger, monkeypatch):
+def test_generate_writes_mood_and_ledger(tmp_path, ledger, make_mood_job, monkeypatch):
     from google import genai
 
     calls: list = []
     monkeypatch.setattr(genai, "Client", _fake_client(calls))
-    job = _job(tmp_path, n_ext=2)
+    job = make_mood_job(tmp_path, n_ext=2)
     entry = gemini.generate(job, "flash", "1K")  # explicit flash still allowed
     assert job.out_mood.is_file()
     assert not (job.out_mood.parent / "living_to_kitchen_compare.png").exists()
@@ -91,24 +59,24 @@ def test_generate_writes_mood_and_ledger(tmp_path, ledger, monkeypatch):
     assert gemini.spent_eur() == entry["cost_eur"]
 
 
-def test_budget_cap_blocks_before_calling_api(tmp_path, ledger, monkeypatch):
+def test_budget_cap_blocks_before_calling_api(tmp_path, ledger, make_mood_job, monkeypatch):
     from google import genai
 
     calls: list = []
     monkeypatch.setattr(genai, "Client", _fake_client(calls))
     gemini.append_ledger({"cost_eur": 19.95})
     with pytest.raises(gemini.BudgetExceeded):
-        gemini.generate(_job(tmp_path), "pro", "2K")
+        gemini.generate(make_mood_job(tmp_path), "pro", "2K")
     assert calls == []
     assert len(gemini.read_ledger()) == 1
 
 
-def test_no_image_is_still_charged(tmp_path, ledger, monkeypatch):
+def test_no_image_is_still_charged(tmp_path, ledger, make_mood_job, monkeypatch):
     from google import genai
 
     monkeypatch.setattr(genai, "Client", _fake_client([], with_image=False))
     with pytest.raises(RuntimeError, match="no image"):
-        gemini.generate(_job(tmp_path), "flash", "1K")
+        gemini.generate(make_mood_job(tmp_path), "flash", "1K")
     (entry,) = gemini.read_ledger()
     assert not entry["ok"] and entry["cost_eur"] > 0
 
@@ -193,7 +161,7 @@ def test_parse_check_forces_fail_on_any_hard_difference():
     assert not parse_check('{"camera":"different","verdict":"pass","score":7}').passed
 
 
-def test_edges_pass_is_sent_second_and_only_when_current(tmp_path):
+def test_edges_pass_is_sent_second_and_only_when_current(tmp_path, make_mood_job):
     import os
 
     geo = tmp_path / "geometry.json"
@@ -207,7 +175,7 @@ def test_edges_pass_is_sent_second_and_only_when_current(tmp_path):
     os.utime(edges, None)
     assert gemini.edges_pass(tmp_path / "passes", "living_to_kitchen", geo) == (edges, "")
 
-    job = _job(tmp_path, n_ext=0)
+    job = make_mood_job(tmp_path, n_ext=0)
     job.edges = edges
     assert job.images[:2] == [job.base_render, edges] and job.n_images == 2
     assert "Image 2: pixel-aligned line drawing" in gemini.full_instruction(job)
@@ -235,9 +203,9 @@ def _fake_run(monkeypatch, verdicts):
     return calls
 
 
-def test_run_job_retries_until_the_structure_check_passes(tmp_path, ledger, monkeypatch):
+def test_run_job_retries_until_the_structure_check_passes(tmp_path, ledger, make_mood_job, monkeypatch):
     calls = _fake_run(monkeypatch, ["fail", "pass"])
-    job = _job(tmp_path, n_ext=0)
+    job = make_mood_job(tmp_path, n_ext=0)
     r = gemini.run_job(job, "nb3", "2K", retries=1, attempts_dir=tmp_path / "att", log=lambda *_: None)
     assert r["passed"] and r["attempts"] == 2 and r["published"] == job.out_mood
     assert [p.name for p in calls["gen"]] == ["living_to_kitchen_1.png", "living_to_kitchen_2.png"]
@@ -245,9 +213,9 @@ def test_run_job_retries_until_the_structure_check_passes(tmp_path, ledger, monk
     assert gemini.check_path(job.out_mood).is_file()
 
 
-def test_run_job_keeps_existing_mood_when_every_attempt_fails(tmp_path, ledger, monkeypatch):
+def test_run_job_keeps_existing_mood_when_every_attempt_fails(tmp_path, ledger, make_mood_job, monkeypatch):
     _fake_run(monkeypatch, ["fail", "fail"])
-    job = _job(tmp_path, n_ext=0)
+    job = make_mood_job(tmp_path, n_ext=0)
     job.out_mood.parent.mkdir(parents=True)
     Image.new("RGB", (8, 8), "blue").save(job.out_mood)
     before = job.out_mood.read_bytes()
@@ -272,7 +240,7 @@ def test_cli_dry_run_counts_retries_and_checks(ledger, monkeypatch, capsys):
 # ---------------------------------------------------------------- hardening: locks, ledger, judge, errors, inputs
 
 
-def test_concurrent_budget_reservation_blocks_overshoot(tmp_path, ledger, monkeypatch):
+def test_concurrent_budget_reservation_blocks_overshoot(tmp_path, ledger, make_mood_job, monkeypatch):
     import threading
 
     from google import genai
@@ -304,8 +272,8 @@ def test_concurrent_budget_reservation_blocks_overshoot(tmp_path, ledger, monkey
 
     (tmp_path / "j1").mkdir()
     (tmp_path / "j2").mkdir()
-    job1 = _job(tmp_path / "j1", n_ext=0)
-    job2 = _job(tmp_path / "j2", n_ext=0)
+    job1 = make_mood_job(tmp_path / "j1", n_ext=0)
+    job2 = make_mood_job(tmp_path / "j2", n_ext=0)
 
     results: list = []
     errors: list = []
@@ -409,7 +377,7 @@ def test_load_dotenv_strips_comments_and_matching_quotes_only(tmp_path, monkeypa
     }
 
 
-def test_api_key_is_scrubbed_from_ledger_errors(tmp_path, ledger, monkeypatch):
+def test_api_key_is_scrubbed_from_ledger_errors(tmp_path, ledger, make_mood_job, monkeypatch):
     from google import genai
 
     secret = "AIzaSySuperSecretKeyValue123456"
@@ -424,7 +392,7 @@ def test_api_key_is_scrubbed_from_ledger_errors(tmp_path, ledger, monkeypatch):
 
     monkeypatch.setattr(genai, "Client", lambda **_: SimpleNamespace(models=BoomModels()))
     with pytest.raises(RuntimeError):
-        gemini.generate(_job(tmp_path, n_ext=0), "flash", "1K")
+        gemini.generate(make_mood_job(tmp_path, n_ext=0), "flash", "1K")
     (entry,) = gemini.read_ledger()
     assert not entry["ok"]
     assert secret not in entry["error"]
@@ -432,7 +400,9 @@ def test_api_key_is_scrubbed_from_ledger_errors(tmp_path, ledger, monkeypatch):
     assert "[REDACTED]" in entry["error"]
 
 
-def test_send_interaction_normalizes_empty_payload_and_paid_call_rejects_corrupt_image(tmp_path, ledger, monkeypatch):
+def test_send_interaction_normalizes_empty_payload_and_paid_call_rejects_corrupt_image(
+    tmp_path, ledger, make_mood_job, monkeypatch
+):
     from google import genai
 
     usage = SimpleNamespace(
@@ -462,7 +432,7 @@ def test_send_interaction_normalizes_empty_payload_and_paid_call_rejects_corrupt
         lambda **_: SimpleNamespace(models=SimpleNamespace(generate_content=lambda **_: bad_resp)),
     )
     with pytest.raises(RuntimeError, match="corrupt image"):
-        gemini.generate(_job(tmp_path, n_ext=0), "flash", "1K")
+        gemini.generate(make_mood_job(tmp_path, n_ext=0), "flash", "1K")
     (entry,) = gemini.read_ledger()
     assert entry["ok"] is False and "corrupt image" in entry["error"] and entry["cost_eur"] > 0
 
@@ -543,10 +513,12 @@ def test_judge_check_structure_uses_http_options_enforces_budget_and_scrubs_erro
     assert gemini.read_ledger()[-1]["ok"] is False and gemini.reserved_eur() == 0.0
 
 
-def test_run_job_precheck_includes_generation_estimate_and_check_existing_passes_budget(tmp_path, ledger, monkeypatch):
+def test_run_job_precheck_includes_generation_estimate_and_check_existing_passes_budget(
+    tmp_path, ledger, make_mood_job, monkeypatch
+):
     from tirol.style import judge
 
-    job = _job(tmp_path, n_ext=0)
+    job = make_mood_job(tmp_path, n_ext=0)
     # Budget has room for JUDGE_EST_EUR (0.01) alone, but NOT for generation (~0.09) + JUDGE_EST_EUR
     monkeypatch.setattr(gemini, "generate", lambda *a, **k: pytest.fail("must block before calling generate"))
     with pytest.raises(gemini.BudgetExceeded):
@@ -566,14 +538,14 @@ def test_run_job_precheck_includes_generation_estimate_and_check_existing_passes
     assert chk is not None and chk.passed and seen_budgets == [3.5]
 
 
-def test_cli_catches_api_error_and_continues_batch(tmp_path, ledger, monkeypatch, capsys):
+def test_cli_catches_api_error_and_continues_batch(tmp_path, ledger, make_mood_job, monkeypatch, capsys):
     from google.genai.errors import APIError
 
     (tmp_path / "a").mkdir()
     (tmp_path / "b").mkdir()
     jobs = {
-        "cam_a": _job(tmp_path / "a", n_ext=0),
-        "cam_b": _job(tmp_path / "b", n_ext=0),
+        "cam_a": make_mood_job(tmp_path / "a", n_ext=0),
+        "cam_b": make_mood_job(tmp_path / "b", n_ext=0),
     }
     for name, j in jobs.items():
         j.camera = name

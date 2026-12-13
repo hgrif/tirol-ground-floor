@@ -148,3 +148,62 @@ def test_opening_leaf_rejects_unknown():
         _v(openings_add=[{"id": "o", "wall": "W_front", "kind": "door", "x_range": [100, 900], "leaf": "folding"}])
     with pytest.raises(ValidationError):
         _v(openings_modify=[{"id": "O_living_hall", "leaf": "folding"}])
+
+
+def test_library_traits_and_duplicate_key_enforcement():
+    from tirol.design.library import LibraryItem, build_registry
+
+    dup = LibraryItem("dup_k", "Dup", "living", 500, 500, 500)
+    with pytest.raises(ValueError, match="duplicate library key"):
+        build_registry([dup, dup])
+    bad_cat = LibraryItem("bad_c", "Bad", "nonexistent", 500, 500, 500)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="unknown category"):
+        build_registry([bad_cat])
+
+    for k in ("dining_table_round", "dining_table_round_d140", "rug_round"):
+        assert get(k).shape == "circle"
+    assert get("dining_table_oval").shape == "oval"
+    for k in ("kitchen_island", "kitchen_peninsula", "kitchen_counter_through_wall"):
+        assert get(k).freestanding is True
+    for k in ("kitchen_run_tall", "fridge_tall", "fridge_american", "oven_column"):
+        assert get(k).tall_unit is True
+    assert get("toilet_wall_hung").sanitary_kind == "toilet"
+    assert get("shower").sanitary_kind == "bathing"
+    assert get("washbasin").sanitary_kind == "basin"
+
+
+def test_circular_oval_footprints_and_lu_edge_guards():
+    from shapely.geometry import Point
+
+    from tirol.design.apply import item_geometry
+    from tirol.design.library import LibraryItem
+    from tirol.design.model import ItemSpec
+
+    # Round D140 table -> circular polygon (area ~ pi * 700^2, corner of 1400x1400 bbox is outside)
+    _, _, _, round_fp, _ = item_geometry(
+        ItemSpec(id="T_r", type="dining_table_round_d140", x=2000, y=5000), get("dining_table_round_d140")
+    )
+    assert round_fp.area == pytest.approx(math.pi * 700**2, rel=0.01)
+    assert len(round_fp.exterior.coords) > 32
+    assert not round_fp.contains(Point(2000 + 680, 5000 + 680))
+
+    # Oval table -> elliptical polygon (area ~ pi * 1000 * 500)
+    _, _, _, oval_fp, _ = item_geometry(
+        ItemSpec(id="T_o", type="dining_table_oval", x=2000, y=5000), get("dining_table_oval")
+    )
+    assert oval_fp.area == pytest.approx(math.pi * 1000 * 500, rel=0.01)
+
+    # Non-square resized round rug -> scaled ellipse
+    _, _, _, rug_fp, _ = item_geometry(ItemSpec(id="R_1", type="rug_round", x=0, y=0, w=2400, d=1600), get("rug_round"))
+    assert rug_fp.area == pytest.approx(math.pi * 1200 * 800, rel=0.01)
+
+    # Degenerate U-shape (w <= 2*l_leg) and L-shape (w <= l_leg) fall back cleanly without invalid geometry
+    u_lib = LibraryItem("u_test", "U", "living", 1800, 1200, 700, clearance={"front": 400}, l_leg=1000, shape="u")
+    _, _, _, u_fp, u_clr = item_geometry(ItemSpec(id="U1", type="u_test", x=0, y=0), u_lib)
+    assert u_fp.is_valid and u_fp.area == pytest.approx(1800 * 1200)
+    assert u_clr["front"].is_valid and u_clr["front"].area == pytest.approx(1800 * 400)
+
+    l_lib = LibraryItem("l_test", "L", "living", 900, 1200, 700, clearance={"front": 400}, l_leg=1000, shape="l")
+    _, _, _, l_fp, l_clr = item_geometry(ItemSpec(id="L1", type="l_test", x=0, y=0), l_lib)
+    assert l_fp.is_valid and l_fp.area == pytest.approx(900 * 1200)
+    assert l_clr["front"].is_valid and l_clr["front"].area == pytest.approx(900 * 400)

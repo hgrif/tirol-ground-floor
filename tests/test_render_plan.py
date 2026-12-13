@@ -73,3 +73,46 @@ def test_render_without_items_or_changes(tmp_path):
     v = Variant.model_validate({"name": "empty", "title": "EXAMPLE empty", "status": "example"})
     out = render_variant_plan(apply_variant(v), Report(variant="empty"), out=tmp_path / "plan.png")
     assert out.stat().st_size > 10_000
+
+
+def test_wall_state_and_summary_banner_colour():
+    from tirol.design.render_plan import _banner_colour
+    from tirol.plan import Plan
+    from tirol.render_common import wall_state
+
+    plan = Plan.load()
+    # W_front and W_rear_orig carry descriptive load_bearing strings -> load_bearing, matching checks & DXF
+    assert wall_state(plan.wall("W_front")) == "load_bearing"
+    assert wall_state(plan.wall("W_rear_orig")) == "load_bearing"
+    assert wall_state({"id": "W_u", "load_bearing": "unknown"}) == "uncertain"
+    assert wall_state({"id": "W_p", "load_bearing": False}) == "partition"
+    assert wall_state({"id": "W_n", "load_bearing": False}, {"W_n"}) == "added"
+
+    # Info-only report turns green (#dcfce7), warning turns yellow, error turns red
+    info_only = Report(variant="v", findings=[Finding("floor", "info", "all good")])
+    warn_rep = Report(variant="v", findings=[Finding("kitchen", "warning", "tight"), Finding("floor", "info", "ok")])
+    err_rep = Report(variant="v", findings=[Finding("items", "error", "clash")])
+    assert _banner_colour(info_only) == "#dcfce7"
+    assert _banner_colour(warn_rep) == "#fef3c7"
+    assert _banner_colour(err_rep) == "#fee2e2"
+
+
+def test_no_private_cross_package_imports_in_render_and_lighting():
+    import ast
+
+    from tirol.plan import ROOT
+
+    targets = [
+        ROOT / "src/tirol/render.py",
+        ROOT / "src/tirol/design/render_plan.py",
+        ROOT / "src/tirol/lighting/render.py",
+        ROOT / "src/tirol/lighting/dxf.py",
+    ]
+    for path in targets:
+        tree = ast.parse(path.read_text())
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("tirol."):
+                priv = [a.name for a in node.names if a.name.startswith("_")]
+                assert not priv, f"{path.name} has private cross-imports from {node.module}: {priv}"
+            if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id == "cad":
+                assert not node.attr.startswith("_"), f"{path.name} calls private cad.{node.attr}"

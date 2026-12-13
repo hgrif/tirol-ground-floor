@@ -23,7 +23,10 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
+from tirol.paths import ROOT, outputs
 from tirol.style import gemini
+from tirol.style import ledger as _ledger
+from tirol.style.imaging import aspect_ratio, attempt_path, check_path, image_bytes, rel_path
 
 Box = tuple[float, float, float, float]  # x0, y0, x1, y1 as fractions of the image, origin top left
 
@@ -193,7 +196,7 @@ def generate_edit(job: EditJob, dest: Path, *, budget: float | None = None) -> d
         parts = [_item(_png(sent), "image/png", "base_image")]
         parts.append(_item(_png(box_mask(size, job.boxes)), "image/png", "mask"))
         for title, path in refs:
-            parts += [{"type": "text", "text": title}, _item(gemini._image_bytes(path), "image/jpeg")]
+            parts += [{"type": "text", "text": title}, _item(image_bytes(path), "image/jpeg")]
         parts.append({"type": "text", "text": instruction(job)})
         config = {
             "response_modalities": ["text", "image"],
@@ -204,13 +207,13 @@ def generate_edit(job: EditJob, dest: Path, *, budget: float | None = None) -> d
     else:
         parts = [types.Part.from_bytes(data=_png(sent), mime_type="image/png")]
         for title, path in refs:
-            photo = types.Part.from_bytes(data=gemini._image_bytes(path), mime_type="image/jpeg")
+            photo = types.Part.from_bytes(data=image_bytes(path), mime_type="image/jpeg")
             parts += [types.Part(text=title), photo]
         parts.append(types.Part(text=instruction(job)))
         config = types.GenerateContentConfig(
             response_modalities=["IMAGE"],
             thinking_config=types.ThinkingConfig(thinking_level=job.thinking),
-            image_config=types.ImageConfig(image_size=tier, aspect_ratio=gemini._aspect_ratio(job.source)),
+            image_config=types.ImageConfig(image_size=tier, aspect_ratio=aspect_ratio(job.source)),
         )
         send = gemini.send_content
     image, entry = gemini.paid_image_call(
@@ -252,14 +255,14 @@ def run_edit(
     """Edit -> judge -> publish. Every attempt starts from the same source picture."""
     from tirol.style.judge import JUDGE_EST_EUR, check_structure
 
-    cap = gemini.budget_eur() if budget is None else budget
-    m, rel = job.mood, gemini._rel
+    cap = _ledger.budget_eur() if budget is None else budget
+    m, rel = job.mood, rel_path
     attempts: list[tuple[Path, object]] = []
     cost = 0.0
     for _ in range(1 + (retries if check else 0)):
-        if check and gemini.spent_eur() + gemini.reserved_eur() + estimate(job) + JUDGE_EST_EUR > cap:
-            raise gemini.BudgetExceeded("budget: no room left for the edit and its check")
-        dest = gemini._attempt_path(m, attempts_dir)
+        if check and _ledger.spent_eur() + _ledger.reserved_eur() + estimate(job) + JUDGE_EST_EUR > cap:
+            raise _ledger.BudgetExceeded("budget: no room left for the edit and its check")
+        dest = attempt_path(m, attempts_dir)
         entry = generate_edit(job, dest, budget=cap)
         cost += entry["cost_eur"]
         note = f"  attempt {rel(dest)}  (€{entry['cost_eur']:.3f}, {entry['changed']:.1%} of the picture changed)"
@@ -279,7 +282,7 @@ def run_edit(
             budget=cap,
         )
         cost += chk.cost_eur
-        chk.save(gemini.check_path(dest))
+        chk.save(check_path(dest))
         attempts.append((dest, chk))
         log(f"{note} -> {chk.summary()}")
         if chk.passed:
@@ -296,9 +299,9 @@ def run_edit(
     job.dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(best, job.dest)
     if chk is None:
-        gemini.check_path(job.dest).unlink(missing_ok=True)  # the old verdict is not about this picture
+        check_path(job.dest).unlink(missing_ok=True)  # the old verdict is not about this picture
     else:
-        chk.save(gemini.check_path(job.dest))
+        chk.save(check_path(job.dest))
     log(f"  published {rel(job.dest)}" + (" (FAILED check, kept)" if passed is False else ""))
     return {"published": job.dest, "passed": passed, "cost": cost, "best": best}
 
@@ -319,7 +322,7 @@ def plan_edit(
         raise ValueError(f"--tag {tag}: use letters, digits, - or _ (and not 'mood', the plan-true picture)")
     source = mood.out_mood.with_name(f"{mood.camera}_{source_tag}.png")
     if not source.is_file():
-        raise FileNotFoundError(f"no picture to edit: {gemini._rel(source)}")
+        raise FileNotFoundError(f"no picture to edit: {rel_path(source)}")
     for r in refs or []:
         if not r.is_file():
             raise FileNotFoundError(f"no reference photo {r}")
@@ -344,8 +347,6 @@ def cli(a, mood: gemini.MoodJob) -> int:
     """`tirol mood <variant> --cam <cam> --fix/--add …` (arguments parsed by `gemini.main`)."""
     from google.genai.errors import APIError
 
-    from tirol.paths import outputs
-    from tirol.plan import ROOT
     from tirol.style.judge import JUDGE_EST_EUR
 
     try:
@@ -365,17 +366,17 @@ def cli(a, mood: gemini.MoodJob) -> int:
     check, retries = not a.no_check, a.retries or 0
     tries = 1 + (max(0, retries) if check else 0)
     total = tries * (est + (JUDGE_EST_EUR if check else 0.0))
-    cap, spent = gemini.budget_eur(), gemini.spent_eur()
-    print(f"{'add to' if job.add else 'fix'} {gemini._rel(job.source)} -> {gemini._rel(job.dest)}")
+    cap, spent = _ledger.budget_eur(), _ledger.spent_eur()
+    print(f"{'add to' if job.add else 'fix'} {rel_path(job.source)} -> {rel_path(job.dest)}")
     print(f"  request: {job.request}")
     if job.boxes:
         out = outputs(mood.variant, derived=ROOT / "derived").work_dir / "mood_edit" / mood.style / f"{mood.camera}.jpg"
         preview(job, out)
-        print(f"  area: {len(job.boxes)} box(es), preview {gemini._rel(out)}; pixels outside it stay as they are")
+        print(f"  area: {len(job.boxes)} box(es), preview {rel_path(out)}; pixels outside it stay as they are")
     else:
         print("  area: whole picture (text edit; --box x0,y0,x1,y1 or --box diff:N limits it)")
     if job.use_base:
-        print(f"  reference: 3D render {gemini._rel(mood.base_render)}")
+        print(f"  reference: 3D render {rel_path(mood.base_render)}")
     for r in job.refs:
         print(f"  reference: {r}")
     print(
@@ -389,11 +390,11 @@ def cli(a, mood: gemini.MoodJob) -> int:
         return 0
     try:
         r = run_edit(job, budget=cap, check=check, retries=max(0, retries), keep_failed=a.keep_failed)
-    except gemini.BudgetExceeded as exc:
+    except _ledger.BudgetExceeded as exc:
         print(f"  STOP: {exc}")
         return 2
     except (RuntimeError, OSError, ValueError, APIError) as exc:  # a made call is already in the ledger
         print(f"  FAILED: {exc}")
         return 1
-    print(f"spent €{gemini.spent_eur():.2f} of €{cap:.2f}")
+    print(f"spent €{_ledger.spent_eur():.2f} of €{cap:.2f}")
     return 3 if r["passed"] is False else 0

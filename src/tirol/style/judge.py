@@ -26,6 +26,8 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+from tirol.style import ledger as _ledger
+
 JUDGE_MODEL = "gemini-3.8-flash"
 # EUR = USD, the rates from 2027-01-01 (half of this until then, so checks are over-counted by < €0.005 in 2026;
 # https://aistudio.google.com/docs/pricing, read 2026-12-12); ~2.5-2.9k input + ~0.5k output tokens per check
@@ -170,9 +172,7 @@ def check_structure(
     from google import genai
     from google.genai import types
 
-    from tirol.style import gemini
-
-    gemini.load_dotenv()
+    _ledger.load_dotenv()
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise SystemExit("GEMINI_API_KEY not set (add it to .env in the main checkout)")
@@ -191,8 +191,8 @@ def check_structure(
         "camera": f"{camera} [check]",
         "estimate_eur": JUDGE_EST_EUR,
     }
-    with gemini.reserve_budget(JUDGE_EST_EUR, budget=budget) as reservation:
-        client = genai.Client(api_key=key, http_options=gemini.HTTP_OPTIONS)
+    with _ledger.reserve_budget(JUDGE_EST_EUR, budget=budget) as reservation:
+        client = genai.Client(api_key=key, http_options=_ledger.HTTP_OPTIONS)
         try:
             resp = client.models.generate_content(
                 model=JUDGE_MODEL,
@@ -200,7 +200,7 @@ def check_structure(
                 config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0),
             )
         except Exception as exc:
-            entry.update(ok=False, error=gemini.scrub_secret(str(exc), key)[:300], cost_eur=JUDGE_EST_EUR)
+            entry.update(ok=False, error=_ledger.scrub_secret(str(exc), key)[:300], cost_eur=JUDGE_EST_EUR)
             reservation.commit(entry)
             raise
         um = resp.usage_metadata
@@ -212,7 +212,7 @@ def check_structure(
         except (ValueError, TypeError) as exc:
             entry.update(
                 ok=False,
-                error=gemini.scrub_secret(f"unparseable judge answer: {exc}", key)[:300],
+                error=_ledger.scrub_secret(f"unparseable judge answer: {exc}", key)[:300],
                 cost_eur=cost,
             )
             reservation.commit(entry)

@@ -45,23 +45,31 @@ CI:            check-derived                 verify derived/ geometry, reports, 
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
+from collections.abc import Callable
+from pathlib import Path
 
-from tirol.export import export_dxf, export_geometry
-from tirol.paths import outputs
-from tirol.plan import ROOT, Plan, footprint, room_table
-from tirol.render import render
-from tirol.validate import validate
+from tirol.paths import ROOT, outputs
 
 
-def _base(cmd: str) -> None:
+def _parse_no_args(cmd: str, desc: str, argv: list[str]) -> None:
+    argparse.ArgumentParser(prog=f"tirol {cmd}", description=desc).parse_args(argv)
+
+
+def _base(cmd: str, argv: list[str] | None = None) -> int:
+    _parse_no_args(cmd, f"Run base-plan action '{cmd}'.", argv or [])
+    from tirol.plan import Plan, footprint, room_table
+
     plan = Plan.load()
     if cmd in ("validate", "all"):
+        from tirol.validate import validate
+
         issues = validate(plan)
         print("validate:", "OK" if not issues else "\n  " + "\n  ".join(issues))
         if issues:
-            raise SystemExit(1)
+            return 1
     if cmd in ("rooms", "all"):
         rows = room_table(plan)
         print(f"{'room':<30}{'m²':>7}{'w':>7}{'d':>7}{'h':>6}  confidence")
@@ -72,12 +80,17 @@ def _base(cmd: str) -> None:
         print(f"{'TOTAL net room area':<30}{sum(r['area_m2'] for r in rows):>7.1f}")
         print(f"{'Gross footprint (incl. walls)':<30}{footprint(plan).area / 1e6:>7.1f}")
     if cmd in ("export", "all"):
+        from tirol.export import export_dxf, export_geometry
+
         export_geometry(plan)
         export_dxf(plan)
         print("export: derived/current/geometry.json, derived/current/plan/plan.dxf")
     if cmd in ("render", "all"):
+        from tirol.render import render
+
         render(plan)
         print("render: derived/current/plan/plan.png")
+    return 0
 
 
 def run_variant(name: str, render_outputs: bool) -> bool:
@@ -117,207 +130,336 @@ def _run_variant_captured(name: str) -> tuple[str, bool, str]:
     return name, ok, buf.getvalue()
 
 
-def main() -> None:
-    args = sys.argv[1:]
-    cmd = args[0] if args else "all"
-    if cmd in ("validate", "export", "render", "rooms", "all"):
-        _base(cmd)
-        return
-    if cmd == "apply-measurements":
-        from tirol.apply_measurements import main as apply_main
+# --------------------------------------------------------------------------- command handlers (lazy imports)
+def _cmd_apply_measurements(argv: list[str]) -> int:
+    from tirol.apply_measurements import main as apply_main
 
-        apply_main(args[1:])
-        return
-    if cmd == "measurement-template":
-        from tirol.apply_measurements import CSV_PATH, write_template
+    apply_main(argv)
+    return 0
 
-        ok = write_template(force="--force" in args)
-        print(f"{CSV_PATH} {'written' if ok else 'exists (use --force to overwrite — this wipes entered values!)'}")
-        return
-    if cmd == "measure-docs":
-        from tirol.measure_doc import build_all
 
-        build_all()
-        return
-    if cmd == "measure-app":
-        from tirol.measure_app.serve import main as measure_app
+def _cmd_measurement_template(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(
+        prog="tirol measurement-template",
+        description="Write a blank model/measurements.csv template.",
+    )
+    ap.add_argument("--force", action="store_true", help="overwrite an existing CSV (wipes entered values)")
+    ns = ap.parse_args(argv)
+    from tirol.apply_measurements import CSV_PATH, write_template
 
-        sys.exit(measure_app(args[1:]))
-    if cmd in ("cad", "render-all"):
-        from tirol.cad.parallel import ALL_BACKENDS, CAD_BACKENDS
-        from tirol.cad.parallel import main as parallel_main
+    ok = write_template(force=ns.force)
+    print(f"{CSV_PATH} {'written' if ok else 'exists (use --force to overwrite — this wipes entered values!)'}")
+    return 0
 
-        rc = parallel_main(args[1:], default_backends=CAD_BACKENDS if cmd == "cad" else ALL_BACKENDS)
-        raise SystemExit(rc)
-    if cmd == "pascal":
-        from tirol.pascal import main as pascal_main
 
-        rest = args[1:]
-        if "--only" in rest and rest.index("--only") + 1 < len(rest):  # `--only a,b` -> `--only=a,b` (one token)
-            i = rest.index("--only")
-            rest = [*rest[:i], f"--only={rest[i + 1]}", *rest[i + 2 :]]
-        if "--mix" in rest:
-            from tirol.mix import pascal_mix_args
+def _cmd_measure_docs(argv: list[str]) -> int:
+    _parse_no_args("measure-docs", "Regenerate measurement plan tables, mapping, and A4 sheets.", argv)
+    from tirol.measure_doc import build_all
 
-            rest = pascal_mix_args(rest)
-        pascal_main(rest)
-        return
-    if cmd in ("parts", "mix", "compare-slot"):
+    build_all()
+    return 0
+
+
+def _cmd_measure_app(argv: list[str]) -> int:
+    from tirol.measure_app.serve import main as measure_app
+
+    return int(measure_app(argv) or 0)
+
+
+def _cmd_cad(argv: list[str]) -> int:
+    from tirol.cad.parallel import CAD_BACKENDS
+    from tirol.cad.parallel import main as parallel_main
+
+    return int(parallel_main(argv, default_backends=CAD_BACKENDS) or 0)
+
+
+def _cmd_render_all(argv: list[str]) -> int:
+    from tirol.cad.parallel import ALL_BACKENDS
+    from tirol.cad.parallel import main as parallel_main
+
+    return int(parallel_main(argv, default_backends=ALL_BACKENDS) or 0)
+
+
+def _cmd_pascal(argv: list[str]) -> int:
+    from tirol.pascal import main as pascal_main
+
+    rest = list(argv)
+    if "--only" in rest and rest.index("--only") + 1 < len(rest):  # `--only a,b` -> `--only=a,b` (one token)
+        i = rest.index("--only")
+        rest = [*rest[:i], f"--only={rest[i + 1]}", *rest[i + 2 :]]
+    if "--mix" in rest:
+        from tirol.mix import pascal_mix_args
+
+        rest = pascal_mix_args(rest)
+    pascal_main(rest)
+    return 0
+
+
+def _cmd_mix_family(cmd: str) -> Callable[[list[str]], int]:
+    def _run(argv: list[str]) -> int:
         from tirol.mix import main as mix_main
 
-        mix_main(cmd, args[1:])
-        return
-    if cmd == "lighting":
-        from tirol.lighting import main as lighting_main
+        mix_main(cmd, argv)
+        return 0
 
-        raise SystemExit(lighting_main(args[1:]))
-    if cmd in ("op", "fit"):
+    return _run
+
+
+def _cmd_lighting(argv: list[str]) -> int:
+    from tirol.lighting import main as lighting_main
+
+    return int(lighting_main(argv) or 0)
+
+
+def _cmd_ops_family(cmd: str) -> Callable[[list[str]], int]:
+    def _run(argv: list[str]) -> int:
         from tirol.design.ops import main as ops_main
 
-        raise SystemExit(ops_main(cmd, args[1:]))
-    if cmd == "products":
-        from tirol.products import main as products_main
+        return int(ops_main(cmd, argv) or 0)
 
-        raise SystemExit(products_main(args[1:]))
-    if cmd == "mood":
-        from tirol.style.gemini import main as mood_main
+    return _run
 
-        raise SystemExit(mood_main(args[1:]))
-    if cmd == "check-derived":
-        from tirol.ci import main as ci_main
 
-        raise SystemExit(ci_main(["--derived"]))
-    if cmd == "ci":
-        from tirol.ci import main as ci_main
+def _cmd_products(argv: list[str]) -> int:
+    from tirol.products import main as products_main
 
-        raise SystemExit(ci_main(args[1:]))
-    from tirol.design.apply import VARIANTS_DIR, list_variants
+    return int(products_main(argv) or 0)
 
-    if cmd == "variants":
-        print("\n".join(list_variants()) or "(no variants in model/variants/)")
-    elif cmd in ("check-variant", "render-variant"):
-        if len(args) < 2:
-            raise SystemExit(f"usage: tirol {cmd} <name>   (available: {', '.join(list_variants())})")
-        ok = run_variant(args[1], render_outputs=cmd == "render-variant")
-        raise SystemExit(0 if ok else 1)
-    elif cmd == "variant-all":
-        import concurrent.futures
-        import os
 
-        vnames = list_variants()
-        if len(vnames) > 1:
-            workers = min(4, os.cpu_count() or 4, len(vnames))
-            with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as pool:
-                rows = list(pool.map(_run_variant_captured, vnames))
-            results: dict[str, bool] = {}
-            for n, ok, out_text in rows:
-                if out_text:
-                    print(out_text, end="")
-                results[n] = ok
-        else:
-            results = {n: run_variant(n, render_outputs=True) for n in vnames}
-        print("\n".join(f"{n}: {'OK' if ok else 'ERRORS'}" for n, ok in results.items()))
-        raise SystemExit(0 if all(results.values()) else 1)
-    elif cmd == "variant-schema":
-        from tirol.design.model import json_schema, part_json_schema
-        from tirol.design.parts import PARTS_DIR
+def _cmd_mood(argv: list[str]) -> int:
+    from tirol.style.gemini import main as mood_main
 
-        p = VARIANTS_DIR / "variant.schema.json"
-        p.write_text(json.dumps(json_schema(), indent=1) + "\n")
-        pp = PARTS_DIR / "part.schema.json"
-        pp.write_text(json.dumps(part_json_schema(), indent=1) + "\n")
-        print(f"wrote {p.relative_to(ROOT)}, {pp.relative_to(ROOT)}")
-    elif cmd == "styles":
-        from tirol.style import list_styles
+    return int(mood_main(argv) or 0)
 
-        print("\n".join(list_styles()) or "(no style profiles in model/styles/)")
-    elif cmd == "style-schema":
-        from tirol.style import STYLES_DIR, style_json_schema
 
-        STYLES_DIR.mkdir(parents=True, exist_ok=True)
-        p = STYLES_DIR / "style.schema.json"
-        p.write_text(json.dumps(style_json_schema(), indent=1) + "\n")
-        print(f"wrote {p.relative_to(ROOT)}")
-    elif cmd == "style-validate":
-        from tirol.style import list_styles, load_style
+def _cmd_check_derived(argv: list[str]) -> int:
+    _parse_no_args("check-derived", "Verify derived/ geometry, reports, and schemas are in sync.", argv)
+    from tirol.ci import main as ci_main
 
-        if len(args) < 2:
-            raise SystemExit(f"usage: tirol style-validate <name>   (available: {', '.join(list_styles())})")
-        s = load_style(args[1])
-        missing_assets = [f"{k} -> {a.glb}" for k, a in s.furniture_assets.items() if not (ROOT / a.glb).exists()]
-        print(
-            f"style {s.name}: OK ({len(s.palette)} swatches, {len(s.materials)} materials, {len(s.furniture_assets)} GLB bindings)"
+    return int(ci_main(["--derived"]) or 0)
+
+
+def _cmd_ci(argv: list[str]) -> int:
+    from tirol.ci import main as ci_main
+
+    return int(ci_main(argv) or 0)
+
+
+def _cmd_variants(argv: list[str]) -> int:
+    _parse_no_args("variants", "List design variants in model/variants/.", argv)
+    from tirol.design.apply import list_variants
+
+    print("\n".join(list_variants()) or "(no variants in model/variants/)")
+    return 0
+
+
+def _cmd_variant_one(render_outputs: bool) -> Callable[[list[str]], int]:
+    cmd = "render-variant" if render_outputs else "check-variant"
+
+    def _run(argv: list[str]) -> int:
+        ap = argparse.ArgumentParser(
+            prog=f"tirol {cmd}",
+            description="Apply, validate, check, and optionally render a design variant.",
         )
-        if missing_assets:
-            print("WARNING missing GLB assets (will fall back to procedural meshes):")
-            for m in missing_assets:
-                print(f"  - {m}")
-    elif cmd == "dashboard":
-        from tirol.dashboard.serve import main as dashboard
+        ap.add_argument("name", help="variant name (see `tirol variants`)")
+        ns = ap.parse_args(argv)
+        return 0 if run_variant(ns.name, render_outputs=render_outputs) else 1
 
-        sys.exit(dashboard(args[1:]))
-    elif cmd == "share-view-status":
-        from tirol.share_view.status import main as share_view_status
+    return _run
 
-        sys.exit(share_view_status(args[1:]))
-    elif cmd == "style-status":
-        from tirol.style.mood import styled_render_status
 
-        style_name = "tirol_main"
-        max_age_h = 24.0
-        targets: list[str] = []
-        i = 1
-        while i < len(args):
-            if args[i] == "--style" and i + 1 < len(args):
-                style_name = args[i + 1]
-                i += 2
-            elif args[i].startswith("--style="):
-                style_name = args[i].split("=", 1)[1]
-                i += 1
-            elif args[i] == "--max-age-hours" and i + 1 < len(args):
-                max_age_h = float(args[i + 1])
-                i += 2
-            elif args[i].startswith("--max-age-hours="):
-                max_age_h = float(args[i].split("=", 1)[1])
-                i += 1
-            else:
-                targets.append(args[i])
-                i += 1
-        if not targets:
-            targets = list_variants()
-        for v in targets:
-            st = styled_render_status(v, style=style_name, max_age_hours=max_age_h)
-            l1 = f"{st['layer1_count']} imgs (oldest {st['layer1_oldest_age_h']}h)" if st["layer1_count"] else "none"
-            mood = f"{st['mood_count']} imgs (oldest {st['mood_oldest_age_h']}h)" if st["mood_count"] else "none"
-            print(f"{v:<12} {style_name:<12} {st['status']:<8} layer1={l1}; mood={mood} -> {st['action']}")
-    elif cmd == "style-palette":
-        from pathlib import Path
+def _cmd_variant_all(argv: list[str]) -> int:
+    _parse_no_args("variant-all", "Run render-variant for every variant in model/variants/.", argv)
+    import concurrent.futures
+    import os
 
-        from tirol.style.extract import extract_palette
+    from tirol.design.apply import list_variants
 
-        if len(args) < 2:
-            raise SystemExit("usage: tirol style-palette <image_dir> [--name <profile_name>] [--k 10]")
-        img_dir = Path(args[1])
-        name = img_dir.name
-        k_global = 10
-        i = 2
-        while i < len(args):
-            if args[i] == "--name" and i + 1 < len(args):
-                name = args[i + 1]
-                i += 2
-            elif args[i] == "--k" and i + 1 < len(args):
-                k_global = int(args[i + 1])
-                i += 2
-            else:
-                i += 1
-        summary = extract_palette(img_dir, name=name, k_global=k_global)
-        print(f"extracted palette from {summary['image_count']} images -> {summary['figure']}")
-        for sw in summary["global_palette"]:
-            print(
-                f"  {sw['hex']}  {sw['pixel_share'] * 100:5.1f}%  ({sw['image_count']}/{summary['image_count']} imgs)  {sw['role']:<8} {sw['name']}"
-            )
+    vnames = list_variants()
+    if len(vnames) > 1:
+        workers = min(4, os.cpu_count() or 4, len(vnames))
+        with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as pool:
+            rows = list(pool.map(_run_variant_captured, vnames))
+        results: dict[str, bool] = {}
+        for n, ok, out_text in rows:
+            if out_text:
+                print(out_text, end="")
+            results[n] = ok
     else:
-        raise SystemExit(__doc__)
+        results = {n: run_variant(n, render_outputs=True) for n in vnames}
+    print("\n".join(f"{n}: {'OK' if ok else 'ERRORS'}" for n, ok in results.items()))
+    return 0 if all(results.values()) else 1
+
+
+def _cmd_variant_schema(argv: list[str]) -> int:
+    _parse_no_args("variant-schema", "Write variant.schema.json and part.schema.json.", argv)
+    from tirol.design.apply import VARIANTS_DIR
+    from tirol.design.model import json_schema, part_json_schema
+    from tirol.design.parts import PARTS_DIR
+
+    p = VARIANTS_DIR / "variant.schema.json"
+    p.write_text(json.dumps(json_schema(), indent=1) + "\n")
+    pp = PARTS_DIR / "part.schema.json"
+    pp.write_text(json.dumps(part_json_schema(), indent=1) + "\n")
+    print(f"wrote {p.relative_to(ROOT)}, {pp.relative_to(ROOT)}")
+    return 0
+
+
+def _cmd_styles(argv: list[str]) -> int:
+    _parse_no_args("styles", "List style profiles in model/styles/.", argv)
+    from tirol.style import list_styles
+
+    print("\n".join(list_styles()) or "(no style profiles in model/styles/)")
+    return 0
+
+
+def _cmd_style_schema(argv: list[str]) -> int:
+    _parse_no_args("style-schema", "Write model/styles/style.schema.json.", argv)
+    from tirol.style import STYLES_DIR, style_json_schema
+
+    STYLES_DIR.mkdir(parents=True, exist_ok=True)
+    p = STYLES_DIR / "style.schema.json"
+    p.write_text(json.dumps(style_json_schema(), indent=1) + "\n")
+    print(f"wrote {p.relative_to(ROOT)}")
+    return 0
+
+
+def _cmd_style_validate(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(
+        prog="tirol style-validate",
+        description="Validate a style profile and check any referenced GLB assets.",
+    )
+    ap.add_argument("name", help="style profile name (see `tirol styles`)")
+    ns = ap.parse_args(argv)
+    from tirol.style import load_style
+
+    s = load_style(ns.name)
+    missing_assets = [f"{k} -> {a.glb}" for k, a in s.furniture_assets.items() if not (ROOT / a.glb).exists()]
+    print(
+        f"style {s.name}: OK ({len(s.palette)} swatches, {len(s.materials)} materials, "
+        f"{len(s.furniture_assets)} GLB bindings)"
+    )
+    if missing_assets:
+        print("WARNING missing GLB assets (will fall back to procedural meshes):")
+        for m in missing_assets:
+            print(f"  - {m}")
+    return 0
+
+
+def _cmd_style_status(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(
+        prog="tirol style-status",
+        description="Check age/staleness of styled Layer-1 and AI mood renders.",
+    )
+    ap.add_argument("variants", nargs="*", help="variant names (default: all variants)")
+    ap.add_argument("--style", default="tirol_main", help="style profile name (default: tirol_main)")
+    ap.add_argument(
+        "--max-age-hours",
+        type=float,
+        default=24.0,
+        help="staleness threshold in hours (default: 24.0)",
+    )
+    ns = ap.parse_args(argv)
+    from tirol.style.mood import styled_render_status
+
+    targets = ns.variants
+    if not targets:
+        from tirol.design.apply import list_variants
+
+        targets = list_variants()
+    for v in targets:
+        st = styled_render_status(v, style=ns.style, max_age_hours=ns.max_age_hours)
+        l1 = f"{st['layer1_count']} imgs (oldest {st['layer1_oldest_age_h']}h)" if st["layer1_count"] else "none"
+        mood = f"{st['mood_count']} imgs (oldest {st['mood_oldest_age_h']}h)" if st["mood_count"] else "none"
+        print(f"{v:<12} {ns.style:<12} {st['status']:<8} layer1={l1}; mood={mood} -> {st['action']}")
+    return 0
+
+
+def _cmd_style_palette(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(
+        prog="tirol style-palette",
+        description="Extract CIE Lab pixel palette and moodboard PNG from inspiration images.",
+    )
+    ap.add_argument("image_dir", type=Path, help="directory containing inspiration images")
+    ap.add_argument("--name", default=None, help="profile name (default: directory name)")
+    ap.add_argument("--k", type=int, default=10, help="number of global swatches (default: 10)")
+    ns = ap.parse_args(argv)
+    from tirol.style.extract import extract_palette
+
+    name = ns.name if ns.name is not None else ns.image_dir.name
+    summary = extract_palette(ns.image_dir, name=name, k_global=ns.k)
+    print(f"extracted palette from {summary['image_count']} images -> {summary['figure']}")
+    for sw in summary["global_palette"]:
+        print(
+            f"  {sw['hex']}  {sw['pixel_share'] * 100:5.1f}%  ({sw['image_count']}/{summary['image_count']} imgs)  "
+            f"{sw['role']:<8} {sw['name']}"
+        )
+    return 0
+
+
+def _cmd_dashboard(argv: list[str]) -> int:
+    from tirol.dashboard.serve import main as dashboard
+
+    return int(dashboard(argv) or 0)
+
+
+def _cmd_share_view_status(argv: list[str]) -> int:
+    from tirol.share_view.status import main as share_view_status
+
+    return int(share_view_status(argv) or 0)
+
+
+COMMANDS: dict[str, Callable[[list[str]], int]] = {
+    "validate": lambda argv: _base("validate", argv),
+    "export": lambda argv: _base("export", argv),
+    "render": lambda argv: _base("render", argv),
+    "rooms": lambda argv: _base("rooms", argv),
+    "all": lambda argv: _base("all", argv),
+    "apply-measurements": _cmd_apply_measurements,
+    "measurement-template": _cmd_measurement_template,
+    "measure-docs": _cmd_measure_docs,
+    "measure-app": _cmd_measure_app,
+    "cad": _cmd_cad,
+    "render-all": _cmd_render_all,
+    "pascal": _cmd_pascal,
+    "parts": _cmd_mix_family("parts"),
+    "mix": _cmd_mix_family("mix"),
+    "compare-slot": _cmd_mix_family("compare-slot"),
+    "lighting": _cmd_lighting,
+    "op": _cmd_ops_family("op"),
+    "fit": _cmd_ops_family("fit"),
+    "products": _cmd_products,
+    "mood": _cmd_mood,
+    "check-derived": _cmd_check_derived,
+    "ci": _cmd_ci,
+    "variants": _cmd_variants,
+    "check-variant": _cmd_variant_one(render_outputs=False),
+    "render-variant": _cmd_variant_one(render_outputs=True),
+    "variant-all": _cmd_variant_all,
+    "variant-schema": _cmd_variant_schema,
+    "styles": _cmd_styles,
+    "style-schema": _cmd_style_schema,
+    "style-validate": _cmd_style_validate,
+    "style-status": _cmd_style_status,
+    "style-palette": _cmd_style_palette,
+    "dashboard": _cmd_dashboard,
+    "share-view-status": _cmd_share_view_status,
+}
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = sys.argv[1:] if argv is None else list(argv)
+    if args and args[0] in ("-h", "--help", "help"):
+        print(__doc__)
+        raise SystemExit(0)
+    cmd = args[0] if args else "all"
+    handler = COMMANDS.get(cmd)
+    if handler is None:
+        print(f"tirol: unknown command {cmd!r} (run `tirol --help` for usage)", file=sys.stderr)
+        raise SystemExit(2)
+    rc = handler(args[1:])
+    if rc:
+        raise SystemExit(rc)
 
 
 if __name__ == "__main__":

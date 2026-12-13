@@ -59,3 +59,19 @@ def test_every_kitchen_item_expands_and_tiles():
 
 def test_rules_have_sources():
     assert all(r.source and r.unit for r in RULES.values())
+
+
+def test_kitchen_constants_derived_from_library_traits():
+    from tirol.design.kitchen import FREESTANDING_RUNS, RUN_TIERS, SINGLE_UNITS
+    from tirol.design.library import LIBRARY
+
+    assert RUN_TIERS == {
+        k: it.kitchen_tier for k, it in LIBRARY.items() if it.kitchen_tier is not None and it.role is None
+    }
+    assert SINGLE_UNITS == {
+        k: (it.kitchen_tier, it.role)
+        for k, it in LIBRARY.items()
+        if it.kitchen_tier is not None and it.role is not None
+    }
+    assert FREESTANDING_RUNS == {k for k, it in LIBRARY.items() if it.freestanding}
+    assert "fridge_american" not in SINGLE_UNITS and LIBRARY["fridge_american"].tall_unit is True

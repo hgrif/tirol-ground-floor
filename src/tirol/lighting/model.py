@@ -21,11 +21,16 @@ import json
 import math
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+from shapely.geometry import Point, Polygon, box
 
 from tirol.paths import ROOT
+
+if TYPE_CHECKING:
+    from tirol.design.apply import AppliedVariant
+    from tirol.plan import Plan
 
 LIGHTING_DIR = ROOT / "model/lighting"
 
@@ -184,6 +189,60 @@ def load_lighting(variant_or_path: str | Path) -> LightingPlan:
 
 def json_schema() -> dict:
     return LightingPlan.model_json_schema()
+
+
+# ------------------------------------------------------------------------------------------- ceiling zones
+HOUSE_SLAB = box(0, 0, 5200, 8400)  # fallback 1985 house inner 5200 x 8400 (1985 drawing p.16): concrete 1st-floor slab
+
+
+def house_slab(plan: Plan) -> Polygon:
+    """Derive the 1985 concrete 1st-floor slab polygon dynamically from plan walls (falling back to HOUSE_SLAB)."""
+    walls = {w["id"]: w for w in plan.walls}
+    if {"W_left", "W_party", "W_front", "W_rear_orig"} <= walls.keys():
+        x0 = float(walls["W_left"]["path"][0][0])
+        x1 = float(walls["W_party"]["path"][0][0])
+        y0 = float(walls["W_front"]["path"][0][1])
+        y1 = float(walls["W_rear_orig"]["path"][0][1])
+        if x1 > x0 and y1 > y0:
+            return box(x0, y0, x1, y1)
+    return HOUSE_SLAB
+
+
+@dataclass(frozen=True)
+class CeilingZones:
+    """Ceiling construction zones of an applied variant (mm polygons)."""
+
+    concrete: Polygon  # 1985 concrete 1st-floor slab
+    rooflights: tuple[Polygon, ...]  # lichtstraat / rooflight strips (no ceiling)
+    unknown: Polygon | None  # old shed (R_kast) whose ceiling construction is unverified
+
+    def zone_at(self, p: tuple[float, float]) -> Literal["rooflight", "concrete", "unknown", "timber"]:
+        pt = Point(p)
+        if any(rl.buffer(1).contains(pt) for rl in self.rooflights):
+            return "rooflight"
+        if self.concrete.buffer(1).contains(pt):
+            return "concrete"
+        if self.unknown is not None and self.unknown.buffer(1).contains(pt):
+            return "unknown"
+        return "timber"
+
+    def overlays(self) -> list[tuple[Literal["concrete", "rooflight", "unknown"], Polygon]]:
+        """Ordered (kind, polygon) pairs for 2D / DXF rendering."""
+        out: list[tuple[Literal["concrete", "rooflight", "unknown"], Polygon]] = [("concrete", self.concrete)]
+        out.extend(("rooflight", rl) for rl in self.rooflights)
+        if self.unknown is not None:
+            out.append(("unknown", self.unknown))
+        return out
+
+
+def ceiling_zones(av: AppliedVariant) -> CeilingZones:
+    """Derive ceiling construction zones (concrete slab, rooflights, old shed) once for checks, 2D and DXF."""
+    from tirol.plan import room_polygon
+
+    rooflights = tuple(Polygon(rf["polygon"]) for rf in av.plan.roof_features if rf.get("kind") == "rooflight_strip")
+    base_shed = next((r for r in av.base.rooms if r["id"] == "R_kast"), None)
+    unknown = room_polygon(base_shed) if base_shed else None
+    return CeilingZones(concrete=house_slab(av.base), rooflights=rooflights, unknown=unknown)
 
 
 # ------------------------------------------------------------------------------------------- resolved fixtures

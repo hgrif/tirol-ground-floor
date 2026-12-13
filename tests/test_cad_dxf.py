@@ -120,7 +120,7 @@ def test_dxf_winder_stair_and_dynamic_house_dimensions(tmp_path):
 
 
 def test_dxf_opening_cuts_only_host_wall(tmp_path):
-    from tirol.cad.dxf import _draw_walls, _setup_doc
+    from tirol.cad.dxf import draw_walls, setup_doc
 
     plan = Plan(
         {
@@ -160,9 +160,9 @@ def test_dxf_opening_cuts_only_host_wall(tmp_path):
             "z1": 2100,
         }
     ]
-    doc = _setup_doc()
+    doc = setup_doc()
     msp = doc.modelspace()
-    _draw_walls(msp, plan, boxes, added_ids=set())
+    draw_walls(msp, plan, boxes, added_ids=set())
     polys = [
         Polygon([(p[0], p[1]) for p in e.get_points()])
         for e in msp.query("LWPOLYLINE")
@@ -174,17 +174,17 @@ def test_dxf_opening_cuts_only_host_wall(tmp_path):
 
 
 def test_dxf_active_furniture_symbols():
-    from tirol.cad.dxf import _draw_item, _setup_doc
+    from tirol.cad.dxf import draw_item, setup_doc
     from tirol.design.apply import place_items
     from tirol.design.model import Feature, ItemSpec
 
     plan = Plan.load()
 
     def _entities_for(spec: ItemSpec):
-        doc = _setup_doc()
+        doc = setup_doc()
         msp = doc.modelspace()
         (it,) = place_items([spec], plan)
-        _draw_item(msp, it)
+        draw_item(msp, it)
         return [e for e in msp if e.dxf.layer == "A-FURN"]
 
     # Round D140 -> 1 table circle + 6 chair polylines
