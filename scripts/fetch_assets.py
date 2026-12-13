@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -43,13 +44,33 @@ def get_json(url: str) -> dict:
         return json.load(r)
 
 
+def _safe_subpath(base: Path, rel: str) -> Path:
+    base_resolved = base.resolve()
+    target = (base_resolved / rel).resolve()
+    if not target.is_relative_to(base_resolved) or target == base_resolved:
+        raise ValueError(f"refusing unsafe remote path outside temp dir: {rel!r}")
+    return target
+
+
 def download(url: str, dest: Path, md5: str | None = None) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r:
-        data = r.read()
-    if md5 and hashlib.md5(data).hexdigest() != md5:
-        raise SystemExit(f"md5 mismatch for {url}")
-    dest.write_bytes(data)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{dest.name}.", suffix=".tmp", dir=dest.parent)
+    tmp_path = Path(tmp_name)
+    try:
+        h = hashlib.md5()
+        with (
+            os.fdopen(fd, "wb") as f,
+            urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r,
+        ):
+            while chunk := r.read(65536):
+                f.write(chunk)
+                h.update(chunk)
+        if md5 and h.hexdigest() != md5:
+            raise SystemExit(f"md5 mismatch for {url}")
+        os.replace(tmp_path, dest)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
 
 
 def fetch_model(asset: str, res: str, blender: str, force: bool) -> Path:
@@ -61,17 +82,35 @@ def fetch_model(asset: str, res: str, blender: str, force: bool) -> Path:
     g = files["gltf"][res]["gltf"]
     with tempfile.TemporaryDirectory() as tmp:
         tmpd = Path(tmp)
-        gltf = tmpd / Path(g["url"]).name
+        gltf = _safe_subpath(tmpd, Path(g["url"].split("?")[0]).name)
         download(g["url"], gltf, g.get("md5"))
         for rel, inc in g.get("include", {}).items():
-            download(inc["url"], tmpd / rel, inc.get("md5"))
+            download(inc["url"], _safe_subpath(tmpd, rel), inc.get("md5"))
         script = tmpd / "pack.py"
         script.write_text(PACK_GLB)
-        subprocess.run(
-            [blender, "-b", "--factory-startup", "--python", str(script), "--", str(gltf), str(out)],
-            check=True,
-            capture_output=True,
-        )
+        out.parent.mkdir(parents=True, exist_ok=True)
+        tmp_out = out.parent / f".{out.stem}.{os.getpid()}.tmp.glb"
+        try:
+            subprocess.run(
+                [
+                    blender,
+                    "-b",
+                    "--factory-startup",
+                    "--python-exit-code",
+                    "1",
+                    "--python",
+                    str(script),
+                    "--",
+                    str(gltf),
+                    str(tmp_out),
+                ],
+                check=True,
+                capture_output=True,
+            )
+            os.replace(tmp_out, out)
+        except BaseException:
+            tmp_out.unlink(missing_ok=True)
+            raise
     print(f"[ok]   {out.relative_to(ROOT)} ({out.stat().st_size / 1e6:.1f} MB)")
     return out
 

@@ -115,7 +115,9 @@ def _check_structured_syntax(path: Path, rel: str) -> list[str]:
             tomllib.loads(path.read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as exc:
             return [f"{rel}: invalid TOML ({exc})"]
-    elif suffix in (".yml", ".yaml") and yaml is not None:
+    elif suffix in (".yml", ".yaml"):
+        if yaml is None:
+            return [f"{rel}: cannot validate YAML because PyYAML is not installed"]
         try:
             yaml.safe_load(path.read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
@@ -142,7 +144,7 @@ def check_staged_raw_data(root: Path = ROOT) -> list[str]:
     """Ensure existing raw inputs under data/ (excluding data/converted and data/extracted) are not modified or deleted."""
     try:
         out = subprocess.check_output(
-            ["git", "diff", "--cached", "--name-only", "--diff-filter=MD", "--", "data/"],
+            ["git", "diff", "--cached", "--name-only", "--diff-filter=MDRT", "--no-renames", "--", "data/"],
             cwd=root,
             stderr=subprocess.DEVNULL,
             text=True,
@@ -174,6 +176,14 @@ def check_hygiene(paths: list[Path] | None = None, root: Path = ROOT, check_stag
     return issues
 
 
+def _read_json(path: Path, rel: str, issues: list[str]) -> tuple[bool, object]:
+    try:
+        return True, json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        issues.append(f"{rel}: invalid or unreadable JSON ({exc})")
+        return False, None
+
+
 def check_derived(root: Path = ROOT) -> list[str]:
     """Verify base plan, variant schema, and derived geometry/reports are valid and up-to-date."""
     issues: list[str] = []
@@ -190,8 +200,8 @@ def check_derived(root: Path = ROOT) -> list[str]:
     if not base_geo_path.exists():
         issues.append(f"{base_geo_rel} is missing — run 'uv run tirol all'")
     else:
-        actual_base_geo = json.loads(base_geo_path.read_text(encoding="utf-8"))
-        if actual_base_geo != expected_base_geo:
+        ok, actual_base_geo = _read_json(base_geo_path, base_geo_rel, issues)
+        if ok and actual_base_geo != expected_base_geo:
             issues.append(f"{base_geo_rel} is out of sync with model/plan.json — run 'uv run tirol all'")
 
     variants_dir = root / "model/variants"
@@ -200,8 +210,8 @@ def check_derived(root: Path = ROOT) -> list[str]:
     if not schema_path.exists():
         issues.append("model/variants/variant.schema.json is missing — run 'uv run tirol variant-schema'")
     else:
-        actual_schema = json.loads(schema_path.read_text(encoding="utf-8"))
-        if actual_schema != expected_schema:
+        ok, actual_schema = _read_json(schema_path, "model/variants/variant.schema.json", issues)
+        if ok and actual_schema != expected_schema:
             issues.append("model/variants/variant.schema.json is out of sync — run 'uv run tirol variant-schema'")
 
     parts_root = root / "model/parts"
@@ -210,8 +220,14 @@ def check_derived(root: Path = ROOT) -> list[str]:
         from tirol.design.parts import load_slots
 
         part_schema = parts_root / "part.schema.json"
-        if not part_schema.exists() or json.loads(part_schema.read_text(encoding="utf-8")) != part_json_schema():
+        if not part_schema.exists():
             issues.append("model/parts/part.schema.json is missing or out of sync — run 'uv run tirol variant-schema'")
+        else:
+            ok, actual_part_schema = _read_json(part_schema, "model/parts/part.schema.json", issues)
+            if ok and actual_part_schema != part_json_schema():
+                issues.append(
+                    "model/parts/part.schema.json is missing or out of sync — run 'uv run tirol variant-schema'"
+                )
         try:
             slot_names = {s.name for s in load_slots(root)}
         except Exception as exc:  # noqa: BLE001
@@ -247,8 +263,8 @@ def check_derived(root: Path = ROOT) -> list[str]:
         v_geo_path = v_out.geometry
         expected_v_geo = json.loads(json.dumps(variant_geometry(av)))
         if v_geo_path.exists():
-            actual_v_geo = json.loads(v_geo_path.read_text(encoding="utf-8"))
-            if actual_v_geo != expected_v_geo:
+            ok, actual_v_geo = _read_json(v_geo_path, f"derived/{name}/geometry.json", issues)
+            if ok and actual_v_geo != expected_v_geo:
                 issues.append(f"derived/{name}/geometry.json is out of sync — run 'uv run tirol render-variant {name}'")
         elif variant.status in ("example", "owner_sketch"):
             issues.append(f"derived/{name}/geometry.json is missing — run 'uv run tirol render-variant {name}'")
@@ -262,6 +278,9 @@ def check_derived(root: Path = ROOT) -> list[str]:
             issues.append(f"derived/{name}/report.md is missing — run 'uv run tirol render-variant {name}'")
 
     issues += _check_lighting(root, plan)
+    issues += _check_products(root)
+    issues += _check_styles(root)
+    issues += _check_trials(root)
     return issues
 
 
@@ -277,14 +296,27 @@ def _check_lighting(root: Path, plan: Plan) -> list[str]:
     if not ldir.is_dir():
         return issues
     schema = ldir / "lighting.schema.json"
-    if not schema.exists() or json.loads(schema.read_text(encoding="utf-8")) != lighting_schema():
+    if not schema.exists():
         issues.append(
             "model/lighting/lighting.schema.json is missing or out of sync — run 'uv run tirol lighting --schema'"
         )
+    else:
+        ok, actual_lschema = _read_json(schema, "model/lighting/lighting.schema.json", issues)
+        if ok and actual_lschema != lighting_schema():
+            issues.append(
+                "model/lighting/lighting.schema.json is missing or out of sync — run 'uv run tirol lighting --schema'"
+            )
     for lf in sorted(p for p in ldir.glob("*.json") if not p.name.endswith(".schema.json")):
         rel = lf.relative_to(root).as_posix()
         try:
             lp = LightingPlan.model_validate_json(lf.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            issues.append(f"{rel}: failed to load/check ({exc})")
+            continue
+        if lp.variant != lf.stem:
+            issues.append(f"{rel}: lighting variant {lp.variant!r} must equal its file name {lf.stem!r}")
+            continue
+        try:
             av = apply_variant(load_variant(root / "model/variants" / f"{lp.variant}.json"), base=plan)
             rep = check_lighting(av, lp)
         except Exception as exc:  # noqa: BLE001
@@ -301,11 +333,90 @@ def _check_lighting(root: Path, plan: Plan) -> list[str]:
     return issues
 
 
-def check_pascal_schema() -> list[str] | None:
+def _check_products(root: Path) -> list[str]:
+    """Product registry (model/products/*.json): strict schema load + cross-product checks."""
+    pdir = root / "model/products"
+    if not pdir.is_dir():
+        return []
+    from tirol.products import check_all, load_product
+
+    issues: list[str] = []
+    loaded = {}
+    for pf in sorted(p for p in pdir.glob("*.json") if not p.name.endswith(".schema.json")):
+        rel = pf.relative_to(root).as_posix()
+        try:
+            loaded[pf.stem] = load_product(pf)
+        except Exception as exc:  # noqa: BLE001
+            issues.append(f"{rel}: invalid product ({exc})")
+    errors, _ = check_all(loaded, root=root)
+    issues.extend(f"model/products/{err}" for err in errors)
+    return issues
+
+
+def _check_styles(root: Path) -> list[str]:
+    """Style profiles (model/styles/*.json): style.schema.json freshness and profile validation."""
+    sdir = root / "model/styles"
+    if not sdir.is_dir():
+        return []
+    from tirol.style.model import StyleProfile, resolve_style_json, style_json_schema
+
+    issues: list[str] = []
+    schema = sdir / "style.schema.json"
+    if not schema.exists():
+        issues.append("model/styles/style.schema.json is missing — run 'uv run tirol style-schema'")
+    else:
+        ok, actual = _read_json(schema, "model/styles/style.schema.json", issues)
+        if ok and actual != style_json_schema():
+            issues.append("model/styles/style.schema.json is out of sync — run 'uv run tirol style-schema'")
+    for sf in sorted(p for p in sdir.glob("*.json") if not p.name.endswith(".schema.json")):
+        rel = sf.relative_to(root).as_posix()
+        try:
+            s = StyleProfile.model_validate(resolve_style_json(sf))
+        except Exception as exc:  # noqa: BLE001
+            issues.append(f"{rel}: invalid style ({exc})")
+            continue
+        if s.name != sf.stem:
+            issues.append(f"{rel}: style name {s.name!r} must equal its file name {sf.stem!r}")
+    return issues
+
+
+def _check_trials(root: Path) -> list[str]:
+    """Decor trials (model/trials/*.json): schema, filename match, target variant existence, and active checks."""
+    tdir = root / "model/trials"
+    if not tdir.is_dir():
+        return []
+    from tirol.trials import Trial, check_trial
+
+    issues: list[str] = []
+    for tf in sorted(tdir.glob("*.json")):
+        rel = tf.relative_to(root).as_posix()
+        try:
+            t = Trial.model_validate_json(tf.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            issues.append(f"{rel}: invalid trial ({exc})")
+            continue
+        if t.name != tf.stem:
+            issues.append(f"{rel}: trial name {t.name!r} must equal its file name {tf.stem!r}")
+            continue
+        if not (root / "model/variants" / f"{t.variant}.json").is_file():
+            issues.append(f"{rel}: references unknown variant {t.variant!r}")
+            continue
+        if not t.adopted and root.resolve() == ROOT.resolve():
+            try:
+                problems = [p for p in check_trial(t) if not p.startswith(("note:", "warning:"))]
+            except Exception as exc:  # noqa: BLE001
+                issues.append(f"{rel}: failed to check trial ({exc})")
+                continue
+            for prob in problems:
+                issues.append(f"{rel}: {prob}")
+    return issues
+
+
+def check_pascal_schema(root: Path = ROOT) -> list[str] | None:
     """Exported Pascal scenes vs Pascal's own schemas; None = skipped (no Node / @pascal-app/core)."""
     from tirol.pascal_validate import check_scenes
 
-    return check_scenes()
+    return check_scenes(root=root)
 
 
 def _find_ruff() -> str:
@@ -329,7 +440,7 @@ def run_ci(root: Path = ROOT) -> int:
         ("ruff check", [ruff, "check", "src", "tests", "scripts"]),
         ("ruff format", [ruff, "format", "--check", "src", "tests", "scripts"]),
         ("derived sync", lambda: check_derived(root=root)),
-        ("pascal schema", check_pascal_schema),
+        ("pascal schema", lambda: check_pascal_schema(root=root)),
         ("pytest", [sys.executable, "-m", "pytest", "-q"]),
     ]
 

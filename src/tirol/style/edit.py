@@ -157,7 +157,11 @@ def _send_size(size: tuple[int, int]) -> tuple[int, int]:
 
 
 def _tier(size: tuple[int, int]) -> str:
-    return "2K" if max(size) > 1600 else "1K"
+    # Gemini outputs: 1K <= ~1408 px, 2K ~2048-2752 px (NB3 3:2 = 2496x1664, Pro 3:2 = 2528x1696), 4K >= 3840 px.
+    longest = max(size)
+    if longest > 2800:
+        return "4K"
+    return "2K" if longest > 1600 else "1K"
 
 
 def estimate(job: EditJob) -> float:
@@ -253,7 +257,7 @@ def run_edit(
     attempts: list[tuple[Path, object]] = []
     cost = 0.0
     for _ in range(1 + (retries if check else 0)):
-        if check and gemini.spent_eur() + estimate(job) + JUDGE_EST_EUR > cap:
+        if check and gemini.spent_eur() + gemini.reserved_eur() + estimate(job) + JUDGE_EST_EUR > cap:
             raise gemini.BudgetExceeded("budget: no room left for the edit and its check")
         dest = gemini._attempt_path(m, attempts_dir)
         entry = generate_edit(job, dest, budget=cap)
@@ -272,6 +276,7 @@ def run_edit(
             expected=m.visible,
             request=job.request,
             request_adds=job.add,
+            budget=cap,
         )
         cost += chk.cost_eur
         chk.save(gemini.check_path(dest))

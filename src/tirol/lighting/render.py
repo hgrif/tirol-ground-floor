@@ -279,8 +279,8 @@ def _panel(ax, lp, rep: LightingReport, cols, codes, numbered) -> None:
         ax.plot(xs, [y] * len(xs), **style)
         ax.text(0.12, y, text, fontsize=6.3, va="center")
         p.y -= p._step(6.3) * 1.25
-    for key, (fc, hatch, label) in [("concrete", ZONE_STYLE["concrete"]), ("rooflight", ZONE_STYLE["rooflight"]),
-                                    ("unknown", ZONE_STYLE["unknown"])]:  # fmt: skip
+    for _key, (fc, hatch, label) in [("concrete", ZONE_STYLE["concrete"]), ("rooflight", ZONE_STYLE["rooflight"]),
+                                     ("unknown", ZONE_STYLE["unknown"])]:  # fmt: skip
         p.swatch(label, fc=fc, hatch=hatch, ec="#9ca3af")
     p.heading("Switching groups (lm)")
     for g in lp.groups:

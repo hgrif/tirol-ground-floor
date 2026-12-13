@@ -182,3 +182,28 @@ def test_cli_dry_run_and_bad_combinations(mood, ledger, api, monkeypatch, capsys
     ):
         with pytest.raises(SystemExit):
             gemini.main(["optie_x", *bad])
+
+
+def test_tier_handles_1k_2k_and_4k_images(tmp_path, ledger, api, monkeypatch):  # noqa: F811
+    assert edit._tier((1248, 832)) == "1K"
+    assert edit._tier((1600, 1067)) == "1K"
+    assert edit._tier((2496, 1664)) == "2K"
+    assert edit._tier((2528, 1696)) == "2K"
+    assert edit._tier((2752, 1536)) == "2K"
+    assert edit._tier((3840, 2560)) == "4K"
+    assert edit._tier((4992, 3328)) == "4K"
+
+    # A 4K source image estimates and requests 4K on unmasked text edits (no silent downscale to 2K)
+    job_4k = _job(tmp_path, n_ext=0)
+    job_4k.out_mood.parent.mkdir(parents=True)
+    Image.new("RGB", (3840, 2560), GREY).save(job_4k.out_mood)
+    ed = edit.plan_edit(job_4k, "bare wall")
+    assert edit.estimate(ed) == gemini.estimate_cost(edit.MODEL, "4K", ed.n_images, len(edit.instruction(ed)))
+    assert edit.estimate(ed) > gemini.estimate_cost(edit.MODEL, "2K", ed.n_images, len(edit.instruction(ed)))
+
+    seen = _judge(monkeypatch, "pass")
+    edit.run_edit(ed, budget=15.0, attempts_dir=tmp_path / "att", log=lambda *_: None)
+    assert api[0]["config"].image_config.image_size == "4K"
+    assert seen[0]["budget"] == 15.0
+    (entry,) = gemini.read_ledger()
+    assert entry["image_size"] == "4K"

@@ -140,3 +140,90 @@ def test_upload_refuses_a_changed_file(monkeypatch, tmp_path):
     monkeypatch.setattr(pascal_live, "_artifact_request", lambda *a, **k: 404)
     with pytest.raises(pascal_live.PascalError, match="changed since the export"):
         pascal_live.upload_artifacts(1, _graph_with_artifact("0" * 64, "m.glb"), root=tmp_path)
+
+
+def test_parse_status_enforces_localhost_and_port_bounds():
+    assert pascal_live.parse_status("running at http://127.0.0.1:50154") == ("http://127.0.0.1:50154", 50154)
+    assert pascal_live.parse_status("running at http://localhost:8080") == ("http://localhost:8080", 8080)
+    assert pascal_live.parse_status("running at http://[::1]:50154") == ("http://[::1]:50154", 50154)
+    assert pascal_live.parse_status("running at http://evil.example:50154") is None
+    assert pascal_live.parse_status("running at http://localhost.evil.example:50154") is None
+    assert pascal_live.parse_status("running at http://.localhost:50154") is None
+    assert pascal_live.parse_status("running at http://localhost:0") is None
+    assert pascal_live.parse_status("running at http://localhost:70000") is None
+
+
+def test_open_scene_refuses_non_local_editor_url(monkeypatch, tmp_path):
+    scene_file = tmp_path / "scene.json"
+    scene_file.write_text(json.dumps({"nodes": {}, "rootNodeIds": []}), encoding="utf-8")
+    opened = []
+    monkeypatch.setattr(pascal_live, "ensure_editor", lambda: ("http://evil.example:8080", 8080))
+    monkeypatch.setattr(pascal_live.webbrowser, "open", opened.append)
+    with pytest.raises(pascal_live.PascalError, match="non-local"):
+        pascal_live.open_scene("optie_1", scene_file, browser=True)
+    assert opened == []
+
+
+def test_upload_artifacts_guards_traversal_extension_and_sha(monkeypatch, tmp_path):
+    monkeypatch.setattr(pascal_live, "_artifact_request", lambda *a, **k: 404)
+    outside = tmp_path.parent / "outside.glb"
+    outside.write_bytes(b"secret")
+    valid_sha = hashlib.sha256(b"secret").hexdigest()
+    try:
+        with pytest.raises(pascal_live.PascalError, match="escapes workspace root"):
+            pascal_live.upload_artifacts(1, _graph_with_artifact(valid_sha, "../outside.glb"), root=tmp_path)
+    finally:
+        outside.unlink(missing_ok=True)
+
+    (tmp_path / "notes.txt").write_bytes(b"not a glb")
+    with pytest.raises(pascal_live.PascalError, match=r"must be a \.glb"):
+        pascal_live.upload_artifacts(1, _graph_with_artifact(valid_sha, "notes.txt"), root=tmp_path)
+
+    (tmp_path / "ok.glb").write_bytes(b"glb")
+    for bad_sha in ("../evil", "short", "A" * 64, "g" * 64):
+        with pytest.raises(pascal_live.PascalError, match="invalid artifact sha256"):
+            pascal_live.upload_artifacts(1, _graph_with_artifact(bad_sha, "ok.glb"), root=tmp_path)
+
+
+def test_save_edited_sanitizes_id_and_validates_version(monkeypatch, tmp_path):
+    monkeypatch.setattr(pascal_live, "outputs", lambda name: outputs(name, derived=tmp_path))
+    saved = pascal_live.save_edited("optie_1", {"id": "../../etc/passwd", "version": 3, "graph": {"ok": True}})
+    edited_dir = outputs("optie_1", derived=tmp_path).pascal_edited_dir.resolve()
+    assert saved.resolve().is_relative_to(edited_dir)
+    assert saved.name == "etc-passwd-v3.json"
+    assert json.loads(saved.read_text(encoding="utf-8")) == {"ok": True}
+
+    for bad_ver in ("1/../../x", -1, True, None):
+        with pytest.raises(pascal_live.PascalError, match="invalid scene version"):
+            pascal_live.save_edited("optie_1", {"id": "tirol-optie-1", "version": bad_ver, "graph": {}})
+
+
+def test_request_bypasses_proxy_and_wraps_network_and_json_errors(monkeypatch):
+    import urllib.error
+    import urllib.request
+
+    # ProxyHandler({}) removes the default system ProxyHandler so local 127.0.0.1 traffic bypasses HTTP_PROXY.
+    assert not any(isinstance(h, urllib.request.ProxyHandler) for h in pascal_live._LOCAL_OPENER.handlers)
+
+    class _FakeResp:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b"{not-json"
+
+    for exc in (urllib.error.URLError("down"), TimeoutError("timed out"), OSError("reset")):
+        monkeypatch.setattr(pascal_live._LOCAL_OPENER, "open", lambda *a, _e=exc, **k: (_ for _ in ()).throw(_e))
+        with pytest.raises(pascal_live.PascalError):
+            pascal_live._request(50154, "GET", "/api/scenes/x")
+        with pytest.raises(pascal_live.PascalError):
+            pascal_live._artifact_request(50154, "HEAD", "a" * 64)
+
+    monkeypatch.setattr(pascal_live._LOCAL_OPENER, "open", lambda *a, **k: _FakeResp())
+    with pytest.raises(pascal_live.PascalError):
+        pascal_live._request(50154, "GET", "/api/scenes/x")

@@ -221,18 +221,20 @@ h2{font:600 19px/1.2 var(--font-display);margin:0 0 8px}
 
 SCRIPT = r"""
 let mode="mood", lb=null; // lb={v,o}
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const badge=c=>c.verdict==="fail"?`strict check: minor additions`:c.strict?`strict check: pass ${c.score}/10`:`structure checked: pass ${c.score}/10`;
 const has=(o,v)=>!!IMG[`o${o}_${v}_mood`];
 const src=(o,v,m)=>IMG[`o${o}_${v}_${m}`]||IMG[`o${o}_${v}_mood`];
 const grid=document.getElementById("grid");
 OPTS.forEach(o=>{
   const sec=document.createElement("section");
-  let h=`<h2>optie_${o}</h2><div class="scroller"><div class="row">`;
+  let h=`<h2>optie_${esc(o)}</h2><div class="scroller"><div class="row">`;
   VIEWS[o].forEach(([v,name],vi)=>{
-    if(!has(o,v)){h+=`<div class="cell empty"><div class="ph">not rendered</div><div class="cap"><b>${name}</b></div></div>`;return;}
+    const safeName=esc(name);
+    if(!has(o,v)){h+=`<div class="cell empty"><div class="ph">not rendered</div><div class="cap"><b>${safeName}</b></div></div>`;return;}
     const c=CHECKS[o+"_"+v];
-    const b=c?`<span class="badge${c.verdict==="fail"?" warn":""}">${badge(c)}</span>`:`<span class="badge new">not checked</span>`;
-    h+=`<button class="cell" type="button" data-v="${vi}" data-o="${o}"><img loading="lazy" alt="optie_${o}, ${name}" src="${src(o,v,mode)}"><div class="cap"><b>${name}</b>${b}</div></button>`;
+    const b=c?`<span class="badge${c.verdict==="fail"?" warn":""}">${esc(badge(c))}</span>`:`<span class="badge new">not checked</span>`;
+    h+=`<button class="cell" type="button" data-v="${esc(vi)}" data-o="${esc(o)}"><img loading="lazy" alt="optie_${esc(o)}, ${safeName}" src="${esc(src(o,v,mode))}"><div class="cap"><b>${safeName}</b>${b}</div></button>`;
   });
   sec.innerHTML=h+"</div></div>";grid.appendChild(sec);
 });
@@ -290,6 +292,26 @@ document.addEventListener("keydown",e=>{
 """
 
 
+def _js_json(obj: object, *, ensure_ascii: bool = True) -> str:
+    """Serialize JSON safely for inline embedding inside an HTML <script> block."""
+    return (
+        json.dumps(obj, ensure_ascii=ensure_ascii)
+        .replace("</", "<\\/")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
+def render_page(title: str, img: dict, checks: dict) -> str:
+    js = (
+        f"const OPTS={_js_json(OPTS)};\n"
+        f"const VIEWS={_js_json({o: option_views(o) for o in OPTS}, ensure_ascii=False)};\n"
+        f"const CHECKS={_js_json(checks, ensure_ascii=False)};\n"
+        f"const IMG={_js_json(img)};"
+    )
+    return HEAD.replace("__TITLE__", html.escape(title)) + js + SCRIPT
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--title", default=TITLE, help="page title and heading")
@@ -297,14 +319,8 @@ def main() -> None:
     args = ap.parse_args()
     out = args.out.resolve() / "index.html"
     img, checks = collect()
-    js = (
-        f"const OPTS={json.dumps(OPTS)};\n"
-        f"const VIEWS={json.dumps({o: option_views(o) for o in OPTS}, ensure_ascii=False)};\n"
-        f"const CHECKS={json.dumps(checks, ensure_ascii=False)};\n"
-        f"const IMG={json.dumps(img)};"
-    )
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(HEAD.replace("__TITLE__", html.escape(args.title)) + js + SCRIPT)
+    out.write_text(render_page(args.title, img, checks), encoding="utf-8")
     n_mood = sum(k.endswith("_mood") for k in img)
     print(f"{out}: {n_mood} mood images, {out.stat().st_size / 1e6:.1f} MB")
 

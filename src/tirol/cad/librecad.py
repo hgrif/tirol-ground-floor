@@ -78,13 +78,11 @@ def render_dxf_ezdxf(
 ) -> LibreCADResult:
     """Pure-Python fallback: render the DXF directly to A3 portrait PDF + PNG using ezdxf.addons.drawing."""
     import ezdxf
-    import matplotlib
-
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
     from ezdxf.addons.drawing import Frontend, RenderContext
     from ezdxf.addons.drawing.config import BackgroundPolicy, ColorPolicy, Configuration
     from ezdxf.addons.drawing.matplotlib import MatplotlibBackend
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
 
     t0 = time.monotonic()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -94,7 +92,8 @@ def render_dxf_ezdxf(
     doc = ezdxf.readfile(str(dxf_path))
     msp = doc.modelspace()
     # A3 Portrait inches: 297 x 420 mm -> 11.69 x 16.54 in
-    fig = plt.figure(figsize=(297.0 / 25.4, 420.0 / 25.4))
+    fig = Figure(figsize=(297.0 / 25.4, 420.0 / 25.4))
+    FigureCanvasAgg(fig)
     ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
     ctx = RenderContext(doc)
     cfg = Configuration().with_changes(
@@ -107,7 +106,7 @@ def render_dxf_ezdxf(
     ax.set_axis_off()
     fig.savefig(pdf_path, format="pdf", facecolor="white")
     fig.savefig(png_path, format="png", dpi=dpi, facecolor="white")
-    plt.close(fig)
+    fig.clear()
 
     return LibreCADResult(
         ok=True,
@@ -174,7 +173,16 @@ def render_librecad(
     if ppm is not None:
         p2 = subprocess.run(pdftoppm_cmd(ppm, pdf_path, png_stem, dpi=dpi), capture_output=True, text=True, check=False)
         if p2.returncode != 0 or not png_path.exists():
-            png_path = None
+            err = (p2.stderr or p2.stdout or "").strip().splitlines()[-3:]
+            detail = f": {' | '.join(err)}" if err else ""
+            return LibreCADResult(
+                ok=False,
+                renderer="librecad",
+                pdf=pdf_path,
+                png=None,
+                elapsed_s=round(time.monotonic() - t0, 2),
+                message=f"pdftoppm failed (rc={p2.returncode}){detail}",
+            )
     else:
         png_path = None
 

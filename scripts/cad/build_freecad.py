@@ -16,6 +16,7 @@ Invocation:
 
 from __future__ import annotations
 
+import html
 import json
 import math
 import os
@@ -281,7 +282,7 @@ def _wrap_hlr_svg(svg_fragment: str, title: str, stroke_ratio: float = 0.0018) -
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx:.1f} {vy:.1f} {vw:.1f} {vh:.1f}" '
         f'width="1600" height="{round(1600 * vh / vw)}">\n'
-        f"  <title>{title}</title>\n"
+        f"  <title>{html.escape(title)}</title>\n"
         f'  <rect x="{vx:.1f}" y="{vy:.1f}" width="{vw:.1f}" height="{vh:.1f}" fill="#ffffff"/>\n'
         f'  <g fill="none" stroke="#111827" stroke-width="{stroke_w:.1f}" '
         'stroke-linecap="round" stroke-linejoin="round">\n'

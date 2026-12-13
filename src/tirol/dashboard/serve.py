@@ -5,6 +5,7 @@ Binds to 127.0.0.1 only and serves the page, /api/status and the PNGs under deri
 
 from __future__ import annotations
 
+import contextlib
 import json
 import threading
 import webbrowser
@@ -89,8 +90,6 @@ def main(args: list[str]) -> int:
     print(f"dashboard: {url} (Ctrl+C stops it)", flush=True)
     if not a.no_open:
         webbrowser.open(url)
-    try:
+    with contextlib.suppress(KeyboardInterrupt):
         srv.serve_forever()
-    except KeyboardInterrupt:
-        pass
     return 0

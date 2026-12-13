@@ -30,6 +30,16 @@ from tirol.plan import ROOT, Plan
 
 ALL_BACKENDS = ("mpl", "blender", "librecad", "freecad")
 CAD_BACKENDS = ("librecad", "freecad")
+_BLENDER_VALUE_FLAGS = (
+    "--engine",
+    "--angles",
+    "--samples",
+    "--style",
+    "--lighting",
+    "--device",
+    "--threads",
+    "--resolution",
+)
 Status = Literal["OK", "SKIPPED", "FAILED"]
 
 
@@ -138,26 +148,24 @@ def parse_args(argv: list[str], default_backends: tuple[str, ...] = ALL_BACKENDS
                 raise SystemExit("--blender-workers requires an integer")
             blender_workers = max(1, int(argv[i + 1]))
             i += 1
+        elif a.startswith("--blender-workers="):
+            blender_workers = max(1, int(a.split("=", 1)[1]))
         elif a == "--refresh":
             refresh = True
         elif a == "--no-fallback":
             allow_fallback = False
         elif a == "--strict":
             strict = True
-        elif a in (
-            "--engine",
-            "--angles",
-            "--samples",
-            "--style",
-            "--lighting",
-            "--device",
-            "--threads",
-            "--resolution",
-        ):
+        elif a in _BLENDER_VALUE_FLAGS:
             if i + 1 >= len(argv):
                 raise SystemExit(f"{a} requires a value")
             blender_extra.extend([a, argv[i + 1]])
             i += 1
+        elif "=" in a and a.split("=", 1)[0] in _BLENDER_VALUE_FLAGS:
+            flag, val = a.split("=", 1)
+            if not val:
+                raise SystemExit(f"{flag} requires a value")
+            blender_extra.extend([flag, val])
         elif a in ("--no-render", "--passes", "--glb", "--no-glb"):
             blender_extra.append(a)
         elif a in ("-h", "--help"):
@@ -253,6 +261,15 @@ def _prep_target(target: RenderTarget, render_mpl: bool, refresh: bool) -> Backe
         )
 
 
+def _extract_style(extra: list[str]) -> str | None:
+    for i, a in enumerate(extra):
+        if a == "--style" and i + 1 < len(extra):
+            return Path(extra[i + 1]).stem
+        if a.startswith("--style="):
+            return Path(a.split("=", 1)[1]).stem
+    return None
+
+
 def _run_blender_job(
     target: RenderTarget,
     extra: list[str],
@@ -274,12 +291,14 @@ def _run_blender_job(
             msg = " | ".join(tail) if tail else f"exit code {proc.returncode}"
             status: Status = "SKIPPED" if "Blender not found" in msg else "FAILED"
             return BackendOutcome(target=target.name, backend="blender", status=status, elapsed_s=elapsed, message=msg)
+        style = _extract_style(extra)
+        stem = f"{PlanOutputs.MODEL_STEM}_{style}" if style else PlanOutputs.MODEL_STEM
         outputs = [
             p
             for p in [
-                target.out.model_dir / f"{PlanOutputs.MODEL_STEM}.blend",
-                target.out.model_dir / f"{PlanOutputs.MODEL_STEM}.glb",
-                target.out.view_dir() / "overview.png",
+                target.out.model_dir / f"{stem}.blend",
+                target.out.model_dir / f"{stem}.glb",
+                target.out.view_dir(style) / "overview.png",
             ]
             if p.exists()
         ]

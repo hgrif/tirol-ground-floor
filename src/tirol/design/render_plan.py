@@ -8,6 +8,7 @@ Same axes convention as `tirol.render`: x -> party wall, y -> garden, mm, equal 
 
 from __future__ import annotations
 
+import contextlib
 import math
 import textwrap
 from pathlib import Path
@@ -447,10 +448,8 @@ def _draw_variant(ax, av: AppliedVariant, bounds, findings: list[Finding] | None
     mmpt = _mm_per_pt(ax)
     avoid = [it.footprint.buffer(80) for it in av.items if it.z0 < 1000]
     avoid += [Polygon(f["polygon"]) for f in av.plan.fixtures if f.get("z0", 0) < 1500]
-    try:
+    with contextlib.suppress(KeyError):
         avoid.append(Point(soil_stack_point(av.base)).buffer(350))
-    except KeyError:
-        pass
     avoid = unary_union(avoid) if avoid else None
     _draw_rooms(ax, av.plan, 7, avoid)
     _draw_fixtures(ax, av.plan)

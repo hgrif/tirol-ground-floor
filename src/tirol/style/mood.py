@@ -235,23 +235,40 @@ def build_mood_prompt(
     return "\n".join(lines).strip() + "\n"
 
 
-def camera_exterior_photos(style: StyleProfile, camera_name: str, root: Path = ROOT) -> list[Path]:
-    """Return existing site exterior photo paths relevant to `camera_name`."""
+def camera_exterior_photos(
+    style: StyleProfile,
+    camera_name: str,
+    root: Path = ROOT,
+    *,
+    strict: bool = False,
+    max_per_view: int | None = None,
+) -> list[Path]:
+    """Return existing site exterior photo paths relevant to `camera_name`.
+
+    When `max_per_view` is set, cap each view direction (front / rear) separately so dual-view cameras like
+    `dining_to_living` keep both views when the prompt references both (loose mode) without sending duplicate
+    same-direction photos on single-view cameras.
+    """
     ext = style.exterior
     if ext is None:
         return []
-    rels: list[str] = []
+    groups: list[list[str]] = []
     if camera_name in REAR_FACING_CAMERAS:
-        rels.extend(ext.rear_view_photos)
+        groups.append(list(ext.rear_view_photos))
     if camera_name in FRONT_FACING_CAMERAS:
-        rels.extend(ext.front_view_photos)
-    if camera_name == "dining_to_living":
-        rels.extend(ext.rear_view_photos[:1])
+        groups.append(list(ext.front_view_photos))
+    if camera_name == "dining_to_living" and not strict:
+        groups.append(list(ext.rear_view_photos[:1]))
     out: list[Path] = []
-    for rel in rels:
-        p = Path(rel) if Path(rel).is_absolute() else (root / rel)
-        if p.exists() and p not in out:
-            out.append(p)
+    for rels in groups:
+        added = 0
+        for rel in rels:
+            p = Path(rel) if Path(rel).is_absolute() else (root / rel)
+            if p.exists() and p not in out:
+                out.append(p)
+                added += 1
+                if max_per_view is not None and added >= max_per_view:
+                    break
     return out
 
 

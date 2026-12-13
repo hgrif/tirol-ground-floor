@@ -423,9 +423,9 @@ def _close_loose_ends(lines: list[WallLine], n_seg: dict) -> None:
         if best is not None:
             _set(ln, which, best[1])
     # ends that coincide up to float noise get one point, so they land on the same Pascal 1 mm key
-    pts = [(ln, w, getattr(ln, w)) for ln, w in ends]
-    for k, (ln, w, p) in enumerate(pts):
-        for ln2, w2, p2 in pts[:k]:
+    pts = [(ln, w) for ln, w in ends]
+    for k, (ln, w) in enumerate(pts):
+        for ln2, w2 in pts[:k]:
             if 0 < math.dist(getattr(ln, w), getattr(ln2, w2)) < PASCAL_JOIN_MM:
                 setattr(ln, w, getattr(ln2, w2))
                 break

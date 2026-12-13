@@ -309,6 +309,85 @@ def _share_view_hint() -> None:
         print(msg, flush=True)
 
 
+def _rel_display(path: Path, root: Path) -> Path:
+    try:
+        return path.relative_to(root)
+    except ValueError:
+        return path
+
+
+def run_job(
+    job: Job,
+    blender: str,
+    extra: list[str],
+    *,
+    subdir: str,
+    style_name: str | None,
+    force: bool = False,
+    auto_threads: int | None = None,
+    single_job: bool = False,
+    root: Path = ROOT,
+) -> tuple[str, int]:
+    """Run one Blender build/render job with pre-slot and in-slot cache checks and in-slot stamp recording."""
+    if not job.geometry.exists():
+        msg = f"{job.geometry} missing: " + (
+            "run `uv run tirol all` (or pass --refresh)" if job.variant is None else "variant export failed"
+        )
+        if single_job:
+            raise SystemExit(msg)
+        print("ERROR:", msg, flush=True)
+        return job.name, 1
+    cmd = blender_cmd(blender, job, extra, auto_threads=auto_threads)
+    build_args = cmd[cmd.index("--") + 1 :]
+    rdir = job.out / subdir
+    renders = "--no-render" not in extra
+    cacheable = renders and "--passes" not in extra
+    expected = render_queue.expected_outputs(job.geometry, rdir, build_args, job.out) if cacheable else None
+    key = render_queue.input_key(job.geometry, build_args, blender, root=root) if cacheable else None
+    if key and not force and render_queue.is_current(rdir, build_args, key, expected_outputs=expected):
+        print(
+            f"[run] {job.name}: renders in {_rel_display(rdir, root)} are current (inputs unchanged); "
+            "skipping Blender (--force to render anyway)",
+            flush=True,
+        )
+        return job.name, 0
+    # a .glb export is stamped on its own (also with --no-render), so `tirol dashboard` can tell a stale 3D model
+    exports_glb = "--glb" in extra or (style_name is None and "--no-glb" not in extra)
+    default_name = not any(a.startswith(("--blend-name", "--model-subdir")) for a in extra)
+    glb = job.paths.model_dir / (f"{job.paths.MODEL_STEM}_{style_name}.glb" if style_name else "model.glb")
+    glb_key = (
+        render_queue.input_key(job.geometry, render_queue.glb_args(style_name), blender, root=root)
+        if exports_glb and default_name
+        else None
+    )
+    skipped_in_slot = False
+    with render_queue.render_slot(f"{job.name} [{subdir}]", root=root):
+        if key and not force and render_queue.is_current(rdir, build_args, key, expected_outputs=expected):
+            print(
+                f"[run] {job.name}: renders in {_rel_display(rdir, root)} became current while queued; "
+                "skipping Blender (--force to render anyway)",
+                flush=True,
+            )
+            skipped_in_slot = True
+            rc = 0
+        else:
+            print("+", " ".join(cmd), flush=True)
+            rc = subprocess.run(cmd, check=False, cwd=root).returncode
+            if rc == 0 and key:
+                render_queue.record(rdir, build_args, key)
+            if rc == 0 and glb_key and glb.is_file():
+                render_queue.record_glb(glb, glb_key)
+    if skipped_in_slot:
+        return job.name, 0
+    if rc == 0 and renders:
+        title = f"Tirol 104 ground floor: {job.name}" + (f" ({style_name})" if style_name else "")
+        sheet = contact_sheet(rdir, title=title)
+        if sheet:
+            print(f"[run] overview {sheet}", flush=True)
+        write_pass_prompts(job, style_name)
+    return job.name, rc
+
+
 def main() -> None:
     t0 = time.monotonic()
     refresh, jobs, extra = parse(sys.argv[1:])
@@ -337,47 +416,17 @@ def main() -> None:
             export_variant(job)
 
     def _run_one(job: Job) -> tuple[str, int]:
-        if not job.geometry.exists():
-            msg = f"{job.geometry} missing: " + (
-                "run `uv run tirol all` (or pass --refresh)" if job.variant is None else "variant export failed"
-            )
-            if len(jobs) == 1:
-                raise SystemExit(msg)
-            print("ERROR:", msg, flush=True)
-            return job.name, 1
-        cmd = blender_cmd(blender, job, extra, auto_threads=auto_threads)
-        build_args = cmd[cmd.index("--") + 1 :]
-        rdir = job.out / subdir
-        renders = "--no-render" not in extra
-        cacheable = renders and "--passes" not in extra
-        key = render_queue.input_key(job.geometry, build_args, blender, root=ROOT) if cacheable else None
-        if key and not force and render_queue.is_current(rdir, build_args, key):
-            print(f"[run] {job.name}: renders in {rdir.relative_to(ROOT)} are current (inputs unchanged); "
-                  "skipping Blender (--force to render anyway)", flush=True)  # fmt: skip
-            return job.name, 0
-        # a .glb export is stamped on its own (also with --no-render), so `tirol dashboard` can tell a stale 3D model
-        exports_glb = "--glb" in extra or (style_name is None and "--no-glb" not in extra)
-        default_name = not any(a.startswith(("--blend-name", "--model-subdir")) for a in extra)
-        glb = job.paths.model_dir / (f"{job.paths.MODEL_STEM}_{style_name}.glb" if style_name else "model.glb")
-        glb_key = (
-            render_queue.input_key(job.geometry, render_queue.glb_args(style_name), blender, root=ROOT)
-            if exports_glb and default_name
-            else None
+        return run_job(
+            job,
+            blender,
+            extra,
+            subdir=subdir,
+            style_name=style_name,
+            force=force,
+            auto_threads=auto_threads,
+            single_job=len(jobs) == 1,
+            root=ROOT,
         )
-        with render_queue.render_slot(f"{job.name} [{subdir}]", root=ROOT):
-            print("+", " ".join(cmd), flush=True)
-            rc = subprocess.run(cmd, check=False, cwd=ROOT).returncode
-        if rc == 0 and key:
-            render_queue.record(rdir, build_args, key)
-        if rc == 0 and glb_key and glb.is_file():
-            render_queue.record_glb(glb, glb_key)
-        if rc == 0 and renders:
-            title = f"Tirol 104 ground floor: {job.name}" + (f" ({style_name})" if style_name else "")
-            sheet = contact_sheet(rdir, title=title)
-            if sheet:
-                print(f"[run] overview {sheet}", flush=True)
-            write_pass_prompts(job, style_name)
-        return job.name, rc
 
     failed: list[str] = []
     if workers > 1:

@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import contextlib
 import os
 import shutil
 import subprocess
+import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -75,17 +77,23 @@ def render_freecad(
         )
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    fc_home = Path(os.environ.get("FREECAD_USER_HOME", "/tmp/tirol_freecad_home"))
-    fc_home.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
-    env.setdefault("FREECAD_USER_HOME", str(fc_home))
-    env.setdefault("FREECAD_USER_DATA", str(fc_home))
-    env.setdefault("FREECAD_USER_TEMP", str(fc_home))
     env["TIROL_FC_GEOMETRY"] = str(geometry_path.resolve())
     env["TIROL_FC_OUT"] = str(out_dir.resolve())
     env["TIROL_FC_NAME"] = name
 
-    proc = subprocess.run(freecad_cmd(fc, script), capture_output=True, text=True, check=False, env=env)
+    with contextlib.ExitStack() as stack:
+        explicit_home = env.get("FREECAD_USER_HOME")
+        if explicit_home:
+            fc_home = Path(explicit_home)
+            fc_home.mkdir(parents=True, exist_ok=True)
+        else:
+            fc_home = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="tirol_freecad_")))
+            env["FREECAD_USER_HOME"] = str(fc_home)
+        env.setdefault("FREECAD_USER_DATA", str(fc_home))
+        env.setdefault("FREECAD_USER_TEMP", str(fc_home))
+
+        proc = subprocess.run(freecad_cmd(fc, script), capture_output=True, text=True, check=False, env=env)
     elapsed = round(time.monotonic() - t0, 2)
 
     fcstd = out_dir / f"{name}.FCStd"

@@ -20,13 +20,16 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 import shutil
 import sys
-from dataclasses import dataclass, field
+import tempfile
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
+
+from pydantic import BaseModel, ConfigDict, Field
 
 from tirol.plan import ROOT
 
@@ -50,8 +53,9 @@ _VIEW_PREFERENCE = (
 )
 
 
-@dataclass
-class Photo:
+class Photo(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     path: str
     view: str
     context: str = "cutout"
@@ -65,8 +69,10 @@ class Photo:
         return root / self.path
 
 
-@dataclass
-class Product:
+class Product(BaseModel):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+
+    schema_ref: str | None = Field(default=None, alias="$schema", exclude=True)
     id: str
     name: str
     kind: str = "furniture"
@@ -78,15 +84,15 @@ class Product:
     url: str = ""
     price_eur: float | None = None
     retrieved: str = ""
-    library_keys: list[str] = field(default_factory=list)
-    implied_by: list[str] = field(default_factory=list)
+    library_keys: list[str] = Field(default_factory=list)
+    implied_by: list[str] = Field(default_factory=list)
     style_material: str = ""
-    dimensions_mm: dict = field(default_factory=dict)  # {"listed": {...}, "estimated": {...}, "source": "..."}
-    colour: dict = field(default_factory=dict)  # {"name", "hex", "source"}
-    model3d: dict = field(default_factory=dict)  # {"kind", "builder", "glb", "note"}
-    photos: list[Photo] = field(default_factory=list)
+    dimensions_mm: dict = Field(default_factory=dict)  # {"listed": {...}, "estimated": {...}, "source": "..."}
+    colour: dict = Field(default_factory=dict)  # {"name", "hex", "source"}
+    model3d: dict = Field(default_factory=dict)  # {"kind", "builder", "glb", "note"}
+    photos: list[Photo] = Field(default_factory=list)
     notes: str = ""
-    path: Path | None = None
+    path: Path | None = Field(default=None, exclude=True)
 
     @property
     def label(self) -> str:
@@ -103,16 +109,13 @@ class Product:
         return ""
 
 
-def _photo(d: dict) -> Photo:
-    return Photo(**{k: v for k, v in d.items() if k in Photo.__dataclass_fields__})
-
-
 def load_product(path: Path) -> Product:
-    d = json.loads(path.read_text())
-    d.pop("$schema", None)
-    photos = [_photo(p) for p in d.pop("photos", [])]
-    known = {k: v for k, v in d.items() if k in Product.__dataclass_fields__}
-    return Product(**known, photos=photos, path=path)
+    d = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(d, dict):
+        raise TypeError(f"{path}: expected a JSON object")
+    if "path" in d:
+        raise ValueError(f"{path}: unexpected field 'path' in product JSON")
+    return Product.model_validate(d).model_copy(update={"path": path})
 
 
 def load_products(directory: Path = PRODUCTS_DIR) -> dict[str, Product]:
@@ -190,7 +193,7 @@ def check_product(p: Product, root: Path = ROOT) -> tuple[list[str], list[str]]:
 
 
 def check_all(products: dict[str, Product] | None = None, root: Path = ROOT) -> tuple[list[str], list[str]]:
-    products = load_products() if products is None else products
+    products = load_products(root / "model" / "products") if products is None else products
     errors: list[str] = []
     warnings: list[str] = []
     keys: dict[str, str] = {}
@@ -208,6 +211,14 @@ def check_all(products: dict[str, Product] | None = None, root: Path = ROOT) -> 
 
 
 # ---------------------------------------------------------------- variants
+
+
+def _dims_label(p: Product) -> str:
+    est = (p.dimensions_mm or {}).get("estimated") or {}
+    if (p.dimensions_mm or {}).get("listed"):
+        return "listed" + (f" (+ estimated {', '.join(est)})" if est else "")
+    # no shop listing (e.g. a product known only from a photo)
+    return f"estimated only ({', '.join(est)})" if est else "unknown"
 
 
 def product_for_item(item: dict, products: list[Product]) -> Product | None:
@@ -234,17 +245,12 @@ def variant_report(geo: dict, products: dict[str, Product], style: dict | None =
         row = rows.setdefault(t, {"type": t, "count": 0, "product": "", "how": "", "model": "", "dims": ""})
         row["count"] += 1
         if p is not None:
-            est = (p.dimensions_mm or {}).get("estimated") or {}
-            if (p.dimensions_mm or {}).get("listed"):
-                dims = "listed" + (f" (+ estimated {', '.join(est)})" if est else "")
-            else:  # no shop listing (e.g. a product known only from a photo)
-                dims = f"estimated only ({', '.join(est)})" if est else "unknown"
-            row.update(product=p.id, how="direct", model=(p.model3d or {}).get("kind", "none"), dims=dims)
+            row.update(product=p.id, how="direct", model=(p.model3d or {}).get("kind", "none"), dims=_dims_label(p))
         else:
             row.update(model="stand_in GLB" if t in assets else "procedural", dims="library")
     for p, host in implied_products(items, picks):
         key = f"+ {p.id} via {host.get('type')}"
-        row = rows.setdefault(key, {"type": key, "count": 0, "product": p.id, "how": "implied", "dims": "listed"})
+        row = rows.setdefault(key, {"type": key, "count": 0, "product": p.id, "how": "implied", "dims": _dims_label(p)})
         row["count"] += 1
         row["model"] = (p.model3d or {}).get("kind", "none")
     return sorted(rows.values(), key=lambda r: (r["product"] == "", r["type"]))
@@ -346,20 +352,37 @@ def add_photo(
     """Copy (or download) a photo into data/products/<id>/ and append it to the product file."""
     if view not in VIEWS or context not in CONTEXTS or method not in METHODS:
         raise ValueError(f"view in {VIEWS}, context in {CONTEXTS}, method in {METHODS}")
+    if p.path is None:
+        raise ValueError(f"product '{p.id}' has no file path; cannot record photo")
     dest_dir = root / "data" / "products" / p.id
     dest_dir.mkdir(parents=True, exist_ok=True)
     is_url = src.startswith(("http://", "https://"))
     ext = Path(src.split("?")[0]).suffix.lower() or ".jpg"
     if ext not in (".jpg", ".jpeg", ".png", ".webp", ".avif", ".heic"):
         ext = ".jpg"
-    n = len(list(dest_dir.iterdir())) + 1
+    max_n = 0
+    for existing in dest_dir.iterdir():
+        m = re.match(r"^(\d+)_", existing.name)
+        if m:
+            max_n = max(max_n, int(m.group(1)))
+    n = max_n + 1
     dest = dest_dir / f"{n:02d}_{view}{ext}"
+    while dest.exists():
+        n += 1
+        dest = dest_dir / f"{n:02d}_{view}{ext}"
     if is_url:
         import urllib.request
 
         req = urllib.request.Request(src, headers={"User-Agent": "tirol-products/1.0"})
-        with urllib.request.urlopen(req, timeout=30) as r, dest.open("wb") as f:
-            shutil.copyfileobj(r, f)
+        fd, tmp_name = tempfile.mkstemp(prefix=f".{dest.name}.", suffix=".tmp", dir=dest_dir)
+        tmp_path = Path(tmp_name)
+        try:
+            with os.fdopen(fd, "wb") as f, urllib.request.urlopen(req, timeout=30) as r:
+                shutil.copyfileobj(r, f)
+            os.replace(tmp_path, dest)
+        except BaseException:
+            tmp_path.unlink(missing_ok=True)
+            raise
         image_url = image_url or src
     else:
         shutil.copyfile(Path(src).expanduser(), dest)
@@ -373,10 +396,9 @@ def add_photo(
         retrieved=date.today().isoformat(),
         note=note,
     )
-    assert p.path is not None
-    d = json.loads(p.path.read_text())
-    d.setdefault("photos", []).append({k: v for k, v in ph.__dict__.items() if v != ""})
-    p.path.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+    d = json.loads(p.path.read_text(encoding="utf-8"))
+    d.setdefault("photos", []).append({k: v for k, v in ph.model_dump().items() if v != ""})
+    p.path.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     p.photos.append(ph)
     return ph
 
@@ -394,8 +416,8 @@ def _print_variant(name: str) -> int:
     style_path = ROOT / "model" / "styles" / "tirol_main.json"
     style = json.loads(style_path.read_text()) if style_path.is_file() else {}
     rows = variant_report(geo, load_products(), style)
-    w = max(30, *(len(r["type"]) + 2 for r in rows))
-    pw = max(20, *(len(r["product"]) + 2 for r in rows))
+    w = max(30, max((len(r["type"]) + 2 for r in rows), default=30))
+    pw = max(20, max((len(r["product"]) + 2 for r in rows), default=20))
     print(f"{'item type':<{w}}{'n':>3}  {'product':<{pw}}{'link':<9}{'3D model':<14}dimensions")
     for r in rows:
         print(
@@ -410,6 +432,10 @@ def _print_variant(name: str) -> int:
 def main(argv: list[str]) -> int:
     import argparse
 
+    usage = "usage: tirol products [<variant> | angles [<id> ...] | add-photo <id> <file|url> --view <view> ...]"
+    if argv and argv[0] in ("-h", "--help"):
+        print(usage)
+        return 0
     if argv and argv[0] == "angles":
         products = load_products()
         ids = argv[1:] or [p.id for p in active(products) if p.kind == "furniture"]
@@ -444,7 +470,11 @@ def main(argv: list[str]) -> int:
         )
         print(f"added {ph.path} ({ph.view}, {ph.context}, {ph.method}) to model/products/{a.id}.json")
         return 0
-    if argv and not argv[0].startswith("-"):
+    if argv:
+        if argv[0].startswith("-"):
+            raise SystemExit(f"unknown option: {argv[0]}\n{usage}")
+        if len(argv) > 1:
+            raise SystemExit(f"unexpected arguments: {' '.join(argv[1:])}\n{usage}")
         return _print_variant(argv[0])
     products = load_products()
     errors, warnings = check_all(products)

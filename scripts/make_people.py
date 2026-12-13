@@ -12,8 +12,11 @@ from __future__ import annotations
 
 import hashlib
 import os
+import shutil
+import stat
 import subprocess
 import sys
+import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -31,9 +34,10 @@ MPFB_ZIP = (
     f"https://extensions.blender.org/download/sha256:{MPFB_SHA}/add-on-mpfb-v2.0.18.zip",
     MPFB_SHA,
 )
+# Upstream MakeHuman Community asset pack does not publish a pinned SHA-256; fetch over HTTPS and validate members.
 ASSETS_ZIP = (
     "makehuman_system_assets_cc0.zip",
-    "http://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
     None,
 )
 
@@ -46,12 +50,52 @@ def fetch(name: str, url: str, sha256: str | None) -> Path:
     if not dest.exists():
         DL.mkdir(parents=True, exist_ok=True)
         print(f"[people] downloading {name}")
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=600) as r:
-            dest.write_bytes(r.read())
-    if sha256 and hashlib.sha256(dest.read_bytes()).hexdigest() != sha256:
+        fd, tmp_name = tempfile.mkstemp(prefix=f".{name}.", suffix=".tmp", dir=DL)
+        tmp_path = Path(tmp_name)
+        try:
+            h = hashlib.sha256()
+            with (
+                os.fdopen(fd, "wb") as f,
+                urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=600) as r,
+            ):
+                while chunk := r.read(65536):
+                    f.write(chunk)
+                    h.update(chunk)
+            if sha256 and h.hexdigest() != sha256:
+                raise SystemExit(f"sha256 mismatch for {name}")
+            os.replace(tmp_path, dest)
+        except BaseException:
+            tmp_path.unlink(missing_ok=True)
+            raise
+    elif sha256 and hashlib.sha256(dest.read_bytes()).hexdigest() != sha256:
         dest.unlink()
         raise SystemExit(f"sha256 mismatch for {name}")
     return dest
+
+
+def _safe_extract(zip_path: Path, dest_dir: Path) -> None:
+    base = dest_dir.resolve()
+    with zipfile.ZipFile(zip_path) as z:
+        members = z.infolist()
+        for info in members:
+            mode = (info.external_attr >> 16) & 0o170000
+            if mode == stat.S_IFLNK:
+                raise ValueError(f"refusing symlink in zip archive: {info.filename!r}")
+            member_path = Path(info.filename)
+            if member_path.is_absolute() or ".." in member_path.parts:
+                raise ValueError(f"refusing unsafe zip member path: {info.filename!r}")
+            target = (base / member_path).resolve()
+            if not target.is_relative_to(base):
+                raise ValueError(f"zip member escapes destination: {info.filename!r}")
+        base.mkdir(parents=True, exist_ok=True)
+        for info in members:
+            target = (base / info.filename).resolve()
+            if info.is_dir():
+                target.mkdir(parents=True, exist_ok=True)
+            else:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with z.open(info, "r") as src, target.open("wb") as dst:
+                    shutil.copyfileobj(src, dst)
 
 
 def main() -> None:
@@ -65,10 +109,13 @@ def main() -> None:
             check=True,
         )
     if not (MPFB_DATA / "skins").exists():
-        with zipfile.ZipFile(fetch(*ASSETS_ZIP)) as z:
-            z.extractall(MPFB_DATA)
+        _safe_extract(fetch(*ASSETS_ZIP), MPFB_DATA)
     script = ROOT / "scripts/blender/make_people.py"
-    subprocess.run([blender, "-b", "--python", str(script), "--", *sys.argv[1:]], env=env, check=True)
+    subprocess.run(
+        [blender, "-b", "--python-exit-code", "1", "--python", str(script), "--", *sys.argv[1:]],
+        env=env,
+        check=True,
+    )
 
 
 if __name__ == "__main__":

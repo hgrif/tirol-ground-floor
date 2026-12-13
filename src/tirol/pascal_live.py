@@ -23,6 +23,7 @@ import re
 import shutil
 import subprocess
 import urllib.error
+import urllib.parse
 import urllib.request
 import webbrowser
 from pathlib import Path
@@ -31,11 +32,34 @@ from tirol.paths import outputs
 from tirol.plan import ROOT
 
 CLI_VERSION = "1.1.6"
-_URL_RE = re.compile(r"https?://[\w.-]+:(\d+)")
+_URL_RE = re.compile(r"https?://(?:\[::1\]|[\w.-]+):(\d+)")
+_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+_LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+_LOCAL_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
 class PascalError(RuntimeError):
     pass
+
+
+def _validate_local_url(url: str) -> tuple[str, int]:
+    """Ensure an editor URL points strictly to a local host with a valid TCP port."""
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme not in ("http", "https"):
+        raise PascalError(f"refusing non-HTTP Pascal editor URL: {url!r}")
+    host = (parsed.hostname or "").lower()
+    is_local = host in _LOCAL_HOSTS or (
+        host.endswith(".localhost") and len(host) > len(".localhost") and not host.startswith(".") and ".." not in host
+    )
+    if not is_local:
+        raise PascalError(f"refusing non-local Pascal editor URL: {url!r}")
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise PascalError(f"invalid Pascal editor port in URL: {url!r}") from exc
+    if port is None or not (1 <= port <= 65535):
+        raise PascalError(f"invalid Pascal editor port in URL: {url!r}")
+    return f"{parsed.scheme}://{parsed.netloc}", port
 
 
 def scene_id(name: str) -> str:
@@ -62,7 +86,12 @@ def parse_status(text: str) -> tuple[str, int] | None:
     if "running at" not in text:
         return None
     m = _URL_RE.search(text.split("running at", 1)[1])
-    return (m.group(0), int(m.group(1))) if m else None
+    if not m:
+        return None
+    try:
+        return _validate_local_url(m.group(0))
+    except PascalError:
+        return None
 
 
 def ensure_editor() -> tuple[str, int]:
@@ -87,7 +116,7 @@ def _request(port: int, method: str, path: str, body: dict | None = None) -> tup
         f"http://127.0.0.1:{port}{path}", data=data, method=method, headers={"content-type": "application/json"}
     )
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with _LOCAL_OPENER.open(req, timeout=60) as r:
             return r.status, json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as e:
         try:
@@ -95,6 +124,8 @@ def _request(port: int, method: str, path: str, body: dict | None = None) -> tup
         except ValueError:
             payload = {}
         return e.code, payload
+    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as e:
+        raise PascalError(f"{method} {path} failed: {e}") from e
 
 
 def _check(status: int, payload: dict, what: str) -> dict:
@@ -104,16 +135,20 @@ def _check(status: int, payload: dict, what: str) -> dict:
 
 
 def _artifact_request(port: int, method: str, sha: str, data: bytes | None = None) -> int:
+    if not _SHA256_RE.fullmatch(sha):
+        raise PascalError(f"invalid artifact sha256: {sha!r}")
     req = urllib.request.Request(
         f"http://127.0.0.1:{port}/api/artifacts/{sha}", data=data, method=method,
         headers={"content-type": "model/gltf-binary"} if data is not None else {},
     )  # fmt: skip
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with _LOCAL_OPENER.open(req, timeout=60) as r:
             r.read()
             return r.status
     except urllib.error.HTTPError as e:
         return e.code
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        raise PascalError(f"{method} /api/artifacts/{sha[:12]}... failed: {e}") from e
 
 
 def scene_artifacts(graph: dict) -> list[dict]:
@@ -127,17 +162,30 @@ def scene_artifacts(graph: dict) -> list[dict]:
 def upload_artifacts(port: int, graph: dict, root: Path | None = None) -> list[str]:
     """Upload every own GLB the scene references (content-addressed, so a re-upload is harmless). Returns the sha256s
     actually sent; those the editor already has (HEAD 200) are skipped."""
+    base = (root or ROOT).resolve()
     sent = []
     for a in scene_artifacts(graph):
-        sha = a["sha256"]
+        sha = str(a.get("sha256", ""))
+        if not _SHA256_RE.fullmatch(sha):
+            raise PascalError(f"invalid artifact sha256: {sha!r}")
+        rel_path = a.get("path")
+        if not isinstance(rel_path, str) or not rel_path:
+            raise PascalError(f"invalid artifact path: {rel_path!r}")
+        target = (base / rel_path).resolve()
+        if not target.is_relative_to(base):
+            raise PascalError(f"artifact path escapes workspace root: {rel_path!r}")
+        if target.suffix.lower() != ".glb":
+            raise PascalError(f"artifact must be a .glb file: {rel_path!r}")
         if _artifact_request(port, "HEAD", sha) == 200:
             continue
-        data = ((root or ROOT) / a["path"]).read_bytes()
+        if not target.is_file():
+            raise PascalError(f"artifact file not found: {rel_path!r}")
+        data = target.read_bytes()
         if hashlib.sha256(data).hexdigest() != sha:
-            raise PascalError(f"{a['path']} changed since the export (sha256 differs): re-export the scene")
+            raise PascalError(f"{rel_path} changed since the export (sha256 differs): re-export the scene")
         status = _artifact_request(port, "PUT", sha, data)
         if status >= 400:
-            raise PascalError(f"upload of {a['path']} (artifact {sha[:12]}...) failed: HTTP {status}")
+            raise PascalError(f"upload of {rel_path} (artifact {sha[:12]}...) failed: HTTP {status}")
         sent.append(sha)
     return sent
 
@@ -153,8 +201,21 @@ def save_edited(name: str, stored: dict) -> Path:
     """Write the editor's graph to derived/<name>/pascal/edited/<id>-v<version>.json (+ latest.json)."""
     d = outputs(name).pascal_edited_dir
     d.mkdir(parents=True, exist_ok=True)
+    raw_id = str(stored.get("id") or scene_id(name))
+    safe_id = re.sub(r"[^a-zA-Z0-9_-]+", "-", raw_id).strip("-") or scene_id(name)
+    raw_version = stored.get("version")
+    if isinstance(raw_version, bool):
+        raise PascalError(f"invalid scene version in editor response: {raw_version!r}")
+    if isinstance(raw_version, int) and raw_version >= 0:
+        version = raw_version
+    elif isinstance(raw_version, str) and raw_version.isdigit():
+        version = int(raw_version)
+    else:
+        raise PascalError(f"invalid scene version in editor response: {raw_version!r}")
     text = json.dumps(stored["graph"], indent=1, ensure_ascii=False) + "\n"
-    path = d / f"{stored['id']}-v{stored['version']}.json"
+    path = (d / f"{safe_id}-v{version}.json").resolve()
+    if not path.is_relative_to(d.resolve()):
+        raise PascalError(f"refusing unsafe edited scene path: {path}")
     path.write_text(text, encoding="utf-8")
     (d / "latest.json").write_text(text, encoding="utf-8")
     return path
@@ -196,6 +257,9 @@ def push(name: str, graph: dict, port: int) -> tuple[dict, Path | None]:
 
 def open_scene(name: str, scene_file: Path, browser: bool = True) -> str:
     url, port = ensure_editor()
+    url, url_port = _validate_local_url(url)
+    if not (1 <= port <= 65535) or port != url_port:
+        raise PascalError(f"invalid Pascal editor port: {port}")
     graph = json.loads(scene_file.read_text(encoding="utf-8"))
     meta, backup = push(name, graph, port)
     if backup:

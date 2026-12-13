@@ -452,7 +452,7 @@ def draw_markers(ax, raw: dict, items, recorded: dict[str, Recorded] | None = No
             },
         )
         placer.add_segment(prim[1], prim[2], rd.id)
-    for (x, y), lst in dots.items():
+    for x, y in dots:
         placer.add_box_at((x, y))
 
     # labels: open A first, then open B, then dots, then done — the important ones get the best spots
@@ -832,7 +832,7 @@ def _overview(raw, by_zone, rec_map):
         ax.text(
             c.x, c.y - 350, ROOM_NL.get(r["id"], ""), ha="center", va="center", fontsize=6, color="#78716c", zorder=8
         )
-    for z, (x0, x1, y0, y1) in ZONE_VIEW.items():
+    for x0, x1, y0, y1 in ZONE_VIEW.values():
         ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ec="#059669", lw=0.8, ls="--", zorder=7))
     # zone tags at the zone's centre of its own readings (zone boxes overlap; tags must not)
     for z in ZONE_VIEW:

@@ -20,6 +20,7 @@ from __future__ import annotations
 import datetime as dt
 import io
 import json
+import os
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -163,15 +164,24 @@ def check_structure(
     expected: list[str] | None = None,
     request: str = "",
     request_adds: bool = False,
+    budget: float | None = None,
 ) -> StructureCheck:
-    """One paid judge call (~€0.005); recorded in the spend ledger. Budget is checked by the caller."""
+    """One paid judge call (~€0.005); enforces the locked budget cap and records usage in the spend ledger."""
     from google import genai
     from google.genai import types
 
-    from tirol.style.gemini import append_ledger, load_dotenv
+    from tirol.style import gemini
 
-    load_dotenv()
-    client = genai.Client()
+    gemini.load_dotenv()
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise SystemExit("GEMINI_API_KEY not set (add it to .env in the main checkout)")
+
+    contents = [
+        judge_prompt(expected, request, request_adds),
+        types.Part.from_bytes(data=_jpeg(base), mime_type="image/jpeg"),
+        types.Part.from_bytes(data=_jpeg(mood), mime_type="image/jpeg"),
+    ]
     entry = {
         "time": dt.datetime.now().isoformat(timespec="seconds"),
         "model": JUDGE_MODEL,
@@ -181,31 +191,33 @@ def check_structure(
         "camera": f"{camera} [check]",
         "estimate_eur": JUDGE_EST_EUR,
     }
-    try:
-        resp = client.models.generate_content(
-            model=JUDGE_MODEL,
-            contents=[
-                judge_prompt(expected, request, request_adds),
-                types.Part.from_bytes(data=_jpeg(base), mime_type="image/jpeg"),
-                types.Part.from_bytes(data=_jpeg(mood), mime_type="image/jpeg"),
-            ],
-            config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0),
-        )
-    except Exception as exc:
-        entry.update(ok=False, error=str(exc)[:300], cost_eur=JUDGE_EST_EUR)
-        append_ledger(entry)
-        raise
-    um = resp.usage_metadata
-    p_tok = (um.prompt_token_count or 0) if um else 0
-    o_tok = ((um.candidates_token_count or 0) + (getattr(um, "thoughts_token_count", 0) or 0)) if um else 0
-    cost = round(p_tok * JUDGE_IN_PER_MTOK / 1e6 + o_tok * JUDGE_OUT_PER_MTOK / 1e6, 4) if um else JUDGE_EST_EUR
-    try:
-        chk = parse_check(resp.text or "")
-    except (ValueError, TypeError) as exc:
-        entry.update(ok=False, error=f"unparseable judge answer: {exc}"[:300], cost_eur=cost)
-        append_ledger(entry)
-        raise RuntimeError(f"structure judge gave no usable answer ({exc})") from exc
-    chk.cost_eur = cost
-    entry.update(prompt_tokens=p_tok, output_tokens=o_tok, cost_eur=cost, ok=True, verdict=chk.verdict)
-    append_ledger(entry)
-    return chk
+    with gemini.reserve_budget(JUDGE_EST_EUR, budget=budget) as reservation:
+        client = genai.Client(api_key=key, http_options=gemini.HTTP_OPTIONS)
+        try:
+            resp = client.models.generate_content(
+                model=JUDGE_MODEL,
+                contents=contents,
+                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0),
+            )
+        except Exception as exc:
+            entry.update(ok=False, error=gemini.scrub_secret(str(exc), key)[:300], cost_eur=JUDGE_EST_EUR)
+            reservation.commit(entry)
+            raise
+        um = resp.usage_metadata
+        p_tok = (um.prompt_token_count or 0) if um else 0
+        o_tok = ((um.candidates_token_count or 0) + (getattr(um, "thoughts_token_count", 0) or 0)) if um else 0
+        cost = round(p_tok * JUDGE_IN_PER_MTOK / 1e6 + o_tok * JUDGE_OUT_PER_MTOK / 1e6, 4) if um else JUDGE_EST_EUR
+        try:
+            chk = parse_check(resp.text or "")
+        except (ValueError, TypeError) as exc:
+            entry.update(
+                ok=False,
+                error=gemini.scrub_secret(f"unparseable judge answer: {exc}", key)[:300],
+                cost_eur=cost,
+            )
+            reservation.commit(entry)
+            raise RuntimeError(f"structure judge gave no usable answer ({exc})") from exc
+        chk.cost_eur = cost
+        entry.update(prompt_tokens=p_tok, output_tokens=o_tok, cost_eur=cost, ok=True, verdict=chk.verdict)
+        reservation.commit(entry)
+        return chk
