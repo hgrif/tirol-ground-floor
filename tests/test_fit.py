@@ -28,10 +28,23 @@ def test_clearance_blocked_by_wall_beyond_uncertainty_does_not_fit():
 
 
 def test_clearance_blocked_by_wall_within_uncertainty_is_insufficient_evidence():
-    # Live optie_5 K_island_o5: clearance overlaps funda_indicative rear walls (-82 / -32 mm vs ±100 mm)
-    res_o5 = evaluate(apply_variant(load_variant("optie_5")), "K_island_o5")
-    assert res_o5["verdict"] == "insufficient evidence"
-    assert {"X_rear_kitchen", "X_rear_dining"} <= {n["wall"] for n in res_o5["uncertain"]}
+    # Synthetic funda_indicative wall (u=±100 mm) intruding 60 mm into front clearance -> insufficient evidence
+    av_funda = _av(
+        walls_add=[
+            {
+                "id": "W_funda",
+                "path": [[1000, 7140], [3000, 7140]],
+                "thickness": 250,
+                "grow": "left",
+                "height": 2450,
+                "confidence": "funda_indicative",
+            }
+        ],
+        items=[{"id": "cab", "type": "wardrobe", "x": 2000, "y": 6000, "rotation": 180}],
+    )
+    res_funda = evaluate(av_funda, "cab")
+    assert res_funda["verdict"] == "insufficient evidence"
+    assert "W_funda" in {n["wall"] for n in res_funda["uncertain"]}
 
     # Exact boundary margin == -u: wardrobe (d=600) facing +y at y=6000 has front clearance y=6300..7200,
     # overlapping an estimate wall (y=7000..7250, u=±200 mm) by exactly 200 mm -> insufficient evidence

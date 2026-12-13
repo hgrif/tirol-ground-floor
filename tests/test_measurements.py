@@ -44,8 +44,10 @@ def test_model_values_roundtrip(raw):
     exp = expected_all(raw)
     res = apply(raw, rows(**{k: v for k, v in exp.items() if v is not None}))
     for ref, (old, new) in res.changes.items():
-        # Funda points are not exactly collinear: the slanted wall and room corners on it (x < -1500) follow the refit
-        on_slant = ref.startswith("X_slant:path") or ("polygon" in ref and ref.endswith(".0") and old < -1500)
+        # Funda points are not exactly collinear: the slanted wall and corners/endpoints on it (x < -1500) follow the refit
+        on_slant = ref.startswith("X_slant:path") or (
+            ref.endswith(".0") and old < -1500 and ("polygon" in ref or ref.startswith("X_berging_"))
+        )
         tol = 60 if on_slant else 5
         assert abs(new - old) <= tol, (ref, old, new)
     assert validate(Plan(res.raw)) == []
@@ -134,7 +136,8 @@ def test_slant_wall_fit_and_thickness(raw):
     assert y1 == pytest.approx(yF - 320, abs=1) and x1 == pytest.approx(line(y1), abs=1)  # overhang kept
     assert x2 == pytest.approx(line(y2), abs=1)
     p0 = get(r, "X_rear_kitchen:path.0")
-    assert p0[0] == pytest.approx(line(p0[1]), abs=1) and y2 - p0[1] == 310
+    expected_overhang = get(r0, "X_slant:path.1.1") - get(r0, "X_rear_kitchen:path.0.1")
+    assert p0[0] == pytest.approx(line(p0[1]), abs=1) and y2 - p0[1] == expected_overhang
     assert get(r, "X_slant:thickness") == pytest.approx(t, abs=2)
     assert get(r, "X_berging_front:path.1.0") == pytest.approx(line(yF), abs=1)
     assert validate(Plan(r)) == []

@@ -48,30 +48,30 @@
   {
    "id": "DE_curtain_garden_5",
    "type": "curtain",
-   "x": 74,
-   "y": 12940,
-   "rotation": 288,
+   "x": 14,
+   "y": 12927,
+   "rotation": 284.4,
    "w": 330,
    "d": 120,
    "h": 2320,
    "z0": 10,
    "color": "#D9776A",
    "label": "Linen curtain, coral (garden side)",
-   "note": "Trial coral_dining, adopted 2026-12-12."
+   "note": "Trial coral_dining, adopted 2026-12-12 (refitted 2026-12-13 to measured X_rear_kitchen)."
   },
   {
    "id": "DE_curtain_garden_6",
    "type": "curtain",
-   "x": 480,
-   "y": 11688,
-   "rotation": 288,
+   "x": 327,
+   "y": 11710,
+   "rotation": 284.4,
    "w": 330,
    "d": 120,
    "h": 2320,
    "z0": 10,
    "color": "#D9776A",
    "label": "Linen curtain, coral (garden side)",
-   "note": "Trial coral_dining, adopted 2026-12-12."
+   "note": "Trial coral_dining, adopted 2026-12-12 (refitted 2026-12-13 to measured X_rear_kitchen)."
   },
   {
    "id": "DE_curtain_garden_7",

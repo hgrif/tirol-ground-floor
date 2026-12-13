@@ -31,7 +31,7 @@ Checks: 0 errors · 1 warnings · 4 info
 | R_kast Sitting nook (insulated old shed) | living | 3.0 | 400 | 134 | 150 | 54 |
 | R_living_o2 Living (front of the house) | living | 17.2 | 3650 | 212 | 150 | 85 |
 | R_kitchen_o2 Kitchen (rear half of the house) | kitchen | 16.9 | 6084 | 360 | 300 | 144 |
-| R_dining_o2 Dining + extension strip (behind the 1985 rear wall) | dining | 33.0 | 7510 | 228 | 200 | 91 |
+| R_dining_o2 Dining + extension strip (behind the 1985 rear wall) | dining | 32.7 | 7510 | 229 | 200 | 92 |
 
 ## Switching groups
 

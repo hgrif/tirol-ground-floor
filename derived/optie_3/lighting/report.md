@@ -28,8 +28,8 @@ Checks: 0 errors · 0 warnings · 2 info
 | R_stair Stair + under-stair cupboard | stair | 2.1 | 400 | 192 | 100 | 77 |
 | R_storage Storage / mudroom (door to the living room) | hall | 11.2 | 1500 | 134 | 100 | 53 |
 | R_kast Old shed (insulated, cabinet alcove) | kitchen | 3.0 | 400 | 134 | 150 | 54 |
-| R_kitchen Kitchen (extension strip, counter on the 1985 rear-wall line) | kitchen | 9.9 | 6890 | 698 | 300 | 279 |
-| R_dining Dining (kitchen bay of the extension) | dining | 23.1 | 4700 | 203 | 200 | 81 |
+| R_kitchen Kitchen (extension strip, counter on the 1985 rear-wall line) | kitchen | 9.9 | 6890 | 697 | 300 | 279 |
+| R_dining Dining (kitchen bay of the extension) | dining | 22.8 | 4700 | 206 | 200 | 82 |
 | R_kitchen_strip Kitchen strip (open to the living room) | kitchen | 7.3 | 2250 | 307 | 200 | 123 |
 
 ## Switching groups

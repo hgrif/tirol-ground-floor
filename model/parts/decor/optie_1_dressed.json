@@ -103,30 +103,30 @@
   {
    "id": "DE_curtain_bay_side",
    "type": "curtain",
-   "x": 551,
-   "y": 11346,
-   "rotation": 273.4,
+   "x": 487,
+   "y": 11134,
+   "rotation": 286.5,
    "w": 400,
    "d": 120,
    "h": 2320,
    "z0": 10,
    "color": "#E6DCCB",
    "label": "Linen curtain, oatmeal (dining bay, side)",
-   "note": "Decor 2026-12-11: on the solid stretch of X_rear_kitchen (650,10847)-(610,11530) before O_kitchen_glazing_2."
+   "note": "Decor 2026-12-11 (refitted 2026-12-13 to measured X_rear_kitchen): on the solid stretch (645,10847)-(463,11461) before O_kitchen_glazing_2."
   },
   {
    "id": "DE_curtain_bay_left",
    "type": "curtain",
-   "x": -2777,
-   "y": 14358,
-   "rotation": 6.8,
+   "x": -2904,
+   "y": 14346,
+   "rotation": 4.0,
    "w": 450,
    "d": 120,
    "h": 2320,
    "z0": 10,
    "color": "#E6DCCB",
    "label": "Linen curtain, oatmeal (dining bay, left)",
-   "note": "Decor 2026-12-11: on the solid stretch of X_rear_kitchen (-2600,14450)-(-3950,14290), next to O_kitchen_glazing_1."
+   "note": "Decor 2026-12-11 (refitted 2026-12-13 to measured X_rear_kitchen): on the solid stretch (-2643,14434)-(-3972,14342), next to O_kitchen_glazing_1."
   },
   {
    "id": "DE_plant_front",

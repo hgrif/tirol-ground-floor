@@ -254,6 +254,18 @@
     "residual_mm": -5.0
    },
    {
+    "id": "M51",
+    "value_mm": 0.0,
+    "measured_on": "2026-12-13",
+    "note": "[tape 2026-12-13] Level (0 mm).",
+    "fields": {
+     "levels:extension_floor_offset": [
+      null,
+      0
+     ]
+    }
+   },
+   {
     "id": "M52",
     "value_mm": 600.0,
     "measured_on": "2026-12-04",
@@ -268,11 +280,72 @@
     "fields": {}
    },
    {
+    "id": "M56",
+    "value_mm": 4535.0,
+    "measured_on": "2026-12-13",
+    "note": "[laser 2026-12-13, Parkside PLEMM 25 A1 back-ref ON] Confirms 4529 earlier today; 2026-12-10 laser 4339 was missing the 122 mm device length (front-ref).",
+    "fields": {
+     "R_kitchen_dining:polygon.5.0": [
+      650,
+      645
+     ],
+     "X_rear_dining:path.0.0": [
+      650,
+      645
+     ],
+     "X_rear_kitchen:path.5.0": [
+      650,
+      645
+     ]
+    }
+   },
+   {
+    "id": "M68",
+    "value_mm": 300.0,
+    "measured_on": "2026-12-13",
+    "note": "[laser 2026-12-13, Parkside PLEMM 25 A1 back-ref ON] Confirms cavity/double wall (~300 mm; 2026-12-10 front-ref laser 187 + 122 = 309).",
+    "fields": {
+     "R_kast:polygon.0.0": [
+      5405,
+      5480
+     ],
+     "R_kast:polygon.5.0": [
+      5405,
+      5480
+     ],
+     "X_kast:path.0.0": [
+      5405,
+      5480
+     ],
+     "X_right:thickness": [
+      225,
+      300
+     ]
+    }
+   },
+   {
     "id": "M69",
     "value_mm": 835.0,
     "measured_on": "2026-12-04",
     "note": "[2026-12-10 laser 718: not used — cupboard: M69+M112 ≠ M72 (101 off), laser short in a narrow space] [2026-12-11: likely the 12 cm laser-length offset (owner); tape-checked readings are 117–131 short.]",
-    "fields": {}
+    "fields": {
+     "R_kast:polygon.1.0": [
+      6240,
+      6315
+     ],
+     "R_kast:polygon.2.0": [
+      6240,
+      6315
+     ],
+     "X_kast:path.1.0": [
+      6240,
+      6315
+     ],
+     "X_kast:path.2.0": [
+      6240,
+      6315
+     ]
+    }
    },
    {
     "id": "M70",
@@ -293,7 +366,32 @@
     "value_mm": 2040.0,
     "measured_on": "2026-12-04",
     "note": "[2026-12-10 laser 1978: not used — cupboard: M69+M112 ≠ M72 (101 off), laser short in a narrow space]",
-    "fields": {}
+    "fields": {
+     "R_kast:polygon.3.0": [
+      4200,
+      4275
+     ],
+     "R_kast:polygon.4.0": [
+      4200,
+      4275
+     ],
+     "X_dining_kast:path.0.0": [
+      4200,
+      4275
+     ],
+     "X_kast:path.3.0": [
+      4200,
+      4275
+     ],
+     "X_kast:path.4.0": [
+      4200,
+      4275
+     ],
+     "X_rear_dining:path.1.0": [
+      4200,
+      4275
+     ]
+    }
    },
    {
     "id": "M73",
@@ -301,6 +399,906 @@
     "measured_on": "2026-12-04",
     "note": "Cupboard ceiling can be raised/lowered. [2026-12-10 laser 2026: not used — probably measured with the 12 cm device length missing (laser readings with a tape check are 117–131 short); +120 ≈ 2146. Re-measure with tape or laser reference at the back.]",
     "fields": {}
+   },
+   {
+    "id": "M74",
+    "value_mm": 2352.0,
+    "measured_on": "2026-12-13",
+    "note": "[laser 2026-12-13, Parkside PLEMM 25 A1 back-ref ON] Confirms 2026-12-10 front-ref laser 2227 + 122 = 2349 (and Funda 2350).",
+    "fields": {
+     "R_kitchen_dining:ceiling_height": [
+      2350,
+      2352
+     ]
+    }
+   },
+   {
+    "id": "M77",
+    "value_mm": 2403.0,
+    "measured_on": "2026-12-13",
+    "note": "[laser 2026-12-13, Parkside PLEMM 25 A1 back-ref ON] Matches M56 (4535) + M54 (2170) to 0.3 mm (2403.3); 2026-12-10 front-ref laser 2290 + 122 = 2412.",
+    "check_model_mm": 2403.3,
+    "residual_mm": -0.3
+   },
+   {
+    "id": "M78",
+    "value_mm": 640.0,
+    "measured_on": "2026-12-13",
+    "note": "[tape 2026-12-13] Confirms 2026-12-10 front-ref laser 525 + 122 = 647.",
+    "fields": {
+     "R_kitchen_dining:polygon.10.0": [
+      -3953,
+      -3972
+     ],
+     "R_kitchen_dining:polygon.10.1": [
+      14287,
+      14342
+     ],
+     "R_kitchen_dining:polygon.6.0": [
+      610,
+      463
+     ],
+     "R_kitchen_dining:polygon.6.1": [
+      11530,
+      11461
+     ],
+     "R_kitchen_dining:polygon.7.0": [
+      30,
+      -26
+     ],
+     "R_kitchen_dining:polygon.7.1": [
+      13320,
+      13363
+     ],
+     "R_kitchen_dining:polygon.8.0": [
+      -1640,
+      -1653
+     ],
+     "R_kitchen_dining:polygon.8.1": [
+      14340,
+      14317
+     ],
+     "R_kitchen_dining:polygon.9.0": [
+      -2600,
+      -2643
+     ],
+     "R_kitchen_dining:polygon.9.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.0.0": [
+      -3950,
+      -3972
+     ],
+     "X_rear_kitchen:path.0.1": [
+      14290,
+      14342
+     ],
+     "X_rear_kitchen:path.1.0": [
+      -2600,
+      -2643
+     ],
+     "X_rear_kitchen:path.1.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.2.0": [
+      -1640,
+      -1653
+     ],
+     "X_rear_kitchen:path.2.1": [
+      14340,
+      14317
+     ],
+     "X_rear_kitchen:path.3.0": [
+      30,
+      -26
+     ],
+     "X_rear_kitchen:path.3.1": [
+      13320,
+      13363
+     ],
+     "X_rear_kitchen:path.4.0": [
+      610,
+      463
+     ],
+     "X_rear_kitchen:path.4.1": [
+      11530,
+      11461
+     ]
+    }
+   },
+   {
+    "id": "M79",
+    "value_mm": 2911.0,
+    "measured_on": "2026-12-13",
+    "note": "[laser 2026-12-13, Parkside PLEMM 25 A1 back-ref ON] Confirms 2026-12-10 front-ref laser 2784 + 122 = 2906.",
+    "fields": {
+     "R_kitchen_dining:polygon.10.0": [
+      -3953,
+      -3972
+     ],
+     "R_kitchen_dining:polygon.10.1": [
+      14287,
+      14342
+     ],
+     "R_kitchen_dining:polygon.6.0": [
+      610,
+      463
+     ],
+     "R_kitchen_dining:polygon.6.1": [
+      11530,
+      11461
+     ],
+     "R_kitchen_dining:polygon.7.0": [
+      30,
+      -26
+     ],
+     "R_kitchen_dining:polygon.7.1": [
+      13320,
+      13363
+     ],
+     "R_kitchen_dining:polygon.8.0": [
+      -1640,
+      -1653
+     ],
+     "R_kitchen_dining:polygon.8.1": [
+      14340,
+      14317
+     ],
+     "R_kitchen_dining:polygon.9.0": [
+      -2600,
+      -2643
+     ],
+     "R_kitchen_dining:polygon.9.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.0.0": [
+      -3950,
+      -3972
+     ],
+     "X_rear_kitchen:path.0.1": [
+      14290,
+      14342
+     ],
+     "X_rear_kitchen:path.1.0": [
+      -2600,
+      -2643
+     ],
+     "X_rear_kitchen:path.1.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.2.0": [
+      -1640,
+      -1653
+     ],
+     "X_rear_kitchen:path.2.1": [
+      14340,
+      14317
+     ],
+     "X_rear_kitchen:path.3.0": [
+      30,
+      -26
+     ],
+     "X_rear_kitchen:path.3.1": [
+      13320,
+      13363
+     ],
+     "X_rear_kitchen:path.4.0": [
+      610,
+      463
+     ],
+     "X_rear_kitchen:path.4.1": [
+      11530,
+      11461
+     ]
+    }
+   },
+   {
+    "id": "M80",
+    "value_mm": 1964.0,
+    "measured_on": "2026-12-10",
+    "note": "[laser 2026-12-10, back-ref confirmed 2026-12-13 via M81=4700 vs 4719] Unlocked with M83=5780.",
+    "fields": {
+     "R_kitchen_dining:polygon.10.0": [
+      -3953,
+      -3972
+     ],
+     "R_kitchen_dining:polygon.10.1": [
+      14287,
+      14342
+     ],
+     "R_kitchen_dining:polygon.6.0": [
+      610,
+      463
+     ],
+     "R_kitchen_dining:polygon.6.1": [
+      11530,
+      11461
+     ],
+     "R_kitchen_dining:polygon.7.0": [
+      30,
+      -26
+     ],
+     "R_kitchen_dining:polygon.7.1": [
+      13320,
+      13363
+     ],
+     "R_kitchen_dining:polygon.8.0": [
+      -1640,
+      -1653
+     ],
+     "R_kitchen_dining:polygon.8.1": [
+      14340,
+      14317
+     ],
+     "R_kitchen_dining:polygon.9.0": [
+      -2600,
+      -2643
+     ],
+     "R_kitchen_dining:polygon.9.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.0.0": [
+      -3950,
+      -3972
+     ],
+     "X_rear_kitchen:path.0.1": [
+      14290,
+      14342
+     ],
+     "X_rear_kitchen:path.1.0": [
+      -2600,
+      -2643
+     ],
+     "X_rear_kitchen:path.1.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.2.0": [
+      -1640,
+      -1653
+     ],
+     "X_rear_kitchen:path.2.1": [
+      14340,
+      14317
+     ],
+     "X_rear_kitchen:path.3.0": [
+      30,
+      -26
+     ],
+     "X_rear_kitchen:path.3.1": [
+      13320,
+      13363
+     ],
+     "X_rear_kitchen:path.4.0": [
+      610,
+      463
+     ],
+     "X_rear_kitchen:path.4.1": [
+      11530,
+      11461
+     ]
+    }
+   },
+   {
+    "id": "M81",
+    "value_mm": 4700.0,
+    "measured_on": "2026-12-13",
+    "note": "[laser 2026-12-13, Parkside PLEMM 25 A1 back-ref ON] Confirms 2026-12-10 laser 4719 was already back-referenced (M80-M87).",
+    "fields": {
+     "R_kitchen_dining:polygon.10.0": [
+      -3953,
+      -3972
+     ],
+     "R_kitchen_dining:polygon.10.1": [
+      14287,
+      14342
+     ],
+     "R_kitchen_dining:polygon.6.0": [
+      610,
+      463
+     ],
+     "R_kitchen_dining:polygon.6.1": [
+      11530,
+      11461
+     ],
+     "R_kitchen_dining:polygon.7.0": [
+      30,
+      -26
+     ],
+     "R_kitchen_dining:polygon.7.1": [
+      13320,
+      13363
+     ],
+     "R_kitchen_dining:polygon.8.0": [
+      -1640,
+      -1653
+     ],
+     "R_kitchen_dining:polygon.8.1": [
+      14340,
+      14317
+     ],
+     "R_kitchen_dining:polygon.9.0": [
+      -2600,
+      -2643
+     ],
+     "R_kitchen_dining:polygon.9.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.0.0": [
+      -3950,
+      -3972
+     ],
+     "X_rear_kitchen:path.0.1": [
+      14290,
+      14342
+     ],
+     "X_rear_kitchen:path.1.0": [
+      -2600,
+      -2643
+     ],
+     "X_rear_kitchen:path.1.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.2.0": [
+      -1640,
+      -1653
+     ],
+     "X_rear_kitchen:path.2.1": [
+      14340,
+      14317
+     ],
+     "X_rear_kitchen:path.3.0": [
+      30,
+      -26
+     ],
+     "X_rear_kitchen:path.3.1": [
+      13320,
+      13363
+     ],
+     "X_rear_kitchen:path.4.0": [
+      610,
+      463
+     ],
+     "X_rear_kitchen:path.4.1": [
+      11530,
+      11461
+     ]
+    }
+   },
+   {
+    "id": "M82",
+    "value_mm": 1886.0,
+    "measured_on": "2026-12-10",
+    "note": "[laser 2026-12-10, back-ref confirmed 2026-12-13 via M81=4700 vs 4719] Unlocked with M83=5780.",
+    "fields": {
+     "R_kitchen_dining:polygon.10.0": [
+      -3953,
+      -3972
+     ],
+     "R_kitchen_dining:polygon.10.1": [
+      14287,
+      14342
+     ],
+     "R_kitchen_dining:polygon.6.0": [
+      610,
+      463
+     ],
+     "R_kitchen_dining:polygon.6.1": [
+      11530,
+      11461
+     ],
+     "R_kitchen_dining:polygon.7.0": [
+      30,
+      -26
+     ],
+     "R_kitchen_dining:polygon.7.1": [
+      13320,
+      13363
+     ],
+     "R_kitchen_dining:polygon.8.0": [
+      -1640,
+      -1653
+     ],
+     "R_kitchen_dining:polygon.8.1": [
+      14340,
+      14317
+     ],
+     "R_kitchen_dining:polygon.9.0": [
+      -2600,
+      -2643
+     ],
+     "R_kitchen_dining:polygon.9.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.0.0": [
+      -3950,
+      -3972
+     ],
+     "X_rear_kitchen:path.0.1": [
+      14290,
+      14342
+     ],
+     "X_rear_kitchen:path.1.0": [
+      -2600,
+      -2643
+     ],
+     "X_rear_kitchen:path.1.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.2.0": [
+      -1640,
+      -1653
+     ],
+     "X_rear_kitchen:path.2.1": [
+      14340,
+      14317
+     ],
+     "X_rear_kitchen:path.3.0": [
+      30,
+      -26
+     ],
+     "X_rear_kitchen:path.3.1": [
+      13320,
+      13363
+     ],
+     "X_rear_kitchen:path.4.0": [
+      610,
+      463
+     ],
+     "X_rear_kitchen:path.4.1": [
+      11530,
+      11461
+     ]
+    }
+   },
+   {
+    "id": "M83",
+    "value_mm": 5780.0,
+    "measured_on": "2026-12-13",
+    "note": "[laser 2026-12-13, Parkside PLEMM 25 A1 back-ref ON] Supersedes impossible 2026-12-10 reading 4699; unlocks full kitchen facet chain.",
+    "fields": {
+     "R_kitchen_dining:polygon.10.0": [
+      -3953,
+      -3972
+     ],
+     "R_kitchen_dining:polygon.10.1": [
+      14287,
+      14342
+     ],
+     "R_kitchen_dining:polygon.6.0": [
+      610,
+      463
+     ],
+     "R_kitchen_dining:polygon.6.1": [
+      11530,
+      11461
+     ],
+     "R_kitchen_dining:polygon.7.0": [
+      30,
+      -26
+     ],
+     "R_kitchen_dining:polygon.7.1": [
+      13320,
+      13363
+     ],
+     "R_kitchen_dining:polygon.8.0": [
+      -1640,
+      -1653
+     ],
+     "R_kitchen_dining:polygon.8.1": [
+      14340,
+      14317
+     ],
+     "R_kitchen_dining:polygon.9.0": [
+      -2600,
+      -2643
+     ],
+     "R_kitchen_dining:polygon.9.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.0.0": [
+      -3950,
+      -3972
+     ],
+     "X_rear_kitchen:path.0.1": [
+      14290,
+      14342
+     ],
+     "X_rear_kitchen:path.1.0": [
+      -2600,
+      -2643
+     ],
+     "X_rear_kitchen:path.1.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.2.0": [
+      -1640,
+      -1653
+     ],
+     "X_rear_kitchen:path.2.1": [
+      14340,
+      14317
+     ],
+     "X_rear_kitchen:path.3.0": [
+      30,
+      -26
+     ],
+     "X_rear_kitchen:path.3.1": [
+      13320,
+      13363
+     ],
+     "X_rear_kitchen:path.4.0": [
+      610,
+      463
+     ],
+     "X_rear_kitchen:path.4.1": [
+      11530,
+      11461
+     ]
+    }
+   },
+   {
+    "id": "M84",
+    "value_mm": 997.0,
+    "measured_on": "2026-12-10",
+    "note": "[laser 2026-12-10, back-ref confirmed 2026-12-13 via M81=4700 vs 4719] Unlocked with M83=5780.",
+    "fields": {
+     "R_kitchen_dining:polygon.10.0": [
+      -3953,
+      -3972
+     ],
+     "R_kitchen_dining:polygon.10.1": [
+      14287,
+      14342
+     ],
+     "R_kitchen_dining:polygon.6.0": [
+      610,
+      463
+     ],
+     "R_kitchen_dining:polygon.6.1": [
+      11530,
+      11461
+     ],
+     "R_kitchen_dining:polygon.7.0": [
+      30,
+      -26
+     ],
+     "R_kitchen_dining:polygon.7.1": [
+      13320,
+      13363
+     ],
+     "R_kitchen_dining:polygon.8.0": [
+      -1640,
+      -1653
+     ],
+     "R_kitchen_dining:polygon.8.1": [
+      14340,
+      14317
+     ],
+     "R_kitchen_dining:polygon.9.0": [
+      -2600,
+      -2643
+     ],
+     "R_kitchen_dining:polygon.9.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.0.0": [
+      -3950,
+      -3972
+     ],
+     "X_rear_kitchen:path.0.1": [
+      14290,
+      14342
+     ],
+     "X_rear_kitchen:path.1.0": [
+      -2600,
+      -2643
+     ],
+     "X_rear_kitchen:path.1.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.2.0": [
+      -1640,
+      -1653
+     ],
+     "X_rear_kitchen:path.2.1": [
+      14340,
+      14317
+     ],
+     "X_rear_kitchen:path.3.0": [
+      30,
+      -26
+     ],
+     "X_rear_kitchen:path.3.1": [
+      13320,
+      13363
+     ],
+     "X_rear_kitchen:path.4.0": [
+      610,
+      463
+     ],
+     "X_rear_kitchen:path.4.1": [
+      11530,
+      11461
+     ]
+    }
+   },
+   {
+    "id": "M85",
+    "value_mm": 6183.0,
+    "measured_on": "2026-12-10",
+    "note": "[laser 2026-12-10, back-ref confirmed 2026-12-13 via M81=4700 vs 4719] Note 2026-12-10: extra small kink between P0 and P1.",
+    "fields": {
+     "R_kitchen_dining:polygon.10.0": [
+      -3953,
+      -3972
+     ],
+     "R_kitchen_dining:polygon.10.1": [
+      14287,
+      14342
+     ],
+     "R_kitchen_dining:polygon.6.0": [
+      610,
+      463
+     ],
+     "R_kitchen_dining:polygon.6.1": [
+      11530,
+      11461
+     ],
+     "R_kitchen_dining:polygon.7.0": [
+      30,
+      -26
+     ],
+     "R_kitchen_dining:polygon.7.1": [
+      13320,
+      13363
+     ],
+     "R_kitchen_dining:polygon.8.0": [
+      -1640,
+      -1653
+     ],
+     "R_kitchen_dining:polygon.8.1": [
+      14340,
+      14317
+     ],
+     "R_kitchen_dining:polygon.9.0": [
+      -2600,
+      -2643
+     ],
+     "R_kitchen_dining:polygon.9.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.0.0": [
+      -3950,
+      -3972
+     ],
+     "X_rear_kitchen:path.0.1": [
+      14290,
+      14342
+     ],
+     "X_rear_kitchen:path.1.0": [
+      -2600,
+      -2643
+     ],
+     "X_rear_kitchen:path.1.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.2.0": [
+      -1640,
+      -1653
+     ],
+     "X_rear_kitchen:path.2.1": [
+      14340,
+      14317
+     ],
+     "X_rear_kitchen:path.3.0": [
+      30,
+      -26
+     ],
+     "X_rear_kitchen:path.3.1": [
+      13320,
+      13363
+     ],
+     "X_rear_kitchen:path.4.0": [
+      610,
+      463
+     ],
+     "X_rear_kitchen:path.4.1": [
+      11530,
+      11461
+     ]
+    }
+   },
+   {
+    "id": "M86",
+    "value_mm": 1332.0,
+    "measured_on": "2026-12-10",
+    "note": "[laser 2026-12-10, back-ref confirmed 2026-12-13 via M81=4700 vs 4719] Chord P1->P0 (small kink noted at M85).",
+    "fields": {
+     "R_kitchen_dining:polygon.10.0": [
+      -3953,
+      -3972
+     ],
+     "R_kitchen_dining:polygon.10.1": [
+      14287,
+      14342
+     ],
+     "R_kitchen_dining:polygon.6.0": [
+      610,
+      463
+     ],
+     "R_kitchen_dining:polygon.6.1": [
+      11530,
+      11461
+     ],
+     "R_kitchen_dining:polygon.7.0": [
+      30,
+      -26
+     ],
+     "R_kitchen_dining:polygon.7.1": [
+      13320,
+      13363
+     ],
+     "R_kitchen_dining:polygon.8.0": [
+      -1640,
+      -1653
+     ],
+     "R_kitchen_dining:polygon.8.1": [
+      14340,
+      14317
+     ],
+     "R_kitchen_dining:polygon.9.0": [
+      -2600,
+      -2643
+     ],
+     "R_kitchen_dining:polygon.9.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.0.0": [
+      -3950,
+      -3972
+     ],
+     "X_rear_kitchen:path.0.1": [
+      14290,
+      14342
+     ],
+     "X_rear_kitchen:path.1.0": [
+      -2600,
+      -2643
+     ],
+     "X_rear_kitchen:path.1.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.2.0": [
+      -1640,
+      -1653
+     ],
+     "X_rear_kitchen:path.2.1": [
+      14340,
+      14317
+     ],
+     "X_rear_kitchen:path.3.0": [
+      30,
+      -26
+     ],
+     "X_rear_kitchen:path.3.1": [
+      13320,
+      13363
+     ],
+     "X_rear_kitchen:path.4.0": [
+      610,
+      463
+     ],
+     "X_rear_kitchen:path.4.1": [
+      11530,
+      11461
+     ]
+    }
+   },
+   {
+    "id": "M87",
+    "value_mm": 6703.0,
+    "measured_on": "2026-12-10",
+    "note": "[laser 2026-12-10, back-ref confirmed 2026-12-13 via M81=4700 vs 4719] Unlocked with M83=5780.",
+    "fields": {
+     "R_kitchen_dining:polygon.10.0": [
+      -3953,
+      -3972
+     ],
+     "R_kitchen_dining:polygon.10.1": [
+      14287,
+      14342
+     ],
+     "R_kitchen_dining:polygon.6.0": [
+      610,
+      463
+     ],
+     "R_kitchen_dining:polygon.6.1": [
+      11530,
+      11461
+     ],
+     "R_kitchen_dining:polygon.7.0": [
+      30,
+      -26
+     ],
+     "R_kitchen_dining:polygon.7.1": [
+      13320,
+      13363
+     ],
+     "R_kitchen_dining:polygon.8.0": [
+      -1640,
+      -1653
+     ],
+     "R_kitchen_dining:polygon.8.1": [
+      14340,
+      14317
+     ],
+     "R_kitchen_dining:polygon.9.0": [
+      -2600,
+      -2643
+     ],
+     "R_kitchen_dining:polygon.9.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.0.0": [
+      -3950,
+      -3972
+     ],
+     "X_rear_kitchen:path.0.1": [
+      14290,
+      14342
+     ],
+     "X_rear_kitchen:path.1.0": [
+      -2600,
+      -2643
+     ],
+     "X_rear_kitchen:path.1.1": [
+      14450,
+      14434
+     ],
+     "X_rear_kitchen:path.2.0": [
+      -1640,
+      -1653
+     ],
+     "X_rear_kitchen:path.2.1": [
+      14340,
+      14317
+     ],
+     "X_rear_kitchen:path.3.0": [
+      30,
+      -26
+     ],
+     "X_rear_kitchen:path.3.1": [
+      13320,
+      13363
+     ],
+     "X_rear_kitchen:path.4.0": [
+      610,
+      463
+     ],
+     "X_rear_kitchen:path.4.1": [
+      11530,
+      11461
+     ]
+    }
    },
    {
     "id": "M93",
@@ -343,6 +1341,26 @@
     "measured_on": "2026-12-10",
     "note": "[laser]",
     "fields": {}
+   },
+   {
+    "id": "M111",
+    "value_mm": 0.0,
+    "measured_on": "2026-12-13",
+    "note": "[visual 2026-12-13] Level (0 mm).",
+    "fields": {
+     "levels:cupboard_floor_offset": [
+      null,
+      0
+     ]
+    }
+   },
+   {
+    "id": "M112",
+    "value_mm": 1279.0,
+    "measured_on": "2026-12-13",
+    "note": "[laser 2026-12-13, Parkside PLEMM 25 A1 back-ref ON] +74 mm vs M72 (2040) - M69 (835) = 1205 (2026-12-10 front-ref laser 1159 + 122 = 1281); check M69/M72 if needed.",
+    "check_model_mm": 1205,
+    "residual_mm": 74.0
    }
   ]
  },
@@ -352,7 +1370,11 @@
   "second_floor_finish": 5400,
   "attic_floor": 8050,
   "ridge": 9410,
-  "source": "original_drawing (page 15, longitudinal section type B: peil 0, +270, +540, +805, +941 cm)"
+  "source": "original_drawing (page 15, longitudinal section type B: peil 0, +270, +540, +805, +941 cm)",
+  "extension_floor_offset": 0,
+  "cupboard_floor_offset": 0,
+  "cupboard_floor_offset_source": "site: M111 2026-12-13",
+  "extension_floor_offset_source": "site: M51 2026-12-13"
  },
  "site": {
   "garden_azimuth_deg": 78,
@@ -722,27 +1744,27 @@
    "name": "Extension rear facade — kitchen (faceted glazing)",
    "path": [
     [
-     -3950,
-     14290
+     -3972,
+     14342
     ],
     [
-     -2600,
-     14450
+     -2643,
+     14434
     ],
     [
-     -1640,
-     14340
+     -1653,
+     14317
     ],
     [
-     30,
-     13320
+     -26,
+     13363
     ],
     [
-     610,
-     11530
+     463,
+     11461
     ],
     [
-     650,
+     645,
      10847
     ]
    ],
@@ -752,10 +1774,21 @@
    "type": "exterior_extension",
    "load_bearing": true,
    "confidence": "funda_indicative",
-   "source": "Funda; mostly glazing with a door pair | 1995 drawing blad 02 (top_view.jpg): same faceted layout (solid corner piece, fixed glazing, double doors, steep glazed facet, solid corner pier) but ~0.35-0.4 m towards -x: doors -1990..-359 (Funda -1640..30), steep facet ends at (187, 11551) (Funda 610, 11530). Kept Funda; MEASURE. | site: M54 2026-12-04",
+   "source": "Funda; mostly glazing with a door pair | 1995 drawing blad 02 (top_view.jpg): same faceted layout (solid corner piece, fixed glazing, double doors, steep glazed facet, solid corner pier) but ~0.35-0.4 m towards -x: doors -1990..-359 (Funda -1640..30), steep facet ends at (187, 11551) (Funda 610, 11530). Kept Funda; MEASURE. | site: M54 2026-12-04, M56 2026-12-13, M78 2026-12-13, M79 2026-12-13, M80 2026-12-10, M81 2026-12-13, M82 2026-12-10, M83 2026-12-13, M84 2026-12-10, M85 2026-12-10, M86 2026-12-10, M87 2026-12-10",
    "confidence_note": "Topology confirmed by the 1995 extension drawing; position from Funda.",
    "measured_by": {
-    "M54": "2026-12-04"
+    "M54": "2026-12-04",
+    "M56": "2026-12-13",
+    "M78": "2026-12-13",
+    "M79": "2026-12-13",
+    "M80": "2026-12-10",
+    "M81": "2026-12-13",
+    "M82": "2026-12-10",
+    "M83": "2026-12-13",
+    "M84": "2026-12-10",
+    "M85": "2026-12-10",
+    "M86": "2026-12-10",
+    "M87": "2026-12-10"
    },
    "confidence_before_site": "funda_indicative"
   },
@@ -764,11 +1797,11 @@
    "name": "Extension rear facade — dining",
    "path": [
     [
-     650,
+     645,
      10847
     ],
     [
-     4200,
+     4275,
      10847
     ]
    ],
@@ -778,10 +1811,11 @@
    "type": "exterior_extension",
    "load_bearing": true,
    "confidence": "funda_indicative",
-   "source": "Funda | 1995 drawing blad 02 (top_view.jpg): inner face y 10948-11010 (Funda 10820), conflict +0.13-0.19 m, kept Funda. Glazing: fixed 542-1336, double doors 1336-3071, fixed 3071-3962, then solid to the cupboard. Two radiators (?) drawn under the fixed panes. | site: M54 2026-12-04, M72 2026-12-04",
+   "source": "Funda | 1995 drawing blad 02 (top_view.jpg): inner face y 10948-11010 (Funda 10820), conflict +0.13-0.19 m, kept Funda. Glazing: fixed 542-1336, double doors 1336-3071, fixed 3071-3962, then solid to the cupboard. Two radiators (?) drawn under the fixed panes. | site: M54 2026-12-04, M56 2026-12-13, M72 2026-12-04",
    "confidence_note": "Topology confirmed by the 1995 extension drawing; position from Funda.",
    "measured_by": {
     "M54": "2026-12-04",
+    "M56": "2026-12-13",
     "M72": "2026-12-04"
    },
    "confidence_before_site": "funda_indicative"
@@ -791,7 +1825,7 @@
    "name": "Partition dining | cupboard leg (former shed front zone)",
    "path": [
     [
-     4200,
+     4275,
      10820
     ],
     [
@@ -825,18 +1859,19 @@
      8677
     ]
    ],
-   "thickness": 225,
+   "thickness": 300,
    "grow": "left",
    "height": 2600,
    "type": "exterior_extension",
    "load_bearing": true,
    "confidence": "funda_indicative",
-   "source": "Funda | 1995 drawing blad 02 (top_view.jpg): cavity wall (2 leaves, ~0.36 m) between the dining room and cupboard 06; dining face x 5095-5123 (Funda 5180). Door from the dining room y ~9860-10690. | site: M26 2026-12-10, M27 2026-12-11, M29 2026-12-10, M71 2026-12-04",
+   "source": "Funda | 1995 drawing blad 02 (top_view.jpg): cavity wall (2 leaves, ~0.36 m) between the dining room and cupboard 06; dining face x 5095-5123 (Funda 5180). Door from the dining room y ~9860-10690. | site: M26 2026-12-10, M27 2026-12-11, M29 2026-12-10, M68 2026-12-13, M71 2026-12-04",
    "confidence_note": "Topology confirmed by the 1995 extension drawing; position from Funda.",
    "measured_by": {
     "M26": "2026-12-10",
     "M27": "2026-12-11",
     "M29": "2026-12-10",
+    "M68": "2026-12-13",
     "M71": "2026-12-04"
    },
    "confidence_before_site": "funda_indicative"
@@ -846,23 +1881,23 @@
    "name": "Rear cupboard = remainder of the 1985 shed (L-shaped)",
    "path": [
     [
-     5405,
+     5480,
      8654
     ],
     [
-     6240,
+     6315,
      8654
     ],
     [
-     6240,
+     6315,
      11674
     ],
     [
-     4200,
+     4275,
      11674
     ],
     [
-     4200,
+     4275,
      11164
     ]
    ],
@@ -872,11 +1907,12 @@
    "type": "former_shed",
    "load_bearing": "unknown",
    "confidence": "estimate",
-   "source": "1985 'plattegrond berging woningtype B' (p19): shed abuts the rear facade and straddles the party wall; outer ~2.2 x 3.15 m scaled at ~1.32 px/cm (±10 cm). Outer right (x≈6430) and rear (y≈11807) match Funda exactly. Left part absorbed into the dining room by the ~1995 extension; remainder is an L-shaped cupboard (confirmed by owner 2026-12-02). Left end x=4110 taken from where the dining rear wall turns solid in Funda. | 1995 drawing blad 02 (top_view.jpg): confirms the L-shape (room 06 'bergruimte'): main part inner x 5459-6271 (Funda 5405-6280), leg behind the dining wall y 11305-11736 (0.43 m deep, model 0.69). The neighbours' (106) garden shed stands directly behind its rear wall (see neighbours.N106_shed). | site: M26 2026-12-10, M27 2026-12-11, M29 2026-12-10, M69 2026-12-04, M70 2026-12-04, M71 2026-12-04, M72 2026-12-04",
+   "source": "1985 'plattegrond berging woningtype B' (p19): shed abuts the rear facade and straddles the party wall; outer ~2.2 x 3.15 m scaled at ~1.32 px/cm (±10 cm). Outer right (x≈6430) and rear (y≈11807) match Funda exactly. Left part absorbed into the dining room by the ~1995 extension; remainder is an L-shaped cupboard (confirmed by owner 2026-12-02). Left end x=4110 taken from where the dining rear wall turns solid in Funda. | 1995 drawing blad 02 (top_view.jpg): confirms the L-shape (room 06 'bergruimte'): main part inner x 5459-6271 (Funda 5405-6280), leg behind the dining wall y 11305-11736 (0.43 m deep, model 0.69). The neighbours' (106) garden shed stands directly behind its rear wall (see neighbours.N106_shed). | site: M26 2026-12-10, M27 2026-12-11, M29 2026-12-10, M68 2026-12-13, M69 2026-12-04, M70 2026-12-04, M71 2026-12-04, M72 2026-12-04",
    "measured_by": {
     "M26": "2026-12-10",
     "M27": "2026-12-11",
     "M29": "2026-12-10",
+    "M68": "2026-12-13",
     "M69": "2026-12-04",
     "M70": "2026-12-04",
     "M71": "2026-12-04",
@@ -1347,7 +2383,7 @@
    "id": "R_kitchen_dining",
    "name_nl": "Keuken + eetkamer (aanbouw)",
    "name_en": "Kitchen + dining (extension)",
-   "ceiling_height": 2350,
+   "ceiling_height": 2352,
    "confidence": "funda_indicative",
    "polygon": [
     [
@@ -1371,28 +2407,28 @@
      10820
     ],
     [
-     650,
+     645,
      10847
     ],
     [
-     610,
-     11530
+     463,
+     11461
     ],
     [
-     30,
-     13320
+     -26,
+     13363
     ],
     [
-     -1640,
-     14340
+     -1653,
+     14317
     ],
     [
-     -2600,
-     14450
+     -2643,
+     14434
     ],
     [
-     -3953,
-     14287
+     -3972,
+     14342
     ]
    ],
    "measured_by": {
@@ -1401,9 +2437,21 @@
     "M29": "2026-12-10",
     "M52": "2026-12-04",
     "M54": "2026-12-04",
+    "M56": "2026-12-13",
+    "M74": "2026-12-13",
+    "M78": "2026-12-13",
+    "M79": "2026-12-13",
+    "M80": "2026-12-10",
+    "M81": "2026-12-13",
+    "M82": "2026-12-10",
+    "M83": "2026-12-13",
+    "M84": "2026-12-10",
+    "M85": "2026-12-10",
+    "M86": "2026-12-10",
+    "M87": "2026-12-10",
     "M93": "2026-12-10"
    },
-   "source": "site: M26 2026-12-10, M27 2026-12-11, M29 2026-12-10, M52 2026-12-04, M54 2026-12-04, M93 2026-12-10",
+   "source": "site: M26 2026-12-10, M27 2026-12-11, M29 2026-12-10, M52 2026-12-04, M54 2026-12-04, M56 2026-12-13, M74 2026-12-13, M78 2026-12-13, M79 2026-12-13, M80 2026-12-10, M81 2026-12-13, M82 2026-12-10, M83 2026-12-13, M84 2026-12-10, M85 2026-12-10, M86 2026-12-10, M87 2026-12-10, M93 2026-12-10",
    "confidence_before_site": "funda_indicative"
   },
   {
@@ -1433,10 +2481,11 @@
    "measured_by": {
     "M01": "2026-12-10",
     "M52": "2026-12-04",
+    "M74": "2026-12-13",
     "M93": "2026-12-10",
     "M106": "2026-12-10"
    },
-   "source": "site: M01 2026-12-10, M52 2026-12-04, M93 2026-12-10, M106 2026-12-10",
+   "source": "site: M01 2026-12-10, M52 2026-12-04, M74 2026-12-13, M93 2026-12-10, M106 2026-12-10",
    "confidence_before_site": "funda_indicative"
   },
   {
@@ -1444,30 +2493,30 @@
    "name_nl": "Kast (restant oude berging 1985, L-vorm)",
    "name_en": "Cupboard (old shed)",
    "ceiling_height": 2130,
-   "confidence": "estimate",
+   "confidence": "measured_on_site",
    "polygon": [
     [
-     5405,
+     5480,
      8654
     ],
     [
-     6240,
+     6315,
      8654
     ],
     [
-     6240,
+     6315,
      11674
     ],
     [
-     4200,
+     4275,
      11674
     ],
     [
-     4200,
+     4275,
      11164
     ],
     [
-     5405,
+     5480,
      11164
     ]
    ],
@@ -1476,13 +2525,14 @@
     "M26": "2026-12-10",
     "M27": "2026-12-11",
     "M29": "2026-12-10",
+    "M68": "2026-12-13",
     "M69": "2026-12-04",
     "M70": "2026-12-04",
     "M71": "2026-12-04",
     "M72": "2026-12-04",
     "M73": "2026-12-04"
    },
-   "source": "site: M26 2026-12-10, M27 2026-12-11, M29 2026-12-10, M69 2026-12-04, M70 2026-12-04, M71 2026-12-04, M72 2026-12-04, M73 2026-12-04",
+   "source": "site: M26 2026-12-10, M27 2026-12-11, M29 2026-12-10, M68 2026-12-13, M69 2026-12-04, M70 2026-12-04, M71 2026-12-04, M72 2026-12-04, M73 2026-12-04",
    "confidence_before_site": "estimate"
   }
  ],
