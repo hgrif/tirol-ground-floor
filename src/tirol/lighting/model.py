@@ -1,8 +1,9 @@
 """Lighting & electrical plan of a variant: `model/lighting/<variant>.json`.
 
-A lighting plan sits *next to* a variant (it is not a furniture slot): its fixtures, switches and sockets never
-enter the furniture checks, the Blender model or Pascal. It reads the composed variant for rooms, walls, doors and
-furniture (a pendant can be linked to a variant item with ``item``), and is checked by `tirol.lighting.checks`.
+A lighting plan sits *next to* a variant (it is not a furniture slot): its switches and sockets stay outside furniture
+checks and Pascal, while its indoor fittings are exported to ``geometry.json`` (``fixtures_geometry``) and drawn in
+Blender (``scripts/blender/light_fittings.py``). It reads the composed variant for rooms, walls, doors and furniture
+(a pendant can be linked to a variant item with ``item``), and is checked by `tirol.lighting.checks`.
 
 Conventions as plan.json: mm, origin = front-left inner corner of the living room, +x party wall, +y garden.
 Heights (``z``) are above the finished floor: switches 1050, sockets 300 (Dutch practice), worktop sockets ~1100.
@@ -78,9 +79,9 @@ class Circuit(_Strict):
 
 
 class Group(_Strict):
-    """Switching group. ``control``: "switch" = operated by wall switches (must appear in a switch's `controls`);
-    "local" = switch on the fitting / pull cord (floor lamp, meter-cupboard light); "socket" = a plug-in lamp on a
-    socket switched by another group (see Socket.switched_by)."""
+    """Switching group. ``control``: "switch" = operated by wall switches (must appear in a switch's `controls`;
+    switched plug-in lamps attach via ``Socket.switched_by`` referencing a "switch" group); "local" = switch on the
+    fitting / pull cord (floor lamp, meter-cupboard light)."""
 
     id: str
     name: str
@@ -175,7 +176,10 @@ def load_lighting(variant_or_path: str | Path) -> LightingPlan:
     p = Path(variant_or_path)
     if not p.suffix:
         p = lighting_path(str(variant_or_path))
-    return LightingPlan.model_validate(json.loads(p.read_text()))
+    lp = LightingPlan.model_validate(json.loads(p.read_text()))
+    if lp.variant != p.stem:
+        raise ValueError(f"lighting file {p.name}: variant {lp.variant!r} does not match filename stem {p.stem!r}")
+    return lp
 
 
 def json_schema() -> dict:
@@ -264,7 +268,7 @@ def fixtures_geometry(lp: LightingPlan, items_by_id: dict, geo: dict) -> list[di
     3D build needs and the plan does not say: ``ceiling`` (mm, the ceiling height of the room the fitting hangs in)
     and, for wall-mounted types, ``rotation_deg`` facing away from the nearest wall (item convention: front = local -y).
     """
-    from shapely.geometry import Point, Polygon
+    from shapely.geometry import LineString, Point, Polygon
     from shapely.ops import nearest_points
 
     rooms = [(Polygon(r["polygon"]), float(r.get("ceiling_height") or 2350)) for r in geo.get("rooms", [])]
@@ -276,9 +280,10 @@ def fixtures_geometry(lp: LightingPlan, items_by_id: dict, geo: dict) -> list[di
             continue
         ax, ay = pf.anchor
         pt = Point(ax, ay)
+        room_poly = next((poly for poly, _ in rooms if poly.covers(pt)), None)
         ceiling = next((h for poly, h in rooms if poly.covers(pt)), None)
         if ceiling is None and rooms:
-            ceiling = min(rooms, key=lambda r: r[0].distance(pt))[1]
+            room_poly, ceiling = min(rooms, key=lambda r: r[0].distance(pt))
         e = {
             "id": f.id,
             "type": f.type,
@@ -295,6 +300,29 @@ def fixtures_geometry(lp: LightingPlan, items_by_id: dict, geo: dict) -> list[di
             wall = min(walls, key=lambda w: w.distance(pt))
             near = nearest_points(wall, pt)[0]
             nx, ny = ax - near.x, ay - near.y
+            if math.hypot(nx, ny) <= 1e-6:
+                # Wall light lies directly on or inside its host wall: derive inward normal from the closest wall face
+                segs = [
+                    (LineString([a, b]).distance(pt), math.dist(a, b), a, b)
+                    for a, b in itertools.pairwise(wall.exterior.coords)
+                    if math.dist(a, b) > 1e-6
+                ]
+                if segs:
+                    min_d = min(s[0] for s in segs)
+                    # Prefer the longer wall face when equidistant (e.g. near a corner / end cap)
+                    _, seg_len, (x1, y1), (x2, y2) = max(
+                        (s for s in segs if s[0] <= min_d + 1.0),
+                        key=lambda s: s[1],
+                    )
+                    nx, ny = -(y2 - y1) / seg_len, (x2 - x1) / seg_len
+                    if room_poly is not None:
+                        rc = room_poly.representative_point()
+                        if nx * (rc.x - ax) + ny * (rc.y - ay) < 0:
+                            nx, ny = -nx, -ny
+                    else:
+                        wc = wall.centroid
+                        if nx * (ax - wc.x) + ny * (ay - wc.y) < 0:
+                            nx, ny = -nx, -ny
             if math.hypot(nx, ny) > 1e-6:
                 e["rotation_deg"] = round(math.degrees(math.atan2(nx, -ny)) % 360, 1)
         out.append(e)

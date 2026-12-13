@@ -21,7 +21,7 @@ from shapely.geometry import Polygon
 from tirol.cad import dxf as cad
 from tirol.design.apply import AppliedVariant
 from tirol.export import opening_boxes
-from tirol.lighting.checks import HOUSE_SLAB, LightingReport
+from tirol.lighting.checks import LightingReport, house_slab
 from tirol.lighting.model import LightingPlan
 from tirol.paths import outputs
 from tirol.plan import room_polygon
@@ -49,14 +49,15 @@ def export_lighting_dxf(av: AppliedVariant, lp: LightingPlan, rep: LightingRepor
     cad._draw_fixtures(msp, av.plan)
     cad._draw_walls(msp, av.plan, boxes, added_ids=set())
     cad._draw_openings(msp, av.plan, boxes)
+    chair_centres = [(it.spec.x, it.spec.y) for it in av.items if it.lib.key == "dining_chair"]
     for it in av.items:
         if not it.lib.key.startswith("person_"):
-            cad._draw_item(msp, it)
+            cad._draw_item(msp, it, chair_centres=chair_centres)
 
     def text(s, x, y, h=TXT, layer="E-TEXT"):
         msp.add_text(s, height=h, dxfattribs={"layer": layer}).set_placement((x, y))
 
-    zones = [(HOUSE_SLAB, "CONCRETE SLAB - surface fittings only")]
+    zones = [(house_slab(av.base), "CONCRETE SLAB - surface fittings only")]
     zones += [(Polygon(rf["polygon"]), "LICHTSTRAAT - no ceiling") for rf in av.plan.roof_features
               if rf.get("kind") == "rooflight_strip"]  # fmt: skip
     shed = next((r for r in av.base.rooms if r["id"] == "R_kast"), None)

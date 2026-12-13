@@ -38,8 +38,11 @@ def _mix_rgba(nt, fac_sock, col_a, col_b):
     return mix, out_sock
 
 
+BUMP_MIN_STRENGTH = 0.005
+
+
 def _add_bump(nt, bsdf, height_sock, strength: float, distance: float = 0.015) -> None:
-    if strength <= 0.05:  # imperceptible micro-bump triples Cycles procedural texture evals on every bounce
+    if strength <= BUMP_MIN_STRENGTH:
         return
     bump = nt.nodes.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = strength
@@ -50,6 +53,10 @@ def _add_bump(nt, bsdf, height_sock, strength: float, distance: float = 0.015) -
 
 def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
     """Create a procedural Principled BSDF material from a StyleProfile MaterialSpec dict."""
+    pattern = spec.get("pattern", "solid")
+    if pattern == "glass":
+        return architectural_glass(name)
+
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -61,7 +68,6 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
     )
     rough = float(spec.get("roughness", 0.65))
     metal = float(spec.get("metallic", 0.0))
-    pattern = spec.get("pattern", "solid")
     scale = float(spec.get("scale", 1.0))
     default_bump = 0.0 if pattern == "solid" else 0.06
     bump_s = float(spec.get("bump_strength", default_bump))
@@ -72,7 +78,7 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
     bsdf.inputs["Metallic"].default_value = metal
 
     if pattern == "solid":
-        if bump_s > 0.02:
+        if bump_s * 0.4 > BUMP_MIN_STRENGTH:
             coord = nt.nodes.new("ShaderNodeTexCoord")
             noise = nt.nodes.new("ShaderNodeTexNoise")
             noise.inputs["Scale"].default_value = 18.0 * scale
@@ -319,9 +325,6 @@ def build_pbr_material(name: str, spec: dict) -> bpy.types.Material:
         nt.links.new(mapping.outputs["Vector"], noise.inputs["Vector"])
         bsdf.inputs["Metallic"].default_value = max(metal, 0.85)
         _add_bump(nt, bsdf, noise.outputs["Fac"], 0.03, 0.003)
-
-    elif pattern == "glass":
-        return architectural_glass(name)
 
     return m
 

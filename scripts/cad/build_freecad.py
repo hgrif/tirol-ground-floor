@@ -126,8 +126,46 @@ STAIR_STRINGER_D = 280.0  # stringer depth perpendicular to pitch (mm)
 STAIR_STRINGER_UP = 50.0  # stringer top edge above nosing line (mm)
 
 
-def _stair_shape(pts: list[list[float]]) -> Part.Shape | None:
-    """Create open wooden straight flight rising towards +y (treads, risers, sloping stringers)."""
+def _stair_from_layout(lay: dict) -> Part.Shape | None:
+    """Build stair treads and risers from exact geometry.json `stair` layout (incl. winder turns)."""
+    steps = lay.get("steps") or []
+    if not steps:
+        return None
+    rise = float(lay.get("rise") or 190.0)
+    parts: list[Part.Shape] = []
+    for st in steps:
+        poly = st["polygon"]
+        z1 = float(st["elevation"])
+        tread = _poly_solid(poly, z1 - STAIR_TREAD_T, STAIR_TREAD_T)
+        if tread is not None:
+            parts.append(tread)
+        front = st.get("front")
+        if front and len(front) == 2:
+            (px, py), (qx, qy) = (float(front[0][0]), float(front[0][1])), (float(front[1][0]), float(front[1][1]))
+            cx = sum(float(p[0]) for p in poly) / len(poly)
+            cy = sum(float(p[1]) for p in poly) / len(poly)
+            nx, ny = -(qy - py), qx - px
+            if nx * (cx - px) + ny * (cy - py) < 0:
+                nx, ny = -nx, -ny
+            ln = math.hypot(nx, ny)
+            if ln > 1e-6:
+                nx, ny = nx / ln * STAIR_RISER_T, ny / ln * STAIR_RISER_T
+                rz0 = max(0.0, z1 - rise)
+                rz1 = z1 - STAIR_TREAD_T
+                if rz1 > rz0 + 1e-3:
+                    riser_poly = [[px, py], [qx, qy], [qx + nx, qy + ny], [px + nx, py + ny]]
+                    riser = _poly_solid(riser_poly, rz0, rz1 - rz0)
+                    if riser is not None:
+                        parts.append(riser)
+    return Part.makeCompound(parts) if parts else None
+
+
+def _stair_shape(pts: list[list[float]], stair: dict | None = None) -> Part.Shape | None:
+    """Create stair solid from geometry.json `stair` layout when present, else straight-flight fallback."""
+    if stair:
+        shape = _stair_from_layout(stair)
+        if shape is not None:
+            return shape
     xs = [float(p[0]) for p in pts]
     ys = [float(p[1]) for p in pts]
     x0, x1 = min(xs), max(xs)
@@ -349,25 +387,26 @@ def build(geometry_path: Path, out_dir: Path, name: str) -> None:
     g_items = _group("Items") if geo.get("items") else None
     g_removed = _group("RemovedWalls") if geo.get("removed_walls") else None
 
-    # Pre-build opening cutter shapes
+    # Pre-build opening cutter shapes keyed by host wall id (when present in geometry.json)
     openings = geo.get("openings", [])
-    cutter_shapes = [_opening_box_shape(op) for op in openings]
+    cutter_entries = [(op.get("wall"), _opening_box_shape(op)) for op in openings]
 
     plan_cut_shapes: list[Part.Shape] = []
     iso_cutaway_shapes: list[Part.Shape] = []
     step_objects = []
 
-    # 1. Walls (boolean cut by overlapping openings)
+    # 1. Walls (boolean cut by host-wall openings, falling back to bbox overlap when "wall" is absent)
     for w in geo.get("walls", []):
         solid = _poly_solid(w["polygon"], 0.0, float(w.get("height", 2450.0)))
         if solid is None:
             continue
-        for cshape in cutter_shapes:
-            if _bbox_overlaps(solid, cshape):
+        wid = w["id"]
+        for op_wall, cshape in cutter_entries:
+            if (op_wall is not None and op_wall == wid) or (op_wall is None and _bbox_overlaps(solid, cshape)):
                 try:
                     solid = solid.cut(cshape)
                 except Exception as exc:  # noqa: BLE001
-                    print(f"[freecad] NOTE wall {w['id']} boolean cut skipped: {exc}", flush=True)
+                    print(f"[freecad] NOTE wall {wid} boolean cut skipped: {exc}", flush=True)
         obj = _add_part(
             doc,
             g_walls,
@@ -420,7 +459,9 @@ def build(geometry_path: Path, out_dir: Path, name: str) -> None:
         kind = f.get("kind", "")
         z0 = float(f.get("z0", 0.0))
         fh = float(f["z1"]) - z0 if "z1" in f else _fixture_height(kind)
-        solid = _stair_shape(f["polygon"]) if "stair" in kind.lower() else _poly_solid(f["polygon"], z0, fh)
+        solid = (
+            _stair_shape(f["polygon"], f.get("stair")) if "stair" in kind.lower() else _poly_solid(f["polygon"], z0, fh)
+        )
         if solid is None:
             continue
         obj = _add_part(doc, g_fixtures, f["id"], solid, ifc_type="BuildingElementProxy", props={"FixtureKind": kind})

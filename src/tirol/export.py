@@ -59,6 +59,7 @@ def opening_boxes(plan: Plan) -> list[dict]:
         boxes.append(
             {
                 "id": o["id"],
+                "wall": o["wall"],
                 "kind": o["kind"],
                 "center": [round(cx + nx * t / 2, 1), round(cy + ny * t / 2, 1)],
                 "length": round(length, 1),

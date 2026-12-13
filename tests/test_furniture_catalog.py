@@ -79,3 +79,11 @@ def test_a_new_kind_gets_a_card_by_itself(monkeypatch):
 def test_own_models_are_all_on_the_page():
     assert set(catalog.ORDER) == set(catalog.OWN_GLBS)
     json.dumps(catalog.decor_cards())  # page data stays plain JSON
+
+
+def test_inline_missing_render_gives_actionable_error(monkeypatch, tmp_path):
+    monkeypatch.setattr(catalog, "OUT", tmp_path)
+    with pytest.raises(SystemExit, match="without --no-render"):
+        catalog._inline("renders/missing_front.png")
+    with pytest.raises(SystemExit, match="without --no-render"):
+        catalog._inline("decor/missing_card.jpg")

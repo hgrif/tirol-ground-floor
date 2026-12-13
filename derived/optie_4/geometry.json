@@ -871,6 +871,7 @@
  "openings": [
   {
    "id": "O_front_window",
+   "wall": "W_front",
    "kind": "window",
    "center": [
     1380.0,
@@ -884,6 +885,7 @@
   },
   {
    "id": "O_front_door",
+   "wall": "W_front",
    "kind": "door",
    "center": [
     4395.5,
@@ -897,6 +899,7 @@
   },
   {
    "id": "O_living_hall",
+   "wall": "W_entree",
    "kind": "door",
    "center": [
     3053.0,
@@ -911,6 +914,7 @@
   },
   {
    "id": "O_toilet",
+   "wall": "W_toilet",
    "kind": "door",
    "center": [
     3948.0,
@@ -924,6 +928,7 @@
   },
   {
    "id": "O_stair_kast",
+   "wall": "W_stair",
    "kind": "door",
    "center": [
     4235.0,
@@ -937,6 +942,7 @@
   },
   {
    "id": "O_berging_front",
+   "wall": "X_berging_front",
    "kind": "door",
    "center": [
     -1465.0,
@@ -950,6 +956,7 @@
   },
   {
    "id": "O_dining_window_l",
+   "wall": "X_rear_dining",
    "kind": "window",
    "center": [
     1430.0,
@@ -963,6 +970,7 @@
   },
   {
    "id": "O_dining_doors",
+   "wall": "X_rear_dining",
    "kind": "door_pair",
    "center": [
     2565.0,
@@ -977,6 +985,7 @@
   },
   {
    "id": "O_dining_window_r",
+   "wall": "X_rear_dining",
    "kind": "window",
    "center": [
     3705.0,
@@ -990,6 +999,7 @@
   },
   {
    "id": "O_kitchen_glazing_1",
+   "wall": "X_rear_kitchen",
    "kind": "window",
    "center": [
     -2105.8,
@@ -1003,6 +1013,7 @@
   },
   {
    "id": "O_kitchen_doors",
+   "wall": "X_rear_kitchen",
    "kind": "door_pair",
    "center": [
     -739.8,
@@ -1017,6 +1028,7 @@
   },
   {
    "id": "O_kitchen_glazing_2",
+   "wall": "X_rear_kitchen",
    "kind": "window",
    "center": [
     438.9,
@@ -1030,6 +1042,7 @@
   },
   {
    "id": "O_meterkast",
+   "wall": "W_mk",
    "kind": "door",
    "center": [
     3518.0,
@@ -1048,6 +1061,7 @@
   },
   {
    "id": "O_rear_merged",
+   "wall": "W_rear_orig",
    "kind": "opening",
    "center": [
     2525.0,
@@ -1061,6 +1075,7 @@
   },
   {
    "id": "O_berging_kitchen_new",
+   "wall": "X_berging_kitchen_new",
    "kind": "door",
    "center": [
     -1062.5,
@@ -1079,6 +1094,7 @@
   },
   {
    "id": "O_endwall_wide",
+   "wall": "W_left",
    "kind": "opening",
    "center": [
     -194.0,

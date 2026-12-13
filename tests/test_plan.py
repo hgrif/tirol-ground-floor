@@ -22,7 +22,10 @@ def test_original_house_matches_1985_drawing():
 
 def test_every_opening_resolves():
     plan = Plan.load()
-    assert len(opening_boxes(plan)) == len(plan.openings)
+    boxes = opening_boxes(plan)
+    assert len(boxes) == len(plan.openings)
+    by_id = {o["id"]: o["wall"] for o in plan.openings}
+    assert all(b["wall"] == by_id[b["id"]] for b in boxes)
 
 
 def test_footprint_plausible():
@@ -31,8 +34,9 @@ def test_footprint_plausible():
 
 
 def test_geometry_export_roundtrip():
-    geo = export_geometry(Plan.load())
+    geo = export_geometry(Plan.load(), out=None)
     assert {"walls", "rooms", "openings", "footprint"} <= geo.keys()
+    assert all("wall" in o for o in geo["openings"])
 
 
 def test_site_bearing_is_data_and_reaches_geometry():

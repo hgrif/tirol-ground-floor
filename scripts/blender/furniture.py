@@ -1944,7 +1944,7 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         f.box(0, 0.01, plinth, w, d - 0.02, h - plinth - top, front_mat, bevel=0.008)  # carcass/fronts
         _add_cabinet_seams(f, -d / 2 + 0.004, plinth, h - plinth - top, mats)
         top_mat = mats["kitchen_island_worktop"] if t == "kitchen_peninsula" else mats["kitchen_worktop"]
-        f.box(0, 0, h - top, w + 0.01, d + 0.01, top, top_mat, bevel=0.008)
+        f.box(0, 0, h - top, w, d, top, top_mat, bevel=0.008)
         if t == "kitchen_run" and "kitchen_backsplash" in mats:  # tiled band from worktop to wall-unit height
             z_wall = WALL_CABINET_Z0 - f.z0
             if z_wall > h + 0.1:
@@ -2084,39 +2084,41 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
                 (w / 2 - chaise_w + 0.10, -d / 2 + 0.10),
             ]:
                 f.cyl(sx, sy, 0.0, 0.04, 0.04, leg_h, mats["dining_wood"], segments=12)
-            # Base frames
-            f.box(0, main_ly, leg_h, w, main_d, 0.14, fab, bevel=0.03)
+            # Base frames (disjoint at the corner to avoid coplanar z-fighting)
+            base_top = leg_h + 0.14
+            f.box(-chaise_w / 2, main_ly, leg_h, w - chaise_w, main_d, 0.14, fab, bevel=0.03)
             f.box(chaise_lx, 0, leg_h, chaise_w, d, 0.14, fab, bevel=0.03)
             # Seat cushions
             n_cush = 3
             cw = (w - 2 * arm) / n_cush
+            seat_ly = d / 2 - (main_d + back) / 2
             for k in range(n_cush):
                 cx = -w / 2 + arm + cw * (k + 0.5)
                 f.box(
                     cx,
-                    main_ly - back * 0.35,
-                    leg_h + 0.14,
+                    seat_ly,
+                    base_top,
                     cw - 0.02,
-                    main_d - back,
-                    seat_h - leg_h - 0.14,
+                    main_d - back - 0.02,
+                    seat_h - base_top,
                     fab,
                     bevel=0.05,
                 )
-            # Chaise forward cushion
+            # Chaise forward cushion (stops cleanly at the main-run front edge)
             f.box(
-                chaise_lx - arm * 0.4,
+                chaise_lx - arm / 2,
                 -d / 2 + (d - main_d) / 2,
-                leg_h + 0.14,
+                base_top,
                 chaise_w - arm,
-                d - main_d + 0.04,
-                seat_h - leg_h - 0.14,
+                d - main_d - 0.02,
+                seat_h - base_top,
                 fab,
                 bevel=0.05,
             )
-            # Backrest + arms
-            f.box(0, d / 2 - back / 2, leg_h, w, back, h - leg_h, fab, bevel=0.06)
-            f.box(-w / 2 + arm / 2, main_ly, leg_h, arm, main_d, 0.62 - leg_h, fab, bevel=0.05)
-            f.box(w / 2 - arm / 2, main_ly, leg_h, arm, main_d, 0.62 - leg_h, fab, bevel=0.05)
+            # Backrest + arms (rest on top of the base frame; arms stop before the backrest)
+            f.box(0, d / 2 - back / 2, base_top, w, back, h - base_top, fab, bevel=0.06)
+            f.box(-w / 2 + arm / 2, seat_ly, base_top, arm, main_d - back, 0.62 - base_top, fab, bevel=0.05)
+            f.box(w / 2 - arm / 2, seat_ly, base_top, arm, main_d - back, 0.62 - base_top, fab, bevel=0.05)
             # Playful throw pillows (GLB pair if the style binds `sofa_pillows`)
             if _glb_pillow(f, -w / 2 + arm + 0.36, d / 2 - back - 0.20, seat_h):
                 return
@@ -2383,13 +2385,22 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         f.box(-0.037, d / 2 - 0.011, 0.9775, 0.105, 0.004, 0.115, mats["ceramic_white"], bevel=0.001)
         f.box(0.0585, d / 2 - 0.011, 0.9775, 0.062, 0.004, 0.115, mats["ceramic_white"], bevel=0.001)
 
-    elif t in ("toilet_wall_hung", "toilet_floor"):
+    elif t == "toilet_wall_hung":
         f.box(0, d / 2 - 0.08, 0.0, w, 0.16, 1.10, mats["walls"])
         f.cyl(0, -0.06, 0.22, w * 0.85, d * 0.72, 0.20, mats["ceramic_white"], segments=24)
 
+    elif t == "toilet_floor":
+        cistern_d = min(0.18, d * 0.30)
+        bowl_d = max(0.25, d - cistern_d)
+        bowl_ly = -d / 2 + bowl_d / 2
+        f.box(0, d / 2 - cistern_d / 2, 0.0, w, cistern_d, h, mats["ceramic_white"], bevel=0.012)
+        f.cyl(0, bowl_ly + 0.03, 0.0, w * 0.60, bowl_d * 0.70, 0.24, mats["ceramic_white"], segments=24)
+        f.cyl(0, bowl_ly, 0.24, w * 0.92, bowl_d, 0.17, mats["ceramic_white"], segments=24)
+
     elif t == "wall_tiles":  # tile layer on a wall face (style_tag picks the tile; default 50 mm grid, dark grout)
-        f.box(0, 0, 0.0, w, d, h, _wc_material("wc_tiles_grid_50", {
-            "color": it.get("color") or "#EFE8DC", "pattern": "tile_grid", "tile_size_mm": 50, "grout_mm": 2.5,
+        tile_hex = (it.get("color") or "#EFE8DC").strip().lstrip("#").lower()
+        f.box(0, 0, 0.0, w, d, h, _wc_material(f"wc_tiles_grid_50_{tile_hex}", {
+            "color": f"#{tile_hex}", "pattern": "tile_grid", "tile_size_mm": 50, "grout_mm": 2.5,
             "grout_color": "#4A4038", "roughness": 0.22}))  # fmt: skip
 
     elif t == "wc_wall_cabinet":  # flush handleless doors on the koof, push-to-open; seams = shadow gaps
@@ -2397,10 +2408,11 @@ def build_styled_item(it: dict, coll: bpy.types.Collection, mats: dict[str, bpy.
         gap = _wc_material("wc_shadow_gap", {"color": "#2A2622", "roughness": 0.8})
         f.box(0, 0.002, 0.0, w, d - 0.004, h, front)
         f.box(0, -d / 2 - 0.0005, 0.0, w, 0.002, 0.003, gap)  # joint with the clad koof below
-        f.box(0, -d / 2 - 0.0005, 0.0, 0.003, 0.002, h, gap)  # between the two doors
-        if w > 1.2:  # three doors on a wide wall
+        if w > 1.2:  # three even doors on a wide wall
             for sx in (-w / 6, w / 6):
                 f.box(sx, -d / 2 - 0.0005, 0.0, 0.003, 0.002, h, gap)
+        else:  # two even doors
+            f.box(0, -d / 2 - 0.0005, 0.0, 0.003, 0.002, h, gap)
 
     elif t == "hand_basin" and it.get("style_tag") == "walnut_vanity":
         # Reference photo 2026-12-10: small walnut cabinet under a white ceramic basin top, matte-black tap,

@@ -230,7 +230,7 @@
   },
   "Group": {
    "additionalProperties": false,
-   "description": "Switching group. ``control``: \"switch\" = operated by wall switches (must appear in a switch's `controls`);\n\"local\" = switch on the fitting / pull cord (floor lamp, meter-cupboard light); \"socket\" = a plug-in lamp on a\nsocket switched by another group (see Socket.switched_by).",
+   "description": "Switching group. ``control``: \"switch\" = operated by wall switches (must appear in a switch's `controls`;\nswitched plug-in lamps attach via ``Socket.switched_by`` referencing a \"switch\" group); \"local\" = switch on the\nfitting / pull cord (floor lamp, meter-cupboard light).",
    "properties": {
     "id": {
      "title": "Id",

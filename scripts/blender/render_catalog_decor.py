@@ -67,6 +67,7 @@ def block(x, y, z0, w, d, h, mat, soft: float = 0.006) -> None:
 def reset(glow: list | None) -> None:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     fu._GLB_CACHE.clear()  # its meshes went with the old scene
+    fu._PERSON_MATS.clear()
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.samples = SAMPLES
@@ -84,11 +85,11 @@ def reset(glow: list | None) -> None:
     sc.world = w
 
 
-def build(part: dict, style: dict) -> None:
+def build(part: dict, style: dict, mats: dict | None = None) -> dict | None:
     coll = bpy.context.scene.collection
     if part.get("kind"):
         decor_props.BUILDERS[part["kind"]](fu.StyledItemFrame(part, coll), part, random.Random(part["id"]))
-        return
+        return mats
     f, t = fu.StyledItemFrame(part, coll), part["type"]
     if t == "floor_lamp":
         fu.build_floor_lamp(f, fu.lamp_lacquer_material(part.get("color")), materials.warm_emission("bulb", 10.0))
@@ -97,7 +98,10 @@ def build(part: dict, style: dict) -> None:
         fu.build_wall_light(f, fu.opal_glass_material())
         point(part["id"], (0, 0, f.z0 + f.h / 2), 0.5, 0.05)
     else:
-        fu.build_styled_item(part, coll, materials.build_style_palette(style), style)
+        if mats is None:
+            mats = materials.build_style_palette(style)
+        fu.build_styled_item(part, coll, mats, style)
+    return mats
 
 
 def point(name: str, loc, watt: float, size: float) -> None:
@@ -186,8 +190,9 @@ def run(job: dict, style: dict) -> None:
         one = job["parts"][0]
         at = one["w"] / 2 + PANE * 500
         job["parts"] = [{**one, "id": f"{one['id']}_{n}", "center": [sx * at, 0]} for n, sx in ((1, -1), (2, 1))]
+    mats: dict | None = None
     for part in job["parts"]:
-        build(part, style)
+        mats = build(part, style, mats)
     lo, hi = bbox(list(bpy.context.scene.objects))
     stage, rep = job["stage"], job["parts"][0]
     if stage == "hang":  # frame the piece, not its cord

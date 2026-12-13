@@ -114,10 +114,13 @@ def render(force: bool) -> None:
     with render_queue.render_slot("furniture_catalog", root=ROOT):
         subprocess.run(cmd, check=True)
     for p in RENDERS.glob("*_three_quarter.png"):  # the perspective views as JPEG (no alpha; 5x smaller)
-        Image.open(p).convert("RGB").save(p.with_suffix(".jpg"), quality=88)
+        with Image.open(p) as raw:
+            raw.convert("RGB").save(p.with_suffix(".jpg"), quality=88)
         p.unlink()
     for p in RENDERS.glob("*_front.png"):  # smaller, and without Blender's render date (same picture = same file)
-        Image.open(p).save(p, optimize=True)
+        with Image.open(p) as im:
+            im.load()
+            im.save(p, optimize=True)
     stamp_file.write_text(json.dumps({"sha256": stamp}, indent=2) + "\n")
 
 
@@ -134,7 +137,8 @@ def _products() -> dict[str, dict]:
 def _photo(src: Path, name: str) -> str:
     PHOTOS.mkdir(parents=True, exist_ok=True)
     dst = PHOTOS / f"{name}.jpg"
-    im = Image.open(src).convert("RGB")
+    with Image.open(src) as raw:
+        im = raw.convert("RGB")
     im.thumbnail((1100, 1100))
     im.save(dst, quality=85)
     return f"photos/{dst.name}"
@@ -152,7 +156,11 @@ def items() -> list[dict]:
         w, h, d = (round(v * 1000) for v in info["dimensions"])
         stem = Path(OWN_GLBS[k]["path"]).stem
         front = RENDERS / f"{stem}_front.png"
-        fw, fh = Image.open(front).size if front.exists() else (0, 0)
+        if front.exists():
+            with Image.open(front) as im:
+                fw, fh = im.size
+        else:
+            fw, fh = 0, 0
         p = None if k in OWN_DESIGN else prods.get(k)  # a variation of ours is not the shop product it derives from
         if p:
             dims = p.get("dimensions_mm", {})
@@ -409,7 +417,8 @@ def _size(specs: list[dict]) -> str:
 
 def _image_colours(path: Path, n: int = 5) -> list[str]:
     """The n most common colours of a picture that are clearly different from each other."""
-    im = Image.open(path).convert("RGB").resize((120, 120), Image.Resampling.BOX).quantize(32)
+    with Image.open(path) as raw:
+        im = raw.convert("RGB").resize((120, 120), Image.Resampling.BOX).quantize(32)
     pal, out = im.getpalette(), []
     for _, i in sorted(im.getcolors(), reverse=True):
         c = pal[i * 3 : i * 3 + 3]
@@ -675,7 +684,8 @@ def _colour_block_group() -> None:
     im = Image.new("RGB", tuple(round((v + 2 * pad) * scale * ss) for v in (w, h)), "#DDD5C8")
     for p in m["pieces"].values():
         size = (round(p["w_mm"] * scale * ss), round(p["h_mm"] * scale * ss))
-        art = Image.open(ROOT / p["image"]).convert("RGB").resize(size)
+        with Image.open(ROOT / p["image"]) as raw:
+            art = raw.convert("RGB").resize(size)
         mask = Image.new("L", size, 0 if p["shape"] == "round" else 255)
         if p["shape"] == "round":
             ImageDraw.Draw(mask).ellipse((0, 0, size[0] - 1, size[1] - 1), fill=255)
@@ -709,14 +719,26 @@ def _inline(v):
     if isinstance(v, list):
         return [_inline(x) for x in v]
     if isinstance(v, str) and v.startswith(("decor/", "assets/art/", "data/products/")):  # small pictures of the cards
-        im = Image.open((OUT if v.startswith("decor/") else ROOT) / v).convert("RGB")
+        src = (OUT if v.startswith("decor/") else ROOT) / v
+        if not src.exists():
+            raise SystemExit(
+                f"furniture catalog: missing image {src} (run scripts/build_furniture_catalog.py without --no-render)"
+            )
+        with Image.open(src) as raw:
+            im = raw.convert("RGB")
         im.thumbnail((CARD_PX, CARD_PX), Image.Resampling.LANCZOS)
         buf = io.BytesIO()
         im.save(buf, "JPEG", quality=78, optimize=True)
         return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
     if isinstance(v, str) and v.startswith(("photos/", "renders/")):
+        src = OUT / v
+        if not src.exists():
+            raise SystemExit(
+                f"furniture catalog: missing render/photo {src} "
+                "(run scripts/build_furniture_catalog.py without --no-render to generate renders)"
+            )
         mime = "image/png" if v.endswith(".png") else "image/jpeg"
-        return f"data:{mime};base64," + base64.b64encode((OUT / v).read_bytes()).decode()
+        return f"data:{mime};base64," + base64.b64encode(src.read_bytes()).decode()
     return v
 
 

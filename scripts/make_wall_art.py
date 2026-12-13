@@ -31,7 +31,7 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "data/inspiratie/tirol-woonkamer/16_504121752062056105.jpg"
@@ -62,7 +62,9 @@ def _edge(profile: np.ndarray, inner: np.ndarray, wall: np.ndarray, frm: int, to
     raise ValueError("no edge found")
 
 
-def measure(im: np.ndarray) -> tuple[np.ndarray, dict[str, dict]]:
+def measure(im: np.ndarray | Image.Image) -> tuple[np.ndarray, dict[str, dict]]:
+    if isinstance(im, Image.Image):
+        im = np.asarray(ImageOps.exif_transpose(im).convert("RGB"), dtype=np.float64)
     wall = np.median(np.concatenate([im[:100].reshape(-1, 3), im[-150:].reshape(-1, 3)]), axis=0)
     out = {}
     for pid, (_name, _shape, (x0, y0, x1, y1)) in SEEDS.items():
@@ -98,7 +100,8 @@ def crop(box: tuple[int, int, int, int], shape: str, vcorr: float, dest: Path) -
 
 
 def main() -> None:
-    im = np.asarray(Image.open(SRC).convert("RGB"), dtype=np.float64)
+    with Image.open(SRC) as raw:
+        im = np.asarray(ImageOps.exif_transpose(raw).convert("RGB"), dtype=np.float64)
     wall, found = measure(im)
     discs = [found[p]["box"] for p, s in SEEDS.items() if s[1] == "round"]
     vcorr = float(np.mean([(b[2] - b[0] + 1) / (b[3] - b[1] + 1) for b in discs]))

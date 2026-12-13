@@ -31,7 +31,7 @@ from tirol.design.render_plan import (
     _setup_axes,
     plan_bounds,
 )
-from tirol.lighting.checks import HOUSE_SLAB, LightingReport
+from tirol.lighting.checks import LightingReport, house_slab
 from tirol.lighting.model import LightingPlan, PlacedFixture
 from tirol.paths import outputs
 
@@ -56,7 +56,7 @@ def _draw_ceiling_zones(ax, av: AppliedVariant) -> None:
         ax.add_patch(MplPolygon(list(poly.exterior.coords), closed=True, fc=fc, ec="#9ca3af", hatch=hatch,
                                 lw=0.4, alpha=0.35, zorder=4))  # fmt: skip
 
-    patch(HOUSE_SLAB, "concrete")
+    patch(house_slab(av.base), "concrete")
     for rf in av.plan.roof_features:
         if rf.get("kind") == "rooflight_strip":
             from shapely.geometry import Polygon
@@ -159,12 +159,13 @@ def _draw_switches(ax, lp: LightingPlan, cols: dict[str, str], codes: dict[str, 
 
 
 def _draw_sockets(ax, lp: LightingPlan) -> None:
+    circuits = {c.id: c for c in lp.circuits}
     for k in lp.sockets:
         if k.kind == "data":
             ax.add_patch(MplPolygon([(k.x - R, k.y - R * 0.8), (k.x + R, k.y - R * 0.8), (k.x, k.y + R)], closed=True,
                                     fc="#0ea5e9", ec="white", lw=0.5, zorder=11))  # fmt: skip
             continue
-        ded = k.appliance is not None and k.kind != "worktop"
+        ded = bool(k.circuit and k.circuit in circuits and circuits[k.circuit].kind == "dedicated")
         fc = "#b91c1c" if ded else ("#16a34a" if k.kind == "outdoor" else "#374151")
         ax.add_patch(Wedge((k.x, k.y), R * 1.05, 0, 180, fc=fc, ec="white", lw=0.5, zorder=11))
         ax.plot([k.x - R * 1.05, k.x + R * 1.05], [k.y, k.y], color=fc, lw=1.0, zorder=11)

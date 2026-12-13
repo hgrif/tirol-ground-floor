@@ -28,10 +28,25 @@ from tirol.design.apply import AppliedVariant
 from tirol.design.checks_common import BASE_ZONES, Finding
 from tirol.export import opening_boxes
 from tirol.lighting.model import LIGHT_TYPES, LightingPlan, PlacedFixture, place_fixtures
-from tirol.plan import footprint, room_polygon, wall_solid
+from tirol.plan import Plan, footprint, room_polygon, wall_solid
 from tirol.products import PRODUCTS_DIR
 
-HOUSE_SLAB = box(0, 0, 5200, 8400)  # 1985 house inner 5200 x 8400 (1985 drawing p.16): concrete 1st-floor slab
+HOUSE_SLAB = box(0, 0, 5200, 8400)  # fallback 1985 house inner 5200 x 8400 (1985 drawing p.16): concrete 1st-floor slab
+
+
+def house_slab(plan: Plan) -> Polygon:
+    """Derive the 1985 concrete 1st-floor slab polygon dynamically from plan walls (falling back to HOUSE_SLAB)."""
+    walls = {w["id"]: w for w in plan.walls}
+    if {"W_left", "W_party", "W_front", "W_rear_orig"} <= walls.keys():
+        x0 = float(walls["W_left"]["path"][0][0])
+        x1 = float(walls["W_party"]["path"][0][0])
+        y0 = float(walls["W_front"]["path"][0][1])
+        y1 = float(walls["W_rear_orig"]["path"][0][1])
+        if x1 > x0 and y1 > y0:
+            return box(x0, y0, x1, y1)
+    return HOUSE_SLAB
+
+
 LM_PER_M2 = {  # target light output per zone (lm/m2), residential rule of thumb
     "living": 150, "kitchen": 300, "dining": 200, "kitchen_dining": 250, "study": 300, "bedroom": 100,
     "hall": 100, "circulation": 100, "stair": 100, "wc": 150, "bathroom": 300, "utility": 150,
@@ -86,7 +101,25 @@ class _Geo:
         self.rooms = {r["id"]: r for r in av.plan.rooms}
         self.room_polys = {rid: room_polygon(r) for rid, r in self.rooms.items()}
         self.walls = unary_union([wall_solid(w) for w in av.plan.walls])
+        self.opening_boxes = opening_boxes(av.plan)
+        by_wall_full: dict[str, list[Polygon]] = {}
+        walls_by_id = {w["id"]: w for w in av.plan.walls}
+        for b in self.opening_boxes:
+            wid = b.get("wall")
+            if wid and wid in walls_by_id and b.get("z1", 2100) >= walls_by_id[wid].get("height", 2450) - 50:
+                by_wall_full.setdefault(wid, []).append(_box_poly(b))
+        ceil_solids = []
+        for w in av.plan.walls:
+            if w.get("height", 2450) < 2000:
+                continue
+            sol = wall_solid(w)
+            if cuts := by_wall_full.get(w["id"]):
+                sol = sol.difference(unary_union(cuts))
+            if not sol.is_empty:
+                ceil_solids.append(sol)
+        self.ceiling_walls = unary_union(ceil_solids) if ceil_solids else Polygon()
         self.building = unary_union([footprint(av.plan), *self.room_polys.values()])
+        self.house_slab = house_slab(av.base)
         self.rooflights = [
             Polygon(rf["polygon"]) for rf in av.plan.roof_features if rf.get("kind") == "rooflight_strip"
         ]
@@ -110,11 +143,66 @@ class _Geo:
         pt = Point(p)
         if any(rl.buffer(1).contains(pt) for rl in self.rooflights):
             return "rooflight"
-        if HOUSE_SLAB.buffer(1).contains(pt):
+        if self.house_slab.buffer(1).contains(pt):
             return "concrete"
         if self.shed is not None and self.shed.buffer(1).contains(pt):
             return "unknown"
         return "timber"
+
+
+def _fixture_room_lumens(f: PlacedFixture, g: _Geo) -> dict[str, float]:
+    """Split a fixture's lumens across the room(s) it illuminates (multi-room tracks & strips)."""
+    if f.spec.outdoor:
+        return {}
+    if f.type.linear:
+        if f.type.mount == "track" and f.points:
+            per_spot = f.lumens / len(f.points)
+            out: dict[str, float] = {}
+            for q in f.points:
+                rid = g.room_of(q)
+                if rid:
+                    out[rid] = out.get(rid, 0.0) + per_spot
+            if out:
+                return out
+        elif f.length > 0:
+            line = LineString(f.spec.path)
+            lens = {rid: line.intersection(poly).length for rid, poly in g.room_polys.items()}
+            lens = {rid: ln for rid, ln in lens.items() if ln > 1e-6}
+            total = sum(lens.values())
+            if total > 1e-6:
+                return {rid: f.lumens * ln / total for rid, ln in lens.items()}
+    rid = g.room_of(f.anchor)
+    return {rid: f.lumens} if rid else {}
+
+
+def _exterior_door_room(b: dict, g: _Geo) -> str | None:
+    """Return the interior room an exterior door opens into (by inward approach), or None for interior doors."""
+    door = _box_poly(b)
+    if g.building.buffer(-1).contains(door.buffer(200)):
+        return None
+    cx, cy = b["center"]
+    ang = b["angle_rad"]
+    nx, ny = -math.sin(ang), math.cos(ang)
+    half_d = b["depth"] / 2.0
+    for step in (150.0, 350.0):
+        off = half_d + step
+        inward_pts = [
+            pt for sgn in (1.0, -1.0) if g.building.contains(pt := Point(cx + sgn * nx * off, cy + sgn * ny * off))
+        ]
+        for pt in inward_pts:
+            for rid, poly in g.room_polys.items():
+                if poly.contains(pt):
+                    return rid
+    rids = [rid for rid, poly in g.room_polys.items() if poly.distance(door) < 160]
+    if not rids:
+        return None
+    ref = Point(cx, cy)
+    for sgn in (1.0, -1.0):
+        pt = Point(cx + sgn * nx * (half_d + 150.0), cy + sgn * ny * (half_d + 150.0))
+        if g.building.contains(pt):
+            ref = pt
+            break
+    return min(rids, key=lambda rid: g.room_polys[rid].distance(ref))
 
 
 def _shape(f: PlacedFixture):
@@ -183,8 +271,14 @@ def check_lighting(av: AppliedVariant, lp: LightingPlan) -> LightingReport:
         if g.room_of(p) is None:
             add("placement", "warning", f"{f.id}: not in (or against) any room", [f.id], p)
         if f.type.linear:
-            if g.walls.contains(LineString(f.spec.path)):
+            line = LineString(f.spec.path)
+            if g.walls.contains(line):
                 add("placement", "warning", f"{f.id}: runs inside a wall", [f.id], p)
+            else:
+                wall_geom = g.ceiling_walls if f.type.ceiling else g.walls
+                inter = line.intersection(wall_geom.buffer(-5))
+                if inter.length > 5.0:
+                    add("placement", "warning", f"{f.id}: crosses a solid wall ({inter.length:.0f} mm)", [f.id], p)
         elif g.walls.buffer(-5).contains(Point(p)):
             add("placement", "warning", f"{f.id}: sits inside a wall", [f.id], p)
         if not f.type.ceiling:
@@ -216,12 +310,12 @@ def check_lighting(av: AppliedVariant, lp: LightingPlan) -> LightingReport:
 
     # --- light output per room ----------------------------------------------------------------------------------
     per_room: dict[str, float] = {}
+    fixture_rooms: dict[str, dict[str, float]] = {}
     for f in fixtures:
-        if f.spec.outdoor:
-            continue
-        rid = g.room_of(f.anchor)
-        if rid:
-            per_room[rid] = per_room.get(rid, 0.0) + f.lumens
+        split = _fixture_room_lumens(f, g)
+        fixture_rooms[f.id] = split
+        for rid, lm in split.items():
+            per_room[rid] = per_room.get(rid, 0.0) + lm
     rooms: list[RoomLight] = []
     for rid, r in g.rooms.items():
         zone = g.zone_of_room(rid)
@@ -247,18 +341,19 @@ def check_lighting(av: AppliedVariant, lp: LightingPlan) -> LightingReport:
         if f.type.mount != "pendant" or f.z is None:
             continue
         p = Point(f.anchor)
-        below = [it for it in av.items if it.footprint.contains(p) and it.h < 1300 and not it.lib.soft]
+        below = [it for it in av.items if it.footprint.contains(p) and (it.z0 + it.h) < 1300 and not it.lib.soft]
         if f.spec.item and f.spec.z is not None and abs(g.items[f.spec.item].z0 - f.spec.z) > 1:
             add("pendants", "info",
                 f"{f.id}: planned underside {f.spec.z:.0f}, but item {f.spec.item} is modelled at "
                 f"{g.items[f.spec.item].z0:.0f} (library default): the renders show it at that height.", [f.id])  # fmt: skip
         if below:
-            it = max(below, key=lambda i: i.h)
-            gap = f.z - it.h
+            it = max(below, key=lambda i: i.z0 + i.h)
+            top = it.z0 + it.h
+            gap = f.z - top
             lo, hi = (650, 850) if it.lib.counter else (550, 800)
             if not lo <= gap <= hi:
                 add("pendants", "warning",
-                    f"{f.id}: underside {gap:.0f} above {it.id} (aim {lo}-{hi}): hang it at ~{it.h + (lo + hi) / 2:.0f}",
+                    f"{f.id}: underside {gap:.0f} above {it.id} (aim {lo}-{hi}): hang it at ~{top + (lo + hi) / 2:.0f}",
                     [f.id, it.id], f.anchor)  # fmt: skip
         elif f.z < 2000:
             add("pendants", "warning", f"{f.id}: underside at {f.z:.0f} over open floor (head height, aim >= 2000)",
@@ -280,8 +375,7 @@ def check_lighting(av: AppliedVariant, lp: LightingPlan) -> LightingReport:
     # --- switches -------------------------------------------------------------------------------------------------
     group_rooms: dict[str, set[str]] = {}
     for f in fixtures:
-        rid = None if f.spec.outdoor else g.room_of(f.anchor)
-        if rid:
+        for rid in fixture_rooms.get(f.id, ()):
             group_rooms.setdefault(f.spec.group, set()).add(rid)
     for s in lp.switches:
         if g.walls.distance(Point(s.x, s.y)) > 200:
@@ -297,18 +391,20 @@ def check_lighting(av: AppliedVariant, lp: LightingPlan) -> LightingReport:
         if not ok:
             add("switches", "warning", f"{rid}: no switch for its light within {SWITCH_REACH:.0f} mm of the room",
                 [rid], _centre(poly))  # fmt: skip
-    bpoly = g.building
-    for b in opening_boxes(av.plan):
+    for b in g.opening_boxes:
         if b["kind"] not in ("door", "door_pair", "sliding_door"):
             continue
-        door = _box_poly(b)
-        rids = [rid for rid, poly in g.room_polys.items() if poly.distance(door) < 160]
-        outside = not bpoly.buffer(-1).contains(door.buffer(200))
-        if not outside or not rids:
+        rid = _exterior_door_room(b, g)
+        if not rid:
             continue
-        rid = rids[0]
+        door = _box_poly(b)
+        rpoly = g.room_polys[rid]
         gids = room_switched_groups.get(rid, set())
-        near = [s for s in lp.switches if door.distance(Point(s.x, s.y)) <= SWITCH_REACH]
+        near = [
+            s
+            for s in lp.switches
+            if door.distance(Point(s.x, s.y)) <= SWITCH_REACH and rpoly.distance(Point(s.x, s.y)) <= 200
+        ]
         if gids and not any(set(s.controls) & gids for s in near):
             add("switches", "warning", f"exterior door {b['id']}: no switch for {rid}'s light within "
                 f"{SWITCH_REACH:.0f} mm inside it", [b["id"], rid], tuple(b["center"]))  # fmt: skip
@@ -341,6 +437,49 @@ def check_lighting(av: AppliedVariant, lp: LightingPlan) -> LightingReport:
                         [it.id], p)  # fmt: skip
             elif not cand:
                 add("appliances", "info", f"{it.id}: {role} has no socket marked for it nearby", [it.id])
+    support_items = [
+        it for it in av.items if it.lib.counter or it.lib.category in ("kitchen", "storage", "appliance", "technical")
+    ]
+    for k in lp.sockets:
+        pt = Point(k.x, k.y)
+        if k.kind == "outdoor":
+            if g.building.buffer(-50).contains(pt):
+                add("sockets", "warning", f"{k.id}: outdoor socket lies inside the building", [k.id], (k.x, k.y))
+            continue
+        if not g.building.buffer(150).contains(pt):
+            add("sockets", "warning", f"{k.id}: socket lies outside the building footprint", [k.id], (k.x, k.y))
+            continue
+        if k.kind != "floor":
+            dw = g.walls.distance(pt)
+            di = min((it.footprint.distance(pt) for it in support_items), default=math.inf)
+            if min(dw, di) > 200:
+                add(
+                    "sockets",
+                    "warning",
+                    f"{k.id}: not on a wall, counter or cabinet (> 200 mm from any)",
+                    [k.id],
+                    (k.x, k.y),
+                )
+            for b in g.opening_boxes:
+                if b["kind"] not in ("door", "door_pair", "sliding_door", "window", "opening"):
+                    continue
+                if not (b.get("z0", 0) <= k.z <= b.get("z1", 2100)):
+                    continue
+                dx, dy = k.x - b["center"][0], k.y - b["center"][1]
+                ca, sa = math.cos(b["angle_rad"]), math.sin(b["angle_rad"])
+                u = dx * ca + dy * sa
+                v = -dx * sa + dy * ca
+                if abs(u) < b["length"] / 2.0 and abs(v) <= b["depth"] / 2.0 + 30.0:
+                    add(
+                        "sockets",
+                        "warning",
+                        f"{k.id}: sits inside opening {b['id']} ({b['kind']}, "
+                        f"z={b.get('z0', 0):.0f}-{b.get('z1', 2100):.0f} vs socket z={k.z:.0f})",
+                        [k.id, b["id"]],
+                        (k.x, k.y),
+                    )
+                    break
+
     sock_rooms: dict[str, int] = {}
     for k in lp.sockets:
         if k.kind == "data" or k.appliance:
@@ -359,7 +498,12 @@ def check_lighting(av: AppliedVariant, lp: LightingPlan) -> LightingReport:
             n = sum(1 for k in lp.sockets if k.kind in ("worktop", "wall") and k.z >= 850 and not k.appliance
                     and it.footprint.buffer(600).contains(Point(k.x, k.y)))  # fmt: skip
             if n < 3:
-                add("sockets", "warning", f"{it.id}: {n} worktop socket boxes (aim >= 3)", [it.id, rid or ""])
+                add(
+                    "sockets",
+                    "warning",
+                    f"{it.id}: {n} worktop socket boxes (aim >= 3)",
+                    [it.id, *([rid] if rid else [])],
+                )
 
     return LightingReport(av.name, out, rooms, fixtures, {c: len(p) for c, p in points.items()}, zones)
 

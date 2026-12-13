@@ -177,6 +177,9 @@ def load_style_json(style_arg: str | None) -> dict | None:
 
 def reset_scene() -> None:
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    _ITEM_MATS.clear()
+    styled_furniture._PERSON_MATS.clear()
+    styled_furniture._GLB_CACHE.clear()
     s = bpy.context.scene
     s.unit_settings.system = "METRIC"
     s.unit_settings.length_unit = "METERS"
@@ -2317,72 +2320,47 @@ def render_conditioning_passes(
     if not eye_keys:
         return []
 
-    # Save current engine / world / view settings so we restore them cleanly
+    # Save current engine / world / view / visibility settings so we restore them cleanly even on error
     orig_engine = s.render.engine
     orig_vt = s.view_settings.view_transform
+    orig_cam = s.camera
+    orig_res = (s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage)
+    orig_freestyle = s.render.use_freestyle
+    orig_line_thickness = s.render.line_thickness
+    orig_mat_override = vl.material_override
+    orig_lc = {name: c.exclude for name, c in lc.items()}
     wnt = s.world.node_tree
     bg_node = wnt.nodes["Background"]
     wout_surf = wnt.nodes["World Output"].inputs["Surface"]
     orig_world_from = wout_surf.links[0].from_socket if wout_surf.links else None
     orig_bg_col = tuple(bg_node.inputs["Color"].default_value)
     orig_bg_str = bg_node.inputs["Strength"].default_value
-    # Connect flat Background directly to World Output during passes so HDRI sky does not bleed into depth/edges
-    if orig_world_from is not None and orig_world_from != bg_node.outputs["Background"]:
-        wnt.links.new(bg_node.outputs["Background"], wout_surf)
 
     # Use EEVEE for fast passes unless Cycles was requested (e.g. headless CPU without GPU/Metal)
     use_cycles = orig_engine == "CYCLES"
-    if not use_cycles:
-        ids = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
-        eevee_id = "BLENDER_EEVEE" if "BLENDER_EEVEE" in ids else "BLENDER_EEVEE_NEXT"
-        s.render.engine = eevee_id
-    s.render.resolution_x, s.render.resolution_y = res
-    s.render.resolution_percentage = 100
+    orig_cycles_state = (
+        {
+            "samples": s.cycles.samples,
+            "use_denoising": getattr(s.cycles, "use_denoising", True),
+            "adaptive_min_samples": getattr(s.cycles, "adaptive_min_samples", 0),
+            "adaptive_threshold": getattr(s.cycles, "adaptive_threshold", 0.05),
+            "max_bounces": getattr(s.cycles, "max_bounces", 4),
+            "diffuse_bounces": getattr(s.cycles, "diffuse_bounces", 2),
+            "glossy_bounces": getattr(s.cycles, "glossy_bounces", 2),
+        }
+        if use_cycles
+        else {}
+    )
+    orig_eevee_samples = getattr(s.eevee, "taa_render_samples", None) if not use_cycles else None
 
-    for name in ["Walls", "WallsPlanCut", "WallsCutaway"]:
-        lc[name].exclude = name != "Walls"
-    lc["Ceilings"].exclude = False
-    lc["Labels"].exclude = True
-    if "ScaleFigures" in lc:
-        lc["ScaleFigures"].exclude = True  # keep conditioning passes free of low-poly mannequins
-    if "Exterior" in lc:
-        lc["Exterior"].exclude = True  # keep conditioning passes strictly on interior + openings
-    if "Neighbours" in lc:
-        lc["Neighbours"].exclude = True
-
-    # Hide glass panes during clay/depth/edges so windows don't occlude depth or edges
     glass_obs = [ob for ob in cols["Openings"].objects if ob.get("kind") == "glass"]
-    for ob in glass_obs:
-        ob.hide_render = True
     # High-poly organic foliage (e.g. 70k-poly potted plants) stalls single-threaded Freestyle edge extraction
     foliage_obs = (
         [ob for ob in cols.get("Items", ()).objects if ob.get("item_type") in ("plant", "plant_floor")]
         if "Items" in cols
         else []
     )
-
-    clay_mat = styled_materials.clay_override_material()
-    depth_mat = styled_materials.depth_override_material(near_m=0.4, far_m=13.0)
-    white_mat = styled_materials.white_emission_material()
-
-    # Configure Freestyle lineset once (enable frustum culling so off-screen meshes are skipped)
-    s.render.line_thickness = 1.4
-    if hasattr(vl.freestyle_settings, "use_culling"):
-        vl.freestyle_settings.use_culling = True
-    if vl.freestyle_settings.linesets:
-        ls = vl.freestyle_settings.linesets[0]
-    else:
-        ls = vl.freestyle_settings.linesets.new("ArchEdges")
-    ls.select_silhouette = True
-    ls.select_border = True
-    ls.select_crease = True
-    ls.select_edge_mark = False
-    ls.select_material_boundary = False
-    vl.freestyle_settings.crease_angle = math.radians(135.0)
-    if ls.linestyle is None:
-        ls.linestyle = bpy.data.linestyles.new("ArchLineStyle")
-    ls.linestyle.color = (0.0, 0.0, 0.0)
-    ls.linestyle.thickness = 1.4
+    orig_hide = {ob: ob.hide_render for ob in [*glass_obs, *foliage_obs]}
 
     def _set_pass_samples(
         n_eevee: int,
@@ -2406,91 +2384,128 @@ def render_conditioning_passes(
         else:
             s.eevee.taa_render_samples = n_eevee
 
-    orig_cycles_state = (
-        {
-            "samples": s.cycles.samples,
-            "use_denoising": getattr(s.cycles, "use_denoising", True),
-            "adaptive_min_samples": getattr(s.cycles, "adaptive_min_samples", 0),
-            "adaptive_threshold": getattr(s.cycles, "adaptive_threshold", 0.05),
-            "max_bounces": getattr(s.cycles, "max_bounces", 4),
-            "diffuse_bounces": getattr(s.cycles, "diffuse_bounces", 2),
-            "glossy_bounces": getattr(s.cycles, "glossy_bounces", 2),
-        }
-        if use_cycles
-        else {}
-    )
-
     out_files: list[Path] = []
-    for key in eye_keys:
-        cam_name = key.split("/", 1)[1] if "/" in key else key
-        pdir = passes_dir / cam_name
-        pdir.mkdir(parents=True, exist_ok=True)
-        s.camera = cams[key]
-        prx, pry = (res[1], res[0]) if cams[key].get("orientation") == "portrait" else res
-        s.render.resolution_x, s.render.resolution_y = prx, pry
-        tp = time.monotonic()
+    try:
+        # Connect flat Background directly to World Output during passes so HDRI sky does not bleed into depth/edges
+        if orig_world_from is not None and orig_world_from != bg_node.outputs["Background"]:
+            wnt.links.new(bg_node.outputs["Background"], wout_surf)
 
-        # 1. Clay pass
-        lc["Lights"].exclude = False
-        _set_pass_samples(16, 12, denoise=True, max_bounces=2, diffuse_bounces=2, glossy_bounces=0)
-        s.render.use_freestyle = False
-        s.view_settings.view_transform = orig_vt
-        bg_node.inputs["Color"].default_value = (0.95, 0.96, 0.98, 1.0)
-        bg_node.inputs["Strength"].default_value = 0.85
-        vl.material_override = clay_mat
-        f_clay = pdir / "clay.png"
-        s.render.filepath = str(f_clay)
-        bpy.ops.render.render(write_still=True)
-        out_files.append(f_clay)
+        if not use_cycles:
+            ids = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
+            eevee_id = "BLENDER_EEVEE" if "BLENDER_EEVEE" in ids else "BLENDER_EEVEE_NEXT"
+            s.render.engine = eevee_id
+        s.render.resolution_x, s.render.resolution_y = res
+        s.render.resolution_percentage = 100
 
-        # 2. Depth pass (pure emission camera depth: 0 bounces, no lights needed)
-        lc["Lights"].exclude = True
-        _set_pass_samples(8, 2, denoise=False, max_bounces=0, diffuse_bounces=0, glossy_bounces=0)
-        s.view_settings.view_transform = "Standard"
-        bg_node.inputs["Color"].default_value = (0.0, 0.0, 0.0, 1.0)
-        bg_node.inputs["Strength"].default_value = 1.0
-        vl.material_override = depth_mat
-        f_depth = pdir / "depth.png"
-        s.render.filepath = str(f_depth)
-        bpy.ops.render.render(write_still=True)
-        out_files.append(f_depth)
+        for name in ["Walls", "WallsPlanCut", "WallsCutaway"]:
+            lc[name].exclude = name != "Walls"
+        lc["Ceilings"].exclude = False
+        lc["Labels"].exclude = True
+        if "ScaleFigures" in lc:
+            lc["ScaleFigures"].exclude = True  # keep conditioning passes free of low-poly mannequins
+        if "Exterior" in lc:
+            lc["Exterior"].exclude = True  # keep conditioning passes strictly on interior + openings
+        if "Neighbours" in lc:
+            lc["Neighbours"].exclude = True
 
-        # 3. Freestyle edges pass (flat white emission + Freestyle: 0 bounces, 1 sample, no lights)
-        for ob in foliage_obs:
+        # Hide glass panes during clay/depth/edges so windows don't occlude depth or edges
+        for ob in glass_obs:
             ob.hide_render = True
-        _set_pass_samples(4, 1, denoise=False, max_bounces=0, diffuse_bounces=0, glossy_bounces=0)
-        s.view_settings.view_transform = "Standard"
-        bg_node.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
-        bg_node.inputs["Strength"].default_value = 1.0
-        vl.material_override = white_mat
-        s.render.use_freestyle = True
-        f_edges = pdir / "edges.png"
-        s.render.filepath = str(f_edges)
-        bpy.ops.render.render(write_still=True)
-        for ob in foliage_obs:
-            ob.hide_render = False
-        out_files.append(f_edges)
-        print(f"[build_model] rendered passes -> {pdir}/{{clay,depth,edges}}.png ({time.monotonic() - tp:.1f}s)")
 
-    # Restore everything cleanly
-    lc["Lights"].exclude = False
-    vl.material_override = None
-    s.render.use_freestyle = False
-    s.render.engine = orig_engine
-    for attr, val in orig_cycles_state.items():
-        if hasattr(s.cycles, attr):
-            setattr(s.cycles, attr, val)
-    s.view_settings.view_transform = orig_vt
-    bg_node.inputs["Color"].default_value = orig_bg_col
-    bg_node.inputs["Strength"].default_value = orig_bg_str
-    if orig_world_from is not None:
-        wnt.links.new(orig_world_from, wout_surf)
-    for ob in glass_obs:
-        ob.hide_render = False
-    if "Exterior" in lc:
-        lc["Exterior"].exclude = False
-    if "Neighbours" in lc:
-        lc["Neighbours"].exclude = False
+        clay_mat = styled_materials.clay_override_material()
+        depth_mat = styled_materials.depth_override_material(near_m=0.4, far_m=13.0)
+        white_mat = styled_materials.white_emission_material()
+
+        # Configure Freestyle lineset once (enable frustum culling so off-screen meshes are skipped)
+        s.render.line_thickness = 1.4
+        if hasattr(vl.freestyle_settings, "use_culling"):
+            vl.freestyle_settings.use_culling = True
+        if vl.freestyle_settings.linesets:
+            ls = vl.freestyle_settings.linesets[0]
+        else:
+            ls = vl.freestyle_settings.linesets.new("ArchEdges")
+        ls.select_silhouette = True
+        ls.select_border = True
+        ls.select_crease = True
+        ls.select_edge_mark = False
+        ls.select_material_boundary = False
+        vl.freestyle_settings.crease_angle = math.radians(135.0)
+        if ls.linestyle is None:
+            ls.linestyle = bpy.data.linestyles.new("ArchLineStyle")
+        ls.linestyle.color = (0.0, 0.0, 0.0)
+        ls.linestyle.thickness = 1.4
+
+        for key in eye_keys:
+            cam_name = key.split("/", 1)[1] if "/" in key else key
+            pdir = passes_dir / cam_name
+            pdir.mkdir(parents=True, exist_ok=True)
+            s.camera = cams[key]
+            prx, pry = (res[1], res[0]) if cams[key].get("orientation") == "portrait" else res
+            s.render.resolution_x, s.render.resolution_y = prx, pry
+            tp = time.monotonic()
+
+            # 1. Clay pass
+            lc["Lights"].exclude = False
+            _set_pass_samples(16, 12, denoise=True, max_bounces=2, diffuse_bounces=2, glossy_bounces=0)
+            s.render.use_freestyle = False
+            s.view_settings.view_transform = orig_vt
+            bg_node.inputs["Color"].default_value = (0.95, 0.96, 0.98, 1.0)
+            bg_node.inputs["Strength"].default_value = 0.85
+            vl.material_override = clay_mat
+            f_clay = pdir / "clay.png"
+            s.render.filepath = str(f_clay)
+            bpy.ops.render.render(write_still=True)
+            out_files.append(f_clay)
+
+            # 2. Depth pass (pure emission camera depth: 0 bounces, no lights needed)
+            lc["Lights"].exclude = True
+            _set_pass_samples(8, 2, denoise=False, max_bounces=0, diffuse_bounces=0, glossy_bounces=0)
+            s.view_settings.view_transform = "Standard"
+            bg_node.inputs["Color"].default_value = (0.0, 0.0, 0.0, 1.0)
+            bg_node.inputs["Strength"].default_value = 1.0
+            vl.material_override = depth_mat
+            f_depth = pdir / "depth.png"
+            s.render.filepath = str(f_depth)
+            bpy.ops.render.render(write_still=True)
+            out_files.append(f_depth)
+
+            # 3. Freestyle edges pass (flat white emission + Freestyle: 0 bounces, 1 sample, no lights)
+            for ob in foliage_obs:
+                ob.hide_render = True
+            _set_pass_samples(4, 1, denoise=False, max_bounces=0, diffuse_bounces=0, glossy_bounces=0)
+            s.view_settings.view_transform = "Standard"
+            bg_node.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+            bg_node.inputs["Strength"].default_value = 1.0
+            vl.material_override = white_mat
+            s.render.use_freestyle = True
+            f_edges = pdir / "edges.png"
+            s.render.filepath = str(f_edges)
+            bpy.ops.render.render(write_still=True)
+            for ob in foliage_obs:
+                ob.hide_render = orig_hide[ob]
+            out_files.append(f_edges)
+            print(f"[build_model] rendered passes -> {pdir}/{{clay,depth,edges}}.png ({time.monotonic() - tp:.1f}s)")
+    finally:
+        for name, excl in orig_lc.items():
+            lc[name].exclude = excl
+        for ob, hidden in orig_hide.items():
+            ob.hide_render = hidden
+        vl.material_override = orig_mat_override
+        s.render.use_freestyle = orig_freestyle
+        s.render.line_thickness = orig_line_thickness
+        s.render.engine = orig_engine
+        s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = orig_res
+        s.camera = orig_cam
+        for attr, val in orig_cycles_state.items():
+            if hasattr(s.cycles, attr):
+                setattr(s.cycles, attr, val)
+        if orig_eevee_samples is not None and hasattr(s.eevee, "taa_render_samples"):
+            s.eevee.taa_render_samples = orig_eevee_samples
+        s.view_settings.view_transform = orig_vt
+        bg_node.inputs["Color"].default_value = orig_bg_col
+        bg_node.inputs["Strength"].default_value = orig_bg_str
+        if orig_world_from is not None:
+            wnt.links.new(orig_world_from, wout_surf)
     return out_files
 
 
@@ -2517,92 +2532,174 @@ def render_all(
             for old in angles_dir.glob("*.png"):
                 old.unlink()
         angles_dir.mkdir(exist_ok=True)
+    orig_lc = {name: c.exclude for name, c in lc.items()}
+    orig_hide = {ob: ob.hide_render for ob in [*cols["Openings"].objects, *cols["Lights"].objects]}
+    orig_label_z = {lab: lab.location.z for lab in cols["Labels"].objects}
+    has_shadows = hasattr(s, "display") and hasattr(s.display, "shading")
+    orig_show_shadows = s.display.shading.show_shadows if has_shadows else None
     files = []
     wall_sets = ["Walls", "WallsPlanCut", "WallsCutaway"]
-    for key, (rx, ry), wall_set, ceilings, label_z, show_ext in shots:
-        for name in wall_sets:
-            lc[name].exclude = name != wall_set
-        lc["Ceilings"].exclude = not ceilings
-        if "Fittings" in lc:  # ceiling-hung light fittings float in the air in open-top views
-            lc["Fittings"].exclude = not ceilings
-        lc["Labels"].exclude = label_z is None  # variant perspective views: no labels inside furniture
-        if "Exterior" in lc:
-            lc["Exterior"].exclude = not show_ext
-        if "Neighbours" in lc:  # neighbour context in every perspective view, never in the flat plan view
-            lc["Neighbours"].exclude = key == "top_ortho"
-        if "ScaleFigures" in lc:
-            # Show scale figures in bird's-eye overviews, hide in styled eye-level & named eye/* shots so mannequins don't block lenses
-            lc["ScaleFigures"].exclude = ceilings and (styled or key.startswith("eye/"))
-        for lab in cols["Labels"].objects:
-            lab.location.z = label_z if label_z is not None else 0.005
-        if s.render.engine == "BLENDER_WORKBENCH":  # workbench shadows would print the lifted labels on the floor
-            s.display.shading.show_shadows = label_z != LABEL_Z_TOP
-        for ob in cols["Openings"].objects:  # glass/frames stick out above a cut-away wall
-            if ob.get("kind") in ("glass", "frame", "door_leaf", "door_handle"):
-                ob.hide_render = wall_set in ("WallsCutaway", "WallsPlanCut")
-        for ob in cols["Lights"].objects:  # hide interior ceiling fill lights during open-top cut-away views
-            if ob.get("interior_fill"):
-                ob.hide_render = not ceilings
-        s.camera = cams[key]
-        s.render.resolution_x, s.render.resolution_y = rx, ry
-        s.render.resolution_percentage = 100
-        f = rdir / f"{key}.png"
-        f.parent.mkdir(parents=True, exist_ok=True)
-        s.render.filepath = str(f)
-        t_shot = time.monotonic()
-        bpy.ops.render.render(write_still=True)
-        files.append(f)
-        print(f"[build_model] rendered {f} ({time.monotonic() - t_shot:.1f}s)")
-    if passes_dir is not None:
-        files += render_conditioning_passes(passes_dir, cams, cols, res=eye_res, only=only)
+    try:
+        for key, (rx, ry), wall_set, ceilings, label_z, show_ext in shots:
+            for name in wall_sets:
+                lc[name].exclude = name != wall_set
+            lc["Ceilings"].exclude = not ceilings
+            if "Fittings" in lc:  # ceiling-hung light fittings float in the air in open-top views
+                lc["Fittings"].exclude = not ceilings
+            lc["Labels"].exclude = label_z is None  # variant perspective views: no labels inside furniture
+            if "Exterior" in lc:
+                lc["Exterior"].exclude = not show_ext
+            if "Neighbours" in lc:  # neighbour context in every perspective view, never in the flat plan view
+                lc["Neighbours"].exclude = key == "top_ortho"
+            if "ScaleFigures" in lc:
+                # Show scale figures in bird's-eye overviews, hide in styled eye-level & named eye/* shots so mannequins don't block lenses
+                lc["ScaleFigures"].exclude = ceilings and (styled or key.startswith("eye/"))
+            for lab in cols["Labels"].objects:
+                lab.location.z = label_z if label_z is not None else 0.005
+            if s.render.engine == "BLENDER_WORKBENCH":  # workbench shadows would print the lifted labels on the floor
+                s.display.shading.show_shadows = label_z != LABEL_Z_TOP
+            for ob in cols["Openings"].objects:  # glass/frames stick out above a cut-away wall
+                if ob.get("kind") in ("glass", "frame", "door_leaf", "door_handle"):
+                    ob.hide_render = wall_set in ("WallsCutaway", "WallsPlanCut")
+            for ob in cols["Lights"].objects:  # hide interior ceiling fill lights during open-top cut-away views
+                if ob.get("interior_fill"):
+                    ob.hide_render = not ceilings
+            s.camera = cams[key]
+            s.render.resolution_x, s.render.resolution_y = rx, ry
+            s.render.resolution_percentage = 100
+            f = rdir / f"{key}.png"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            s.render.filepath = str(f)
+            t_shot = time.monotonic()
+            bpy.ops.render.render(write_still=True)
+            files.append(f)
+            print(f"[build_model] rendered {f} ({time.monotonic() - t_shot:.1f}s)")
+        if passes_dir is not None:
+            files += render_conditioning_passes(passes_dir, cams, cols, res=eye_res, only=only)
+    finally:
+        for name, excl in orig_lc.items():
+            lc[name].exclude = excl
+        for ob, hidden in orig_hide.items():
+            ob.hide_render = hidden
+        for lab, z in orig_label_z.items():
+            lab.location.z = z
+        if has_shadows:
+            s.display.shading.show_shadows = orig_show_shadows
     lc["Walls"].exclude = False
     for name in ["WallsPlanCut", "WallsCutaway", "Ceilings"]:
         lc[name].exclude = True
     for lab in cols["Labels"].objects:
         lab.location.z = 0.005
     lc["Labels"].exclude = False
-    s.camera = cams["birdseye" if variant else "birdseye_cutaway"]
+    default_cam = "birdseye" if variant else "birdseye_cutaway"
+    if default_cam in cams:
+        s.camera = cams[default_cam]
     return files
 
 
 GLB_UV = "WorldXY"
+GLB_UV_MAP = {"world": "WorldXY", "wall": "WallUV", "object": "ObjectXY"}
+
+
+def _material_image_coord_links(nt) -> list[tuple]:
+    """Return ``(link, mode)`` pairs feeding any ``ShaderNodeTexImage`` wired to a Principled BSDF Base Color.
+
+    ``mode`` is ``"wall"`` (``CombineXYZ`` <- ``SeparateXYZ`` <- ``NewGeometry.Position``),
+    ``"world"`` (``NewGeometry.Position``), or ``"object"`` (``TexCoord.Object``).
+    Procedural materials without an image texture on Base Color return ``[]``.
+    """
+    tex_nodes = []
+    seen_tex: set[str] = set()
+    for bsdf in nt.nodes:
+        if bsdf.bl_idname != "ShaderNodeBsdfPrincipled":
+            continue
+        sock = bsdf.inputs["Base Color"]
+        if not sock.is_linked:
+            continue
+        for node in _upstream_nodes(sock):
+            if node.bl_idname == "ShaderNodeTexImage" and node.name not in seen_tex:
+                seen_tex.add(node.name)
+                tex_nodes.append(node)
+    if not tex_nodes:
+        return []
+
+    found: list[tuple] = []
+    seen_links: set[tuple[str, str, str, str]] = set()
+    for tex in tex_nodes:
+        vec = tex.inputs.get("Vector")
+        if vec is None or not vec.is_linked:
+            continue
+        todo = list(vec.links)
+        visited_nodes: set[str] = set()
+        while todo:
+            link = todo.pop()
+            fn = link.from_node
+            mode: str | None = None
+            if fn.bl_idname == "ShaderNodeCombineXYZ":
+                up = [n for inp in fn.inputs if inp.is_linked for n in _upstream_nodes(inp)]
+                has_sep = any(n.bl_idname == "ShaderNodeSeparateXYZ" for n in up)
+                has_pos = any(n.bl_idname == "ShaderNodeNewGeometry" for n in up)
+                if has_sep and has_pos:
+                    mode = "wall"
+            elif fn.bl_idname == "ShaderNodeNewGeometry" and link.from_socket.name == "Position":
+                mode = "world"
+            elif fn.bl_idname == "ShaderNodeTexCoord" and link.from_socket.name == "Object":
+                mode = "object"
+            if mode is not None:
+                lkey = (fn.name, link.from_socket.name, link.to_node.name, link.to_socket.name)
+                if lkey not in seen_links:
+                    seen_links.add(lkey)
+                    found.append((link, mode))
+                continue
+            if fn.name in visited_nodes:
+                continue
+            visited_nodes.add(fn.name)
+            for inp in fn.inputs:
+                todo.extend(inp.links)
+    return found
 
 
 def _world_xy_uvs_for_export() -> list[tuple]:
-    """Image tiles (materials._image_tile) are mapped by world position, which glTF cannot express (the exporter
-    writes texCoord -1 and viewers sample one texel). For the export only: give each mesh using such a material a UV
-    map = world XY in metres (object XY for `mapping: object` tiles, rugs) and feed the tile mapping from it instead. Returns what restore_export_uvs() undoes."""
-    swaps, mats = [], {}  # material name -> "world" (Position) | "object" (TexCoord Object: rugs)
+    """Image tiles (materials._image_tile) are mapped by world position, wall (x+y, z), or object XY, which glTF
+    cannot express (the exporter writes texCoord -1 and viewers sample one texel). For the export only: give each mesh
+    using such an image-textured material a dedicated per-mode UV map (WorldXY, WallUV, ObjectXY) and wire it into the
+    tile mapping instead. Procedural materials without a Base Color image texture are left untouched. Returns what
+    restore_export_uvs() undoes."""
+    swaps, mats = [], {}  # material name -> set of modes ("world" | "wall" | "object")
     for m in bpy.data.materials:
         if not (m.use_nodes and m.node_tree):
             continue
         nt = m.node_tree
-        for link in list(nt.links):
-            world = link.from_node.bl_idname == "ShaderNodeNewGeometry" and link.from_socket.name == "Position"
-            local = link.from_node.bl_idname == "ShaderNodeTexCoord" and link.from_socket.name == "Object"
-            if world or local:
-                uvn = nt.nodes.new("ShaderNodeUVMap")
-                uvn.uv_map = GLB_UV
-                to_socket, from_socket = link.to_socket, link.from_socket
-                nt.links.remove(link)
-                nt.links.new(uvn.outputs["UV"], to_socket)
-                swaps.append((nt, uvn, from_socket, to_socket))
-                mats[m.name] = "world" if world else "object"
+        for link, mode in _material_image_coord_links(nt):
+            uvn = nt.nodes.new("ShaderNodeUVMap")
+            uvn.uv_map = GLB_UV_MAP[mode]
+            to_socket, from_socket = link.to_socket, link.from_socket
+            nt.links.remove(link)
+            nt.links.new(uvn.outputs["UV"], to_socket)
+            swaps.append((nt, uvn, from_socket, to_socket))
+            mats.setdefault(m.name, set()).add(mode)
     added = []
     for ob in bpy.data.objects:
-        modes = {mats[s.material.name] for s in ob.material_slots if s.material and s.material.name in mats}
-        if ob.type != "MESH" or not modes:
+        if ob.type != "MESH":
+            continue
+        modes: set[str] = set()
+        for slot in ob.material_slots:
+            if slot.material and slot.material.name in mats:
+                modes.update(mats[slot.material.name])
+        if not modes:
             continue
         me = ob.data
-        if GLB_UV in me.uv_layers:
-            continue
-        prev = me.uv_layers.active
-        uv = me.uv_layers.new(name=GLB_UV)
-        mw = ob.matrix_world if "world" in modes else Matrix.Identity(4)
-        for loop in me.loops:
-            co = mw @ me.vertices[loop.vertex_index].co
-            uv.data[loop.index].uv = (co.x, co.y)
-        added.append((me, prev))
+        for mode in sorted(modes):
+            uv_name = GLB_UV_MAP[mode]
+            if uv_name in me.uv_layers:
+                continue
+            prev_name = me.uv_layers.active.name if me.uv_layers.active is not None else None
+            uv = me.uv_layers.new(name=uv_name)
+            mw = Matrix.Identity(4) if mode == "object" else ob.matrix_world
+            for loop in me.loops:
+                co = mw @ me.vertices[loop.vertex_index].co
+                uv.data[loop.index].uv = (co.x + co.y, co.z) if mode == "wall" else (co.x, co.y)
+            added.append((me, uv_name, prev_name))
     return [swaps, added]
 
 
@@ -2611,10 +2708,11 @@ def restore_export_uvs(state: list) -> None:
     for nt, uvn, from_socket, to_socket in swaps:
         nt.links.new(from_socket, to_socket)
         nt.nodes.remove(uvn)
-    for me, prev in added:
-        me.uv_layers.remove(me.uv_layers[GLB_UV])
-        if prev is not None and prev.name in me.uv_layers:
-            me.uv_layers.active = me.uv_layers[prev.name]
+    for me, uv_name, prev_name in reversed(added):
+        if uv_name in me.uv_layers:
+            me.uv_layers.remove(me.uv_layers[uv_name])
+        if prev_name is not None and prev_name in me.uv_layers:
+            me.uv_layers.active = me.uv_layers[prev_name]
 
 
 def _upstream_nodes(sock) -> list:

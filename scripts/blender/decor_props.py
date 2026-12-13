@@ -8,6 +8,7 @@ Deterministic (seeded by the prop id); runs inside Blender's Python only.
 
 from __future__ import annotations
 
+import hashlib
 import math
 import random
 from pathlib import Path
@@ -22,8 +23,17 @@ BOOKS = ["#8C2F39", "#C8953D", "#E9DCC3", "#5B7FA8", "#4F5A33", "#D58E86", "#2F3
 BLOOMS = ["#C8553D", "#E6A09A", "#F2E3CB", "#D98A2B", "#9B4A6B"]
 
 
+def _mat_key(color: str, rough: float = 0.6, pattern: str = "solid", **kw) -> str:
+    extras = "_".join(f"{k}={kw[k]}" for k in sorted(kw))
+    raw = f"prop_{pattern}_{color.strip().lstrip('#').lower()}_{rough}" + (f"_{extras}" if extras else "")
+    if len(raw) > 60:
+        digest = hashlib.sha256(raw.encode()).hexdigest()[:12]
+        return f"{raw[:47]}_{digest}"
+    return raw
+
+
 def mat(color: str, rough: float = 0.6, pattern: str = "solid", **kw) -> bpy.types.Material:
-    key = f"prop_{pattern}_{color.lstrip('#').lower()}_{rough}_{'_'.join(str(v) for v in kw.values())}"[:60]
+    key = _mat_key(color, rough, pattern, **kw)
     return bpy.data.materials.get(key) or build_pbr_material(
         key, {"color": color, "roughness": rough, "pattern": pattern, **kw}
     )
@@ -212,14 +222,16 @@ def shag_rug(f, p, rng):
             pts.append(((u - 0.5) * f.w + rng.uniform(-jit, jit), (w - 0.5) * f.d + rng.uniform(-jit, jit), u, w, edge))
     q = ny + 1
     faces = [(i * q + j, (i + 1) * q + j, (i + 1) * q + j + 1, i * q + j + 1) for i in range(nx) for j in range(ny)]
-    m = bpy.data.materials.get("prop_shag_multi") or bpy.data.materials.new("prop_shag_multi")
-    m.use_nodes = True
-    nt = m.node_tree
-    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
-    bsdf.inputs["Roughness"].default_value = 1.0
-    tex = nt.nodes.new("ShaderNodeTexImage")
-    tex.image = bpy.data.images.load(str(fu_root() / TEX / "rug_shag_multi.jpg"), check_existing=True)
-    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    m = bpy.data.materials.get("prop_shag_multi")
+    if m is None:
+        m = bpy.data.materials.new("prop_shag_multi")
+        m.use_nodes = True
+        nt = m.node_tree
+        bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+        bsdf.inputs["Roughness"].default_value = 1.0
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = bpy.data.images.load(str(fu_root() / TEX / "rug_shag_multi.jpg"), check_existing=True)
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     tufted(f, pts, faces, max(f.h, 0.03), rng, m)
 
 

@@ -951,6 +951,7 @@
  "openings": [
   {
    "id": "O_front_window",
+   "wall": "W_front",
    "kind": "window",
    "center": [
     1380.0,
@@ -964,6 +965,7 @@
   },
   {
    "id": "O_front_door",
+   "wall": "W_front",
    "kind": "door",
    "center": [
     4395.5,
@@ -977,6 +979,7 @@
   },
   {
    "id": "O_toilet",
+   "wall": "W_toilet",
    "kind": "door",
    "center": [
     3948.0,
@@ -990,6 +993,7 @@
   },
   {
    "id": "O_stair_kast",
+   "wall": "W_stair",
    "kind": "door",
    "center": [
     4235.0,
@@ -1003,6 +1007,7 @@
   },
   {
    "id": "O_berging_front",
+   "wall": "X_berging_front",
    "kind": "door",
    "center": [
     -1465.0,
@@ -1016,6 +1021,7 @@
   },
   {
    "id": "O_kitchen_glazing_1",
+   "wall": "X_rear_kitchen",
    "kind": "window",
    "center": [
     -2105.8,
@@ -1029,6 +1035,7 @@
   },
   {
    "id": "O_kitchen_doors",
+   "wall": "X_rear_kitchen",
    "kind": "window",
    "center": [
     -739.8,
@@ -1043,6 +1050,7 @@
   },
   {
    "id": "O_kitchen_glazing_2",
+   "wall": "X_rear_kitchen",
    "kind": "window",
    "center": [
     438.9,
@@ -1056,6 +1064,7 @@
   },
   {
    "id": "O_meterkast",
+   "wall": "W_mk",
    "kind": "door",
    "center": [
     3518.0,
@@ -1074,6 +1083,7 @@
   },
   {
    "id": "O_living_hall_1985",
+   "wall": "W_entree",
    "kind": "door",
    "center": [
     3530.0,
@@ -1092,6 +1102,7 @@
   },
   {
    "id": "O_storage_living_o5",
+   "wall": "W_left",
    "kind": "door",
    "center": [
     -194.0,
@@ -1110,6 +1121,7 @@
   },
   {
    "id": "O_glass_l_o5",
+   "wall": "G_living_o5",
    "kind": "window",
    "center": [
     1600.0,
@@ -1124,6 +1136,7 @@
   },
   {
    "id": "O_glass_r_o5",
+   "wall": "G_living_o5",
    "kind": "window",
    "center": [
     4650.0,
@@ -1138,6 +1151,7 @@
   },
   {
    "id": "O_rear_merged_o5",
+   "wall": "W_rear_orig",
    "kind": "opening",
    "center": [
     2525.0,
@@ -1151,6 +1165,7 @@
   },
   {
    "id": "O_glass_door_o5",
+   "wall": "G_living_o5",
    "kind": "door",
    "center": [
     3650.0,
@@ -1170,6 +1185,7 @@
   },
   {
    "id": "O_dining_slide_o5",
+   "wall": "X_rear_dining",
    "kind": "sliding_door",
    "center": [
     2570.0,
@@ -1184,6 +1200,7 @@
   },
   {
    "id": "O_shed_window_o5",
+   "wall": "X_kast",
    "kind": "window",
    "center": [
     4125.0,
@@ -1197,6 +1214,7 @@
   },
   {
    "id": "O_shed_window_lin_o5",
+   "wall": "W_shed_insul",
    "kind": "window",
    "center": [
     4275.0,
