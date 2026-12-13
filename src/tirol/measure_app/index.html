@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tirol 104 — Meten op locatie</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f3f4f1,#131917);
+  --panel:light-dark(#ffffff,#1c2421);
+  --panel-alt:light-dark(#f7f8f5,#232d29);
+  --ink:light-dark(#1a221f,#e9efec);
+  --muted:light-dark(#56635d,#98a7a0);
+  --line:light-dark(#d8deda,#2f3b36);
+  --accent:light-dark(#1f6f5c,#5fc3a6);
+  --accent-ink:light-dark(#ffffff,#0e1b17);
+  --prio-a:light-dark(#c62828,#f07a72);
+  --prio-b:light-dark(#1d4ed8,#7aa7ff);
+  --ok:light-dark(#15803d,#4ade80);
+  --ok-bg:light-dark(#ecfdf5,#122b20);
+  --warn:light-dark(#9a5b08,#f2bc57);
+  --warn-bg:light-dark(#fffbeb,#2c2313);
+  --err:light-dark(#b91c1c,#f87171);
+  --err-bg:light-dark(#fef2f2,#301616);
+  --room:light-dark(#f5f1e8,#242c28);
+  --wall:light-dark(#5a6460,#7d8c85);
+  --win:light-dark(#bfdbfe,#2b4a6f);
+  --door:light-dark(#fde68a,#6c5520);
+  --radius:12px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:border-color .12s,background .12s}
+button:hover{border-color:var(--muted)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:default;transform:none}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
+button.primary:hover{filter:brightness(1.06)}
+button.ghost{background:transparent;border-color:transparent;padding:6px 8px}
+button.danger{color:var(--err);border-color:color-mix(in srgb,var(--err) 40%,var(--line))}
+button.active{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
+
+header.topbar{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--panel) 94%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:8px 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.brand{display:flex;flex-direction:column;min-width:0}
+.brand h1{margin:0;font-size:17px;line-height:1.15;display:flex;align-items:center;gap:8px}
+.progress-pill{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);white-space:nowrap}
+.brand small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;gap:6px;flex-shrink:0}
+.top-actions button{min-height:36px;padding:6px 10px;font-size:13px}
+.top-actions button.blind-on{background:var(--warn-bg);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,var(--line));font-weight:600}
+
+.filters{
+  display:flex;gap:6px;overflow-x:auto;padding:8px 12px;
+  border-bottom:1px solid var(--line);background:var(--panel);
+  scrollbar-width:none;
+}
+.filters::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;min-height:34px;padding:4px 11px;border-radius:999px;font-size:13px;
+  background:var(--panel-alt);border:1px solid var(--line);color:var(--ink);white-space:nowrap;
+}
+.chip.active{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
+.chip .cnt{opacity:.78;font-size:12px;margin-left:2px}
+
+.lan-bar{
+  background:var(--panel-alt);border-bottom:1px solid var(--line);
+  padding:6px 12px;font-size:13px;color:var(--muted);
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;
+}
+.lan-bar code{font:12.5px ui-monospace,SFMono-Regular,monospace;color:var(--ink);background:var(--panel);padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+
+main.workspace{
+  max-width:1280px;margin:0 auto;padding:10px 12px 32px;
+  display:grid;grid-template-columns:1fr;gap:12px;
+  grid-template-areas:"map" "editor" "checks" "list";
+}
+#mapCard{grid-area:map}
+#editorCard{grid-area:editor}
+#crossChecksCard{grid-area:checks}
+#listCard{grid-area:list}
+@media (min-width:920px){
+  main.workspace{
+    grid-template-columns:minmax(0,1.08fr) minmax(380px,0.92fr);
+    grid-template-areas:"map editor" "list editor" "list checks";
+    align-items:start;padding:14px 18px 36px;gap:16px;
+  }
+  #editorCard{position:sticky;top:62px}
+}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.card-body{padding:14px}
+
+/* Interactive SVG map */
+.map-card{position:relative}
+.map-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel-alt);
+  flex-wrap:wrap;
+}
+.map-bar .group{display:flex;gap:4px;align-items:center}
+.map-bar button{min-height:30px;padding:3px 9px;font-size:12.5px;border-radius:8px}
+.map-wrap{position:relative;height:255px;background:var(--bg);overflow:hidden;touch-action:none;user-select:none}
+.map-wrap.tall{height:430px}
+@media (min-width:920px){.map-wrap{height:420px}.map-wrap.tall{height:580px}}
+.map-wrap svg{width:100%;height:100%;display:block;cursor:grab}
+.map-wrap svg:active{cursor:grabbing}
+.map-orient{
+  position:absolute;left:8px;pointer-events:none;font-size:11px;font-weight:600;
+  color:var(--muted);background:color-mix(in srgb,var(--panel) 84%,transparent);
+  padding:2px 6px;border-radius:6px;border:1px solid var(--line);
+}
+.map-orient.top{top:8px}
+.map-orient.bottom{bottom:8px}
+.map-legend{
+  display:flex;flex-wrap:wrap;gap:10px;padding:6px 10px;font-size:12px;color:var(--muted);
+  border-top:1px solid var(--line);background:var(--panel-alt);
+}
+.dot-swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+
+/* Measurement editor card */
+.ed-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel-alt);
+}
+.ed-id{display:flex;align-items:center;gap:8px;min-width:0}
+.id-badge{
+  font-weight:800;font-size:18px;padding:3px 10px;border-radius:8px;
+  background:var(--prio-a);color:#fff;letter-spacing:.01em;
+}
+.id-badge.prio-B{background:var(--prio-b)}
+.id-badge.done{background:var(--ok)}
+.ed-meta{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-nav{display:flex;gap:6px;flex-shrink:0}
+.ed-nav button{min-height:36px;padding:4px 10px;font-size:14px;font-weight:600}
+
+.wat{font-size:16.5px;font-weight:600;line-height:1.38;margin:0 0 8px}
+.hint-box{
+  background:var(--warn-bg);color:var(--ink);
+  border-left:3px solid var(--warn);border-radius:6px;
+  padding:8px 10px;font-size:14px;margin:8px 0;
+}
+.hint-box strong{color:var(--warn)}
+.tip-box{font-size:13.5px;color:var(--muted);margin:6px 0}
+.ref-row{
+  display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+  padding:8px 10px;margin:10px 0;border-radius:8px;
+  background:var(--panel-alt);border:1px solid var(--line);font-size:13.5px;
+}
+.ref-row .lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+.ref-row .csv-note{width:100%;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+.blind-banner{
+  padding:7px 10px;margin:10px 0;border-radius:8px;font-size:13px;
+  background:var(--warn-bg);color:var(--warn);display:flex;justify-content:space-between;align-items:center;
+}
+
+.field-label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.03em}
+.val-row{display:flex;gap:8px;align-items:stretch}
+.val-input{
+  flex:1;min-width:0;font-size:28px;font-weight:700;letter-spacing:.01em;
+  padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);
+  text-align:left;
+}
+.val-input:focus{outline:none;border-color:var(--accent)}
+.unit-tag{
+  display:flex;align-items:center;padding:0 12px;font-weight:700;color:var(--muted);
+  background:var(--panel-alt);border:1px solid var(--line);border-radius:10px;font-size:16px;
+}
+.sign-btn{min-width:52px;font-size:20px;font-weight:700}
+
+.method-row{display:flex;flex-wrap:wrap;gap:6px}
+.method-row button{flex:1 1 auto;min-height:38px;font-size:14px;padding:6px 10px}
+
+textarea.note-input{
+  width:100%;min-height:66px;resize:vertical;padding:9px 11px;border-radius:10px;
+  border:1px solid var(--line);background:var(--bg);font-size:15px;
+}
+textarea.note-input:focus{outline:none;border-color:var(--accent)}
+.quick-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.quick-chips button{min-height:30px;padding:3px 9px;font-size:12.5px;border-radius:999px;background:var(--panel-alt)}
+
+.checks-box{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.check-item{padding:8px 10px;border-radius:8px;font-size:13.5px;line-height:1.35;border:1px solid transparent}
+.check-item.ok{background:var(--ok-bg);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.check-item.warn{background:var(--warn-bg);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.check-item.error{background:var(--err-bg);color:var(--err);border-color:color-mix(in srgb,var(--err) 40%,transparent);font-weight:600}
+.check-item.info{background:var(--panel-alt);color:var(--muted);border-color:var(--line)}
+
+.photos-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.photo-btn{position:relative;overflow:hidden}
+.photo-btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:40px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.thumb{position:relative;width:78px;height:78px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.thumb .del-p{
+  position:absolute;top:3px;right:3px;width:22px;height:22px;min-height:0;padding:0;
+  border-radius:50%;background:rgba(0,0,0,.68);color:#fff;border:0;font-size:13px;line-height:1;
+}
+
+.save-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.save-row .primary{flex:1 1 180px;min-height:46px;font-size:16px}
+.save-row .sec{min-height:46px;font-size:14px}
+
+.history-box{margin-top:10px;font-size:12.5px;color:var(--muted)}
+
+/* Reading list */
+.list-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel-alt);
+}
+.search-input{
+  flex:1;min-width:0;padding:6px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);font-size:14px;
+}
+.reading-list{list-style:none;margin:0;padding:0;max-height:420px;overflow-y:auto}
+.reading-row{
+  display:grid;grid-template-columns:58px 1fr auto;gap:8px;align-items:center;
+  padding:10px 12px;border-top:1px solid var(--line);cursor:pointer;
+}
+.reading-row:first-child{border-top:0}
+.reading-row:hover{background:var(--panel-alt)}
+.reading-row.selected{background:color-mix(in srgb,var(--accent) 13%,var(--panel));box-shadow:inset 3px 0 0 var(--accent)}
+.row-id{font-weight:700;font-size:14px;display:flex;align-items:center;gap:4px}
+.row-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.row-wat{font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.row-val{text-align:right;font-size:13.5px;font-weight:700;white-space:nowrap}
+.row-val.session{color:var(--ok)}
+.row-val.skipped{color:var(--muted);font-weight:500}
+.row-val.csv{color:var(--muted);font-weight:500}
+
+/* Notes view */
+.notes-list{display:flex;flex-direction:column;gap:10px}
+.note-card{padding:12px 14px}
+.note-card h3{margin:0 0 4px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.note-card p.desc{margin:0 0 8px;font-size:13.5px;color:var(--muted)}
+
+/* Modals & toast */
+dialog{
+  width:min(620px,calc(100vw - 24px));max-height:86vh;
+  border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);
+  padding:0;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel-alt)}
+.dlg-head h2{margin:0;font-size:17px}
+.dlg-body{padding:14px 16px;overflow-y:auto;max-height:calc(86vh - 60px)}
+.conv-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.summary-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.summary-table th,.summary-table td{padding:7px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.summary-table th{color:var(--muted);font-size:12px;border-top:0}
+.lightbox-img{max-width:100%;max-height:70vh;display:block;margin:0 auto;border-radius:8px}
+
+.toast{
+  position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;
+  font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:60;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:var(--err);color:#fff}
+.net-banner{
+  background:var(--err-bg);color:var(--err);padding:8px 12px;font-size:13.5px;font-weight:600;
+  border-bottom:1px solid color-mix(in srgb,var(--err) 35%,transparent);text-align:center;
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="netBanner" class="net-banner" hidden>Geen verbinding met de laptop — controleer of je op dezelfde Wi-Fi zit en probeer opnieuw.</div>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Tirol 104 <span class="progress-pill" id="progressPill">Laden…</span></h1>
+    <small id="sessionLabel">Sessie laden…</small>
+  </div>
+  <div class="top-actions">
+    <button id="blindBtn" type="button" title="Verberg model- en eerdere waarden">Blind</button>
+    <button id="rulesBtn" type="button">Regels</button>
+    <button id="summaryBtn" type="button">Overzicht</button>
+  </div>
+</header>
+
+<div id="lanBar" class="lan-bar" hidden>
+  <span>Telefoon (zelfde Wi-Fi): <code id="lanUrl"></code></span>
+  <span id="readOnlyHint">Slaat veilig op in sessiemap (measurements.csv blijft ongewijzigd)</span>
+</div>
+
+<nav id="filterBar" class="filters" aria-label="Filters"></nav>
+
+<main class="workspace" id="mainWorkspace">
+  <div class="card map-card" id="mapCard">
+    <div class="map-bar">
+      <div class="group">
+        <button id="zoomSelBtn" type="button">Zoom maat</button>
+        <button id="zoomZoneBtn" type="button">Zone</button>
+        <button id="zoomAllBtn" type="button">Heel huis</button>
+      </div>
+      <div class="group">
+        <button id="zoomInBtn" type="button" aria-label="Inzoomen">+</button>
+        <button id="zoomOutBtn" type="button" aria-label="Uitzoomen">−</button>
+        <button id="mapTallBtn" type="button">Groot</button>
+      </div>
+    </div>
+    <div class="map-wrap" id="mapWrap">
+      <span class="map-orient top">↑ Tuin (achterkant)</span>
+      <span class="map-orient bottom">↓ Straat (voorkant) · Links = kopgevel · Rechts = buren</span>
+      <svg id="planSvg" viewBox="-4000 -14500 10500 15000" role="img" aria-label="Plattegrond Tirol 104"></svg>
+    </div>
+    <div class="map-legend">
+      <span><i class="dot-swatch" style="background:var(--prio-a)"></i>Geselecteerd / Prio A</span>
+      <span><i class="dot-swatch" style="background:var(--prio-b)"></i>Prio B</span>
+      <span><i class="dot-swatch" style="background:var(--ok)"></i>Gemeten in sessie</span>
+      <span>Tik op een maat op de kaart om te openen</span>
+    </div>
+  </div>
+
+  <div class="card" id="editorCard"></div>
+
+  <div id="crossChecksCard" class="card" hidden>
+    <div class="ed-head"><strong>Live controles</strong></div>
+    <div class="card-body checks-box" id="crossChecksList" style="margin-top:0"></div>
+  </div>
+
+  <div class="card" id="listCard">
+    <div class="list-head">
+      <input id="searchInput" class="search-input" type="search" placeholder="Zoek op M-nummer of omschrijving…">
+      <span id="listCount" style="font-size:12.5px;color:var(--muted);white-space:nowrap"></span>
+    </div>
+    <ul id="readingList" class="reading-list"></ul>
+  </div>
+</main>
+
+<main class="workspace" id="notesWorkspace" hidden>
+  <section style="grid-column:1 / -1">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+      <div>
+        <h2 style="margin:0;font-size:18px">Vrije notities & inspectiepunten</h2>
+        <div style="font-size:13px;color:var(--muted)">Foto's en observaties (wanden, plafond, vloer, leidingen) in deze sessie</div>
+      </div>
+      <button id="addNoteBtn" class="primary" type="button">+ Nieuwe notitie</button>
+    </div>
+    <div id="notesList" class="notes-list"></div>
+  </section>
+</main>
+
+<dialog id="rulesDlg">
+  <div class="dlg-head">
+    <h2>Meetregels (op locatie)</h2>
+    <button type="button" class="ghost" onclick="document.getElementById('rulesDlg').close()">Sluiten</button>
+  </div>
+  <div class="dlg-body">
+    <ol id="rulesList" class="conv-list"></ol>
+  </div>
+</dialog>
+
+<dialog id="summaryDlg">
+  <div class="dlg-head">
+    <h2>Sessie-overzicht</h2>
+    <button type="button" class="ghost" onclick="document.getElementById('summaryDlg').close()">Sluiten</button>
+  </div>
+  <div class="dlg-body" id="summaryBody"></div>
+</dialog>
+
+<dialog id="photoDlg">
+  <div class="dlg-head">
+    <h2 id="photoDlgTitle">Foto</h2>
+    <button type="button" class="ghost" onclick="document.getElementById('photoDlg').close()">Sluiten</button>
+  </div>
+  <div class="dlg-body" style="text-align:center">
+    <img id="photoDlgImg" class="lightbox-img" alt="Meetfoto">
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+let APP = null;
+let activeFilter = 'shortlist';
+let selectedId = null;
+let searchQuery = '';
+let blindMode = localStorage.getItem('tirol_blind') === '1';
+let lastMethod = localStorage.getItem('tirol_method') || 'rolmaat';
+let viewBox = { x: -4000, y: -14500, w: 10500, h: 15000 };
+let zoomMode = 'reading'; // 'reading' | 'zone' | 'all' | 'custom'
+let mapTall = false;
+let saving = false;
+
+const METHODS = [
+  { id: 'rolmaat', label: 'Rolmaat' },
+  { id: 'laser', label: 'Laser' },
+  { id: 'waterpas', label: 'Waterpas' },
+  { id: 'anders', label: 'Anders' },
+];
+const QUICK_NOTES = [
+  'MET kozijn',
+  'dagmaat',
+  'achterkant laser',
+  'incl. lat',
+  'gelijk (0)',
+  'moeilijk meetbaar',
+];
+
+let toastTimer = null;
+function toast(msg, isErr = false) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isErr ? ' err' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), isErr ? 3500 : 1800);
+}
+
+function el(tag, attrs = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'className') node.className = v;
+    else if (k === 'textContent') node.textContent = v;
+    else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const kid of kids) {
+    if (kid == null) continue;
+    node.append(typeof kid === 'string' ? document.createTextNode(kid) : kid);
+  }
+  return node;
+}
+
+function svgEl(tag, attrs = {}, ...kids) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v != null) node.setAttribute(k, String(v));
+  }
+  for (const kid of kids) {
+    if (kid == null) continue;
+    node.append(typeof kid === 'string' ? document.createTextNode(kid) : kid);
+  }
+  return node;
+}
+
+function sessionEntry(rid) {
+  return (APP && APP.session && APP.session.readings && APP.session.readings[rid]) || null;
+}
+
+function isSessionDone(rid) {
+  const e = sessionEntry(rid);
+  return !!(e && e.value !== null && e.value !== undefined);
+}
+
+function readingById(rid) {
+  return APP.readings.find(r => r.id === rid) || null;
+}
+
+function filteredReadings() {
+  if (!APP) return [];
+  let list = APP.readings.slice();
+  if (activeFilter === 'shortlist') {
+    list = list.filter(r => r.in_shortlist).sort((a, b) => a.shortlist_order - b.shortlist_order);
+  } else if (activeFilter === 'attention') {
+    list = list.filter(r => r.needs_attention);
+  } else if (activeFilter.startsWith('Z')) {
+    list = list.filter(r => r.zone === activeFilter);
+  }
+  const q = searchQuery.trim().toLowerCase();
+  if (q) {
+    list = list.filter(r =>
+      r.id.toLowerCase().includes(q) ||
+      r.wat_nl.toLowerCase().includes(q) ||
+      (r.remeasure_hint || '').toLowerCase().includes(q) ||
+      (r.csv_note || '').toLowerCase().includes(q)
+    );
+  }
+  return list;
+}
+
+function updateTopBar() {
+  const shortlist = APP.remeasure_ids || [];
+  const list = activeFilter === 'shortlist' && shortlist.length
+    ? shortlist
+    : filteredReadings().map(r => r.id);
+  const doneCount = list.filter(isSessionDone).length;
+  const label = activeFilter === 'shortlist' && shortlist.length ? 'hermeet' : 'in filter';
+  $('progressPill').textContent = `${doneCount}/${list.length} ${label}`;
+  $('sessionLabel').textContent = APP.session_path;
+
+  const blindBtn = $('blindBtn');
+  blindBtn.classList.toggle('blind-on', blindMode);
+  blindBtn.textContent = blindMode ? 'Blind: AAN' : 'Blind';
+
+  if (APP.server && APP.server.lan_url) {
+    $('lanUrl').textContent = APP.server.lan_url;
+    $('lanBar').hidden = false;
+  }
+}
+
+function renderFilters() {
+  const bar = $('filterBar');
+  bar.innerHTML = '';
+  const hasShortlist = (APP.remeasure_ids || []).length > 0;
+  const items = [];
+  if (hasShortlist) {
+    const done = APP.remeasure_ids.filter(isSessionDone).length;
+    items.push({ id: 'shortlist', label: 'Hermeetlijst', count: `${done}/${APP.remeasure_ids.length}` });
+  }
+  const attCount = APP.readings.filter(r => r.needs_attention).length;
+  items.push({ id: 'attention', label: 'Aandacht', count: String(attCount) });
+  items.push({ id: 'all', label: 'Alles', count: String(APP.readings.length) });
+  for (const z of APP.zones) {
+    const zr = APP.readings.filter(r => r.zone === z.id);
+    const zd = zr.filter(r => isSessionDone(r.id)).length;
+    items.push({ id: z.id, label: z.id, count: zd ? `${zd}/${zr.length}` : String(zr.length), title: z.name_nl });
+  }
+  const noteCount = new Set([
+    ...(APP.csv_notes || []).map(n => n.id),
+    ...Object.keys((APP.session && APP.session.notes) || {}),
+  ]).size;
+  items.push({ id: 'notes', label: 'Notities', count: String(noteCount) });
+
+  for (const it of items) {
+    const btn = el('button', {
+      type: 'button',
+      className: 'chip' + (activeFilter === it.id ? ' active' : ''),
+      title: it.title || it.label,
+      onclick: () => setFilter(it.id),
+    }, it.label, el('span', { className: 'cnt', textContent: `(${it.count})` }));
+    bar.append(btn);
+  }
+}
+
+function setFilter(fid) {
+  activeFilter = fid;
+  const isNotes = fid === 'notes';
+  $('mainWorkspace').hidden = isNotes;
+  $('notesWorkspace').hidden = !isNotes;
+  renderFilters();
+  if (isNotes) {
+    renderNotes();
+    updateTopBar();
+    return;
+  }
+  const list = filteredReadings();
+  if (!list.some(r => r.id === selectedId)) {
+    selectedId = list.length ? list[0].id : null;
+  }
+  zoomMode = 'reading';
+  fitMapToCurrent();
+  renderAll();
+}
+
+function fitViewBox(xmin, ymin, xmax, ymax, pad = 700) {
+  // SVG flips Y: plan y -> svg -y
+  const svgX = xmin - pad;
+  const svgY = -(ymax + pad);
+  const svgW = Math.max(1200, (xmax - xmin) + pad * 2);
+  const svgH = Math.max(1200, (ymax - ymin) + pad * 2);
+  viewBox = { x: svgX, y: svgY, w: svgW, h: svgH };
+  applyViewBox();
+}
+
+function fitMapToCurrent() {
+  if (!APP) return;
+  const r = selectedId ? readingById(selectedId) : null;
+  if (zoomMode === 'reading' && r && r.bbox) {
+    const [x0, y0, x1, y1] = r.bbox;
+    const span = Math.max(x1 - x0, y1 - y0, 1200);
+    fitViewBox(x0, y0, x1, y1, Math.max(850, span * 0.42));
+  } else if (zoomMode === 'zone' && r && APP.plan.zone_views[r.zone]) {
+    const [x0, x1, y0, y1] = APP.plan.zone_views[r.zone];
+    fitViewBox(x0, y0, x1, y1, 250);
+  } else {
+    const [x0, y0, x1, y1] = APP.plan.bounds;
+    fitViewBox(x0, y0, x1, y1, 200);
+  }
+  $('zoomSelBtn').classList.toggle('active', zoomMode === 'reading');
+  $('zoomZoneBtn').classList.toggle('active', zoomMode === 'zone');
+  $('zoomAllBtn').classList.toggle('active', zoomMode === 'all');
+}
+
+function applyViewBox() {
+  $('planSvg').setAttribute('viewBox', `${viewBox.x.toFixed(1)} ${viewBox.y.toFixed(1)} ${viewBox.w.toFixed(1)} ${viewBox.h.toFixed(1)}`);
+}
+
+function zoomBy(factor) {
+  zoomMode = 'custom';
+  const cx = viewBox.x + viewBox.w / 2;
+  const cy = viewBox.y + viewBox.h / 2;
+  const nw = Math.min(24000, Math.max(900, viewBox.w * factor));
+  const nh = Math.min(24000, Math.max(900, viewBox.h * factor));
+  viewBox = { x: cx - nw / 2, y: cy - nh / 2, w: nw, h: nh };
+  applyViewBox();
+  $('zoomSelBtn').classList.remove('active');
+  $('zoomZoneBtn').classList.remove('active');
+  $('zoomAllBtn').classList.remove('active');
+}
+
+function polyPoints(pts) {
+  return pts.map(([x, y]) => `${x},${-y}`).join(' ');
+}
+
+function renderMap() {
+  const svg = $('planSvg');
+  svg.innerHTML = '';
+  const defs = svgEl('defs');
+  for (const [id, col] of [
+    ['arr-sel', '#dc2626'],
+    ['arr-a', '#c62828'],
+    ['arr-b', '#1d4ed8'],
+    ['arr-done', '#15803d'],
+    ['arr-muted', '#94a3b8'],
+  ]) {
+    const mk = svgEl('marker', {
+      id, viewBox: '0 0 10 10', refX: 8, refY: 5,
+      markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse',
+    }, svgEl('path', { d: 'M 0 1.5 L 9 5 L 0 8.5 z', fill: col }));
+    defs.append(mk);
+  }
+  svg.append(defs);
+
+  // Base floorplan
+  const gBase = svgEl('g', { class: 'base-plan' });
+  for (const rm of APP.plan.rooms) {
+    gBase.append(svgEl('polygon', { points: polyPoints(rm.polygon), fill: 'var(--room)', stroke: 'none' }));
+  }
+  for (const fx of APP.plan.fixtures) {
+    gBase.append(svgEl('polygon', {
+      points: polyPoints(fx.polygon),
+      fill: fx.elevated ? 'none' : 'rgba(120,130,125,0.16)',
+      stroke: 'var(--muted)',
+      'stroke-width': 25,
+      'stroke-dasharray': fx.elevated ? '90 70' : null,
+    }));
+  }
+  for (const w of APP.plan.walls) {
+    gBase.append(svgEl('polygon', { points: polyPoints(w.polygon), fill: 'var(--wall)', stroke: 'none' }));
+  }
+  for (const op of APP.plan.openings) {
+    gBase.append(svgEl('polygon', {
+      points: polyPoints(op.polygon),
+      fill: op.kind === 'window' ? 'var(--win)' : 'var(--door)',
+      stroke: 'var(--wall)',
+      'stroke-width': 18,
+    }));
+  }
+  // Room labels
+  for (const rm of APP.plan.rooms) {
+    gBase.append(svgEl('text', {
+      x: rm.label[0], y: -rm.label[1],
+      'text-anchor': 'middle', 'dominant-baseline': 'central',
+      fill: 'var(--muted)', opacity: '0.68',
+      'font-size': 210, 'font-style': 'italic', 'pointer-events': 'none',
+    }, rm.name_nl));
+  }
+  // Kitchen anchor points A, P0..P5
+  for (const [k, [kx, ky]] of Object.entries(APP.plan.kitchen_points || {})) {
+    const gk = svgEl('g', { 'pointer-events': 'none' });
+    gk.append(svgEl('circle', { cx: kx, cy: -ky, r: 125, fill: 'var(--panel)', stroke: '#7c3aed', 'stroke-width': 28 }));
+    gk.append(svgEl('text', {
+      x: kx, y: -ky, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+      fill: '#7c3aed', 'font-size': 135, 'font-weight': 700,
+    }, k));
+    gBase.append(gk);
+  }
+  svg.append(gBase);
+
+  // Measurement markers: draw unselected first, selected on top
+  const visible = filteredReadings();
+  const ordered = [
+    ...visible.filter(r => r.id !== selectedId),
+    ...visible.filter(r => r.id === selectedId),
+  ];
+
+  const gMarks = svgEl('g', { class: 'markers' });
+  for (const r of ordered) {
+    const isSel = r.id === selectedId;
+    const done = isSessionDone(r.id);
+    const col = isSel ? '#dc2626' : (done ? '#15803d' : (r.priority === 'A' ? '#c62828' : '#1d4ed8'));
+    const mkId = isSel ? 'arr-sel' : (done ? 'arr-done' : (r.priority === 'A' ? 'arr-a' : 'arr-b'));
+    const op = isSel ? 1 : (done ? 0.55 : 0.42);
+    const sw = isSel ? 62 : 28;
+    const gr = svgEl('g', { style: 'cursor:pointer', opacity: op });
+    gr.addEventListener('click', ev => {
+      ev.stopPropagation();
+      selectReading(r.id, true);
+    });
+
+    for (const m of r.markers) {
+      if (m.kind === 'dim' || m.kind === 'diag') {
+        const [x1, y1] = [m.p1[0], -m.p1[1]];
+        const [x2, y2] = [m.p2[0], -m.p2[1]];
+        // Generous invisible touch target
+        gr.append(svgEl('line', { x1, y1, x2, y2, stroke: 'transparent', 'stroke-width': 220 }));
+        const lineAttrs = {
+          x1, y1, x2, y2, stroke: col, 'stroke-width': sw,
+          'marker-start': `url(#${mkId})`, 'marker-end': `url(#${mkId})`,
+        };
+        if (m.kind === 'diag') lineAttrs['stroke-dasharray'] = isSel ? '150 90' : '110 80';
+        gr.append(svgEl('line', lineAttrs));
+        if (isSel) {
+          const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+          gr.append(svgEl('rect', {
+            x: mx - 250, y: my - 135, width: 500, height: 270, rx: 70,
+            fill: col, stroke: '#fff', 'stroke-width': 26,
+          }));
+          gr.append(svgEl('text', {
+            x: mx, y: my, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+            fill: '#fff', 'font-size': 175, 'font-weight': 800,
+          }, r.id));
+        }
+      } else if (m.kind === 'pt') {
+        const [px, py] = [m.p[0], -m.p[1]];
+        gr.append(svgEl('circle', { cx: px, cy: py, r: 220, fill: 'transparent' }));
+        if (isSel) {
+          gr.append(svgEl('circle', { cx: px, cy: py, r: 210, fill: 'none', stroke: col, 'stroke-width': 42, opacity: 0.45 }));
+        }
+        gr.append(svgEl('circle', {
+          cx: px, cy: py, r: isSel ? 115 : 68, fill: col, stroke: '#fff', 'stroke-width': isSel ? 30 : 18,
+        }));
+        if (isSel) {
+          gr.append(svgEl('rect', {
+            x: px + 140, y: py - 130, width: 470, height: 260, rx: 70,
+            fill: col, stroke: '#fff', 'stroke-width': 24,
+          }));
+          gr.append(svgEl('text', {
+            x: px + 375, y: py, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+            fill: '#fff', 'font-size': 170, 'font-weight': 800,
+          }, r.id));
+        }
+      }
+    }
+    gMarks.append(gr);
+  }
+  svg.append(gMarks);
+}
+
+function selectReading(rid, autoZoom = true) {
+  selectedId = rid;
+  if (autoZoom) {
+    zoomMode = 'reading';
+    fitMapToCurrent();
+  }
+  renderAll();
+  const row = document.querySelector(`.reading-row[data-id="${rid}"]`);
+  if (row) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function renderList() {
+  const ul = $('readingList');
+  ul.innerHTML = '';
+  const list = filteredReadings();
+  $('listCount').textContent = `${list.length} maten`;
+  if (!list.length) {
+    ul.append(el('li', { style: 'padding:16px;text-align:center;color:var(--muted);font-size:14px', textContent: 'Geen metingen in dit filter.' }));
+    return;
+  }
+  for (const r of list) {
+    const sess = sessionEntry(r.id);
+    const hasVal = sess && sess.value !== null && sess.value !== undefined;
+    const isSkipped = sess && sess.status === 'skipped' && !hasVal;
+    const dotCol = hasVal ? 'var(--ok)' : (r.priority === 'A' ? 'var(--prio-a)' : 'var(--prio-b)');
+
+    let valText = '—';
+    let valClass = 'row-val';
+    if (hasVal) {
+      valText = `${sess.value} ${r.unit === 'mm' ? 'mm' : ''}`.trim() + ' ✓';
+      valClass += ' session';
+    } else if (isSkipped) {
+      valText = 'overgeslagen';
+      valClass += ' skipped';
+    } else if (!blindMode && r.csv_measured && r.csv_value != null) {
+      valText = `csv: ${r.csv_value}`;
+      valClass += ' csv';
+    } else if (!blindMode && r.model_mm != null) {
+      valText = `≈ ${Math.round(r.model_mm)}`;
+      valClass += ' csv';
+    }
+
+    const photoBadge = sess && sess.photos && sess.photos.length ? ` · 📷 ${sess.photos.length}` : '';
+    const li = el('li', {
+      className: 'reading-row' + (r.id === selectedId ? ' selected' : ''),
+      'data-id': r.id,
+      onclick: () => selectReading(r.id, true),
+    },
+      el('div', { className: 'row-id' },
+        el('span', { className: 'row-dot', style: `background:${dotCol}` }),
+        r.id,
+      ),
+      el('div', {},
+        el('div', { className: 'row-wat', textContent: r.wat_nl }),
+        el('div', { className: 'row-sub', textContent: `${r.zone} · Prio ${r.priority}${photoBadge}` }),
+      ),
+      el('div', { className: valClass, textContent: valText }),
+    );
+    ul.append(li);
+  }
+}
+
+function renderEditor() {
+  const card = $('editorCard');
+  card.innerHTML = '';
+  const list = filteredReadings();
+  const r = selectedId ? readingById(selectedId) : null;
+  if (!r) {
+    card.append(el('div', { className: 'card-body', style: 'color:var(--muted)', textContent: 'Selecteer een meting in de lijst of op de kaart.' }));
+    return;
+  }
+  const idx = list.findIndex(x => x.id === r.id);
+  const prevId = idx > 0 ? list[idx - 1].id : null;
+  const nextId = idx >= 0 && idx + 1 < list.length ? list[idx + 1].id : null;
+  const sess = sessionEntry(r.id) || {};
+  const hasVal = sess.value !== null && sess.value !== undefined;
+  let currentMethod = sess.method || (r.unit !== 'mm' ? 'anders' : lastMethod);
+
+  // Header with Prev/Next
+  const head = el('div', { className: 'ed-head' },
+    el('div', { className: 'ed-id' },
+      el('span', { className: `id-badge prio-${r.priority}` + (hasVal ? ' done' : ''), textContent: r.id }),
+      el('div', { className: 'ed-meta', textContent: `${r.zone} · ${r.zone_nl} · Prio ${r.priority}` }),
+    ),
+    el('div', { className: 'ed-nav' },
+      el('button', { type: 'button', disabled: !prevId, onclick: () => prevId && selectReading(prevId, true), title: 'Vorige' }, '←'),
+      el('button', { type: 'button', disabled: !nextId, onclick: () => nextId && selectReading(nextId, true), title: 'Volgende' }, '→'),
+    ),
+  );
+  card.append(head);
+
+  const body = el('div', { className: 'card-body' });
+  body.append(el('p', { className: 'wat', textContent: r.wat_nl }));
+
+  if (r.remeasure_hint) {
+    body.append(el('div', { className: 'hint-box' }, el('strong', { textContent: 'Hermeet-tip: ' }), r.remeasure_hint));
+  }
+  if (r.tip_nl) {
+    body.append(el('div', { className: 'tip-box', textContent: 'Tip: ' + r.tip_nl }));
+  }
+
+  // Reference numbers (respecting blind mode)
+  if (blindMode) {
+    body.append(el('div', { className: 'blind-banner' },
+      el('span', { textContent: 'Blind meten actief — model en eerdere waarden verborgen' }),
+      el('button', {
+        type: 'button', className: 'ghost', style: 'min-height:28px;font-size:12.5px;color:inherit',
+        onclick: () => toggleBlind(), textContent: 'Toon',
+      }),
+    ));
+  } else {
+    const refParts = [];
+    if (r.model_mm != null) {
+      refParts.push(el('span', {}, el('span', { className: 'lbl', textContent: 'Model' }), el('strong', { textContent: `≈ ${Math.round(r.model_mm)} ${r.unit}` })));
+    }
+    if (r.csv_measured && r.csv_value != null) {
+      refParts.push(el('span', {}, el('span', { className: 'lbl', textContent: 'CSV' }), el('strong', { textContent: `${r.csv_value} ${r.unit}` }), r.csv_date ? ` (${r.csv_date})` : ''));
+    }
+    if (r.earlier) {
+      refParts.push(el('span', { style: 'color:var(--muted)', textContent: r.earlier }));
+    }
+    if (r.csv_note) {
+      refParts.push(el('div', { className: 'csv-note', textContent: 'CSV-notitie: ' + r.csv_note }));
+    }
+    if (refParts.length) {
+      body.append(el('div', { className: 'ref-row' }, ...refParts));
+    }
+  }
+
+  // Value input
+  body.append(el('label', { className: 'field-label', for: 'valInput', textContent: r.unit === 'mm' ? 'Gemeten waarde (mm)' : `Gemeten waarde (${r.unit})` }));
+  const valInput = el('input', {
+    id: 'valInput',
+    className: 'val-input',
+    type: 'text',
+    inputmode: r.signed ? 'text' : 'decimal',
+    autocomplete: 'off',
+    placeholder: r.signed ? 'bijv. 0 of +12 of -8' : (r.unit === 'mm' ? 'bijv. 2450' : 'aantal'),
+    value: hasVal ? String(sess.value) : '',
+  });
+  const valRow = el('div', { className: 'val-row' });
+  if (r.signed) {
+    valRow.append(el('button', {
+      type: 'button', className: 'sign-btn', title: 'Wissel + / − teken',
+      onclick: () => {
+        const s = valInput.value.trim();
+        if (s.startsWith('-')) valInput.value = s.slice(1);
+        else if (s.startsWith('+')) valInput.value = '-' + s.slice(1);
+        else valInput.value = '-' + s;
+        valInput.focus();
+      },
+      textContent: '±',
+    }));
+  }
+  valRow.append(valInput, el('div', { className: 'unit-tag', textContent: r.unit === 'mm' ? 'mm' : r.unit }));
+  body.append(valRow);
+
+  // Method pills
+  body.append(el('div', { className: 'field-label', textContent: 'Meetmiddel' }));
+  const methodRow = el('div', { className: 'method-row' });
+  const methodBtns = {};
+  for (const m of METHODS) {
+    const b = el('button', {
+      type: 'button',
+      className: currentMethod === m.id ? 'active' : '',
+      onclick: () => {
+        currentMethod = m.id;
+        lastMethod = m.id;
+        localStorage.setItem('tirol_method', m.id);
+        for (const [k, btn] of Object.entries(methodBtns)) btn.classList.toggle('active', k === m.id);
+      },
+      textContent: m.label,
+    });
+    methodBtns[m.id] = b;
+    methodRow.append(b);
+  }
+  body.append(methodRow);
+
+  // Note input + quick chips
+  body.append(el('label', { className: 'field-label', for: 'noteInput', textContent: 'Notitie (optioneel)' }));
+  const noteInput = el('textarea', {
+    id: 'noteInput',
+    className: 'note-input',
+    placeholder: 'bijv. MET kozijn, dagmaat 820, incl. lat, obstakel…',
+  });
+  noteInput.value = sess.note || '';
+  body.append(noteInput);
+
+  const qChips = el('div', { className: 'quick-chips' });
+  for (const txt of QUICK_NOTES) {
+    qChips.append(el('button', {
+      type: 'button',
+      onclick: () => {
+        const cur = noteInput.value.trim();
+        noteInput.value = cur ? `${cur}; ${txt}` : txt;
+        noteInput.focus();
+      },
+      textContent: '+ ' + txt,
+    }));
+  }
+  body.append(qChips);
+
+  // Live per-reading checks
+  const rChecks = (APP.checks && APP.checks.per_reading && APP.checks.per_reading[r.id]) || [];
+  if (rChecks.length) {
+    const cb = el('div', { className: 'checks-box' });
+    for (const c of rChecks) {
+      cb.append(el('div', { className: `check-item ${c.level}`, textContent: c.text }));
+    }
+    body.append(cb);
+  }
+
+  // Camera / photo attachment
+  const photoInput = el('input', { type: 'file', accept: 'image/*', capture: 'environment' });
+  photoInput.addEventListener('change', async () => {
+    const file = photoInput.files && photoInput.files[0];
+    if (!file) return;
+    await uploadPhoto(r.id, file);
+    photoInput.value = '';
+  });
+  const photoBar = el('div', { className: 'photos-bar' },
+    el('label', { className: 'photo-btn', style: 'cursor:pointer' },
+      el('button', { type: 'button', style: 'pointer-events:none' }, '📷 Foto maken / kiezen'),
+      photoInput,
+    ),
+  );
+  body.append(photoBar);
+
+  const photos = sess.photos || [];
+  if (photos.length) {
+    const thumbs = el('div', { className: 'thumbs' });
+    for (const p of photos) {
+      const url = `/photos/${encodeURIComponent(p.file)}`;
+      thumbs.append(el('div', { className: 'thumb' },
+        el('img', { src: url, alt: p.file, onclick: () => openPhoto(url, `${r.id} — ${p.file}`) }),
+        el('button', {
+          type: 'button', className: 'del-p', title: 'Foto verwijderen',
+          onclick: () => deletePhoto(r.id, p.file), textContent: '×',
+        }),
+      ));
+    }
+    body.append(thumbs);
+  }
+
+  // Save buttons
+  const doSave = async (advance = false, status = '') => {
+    if (saving) return;
+    const rawVal = valInput.value.trim();
+    if (!status && !rawVal && !noteInput.value.trim()) {
+      toast('Vul eerst een maat of notitie in', true);
+      valInput.focus();
+      return;
+    }
+    saving = true;
+    try {
+      const resp = await fetch(`/api/reading/${encodeURIComponent(r.id)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          value: rawVal === '' ? null : rawVal,
+          method: currentMethod,
+          note: noteInput.value.trim(),
+          status: status || (rawVal !== '' ? 'done' : ''),
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || 'Opslaan mislukt');
+      $('netBanner').hidden = true;
+      APP.session.readings[r.id] = data.entry;
+      APP.checks = data.checks;
+      toast(`${r.id} opgeslagen ✓`);
+      if (advance && nextId) {
+        selectReading(nextId, true);
+      } else {
+        renderAll();
+      }
+    } catch (err) {
+      $('netBanner').hidden = false;
+      toast(err.message || 'Geen verbinding', true);
+    } finally {
+      saving = false;
+    }
+  };
+
+  valInput.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter') {
+      ev.preventDefault();
+      doSave(true);
+    }
+  });
+
+  const saveRow = el('div', { className: 'save-row' },
+    el('button', { type: 'button', className: 'primary', onclick: () => doSave(true) },
+      nextId ? `Opslaan & volgende (${nextId}) →` : 'Opslaan ✓',
+    ),
+    el('button', { type: 'button', className: 'sec', onclick: () => doSave(false) }, 'Opslaan'),
+    el('button', {
+      type: 'button', className: 'sec',
+      onclick: () => doSave(true, 'skipped'),
+      title: 'Markeer als niet meetbaar / overgeslagen',
+    }, 'Overslaan'),
+  );
+  if (sess && (hasVal || sess.note || sess.status)) {
+    saveRow.append(el('button', {
+      type: 'button', className: 'sec danger',
+      onclick: () => clearReading(r.id),
+      title: 'Wis deze sessie-invoer (CSV blijft ongewijzigd)',
+    }, 'Wis'));
+  }
+  body.append(saveRow);
+
+  if (sess.history && sess.history.length) {
+    const hTxt = sess.history.map(h => `${h.value} (${h.method || '?'})`).join(' → ');
+    body.append(el('div', { className: 'history-box', textContent: `Eerder in deze sessie: ${hTxt}` }));
+  }
+
+  card.append(body);
+}
+
+async function clearReading(rid) {
+  try {
+    const resp = await fetch(`/api/reading/${encodeURIComponent(rid)}`, { method: 'DELETE' });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || 'Wissen mislukt');
+    delete APP.session.readings[rid];
+    APP.checks = data.checks;
+    toast(`${rid} gewist uit sessie`);
+    renderAll();
+  } catch (err) {
+    $('netBanner').hidden = false;
+    toast(err.message || 'Fout bij wissen', true);
+  }
+}
+
+async function uploadPhoto(itemId, file) {
+  toast('Foto uploaden…');
+  try {
+    const resp = await fetch(`/api/photo/${encodeURIComponent(itemId)}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': file.type || 'image/jpeg',
+        'X-Filename': encodeURIComponent(file.name || 'foto.jpg'),
+      },
+      body: file,
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || 'Upload mislukt');
+    $('netBanner').hidden = true;
+    const isReading = !!readingById(itemId);
+    const bucket = isReading ? APP.session.readings : APP.session.notes;
+    if (!bucket[itemId]) {
+      bucket[itemId] = isReading
+        ? { value: null, method: '', note: '', status: '', photos: [], history: [] }
+        : { id: itemId, title: '', note: '', photos: [] };
+    }
+    bucket[itemId].photos = [...(bucket[itemId].photos || []), data.photo];
+    toast('Foto opgeslagen ✓');
+    if (activeFilter === 'notes') renderNotes();
+    else renderAll();
+  } catch (err) {
+    $('netBanner').hidden = false;
+    toast(err.message || 'Foto upload mislukt', true);
+  }
+}
+
+async function deletePhoto(itemId, filename) {
+  if (!confirm('Deze foto uit de sessie verwijderen?')) return;
+  try {
+    const resp = await fetch(`/api/photo/${encodeURIComponent(itemId)}/${encodeURIComponent(filename)}`, { method: 'DELETE' });
+    if (!resp.ok) throw new Error('Verwijderen mislukt');
+    const bucket = readingById(itemId) ? APP.session.readings : APP.session.notes;
+    if (bucket[itemId] && bucket[itemId].photos) {
+      bucket[itemId].photos = bucket[itemId].photos.filter(p => p.file !== filename);
+    }
+    toast('Foto verwijderd');
+    if (activeFilter === 'notes') renderNotes();
+    else renderAll();
+  } catch (err) {
+    toast(err.message || 'Fout', true);
+  }
+}
+
+function openPhoto(url, title) {
+  $('photoDlgTitle').textContent = title;
+  $('photoDlgImg').src = url;
+  $('photoDlg').showModal();
+}
+
+function renderCrossChecks() {
+  const cross = (APP.checks && APP.checks.cross) || [];
+  const card = $('crossChecksCard');
+  const box = $('crossChecksList');
+  box.innerHTML = '';
+  card.hidden = !cross.length;
+  for (const c of cross) {
+    box.append(el('div', { className: `check-item ${c.level}`, textContent: c.text }));
+  }
+}
+
+function renderNotes() {
+  const wrap = $('notesList');
+  wrap.innerHTML = '';
+  const merged = [];
+  const seen = new Set();
+  for (const cn of (APP.csv_notes || [])) {
+    seen.add(cn.id);
+    const sn = (APP.session.notes && APP.session.notes[cn.id]) || {};
+    merged.push({ id: cn.id, title: sn.title || cn.id, description: cn.description, note: sn.note || '', photos: sn.photos || [] });
+  }
+  for (const [nid, sn] of Object.entries((APP.session && APP.session.notes) || {}).sort()) {
+    if (seen.has(nid)) continue;
+    merged.push({ id: nid, title: sn.title || nid, description: '', note: sn.note || '', photos: sn.photos || [] });
+  }
+
+  for (const n of merged) {
+    const card = el('div', { className: 'card note-card' });
+    card.append(el('h3', {}, el('span', { textContent: `${n.id}${n.title && n.title !== n.id ? ' — ' + n.title : ''}` })));
+    if (n.description) card.append(el('p', { className: 'desc', textContent: n.description }));
+    const ta = el('textarea', { className: 'note-input', placeholder: 'Schrijf observatie…' });
+    ta.value = n.note;
+    card.append(ta);
+
+    const pInput = el('input', { type: 'file', accept: 'image/*', capture: 'environment' });
+    pInput.addEventListener('change', async () => {
+      const f = pInput.files && pInput.files[0];
+      if (f) await uploadPhoto(n.id, f);
+      pInput.value = '';
+    });
+
+    const row = el('div', { className: 'save-row', style: 'margin-top:8px' },
+      el('button', {
+        type: 'button', className: 'primary', style: 'flex:0 1 auto;min-height:38px;font-size:14px',
+        onclick: async () => {
+          try {
+            const resp = await fetch('/api/note', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id: n.id, title: n.title, note: ta.value.trim() }),
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.error || 'Opslaan mislukt');
+            APP.session.notes[n.id] = data;
+            toast(`${n.id} opgeslagen ✓`);
+            renderFilters();
+          } catch (err) {
+            toast(err.message || 'Fout', true);
+          }
+        },
+        textContent: 'Notitie opslaan',
+      }),
+      el('label', { className: 'photo-btn', style: 'cursor:pointer' },
+        el('button', { type: 'button', style: 'pointer-events:none;min-height:38px;font-size:14px' }, '📷 Foto'),
+        pInput,
+      ),
+    );
+    card.append(row);
+
+    if (n.photos.length) {
+      const thumbs = el('div', { className: 'thumbs' });
+      for (const p of n.photos) {
+        const url = `/photos/${encodeURIComponent(p.file)}`;
+        thumbs.append(el('div', { className: 'thumb' },
+          el('img', { src: url, alt: p.file, onclick: () => openPhoto(url, `${n.id} — ${p.file}`) }),
+          el('button', { type: 'button', className: 'del-p', onclick: () => deletePhoto(n.id, p.file), textContent: '×' }),
+        ));
+      }
+      card.append(thumbs);
+    }
+    wrap.append(card);
+  }
+}
+
+function renderAll() {
+  updateTopBar();
+  renderFilters();
+  renderMap();
+  renderList();
+  renderEditor();
+  renderCrossChecks();
+}
+
+function toggleBlind() {
+  blindMode = !blindMode;
+  localStorage.setItem('tirol_blind', blindMode ? '1' : '0');
+  renderAll();
+}
+
+function openSummary() {
+  const body = $('summaryBody');
+  body.innerHTML = '';
+  const entries = Object.entries((APP.session && APP.session.readings) || {});
+  const notes = Object.entries((APP.session && APP.session.notes) || {});
+  const photoCount = entries.reduce((s, [, e]) => s + (e.photos || []).length, 0) +
+                     notes.reduce((s, [, e]) => s + (e.photos || []).length, 0);
+
+  body.append(el('p', { style: 'margin-top:0' },
+    el('strong', { textContent: `${entries.filter(([, e]) => e.value != null).length} metingen` }),
+    ` · ${notes.length} notities · ${photoCount} foto's`,
+  ));
+  body.append(el('p', { style: 'font-size:13px;color:var(--muted)' },
+    'Opgeslagen in ', el('code', { textContent: APP.session_path }),
+    '. ', el('code', { textContent: 'model/measurements.csv' }), ' is niet aangepast.',
+  ));
+  body.append(el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin:10px 0' },
+    el('a', { href: '/api/export.csv', style: 'text-decoration:none' },
+      el('button', { type: 'button', className: 'primary' }, 'Download sessie CSV'),
+    ),
+  ));
+
+  const cross = (APP.checks && APP.checks.cross) || [];
+  if (cross.length) {
+    const box = el('div', { className: 'checks-box' });
+    for (const c of cross) box.append(el('div', { className: `check-item ${c.level}`, textContent: c.text }));
+    body.append(box);
+  }
+
+  if (entries.length) {
+    const tbl = el('table', { className: 'summary-table' },
+      el('thead', {}, el('tr', {},
+        el('th', { textContent: 'ID' }),
+        el('th', { textContent: 'Waarde' }),
+        el('th', { textContent: 'Middel' }),
+        el('th', { textContent: 'Notitie / Foto' }),
+      )),
+    );
+    const tb = el('tbody');
+    for (const [rid, e] of entries) {
+      tb.append(el('tr', {},
+        el('td', {}, el('strong', { textContent: rid })),
+        el('td', { textContent: e.value != null ? String(e.value) : (e.status || '—') }),
+        el('td', { textContent: e.method || '—' }),
+        el('td', { textContent: [e.note, (e.photos || []).length ? `📷 ${e.photos.length}` : ''].filter(Boolean).join(' · ') }),
+      ));
+    }
+    tbl.append(tb);
+    body.append(tbl);
+  }
+  $('summaryDlg').showModal();
+}
+
+// Pan & pinch-zoom on SVG map
+function initMapGestures() {
+  const svg = $('planSvg');
+  const ptrs = new Map();
+  let lastDist = null;
+  let lastMid = null;
+
+  function clientToSvgDelta(dx, dy) {
+    const r = svg.getBoundingClientRect();
+    return [dx * (viewBox.w / Math.max(1, r.width)), dy * (viewBox.h / Math.max(1, r.height))];
+  }
+
+  svg.addEventListener('pointerdown', ev => {
+    ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY, startX: ev.clientX, startY: ev.clientY, dragging: false });
+    lastDist = null;
+    lastMid = null;
+  });
+
+  svg.addEventListener('pointermove', ev => {
+    if (!ptrs.has(ev.pointerId)) return;
+    const prev = ptrs.get(ev.pointerId);
+    const moved = Math.hypot(ev.clientX - prev.startX, ev.clientY - prev.startY);
+    const dragging = prev.dragging || moved > 6;
+    if (dragging && !prev.dragging) {
+      try { svg.setPointerCapture(ev.pointerId); } catch (_) {}
+    }
+    ptrs.set(ev.pointerId, { ...prev, x: ev.clientX, y: ev.clientY, dragging });
+
+    if (ptrs.size === 1) {
+      if (!dragging) return;
+      const dx = ev.clientX - prev.x;
+      const dy = ev.clientY - prev.y;
+      const [sx, sy] = clientToSvgDelta(dx, dy);
+      viewBox.x -= sx;
+      viewBox.y -= sy;
+      zoomMode = 'custom';
+      applyViewBox();
+    } else if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      if (lastDist && dist > 10) {
+        const factor = lastDist / dist;
+        zoomBy(factor);
+        const [sx, sy] = clientToSvgDelta(mid.x - lastMid.x, mid.y - lastMid.y);
+        viewBox.x -= sx;
+        viewBox.y -= sy;
+        applyViewBox();
+      }
+      lastDist = dist;
+      lastMid = mid;
+    }
+  });
+
+  const endPtr = ev => {
+    ptrs.delete(ev.pointerId);
+    if (ptrs.size < 2) { lastDist = null; lastMid = null; }
+  };
+  svg.addEventListener('pointerup', endPtr);
+  svg.addEventListener('pointercancel', endPtr);
+  svg.addEventListener('wheel', ev => {
+    ev.preventDefault();
+    zoomBy(ev.deltaY > 0 ? 1.18 : 0.85);
+  }, { passive: false });
+}
+
+async function boot() {
+  initMapGestures();
+  $('blindBtn').addEventListener('click', toggleBlind);
+  $('rulesBtn').addEventListener('click', () => $('rulesDlg').showModal());
+  $('summaryBtn').addEventListener('click', openSummary);
+  $('zoomSelBtn').addEventListener('click', () => { zoomMode = 'reading'; fitMapToCurrent(); });
+  $('zoomZoneBtn').addEventListener('click', () => { zoomMode = 'zone'; fitMapToCurrent(); });
+  $('zoomAllBtn').addEventListener('click', () => { zoomMode = 'all'; fitMapToCurrent(); });
+  $('zoomInBtn').addEventListener('click', () => zoomBy(0.75));
+  $('zoomOutBtn').addEventListener('click', () => zoomBy(1.33));
+  $('mapTallBtn').addEventListener('click', () => {
+    mapTall = !mapTall;
+    $('mapWrap').classList.toggle('tall', mapTall);
+    $('mapTallBtn').textContent = mapTall ? 'Klein' : 'Groot';
+  });
+  $('searchInput').addEventListener('input', ev => {
+    searchQuery = ev.target.value;
+    renderList();
+    renderMap();
+  });
+  $('addNoteBtn').addEventListener('click', async () => {
+    const title = prompt('Korte titel voor de notitie (bijv. Leiding kast, Plafond eetkamer):') || '';
+    try {
+      const resp = await fetch('/api/note', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, note: '' }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || 'Aanmaken mislukt');
+      APP.session.notes[data.id] = data;
+      renderNotes();
+      renderFilters();
+      toast(`${data.id} aangemaakt`);
+    } catch (err) {
+      toast(err.message || 'Fout', true);
+    }
+  });
+
+  try {
+    const resp = await fetch('/api/state', { cache: 'no-store' });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || 'Kon gegevens niet laden');
+    APP = data;
+
+    // Populate conventions dialog
+    const rl = $('rulesList');
+    rl.innerHTML = '';
+    for (const c of APP.conventions_nl || []) rl.append(el('li', { textContent: c }));
+
+    activeFilter = (APP.remeasure_ids && APP.remeasure_ids.length) ? 'shortlist' : 'attention';
+    const initial = filteredReadings();
+    selectedId = initial.length ? initial[0].id : (APP.readings[0] && APP.readings[0].id) || null;
+    fitMapToCurrent();
+    renderAll();
+  } catch (err) {
+    $('netBanner').hidden = false;
+    $('progressPill').textContent = 'Fout';
+    $('editorCard').innerHTML = `<div class="card-body" style="color:var(--err)">Kon metingen niet laden: ${err.message}</div>`;
+  }
+}
+
+boot();
+</script>
+</body>
+</html>

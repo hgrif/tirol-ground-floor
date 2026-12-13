@@ -43,6 +43,7 @@ uv run tirol check-derived     # verify derived/ geometry, variant reports & sch
 uv run tirol ci                # full local CI: hygiene, ruff lint/format, derived sync, pytest
 pre-commit run --all-files     # run all pre-commit hooks (install once with `pre-commit install`)
 uv run tirol apply-measurements [--dry-run]   # model/measurements.csv → plan.json (docs/measurement_plan.md)
+uv run tirol measure-app [--status]           # local Wi-Fi web app for phone measurements -> docs/measurement_sessions/<date>/ (docs/tools/measure_app.md)
 uv run tirol measure-docs      # regenerate measurement tables, mapping, A4 sheets (docs/measurement_sheets/)
 uv run pytest -q
 uv run python -m tirol.funda   # re-extract polygons from the Funda plan

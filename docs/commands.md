@@ -39,6 +39,7 @@ All flags: [tools/blender.md](tools/blender.md).
 | Refresh all variants | `uv run tirol variant-all` | |
 | Lighting & electrical plan of a variant (checks + sheet + DXF) | `uv run tirol lighting <name>` (`--all`) | [tools/lighting.md](tools/lighting.md) |
 | Preview measurements before applying | `uv run tirol apply-measurements --dry-run` | [measurements.md](measurements.md) |
+| Enter on-site measurements from your phone over Wi-Fi | `uv run tirol measure-app` (`--status` = terminal summary) | [tools/measure_app.md](tools/measure_app.md) |
 | Print measurement sheets | `uv run tirol measure-docs` | [measurement_plan.md](measurement_plan.md) |
 | Styled render | `… scripts/blender/run.py --variant <name> --style tirol_main` | [style_workflow.md](style_workflow.md) |
 | Product registry check / per-variant products / more angles | `uv run tirol products [<name> \| angles <id> \| add-photo …]` | [tools/products.md](tools/products.md) |
