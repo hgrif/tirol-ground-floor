@@ -10,7 +10,8 @@ The kernel drops the lock when the holder exits (also on a crash or kill), so a 
     TIROL_RENDER_QUEUE=off      disable the queue (e.g. inside a sandbox without write access)
 
 Skip: ``input_key`` hashes everything a render depends on (geometry.json, scripts/blender/**/*.py except non-render
-scripts, shared pure-Python modules ``src/tirol/stair.py`` and ``src/tirol/design/seating.py``, assets/ except the
+scripts, shared pure-Python modules ``src/tirol/cameras.py``, ``src/tirol/stair.py``, ``src/tirol/design/library.py``,
+and ``src/tirol/design/seating.py``, assets/ except the
 Pascal-only GLBs of ``tirol.pascal.OWN_GLBS`` and unrelated style textures/HDRIs, the active style's resolved chain and
 referenced exterior backdrop photos/textures/HDRI, canonicalized build_model.py arguments, and the Blender binary).
 run.py stores it per argument set in ``views/<style>/render_inputs.json`` (under an ``flock`` + atomic replace) after a
@@ -51,7 +52,9 @@ _NON_RENDER_SCRIPTS = frozenset(
     }
 )
 _SHARED_SRC = (
+    "src/tirol/cameras.py",
     "src/tirol/stair.py",
+    "src/tirol/design/library.py",
     "src/tirol/design/seating.py",
 )
 _ORBIT_NAMES_4 = ("front_left", "front_right", "rear_right", "rear_left")

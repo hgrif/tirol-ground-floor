@@ -37,8 +37,9 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
+from tirol.pascal import DEFAULT_STYLE, FACE_SIDE, TERRACE_ZONES
+
 LIBRARY_FILE = Path(__file__).with_name("pascal_materials.json")  # scripts/pascal_material_library.py
-TERRACE_ZONES = ("storage", "technical", "utility")  # scripts/blender/build_model.py: these rooms get `terrace`
 JOINERY_SLOTS = ("frame", "panel", "sill", "casing-a", "casing-b")  # pascal.opening_finish: window_frames colour
 WALL_FACES = {"a": "frontSide", "b": "backSide"}
 ITEM_TYPES = ("item", "cabinet", "cabinet-module")
@@ -208,9 +209,6 @@ def _accent(node: dict, face: str) -> bool:
     return face in ((node.get("metadata") or {}).get("accent") or {})
 
 
-FACE_SIDE = {"a": "right", "b": "left"}  # tirol.pascal.PLAN_SIDE_FACE, reversed
-
-
 def _wall_face_ops(
     ps: list[Paint], pushed: dict, variant: str, style: str, plaster: str | None = None
 ) -> tuple[list[list[str]], list[str]]:
@@ -254,8 +252,6 @@ def _describe(p: Paint) -> str:
 
 
 def _style_name(pushed: dict) -> str:
-    from tirol.pascal import DEFAULT_STYLE
-
     for n in _nodes(pushed).values():
         if n.get("type") == "site":
             export = (n.get("metadata") or {}).get("tirol_export") or {}

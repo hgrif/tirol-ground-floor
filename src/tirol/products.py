@@ -18,6 +18,7 @@ variant is *generic*: a procedural shape or a style stand-in GLB (`furniture_ass
 
 from __future__ import annotations
 
+import ast
 import json
 import math
 import os
@@ -129,6 +130,35 @@ def active(products: dict[str, Product]) -> list[Product]:
 # ---------------------------------------------------------------- validation
 
 
+def _builder_exists(src: Path, func: str, _seen: set[Path] | None = None) -> bool:
+    """True when `func` is defined in `src` or re-exported from a sibling Python module."""
+    resolved = src.resolve()
+    seen = _seen if _seen is not None else set()
+    if resolved in seen or not src.is_file():
+        return False
+    seen.add(resolved)
+    try:
+        tree = ast.parse(src.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError):
+        return False
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == func:
+            return True
+    for node in tree.body:
+        if not isinstance(node, ast.ImportFrom) or not node.module:
+            continue
+        for alias in node.names:
+            exported = alias.asname or alias.name
+            if exported != func and alias.name != "*":
+                continue
+            target_name = func if alias.name == "*" else alias.name
+            mod_rel = Path(*node.module.split("."))
+            for cand in (src.parent / f"{mod_rel}.py", src.parent / mod_rel / "__init__.py"):
+                if cand.is_file() and _builder_exists(cand, target_name, seen):
+                    return True
+    return False
+
+
 def check_product(p: Product, root: Path = ROOT) -> tuple[list[str], list[str]]:
     """(errors, warnings) for one product."""
     from tirol.design.library import LIBRARY
@@ -157,7 +187,7 @@ def check_product(p: Product, root: Path = ROOT) -> tuple[list[str], list[str]]:
     if builder:
         fpath, _, func = builder.partition(":")
         src = root / fpath
-        if not src.is_file() or (func and not re.search(rf"^def {re.escape(func)}\(", src.read_text(), re.MULTILINE)):
+        if not src.is_file() or (func and not _builder_exists(src, func)):
             err.append(f"model3d.builder '{builder}' not found")
     glb = (p.model3d or {}).get("glb", "")
     if glb and not (root / glb).is_file():

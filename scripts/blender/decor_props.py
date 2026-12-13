@@ -11,12 +11,18 @@ from __future__ import annotations
 import hashlib
 import math
 import random
+import sys
 from pathlib import Path
 
-import bpy
-import furniture as fu
-import wall_art
-from materials import build_pbr_material
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import _common  # noqa: E402
+import bpy  # noqa: E402
+import furniture as fu  # noqa: E402
+import wall_art  # noqa: E402
+from materials import build_pbr_material  # noqa: E402
 
 TEX = "assets/textures/trials"
 BOOKS = ["#8C2F39", "#C8953D", "#E9DCC3", "#5B7FA8", "#4F5A33", "#D58E86", "#2F3B4A", "#C8553D", "#F2E8D5"]
@@ -91,19 +97,19 @@ def extrude_xz(f, outline, y0, y1, material):
 
 
 def lathe(f, profile, material, lx=0.0, ly=0.0, seg=36, sx=1.0, sy=1.0, material2=None, stripe=0):
-    """Surface of revolution around (lx, ly): profile = [(radius, z), ...] in m; sx / sy squash it to an oval."""
-    v, faces, fm = [], [], []
-    for r, z in profile:
-        for k in range(seg):
-            a = 2 * math.pi * k / seg
-            v.append((lx + r * sx * math.cos(a), ly + r * sy * math.sin(a), z))
-    for i in range(len(profile) - 1):
-        for k in range(seg):
-            k2 = (k + 1) % seg
-            faces.append((i * seg + k, i * seg + k2, (i + 1) * seg + k2, (i + 1) * seg + k))
-            fm.append((i // stripe) % 2 if stripe else 0)
-    return mesh_object(f, v, faces, material, smooth=True, mats=[material2] if material2 else None,
-                       face_mat=fm if material2 else None)  # fmt: skip
+    """Surface of revolution around (lx, ly): profile = [(radius, z), ...] in m; delegates to ``_common.lathe``."""
+    return _common.lathe(
+        f,
+        profile,
+        material,
+        lx=lx,
+        ly=ly,
+        segments=seg,
+        sx=sx,
+        sy=sy,
+        material2=material2,
+        stripe=stripe,
+    )
 
 
 def pebble(a: float, b: float, n: int = 64, wob: float = 0.10, ph: float = 0.6):

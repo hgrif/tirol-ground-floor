@@ -5,10 +5,8 @@ variant's project `tirol-<name>` in the local editor, switches to Preview, sets 
 react-three-fiber state (src/tirol/pascal_shots.js) and reads the canvas as PNG. Output mirrors the Blender views:
 `derived/<name>/views/pascal/{birdseye,eye_level}.png`, `eye/<camera>.png` + `shots.json`.
 
-Cameras are the ones Blender renders (scripts/blender/build_model.py `setup_scene`): the variant's `camera`
-(eye_level), its named `cameras` + DEFAULT_NAMED_CAMERAS (eye/<name>) and the bird's-eye from the footprint. The
-Blender script imports bpy, so its two camera tables are read from its source with `ast` (no copy to drift) and the
-bird's-eye formula is checked against its source by tests/test_pascal_shots.py.
+Cameras are the ones Blender renders (from the shared ``tirol.cameras`` definitions): the variant's ``camera``
+(eye_level), its named ``cameras`` + ``EYE_CAMERAS`` (eye/<name>) and the bird's-eye from the footprint.
 
 Conversion: plan mm (x, y, z up) -> Pascal m [x, z, -y]; Blender lens (36 mm sensor, fit to the longer side) ->
 the vertical fov of the canvas aspect. Fragile by design (Pascal internals): it refuses to run on a Pascal version
@@ -17,23 +15,41 @@ other than pascal_live.CLI_VERSION. See docs/tools/pascal_editor.md#pictures---s
 
 from __future__ import annotations
 
-import ast
 import base64
 import json
-import math
 import os
 import re
 import time
+import urllib.parse
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
+from tirol.cameras import (
+    BASE_EYE_CAMERAS,
+    birdseye_camera,
+    camera_spec,
+    footprint_bounds_mm,
+    variant_eye_camera,
+    vertical_fov,
+)
+from tirol.cameras import (
+    BIRDSEYE_CAM as BIRDSEYE_CAM,
+)
+from tirol.cameras import (
+    DEFAULT_EYE_LEVEL as DEFAULT_EYE_LEVEL,
+)
+from tirol.cameras import (
+    EYE_CAMERAS as EYE_CAMERAS,
+)
+from tirol.cameras import (
+    SENSOR_MM as SENSOR_MM,
+)
+from tirol.pascal import to_pascal_3d
 from tirol.paths import outputs
 from tirol.plan import ROOT
 
-BUILD_MODEL = ROOT / "scripts/blender/build_model.py"
 SHOTS_JS = Path(__file__).with_name("pascal_shots.js")
-SENSOR_MM = 36.0  # Blender's default sensor width (sensor fit AUTO: the longer image side)
 EYE_RES = (1440, 960)  # 3:2 like Blender's 960x640 eye renders
 BIRDSEYE_RES = (1440, 1080)  # 4:3 like Blender's bird's-eye
 WAIT_MS = 2000  # per view, for the frame (shadows, lazy GLBs) to settle
@@ -78,79 +94,40 @@ class Camera:
 # --------------------------------------------------------------------------- pure functions (tested)
 def to_pascal(p_mm) -> list[float]:
     """Plan mm (x, y, z up) -> Pascal / three.js metres [x, up, -y]."""
-    x, y, z = (list(p_mm) + [0.0])[:3]
-    return [round(x / 1000, 4), round(z / 1000, 4), round(-y / 1000, 4)]
-
-
-def vertical_fov(lens_mm: float, width: float, height: float, sensor_mm: float = SENSOR_MM) -> float:
-    """Blender lens (sensor fit AUTO: the sensor spans the longer side) -> vertical fov in degrees for w x h."""
-    longer = 2 * math.atan(sensor_mm / 2 / lens_mm)
-    if width >= height:
-        return math.degrees(2 * math.atan(math.tan(longer / 2) * height / width))
-    return math.degrees(longer)
-
-
-def _literal(name: str, source: Path = BUILD_MODEL):
-    tree = ast.parse(source.read_text(encoding="utf-8"))
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == name for t in node.targets):
-            return ast.literal_eval(node.value)
-    raise KeyError(f"{name} not found in {source}")
-
-
-def blender_defaults() -> tuple[dict, dict]:
-    """(DEFAULT_EYE_LEVEL, DEFAULT_NAMED_CAMERAS) as defined in scripts/blender/build_model.py."""
-    return _literal("DEFAULT_EYE_LEVEL"), _literal("DEFAULT_NAMED_CAMERAS")
-
-
-def footprint_bounds_mm(geo: dict) -> tuple[float, float, float, float]:
-    """build_model.footprint_bounds, in mm."""
-    pts = [p for w in geo["walls"] for p in w["polygon"]] + geo.get("footprint", [])
-    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-    return min(xs), min(ys), max(xs), max(ys)
-
-
-def _num3(v, z: float) -> list[float] | None:
-    if isinstance(v, (list, tuple)) and len(v) in (2, 3) and all(isinstance(c, (int, float)) for c in v):
-        return [float(c) for c in (*v, z)[:3]]
-    return None
+    return to_pascal_3d(p_mm)
 
 
 def cameras_for(geo: dict) -> list[Camera]:
-    """The perspective cameras Blender renders for this geometry.json (build_model.setup_scene), in its order:
+    """The perspective cameras Blender renders for this geometry.json, in its order:
     variant -> birdseye, eye_level, eye/<named> (+ defaults); base plan -> living_to_garden, birdseye_cutaway,
     eye/<defaults>."""
-    eye_default, named_default = blender_defaults()
-    minx, miny, maxx, maxy = footprint_bounds_mm(geo)
-    cx, cy = (minx + maxx) / 2, (miny + maxy) / 2
+    bounds = footprint_bounds_mm(geo)
     variant = geo.get("variant")
     cams: list[Camera] = []
     named: dict = {}
     if isinstance(variant, dict):
-        cams.append(Camera("birdseye", [cx - 8000, miny - 8000, 14000], [cx, cy - 300, 0], 38.0, BIRDSEYE_RES))
-        eye = dict(eye_default)  # build_model.variant_eye_camera
-        over = variant.get("camera") if isinstance(variant.get("camera"), dict) else {}
-        for k, z in (("location", 1600.0), ("target", 1000.0)):
-            if (v := _num3(over.get(k), z)) is not None:
-                eye[k] = v
-        if isinstance(over.get("lens"), (int, float)) and over["lens"] > 0:
-            eye["lens"] = float(over["lens"])
+        be = birdseye_camera(bounds, is_variant=True)
+        cams.append(Camera("birdseye", list(be["location"]), list(be["target"]), float(be["lens"]), BIRDSEYE_RES))
+        eye = variant_eye_camera(variant)
         cams.append(Camera("eye_level", list(eye["location"]), list(eye["target"]), float(eye["lens"])))
         named = variant.get("cameras") if isinstance(variant.get("cameras"), dict) else {}
-        for cname, spec in named.items():
-            if not isinstance(spec, dict):
+        for cname, raw_spec in named.items():
+            if not isinstance(raw_spec, dict):
                 continue
-            loc, tgt = _num3(spec.get("location"), 1550.0), _num3(spec.get("target"), 1050.0)
-            if loc is None or tgt is None:
+            spec = camera_spec(geo, f"eye/{cname}")
+            if spec is None:
                 continue
-            portrait = spec.get("orientation") == "portrait"
-            res = (EYE_RES[1], EYE_RES[0]) if portrait else EYE_RES
-            meta = {"orientation": "portrait"} if portrait else {}
-            cams.append(Camera(f"eye/{cname}", loc, tgt, float(spec.get("lens", 20.0)), res, meta))
+            res = (EYE_RES[1], EYE_RES[0]) if spec.portrait else EYE_RES
+            meta = {"orientation": "portrait"} if spec.portrait else {}
+            cams.append(Camera(f"eye/{cname}", list(spec.location_3d), list(spec.target_3d), spec.lens, res, meta))
     else:
-        cams.append(Camera("living_to_garden", [300, 300, 1600], [3000, 9500, 1100], 18.0))
-        cams.append(Camera("birdseye_cutaway", [cx - 9000, miny - 9000, 13000], [cx, cy - 500, 0], 40.0, BIRDSEYE_RES))
-    for cname, spec in named_default.items():
+        for cname, spec in BASE_EYE_CAMERAS.items():
+            cams.append(Camera(cname, list(spec["location"]), list(spec["target"]), float(spec["lens"])))
+        be = birdseye_camera(bounds, is_variant=False)
+        cams.append(
+            Camera("birdseye_cutaway", list(be["location"]), list(be["target"]), float(be["lens"]), BIRDSEYE_RES)
+        )
+    for cname, spec in EYE_CAMERAS.items():
         if cname not in named:
             cams.append(Camera(f"eye/{cname}", list(spec["location"]), list(spec["target"]), float(spec["lens"])))
     return cams
@@ -176,8 +153,21 @@ def running_version(status_text: str) -> str | None:
 
 def on_project(url: str, sid: str) -> bool:
     """True when the editor tab shows project `sid` (/scene/<sid> redirects to /project/<sid>)."""
-    path = url.split("://", 1)[-1].split("/", 1)[-1].split("?", 1)[0].rstrip("/")
-    return path.split("/")[-1] == sid
+    path = urllib.parse.urlparse(url).path.rstrip("/")
+    return path.rsplit("/", 1)[-1] == sid
+
+
+def _canvas_size(size: object, cam_name: str) -> tuple[int, int]:
+    """Validate `[w, h]` returned by `window.__tirolShots.canvasSize()` before computing FOV."""
+    from tirol.pascal_live import PascalError
+
+    if (
+        not isinstance(size, (list, tuple))
+        or len(size) != 2
+        or not all(isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 for v in size)
+    ):
+        raise PascalError(f"invalid canvas size {size!r} for {cam_name}; canvas not ready or lost WebGPU context")
+    return int(size[0]), int(size[1])
 
 
 def variant_geometry_for(name: str) -> dict:
@@ -309,7 +299,7 @@ def shoot(name: str, only: list[str] | None = None, headless: bool | None = None
                         extra = 1000
                     if not on_project(page.url, sid):
                         raise PascalError(f"the editor tab switched to {page.url} (expected project {sid}); stopped")
-                    w, h = page.evaluate("window.__tirolShots.canvasSize()")
+                    w, h = _canvas_size(page.evaluate("window.__tirolShots.canvasSize()"), cam.name)
                     vfov = vertical_fov(cam.lens, w, h)
                     pos, tgt = to_pascal(cam.location), to_pascal(cam.target)
                     page.evaluate("([p, t, f]) => window.__tirolShots.setCam(p, t, f)", [pos, tgt, vfov])

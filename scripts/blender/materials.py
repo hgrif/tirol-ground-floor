@@ -6,22 +6,16 @@ All colours are converted from sRGB #RRGGBB hex to linear RGB so they render acc
 from __future__ import annotations
 
 import math
+import sys
 from pathlib import Path
 
-import bpy
-import garden_photo
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
-ROOT = Path(__file__).resolve().parents[2]
-
-
-def srgb_to_linear(c: float) -> float:
-    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
-
-
-def hex_to_linear(hex_color: str) -> tuple[float, float, float]:
-    h = hex_color.strip().lstrip("#")
-    r, g, b = int(h[0:2], 16) / 255.0, int(h[2:4], 16) / 255.0, int(h[4:6], 16) / 255.0
-    return (srgb_to_linear(r), srgb_to_linear(g), srgb_to_linear(b))
+import bpy  # noqa: E402
+import garden_photo  # noqa: E402
+from _common import ROOT, hex_to_linear, srgb_to_linear  # noqa: E402, F401
 
 
 def _mix_rgba(nt, fac_sock, col_a, col_b):

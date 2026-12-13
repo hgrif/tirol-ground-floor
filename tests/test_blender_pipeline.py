@@ -406,10 +406,23 @@ def _install_fake_blender(monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "scripts/blender"))
     # Ensure fresh imports of blender modules using our fake bpy
     for mod_name in (
+        "_common",
         "materials",
+        "furniture_kitchen",
+        "furniture_seating",
+        "furniture_sanitary",
+        "furniture_storage",
+        "furniture_people",
         "furniture",
         "decor_props",
+        "openings",
+        "stair_mesh",
+        "scene_lighting",
+        "glb_export",
+        "passes",
         "build_model",
+        "build_item_glbs",
+        "items_rug_shag_pink",
         "render_catalog_decor",
         "garden_photo",
         "light_fittings",
@@ -787,3 +800,197 @@ def test_make_wall_art_applies_exif_transpose(monkeypatch):
     x0, y0, x1, y1 = found["panel"]["box"]
     assert 15 <= x0 <= 25 and 75 <= x1 <= 85
     assert 35 <= y0 <= 45 and 155 <= y1 <= 165
+
+
+# --------------------------------------------------------------------------- Wave 4B-2: monolith split & LIBRARY dims
+def test_common_colour_slats_and_style_circular_extends(monkeypatch, tmp_path):
+    _install_fake_blender(monkeypatch)
+    common = _load_script("_common", "scripts/blender/_common.py")
+    materials = _load_script("materials", "scripts/blender/materials.py")
+
+    assert common.SLAT_W == 30 and common.SLAT_PITCH == 130
+    assert materials.srgb_to_linear is common.srgb_to_linear
+    assert materials.hex_to_linear is common.hex_to_linear
+    assert common.hex_to_rgba("#FFFFFF", 0.5) == pytest.approx((1.0, 1.0, 1.0, 0.5))
+    assert common.hex_to_linear("#000000") == pytest.approx((0.0, 0.0, 0.0))
+
+    # Circular extends rejected in both resolve_style_json and stdlib fallback
+    import json
+
+    from tirol.style import model as style_model
+
+    monkeypatch.setattr(style_model, "STYLES_DIR", tmp_path)
+    a = tmp_path / "style_a.json"
+    b = tmp_path / "style_b.json"
+    a.write_text(json.dumps({"name": "style_a", "title": "A", "extends": "style_b"}))
+    b.write_text(json.dumps({"name": "style_b", "title": "B", "extends": "style_a"}))
+    with pytest.raises(ValueError, match="circular extends"):
+        common.load_style_json(a)
+    with pytest.raises(ValueError, match="circular extends"):
+        common._resolve_style_json_stdlib(a)
+
+
+def test_build_model_uses_canonical_cameras_and_reexports(monkeypatch, tmp_path):
+    from tirol import cameras as tc
+
+    bpy = _install_fake_blender(monkeypatch)
+    build_model = _load_script("build_model", "scripts/blender/build_model.py")
+
+    assert build_model.DEFAULT_EYE_LEVEL is tc.DEFAULT_EYE_LEVEL
+    assert build_model.DEFAULT_NAMED_CAMERAS is tc.DEFAULT_NAMED_CAMERAS
+    assert build_model.EYE_CAMERAS is tc.EYE_CAMERAS
+    assert build_model.BIRDSEYE_CAM is tc.BIRDSEYE_CAM
+    assert build_model.BASE_EYE_CAMERAS is tc.BASE_EYE_CAMERAS
+    assert build_model.SENSOR_WIDTH_MM == tc.SENSOR_WIDTH_MM
+    assert build_model.DEFAULT_RES == tc.DEFAULT_RES
+    assert build_model.DEFAULT_BIRDSEYE_RES == tc.DEFAULT_BIRDSEYE_RES
+
+    # Re-exports from split modules
+    for attr in (
+        "build_openings",
+        "build_stair",
+        "build_stairwell",
+        "setup_scene",
+        "export_glb",
+        "_world_xy_uvs_for_export",
+        "restore_export_uvs",
+        "render_conditioning_passes",
+        "load_style_json",
+    ):
+        assert hasattr(build_model, attr), f"build_model missing re-export {attr}"
+
+    # render_all does not create an empty angles/ directory when no angle shots are scheduled
+    lc_names = ["Walls", "WallsPlanCut", "WallsCutaway", "Ceilings", "Labels", "ScaleFigures", "Exterior", "Neighbours"]
+    bpy.context.view_layer.layer_collection.children = [types.SimpleNamespace(name=n, exclude=False) for n in lc_names]
+    cols = {
+        "Openings": types.SimpleNamespace(objects=[]),
+        "Lights": types.SimpleNamespace(objects=[]),
+        "Labels": types.SimpleNamespace(objects=[]),
+    }
+    build_model.render_all(tmp_path, {"top_ortho": object()}, cols, aspect_top=1.0, variant=True, only={"top_ortho"})
+    assert not (tmp_path / "views/neutral/angles").exists()
+
+
+def test_furniture_facade_reexports_and_domain_modules(monkeypatch):
+    _install_fake_blender(monkeypatch)
+    furniture = _load_script("furniture", "scripts/blender/furniture.py")
+    people = sys.modules["furniture_people"]
+
+    # Shared mutable dict identity so clearing furniture._PERSON_MATS clears furniture_people._PERSON_MATS
+    assert furniture._PERSON_MATS is people._PERSON_MATS
+    for attr in (
+        "StyledItemFrame",
+        "try_import_glb",
+        "build_styled_item",
+        "build_person",
+        "build_curtain",
+        "build_floor_lamp",
+        "build_wall_light",
+        "build_fat_joe",
+        "build_fat_joe_chaises",
+        "build_rose_l",
+        "build_luca",
+        "build_evani",
+        "build_mani",
+        "build_plump",
+        "build_cubu",
+        "build_organic_table",
+        "_module_seams",
+        "_oven_columns",
+        "mark_own_chairs",
+        "table_chair_slots",
+    ):
+        assert hasattr(furniture, attr), f"furniture facade missing {attr}"
+
+
+def test_light_fittings_desk_lamp_and_library_dims(monkeypatch):
+    from tirol.design.library import LIBRARY
+
+    _install_fake_blender(monkeypatch)
+    _load_script("materials", "scripts/blender/materials.py")
+    furniture = _load_script("furniture", "scripts/blender/furniture.py")
+    common = sys.modules["_common"]
+    lf = _load_script("light_fittings", "scripts/blender/light_fittings.py")
+
+    frames: list[dict] = []
+
+    class _SpyFrame:
+        def __init__(self, it, coll):
+            self.it = it
+            self.coll = coll
+            self.w = it["w"] / 1000.0
+            self.d = it["d"] / 1000.0
+            self.h = it["h"] / 1000.0
+            self.z0 = it.get("z0", 0.0) / 1000.0
+            self.n = 0
+            frames.append(dict(it))
+
+        def box(self, *a, **kw):
+            return _FakeObj("b")
+
+        def cyl(self, *a, **kw):
+            return _FakeObj("c")
+
+        def sphere(self, *a, **kw):
+            return _FakeObj("s")
+
+    monkeypatch.setattr(furniture, "StyledItemFrame", _SpyFrame)
+    monkeypatch.setattr(furniture, "build_floor_lamp", lambda *a, **kw: None)
+    monkeypatch.setattr(furniture, "build_wall_light", lambda *a, **kw: None)
+    monkeypatch.setattr(common, "lathe", lambda *a, **kw: _FakeObj("l"))
+
+    entries = [
+        {"id": "L_desk", "type": "desk_lamp", "mount": "plug", "points": [[1000.0, 2000.0]]},
+        {"id": "L_floor", "type": "floor_lamp", "mount": "plug", "points": [[1500.0, 2000.0]]},
+        {"id": "L_wall", "type": "wall_light", "mount": "wall", "points": [[2000.0, 2000.0]], "z": 1800.0},
+    ]
+    assert lf.build_fittings(entries, None, None) == 3
+
+    by_id = {f["id"]: f for f in frames}
+    # desk_lamp stands at desk height (750 mm) with compact desk-lamp proportions, NOT 1550 mm at z=0
+    assert by_id["L_desk"]["z0"] == pytest.approx(LIBRARY["desk"].h)
+    assert by_id["L_desk"]["h"] == pytest.approx(400.0)
+    assert by_id["L_desk"]["w"] == pytest.approx(220.0)
+    # floor_lamp and wall_light match LIBRARY dimensions
+    assert (by_id["L_floor"]["w"], by_id["L_floor"]["d"], by_id["L_floor"]["h"]) == (
+        LIBRARY["floor_lamp"].w,
+        LIBRARY["floor_lamp"].d,
+        LIBRARY["floor_lamp"].h,
+    )
+    assert (by_id["L_wall"]["w"], by_id["L_wall"]["d"], by_id["L_wall"]["h"]) == (
+        LIBRARY["wall_light"].w,
+        LIBRARY["wall_light"].d,
+        LIBRARY["wall_light"].h,
+    )
+
+
+def test_build_item_glbs_and_rug_shag_pink_use_library_dims(monkeypatch):
+    from tirol.design.library import LIBRARY
+
+    _install_fake_blender(monkeypatch)
+    _load_script("materials", "scripts/blender/materials.py")
+    _load_script("furniture", "scripts/blender/furniture.py")
+    big = _load_script("build_item_glbs", "scripts/blender/build_item_glbs.py")
+    rug = _load_script("items_rug_shag_pink", "scripts/blender/items/rug_shag_pink.py")
+
+    for key in (
+        "sofa_fat_joe",
+        "sofa_fat_joe_right",
+        "sofa_fat_joe_u",
+        "sofa_l_rose_velvet",
+        "armchair_luca",
+        "armchair_evani",
+        "armchair_plump",
+        "armchair_mani",
+        "dining_chair",
+        "dining_table_organic",
+    ):
+        lib = LIBRARY[key]
+        assert big.lib_dims(key) == (lib.w, lib.d, lib.h)
+        f = big.lib_frame(key, None)
+        assert (f.it["w"], f.it["d"], f.it["h"]) == (lib.w, lib.d, lib.h)
+        if lib.l_leg is not None:
+            assert f.it["l_leg"] == lib.l_leg
+
+    lib_rug = LIBRARY["rug_shag_pink"]
+    assert (rug.W, rug.D, rug.H) == (lib_rug.w, lib_rug.d, lib_rug.h)

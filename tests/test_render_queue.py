@@ -155,9 +155,13 @@ def test_input_key_tracks_nested_items_shared_src_and_excludes_non_render_script
     rug_py = tmp_path / "scripts/blender/items/rug_shag_pink.py"
     rug_py.write_text("rug v1")
     (tmp_path / "src/tirol/design").mkdir(parents=True)
+    cameras_py = tmp_path / "src/tirol/cameras.py"
     stair_py = tmp_path / "src/tirol/stair.py"
+    library_py = tmp_path / "src/tirol/design/library.py"
     seating_py = tmp_path / "src/tirol/design/seating.py"
+    cameras_py.write_text("cameras v1")
     stair_py.write_text("stair v1")
+    library_py.write_text("library v1")
     seating_py.write_text("seating v1")
 
     args = ["--renders-subdir", "views/neutral"]
@@ -173,7 +177,7 @@ def test_input_key_tracks_nested_items_shared_src_and_excludes_non_render_script
     k1 = rq.input_key(geo, args, "blender", root=tmp_path)
     assert k1 != k0
 
-    # Shared pure-Python geometry helpers ARE hashed
+    # Shared pure-Python geometry / camera / library helpers ARE hashed
     stair_py.write_text("stair v2 changed")
     k2 = rq.input_key(geo, args, "blender", root=tmp_path)
     assert k2 != k1
@@ -181,6 +185,14 @@ def test_input_key_tracks_nested_items_shared_src_and_excludes_non_render_script
     seating_py.write_text("seating v2 changed")
     k3 = rq.input_key(geo, args, "blender", root=tmp_path)
     assert k3 != k2
+
+    cameras_py.write_text("cameras v2 changed")
+    k4 = rq.input_key(geo, args, "blender", root=tmp_path)
+    assert k4 != k3
+
+    library_py.write_text("library v2 changed")
+    k5 = rq.input_key(geo, args, "blender", root=tmp_path)
+    assert k5 != k4
 
 
 def test_input_key_scopes_styles_backdrops_and_style_textures(tmp_path):

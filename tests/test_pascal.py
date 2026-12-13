@@ -41,24 +41,28 @@ from tirol.pascal import (
 )
 from tirol.plan import ROOT, Plan, room_polygon, wall_solid
 
-VARIANTS = list_variants()
+PLAN_NAMES = ["current", *sorted(list_variants())]
 
 
-def _plans():
+@pytest.fixture(scope="session")
+def plans() -> dict[str, tuple[Plan, list]]:
     plan = Plan.load()
-    yield "current", plan, base_items(plan)
-    for name in VARIANTS:
+    out: dict[str, tuple[Plan, list]] = {"current": (plan, base_items(plan))}
+    for name in sorted(list_variants()):
         av = apply_variant(load_variant(name))
-        yield name, av.plan, av.items
+        out[name] = (av.plan, av.items)
+    return out
 
 
-PLANS = {name: (plan, items) for name, plan, items in _plans()}
+@pytest.fixture(scope="session")
+def exported_scenes(plans) -> dict[str, tuple[Plan, list, dict]]:
+    return {name: (plan, items, build_scene(plan, items, name)) for name, (plan, items) in plans.items()}
 
 
-@pytest.fixture(scope="module", params=sorted(PLANS))
-def exported(request):
-    plan, items = PLANS[request.param]
-    return request.param, plan, items, build_scene(plan, items, request.param)
+@pytest.fixture(params=PLAN_NAMES)
+def exported(request, exported_scenes):
+    plan, items, scene = exported_scenes[request.param]
+    return request.param, plan, items, scene
 
 
 def to_plan(p: list[float]) -> tuple[float, float]:
@@ -346,6 +350,46 @@ def test_l_sofa_is_two_sofas_covering_the_l(monkeypatch):
     assert "artifacts" not in scene["nodes"]["site_tirol-104"]["metadata"]["tirol_export"]
 
 
+def test_explicit_classification_for_curtain_wall_tiles_wc_cabinet_and_glb_fallbacks(plans, monkeypatch):
+    """curtain & wall_tiles are explicitly skipped, wc_wall_cabinet exports as a wall-tier cabinet at z0,
+    and armchair_mani / rug_shag_pink / sofa_fat_joe_u fall back cleanly to catalogue items when GLBs are absent."""
+    from tirol.design.apply import place_items
+    from tirol.design.model import ItemSpec
+
+    plan, items = plans["optie_2"]
+    scene = build_scene(plan, items, "optie_2")
+    nodes = scene["nodes"]
+    skipped_types = {s["type"] for s in _skipped(scene)}
+    assert {"curtain", "wall_tiles"} <= skipped_types
+    assert not any(n["metadata"].get("tirol_type") in ("curtain", "wall_tiles") for n in nodes.values())
+    wc_cab = next(
+        n for n in nodes.values() if n["type"] == "cabinet" and n["metadata"].get("tirol_id") == "I_wc_cabinet"
+    )
+    assert wc_cab["runTier"] == "wall" and wc_cab["position"][1] == pytest.approx(1.2)
+    assert not wc_cab["withCountertop"] and not wc_cab["showPlinth"]
+
+    monkeypatch.setattr(pascal, "OWN_GLBS", {})
+    synthetic = place_items(
+        [
+            ItemSpec(id="T_mani", type="armchair_mani", x=1000, y=1000),
+            ItemSpec(id="T_rug", type="rug_shag_pink", x=2000, y=2000),
+            ItemSpec(id="T_sofa_u", type="sofa_fat_joe_u", x=3000, y=3000),
+        ],
+        plan,
+    )
+    fb_scene = build_scene(plan, synthetic, "fallback")
+    fb_items = {
+        n["metadata"]["tirol_id"]: n["asset"]["id"]
+        for n in fb_scene["nodes"].values()
+        if n["type"] == "item" and n["metadata"].get("tirol_id")
+    }
+    assert fb_items == {
+        "T_mani": "livingroom-chair",
+        "T_rug": "rectangular-carpet",
+        "T_sofa_u": "sofa",
+    }
+
+
 # ---------------------------------------------------------------- own models (GLB artifacts)
 
 
@@ -586,19 +630,19 @@ def test_wall_items_hang_on_the_wall_face_behind_them(exported):
             assert n["asset"]["id"] == "picture"
 
 
-def test_hosted_items_in_the_variants():
+def test_hosted_items_in_the_variants(plans):
     """optie_2/3 have wall art, a wall TV and the pebble wall lights on the pier (2026-12-11); no pendants since
     2026-12-08: all exported, none skipped."""
     expected = (HOSTED - {"pendant_light"}) | {"wall_light"}
     for name in ("optie_2", "optie_3"):
-        plan, items = PLANS[name]
+        plan, items = plans[name]
         scene = build_scene(plan, items, name)
         hosted = [n for n in scene["nodes"].values() if n["type"] == "item" and n["asset"].get("attachTo")]
         assert {n["metadata"]["tirol_type"] for n in hosted} == expected, name
 
 
-def test_wall_item_without_a_wall_in_reach_is_skipped():
-    plan, items = PLANS["optie_2"]
+def test_wall_item_without_a_wall_in_reach_is_skipped(plans):
+    plan, items = plans["optie_2"]
     art = next(i for i in items if i.lib.key == "wall_art")
     moved = SimpleNamespace(**{k: getattr(art, k) for k in ("id", "lib", "w", "h", "d", "z0")},
                             spec=SimpleNamespace(**{**vars(art.spec), "x": 1500.0, "y": 2500.0}))  # fmt: skip
@@ -618,6 +662,34 @@ def test_tv_wall_glb_matches_its_generator():
     lib = LIBRARY["tv_wall"]
     assert info["dimensions"] == pytest.approx([lib.w / 1000, lib.h / 1000, lib.d / 1000])
     assert info["min"][1] == 0 and info["min"][2] == 0  # bottom of its back at the origin (the wall face)
+
+
+def test_glb_guards_and_main_creates_parent_dir(tmp_path, monkeypatch):
+    from tirol import glb as glb_mod
+    from tirol import plan as plan_mod
+
+    assert glb_mod.glb_info is glb_info
+
+    with pytest.raises(ValueError, match="requires at least one box"):
+        glb_mod.boxes_glb([])
+
+    with pytest.raises(ValueError, match="lo .* must be <= hi"):
+        glb_mod.Box("bad", (1.0, 0.0, 0.0), (0.5, 1.0, 1.0), (0.5, 0.5, 0.5))
+
+    with pytest.raises(ValueError, match="not a glTF 2.0 binary"):
+        bad = tmp_path / "short.glb"
+        bad.write_bytes(b"short")
+        glb_mod.glb_info(bad)
+
+    box_bytes = glb_mod.boxes_glb([glb_mod.Box("unit", (0.0, 0.0, 0.0), (1.0, 2.0, 0.5), (0.2, 0.3, 0.4))])
+    unit_path = tmp_path / "unit.glb"
+    unit_path.write_bytes(box_bytes)
+    assert glb_mod.glb_info(unit_path)["dimensions"] == [1.0, 2.0, 0.5]
+
+    monkeypatch.setattr(plan_mod, "ROOT", tmp_path)
+    monkeypatch.setattr(glb_mod, "MODELS", {"nested/dir/model.glb": lambda: box_bytes})
+    glb_mod.main()
+    assert (tmp_path / "nested/dir/model.glb").read_bytes() == box_bytes
 
 
 # ---------------------------------------------------------------- structure
@@ -737,18 +809,18 @@ def test_walls_and_frames_are_painted_from_the_style(exported):
     assert scene["nodes"]["site_tirol-104"]["metadata"]["tirol_export"]["style"]["name"] == f.style
 
 
-def test_facade_faces_outside_are_exterior():
+def test_facade_faces_outside_are_exterior(plans):
     """The garden-side face of the extension rear facade lies outside the footprint, its living side inside."""
-    plan, items = PLANS["current"]
+    plan, items = plans["current"]
     nodes = build_scene(plan, items, "current")["nodes"]
     w = next(n for n in nodes.values() if n["type"] == "wall" and n["metadata"]["tirol_id"] == "X_rear_dining")
     assert sorted([w["frontSide"], w["backSide"]]) == ["exterior", "interior"]
 
 
 @pytest.mark.parametrize("name", sorted(GLASS_DOORS))
-def test_glass_doors_are_glazed(name):
-    if name in PLANS:
-        plan, items = PLANS[name]
+def test_glass_doors_are_glazed(name, plans):
+    if name in plans:
+        plan, items = plans[name]
     else:
         av = apply_variant(load_variant(name))
         plan, items = av.plan, av.items
@@ -787,8 +859,8 @@ def test_export_is_deterministic(tmp_path):
 
 
 @pytest.mark.skipif(pascal_validate.skip_reason() is not None, reason="node / @pascal-app/core not available")
-def test_nodes_validate_against_pascal_core(tmp_path):
-    files = [write_scene(plan, items, name, tmp_path / f"{name}.json") for name, (plan, items) in PLANS.items()]
+def test_nodes_validate_against_pascal_core(tmp_path, plans):
+    files = [write_scene(plan, items, name, tmp_path / f"{name}.json") for name, (plan, items) in plans.items()]
     report = pascal_validate.validate_files(files, pascal_validate.core_dir())
     assert report["pascalCoreVersion"] == PASCAL_CORE_VERSION
     assert not pascal_validate.scene_problems(report)

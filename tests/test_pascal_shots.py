@@ -26,18 +26,16 @@ def test_vertical_fov_matches_blender_sensor_fit():
     assert ps.vertical_fov(38, 1440, 1080) == pytest.approx(math.degrees(2 * math.atan(18 / 38 * 0.75)))
 
 
-def test_blender_camera_tables_are_read_from_build_model():
-    eye, named = ps.blender_defaults()
-    assert set(eye) == {"location", "target", "lens"}
-    assert "dining_to_shed" in named and named["dining_to_shed"]["lens"] == 34.0
+def test_cameras_use_shared_tirol_cameras_definitions():
+    from tirol import cameras
 
-
-def test_birdseye_formula_matches_build_model():
-    """cameras_for() repeats build_model.setup_scene's bird's-eye; fail when the Blender side changes."""
-    src = ps.BUILD_MODEL.read_text(encoding="utf-8")
-    assert "(cx - 8.0, miny - 8.0, 14.0), target=(cx, cy - 0.3, 0.0), lens=38.0" in src
-    assert "(cx - 9.0, miny - 9.0, 13.0), target=(cx, cy - 0.5, 0.0), lens=40.0" in src
-    assert '"location": [3600.0, 5000.0, 1600.0]' in src  # DEFAULT_EYE_LEVEL still a literal ast can read
+    assert ps.DEFAULT_EYE_LEVEL == cameras.DEFAULT_EYE_LEVEL
+    assert ps.EYE_CAMERAS == cameras.EYE_CAMERAS
+    assert ps.BIRDSEYE_CAM == cameras.BIRDSEYE_CAM
+    assert ps.vertical_fov is cameras.vertical_fov
+    assert ps.footprint_bounds_mm is cameras.footprint_bounds_mm
+    assert "dining_to_shed" in ps.EYE_CAMERAS and ps.EYE_CAMERAS["dining_to_shed"]["lens"] == 34.0
+    assert not hasattr(ps, "BUILD_MODEL") and not hasattr(ps, "_literal")
 
 
 def test_cameras_for_optie_2():
@@ -77,8 +75,21 @@ def test_version_and_project_guards():
     assert ps.running_version("Pascal is not running") is None
     assert ps.on_project("http://pascal.localhost:5/project/tirol-optie-2", "tirol-optie-2")
     assert ps.on_project("http://pascal.localhost:5/scene/tirol-optie-2?x=1", "tirol-optie-2")
+    assert ps.on_project("http://pascal.localhost:5/project/tirol-optie-2#camera", "tirol-optie-2")
+    assert ps.on_project("http://pascal.localhost:5/scene/tirol-optie-2/?x=1#view", "tirol-optie-2")
     assert not ps.on_project("http://pascal.localhost:5/project/tirol-optie-22", "tirol-optie-2")
     assert not ps.on_project("http://pascal.localhost:5/project/tirol-sofa-test", "tirol-optie-2")
+    assert not ps.on_project("http://pascal.localhost:5/project/tirol-other#tirol-optie-2", "tirol-optie-2")
+
+
+def test_canvas_size_guard_rejects_null_and_non_positive():
+    from tirol.pascal_live import PascalError
+
+    assert ps._canvas_size([1440, 960], "eye_level") == (1440, 960)
+    assert ps._canvas_size((1440.0, 1080.0), "birdseye") == (1440, 1080)
+    for bad in (None, [], [1440], [0, 960], [1440, 0], [-10, 960], [1440, -1], [True, 960], ["1440", "960"]):
+        with pytest.raises(PascalError, match="invalid canvas size"):
+            ps._canvas_size(bad, "eye_level")
 
 
 def test_prefs_script_pins_viewer_preferences():

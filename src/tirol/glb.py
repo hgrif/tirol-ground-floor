@@ -1,14 +1,19 @@
-"""Tiny glTF 2.0 binary (.glb) writer for box-shaped models, stdlib only (no Blender).
+"""Tiny glTF 2.0 binary (.glb) writer for box-shaped models and stdlib GLB reader/inspector (no Blender).
 
 Used for own Pascal models that are plain boxes, e.g. the wall-mounted TV (``assets/furniture/tv_wall.glb``): a dark
 body with a glossy black screen on its front. The output is deterministic (same input -> same bytes, same sha256), so
 the committed file can be checked against the generator in the tests.
+
+Also provides :func:`glb_info` for reading a ``.glb`` file's SHA-256 digest and TRS world bounding box directly from
+its JSON chunk.
 
     uv run python -m tirol.glb        # (re)write every model in MODELS
 """
 
 from __future__ import annotations
 
+import hashlib
+import itertools
 import json
 import struct
 from dataclasses import dataclass
@@ -39,6 +44,12 @@ class Box:
     roughness: float = 0.6
     metallic: float = 0.0
 
+    def __post_init__(self) -> None:
+        if len(self.lo) != 3 or len(self.hi) != 3:
+            raise ValueError(f"Box {self.name!r}: lo and hi must be 3-tuples")
+        if any(a > b for a, b in zip(self.lo, self.hi, strict=True)):
+            raise ValueError(f"Box {self.name!r}: lo {self.lo} must be <= hi {self.hi} on every axis")
+
 
 def _box_mesh(b: Box) -> tuple[list[float], list[float], list[int]]:
     """24 vertices (flat normals per face) + 36 indices, counter-clockwise seen from outside."""
@@ -58,6 +69,8 @@ def _box_mesh(b: Box) -> tuple[list[float], list[float], list[int]]:
 
 def boxes_glb(boxes: list[Box]) -> bytes:
     """A .glb with one node + mesh per box (node name = box name), each with its own material."""
+    if not boxes:
+        raise ValueError("boxes_glb requires at least one box")
     gltf: dict = {
         "asset": {"version": "2.0", "generator": "tirol.glb"},
         "scene": 0,
@@ -120,6 +133,62 @@ def boxes_glb(boxes: list[Box]) -> bytes:
     )
 
 
+# ---------------------------------------------------------------- reader
+
+
+def _quat_rotate(q, v):
+    x, y, z, w = q
+    tx, ty, tz = 2 * (y * v[2] - z * v[1]), 2 * (z * v[0] - x * v[2]), 2 * (x * v[1] - y * v[0])
+    return [v[0] + w * tx + y * tz - z * ty, v[1] + w * ty + z * tx - x * tz, v[2] + w * tz + x * ty - y * tx]
+
+
+def _gltf_bbox(gltf: dict) -> tuple[list[float], list[float]]:
+    """World bounding box of all mesh primitives (POSITION accessor min/max), through the node hierarchy (TRS)."""
+    nodes = gltf.get("nodes", [])
+    pts: list[list[float]] = []
+
+    def visit(i: int, chain: list) -> None:
+        n = nodes[i]
+        if "matrix" in n:
+            raise ValueError("glTF node matrices are not supported; export with TRS")
+        chain = [(n.get("translation", [0, 0, 0]), n.get("rotation", [0, 0, 0, 1]), n.get("scale", [1, 1, 1])), *chain]
+        for prim in gltf["meshes"][n["mesh"]]["primitives"] if "mesh" in n else []:
+            acc = gltf["accessors"][prim["attributes"]["POSITION"]]
+            for corner in itertools.product(*zip(acc["min"], acc["max"], strict=True)):
+                v = list(corner)
+                for t, r, s in chain:  # innermost node first
+                    v = _quat_rotate(r, [v[k] * s[k] for k in range(3)])
+                    v = [v[k] + t[k] for k in range(3)]
+                pts.append(v)
+        for c in n.get("children", []):
+            visit(c, chain)
+
+    roots = gltf["scenes"][gltf.get("scene", 0)]["nodes"] if gltf.get("scenes") else range(len(nodes))
+    for i in roots:
+        visit(i, [])
+    if not pts:
+        raise ValueError("GLB has no mesh")
+    return [min(p[k] for p in pts) for k in range(3)], [max(p[k] for p in pts) for k in range(3)]
+
+
+def glb_info(path: Path) -> dict:
+    """sha256 of a .glb and its bounding box from the JSON chunk (stdlib only): dimensions [w, h, d] m, min, max."""
+    data = Path(path).read_bytes()
+    if len(data) < 20:
+        raise ValueError(f"{path}: not a glTF 2.0 binary")
+    magic, version, _ = struct.unpack_from("<III", data, 0)
+    clen, ctype = struct.unpack_from("<II", data, 12)
+    if magic != _GLB_MAGIC or version != 2 or ctype != _CHUNK_JSON or 20 + clen > len(data):
+        raise ValueError(f"{path}: not a glTF 2.0 binary")
+    lo, hi = _gltf_bbox(json.loads(data[20 : 20 + clen]))
+    return {
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "dimensions": [round(b - a, 4) + 0.0 for a, b in zip(lo, hi, strict=True)],
+        "min": [round(v, 4) + 0.0 for v in lo],
+        "max": [round(v, 4) + 0.0 for v in hi],
+    }
+
+
 # ---------------------------------------------------------------- models
 
 TV_BEZEL = 0.008  # m: screen border
@@ -153,6 +222,7 @@ def main() -> None:
 
     for rel, make in MODELS.items():
         path = Path(ROOT) / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(make())
         print(f"wrote {rel} ({path.stat().st_size} bytes)")
 

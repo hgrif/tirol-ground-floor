@@ -48,6 +48,12 @@ def editor(monkeypatch, tmp_path):
     return fake
 
 
+def test_cli_version_matches_pascal_core_version():
+    from tirol.pascal import PASCAL_CORE_VERSION
+
+    assert pascal_live.CLI_VERSION == PASCAL_CORE_VERSION
+
+
 def test_scene_id():
     assert pascal_live.scene_id("optie_1") == "tirol-optie-1"
     assert pascal_live.scene_id("current") == "tirol-current"

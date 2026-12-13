@@ -35,6 +35,7 @@ import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from tirol.pascal import from_pascal
 from tirol.paths import outputs
 
 TOL_MM = 5.0  # position / size differences below this are float noise
@@ -93,9 +94,7 @@ def _fmt(v: float) -> str:
     return str(_mm(v))
 
 
-def _plan(pos) -> tuple[float, float]:
-    """Pascal level [x, y, z] (m) -> plan (x, y) mm."""
-    return pos[0] * 1000.0, -pos[2] * 1000.0
+_plan = from_pascal
 
 
 def _yaw_deg(node: dict) -> float:
@@ -232,8 +231,8 @@ class _Differ:
             deltas, odd = [], []
             for i in ids:
                 a, b = self.p[i], self.e[i]
-                ds = _sub(_plan([b["start"][0], 0, b["start"][1]]), _plan([a["start"][0], 0, a["start"][1]]))
-                de = _sub(_plan([b["end"][0], 0, b["end"][1]]), _plan([a["end"][0], 0, a["end"][1]]))
+                ds = _sub(from_pascal(b["start"]), from_pascal(a["start"]))
+                de = _sub(from_pascal(b["end"]), from_pascal(a["end"]))
                 if math.dist(ds, de) > TOL_MM:
                     odd.append((i, ds, de))
                 deltas.append(ds)
@@ -266,7 +265,7 @@ class _Differ:
         w = self.p.get(wall_id)
         if not w:
             return None
-        s, e = _plan([w["start"][0], 0, w["start"][1]]), _plan([w["end"][0], 0, w["end"][1]])
+        s, e = from_pascal(w["start"]), from_pascal(w["end"])
         L = math.dist(s, e)
         return ((e[0] - s[0]) / L, (e[1] - s[1]) / L) if L else None
 
@@ -326,8 +325,8 @@ class _Differ:
         md = _md(n)
         parent = nodes.get(n.get("parentId") or "")
         if parent and parent["type"] == "wall":  # wall-hosted: wall-local [along, bottom, face]
-            s = _plan([parent["start"][0], 0, parent["start"][1]])
-            e = _plan([parent["end"][0], 0, parent["end"][1]])
+            s = from_pascal(parent["start"])
+            e = from_pascal(parent["end"])
             L = math.dist(s, e) or 1.0
             t = n["position"][0] * 1000 / L
             return (s[0] + (e[0] - s[0]) * t, s[1] + (e[1] - s[1]) * t), 0.0
@@ -637,7 +636,7 @@ class _Differ:
                         f"new cabinet run in Pascal{f' (copy of {tid})' if tid else ''}",
                         "review: appliances are not copied; add them with `tirol op add-appliance`")  # fmt: skip
             elif n["type"] == "wall":
-                s, e = _plan([n["start"][0], 0, n["start"][1]]), _plan([n["end"][0], 0, n["end"][1]])
+                s, e = from_pascal(n["start"]), from_pascal(n["end"])
                 kids = [c for c in self.e.values() if c.get("parentId") == nid and c["type"] in ("door", "window")]
                 self.note(f"new wall {nid} drawn in Pascal: centreline {_fmt(s[0])},{_fmt(s[1])} -> "
                           f"{_fmt(e[0])},{_fmt(e[1])}, {n.get('thickness', 0) * 1000:.0f} thick"

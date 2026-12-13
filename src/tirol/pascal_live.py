@@ -28,10 +28,11 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
+from tirol.pascal import PASCAL_CORE_VERSION, slug
 from tirol.paths import outputs
 from tirol.plan import ROOT
 
-CLI_VERSION = "1.1.6"
+CLI_VERSION = PASCAL_CORE_VERSION
 _URL_RE = re.compile(r"https?://(?:\[::1\]|[\w.-]+):(\d+)")
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
@@ -64,7 +65,7 @@ def _validate_local_url(url: str) -> tuple[str, int]:
 
 def scene_id(name: str) -> str:
     """`optie_1` -> `tirol-optie-1` (the scene API drops `_` from ids, so use only [a-z0-9-])."""
-    return "tirol-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    return f"tirol-{slug(name)}"
 
 
 def scene_title(name: str) -> str:

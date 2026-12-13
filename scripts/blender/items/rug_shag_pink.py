@@ -7,11 +7,20 @@ three pink tones and a violet one. Footprint centre at the origin, bottom on z =
 
 import math
 import random
+import sys
+from pathlib import Path
 
-import bmesh
-import bpy
+_SRC = Path(__file__).resolve().parents[3] / "src"
+if str(_SRC) not in sys.path:
+    sys.path.append(str(_SRC))
 
-W, D, H = 2500, 3500, 50  # mm (estimated, see model/products/rug_shag_pink.json)
+import bmesh  # noqa: E402
+import bpy  # noqa: E402
+
+from tirol.design.library import LIBRARY  # noqa: E402
+
+_LIB = LIBRARY["rug_shag_pink"]
+W, D, H = _LIB.w, _LIB.d, _LIB.h  # mm, driven from tirol.design.library.LIBRARY
 BASE_T = 0.008  # felt backing, m
 PITCH = 0.034  # tuft grid pitch, m
 SEED = 104

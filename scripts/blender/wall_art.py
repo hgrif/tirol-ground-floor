@@ -11,14 +11,19 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from functools import cache
 from pathlib import Path
 
-import bmesh
-import bpy
-from mathutils import Euler, Matrix
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
-ROOT = Path(__file__).resolve().parents[2]
+import bmesh  # noqa: E402
+import bpy  # noqa: E402
+from _common import ROOT, hex_to_rgba  # noqa: E402
+from mathutils import Euler, Matrix  # noqa: E402
+
 EDGE_R = 0.004  # m: soft wrapped edge of a rectangular panel
 
 
@@ -37,12 +42,6 @@ def art_piece(it: dict) -> dict | None:
     return (_manifest(set_name).get("pieces") or {}).get(pid)
 
 
-def _srgb_to_linear(hex_color: str) -> tuple[float, float, float]:
-    hx = hex_color.lstrip("#")
-    srgb = [int(hx[i : i + 2], 16) / 255 for i in (0, 2, 4)]
-    return tuple(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in srgb)
-
-
 def piece_material(key: str, piece: dict, textured: bool) -> bpy.types.Material:
     """Matte wrapped-panel material: the photo crop on the UV map (textured) or the piece's flat colour."""
     name = f"art_{key.replace('/', '_')}_{'tex' if textured else 'flat'}"
@@ -55,7 +54,7 @@ def piece_material(key: str, piece: dict, textured: bool) -> bpy.types.Material:
     bsdf = nt.nodes.get("Principled BSDF")
     bsdf.inputs["Roughness"].default_value = 0.82
     img_path = ROOT / piece.get("image", "")
-    m.diffuse_color = (*_srgb_to_linear(piece.get("color", "#B0A090")), 1.0)
+    m.diffuse_color = hex_to_rgba(piece.get("color", "#B0A090"))
     if textured and img_path.is_file():
         uv = nt.nodes.new("ShaderNodeUVMap")
         uv.uv_map = "UVMap"
