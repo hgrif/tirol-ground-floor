@@ -293,7 +293,7 @@ def orbit_cameras(cols, bounds, n: int) -> dict:
     return cams
 
 
-def _configure_cycles_device(s, device_pref: str = "cpu") -> str:
+def _configure_cycles_device(s, device_pref: str = "gpu") -> str:
     """Select GPU (Metal / OptiX / CUDA / HIP / oneAPI) when requested and available, else use CPU."""
     if device_pref in ("auto", "gpu"):
         addon = bpy.context.preferences.addons.get("cycles")
@@ -303,7 +303,8 @@ def _configure_cycles_device(s, device_pref: str = "cpu") -> str:
                 avail_types = {t[0] for t in prefs.get_device_types(bpy.context)}
             except Exception:  # noqa: BLE001
                 avail_types = {e.identifier for e in prefs.bl_rna.properties["compute_device_type"].enum_items}
-            # On macOS Blender 5.3.0 headless Cycles Metal can stall during kernel init, so only try METAL on explicit --device gpu
+            # Metal is tried on gpu (the default) only: headless Blender 5.3.0 Cycles Metal once stalled during kernel init,
+            # but ran 32 eye-level renders cleanly on 2026-12-19 (M2 Max, ~4-7 s each); --device auto skips it, cpu forces CPU
             backends = (
                 ("METAL", "OPTIX", "CUDA", "HIP", "ONEAPI")
                 if device_pref == "gpu"
@@ -335,7 +336,7 @@ def _configure_cycles_device(s, device_pref: str = "cpu") -> str:
     return "CPU"
 
 
-def configure_engine(s, engine: str, samples: int, device: str = "cpu", threads: int = 0) -> None:
+def configure_engine(s, engine: str, samples: int, device: str = "gpu", threads: int = 0) -> None:
     if threads > 0:
         s.render.threads_mode = "FIXED"
         s.render.threads = threads
@@ -395,7 +396,7 @@ def setup_scene(
     geo: dict | None = None,
     style: dict | None = None,
     lighting_override: str | None = None,
-    device: str = "cpu",
+    device: str = "gpu",
     threads: int = 0,
 ) -> dict:
     s = bpy.context.scene

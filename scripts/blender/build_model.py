@@ -203,8 +203,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--device",
         choices=["cpu", "auto", "gpu"],
-        default="cpu",
-        help="Cycles compute device (default: cpu; auto/gpu enables GPU backends where supported)",
+        default="gpu",
+        help="Cycles compute device (default: gpu = Metal/OptiX/CUDA/HIP/oneAPI, CPU when none is found; "
+        "auto = same but without Metal; cpu = force CPU)",
     )
     p.add_argument("--threads", type=int, default=0, help="CPU render threads (0 = Blender auto)")
     p.add_argument("--blend-name", default="model", help="stem of the .blend/.glb files in --out/--model-subdir")

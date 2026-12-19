@@ -34,7 +34,7 @@ uv run python scripts/blender/run.py --engine workbench   # fallback if EEVEE fa
 uv run python scripts/blender/run.py --samples 64    # smoother EEVEE/Cycles renders
 uv run python scripts/blender/run.py --engine cycles --samples 64 --exposure 0.6   # realistic interiors, as bright as the decor trials
 uv run python scripts/blender/run.py --resolution 1280x854  # override default 960x640 for high-res finals
-uv run python scripts/blender/run.py --engine cycles --device auto  # uses Metal/GPU when available, CPU fallback
+uv run python scripts/blender/run.py --engine cycles               # GPU (Metal) by default, CPU fallback; --device cpu forces CPU
 uv run python scripts/blender/run.py --all-variants --workers 2     # parallel only with TIROL_RENDER_SLOTS >= 2
 uv run python scripts/blender/run.py --force          # render even when inputs are unchanged (see "Queue and skip")
 uv run python scripts/blender/run.py --variant <name>   # a design variant, see "Variants" below
@@ -43,8 +43,9 @@ uv run python scripts/blender/run.py --variant <name>   # a design variant, see 
 `run.py` looks for Blender in this order: `$BLENDER_BIN`, `blender` on PATH, then `/Applications/Blender.app`. It
 runs Blender with `--factory-startup` and `--python-exit-code 1`, so a Python error gives a non-zero exit code.
 Cycles uses persistent BVH/shader data across camera shots, adaptive sampling with tuned interior bounces, thin
-shadow-transparent architectural glass, and fast 0-bounce depth/edge passes (`--device cpu|auto|gpu`, defaulting to
-`cpu` because headless Blender 5.3.0 Cycles Metal can stall on macOS; EEVEE uses Metal directly and renders a full
+shadow-transparent architectural glass, and fast 0-bounce depth/edge passes (`--device gpu|auto|cpu`, defaulting to
+`gpu` since 2026-12-19: Metal on this Mac, ~4–7 s per 1200×800 64-sample eye view; CPU when no GPU is found. Headless
+Blender 5.3.0 Cycles Metal once stalled at kernel init: if a run hangs there, pass `--device cpu`; EEVEE uses Metal directly and renders a full
 styled variant in ~20–30 s). Eye-level renders default to `960×640` (`960×720` bird's-eye/orbit, `1440` px tall
 `top_ortho`; pass `--resolution WxH` to override). When `--only` is passed alongside `--passes`, conditioning passes
 are rendered only for the selected cameras. Styled runs (`--style`) skip the heavy `.glb` re-export by default (pass
