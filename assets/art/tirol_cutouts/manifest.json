@@ -71,6 +71,22 @@
     "ochre",
     "pink_pale"
    ]
+  },
+  "strip_coral": {
+   "name": "Coral blobs (kitchen strip)",
+   "shape": "rect",
+   "image": "assets/art/tirol_cutouts/strip_coral.jpg",
+   "color": "#DFB5A8",
+   "w_mm": 500,
+   "h_mm": 700,
+   "seed": 312,
+   "composition": "blobs",
+   "colours": [
+    "pink",
+    "terracotta",
+    "pink_pale",
+    "ochre"
+   ]
   }
  }
 }

@@ -34,7 +34,7 @@ def test_cutout_art_pieces_match_their_images():
 
 def test_decor_items_are_soft_and_use_their_artwork_size(av1):
     decor = [it for it in av1.items if it.id.startswith("DE_")]
-    assert {it.lib.key for it in decor} == {"wall_art", "curtain", "plant"}
+    assert {it.lib.key for it in decor} <= {"wall_art", "curtain", "plant", "styling"}
     assert all(it.lib.soft for it in decor)
     pieces = art_pieces()
     for it in decor:

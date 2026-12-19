@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Render dressing for optie_1 (owner 2026-12-11, 'renders feel empty'): generated cut-out prints (assets/art/tirol_cutouts), linen curtains stacked open beside the front window, the garden glazing and the dining bay, and CC0 floor plants. Soft items only: no structure, no floor clearance. The light fittings come from model/lighting/optie_1.json, not from this part.",
+ "description": "Render dressing for optie_1 (owner 2026-12-11, 'renders feel empty'): generated cut-out prints (assets/art/tirol_cutouts), linen curtains stacked open beside the front window, the garden glazing and the dining bay, and CC0 floor plants. Soft items only: no structure, no floor clearance. The light fittings come from model/lighting/optie_1.json, not from this part. 2026-12-19: kitchen-strip print and counter props (the reading-corner cushion and plant sit in shed/nook_cabinets: shed zone); the play corner from the decor trial play_corner (painted hills and two kids' prints on the party wall, cork board, striped rug, kids' table and stools, toy blocks) replaces the dots print DE_art_play.",
  "items": [
   {
    "id": "DE_art_dining",
@@ -29,20 +29,6 @@
    "art": "tirol_cutouts/living_arches",
    "label": "Cut-out print: arches",
    "note": "Decor 2026-12-11: on W_left between the lighting plan's wall lights LF_liv_wall_1/2 (y 4700 / 6300), y 5050..5950."
-  },
-  {
-   "id": "DE_art_play",
-   "type": "wall_art",
-   "x": 5187,
-   "y": 5700,
-   "rotation": 270,
-   "w": 1000,
-   "d": 30,
-   "h": 700,
-   "z0": 1250,
-   "art": "tirol_cutouts/play_dots",
-   "label": "Cut-out print: dots and a wave",
-   "note": "Decor 2026-12-11: on W_party above the toy cabinet L_play_cabinet (y 5180..6380, top 1000), y 5200..6200 (clear of W_stair at the cabinet's street end)."
   },
   {
    "id": "DE_curtain_front_l",
@@ -178,6 +164,288 @@
    "asset": "potted_plant_04",
    "label": "Small plant on the toy cabinet",
    "note": "Decor 2026-12-11: on top of L_play_cabinet (top 1000), at its garden end, beside the print."
+  },
+  {
+   "id": "DE_art_strip",
+   "type": "wall_art",
+   "x": 5187,
+   "y": 7900,
+   "rotation": 270,
+   "w": 600,
+   "d": 30,
+   "h": 800,
+   "z0": 1300,
+   "art": "tirol_cutouts/kitchen_blob",
+   "label": "Cut-out print: organic blobs",
+   "note": "Decor 2026-12-19: kitchen strip, on W_party y 7600..8200 (switch SW_kitchen_party at y 7350, sockets SK_strip_1/2 at z 300 below it), clear of the play-corner paint (ends y 7220)."
+  },
+  {
+   "id": "DE_strip_bowl",
+   "type": "styling",
+   "x": 700,
+   "y": 8250,
+   "rotation": 0,
+   "w": 280,
+   "d": 280,
+   "h": 130,
+   "z0": 900,
+   "label": "Fruit bowl",
+   "prop": {
+    "kind": "bowl",
+    "color": "#C26450",
+    "fruit": true
+   },
+   "note": "Decor 2026-12-19: on the house-side ledge of K_counter (y 8100..8400, top 900); pop-up sockets are on the garden side."
+  },
+  {
+   "id": "DE_strip_books",
+   "type": "styling",
+   "x": 1650,
+   "y": 8240,
+   "rotation": 5,
+   "w": 260,
+   "d": 200,
+   "h": 90,
+   "z0": 900,
+   "label": "Cookbooks",
+   "prop": {
+    "kind": "books_flat"
+   },
+   "note": "Decor 2026-12-19: house-side ledge of K_counter, above SK_work_2 (front face z 750, stays free)."
+  },
+  {
+   "id": "DE_strip_vase",
+   "type": "styling",
+   "x": 2300,
+   "y": 8260,
+   "rotation": 0,
+   "w": 230,
+   "d": 230,
+   "h": 450,
+   "z0": 900,
+   "label": "Vase with flowers",
+   "prop": {
+    "kind": "vase",
+    "color": "#D4A59A",
+    "h_vase": 200,
+    "stems": 11
+   },
+   "note": "Decor 2026-12-19: house-side ledge, left of the pier (x 2600) and its pebble lights (x 2789..3019)."
+  },
+  {
+   "id": "DE_print_fish",
+   "type": "wall_art",
+   "x": 5187,
+   "y": 6420,
+   "rotation": 270,
+   "w": 400,
+   "d": 30,
+   "h": 500,
+   "z0": 1420,
+   "art": "trial_prints/kid_fish",
+   "label": "Kids' print: fish",
+   "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. x 5183 -> 5187 so the canvas back sits on the W_party face (5202)."
+  },
+  {
+   "id": "DE_print_moon",
+   "type": "wall_art",
+   "x": 5187,
+   "y": 6850,
+   "rotation": 270,
+   "w": 300,
+   "d": 30,
+   "h": 400,
+   "z0": 1500,
+   "art": "trial_prints/kid_moon",
+   "label": "Kids' print: moon",
+   "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. x 5183 -> 5187 so the canvas back sits on the W_party face (5202)."
+  },
+  {
+   "id": "DE_hills_back",
+   "type": "styling",
+   "x": 5200,
+   "y": 6190,
+   "rotation": 270,
+   "w": 2060,
+   "d": 4,
+   "h": 1950,
+   "z0": 0,
+   "label": "Painted hills (back layer)",
+   "prop": {
+    "kind": "mountains",
+    "color": "#D9B27C",
+    "phase": 2.2
+   },
+   "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. Paint as a 4 mm render layer on W_party; shortened 2220 -> 2060 (y 5160..7220) so it stops before the kitchen strip and switch SW_kitchen_party (y 7350). Socket SK_liv_play (y 6900, z 300) sits in the painted area."
+  },
+  {
+   "id": "DE_hills_front",
+   "type": "styling",
+   "x": 5197,
+   "y": 6190,
+   "rotation": 270,
+   "w": 2060,
+   "d": 4,
+   "h": 1500,
+   "z0": 0,
+   "label": "Painted hills (front layer)",
+   "prop": {
+    "kind": "mountains",
+    "color": "#B9803F",
+    "phase": 0.4
+   },
+   "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. Shortened like DE_hills_back."
+  },
+  {
+   "id": "DE_pinboard",
+   "type": "styling",
+   "x": 5185,
+   "y": 5680,
+   "rotation": 270,
+   "w": 900,
+   "d": 20,
+   "h": 580,
+   "z0": 1330,
+   "label": "Cork pinboard",
+   "prop": {
+    "kind": "pinboard"
+   },
+   "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. Replaces the dots print DE_art_play above the toy cabinet."
+  },
+  {
+   "id": "DE_play_rug",
+   "type": "styling",
+   "x": 3320,
+   "y": 6020,
+   "rotation": 270,
+   "w": 1900,
+   "d": 1500,
+   "h": 14,
+   "z0": 0,
+   "label": "Striped play rug",
+   "prop": {
+    "kind": "rug"
+   },
+   "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19."
+  },
+  {
+   "id": "DE_play_table",
+   "type": "styling",
+   "x": 3400,
+   "y": 6000,
+   "rotation": 270,
+   "w": 1050,
+   "d": 600,
+   "h": 500,
+   "z0": 14,
+   "label": "Kids' kidney table",
+   "prop": {
+    "kind": "kidney_table",
+    "color": "#9DBBD0"
+   },
+   "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. Kids' furniture as a render-only styling piece (soft: the floor checks ignore it). Trial fit check: 590 mm to L_plump, 591 mm to W_stair; the route to the kitchen strip runs left of it (x < 2700)."
+  },
+  {
+   "id": "DE_play_stool_1",
+   "type": "styling",
+   "x": 2860,
+   "y": 6170,
+   "rotation": 0,
+   "w": 290,
+   "d": 290,
+   "h": 300,
+   "z0": 14,
+   "label": "Kids' stool",
+   "prop": {
+    "kind": "stool",
+    "color": "#E3B04B"
+   },
+   "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. Render-only, like DE_play_table."
+  },
+  {
+   "id": "DE_play_stool_2",
+   "type": "styling",
+   "x": 3000,
+   "y": 5330,
+   "rotation": 20,
+   "w": 290,
+   "d": 290,
+   "h": 300,
+   "z0": 14,
+   "label": "Kids' stool",
+   "prop": {
+    "kind": "stool",
+    "color": "#C8553D"
+   },
+   "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. Render-only, like DE_play_table."
+  },
+  {
+   "id": "DE_play_blocks_table",
+   "type": "styling",
+   "x": 3480,
+   "y": 6230,
+   "rotation": 0,
+   "w": 300,
+   "d": 260,
+   "h": 90,
+   "z0": 514,
+   "label": "Toy blocks",
+   "prop": {
+    "kind": "blocks",
+    "n": 8
+   },
+   "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19."
+  },
+  {
+   "id": "DE_play_bowl",
+   "type": "styling",
+   "x": 3460,
+   "y": 5720,
+   "rotation": 0,
+   "w": 190,
+   "d": 190,
+   "h": 90,
+   "z0": 514,
+   "label": "Crayon bowl",
+   "prop": {
+    "kind": "bowl",
+    "color": "#E3B04B"
+   },
+   "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19."
+  },
+  {
+   "id": "DE_play_blocks_floor",
+   "type": "styling",
+   "x": 2820,
+   "y": 6740,
+   "rotation": 0,
+   "w": 420,
+   "d": 300,
+   "h": 90,
+   "z0": 14,
+   "label": "Toy blocks",
+   "prop": {
+    "kind": "blocks",
+    "n": 7
+   },
+   "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19."
+  },
+  {
+   "id": "DE_play_blocks_cab",
+   "type": "styling",
+   "x": 4960,
+   "y": 5480,
+   "rotation": 0,
+   "w": 220,
+   "d": 200,
+   "h": 90,
+   "z0": 1000,
+   "label": "Toy blocks",
+   "prop": {
+    "kind": "blocks",
+    "n": 5
+   },
+   "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. On the toy cabinet L_play_cabinet."
   }
  ]
 }

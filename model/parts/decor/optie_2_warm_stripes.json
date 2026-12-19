@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Render dressing for optie_2 (2026-12-12, decor set \"warm and striped\"): striped front curtains, two canvases, cushions, throw and a small table in the living room; sunburst print, linen curtains and candles in the dining room; flowers and fruit on the island. Soft items only.",
+ "description": "Render dressing for optie_2 (2026-12-12, decor set \"warm and striped\"): striped front curtains, two canvases, cushions, throw and a small table in the living room; sunburst print, linen curtains and candles in the dining room; flowers and fruit on the island. Soft items only. 2026-12-19: counter props and a small plant in the kitchen, cushion and plant in the sitting nook (those two sit in shed/nook_kitchen_wrap: shed zone).",
  "requires": [
   "dining:organic_table_centre",
   "living:sofa_play_zone",
@@ -409,6 +409,73 @@
     ]
    },
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_run_vase",
+   "type": "styling",
+   "x": 4930,
+   "y": 6760,
+   "rotation": 0,
+   "w": 220,
+   "d": 220,
+   "h": 420,
+   "z0": 900,
+   "label": "Vase with stems",
+   "prop": {
+    "kind": "vase",
+    "color": "#B5402F",
+    "h_vase": 200,
+    "stems": 9
+   },
+   "note": "Decor 2026-12-19: on K_run_sink between the tall column and the sink (y 6870..7670), under the wall cabinets (z 1450); socket SK_run_1 (y 6500) stays free."
+  },
+  {
+   "id": "DE_run_bowl",
+   "type": "styling",
+   "x": 4780,
+   "y": 8290,
+   "rotation": 0,
+   "w": 220,
+   "d": 220,
+   "h": 120,
+   "z0": 900,
+   "label": "Bowl",
+   "prop": {
+    "kind": "bowl",
+    "color": "#F0E4D0",
+    "fruit": false
+   },
+   "note": "Decor 2026-12-19: on K_run_sink past the dishwasher, 400 off the wall so SK_run_3 (y 8250, z 1100) stays free."
+  },
+  {
+   "id": "DE_island_books",
+   "type": "styling",
+   "x": 2750,
+   "y": 6760,
+   "rotation": 0,
+   "w": 260,
+   "d": 200,
+   "h": 90,
+   "z0": 900,
+   "label": "Cookbooks",
+   "prop": {
+    "kind": "books_flat"
+   },
+   "note": "Decor 2026-12-19: living-room end of K_island, clear of the hob (y >= 6940) and pop-up SK_island_1 (2400, 7000)."
+  },
+  {
+   "id": "DE_island_plant",
+   "type": "plant",
+   "x": 2380,
+   "y": 6760,
+   "rotation": 0,
+   "w": 250,
+   "d": 250,
+   "h": 380,
+   "z0": 900,
+   "asset": "potted_plant_04",
+   "label": "Small plant on the island",
+   "note": "Decor 2026-12-19: living-room end of K_island, clear of pop-up SK_island_1 (2400, 7000)."
   }
  ]
 }

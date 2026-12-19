@@ -28,7 +28,7 @@ def test_trial_sources_cameras_and_kinds(name):
 
 
 def test_trial_leaves_its_variant_unchanged():
-    t = load_trial("play_corner")
+    t = load_trial("tiled_hall")
     before = variant_geometry(apply_variant(load_variant(t.variant)))
     assert "props" in trial_geometry(t)
     assert variant_geometry(apply_variant(load_variant(t.variant))) == before
@@ -36,7 +36,7 @@ def test_trial_leaves_its_variant_unchanged():
 
 
 def test_prop_inside_a_wall_is_reported():
-    t = load_trial("play_corner")
+    t = load_trial("tiled_hall")
     bad = Prop(id="X_bad", kind="stool", x=5300, y=6000, w=300, d=300, h=300)
     assert any("X_bad" in p and "inside wall" in p for p in check_trial(t.model_copy(update={"props": [bad]})))
 
@@ -85,7 +85,7 @@ def test_wall_support_checks_full_height_and_zero_width():
 
 
 def test_check_trial_window_height_and_per_wall_openings():
-    t = load_trial("play_corner")
+    t = load_trial("tiled_hall")
     geo = trial_geometry(t)
     win = next(o for o in geo["openings"] if o["kind"] == "window" and o["z0"] > 0)
     wx, wy = win["center"]

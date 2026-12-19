@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Render dressing for optie_3 (owner 2026-12-12, picked from the decor trials): coral linen curtains and a blossom canvas on the garden side, a dressed dining table, and the front bench as a window seat (pad, cushions, small lamp, books, oatmeal curtains). Soft items only.",
+ "description": "Render dressing for optie_3 (owner 2026-12-12, picked from the decor trials): coral linen curtains and a blossom canvas on the garden side, a dressed dining table, and the front bench as a window seat (pad, cushions, small lamp, books, oatmeal curtains). Soft items only. 2026-12-19: coral print and counter props in the kitchen strip.",
  "requires": ["dining:organic_table_loveseat", "living:sofa_play_zone_desk"],
  "items": [
   {
@@ -282,6 +282,62 @@
    "label": "Mushroom table lamp",
    "prop": {"kind": "mushroom_lamp", "color": "#C8452F", "watt": 4},
    "note": "Trial window_seat, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_art_strip",
+   "type": "wall_art",
+   "x": 15,
+   "y": 7600,
+   "rotation": 90,
+   "w": 500,
+   "d": 30,
+   "h": 700,
+   "z0": 1300,
+   "art": "tirol_cutouts/strip_coral",
+   "label": "Cut-out print: coral blobs",
+   "note": "Decor 2026-12-19: kitchen strip, on W_left y 7350..7850, between wall light LF_liv_wall_2 (y 6700) and switch SW_kitchen_house (y 8150)."
+  },
+  {
+   "id": "DE_bar_bowl",
+   "type": "styling",
+   "x": 2050,
+   "y": 8200,
+   "rotation": 0,
+   "w": 280,
+   "d": 280,
+   "h": 130,
+   "z0": 900,
+   "label": "Fruit bowl",
+   "prop": {"kind": "bowl", "color": "#F0E6D6", "fruit": true},
+   "note": "Decor 2026-12-19: on the house-side bar of K_counter (y 8000..8400, top 900); SK_bar is under the overhang."
+  },
+  {
+   "id": "DE_bar_vase",
+   "type": "styling",
+   "x": 3750,
+   "y": 8210,
+   "rotation": 0,
+   "w": 260,
+   "d": 260,
+   "h": 480,
+   "z0": 900,
+   "label": "Vase with flowers",
+   "prop": {"kind": "vase", "color": "#D58E86", "h_vase": 200, "stems": 11},
+   "note": "Decor 2026-12-19: house-side bar, right of the pier (x 3230)."
+  },
+  {
+   "id": "DE_bar_books",
+   "type": "styling",
+   "x": 4250,
+   "y": 8200,
+   "rotation": 5,
+   "w": 260,
+   "d": 200,
+   "h": 90,
+   "z0": 900,
+   "label": "Cookbooks",
+   "prop": {"kind": "books_flat"},
+   "note": "Decor 2026-12-19: house-side bar, before the tall cabinets."
   }
  ]
 }

@@ -53,6 +53,8 @@ PIECES: dict[str, tuple] = {
                   ["ochre", "terracotta", "blue", "pink", "olive"]),
     "kitchen_blob": ("Organic blobs", 600, 800, 2027, "olive", "blobs",
                      ["cream", "terracotta", "ochre", "pink_pale"]),
+    "strip_coral": ("Coral blobs (kitchen strip)", 500, 700, 312, "paper", "blobs",
+                    ["pink", "terracotta", "pink_pale", "ochre"]),
 }  # fmt: skip
 
 

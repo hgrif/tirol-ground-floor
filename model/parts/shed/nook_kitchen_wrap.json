@@ -56,6 +56,32 @@
    "label": "Wall cabinets, wrap (to the ceiling)",
    "z0": 1450,
    "note": "Owner sketch pad 2026-12-10 ('All cabinets should run up till the ceiling', red loop over the party-wall run and the wrap into the shed): wall cabinets above K_run_wrap, x 4830-5200 (370 deep, front x 4830 = flush with the end face of the 1985 rear wall at x 4830 and 10 mm behind K_wall_cab's front x 4820, so the upper line reads continuous past the wall end) / y 8665-9412, 1450-2340 (890 high, 2350 extension ceiling less 10 scribe), same underside as K_wall_cab. Hung on the pillar W_shed_pillar_s and the side panel of the tall unit K_shed_run (x 5200 is open to the shed since X_right is removed): fixing detail with the kitchen maker. ASSUMES beam 1 along x 5200 sits above the ceiling (as K_shed_run); if it hangs below, the cabinet top drops to the beam underside -> structural engineer."
+  },
+  {
+   "id": "P_nook_cushion",
+   "type": "styling",
+   "x": 5664,
+   "y": 11002,
+   "rotation": 300,
+   "w": 450,
+   "d": 160,
+   "h": 420,
+   "z0": 440,
+   "label": "Scatter cushion",
+   "prop": {"kind": "cushion", "color": "#F2E8D8", "color2": "#2E2624", "pattern": "stripe", "lean": 14},
+   "note": "Decor 2026-12-19: on the Plump chair P_chair_s, against its back (stripes like the front curtains)."
+  },
+  {
+   "id": "P_nook_plant",
+   "type": "plant",
+   "x": 4580,
+   "y": 11300,
+   "rotation": 0,
+   "w": 380,
+   "d": 380,
+   "h": 1000,
+   "label": "Floor plant (sitting nook)",
+   "note": "Decor 2026-12-19: in the pocket beside the Plump chair, outside its front clearance; style binding plant."
   }
  ],
  "openings_add": [
