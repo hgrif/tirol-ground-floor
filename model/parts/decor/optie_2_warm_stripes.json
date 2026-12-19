@@ -1,17 +1,13 @@
 {
  "$schema": "../part.schema.json",
  "description": "Render dressing for optie_2 (2026-12-12, decor set \"warm and striped\"): striped front curtains, two canvases, cushions, throw and a small table in the living room; sunburst print, linen curtains and candles in the dining room; flowers and fruit on the island. Soft items only. 2026-12-19: counter props and a small plant in the kitchen, cushion and plant in the sitting nook (those two sit in shed/nook_kitchen_wrap: shed zone).",
- "requires": [
-  "dining:organic_table_centre",
-  "living:sofa_play_zone",
-  "kitchen:island_perpendicular"
- ],
+ "requires": ["dining:organic_table_centre", "living:sofa_play_zone", "kitchen:island_perpendicular"],
  "items": [
   {
    "id": "DE_art_a",
    "type": "wall_art",
-   "x": 15.0,
-   "y": 1700.0,
+   "x": 15,
+   "y": 2017,
    "rotation": 90.0,
    "w": 900.0,
    "d": 30.0,
@@ -24,8 +20,8 @@
   {
    "id": "DE_art_b",
    "type": "wall_art",
-   "x": 15.0,
-   "y": 2780.0,
+   "x": 15,
+   "y": 3097,
    "rotation": 90.0,
    "w": 900.0,
    "d": 30.0,
@@ -73,12 +69,7 @@
    "h": 2430.0,
    "z0": 10.0,
    "label": "Striped curtain",
-   "prop": {
-    "kind": "curtain",
-    "color": "#F0E4D0",
-    "color2": "#B5402F",
-    "stripe": 45.0
-   },
+   "prop": {"kind": "curtain", "color": "#F0E4D0", "color2": "#B5402F", "stripe": 45.0},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -92,12 +83,7 @@
    "h": 2430.0,
    "z0": 10.0,
    "label": "Striped curtain",
-   "prop": {
-    "kind": "curtain",
-    "color": "#F0E4D0",
-    "color2": "#B5402F",
-    "stripe": 45.0
-   },
+   "prop": {"kind": "curtain", "color": "#F0E4D0", "color2": "#B5402F", "stripe": 45.0},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -111,13 +97,7 @@
    "h": 440.0,
    "z0": 415.0,
    "label": "Scatter cushion",
-   "prop": {
-    "kind": "cushion",
-    "color": "#E8713C",
-    "color2": "#F6EBD8",
-    "pattern": "check",
-    "lean": 14.0
-   },
+   "prop": {"kind": "cushion", "color": "#E8713C", "color2": "#F6EBD8", "pattern": "check", "lean": 14.0},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -131,12 +111,7 @@
    "h": 440.0,
    "z0": 415.0,
    "label": "Scatter cushion",
-   "prop": {
-    "kind": "cushion",
-    "color": "#D07C8C",
-    "pattern": "plain",
-    "lean": 14.0
-   },
+   "prop": {"kind": "cushion", "color": "#D07C8C", "pattern": "plain", "lean": 14.0},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -150,13 +125,7 @@
    "h": 440.0,
    "z0": 415.0,
    "label": "Scatter cushion",
-   "prop": {
-    "kind": "cushion",
-    "color": "#F2E6CF",
-    "color2": "#9C2F35",
-    "pattern": "stripe",
-    "lean": 14.0
-   },
+   "prop": {"kind": "cushion", "color": "#F2E6CF", "color2": "#9C2F35", "pattern": "stripe", "lean": 14.0},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -170,13 +139,7 @@
    "h": 440.0,
    "z0": 415.0,
    "label": "Scatter cushion",
-   "prop": {
-    "kind": "cushion",
-    "color": "#6E7238",
-    "color2": "#E9DCC0",
-    "pattern": "band",
-    "lean": 14.0
-   },
+   "prop": {"kind": "cushion", "color": "#6E7238", "color2": "#E9DCC0", "pattern": "band", "lean": 14.0},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -190,12 +153,7 @@
    "h": 440.0,
    "z0": 415.0,
    "label": "Scatter cushion",
-   "prop": {
-    "kind": "cushion",
-    "color": "#E7B9A4",
-    "pattern": "plain",
-    "lean": 14.0
-   },
+   "prop": {"kind": "cushion", "color": "#E7B9A4", "pattern": "plain", "lean": 14.0},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -209,12 +167,7 @@
    "h": 20.0,
    "z0": 425.0,
    "label": "Throw",
-   "prop": {
-    "kind": "throw",
-    "color": "#F2E8D8",
-    "color2": "#2E2624",
-    "drop": 280.0
-   },
+   "prop": {"kind": "throw", "color": "#F2E8D8", "color2": "#2E2624", "drop": 280.0},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -228,10 +181,7 @@
    "h": 380.0,
    "z0": 5.0,
    "label": "Kidney coffee table",
-   "prop": {
-    "kind": "kidney_table",
-    "color": "#EFE4D2"
-   },
+   "prop": {"kind": "kidney_table", "color": "#EFE4D2"},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -245,11 +195,7 @@
    "h": 520.0,
    "z0": 385.0,
    "label": "Vase with flowers",
-   "prop": {
-    "kind": "vase",
-    "color": "#D98A2B",
-    "h_vase": 220.0
-   },
+   "prop": {"kind": "vase", "color": "#D98A2B", "h_vase": 220.0},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -263,9 +209,7 @@
    "h": 95.0,
    "z0": 385.0,
    "label": "Books",
-   "prop": {
-    "kind": "books_flat"
-   },
+   "prop": {"kind": "books_flat"},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -363,12 +307,7 @@
    "h": 640.0,
    "z0": 900.0,
    "label": "Vase with flowers",
-   "prop": {
-    "kind": "vase",
-    "color": "#B5402F",
-    "stems": 24,
-    "h_vase": 260.0
-   },
+   "prop": {"kind": "vase", "color": "#B5402F", "stems": 24, "h_vase": 260.0},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -382,11 +321,7 @@
    "h": 130.0,
    "z0": 900.0,
    "label": "Fruit bowl",
-   "prop": {
-    "kind": "bowl",
-    "color": "#F0E4D0",
-    "fruit": true
-   },
+   "prop": {"kind": "bowl", "color": "#F0E4D0", "fruit": true},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -400,14 +335,7 @@
    "h": 290.0,
    "z0": 750.0,
    "label": "Candles",
-   "prop": {
-    "kind": "candles",
-    "colors": [
-     "#9C2F35",
-     "#E7B9A4",
-     "#D98A2B"
-    ]
-   },
+   "prop": {"kind": "candles", "colors": ["#9C2F35", "#E7B9A4", "#D98A2B"]},
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
@@ -421,12 +349,7 @@
    "h": 420,
    "z0": 900,
    "label": "Vase with stems",
-   "prop": {
-    "kind": "vase",
-    "color": "#B5402F",
-    "h_vase": 200,
-    "stems": 9
-   },
+   "prop": {"kind": "vase", "color": "#B5402F", "h_vase": 200, "stems": 9},
    "note": "Decor 2026-12-19: on K_run_sink between the tall column and the sink (y 6870..7670), under the wall cabinets (z 1450); socket SK_run_1 (y 6500) stays free."
   },
   {
@@ -440,11 +363,7 @@
    "h": 120,
    "z0": 900,
    "label": "Bowl",
-   "prop": {
-    "kind": "bowl",
-    "color": "#F0E4D0",
-    "fruit": false
-   },
+   "prop": {"kind": "bowl", "color": "#F0E4D0", "fruit": false},
    "note": "Decor 2026-12-19: on K_run_sink past the dishwasher, 400 off the wall so SK_run_3 (y 8250, z 1100) stays free."
   },
   {
@@ -458,9 +377,7 @@
    "h": 90,
    "z0": 900,
    "label": "Cookbooks",
-   "prop": {
-    "kind": "books_flat"
-   },
+   "prop": {"kind": "books_flat"},
    "note": "Decor 2026-12-19: living-room end of K_island, clear of the hob (y >= 6940) and pop-up SK_island_1 (2400, 7000)."
   },
   {

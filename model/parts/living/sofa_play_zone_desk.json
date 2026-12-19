@@ -256,14 +256,12 @@
   },
   {
    "id": "C_side_table",
-   "type": "side_table",
+   "type": "side_table_pilastro",
    "x": -1710,
    "y": 8290,
    "rotation": 0,
-   "w": 450,
-   "d": 450,
-   "label": "Side table between the lounge chairs",
-   "note": "Owner sketch 2026-12-19 'Seats' ('green is a small table'): round side table in the pocket between the backs of the two angled Luca chairs, against the storage partition (garden face y 8040). Dia 450; >= 30 to both chairs and the partition. Generic library side_table, no product picked."
+   "label": "Kartell Pilastro side table (pink)",
+   "note": "Owner sketch 2026-12-19 'Seats' (green = small table); product model/products/side_table_pilastro.json (Loods 5, dia 35 x H 46). Replaces the generic 450 round placeholder; more room in the pocket between the Luca chairs."
   }
  ]
 }
