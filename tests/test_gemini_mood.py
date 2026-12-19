@@ -8,7 +8,14 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image
 
+from tirol.plan import ROOT
 from tirol.style import gemini
+
+# Renders are local only (not tracked since 2026-12-19): tests that plan a job on real base renders skip without them.
+needs_renders = pytest.mark.skipif(
+    not all(any((ROOT / "derived" / v / "views/tirol_main/eye").glob("*.png")) for v in ("optie_1", "optie_2")),
+    reason="local tirol_main renders not present (renders are not tracked in git)",
+)
 
 
 def _fake_client(calls, *, with_image=True):
@@ -81,6 +88,7 @@ def test_no_image_is_still_charged(tmp_path, ledger, make_mood_job, monkeypatch)
     assert not entry["ok"] and entry["cost_eur"] > 0
 
 
+@needs_renders
 def test_cli_dry_run_by_default_and_shot_limit(ledger, monkeypatch, capsys):
     monkeypatch.setattr(gemini, "generate", lambda *a, **k: pytest.fail("paid call in dry run"))
     assert gemini.main(["optie_1"]) == 0
@@ -116,6 +124,7 @@ def test_load_dotenv_does_not_override_environment(tmp_path, monkeypatch):
     assert gemini.budget_eur() == 12.0
 
 
+@needs_renders
 def test_plan_job_defaults_to_fresh_prompt_with_binding_floor_and_sample():
     job = gemini.plan_job("optie_1", "living_to_kitchen", "tirol_main")
     assert job.prompt_source.startswith("build_mood_prompt")
@@ -127,6 +136,7 @@ def test_plan_job_defaults_to_fresh_prompt_with_binding_floor_and_sample():
     assert job.images[0] == job.base_render and len(job.images) == job.n_images
 
 
+@needs_renders
 def test_cli_defaults_to_nano_banana_3_2k(ledger, monkeypatch, capsys):
     gemini.main(["optie_1", "--cam", "living_to_kitchen"])
     assert "gemini-nano-banana-3 @ 2K" in capsys.readouterr().out
@@ -230,6 +240,7 @@ def test_run_job_keeps_existing_mood_when_every_attempt_fails(tmp_path, ledger, 
     assert r["published"] == job.out_mood and job.out_mood.read_bytes() != before
 
 
+@needs_renders
 def test_cli_dry_run_counts_retries_and_checks(ledger, monkeypatch, capsys):
     monkeypatch.setattr(gemini, "run_job", lambda *a, **k: pytest.fail("paid call in dry run"))
     assert gemini.main(["optie_1", "--cam", "living_to_kitchen", "--model", "nb3"]) == 0
@@ -596,6 +607,7 @@ def test_edges_pass_rejects_pass_older_than_base_render(tmp_path):
     assert gemini.edges_pass(tmp_path / "passes", "living_to_kitchen", geo, base) == (edges, "")
 
 
+@needs_renders
 def test_dining_to_living_site_photos_match_prompt():
     loose = gemini.plan_job("optie_1", "dining_to_living", "tirol_main", strict=False)
     assert "Front facade window view" in loose.prompt and "Side/rear glazing glimpse" in loose.prompt

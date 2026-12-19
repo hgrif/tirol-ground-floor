@@ -17,6 +17,12 @@ from tirol.style.model import load_style
 from tirol.style.mood import NO_ADDITIONS, build_mood_prompt, strip_decor
 from tirol.style.visibility import CameraSpec, in_vertical_frame, visible_items
 
+# Renders are local only (not tracked since 2026-12-19): tests that plan a job on real base renders skip without them.
+needs_renders = pytest.mark.skipif(
+    not all(any((ROOT / "derived" / v / "views/tirol_main/eye").glob("*.png")) for v in ("optie_1", "optie_2")),
+    reason="local tirol_main renders not present (renders are not tracked in git)",
+)
+
 
 def _geo(variant: str) -> dict:
     return json.loads(outputs(variant, derived=ROOT / "derived").geometry.read_text())
@@ -42,6 +48,7 @@ def test_strict_prompt_closed_inventory_and_no_additions_block():
     assert "sofa fabric" in loose and "sofa fabric" not in strict  # loose furniture colour comes from image 1
 
 
+@needs_renders
 def test_plan_job_strict_by_default_without_reference_boards():
     strict = gemini.plan_job("optie_2", "living_to_kitchen", "tirol_main")
     loose = gemini.plan_job("optie_2", "living_to_kitchen", "tirol_main", strict=False)
@@ -109,6 +116,7 @@ def test_visible_names_match_visible_items(cam):
     ]
 
 
+@needs_renders
 def test_paid_run_stops_without_a_current_edges_pass(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(gemini, "ledger_path", lambda: tmp_path / "spend.jsonl")
     monkeypatch.setattr(gemini, "load_dotenv", lambda path=None: {})
