@@ -262,3 +262,16 @@ def test_run_job_fetches_from_the_store_instead_of_rendering(tmp_path, store, mo
     monkeypatch.setattr(run_mod.subprocess, "run", blender_writes)
     run_mod.run_job(job_for(b), BLENDER, [*extra, "--force"], subdir=SUB, style_name="tirol_main", force=True, root=b)
     assert len(calls) == 2
+
+
+def test_quiet_sync_from_a_hook_never_fails(monkeypatch, capsys):
+    from tirol import cli
+
+    def boom(*a, **k):
+        raise RuntimeError("store unreadable")
+
+    monkeypatch.setattr(rs, "sync", boom)
+    assert cli._cmd_renders(["sync", "--quiet"]) == 0
+    assert "warning" in capsys.readouterr().out
+    monkeypatch.setenv("PRE_COMMIT_CHECKOUT_TYPE", "0")  # a file checkout: nothing to do
+    assert cli._cmd_renders(["sync", "--quiet"]) == 0

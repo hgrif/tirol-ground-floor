@@ -35,6 +35,10 @@ Edit ops:      op <command> <variant> ...    edit a variant / its parts and re-r
                fit <op command ...>          fits / does not fit / insufficient evidence for an op, without writing
 Dashboard:     dashboard [--text]            live page: what is up to date, what is behind (http://localhost:8770)
                dashboard --mark-published <page> <version>   record a publish of a claude.ai page
+Renders:       renders status [<plan> ...]   shared render store: current / behind / fetchable / unpublished per folder
+               renders sync [<plan> ...] [--dry-run] [--quiet]   publish local renders, fetch the best version
+               renders publish [<plan> ...]  publish local renders (first-time import; keyed where a stamp is current)
+               renders gc [--keep N] [--days D] [--dry-run]   prune old store entries + unreferenced blobs
 Share view:    share-view-status             is the published 3D viewer behind the Blender models? (exit 1 if so)
                share-view-status --mark-published <version>   record a publish (from site_share/source.json)
 CAD & All:     cad [options]                 LibreCAD 2D (PDF/PNG) + FreeCAD 3D/BIM (.FCStd/.step/.ifc/SVG) in parallel
@@ -403,6 +407,57 @@ def _cmd_dashboard(argv: list[str]) -> int:
     return int(dashboard(argv) or 0)
 
 
+def _cmd_renders(argv: list[str]) -> int:
+    """`tirol renders status|sync|publish|gc` (docs/tools/render_store.md)."""
+    import os
+
+    from tirol import render_store
+
+    ap = argparse.ArgumentParser(prog="tirol renders", description="Shared render store (docs/tools/render_store.md).")
+    sub = ap.add_subparsers(dest="action", required=True)
+    for name, desc in (
+        ("status", "per plan/folder: current / behind / fetchable / missing / unpublished"),
+        ("sync", "publish unpublished local renders, then fetch the best version of every render"),
+        ("publish", "publish local renders (keyed where a render stamp is current) without fetching"),
+    ):
+        p = sub.add_parser(name, help=desc, description=desc)
+        p.add_argument("plans", nargs="*", help="plans (current, optie_1, _trials); default: all")
+        if name == "sync":
+            p.add_argument("--dry-run", action="store_true", help="only say what would be copied")
+            p.add_argument("--quiet", action="store_true", help="one line, only when something changed; never fails")
+    p = sub.add_parser("gc", help="prune old entries and unreferenced blobs")
+    p.add_argument("--keep", type=int, default=render_store.KEEP, help="newest entries kept per job (default 3)")
+    p.add_argument("--days", type=float, default=render_store.KEEP_DAYS, help="always keep younger entries (14)")
+    p.add_argument("--dry-run", action="store_true")
+    ns = ap.parse_args(argv)
+    plans = (ns.plans or None) if ns.action != "gc" else None
+    if ns.action == "sync" and ns.quiet:
+        if os.environ.get("PRE_COMMIT_CHECKOUT_TYPE") == "0":
+            return 0  # post-checkout of single files, not a branch/worktree checkout
+        try:
+            render_store.sync(plans, quiet=True)
+        except Exception as exc:  # noqa: BLE001 - runs from git hooks: never fail a checkout or merge
+            print(f"[store] warning: render sync failed ({type(exc).__name__}: {exc}); run `uv run tirol renders sync`")
+        return 0
+    if ns.action == "sync":
+        render_store.sync(plans, dry_run=ns.dry_run)
+    elif ns.action == "publish":
+        render_store.sync(plans, publish_only=True, attribute_all=True)
+    elif ns.action == "gc":
+        render_store.gc(ns.keep, ns.days, dry_run=ns.dry_run)
+    else:
+        res = render_store.status(plans)
+        if res.store is None:
+            print(res.summary())
+            return 0
+        print(f"render store: {res.store}")
+        print(f"{'folder':<44} {'state':<12} files  unpublished  to fetch  keys current")
+        for g in sorted(res.groups.values(), key=lambda g: g.group):
+            keys = f"{g.keys_current}/{g.keys_total}" if g.keys_total else "-"
+            print(f"{g.group:<44} {g.state:<12} {g.files:>5}  {g.unpublished:>11}  {g.to_fetch:>8}  {keys:>12}")
+    return 0
+
+
 def _cmd_share_view_status(argv: list[str]) -> int:
     from tirol.share_view.status import main as share_view_status
 
@@ -444,6 +499,7 @@ COMMANDS: dict[str, Callable[[list[str]], int]] = {
     "style-palette": _cmd_style_palette,
     "dashboard": _cmd_dashboard,
     "share-view-status": _cmd_share_view_status,
+    "renders": _cmd_renders,
 }
 
 
