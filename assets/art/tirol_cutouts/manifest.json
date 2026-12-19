@@ -71,6 +71,23 @@
     "ochre",
     "pink_pale"
    ]
+  },
+  "tv_dots": {
+   "name": "Olive dots and a wave (above the TV)",
+   "shape": "rect",
+   "image": "assets/art/tirol_cutouts/tv_dots.jpg",
+   "color": "#A9A284",
+   "w_mm": 1400,
+   "h_mm": 560,
+   "seed": 4105,
+   "composition": "dots",
+   "colours": [
+    "olive",
+    "ochre",
+    "olive_dark",
+    "terracotta",
+    "pink_pale"
+   ]
   }
  }
 }

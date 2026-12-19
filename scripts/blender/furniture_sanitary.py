@@ -42,7 +42,11 @@ def build_sanitary_item(f, it: dict, mats: dict, accent_mat) -> bool:
     w, d, h = f.w, f.d, f.h
 
     if t == "toilet_bowl_wall_hung":
-        f.cyl(0, 0, 0.22, w, d, 0.20, mats["ceramic_white"], segments=24)
+        bowl = mats["ceramic_white"]
+        if it.get("color"):  # coloured ceramic (decor trial bold_wc: orange bowl)
+            hx = it["color"].strip().lstrip("#").lower()
+            bowl = _wc_material(f"wc_ceramic_{hx}", {"color": f"#{hx}", "roughness": 0.16})
+        f.cyl(0, 0, 0.22, w, d, 0.20, bowl, segments=24)
         f.box(0, d / 2 - 0.005, 0.95, 0.25, 0.010, 0.17, mats["ceramic_white"], bevel=0.002)
         f.box(-0.037, d / 2 - 0.011, 0.9775, 0.105, 0.004, 0.115, mats["ceramic_white"], bevel=0.001)
         f.box(0.0585, d / 2 - 0.011, 0.9775, 0.062, 0.004, 0.115, mats["ceramic_white"], bevel=0.001)
