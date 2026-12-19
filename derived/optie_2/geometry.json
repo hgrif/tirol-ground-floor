@@ -2092,7 +2092,8 @@
    "z0": 0,
    "h": 400,
    "features": {},
-   "feature_offsets": []
+   "feature_offsets": [],
+   "color": "#DD6B2C"
   },
   {
    "id": "I_wc_cabinet",
@@ -2131,43 +2132,6 @@
    "color": "#A0927C"
   },
   {
-   "id": "I_wc_tiles",
-   "type": "wall_tiles",
-   "name": "Wall tiling (tiled wall face, as a thin layer)",
-   "category": "sanitary",
-   "polygon": [
-    [
-     2793.0,
-     8.0
-    ],
-    [
-     2793.0,
-     0.0
-    ],
-    [
-     3913.0,
-     0.0
-    ],
-    [
-     3913.0,
-     8.0
-    ]
-   ],
-   "center": [
-    3353.0,
-    4.0
-   ],
-   "rotation_deg": 180.0,
-   "w": 1120.0,
-   "d": 8,
-   "z0": 0,
-   "h": 2400.0,
-   "features": {},
-   "feature_offsets": [],
-   "style_tag": "tiles_grid_50",
-   "color": "#EFE8DC"
-  },
-  {
    "id": "I_wc_fontein_walnut",
    "type": "hand_basin",
    "name": "Hand basin (fonteintje)",
@@ -2200,8 +2164,280 @@
    "z0": 0,
    "h": 850,
    "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "WC_tile_l",
+   "type": "styling",
+   "name": "WC terracotta tiles, front-facade wall",
+   "category": "living",
+   "polygon": [
+    [
+     2793.0,
+     8.0
+    ],
+    [
+     2793.0,
+     0.0
+    ],
+    [
+     3913.0,
+     0.0
+    ],
+    [
+     3913.0,
+     8.0
+    ]
+   ],
+   "center": [
+    3353.0,
+    4.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 1120.0,
+   "d": 8.0,
+   "z0": 0.0,
+   "h": 1200.0,
+   "features": {},
    "feature_offsets": [],
-   "style_tag": "walnut_vanity"
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "terracotta"
+   }
+  },
+  {
+   "id": "WC_paper_l",
+   "type": "styling",
+   "name": "WC marbled paper above tiles, front-facade wall",
+   "category": "living",
+   "polygon": [
+    [
+     2793.0,
+     8.0
+    ],
+    [
+     2793.0,
+     0.0
+    ],
+    [
+     3913.0,
+     0.0
+    ],
+    [
+     3913.0,
+     8.0
+    ]
+   ],
+   "center": [
+    3353.0,
+    4.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 1120.0,
+   "d": 8.0,
+   "z0": 1200.0,
+   "h": 1200.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "marbled"
+   }
+  },
+  {
+   "id": "WC_tile_r",
+   "type": "styling",
+   "name": "WC terracotta tiles, garden-side wall",
+   "category": "living",
+   "polygon": [
+    [
+     3913.0,
+     932.0
+    ],
+    [
+     3913.0,
+     940.0
+    ],
+    [
+     2793.0,
+     940.0
+    ],
+    [
+     2793.0,
+     932.0
+    ]
+   ],
+   "center": [
+    3353.0,
+    936.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 1120.0,
+   "d": 8.0,
+   "z0": 0.0,
+   "h": 1200.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "terracotta"
+   }
+  },
+  {
+   "id": "WC_paper_r",
+   "type": "styling",
+   "name": "WC marbled paper above tiles, garden-side wall",
+   "category": "living",
+   "polygon": [
+    [
+     3913.0,
+     932.0
+    ],
+    [
+     3913.0,
+     940.0
+    ],
+    [
+     2793.0,
+     940.0
+    ],
+    [
+     2793.0,
+     932.0
+    ]
+   ],
+   "center": [
+    3353.0,
+    936.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 1120.0,
+   "d": 8.0,
+   "z0": 1200.0,
+   "h": 1200.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "marbled"
+   }
+  },
+  {
+   "id": "WC_tile_b",
+   "type": "styling",
+   "name": "WC terracotta tiles, koof face",
+   "category": "living",
+   "polygon": [
+    [
+     2801.0,
+     940.0
+    ],
+    [
+     2793.0,
+     940.0
+    ],
+    [
+     2793.0,
+     0.0
+    ],
+    [
+     2801.0,
+     0.0
+    ]
+   ],
+   "center": [
+    2797.0,
+    470.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 940.0,
+   "d": 8.0,
+   "z0": 0.0,
+   "h": 1200.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "terracotta"
+   }
+  },
+  {
+   "id": "WC_paper_b",
+   "type": "styling",
+   "name": "WC marbled paper on koof face and cabinet doors",
+   "category": "living",
+   "polygon": [
+    [
+     2801.0,
+     940.0
+    ],
+    [
+     2793.0,
+     940.0
+    ],
+    [
+     2793.0,
+     0.0
+    ],
+    [
+     2801.0,
+     0.0
+    ]
+   ],
+   "center": [
+    2797.0,
+    470.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 940.0,
+   "d": 8.0,
+   "z0": 1200.0,
+   "h": 1060.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "marbled"
+   }
+  },
+  {
+   "id": "WC_mirror",
+   "type": "styling",
+   "name": "WC pebble mirror",
+   "category": "living",
+   "polygon": [
+    [
+     3350.0,
+     26.0
+    ],
+    [
+     3350.0,
+     10.0
+    ],
+    [
+     3750.0,
+     10.0
+    ],
+    [
+     3750.0,
+     26.0
+    ]
+   ],
+   "center": [
+    3550.0,
+    18.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 400.0,
+   "d": 16.0,
+   "z0": 1180.0,
+   "h": 640.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "mirror",
+    "color": "#3E5C7E"
+   }
   },
   {
    "id": "S_cab_1",
