@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Storage as a side entrance / mudroom: partition at y 7923 (solid), storage door moved into the end wall W_left so it opens into the living room; two armchairs on the garden side where the cabinet strip was (owner 2026-12-08).",
+ "description": "Storage as a side entrance / mudroom: partition at y 7923 (solid), storage door moved into the end wall W_left so it opens into the living room; the two armchairs on its garden side (owner 2026-12-08) moved to living/sofa_play_zone_desk on 2026-12-19, when they were turned towards the dining table (outside this part's zone).",
  "walls_remove": ["X_berging_kitchen"],
  "walls_add": [
   {
@@ -24,28 +24,7 @@
    "note": "Owner 2026-12-08: the cabinet strip and its door are gone; the storage is reached from the street door O_berging_front and from the living room through the new door O_storage_living in W_left. The partition X_berging_kitchen_o3 (y 7923) is solid now."
   }
  ],
- "items": [
-  {
-   "id": "C_chair_w",
-   "type": "armchair_luca",
-   "x": -2250,
-   "y": 8585,
-   "rotation": 180,
-   "label": "Luca lounge chair (west)",
-   "color": "#E6B08C",
-   "note": "Owner 2026-12-08: the cabinet strip on the garden side of the storage (C_strip_w, C_strip_e + the flush storage door) is removed; two armchairs stand where it was, backs 10 mm off the storage partition X_berging_kitchen_o3 (garden face y 8040), facing the dining room/garden. Library armchair_luca (the owner's Bronx71 Luca pick, 920 x 1070, freed from the shed): x -2710..-1790, y 8050-9120; 330 gap to the east chair for a side table; >= 100 to the slanted wall."
-  },
-  {
-   "id": "C_chair_e",
-   "type": "armchair_luca",
-   "x": -1000,
-   "y": 8585,
-   "rotation": 180,
-   "label": "Luca lounge chair (east)",
-   "color": "#E6B08C",
-   "note": "Owner 2026-12-08: second armchair where the cabinet strip was: x -1460..-540, y 8050-9120, 160 to the end wall W_left, facing the dining room/garden."
-  }
- ],
+ "items": [],
  "openings_add": [
   {
    "id": "O_storage_living",

@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Counter through the 1985 rear-wall opening (3600 x 1250), open between the pier and the wall stub (no slat screen) and two floor-to-ceiling tall cabinets against the party wall continuing the counter towards the street.",
+ "description": "Counter through the 1985 rear-wall opening (3600 x 1250), open between the pier and the wall stub (no slat screen) and one 1200 floor-to-ceiling tall cabinet block against the party wall, butting the counter's east end and continuing it towards the street as one piece (owner sketch 2026-12-19 'make it more one thing').",
  "requires": ["layout:kitchen_on_rear_wall"],
  "items": [
   {
@@ -28,27 +28,14 @@
    "id": "K_tall_1",
    "type": "kitchen_run_tall",
    "x": 4890,
-   "y": 7690,
+   "y": 7400,
    "rotation": 270,
-   "w": 600,
+   "w": 1200,
    "d": 600,
    "h": 2450,
-   "label": "Tall cabinet 1 (floor to ceiling)",
+   "label": "Tall cabinet block (floor to ceiling, 2 x 600 doors)",
    "room": "R_kitchen_strip",
-   "note": "Owner 2026-12-08 ('remove the desk + chair; two floor-to-ceiling tall cabinets running on from the kitchen counter, in line with it'): two 600 x 600 tall cabinets (library kitchen_run_tall at its 600 minimum), backs 10 mm off the party wall W_party (x 4590-5190), fronts facing west, continuing the counter's east end towards the street: K_tall_1 y 7390-7990 (10 mm off the counter's house-side face y 8000), K_tall_2 y 6790-7390. 2450 = floor to the house ceiling (custom/scribed filler). Larder / pantry storage (the fridge, ovens and freezer are in the shed cabinets). They stand in the counter's house-side back zone at its east end (16 %, accepted: an L-shaped end to the run)."
-  },
-  {
-   "id": "K_tall_2",
-   "type": "kitchen_run_tall",
-   "x": 4890,
-   "y": 7090,
-   "rotation": 270,
-   "w": 600,
-   "d": 600,
-   "h": 2450,
-   "label": "Tall cabinet 2 (floor to ceiling)",
-   "room": "R_kitchen_strip",
-   "note": "Owner 2026-12-08 ('remove the desk + chair; two floor-to-ceiling tall cabinets running on from the kitchen counter, in line with it'): two 600 x 600 tall cabinets (library kitchen_run_tall at its 600 minimum), backs 10 mm off the party wall W_party (x 4590-5190), fronts facing west, continuing the counter's east end towards the street: K_tall_1 y 7390-7990 (10 mm off the counter's house-side face y 8000), K_tall_2 y 6790-7390. 2450 = floor to the house ceiling (custom/scribed filler). Larder / pantry storage (the fridge, ovens and freezer are in the shed cabinets). They stand in the counter's house-side back zone at its east end (16 %, accepted: an L-shaped end to the run)."
+   "note": "Owner sketch 2026-12-19 'Kitchen cabinet' / 'Make it more one thing' (docs/sketch_exports/2026-12-19/optie_3-mxuddrvk.json): the two separate 600 x 600 tall cabinets (K_tall_1 + K_tall_2, owner 2026-12-08) become ONE 1200 x 600 floor-to-ceiling block (library kitchen_run_tall, 2 door fronts behind one continuous frame / plinth / ceiling filler), back 10 mm off the party wall W_party (x 4590-5190, same line as the counter's east end x 5190), y 6800-8000: the 10 mm gap to the counter's house-side face (y 8000) is closed, so tall block + counter end read as one joinery piece (same fronts/finish as the counter). 2450 = floor to the house ceiling (custom/scribed filler). Larder / pantry storage (fridge, ovens, freezer are in the shed cabinets). Was: Owner 2026-12-08 ('remove the desk + chair; two floor-to-ceiling tall cabinets running on from the kitchen counter, in line with it'): two 600 x 600 tall cabinets (library kitchen_run_tall at its 600 minimum), backs 10 mm off the party wall W_party (x 4590-5190), fronts facing west, continuing the c ..."
   }
  ]
 }

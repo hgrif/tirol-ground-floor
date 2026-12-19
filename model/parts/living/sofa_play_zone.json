@@ -32,29 +32,19 @@
    "id": "L_rug",
    "type": "rug",
    "x": 1900,
-   "y": 2243,
+   "y": 2560,
    "rotation": 0,
    "w": 2000,
    "d": 2000,
-   "note": "2026-12-10 (Fat Joe U): centred on the couch's open side, x 900-2900 / y 1243-3243, partly under the seats. 2026-12-10: re-placed inside the optie_5 U-couch as optie_5 has it (x 750-2750, y 1200-3200, 2000 x 2000), optie_2's own colour kept. Before: 2000 x 1600 at x 540-2540 / y 1200-2800 inside the window U-sofa."
+   "note": "2026-12-19 (owner sketch 'bigger couch', Fat Joe U lengthened to 4000): re-centred on the couch, y 1243-3243 -> 1560-3560 (x 900-2900 unchanged). 2026-12-10 (Fat Joe U): centred on the couch's open side, x 900-2900 / y 1243-3243, partly under the seats. 2026-12-10: re-placed inside the optie_5 U-couch as optie_5 has it (x 750-2750, y 1200-3200, 2000 x 2000), optie_2's own colour kept. Before: 2000 x 1600 at x 540-2540 / y 1200-2800 inside the window U-sofa."
   },
   {
    "id": "L_plant",
    "type": "plant_hanging",
    "x": 250,
-   "y": 4450,
+   "y": 4850,
    "rotation": 90,
-   "note": "2026-12-10: the window corner is now the optie_5 couch's corner seat, so the hanging plant moved along the end wall to just past the chaise's garden end (x 0-500, y 4200-4700): not above a seat or the play zone. Owner 2026-12-08: Moved to the window corner behind the U-sofa (x 0-500, y 0-500, in the 500 mm strip between the sofa back and the window), bracket on the end wall: the trailing foliage no longer hangs over a seat or the play zone. Owner 2026-12-04: hanging plant from the end wall (bracket at ~2.15 m, pot ~250 off the wall) at the window end of the chaise, instead of the tall cabinet: vertical accent that breaks the low sofa / bench line. Bracket needs a plug fixing in the end wall. 2026-12-04: hangs above the play zone - keep the pot above ~1.6 m or move it if the trailing foliage is in reach of the kids."
-  },
-  {
-   "id": "L_sofa_u",
-   "type": "sofa_fat_joe_u",
-   "x": 860,
-   "y": 2243,
-   "rotation": 90,
-   "label": "Fat Joe U-couch (catalog)",
-   "color": "#8A5A1C",
-   "note": "Owner 2026-12-10 ('Option 2 and 5: use a couch from the catalog'): the catalog's Fat Joe U (library sofa_fat_joe_u, 3200 x 1700 x 670, ochre tufted velvet; our own U from the Loods 5 Fat Joe parts: 3200 backed run with a backless 1000 x 1700 chaise at each end) replaces the generic U-couch (sofa_l 2500 x 3100 + sofa_chaise_end 900 x 1700). Rotation 90: backed run against the end wall W_left (x 10-1710 incl. the chaises, run x 10-1010), y 643-3843, centred on the wall TV (y 2243) on the hall wall; chaises at the window end (y 643-1643) and the garden end (y 2843-3843), open towards the TV. Window strip 643 mm deep (was 160). Previous: Owner sketch pad 2026-12-10 ('Use the couch of option 5', blue loop over the whole front of the living room): optie_5's U-couch (part living/u_couch_end_wall, same model, size and place) replaces optie_2's window U-sofa (sofa_l 2553 x 2050 + sofa_1_5 right leg L_sofa_u_right, removed). sofa_l 2500 x 3100 rot 180: leg along the front facade (x 10-2510, back 150 off the facade under the window) and back run along the end wall W_left to y 3260; the chaise L_sofa_chaise closes the garden end. Open side towards the hall wall and the wall TV. Owner sketch 2026-12-09: pink U on the end wall. sofa_l rot 180: run along the front facade (x 10-2510, back 150 off the facade under the window), return along W_left to y ~4160. 2026-12-09: return shortened to y 3260 so the chaise longue takes the garden end."
+   "note": "2026-12-19: the lengthened U's garden-end chaise now reaches y 4560, so the plant moved y 4450 -> 4850 (x 0-500, y 4600-5100), just past the chaise. 2026-12-10: the window corner is now the optie_5 couch's corner seat, so the hanging plant moved along the end wall to just past the chaise's garden end (x 0-500, y 4200-4700): not above a seat or the play zone. Owner 2026-12-08: Moved to the window corner behind the U-sofa (x 0-500, y 0-500, in the 500 mm strip between the sofa back and the window), bracket on the end wall: the trailing foliage no longer hangs over a seat or the play zone. Owner 2026-12-04: hanging plant from the end wall (bracket at ~2.15 m, pot ~250 off the wall) at the window end of the chaise, instead of the tall cabinet: vertical accent that breaks the low sofa / bench line. Bracket needs a plug fixing in the end wall. 2026-12-04: hangs above the play zone - keep the pot above ~1.6 m or move it if the trailing foliage is in reach of the kids."
   },
   {
    "id": "L_pebble_low",
@@ -88,6 +78,17 @@
    "h": 200,
    "label": "Pebble wall light (pier, top)",
    "z0": 1975
+  },
+  {
+   "id": "L_sofa_u",
+   "type": "sofa_fat_joe_u",
+   "x": 860,
+   "y": 2560,
+   "rotation": 90,
+   "w": 4000,
+   "label": "Fat Joe U-couch, lengthened (own build)",
+   "color": "#8A5A1C",
+   "note": "Owner sketch pad 2026-12-19 ('bigger couch', docs/sketch_exports/2026-12-19/optie_2-mxudad1m.json: red U along the end wall from the front window to ~y 4.6 m, blue chaise longue across the garden end): the Fat Joe U lengthened from 3200 to 4000 (library sofa_fat_joe_u, now resizable in w 3200-4400: extra seat modules in the backed run, both 1000 x 1700 chaises kept). Rotation 90: backed run against the end wall W_left (x 10-1010), chaises out to x 1710; y 560-4560 (was 643-3843): window chaise y 560-1560 (window strip 560), garden-end chaise = the sketch's blue chaise longue y 3560-4560. Inner seating well 2000 x 700 (was 1200 x 700). Centre y 2560 is 317 mm garden-side of the wall TV (y 2243). Previous: Owner 2026-12-10 ('Option 2 and 5: use a couch from the catalog'): the catalog's Fat Joe U (library sofa_fat_joe_u, 3200 x 1700 x 670, ochre tufted velvet; our own U from the Loods 5 Fat Joe parts: 3200 backed run with a backless 1000 x 1700 chaise at each end) replaces the generic U-couch (sofa_l 2500 x 3100 + sofa_chaise_end 900 x 1700). Rotation 90: backed run against the end wall W_left (x 10-1710 incl. the chaises, run x 10-1010), y 643-3843, centred on the wall TV (y 2243) on the hall wall; chaises at the window end (y 643-1643) and the garden end (y 2843-3843), open towards the TV. Window strip 643 mm deep (was 160). Previous: Owner sketch pad 2026-12-10 ('Use the couch of option 5', blue loop over the whole front of the living room): optie_5's U-couch (part living/u_couch_end_wall, same model, size and place) replaces optie_2's window U-sofa (sofa_l 2553 x 2050 + sofa_1_5 right leg L_sofa_u_right, removed). sofa_l 2500 x 3100 rot 180: leg along the front facade (x 10-2510, back 150 off the facade under the window) and back run along the end wall W_left to y 3260; the chaise L_sofa_chaise closes the garden end. Open side towards the hall wall and the wall TV. Owner sketch 2026-12-09: pink U on the end wall. sofa_l rot 180: run along the front facade (x 10-2510, back 150 off the facade under the window), return along W_left to y ~4160. 2026-12-09: return shortened to y 3260 so the chaise longue takes the garden end."
   }
  ]
 }

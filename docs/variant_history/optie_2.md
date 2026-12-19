@@ -87,3 +87,11 @@ Owner: "Option 2 and 5: use a couch from the catalog". The generic U-couch (sofa
 ## 2026-12-12 — decor set
 
 Owner: "you choose" (decor sets shown side by side). New part `decor/optie_2_warm_stripes`; the colour-block group L_art_1..9 (living part) and LF_liv_picture (lighting plan) are replaced by the canvas pair. Cameras `dining_print` and `island_garden` added. Checks: 0 errors, 15 warnings (unchanged).
+
+## 2026-12-19 — bigger couch (sketch pad)
+
+Owner sketch `docs/sketch_exports/2026-12-19/optie_2-mxudad1m.json` ("bigger couch": "Couch like this (red), chaise longue (blue)"). Read as intent only: the red stroke outlines a U along the end wall W_left from the front window (~y 0.5 m) to ~y 4.6 m, open towards the hall wall / TV, with the legs reaching out to ~x 1.75 m (same depth as now); the two blue scribbles fill the garden-end leg = the chaise longue there. So: same U, same place, longer towards the garden.
+
+Change (living part `sofa_play_zone`, optie_2 only): `L_sofa_u` stays the Fat Joe U (`sofa_fat_joe_u`), lengthened 3200 -> 4000 (extra seat modules in the backed run; both 1000 x 1700 backless chaises kept), x 10-1710, y 560-4560 (was 643-3843); window strip 560, garden-end chaise y 3560-4560 = the sketch's blue chaise longue. Inner seating well 2000 x 700 (was 1200 x 700). The library type became resizable in w only (3200-4400; it is our own modular build, so a longer run is plausible; optie_5 keeps the default 3200). Rug L_rug re-centred on the couch (y 1560-3560), hanging plant L_plant moved y 4450 -> 4850 past the new chaise end.
+
+Costs / open points for the owner: the couch centre (y 2560) is now 317 mm garden-side of the wall TV (y 2243) - TV left where it is; the play floor along the end wall shrinks to the 600 mm strip y 4560-5160 (the open floor x 1710-4200 by the hall pocket and the 1.3 m strip in front of the chaises remain); the end-wall canvases (DE_art_a/b, decor part, y 1700/2780) are no longer centred on the couch; the window-end leg is kept as a backless chaise (the sketch does not say whether it should get a back). Checks: 0 errors, 15 warnings (unchanged), `tirol fit`: couch, rug and plant fit.

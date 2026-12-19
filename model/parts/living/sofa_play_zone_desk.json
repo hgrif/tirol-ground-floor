@@ -233,6 +233,37 @@
    "h": 200,
    "label": "Pebble wall light (pier, top)",
    "z0": 1975
+  },
+  {
+   "id": "C_chair_w",
+   "type": "armchair_luca",
+   "x": -2360,
+   "y": 8760,
+   "rotation": 172,
+   "label": "Luca lounge chair (west)",
+   "color": "#E6B08C",
+   "note": "Owner sketch 2026-12-19 'Seats' (docs/sketch_exports/2026-12-19/optie_3-mxudeck7.json): turned to look at the dining table. Rot 172 = facing the table centre (sight line crosses y 11601 at x ~-1960, table centre -2052). Moved here from storage/mudroom_cabinet_strip (a storage-zone part may not hold items past y ~8600). Body x -2890..-1830, y 8166-9354; >= 50 to the slanted wall and the storage partition (garden face y 8040)."
+  },
+  {
+   "id": "C_chair_e",
+   "type": "armchair_luca",
+   "x": -1070,
+   "y": 8760,
+   "rotation": 200,
+   "label": "Luca lounge chair (east)",
+   "color": "#E6B08C",
+   "note": "Owner sketch 2026-12-19 'Seats': turned 20 deg towards the dining table (sight line crosses y 11601 at x ~-2100, table centre -2052). Moved here from storage/mudroom_cabinet_strip. Body x -1685..-455, y 8100-9420; >= 50 to the end-wall stub W_left and the partition; 160 to the west chair at the front corners."
+  },
+  {
+   "id": "C_side_table",
+   "type": "side_table",
+   "x": -1710,
+   "y": 8290,
+   "rotation": 0,
+   "w": 450,
+   "d": 450,
+   "label": "Side table between the lounge chairs",
+   "note": "Owner sketch 2026-12-19 'Seats' ('green is a small table'): round side table in the pocket between the backs of the two angled Luca chairs, against the storage partition (garden face y 8040). Dia 450; >= 30 to both chairs and the partition. Generic library side_table, no product picked."
   }
  ]
 }

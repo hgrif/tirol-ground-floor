@@ -1,16 +1,17 @@
 {
  "$schema": "../part.schema.json",
- "description": "optie_5: Fat Joe U-couch (catalog) in the front room, back run along the end wall W_left, one leg along the front window, a chaise longue at the garden end (owner 2026-12-09) projecting towards the hall wall; open side towards the hall wall; wall-mounted TV on the hall wall and a 2 x 2 m rug inside the U.",
+ "description": "optie_5: Fat Joe U-couch (catalog, lengthened to 4000 per owner sketch 2026-12-19) in the front room, back run along the end wall W_left, one leg along the front window, a chaise longue at the garden end (owner 2026-12-09) projecting towards the hall wall; open side towards the hall wall; wall-mounted TV on the hall wall and a 2 x 2 m rug inside the U.",
  "items": [
   {
    "id": "L_sofa_u_o5",
    "type": "sofa_fat_joe_u",
    "x": 860,
-   "y": 2243,
+   "y": 2360,
    "rotation": 90,
-   "label": "Fat Joe U-couch (catalog)",
+   "label": "Fat Joe U-couch (catalog, lengthened)",
    "color": "#8A5A1C",
-   "note": "Owner 2026-12-10 ('Option 2 and 5: use a couch from the catalog'): the catalog's Fat Joe U (library sofa_fat_joe_u, 3200 x 1700 x 670, ochre tufted velvet; our own U from the Loods 5 Fat Joe parts: 3200 backed run with a backless 1000 x 1700 chaise at each end) replaces the generic U-couch (sofa_l 2500 x 3100 + sofa_chaise_end 900 x 1700). Rotation 90: backed run against the end wall W_left (x 10-1710 incl. the chaises, run x 10-1010), y 643-3843, centred on the wall TV (y 2243) on the hall wall; chaises at the window end (y 643-1643) and the garden end (y 2843-3843), open towards the TV. Window strip 643 mm deep (was 160). Previous: Owner sketch 2026-12-09: pink U on the end wall. sofa_l rot 180: run along the front facade (x 10-2510, back 150 off the facade under the window), return along W_left to y ~4160. 2026-12-09: return shortened to y 3260 so the chaise longue takes the garden end."
+   "note": "Owner sketch pad 2026-12-19 'Couch option 5' (docs/sketch_exports/2026-12-19/optie_5-mxudcmmc.json): the red outline is the same U on W_left but longer (window ~y 350 to garden ~y 4370). Kept the catalog Fat Joe U (owner 2026-12-10) and lengthened the backed run to 4000 (sofa_fat_joe_u made resizable 3200-4400 the same day for optie_2: extra seat modules between the chaises); y 360-4360, centre y 2360. Earlier: Owner 2026-12-10 ('Option 2 and 5: use a couch from the catalog'): the catalog's Fat Joe U (library sofa_fat_joe_u, 3200 x 1700 x 670, ochre tufted velvet; our own U from the Loods 5 Fat Joe parts: 3200 backed run with a backless 1000 x 1700 chaise at each end) replaces the generic U-couch (sofa_l 2500 x 3100 + sofa_chaise_end 900 x 1700). Rotation 90: backed run against the end wall W_left (x 10-1710 incl. the chaises, run x 10-1010), y 643-3843, centred on the wall TV (y 2243) on the hall wall; chaises at the window end (y 643-1643) and the garden end (y 2843-3843), open towards the TV. Window strip 643 mm deep (was 160). Previous: Owner sketch 2026-12-09: pink U on the end wall. sofa_l rot 180: run along the front facade (x 10-2510, back 150 off the facade under the window), return along W_left to y ~4160. 2026-12-09: return shortened to y 3260 so the chaise longue takes the garden end.",
+   "w": 4000
   },
   {
    "id": "H_living",

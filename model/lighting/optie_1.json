@@ -225,17 +225,17 @@
    "group": "G_liv_mood",
    "circuit": "C1",
    "x": 20,
-   "y": 1640,
+   "y": 2040,
    "z": 2150,
-   "note": "Wall-washer over the wall art above the sofa (L_wall_art_*)."
+   "note": "Wall-washer over the wall art above the sofa (L_wall_art_*). Moved y 1640 -> 2040 with the sofa (owner sketch 2026-12-19)."
   },
   {
    "id": "LF_liv_floor",
    "type": "floor_lamp",
    "group": "G_liv_mood",
    "x": 300,
-   "y": 3450,
-   "note": "Reading lamp at the end of the sofa, on switched socket SK_liv_sofa."
+   "y": 3850,
+   "note": "Reading lamp at the end of the sofa, on switched socket SK_liv_sofa. Moved y 3450 -> 3850 with the sofa (owner sketch 2026-12-19)."
   },
   {
    "id": "LF_strip_track",
@@ -633,10 +633,11 @@
   {
    "id": "SK_liv_sofa",
    "x": 10,
-   "y": 3450,
+   "y": 3850,
    "gangs": 2,
    "switched_by": "G_liv_mood",
-   "circuit": "C5"
+   "circuit": "C5",
+   "note": "Moved y 3450 -> 3850 with the sofa (owner sketch 2026-12-19)."
   },
   {
    "id": "SK_liv_back",

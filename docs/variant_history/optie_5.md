@@ -90,3 +90,21 @@ Owner: "Option 2 and 5: use a couch from the catalog". The generic U-couch (sofa
 ## 2026-12-12 — decor set
 
 Owner: "you choose", after "the place of the rug doesn't make sense" (the runner under the portrait was dropped). New part `decor/optie_5_rust_lanterns`; the glass wall's openings get `frame_color` #B4532A. Cameras `living_lanterns` and `living_through_glass` added. Checks: 0 errors, 22 warnings (unchanged).
+
+## 2026-12-19 — sketch pad 'Couch option 5': bigger U-couch
+
+Source: `docs/sketch_exports/2026-12-19/optie_5-mxudcmmc.json` (5 red pen strokes, no note). Read together, the
+strokes trace one closed outline over the current Fat Joe U: a U-couch with its run along the end wall `W_left`, a
+window leg starting close to the front facade, and a garden leg. The outline is clearly bigger than the Fat Joe U
+(~4 m along `W_left` instead of 3.2 m, legs reaching ~2 m into the room instead of 1.7 m, a seating well ~2 m long
+instead of 1.2 m). Intent read: **a bigger U-couch on the end wall, from the window corner**. Sizes are library and
+clearance choices, not taken from the strokes.
+
+- Kept the catalog Fat Joe U (owner choice 2026-12-10) and lengthened it: `sofa_fat_joe_u` became resizable
+  (3200-4400, extra seat modules between the two chaises) the same day for optie_2. `L_sofa_u_o5` is now w 4000,
+  centre (860, 2360), rot 90: backed run on `W_left` y 360-4360, chaises at both ends reaching x 1710 (1.7 m, not
+  the sketched ~2 m). A first attempt with generic library pieces (`sofa_l` + `sofa_chaise_end`) was dropped because
+  it undid the catalog choice.
+- TV (y 2243), rug and wall art stay (couch centre moved ~120 mm towards the garden).
+- Checks: 0 errors / 22 warnings (unchanged, none about the couch).
+- Open for the owner: legs stay 1.7 m deep (Fat Joe chaise); the sketch suggests ~2 m.
