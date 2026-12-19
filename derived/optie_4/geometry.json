@@ -1826,24 +1826,24 @@
    "category": "sanitary",
    "polygon": [
     [
-     3283.0,
+     3292.0,
      650.0
     ],
     [
-     2793.0,
+     2802.0,
      650.0
     ],
     [
-     2793.0,
+     2802.0,
      290.0
     ],
     [
-     3283.0,
+     3292.0,
      290.0
     ]
    ],
    "center": [
-    3038.0,
+    3047.0,
     470.0
    ],
    "rotation_deg": 90.0,
@@ -1852,7 +1852,8 @@
    "z0": 0,
    "h": 400,
    "features": {},
-   "feature_offsets": []
+   "feature_offsets": [],
+   "color": "#DD6B2C"
   },
   {
    "id": "I_wc_cabinet",
@@ -1891,43 +1892,6 @@
    "color": "#A0927C"
   },
   {
-   "id": "I_wc_tiles",
-   "type": "wall_tiles",
-   "name": "Wall tiling (tiled wall face, as a thin layer)",
-   "category": "sanitary",
-   "polygon": [
-    [
-     2793.0,
-     8.0
-    ],
-    [
-     2793.0,
-     0.0
-    ],
-    [
-     3913.0,
-     0.0
-    ],
-    [
-     3913.0,
-     8.0
-    ]
-   ],
-   "center": [
-    3353.0,
-    4.0
-   ],
-   "rotation_deg": 180.0,
-   "w": 1120.0,
-   "d": 8,
-   "z0": 0,
-   "h": 2400.0,
-   "features": {},
-   "feature_offsets": [],
-   "style_tag": "tiles_grid_50",
-   "color": "#EFE8DC"
-  },
-  {
    "id": "I_wc_fontein_walnut",
    "type": "hand_basin",
    "name": "Hand basin (fonteintje)",
@@ -1960,8 +1924,7 @@
    "z0": 0,
    "h": 850,
    "features": {},
-   "feature_offsets": [],
-   "style_tag": "walnut_vanity"
+   "feature_offsets": []
   },
   {
    "id": "K_tall",
@@ -4334,6 +4297,924 @@
     "kind": "rug_round",
     "color": "#B5402F"
    }
+  },
+  {
+   "id": "DE_wc_tile_l",
+   "type": "styling",
+   "name": "Terracotta tiles",
+   "category": "living",
+   "polygon": [
+    [
+     2793.0,
+     8.0
+    ],
+    [
+     2793.0,
+     0.0
+    ],
+    [
+     3913.0,
+     0.0
+    ],
+    [
+     3913.0,
+     8.0
+    ]
+   ],
+   "center": [
+    3353.0,
+    4.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 1120.0,
+   "d": 8.0,
+   "z0": 0.0,
+   "h": 1200.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "terracotta"
+   }
+  },
+  {
+   "id": "DE_wc_paper_l",
+   "type": "styling",
+   "name": "Marbled wallpaper",
+   "category": "living",
+   "polygon": [
+    [
+     2793.0,
+     8.0
+    ],
+    [
+     2793.0,
+     0.0
+    ],
+    [
+     3913.0,
+     0.0
+    ],
+    [
+     3913.0,
+     8.0
+    ]
+   ],
+   "center": [
+    3353.0,
+    4.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 1120.0,
+   "d": 8.0,
+   "z0": 1200.0,
+   "h": 1220.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "marbled"
+   }
+  },
+  {
+   "id": "DE_wc_tile_r",
+   "type": "styling",
+   "name": "Terracotta tiles",
+   "category": "living",
+   "polygon": [
+    [
+     3913.0,
+     932.0
+    ],
+    [
+     3913.0,
+     940.0
+    ],
+    [
+     2793.0,
+     940.0
+    ],
+    [
+     2793.0,
+     932.0
+    ]
+   ],
+   "center": [
+    3353.0,
+    936.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 1120.0,
+   "d": 8.0,
+   "z0": 0.0,
+   "h": 1200.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "terracotta"
+   }
+  },
+  {
+   "id": "DE_wc_paper_r",
+   "type": "styling",
+   "name": "Marbled wallpaper",
+   "category": "living",
+   "polygon": [
+    [
+     3913.0,
+     932.0
+    ],
+    [
+     3913.0,
+     940.0
+    ],
+    [
+     2793.0,
+     940.0
+    ],
+    [
+     2793.0,
+     932.0
+    ]
+   ],
+   "center": [
+    3353.0,
+    936.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 1120.0,
+   "d": 8.0,
+   "z0": 1200.0,
+   "h": 1220.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "marbled"
+   }
+  },
+  {
+   "id": "DE_wc_tile_b",
+   "type": "styling",
+   "name": "Terracotta tiles",
+   "category": "living",
+   "polygon": [
+    [
+     2801.0,
+     940.0
+    ],
+    [
+     2793.0,
+     940.0
+    ],
+    [
+     2793.0,
+     0.0
+    ],
+    [
+     2801.0,
+     0.0
+    ]
+   ],
+   "center": [
+    2797.0,
+    470.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 940.0,
+   "d": 8.0,
+   "z0": 0.0,
+   "h": 1200.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "terracotta"
+   }
+  },
+  {
+   "id": "DE_wc_paper_b",
+   "type": "styling",
+   "name": "Marbled wallpaper",
+   "category": "living",
+   "polygon": [
+    [
+     2801.0,
+     940.0
+    ],
+    [
+     2793.0,
+     940.0
+    ],
+    [
+     2793.0,
+     0.0
+    ],
+    [
+     2801.0,
+     0.0
+    ]
+   ],
+   "center": [
+    2797.0,
+    470.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 940.0,
+   "d": 8.0,
+   "z0": 1200.0,
+   "h": 1060.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "marbled"
+   }
+  },
+  {
+   "id": "DE_wc_mirror",
+   "type": "styling",
+   "name": "Pebble mirror",
+   "category": "living",
+   "polygon": [
+    [
+     3350.0,
+     26.0
+    ],
+    [
+     3350.0,
+     10.0
+    ],
+    [
+     3750.0,
+     10.0
+    ],
+    [
+     3750.0,
+     26.0
+    ]
+   ],
+   "center": [
+    3550.0,
+    18.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 400.0,
+   "d": 16.0,
+   "z0": 1180.0,
+   "h": 640.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "mirror",
+    "color": "#3E5C7E"
+   }
+  },
+  {
+   "id": "DE_fr_curtain_l",
+   "type": "curtain",
+   "name": "Linen curtain, olive (front, left)",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     130.0
+    ],
+    [
+     30.0,
+     10.0
+    ],
+    [
+     430.0,
+     10.0
+    ],
+    [
+     430.0,
+     130.0
+    ]
+   ],
+   "center": [
+    230.0,
+    70.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 400.0,
+   "d": 120.0,
+   "z0": 800.0,
+   "h": 1630.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#7C7E45"
+  },
+  {
+   "id": "DE_fr_curtain_r",
+   "type": "curtain",
+   "name": "Linen curtain, olive (front, right)",
+   "category": "living",
+   "polygon": [
+    [
+     2170.0,
+     130.0
+    ],
+    [
+     2170.0,
+     10.0
+    ],
+    [
+     2560.0,
+     10.0
+    ],
+    [
+     2560.0,
+     130.0
+    ]
+   ],
+   "center": [
+    2365.0,
+    70.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 390.0,
+   "d": 120.0,
+   "z0": 800.0,
+   "h": 1630.0,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#7C7E45"
+  },
+  {
+   "id": "DE_fr_rug",
+   "type": "rug",
+   "name": "Rug, olive",
+   "category": "living",
+   "polygon": [
+    [
+     2700.0,
+     2300.0
+    ],
+    [
+     2700.0,
+     4500.0
+    ],
+    [
+     1000.0,
+     4500.0
+    ],
+    [
+     1000.0,
+     2300.0
+    ]
+   ],
+   "center": [
+    1850.0,
+    3400.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 1700.0,
+   "d": 2200.0,
+   "z0": 0,
+   "h": 5,
+   "features": {},
+   "feature_offsets": [],
+   "color": "#8F8D58"
+  },
+  {
+   "id": "DE_fr_table",
+   "type": "styling",
+   "name": "Kidney coffee table",
+   "category": "living",
+   "polygon": [
+    [
+     1940.0,
+     3700.0
+    ],
+    [
+     1420.0,
+     3700.0
+    ],
+    [
+     1420.0,
+     2800.0
+    ],
+    [
+     1940.0,
+     2800.0
+    ]
+   ],
+   "center": [
+    1680.0,
+    3250.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 900.0,
+   "d": 520.0,
+   "z0": 5.0,
+   "h": 380.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "kidney_table",
+    "color": "#E9DCC3"
+   }
+  },
+  {
+   "id": "DE_fr_books",
+   "type": "styling",
+   "name": "Books",
+   "category": "living",
+   "polygon": [
+    [
+     1575.0,
+     2849.7
+    ],
+    [
+     1771.9,
+     2884.4
+    ],
+    [
+     1725.0,
+     3150.3
+    ],
+    [
+     1528.1,
+     3115.6
+    ]
+   ],
+   "center": [
+    1650.0,
+    3000.0
+   ],
+   "rotation_deg": 280.0,
+   "w": 270.0,
+   "d": 200.0,
+   "z0": 385.0,
+   "h": 95.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "books_flat"
+   }
+  },
+  {
+   "id": "DE_fr_vase",
+   "type": "styling",
+   "name": "Vase with flowers",
+   "category": "living",
+   "polygon": [
+    [
+     1850.0,
+     3310.0
+    ],
+    [
+     1850.0,
+     3610.0
+    ],
+    [
+     1550.0,
+     3610.0
+    ],
+    [
+     1550.0,
+     3310.0
+    ]
+   ],
+   "center": [
+    1700.0,
+    3460.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 300.0,
+   "d": 300.0,
+   "z0": 385.0,
+   "h": 480.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "vase",
+    "color": "#6E7238",
+    "h_vase": 200.0
+   }
+  },
+  {
+   "id": "DE_fr_cushion_1",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     425.0,
+     3090.0
+    ],
+    [
+     255.0,
+     3090.0
+    ],
+    [
+     255.0,
+     2650.0
+    ],
+    [
+     425.0,
+     2650.0
+    ]
+   ],
+   "center": [
+    340.0,
+    2870.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 440.0,
+   "d": 170.0,
+   "z0": 430.0,
+   "h": 440.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#6E7238",
+    "pattern": "plain",
+    "lean": 14.0
+   }
+  },
+  {
+   "id": "DE_fr_cushion_2",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     420.0,
+     3500.0
+    ],
+    [
+     260.0,
+     3500.0
+    ],
+    [
+     260.0,
+     3100.0
+    ],
+    [
+     420.0,
+     3100.0
+    ]
+   ],
+   "center": [
+    340.0,
+    3300.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 400.0,
+   "d": 160.0,
+   "z0": 430.0,
+   "h": 400.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#E9DCC3",
+    "color2": "#6E7238",
+    "pattern": "check",
+    "lean": 14.0
+   }
+  },
+  {
+   "id": "DE_fr_throw",
+   "type": "styling",
+   "name": "Throw",
+   "category": "living",
+   "polygon": [
+    [
+     960.0,
+     4060.0
+    ],
+    [
+     360.0,
+     4060.0
+    ],
+    [
+     360.0,
+     3500.0
+    ],
+    [
+     960.0,
+     3500.0
+    ]
+   ],
+   "center": [
+    660.0,
+    3780.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 560.0,
+   "d": 600.0,
+   "z0": 430.0,
+   "h": 20.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "throw",
+    "color": "#B5402F",
+    "color2": "#E9DCC3",
+    "drop": 280.0
+   }
+  },
+  {
+   "id": "DE_fr_art",
+   "type": "wall_art",
+   "name": "Cut-out print: arches",
+   "category": "living",
+   "polygon": [
+    [
+     3159.0,
+     2849.0
+    ],
+    [
+     3159.0,
+     2819.0
+    ],
+    [
+     4059.0,
+     2819.0
+    ],
+    [
+     4059.0,
+     2849.0
+    ]
+   ],
+   "center": [
+    3609.0,
+    2834.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 900.0,
+   "d": 30.0,
+   "z0": 850.0,
+   "h": 1200.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "tirol_cutouts/living_arches"
+  },
+  {
+   "id": "DE_fr_plant",
+   "type": "plant",
+   "name": "Floor plant (front corner)",
+   "category": "living",
+   "polygon": [
+    [
+     580.0,
+     250.0
+    ],
+    [
+     580.0,
+     750.0
+    ],
+    [
+     80.0,
+     750.0
+    ],
+    [
+     80.0,
+     250.0
+    ]
+   ],
+   "center": [
+    330.0,
+    500.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 500.0,
+   "d": 500.0,
+   "z0": 0,
+   "h": 1400.0,
+   "features": {},
+   "feature_offsets": [],
+   "asset": "potted_plant_01"
+  },
+  {
+   "id": "DE_liv_art_tv",
+   "type": "wall_art",
+   "name": "Cut-out print: olive dots",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     8175.0
+    ],
+    [
+     0.0,
+     8175.0
+    ],
+    [
+     0.0,
+     6775.0
+    ],
+    [
+     30.0,
+     6775.0
+    ]
+   ],
+   "center": [
+    15.0,
+    7475.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 1400.0,
+   "d": 30.0,
+   "z0": 1720.0,
+   "h": 560.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "tirol_cutouts/tv_dots"
+  },
+  {
+   "id": "DE_liv_art_party",
+   "type": "wall_art",
+   "name": "Cut-out print: organic blobs",
+   "category": "living",
+   "polygon": [
+    [
+     5172.0,
+     6050.0
+    ],
+    [
+     5202.0,
+     6050.0
+    ],
+    [
+     5202.0,
+     6650.0
+    ],
+    [
+     5172.0,
+     6650.0
+    ]
+   ],
+   "center": [
+    5187.0,
+    6350.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 600.0,
+   "d": 30.0,
+   "z0": 1150.0,
+   "h": 800.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "tirol_cutouts/kitchen_blob"
+  },
+  {
+   "id": "DE_liv_table",
+   "type": "styling",
+   "name": "Kidney coffee table",
+   "category": "living",
+   "polygon": [
+    [
+     2460.0,
+     8200.0
+    ],
+    [
+     1940.0,
+     8200.0
+    ],
+    [
+     1940.0,
+     7300.0
+    ],
+    [
+     2460.0,
+     7300.0
+    ]
+   ],
+   "center": [
+    2200.0,
+    7750.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 900.0,
+   "d": 520.0,
+   "z0": 5.0,
+   "h": 380.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "kidney_table",
+    "color": "#6B4A30"
+   }
+  },
+  {
+   "id": "DE_liv_vase",
+   "type": "styling",
+   "name": "Vase with flowers",
+   "category": "living",
+   "polygon": [
+    [
+     2350.0,
+     7370.0
+    ],
+    [
+     2350.0,
+     7670.0
+    ],
+    [
+     2050.0,
+     7670.0
+    ],
+    [
+     2050.0,
+     7370.0
+    ]
+   ],
+   "center": [
+    2200.0,
+    7520.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 300.0,
+   "d": 300.0,
+   "z0": 385.0,
+   "h": 480.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "vase",
+    "color": "#C8953D",
+    "h_vase": 200.0
+   }
+  },
+  {
+   "id": "DE_liv_books",
+   "type": "styling",
+   "name": "Books",
+   "category": "living",
+   "polygon": [
+    [
+     2317.9,
+     8123.2
+    ],
+    [
+     2118.6,
+     8105.8
+    ],
+    [
+     2142.1,
+     7836.8
+    ],
+    [
+     2341.4,
+     7854.2
+    ]
+   ],
+   "center": [
+    2230.0,
+    7980.0
+   ],
+   "rotation_deg": 95.0,
+   "w": 270.0,
+   "d": 200.0,
+   "z0": 385.0,
+   "h": 95.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "books_flat"
+   }
+  },
+  {
+   "id": "DE_liv_plant",
+   "type": "plant",
+   "name": "Floor plant (stair corner)",
+   "category": "living",
+   "polygon": [
+    [
+     5180.0,
+     5210.0
+    ],
+    [
+     5180.0,
+     5630.0
+    ],
+    [
+     4760.0,
+     5630.0
+    ],
+    [
+     4760.0,
+     5210.0
+    ]
+   ],
+   "center": [
+    4970.0,
+    5420.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 420.0,
+   "d": 420.0,
+   "z0": 0,
+   "h": 1200.0,
+   "features": {},
+   "feature_offsets": []
   }
  ],
  "variant": {

@@ -2060,6 +2060,83 @@
    }
   },
   {
+   "id": "P_nook_cushion",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     5707.2,
+     10767.1
+    ],
+    [
+     5845.8,
+     10847.1
+    ],
+    [
+     5620.8,
+     11236.9
+    ],
+    [
+     5482.2,
+     11156.9
+    ]
+   ],
+   "center": [
+    5664.0,
+    11002.0
+   ],
+   "rotation_deg": 300.0,
+   "w": 450.0,
+   "d": 160.0,
+   "z0": 440.0,
+   "h": 420.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#F2E8D8",
+    "color2": "#2E2624",
+    "pattern": "stripe",
+    "lean": 14.0
+   }
+  },
+  {
+   "id": "P_nook_plant",
+   "type": "plant",
+   "name": "Floor plant (sitting nook)",
+   "category": "living",
+   "polygon": [
+    [
+     4770.0,
+     11110.0
+    ],
+    [
+     4770.0,
+     11490.0
+    ],
+    [
+     4390.0,
+     11490.0
+    ],
+    [
+     4390.0,
+     11110.0
+    ]
+   ],
+   "center": [
+    4580.0,
+    11300.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 380.0,
+   "d": 380.0,
+   "z0": 0,
+   "h": 1000.0,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
    "id": "I_wc_toilet_new",
    "type": "toilet_bowl_wall_hung",
    "name": "Toilet bowl, wall-hung (on a koof / Duofix frame)",
@@ -4865,6 +4942,161 @@
      "#D98A2B"
     ]
    }
+  },
+  {
+   "id": "DE_run_vase",
+   "type": "styling",
+   "name": "Vase with stems",
+   "category": "living",
+   "polygon": [
+    [
+     5040.0,
+     6650.0
+    ],
+    [
+     5040.0,
+     6870.0
+    ],
+    [
+     4820.0,
+     6870.0
+    ],
+    [
+     4820.0,
+     6650.0
+    ]
+   ],
+   "center": [
+    4930.0,
+    6760.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 220.0,
+   "d": 220.0,
+   "z0": 900.0,
+   "h": 420.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "vase",
+    "color": "#B5402F",
+    "stems": 9,
+    "h_vase": 200.0
+   }
+  },
+  {
+   "id": "DE_run_bowl",
+   "type": "styling",
+   "name": "Bowl",
+   "category": "living",
+   "polygon": [
+    [
+     4890.0,
+     8180.0
+    ],
+    [
+     4890.0,
+     8400.0
+    ],
+    [
+     4670.0,
+     8400.0
+    ],
+    [
+     4670.0,
+     8180.0
+    ]
+   ],
+   "center": [
+    4780.0,
+    8290.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 220.0,
+   "d": 220.0,
+   "z0": 900.0,
+   "h": 120.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "bowl",
+    "color": "#F0E4D0",
+    "fruit": false
+   }
+  },
+  {
+   "id": "DE_island_books",
+   "type": "styling",
+   "name": "Cookbooks",
+   "category": "living",
+   "polygon": [
+    [
+     2880.0,
+     6660.0
+    ],
+    [
+     2880.0,
+     6860.0
+    ],
+    [
+     2620.0,
+     6860.0
+    ],
+    [
+     2620.0,
+     6660.0
+    ]
+   ],
+   "center": [
+    2750.0,
+    6760.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 260.0,
+   "d": 200.0,
+   "z0": 900.0,
+   "h": 90.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "books_flat"
+   }
+  },
+  {
+   "id": "DE_island_plant",
+   "type": "plant",
+   "name": "Small plant on the island",
+   "category": "living",
+   "polygon": [
+    [
+     2505.0,
+     6635.0
+    ],
+    [
+     2505.0,
+     6885.0
+    ],
+    [
+     2255.0,
+     6885.0
+    ],
+    [
+     2255.0,
+     6635.0
+    ]
+   ],
+   "center": [
+    2380.0,
+    6760.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 250.0,
+   "d": 250.0,
+   "z0": 900.0,
+   "h": 380.0,
+   "features": {},
+   "feature_offsets": [],
+   "asset": "potted_plant_04"
   }
  ],
  "variant": {

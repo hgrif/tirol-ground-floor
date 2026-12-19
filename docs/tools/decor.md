@@ -59,6 +59,28 @@ From the [decor trials](decor_trials.md); the owner left the choice to us.
 - **optie_5** `decor/optie_5_rust_lanterns`: rust front curtains, cushions, lantern column, three floor plants, portrait on
   the party wall, branches and fruit on the table; rust steel frames via `frame_color` on the glass wall's openings.
 
+## Fuller dressing (2026-12-19)
+
+Owner asked for more decor where the renders stayed bare (kitchens, front room, WC, nooks):
+
+- **WC, all options** (`bold_wc` adopted): terracotta tile panels to 1200, marbled paper above and over the koof
+  cabinet doors, pebble mirror, orange wall-hung bowl (`color` on `I_wc_toilet_new`; `furniture_sanitary.py` draws a
+  coloured ceramic). In the shared part `wc/koof_cabinets_tiles` (optie_1/2/3/5) and as `DE_wc_*` items in optie_4.
+  `I_wc_tiles` is gone. Side-wall paper stops 50–70 mm under the ceiling (no "ceiling filler" warning).
+- **optie_1**: `play_corner` adopted in the living room (painted hills, pinboard replaces `DE_art_play`, kids' prints,
+  striped rug, kidney table, stools, blocks; the stair-wall print and side hills stay out: that wall belongs to the shared
+  hall part); kitchen strip: `kitchen_blob` on the party wall + bowl, books, vase on the ledge; reading corner: cushion
+  and plant (in `shed/nook_cabinets`).
+- **optie_2**: vase and bowl on the sink run, books and plant on the island; nook cushion and plant (`shed/nook_kitchen_wrap`).
+- **optie_3**: kitchen strip: new piece `strip_coral` + bowl, vase, books on the bar. The cabinet alcove stays bare (no room).
+- **optie_4**: front room: olive sill curtains, olive rug, kidney table with books and vase, cushions, red throw,
+  `living_arches` on the hall wall, window-corner plant; rear living: new piece `tv_dots` above the TV, `kitchen_blob`
+  on the party wall, table with vase and books, corner plant.
+- **optie_5**: kitchen: `kitchen_blob` on the slanted wall between the wall cabinets, herb plant on the run, bowl,
+  candles and flowers on the island, floor plant at the garden end; nook throw and cushion (`shed/two_chairs_nook`).
+
+Decor in a shed nook goes in the shed part: the composer keeps the shed zone for shed parts.
+
 Design checks for `styling` items: an opening over the piece's whole height is not wall (a bowl on an island that passes
 through the 1985 wall), pieces lying on furniture do not count as overlap, round rugs have a round footprint.
 

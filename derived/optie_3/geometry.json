@@ -5117,6 +5117,161 @@
     "color": "#C8452F",
     "watt": 4.0
    }
+  },
+  {
+   "id": "DE_art_strip",
+   "type": "wall_art",
+   "name": "Cut-out print: coral blobs",
+   "category": "living",
+   "polygon": [
+    [
+     30.0,
+     7850.0
+    ],
+    [
+     0.0,
+     7850.0
+    ],
+    [
+     0.0,
+     7350.0
+    ],
+    [
+     30.0,
+     7350.0
+    ]
+   ],
+   "center": [
+    15.0,
+    7600.0
+   ],
+   "rotation_deg": 90.0,
+   "w": 500.0,
+   "d": 30.0,
+   "z0": 1300.0,
+   "h": 700.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "tirol_cutouts/strip_coral"
+  },
+  {
+   "id": "DE_bar_bowl",
+   "type": "styling",
+   "name": "Fruit bowl",
+   "category": "living",
+   "polygon": [
+    [
+     2190.0,
+     8060.0
+    ],
+    [
+     2190.0,
+     8340.0
+    ],
+    [
+     1910.0,
+     8340.0
+    ],
+    [
+     1910.0,
+     8060.0
+    ]
+   ],
+   "center": [
+    2050.0,
+    8200.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 280.0,
+   "d": 280.0,
+   "z0": 900.0,
+   "h": 130.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "bowl",
+    "color": "#F0E6D6",
+    "fruit": true
+   }
+  },
+  {
+   "id": "DE_bar_vase",
+   "type": "styling",
+   "name": "Vase with flowers",
+   "category": "living",
+   "polygon": [
+    [
+     3880.0,
+     8080.0
+    ],
+    [
+     3880.0,
+     8340.0
+    ],
+    [
+     3620.0,
+     8340.0
+    ],
+    [
+     3620.0,
+     8080.0
+    ]
+   ],
+   "center": [
+    3750.0,
+    8210.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 260.0,
+   "d": 260.0,
+   "z0": 900.0,
+   "h": 480.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "vase",
+    "color": "#D58E86",
+    "stems": 11,
+    "h_vase": 200.0
+   }
+  },
+  {
+   "id": "DE_bar_books",
+   "type": "styling",
+   "name": "Cookbooks",
+   "category": "living",
+   "polygon": [
+    [
+     4388.2,
+     8111.7
+    ],
+    [
+     4370.8,
+     8310.9
+    ],
+    [
+     4111.8,
+     8288.3
+    ],
+    [
+     4129.2,
+     8089.1
+    ]
+   ],
+   "center": [
+    4250.0,
+    8200.0
+   ],
+   "rotation_deg": 5.0,
+   "w": 260.0,
+   "d": 200.0,
+   "z0": 900.0,
+   "h": 90.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "books_flat"
+   }
   }
  ],
  "variant": {

@@ -2000,6 +2000,83 @@
    "color": "#D8CBB6"
   },
   {
+   "id": "P_nook_cushion",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     5201.3,
+     9362.5
+    ],
+    [
+     5314.5,
+     9249.3
+    ],
+    [
+     5632.7,
+     9567.5
+    ],
+    [
+     5519.5,
+     9680.7
+    ]
+   ],
+   "center": [
+    5417.0,
+    9465.0
+   ],
+   "rotation_deg": 225.0,
+   "w": 450.0,
+   "d": 160.0,
+   "z0": 480.0,
+   "h": 420.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#D4A59A",
+    "pattern": "plain",
+    "lean": 14.0
+   }
+  },
+  {
+   "id": "P_nook_plant",
+   "type": "plant",
+   "name": "Floor plant (reading corner)",
+   "category": "living",
+   "polygon": [
+    [
+     6050.0,
+     8810.0
+    ],
+    [
+     6050.0,
+     9110.0
+    ],
+    [
+     5750.0,
+     9110.0
+    ],
+    [
+     5750.0,
+     8810.0
+    ]
+   ],
+   "center": [
+    5900.0,
+    8960.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 300.0,
+   "d": 300.0,
+   "z0": 0,
+   "h": 900.0,
+   "features": {},
+   "feature_offsets": [],
+   "asset": "potted_plant_04"
+  },
+  {
    "id": "I_wc_toilet_new",
    "type": "toilet_bowl_wall_hung",
    "name": "Toilet bowl, wall-hung (on a koof / Duofix frame)",
@@ -4121,42 +4198,6 @@
    "art": "tirol_cutouts/living_arches"
   },
   {
-   "id": "DE_art_play",
-   "type": "wall_art",
-   "name": "Cut-out print: dots and a wave",
-   "category": "living",
-   "polygon": [
-    [
-     5172.0,
-     5200.0
-    ],
-    [
-     5202.0,
-     5200.0
-    ],
-    [
-     5202.0,
-     6200.0
-    ],
-    [
-     5172.0,
-     6200.0
-    ]
-   ],
-   "center": [
-    5187.0,
-    5700.0
-   ],
-   "rotation_deg": 270.0,
-   "w": 1000.0,
-   "d": 30.0,
-   "z0": 1250.0,
-   "h": 700.0,
-   "features": {},
-   "feature_offsets": [],
-   "art": "tirol_cutouts/play_dots"
-  },
-  {
    "id": "DE_curtain_front_l",
    "type": "curtain",
    "name": "Linen curtain, dusty rose (front, left)",
@@ -4513,6 +4554,662 @@
    "features": {},
    "feature_offsets": [],
    "asset": "potted_plant_04"
+  },
+  {
+   "id": "DE_art_strip",
+   "type": "wall_art",
+   "name": "Cut-out print: organic blobs",
+   "category": "living",
+   "polygon": [
+    [
+     5172.0,
+     7600.0
+    ],
+    [
+     5202.0,
+     7600.0
+    ],
+    [
+     5202.0,
+     8200.0
+    ],
+    [
+     5172.0,
+     8200.0
+    ]
+   ],
+   "center": [
+    5187.0,
+    7900.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 600.0,
+   "d": 30.0,
+   "z0": 1300.0,
+   "h": 800.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "tirol_cutouts/kitchen_blob"
+  },
+  {
+   "id": "DE_strip_bowl",
+   "type": "styling",
+   "name": "Fruit bowl",
+   "category": "living",
+   "polygon": [
+    [
+     840.0,
+     8110.0
+    ],
+    [
+     840.0,
+     8390.0
+    ],
+    [
+     560.0,
+     8390.0
+    ],
+    [
+     560.0,
+     8110.0
+    ]
+   ],
+   "center": [
+    700.0,
+    8250.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 280.0,
+   "d": 280.0,
+   "z0": 900.0,
+   "h": 130.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "bowl",
+    "color": "#C26450",
+    "fruit": true
+   }
+  },
+  {
+   "id": "DE_strip_books",
+   "type": "styling",
+   "name": "Cookbooks",
+   "category": "living",
+   "polygon": [
+    [
+     1788.2,
+     8151.7
+    ],
+    [
+     1770.8,
+     8350.9
+    ],
+    [
+     1511.8,
+     8328.3
+    ],
+    [
+     1529.2,
+     8129.1
+    ]
+   ],
+   "center": [
+    1650.0,
+    8240.0
+   ],
+   "rotation_deg": 5.0,
+   "w": 260.0,
+   "d": 200.0,
+   "z0": 900.0,
+   "h": 90.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "books_flat"
+   }
+  },
+  {
+   "id": "DE_strip_vase",
+   "type": "styling",
+   "name": "Vase with flowers",
+   "category": "living",
+   "polygon": [
+    [
+     2415.0,
+     8145.0
+    ],
+    [
+     2415.0,
+     8375.0
+    ],
+    [
+     2185.0,
+     8375.0
+    ],
+    [
+     2185.0,
+     8145.0
+    ]
+   ],
+   "center": [
+    2300.0,
+    8260.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 230.0,
+   "d": 230.0,
+   "z0": 900.0,
+   "h": 450.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "vase",
+    "color": "#D4A59A",
+    "stems": 11,
+    "h_vase": 200.0
+   }
+  },
+  {
+   "id": "DE_print_fish",
+   "type": "wall_art",
+   "name": "Kids' print: fish",
+   "category": "living",
+   "polygon": [
+    [
+     5172.0,
+     6220.0
+    ],
+    [
+     5202.0,
+     6220.0
+    ],
+    [
+     5202.0,
+     6620.0
+    ],
+    [
+     5172.0,
+     6620.0
+    ]
+   ],
+   "center": [
+    5187.0,
+    6420.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 400.0,
+   "d": 30.0,
+   "z0": 1420.0,
+   "h": 500.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/kid_fish"
+  },
+  {
+   "id": "DE_print_moon",
+   "type": "wall_art",
+   "name": "Kids' print: moon",
+   "category": "living",
+   "polygon": [
+    [
+     5172.0,
+     6700.0
+    ],
+    [
+     5202.0,
+     6700.0
+    ],
+    [
+     5202.0,
+     7000.0
+    ],
+    [
+     5172.0,
+     7000.0
+    ]
+   ],
+   "center": [
+    5187.0,
+    6850.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 300.0,
+   "d": 30.0,
+   "z0": 1500.0,
+   "h": 400.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/kid_moon"
+  },
+  {
+   "id": "DE_hills_back",
+   "type": "styling",
+   "name": "Painted hills (back layer)",
+   "category": "living",
+   "polygon": [
+    [
+     5198.0,
+     5160.0
+    ],
+    [
+     5202.0,
+     5160.0
+    ],
+    [
+     5202.0,
+     7220.0
+    ],
+    [
+     5198.0,
+     7220.0
+    ]
+   ],
+   "center": [
+    5200.0,
+    6190.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 2060.0,
+   "d": 4.0,
+   "z0": 0.0,
+   "h": 1950.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "mountains",
+    "color": "#D9B27C",
+    "phase": 2.2
+   }
+  },
+  {
+   "id": "DE_hills_front",
+   "type": "styling",
+   "name": "Painted hills (front layer)",
+   "category": "living",
+   "polygon": [
+    [
+     5195.0,
+     5160.0
+    ],
+    [
+     5199.0,
+     5160.0
+    ],
+    [
+     5199.0,
+     7220.0
+    ],
+    [
+     5195.0,
+     7220.0
+    ]
+   ],
+   "center": [
+    5197.0,
+    6190.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 2060.0,
+   "d": 4.0,
+   "z0": 0.0,
+   "h": 1500.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "mountains",
+    "color": "#B9803F",
+    "phase": 0.4
+   }
+  },
+  {
+   "id": "DE_pinboard",
+   "type": "styling",
+   "name": "Cork pinboard",
+   "category": "living",
+   "polygon": [
+    [
+     5175.0,
+     5230.0
+    ],
+    [
+     5195.0,
+     5230.0
+    ],
+    [
+     5195.0,
+     6130.0
+    ],
+    [
+     5175.0,
+     6130.0
+    ]
+   ],
+   "center": [
+    5185.0,
+    5680.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 900.0,
+   "d": 20.0,
+   "z0": 1330.0,
+   "h": 580.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "pinboard"
+   }
+  },
+  {
+   "id": "DE_play_rug",
+   "type": "styling",
+   "name": "Striped play rug",
+   "category": "living",
+   "polygon": [
+    [
+     2570.0,
+     5070.0
+    ],
+    [
+     4070.0,
+     5070.0
+    ],
+    [
+     4070.0,
+     6970.0
+    ],
+    [
+     2570.0,
+     6970.0
+    ]
+   ],
+   "center": [
+    3320.0,
+    6020.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 1900.0,
+   "d": 1500.0,
+   "z0": 0.0,
+   "h": 14.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "rug"
+   }
+  },
+  {
+   "id": "DE_play_table",
+   "type": "styling",
+   "name": "Kids' kidney table",
+   "category": "living",
+   "polygon": [
+    [
+     3100.0,
+     5475.0
+    ],
+    [
+     3700.0,
+     5475.0
+    ],
+    [
+     3700.0,
+     6525.0
+    ],
+    [
+     3100.0,
+     6525.0
+    ]
+   ],
+   "center": [
+    3400.0,
+    6000.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 1050.0,
+   "d": 600.0,
+   "z0": 14.0,
+   "h": 500.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "kidney_table",
+    "color": "#9DBBD0"
+   }
+  },
+  {
+   "id": "DE_play_stool_1",
+   "type": "styling",
+   "name": "Kids' stool",
+   "category": "living",
+   "polygon": [
+    [
+     3005.0,
+     6025.0
+    ],
+    [
+     3005.0,
+     6315.0
+    ],
+    [
+     2715.0,
+     6315.0
+    ],
+    [
+     2715.0,
+     6025.0
+    ]
+   ],
+   "center": [
+    2860.0,
+    6170.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 290.0,
+   "d": 290.0,
+   "z0": 14.0,
+   "h": 300.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "stool",
+    "color": "#E3B04B"
+   }
+  },
+  {
+   "id": "DE_play_stool_2",
+   "type": "styling",
+   "name": "Kids' stool",
+   "category": "living",
+   "polygon": [
+    [
+     3185.8,
+     5243.3
+    ],
+    [
+     3086.7,
+     5515.8
+    ],
+    [
+     2814.2,
+     5416.7
+    ],
+    [
+     2913.3,
+     5144.2
+    ]
+   ],
+   "center": [
+    3000.0,
+    5330.0
+   ],
+   "rotation_deg": 20.0,
+   "w": 290.0,
+   "d": 290.0,
+   "z0": 14.0,
+   "h": 300.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "stool",
+    "color": "#C8553D"
+   }
+  },
+  {
+   "id": "DE_play_blocks_table",
+   "type": "styling",
+   "name": "Toy blocks",
+   "category": "living",
+   "polygon": [
+    [
+     3630.0,
+     6100.0
+    ],
+    [
+     3630.0,
+     6360.0
+    ],
+    [
+     3330.0,
+     6360.0
+    ],
+    [
+     3330.0,
+     6100.0
+    ]
+   ],
+   "center": [
+    3480.0,
+    6230.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 300.0,
+   "d": 260.0,
+   "z0": 514.0,
+   "h": 90.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "blocks",
+    "n": 8
+   }
+  },
+  {
+   "id": "DE_play_bowl",
+   "type": "styling",
+   "name": "Crayon bowl",
+   "category": "living",
+   "polygon": [
+    [
+     3555.0,
+     5625.0
+    ],
+    [
+     3555.0,
+     5815.0
+    ],
+    [
+     3365.0,
+     5815.0
+    ],
+    [
+     3365.0,
+     5625.0
+    ]
+   ],
+   "center": [
+    3460.0,
+    5720.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 190.0,
+   "d": 190.0,
+   "z0": 514.0,
+   "h": 90.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "bowl",
+    "color": "#E3B04B"
+   }
+  },
+  {
+   "id": "DE_play_blocks_floor",
+   "type": "styling",
+   "name": "Toy blocks",
+   "category": "living",
+   "polygon": [
+    [
+     3030.0,
+     6590.0
+    ],
+    [
+     3030.0,
+     6890.0
+    ],
+    [
+     2610.0,
+     6890.0
+    ],
+    [
+     2610.0,
+     6590.0
+    ]
+   ],
+   "center": [
+    2820.0,
+    6740.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 420.0,
+   "d": 300.0,
+   "z0": 14.0,
+   "h": 90.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "blocks",
+    "n": 7
+   }
+  },
+  {
+   "id": "DE_play_blocks_cab",
+   "type": "styling",
+   "name": "Toy blocks",
+   "category": "living",
+   "polygon": [
+    [
+     5070.0,
+     5380.0
+    ],
+    [
+     5070.0,
+     5580.0
+    ],
+    [
+     4850.0,
+     5580.0
+    ],
+    [
+     4850.0,
+     5380.0
+    ]
+   ],
+   "center": [
+    4960.0,
+    5480.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 220.0,
+   "d": 200.0,
+   "z0": 1000.0,
+   "h": 90.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "blocks",
+    "n": 5
+   }
   }
  ],
  "variant": {

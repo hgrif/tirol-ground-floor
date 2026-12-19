@@ -2047,6 +2047,89 @@
    "color": "#D8CBB6"
   },
   {
+   "id": "DE_nook_throw",
+   "type": "styling",
+   "name": "Throw",
+   "category": "living",
+   "polygon": [
+    [
+     5383.1,
+     9892.8
+    ],
+    [
+     4987.2,
+     9496.9
+    ],
+    [
+     5354.9,
+     9129.2
+    ],
+    [
+     5750.8,
+     9525.1
+    ]
+   ],
+   "center": [
+    5369.0,
+    9511.0
+   ],
+   "rotation_deg": 135.0,
+   "w": 520.0,
+   "d": 560.0,
+   "z0": 430.0,
+   "h": 20.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "throw",
+    "color": "#B4532A",
+    "color2": "#F0E2CB",
+    "drop": 260.0
+   }
+  },
+  {
+   "id": "DE_nook_cushion",
+   "type": "styling",
+   "name": "Scatter cushion",
+   "category": "living",
+   "polygon": [
+    [
+     5410.1,
+     11156.9
+    ],
+    [
+     5296.9,
+     11270.1
+    ],
+    [
+     4999.9,
+     10973.1
+    ],
+    [
+     5113.1,
+     10859.9
+    ]
+   ],
+   "center": [
+    5205.0,
+    11065.0
+   ],
+   "rotation_deg": 45.0,
+   "w": 420.0,
+   "d": 160.0,
+   "z0": 420.0,
+   "h": 380.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "cushion",
+    "color": "#F2E6CF",
+    "color2": "#B4532A",
+    "pattern": "check",
+    "lean": 16.0
+   }
+  },
+  {
    "id": "I_wc_toilet_new",
    "type": "toilet_bowl_wall_hung",
    "name": "Toilet bowl, wall-hung (on a koof / Duofix frame)",
@@ -3884,6 +3967,238 @@
     "pattern": "plain",
     "lean": 16.0
    }
+  },
+  {
+   "id": "DE_kit_print",
+   "type": "wall_art",
+   "name": "Canvas",
+   "category": "living",
+   "polygon": [
+    [
+     -3432.3,
+     11330.3
+    ],
+    [
+     -3461.8,
+     11325.4
+    ],
+    [
+     -3363.7,
+     10733.5
+    ],
+    [
+     -3334.2,
+     10738.4
+    ]
+   ],
+   "center": [
+    -3398.0,
+    11031.9
+   ],
+   "rotation_deg": 99.41,
+   "w": 600.0,
+   "d": 30.0,
+   "z0": 1450.0,
+   "h": 800.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "tirol_cutouts/kitchen_blob"
+  },
+  {
+   "id": "DE_kit_herbs",
+   "type": "plant",
+   "name": "Small plant on the worktop",
+   "category": "living",
+   "polygon": [
+    [
+     -2883.7,
+     10509.4
+    ],
+    [
+     -2883.7,
+     10769.4
+    ],
+    [
+     -3143.7,
+     10769.4
+    ],
+    [
+     -3143.7,
+     10509.4
+    ]
+   ],
+   "center": [
+    -3013.7,
+    10639.4
+   ],
+   "rotation_deg": 0.0,
+   "w": 260.0,
+   "d": 260.0,
+   "z0": 900.0,
+   "h": 380.0,
+   "features": {},
+   "feature_offsets": [],
+   "asset": "potted_plant_04"
+  },
+  {
+   "id": "DE_kit_bowl",
+   "type": "styling",
+   "name": "Fruit bowl",
+   "category": "living",
+   "polygon": [
+    [
+     -935.8,
+     10169.0
+    ],
+    [
+     -935.8,
+     10469.0
+    ],
+    [
+     -1235.8,
+     10469.0
+    ],
+    [
+     -1235.8,
+     10169.0
+    ]
+   ],
+   "center": [
+    -1085.8,
+    10319.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 300.0,
+   "d": 300.0,
+   "z0": 900.0,
+   "h": 130.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "bowl",
+    "color": "#B4532A",
+    "fruit": true
+   }
+  },
+  {
+   "id": "DE_kit_vase",
+   "type": "styling",
+   "name": "Vase with flowers",
+   "category": "living",
+   "polygon": [
+    [
+     -1033.6,
+     12511.4
+    ],
+    [
+     -1033.6,
+     12851.4
+    ],
+    [
+     -1373.6,
+     12851.4
+    ],
+    [
+     -1373.6,
+     12511.4
+    ]
+   ],
+   "center": [
+    -1203.6,
+    12681.4
+   ],
+   "rotation_deg": 0.0,
+   "w": 340.0,
+   "d": 340.0,
+   "z0": 900.0,
+   "h": 520.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "vase",
+    "color": "#CE8664",
+    "stems": 15,
+    "h_vase": 240.0
+   }
+  },
+  {
+   "id": "DE_kit_candles",
+   "type": "styling",
+   "name": "Candles",
+   "category": "living",
+   "polygon": [
+    [
+     -1452.4,
+     12163.8
+    ],
+    [
+     -1531.3,
+     12150.7
+    ],
+    [
+     -1488.8,
+     11894.2
+    ],
+    [
+     -1409.9,
+     11907.3
+    ]
+   ],
+   "center": [
+    -1470.6,
+    12029.0
+   ],
+   "rotation_deg": 99.41,
+   "w": 260.0,
+   "d": 80.0,
+   "z0": 900.0,
+   "h": 290.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "candles",
+    "colors": [
+     "#A8492A",
+     "#E3A3A0",
+     "#F0E2CB"
+    ]
+   }
+  },
+  {
+   "id": "DE_kit_plant",
+   "type": "plant",
+   "name": "Potted plant",
+   "category": "living",
+   "polygon": [
+    [
+     -2660.0,
+     13900.0
+    ],
+    [
+     -2660.0,
+     14340.0
+    ],
+    [
+     -3100.0,
+     14340.0
+    ],
+    [
+     -3100.0,
+     13900.0
+    ]
+   ],
+   "center": [
+    -2880.0,
+    14120.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 440.0,
+   "d": 440.0,
+   "z0": 0,
+   "h": 900.0,
+   "features": {},
+   "feature_offsets": [],
+   "asset": "potted_plant_02"
   }
  ],
  "variant": {

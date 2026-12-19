@@ -35,8 +35,8 @@ pieces (`lanterns`) also get notes about things behind a wall. Prop sizes are de
 | `tiled_hall` | optie_1 | Patchwork tiles along the stair, sage plaster | finish |
 | `coral_dining` (**adopted 2026-12-12**) | optie_3 | Coral linen at the garden glazing, blossom canvas, dressed table | no |
 | `window_seat` (**adopted 2026-12-12**) | optie_3 | Seat pad, cushions, lamp and books on the front bench | no |
-| `play_corner` | optie_1 | Painted hills, cork board, kids' prints, low table, striped rug | paint + kids' furniture |
-| `bold_wc` | optie_1 | Marbled paper over terracotta tiles, orange bowl, pebble mirror | finish + sanitary colour |
+| `play_corner` (**adopted 2026-12-19**) | optie_1 | Painted hills, cork board, kids' prints, low table, striped rug | paint + kids' furniture |
+| `bold_wc` (**adopted 2026-12-19**, all options) | optie_1 | Marbled paper over terracotta tiles, orange bowl, pebble mirror | finish + sanitary colour |
 | `rust_glass_wall` (**adopted 2026-12-12**) | optie_5 | Rust-coloured steel frames, floor plants | frame colour |
 | `olive_library` | optie_4 | 3.2 m olive built-in library, pink bench | built-in furniture |
 

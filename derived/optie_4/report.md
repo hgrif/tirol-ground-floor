@@ -40,11 +40,11 @@
 
 - **warning**: R_toilet: toilet room floor 940 x 1120 mm in front of koof W_wc_koof (940 x 1270 above it) is below 850 x 1200 (Bouwbesluit 2012 / Bbl); accepted for the renovation - verify with the municipality / contractor `R_toilet, W_wc_koof`
 - **warning**: I_wc_toilet_new (toilet_bowl_wall_hung): free zone 800 x 600 mm in front is 16% blocked (NEN 1814 / Woonkeur practice) `I_wc_toilet_new`
-- **info**: R_toilet: largest free circle D630 mm - wheelchair turning circle D1500 does not fit (Woonkeur, not required) `R_toilet`
+- **info**: R_toilet: largest free circle D621 mm - wheelchair turning circle D1500 does not fit (Woonkeur, not required) `R_toilet`
 
 ## Drains and soil stack
 
-- **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 644 mm to the soil stack (orthogonal run ~818 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
+- **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 647 mm to the soil stack (orthogonal run ~826 mm); 110 mm pipe at 1:100-1:50 fall needs 8-17 mm drop `I_wc_toilet_new, W_shaft`
 - **info**: I_wc_fontein_walnut (hand_basin): 1189 mm to the soil stack (orthogonal run ~1666 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein_walnut, W_shaft`
 - **info**: K_run (kitchen_run, sink): 10006 mm to the soil stack (orthogonal run ~13905 mm); 40 mm pipe at 1:100-1:50 fall needs 139-278 mm drop `K_run, W_shaft`
 - **info**: K_run (kitchen_run, dishwasher): 10645 mm to the soil stack (orthogonal run ~14710 mm); 50 mm pipe at 1:100-1:50 fall needs 147-294 mm drop `K_run, W_shaft`
@@ -69,7 +69,7 @@
 ## Metrics
 
 - Room area: 89.7 m2 (hall 4.5, kitchen_dining 29.4, living 26.8, stair 2.1, storage 7.7, study 17.8, technical 0.3, wc 1.1)
-- Counts: items 45, walls_removed 3, walls_added 3, openings_removed 4, openings_added 3, openings_modified 1, rooms_removed 1, rooms_added 3
+- Counts: items 68, walls_removed 3, walls_added 3, openings_removed 4, openings_added 3, openings_modified 1, rooms_removed 1, rooms_added 3
 - Counter length: 4920 mm
 - Work triangle: sink-hob 1400 mm, hob-fridge 1250 mm, fridge-sink 2650 mm, sum 5300 mm
 
@@ -86,13 +86,13 @@ Soil stack (W_shaft centre) at (2830.5, 1080.0)
 
 | Item | Type | Role | Straight (mm) | Orthogonal (mm) | Pipe | Drop 1:100-1:50 (mm) |
 |---|---|---|---:|---:|---:|---:|
-| I_wc_toilet_new | toilet_bowl_wall_hung |  | 644 | 818 | 110 | 8-16 |
+| I_wc_toilet_new | toilet_bowl_wall_hung |  | 647 | 826 | 110 | 8-17 |
 | I_wc_fontein_walnut | hand_basin |  | 1189 | 1666 | 40 | 17-33 |
 | K_run | kitchen_run | sink | 10006 | 13905 | 40 | 139-278 |
 | K_run | kitchen_run | dishwasher | 10645 | 14710 | 50 | 147-294 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|
-| R_toilet | wc | 940 x 1120 | 1.05 | 630 |
+| R_toilet | wc | 940 x 1120 | 1.05 | 621 |
 
 - Clear height after floor build-up: R_living 2450, R_hall 2471, R_toilet 2471, R_meterkast 2471, R_stair 2450, R_storage 2469, R_kast 2130, R_kitchen 2350, R_living_ext 2350, R_living_back 2450
