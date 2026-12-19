@@ -4645,7 +4645,7 @@
   },
   {
    "id": "DE_fr_rug",
-   "type": "rug",
+   "type": "styling",
    "name": "Rug, olive",
    "category": "living",
    "polygon": [
@@ -4673,11 +4673,14 @@
    "rotation_deg": 0.0,
    "w": 1700.0,
    "d": 2200.0,
-   "z0": 0,
-   "h": 5,
+   "z0": 0.0,
+   "h": 14.0,
    "features": {},
    "feature_offsets": [],
-   "color": "#8F8D58"
+   "prop": {
+    "kind": "rug",
+    "color": "#8F8D58"
+   }
   },
   {
    "id": "DE_fr_table",

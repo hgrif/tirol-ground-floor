@@ -899,15 +899,17 @@
   },
   {
    "id": "DE_fr_rug",
-   "type": "rug",
+   "type": "styling",
    "x": 1850,
    "y": 3400,
    "rotation": 0,
    "w": 1700,
    "d": 2200,
-   "color": "#8F8D58",
+   "h": 14,
+   "z0": 0,
    "label": "Rug, olive",
-   "note": "Decor 2026-12-19: front room dressing (olive/leafy set). In front of the sofa-bed S_sofabed (front x 960), x 1000..2700, y 2300..4500: outside the swing of O_living_hall (y <= 2225)."
+   "prop": {"kind": "rug", "color": "#8F8D58"},
+   "note": "Decor 2026-12-19: front room dressing (olive/leafy set). In front of the sofa-bed S_sofabed (front x 960), x 1000..2700, y 2300..4500: outside the swing of O_living_hall (y <= 2225). Styling rug (not library `rug`): tirol_main gives every library rug the pink shag finish."
   },
   {
    "id": "DE_fr_table",

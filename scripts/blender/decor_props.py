@@ -202,7 +202,9 @@ def throw(f, p, rng):
 
 
 def rug(f, p, rng):
-    ob = f.box(0, 0, 0, f.w, f.d, max(f.h, 0.012), tiled("rug_stripes", 600, 600, 0.96, "object", 0.1), bevel=0.004)
+    """Rectangular rug: the striped texture, or with a `color` a plain one (styles give every library rug one finish)."""
+    m = mat(p["color"], 1.0, "boucle") if p.get("color") else tiled("rug_stripes", 600, 600, 0.96, "object", 0.1)
+    ob = f.box(0, 0, 0, f.w, f.d, max(f.h, 0.012), m, bevel=0.004)
     ob["kind"] = "rug"
 
 
