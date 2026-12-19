@@ -1,6 +1,6 @@
 {
  "$schema": "../part.schema.json",
- "description": "Render dressing for optie_5 (2026-12-12, decor set \"rust and paper lanterns\"): rust front curtains, cushions and a paper-lantern column in the living room, floor plants at the glass wall, portrait on the party wall, blossom branches and fruit on the dining table. The rust frames of the glass wall are in layout/glass_wall_pier_removed (frame_color). Soft items only.",
+ "description": "Render dressing for optie_5 (2026-12-12, decor set \"rust and paper lanterns\"): rust front curtains, cushions and a paper-lantern column in the living room, floor plants at the glass wall, portrait on the party wall, blossom branches and fruit on the dining table. The rust frames of the glass wall are in layout/glass_wall_pier_removed (frame_color). Soft items only. Kitchen (2026-12-19): cut-out print above the run, worktop plant, fruit bowl / candles / flowers on the island, floor plant in the garden corner. Nook decor lives in shed/two_chairs_nook (shed zone is exclusive).",
  "requires": [
   "layout:glass_wall_pier_removed",
   "dining:table_240_behind_rear_wall",
@@ -215,6 +215,105 @@
     "lean": 16.0
    },
    "note": "Trial optie_5_rust_lanterns, adopted 2026-12-12."
+  },
+  {
+   "id": "DE_kit_print",
+   "type": "wall_art",
+   "x": -3398.0,
+   "y": 11031.9,
+   "rotation": 99.41,
+   "w": 600.0,
+   "d": 30.0,
+   "h": 800.0,
+   "z0": 1450.0,
+   "art": "tirol_cutouts/kitchen_blob",
+   "label": "Canvas",
+   "note": "Kitchen + nook decor 2026-12-19 (optie_5 kitchen and shed were bare). Slanted wall between the two wall-cabinet groups, above the backsplash; clear of sockets SK_work_1/2 (z 1100) and the hob."
+  },
+  {
+   "id": "DE_kit_herbs",
+   "type": "plant",
+   "x": -3013.7,
+   "y": 10639.4,
+   "rotation": 0,
+   "w": 260.0,
+   "d": 260.0,
+   "h": 380.0,
+   "z0": 900.0,
+   "asset": "potted_plant_04",
+   "label": "Small plant on the worktop",
+   "note": "Kitchen + nook decor 2026-12-19 (optie_5 kitchen and shed were bare). On the run worktop under the print, between sockets SK_work_1 and SK_work_2, 1.6 m from the hob."
+  },
+  {
+   "id": "DE_kit_bowl",
+   "type": "styling",
+   "x": -1085.8,
+   "y": 10319.0,
+   "rotation": 0.0,
+   "w": 300.0,
+   "d": 300.0,
+   "h": 130.0,
+   "z0": 900.0,
+   "label": "Fruit bowl",
+   "prop": {
+    "kind": "bowl",
+    "color": "#B4532A",
+    "fruit": true
+   },
+   "note": "Kitchen + nook decor 2026-12-19 (optie_5 kitchen and shed were bare). Island, house end, clear of pop-up SK_island_1."
+  },
+  {
+   "id": "DE_kit_vase",
+   "type": "styling",
+   "x": -1203.6,
+   "y": 12681.4,
+   "rotation": 0.0,
+   "w": 340.0,
+   "d": 340.0,
+   "h": 520.0,
+   "z0": 900.0,
+   "label": "Vase with flowers",
+   "prop": {
+    "kind": "vase",
+    "color": "#CE8664",
+    "stems": 15,
+    "h_vase": 240.0
+   },
+   "note": "Kitchen + nook decor 2026-12-19 (optie_5 kitchen and shed were bare). Island, garden end (top 1420, under the island rail at 2100)."
+  },
+  {
+   "id": "DE_kit_candles",
+   "type": "styling",
+   "x": -1470.6,
+   "y": 12029.0,
+   "rotation": 99.41,
+   "w": 260.0,
+   "d": 80.0,
+   "h": 290.0,
+   "z0": 900.0,
+   "label": "Candles",
+   "prop": {
+    "kind": "candles",
+    "colors": [
+     "#A8492A",
+     "#E3A3A0",
+     "#F0E2CB"
+    ]
+   },
+   "note": "Kitchen + nook decor 2026-12-19 (optie_5 kitchen and shed were bare). Island, between sink and SK_island_2."
+  },
+  {
+   "id": "DE_kit_plant",
+   "type": "plant",
+   "x": -2880.0,
+   "y": 14120.0,
+   "rotation": 0,
+   "w": 440.0,
+   "d": 440.0,
+   "h": 900.0,
+   "asset": "potted_plant_02",
+   "label": "Potted plant",
+   "note": "Kitchen + nook decor 2026-12-19 (optie_5 kitchen and shed were bare). Floor corner beside the run's garden end, left of window O_kitchen_glazing_1 (not covering it)."
   }
  ]
 }
