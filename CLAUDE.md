@@ -70,6 +70,7 @@ uv run tirol render-all [--variant <name> | --all-variants | --all] # Matplotlib
 uv run python scripts/build_sketch_pad.py                           # sketch-pad artifact bundle: draw over any plan (docs/tools/sketch_pad.md)
 uv run python scripts/build_share_view.py                          # site_share/: read-only 3D viewer + compressed GLBs of current/optie_1–3 (docs/tools/share_view.md)
 uv run python scripts/build_mood_gallery.py                        # site_mood/: mood-render gallery page for the claude.ai artifact (docs/tools/mood_gallery.md)
+uv run tirol renders sync|status|publish|gc   # shared render store: renders are local, shared between checkouts (docs/tools/render_store.md)
 uv run tirol dashboard [--text]           # live page (localhost:8770): which renders, moods, models, published pages are current or behind
                                           # after publishing a page: --mark-published mood_gallery|sketch_pad|furniture_catalog <version> (docs/tools/dashboard.md)
 uv run tirol share-view-status            # is the published 3D viewer behind the Blender models? (--mark-published <v> after a publish)
@@ -117,6 +118,10 @@ from geometry.json. Deterministic, no AI: `docs/tools/decor.md`. **Decor trials*
 - **Renders are not in git** (owner 2026-12-19: the history had grown to 6 GB and broke pushes): `derived/*/views/**` and
   `derived/_trials/*/*.png` are gitignored and were removed from the history. Never commit them (no `git add -f`).
   AI mood renders (`views/<style>/mood/`, paid) stay tracked. 2D plan output (`plan/`, `geometry.json`, `report.md`) too.
+  Every checkout shares renders via one store per machine (`<git common dir>/tirol-renders/`): `run.py` copies a
+  matching render in instead of rendering and publishes new ones; readers and the dashboard sync first. Get the
+  others' renders with `uv run tirol renders sync` (hooks do it on checkout/merge after `pre-commit install`).
+  Details: `docs/tools/render_store.md`.
 - **Renders are shared and queued** (Claude, Antigravity and every worktree): `scripts/blender/run.py` waits for a
   machine-wide render slot (`TIROL_RENDER_SLOTS`, default 1) and skips a job whose inputs match the
   `render_inputs.json` stamp in its views folder (`--force` renders anyway). So:

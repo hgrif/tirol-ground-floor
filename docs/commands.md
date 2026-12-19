@@ -23,6 +23,8 @@ uv run python scripts/blender/run.py --variant optie_2 --only birdseye --angles 
 
 Pictures land in `derived/optie_2/views/neutral/`. Leave out `--only …` for all views (slower). Renders wait in a
 queue shared with other sessions and are skipped when nothing changed (`--force` renders anyway).
+Renders are not in git: every checkout shares them through the machine's render store, so a render another worktree
+already made is copied in instead of rendered ([tools/render_store.md](tools/render_store.md)).
 All flags: [tools/blender.md](tools/blender.md).
 
 ## Everything else (only when you need it)
@@ -30,6 +32,9 @@ All flags: [tools/blender.md](tools/blender.md).
 | I want to… | Command | More |
 |---|---|---|
 | See what is up to date and what is behind (live page, http://localhost:8770) | `uv run tirol dashboard` (`--text` = in the terminal) | [tools/dashboard.md](tools/dashboard.md) |
+| Get the renders other checkouts made (publishes your own first; hooks do it on checkout/merge) | `uv run tirol renders sync [<plan> …]` (`--dry-run`) | [tools/render_store.md](tools/render_store.md) |
+| Which renders are current, behind, fetchable or unpublished | `uv run tirol renders status [<plan> …]` | [tools/render_store.md](tools/render_store.md) |
+| Import existing renders into the store / prune it | `uv run tirol renders publish [<plan> …]` / `uv run tirol renders gc [--keep 3] [--dry-run]` | [tools/render_store.md](tools/render_store.md) |
 | Check a variant without plan pictures | `uv run tirol check-variant <name>` | [design_workflow.md](design_workflow.md) |
 | See a variant as a table (with the owning part) | `uv run tirol op show <name>` | [tools/ops.md](tools/ops.md) |
 | Edit a variant by command (move, place, resize, walls, paint) | `uv run tirol op <command> <name> …` | [tools/ops.md](tools/ops.md) |

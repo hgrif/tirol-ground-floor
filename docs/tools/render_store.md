@@ -109,6 +109,50 @@ uv run tirol renders gc [--keep N] [--dry-run]   # keep the newest N entries per
                                                  # less than 14 days old; delete unreferenced blobs
 ```
 
+### Usage
+
+```bash
+uv run tirol renders status            # what a sync would do, per folder (read-only)
+uv run tirol renders sync              # publish your unpublished renders, then copy in the best version of the rest
+uv run tirol renders publish           # first-time import of a checkout's views (main checkout, once)
+pre-commit install                     # (re-run once) also installs the post-checkout + post-merge sync hooks
+TIROL_RENDER_STORE=off uv run …        # work without the store (tests do this automatically, tests/conftest.py)
+```
+
+A no-op sync of all plans (~470 MB of views, ~270 files) takes ~0.03 s: local file hashes are cached by size + mtime
+in `<store>/local/<checkout>.json`, so only changed files are read. A first publish of everything takes < 1 s on APFS
+(blobs are clones).
+
+### Implementation notes (built 2026-12-19, src/tirol/render_store.py)
+
+Where the build refines or deviates from the design above:
+
+- **Entry fields**: besides the fields shown, `kind` (`render` / `glb` / `keyless`), `created_ts`, `expected` (the
+  job's expected outputs: what `fetch_job` requires and what must be the entry's own content before its stamp is
+  written) and, for jobs that export a GLB, `glb` + `glb_key` + `glb_arg_key`.
+- **GLB-only exports** (`run.py --style tirol_main --glb --no-render`, the share view's models) are published as
+  `kind: glb` entries in group `<plan>/model/<stem>`, keyed by the GLB stamp key; fetching one writes only the
+  `.inputs.json` GLB stamp, never a render stamp (a `--no-render` key would otherwise "cover" every camera on the
+  dashboard). `run.py` still never skips `--no-render` runs.
+- **Stamps are not stored as files**: `render_inputs.json` and `model*.inputs.json` are rebuilt from the entry keys
+  (`render_queue.record` / `record_glb`, merged per arg key). A stamp value that is current for this checkout is never
+  replaced by another entry's key.
+- **Per file**, the entry whose input key matches this checkout wins; otherwise the newest (keyed or keyless) wins.
+  Keyless "newest wins" is per file across all keyless entries of a group (each publish holds only some files). The
+  checkout's input keys are computed only when a choice depends on them.
+- **Sync attributes** unpublished files to a keyed entry only when the views folder's stamp is current for this checkout
+  *and* every expected output exists (including the `.blend`); otherwise they go into a keyless legacy entry.
+  `tirol renders publish` also publishes keyed entries for current stamps whose files are already in the store.
+  Legacy entries are dated by their newest file's mtime (not the publish time), so an old picture never beats a newer
+  render in another checkout; installed files get the entry's date as mtime (the dashboard compares mtimes).
+- **Git-tracked files are never overwritten** by a sync (safety while renders were still tracked).
+- The furniture catalog reads no store-scope files (only `derived/_compare/furniture_catalog/`), so it does not sync.
+- The hooks run `sh -c '… renders sync --quiet || true'` (the `|| true` covers a checkout without a usable venv);
+  `--quiet` catches every error and skips file-only checkouts (`PRE_COMMIT_CHECKOUT_TYPE=0`).
+- The Blender lookup moved to `src/tirol/blender_bin.py` (run.py, the dashboard and the store share it).
+- gc also keeps a keyless entry while it is the newest source of one of its files, and never deletes a blob younger
+  than an hour (a publish may still be writing its entry).
+
 ### Backup / off-machine (not built)
 
 Recommended if wanted: `rsync -a <git common dir>/tirol-renders/ <backup disk or NAS>/tirol-renders/` (write-once blobs
@@ -116,6 +160,8 @@ and entries make incremental copies trivial), or Time Machine (the main checkout
 Not GitHub/Git LFS: renders are regenerable and the point of the change is to keep them out of git hosting.
 
 ### Open questions
+
+- A picture that is no longer rendered (a removed camera) keeps coming back from older entries until gc drops them.
 
 - Should the share view's GLBs (`model_tirol_main.glb`) also come from the store when building `site_share/`? (They do
   if the job published them; the builder syncs first.)
