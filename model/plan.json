@@ -2049,13 +2049,13 @@
    ],
    "height": 2100,
    "sill": 0,
-   "leaf": "closed",
+   "leaf": "fluted_oak",
    "swing": {
     "into": "left",
     "hinge": "end"
    },
    "confidence": "funda_indicative",
-   "note": "Current position per Funda (door from the living room). Owner: door was moved after 1985. Door leaf (owner 2026-12-19: every option has a trapkast door): closed solid leaf, opens out into the living room, hinged on its garden side (as O_stair_kast_o3)."
+   "note": "Current position per Funda (door from the living room). Owner: door was moved after 1985. Door leaf (owner 2026-12-19: every option has a trapkast door): same leaf as the hall door O_living_hall_1985 (owner 2026-12-19: 'similar to the gangdeur'): oak veneer, fluted glass panel, black pull; opens out into the living room, hinged on its garden side (as O_stair_kast_o3)."
   },
   {
    "id": "O_berging_front",

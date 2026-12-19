@@ -768,13 +768,14 @@ def test_cabinet_runs_follow_pascal_rules(exported):
 
 # the openings that must be glass doors per plan: garden doors in the extension rear glazing + the hall door
 GLASS_DOORS = {
-    "current": {"O_dining_doors", "O_kitchen_doors"},
+    # 2026-12-19: the trapkast door O_stair_kast (base plan, every option) has the same fluted_oak leaf
+    "current": {"O_dining_doors", "O_kitchen_doors", "O_stair_kast"},
     # 2026-12-08: optie_1 glass wall removed; optie_1-3 hall back to the 1985 drawing; 2026-12-10: its hall door
     # is an oak door with a fluted glass panel (leaf "fluted_oak"), glazed in Pascal like a glass door
-    "optie_1": {"O_dining_doors", "O_kitchen_doors", "O_living_hall_1985"},
-    "optie_2": {"O_dining_doors", "O_kitchen_doors", "O_living_hall_1985"},
-    "optie_3": {"O_dining_doors", "O_kitchen_doors", "O_living_hall_1985"},
-    "optie_4": {"O_dining_doors", "O_kitchen_doors", "O_living_hall"},
+    "optie_1": {"O_dining_doors", "O_kitchen_doors", "O_living_hall_1985", "O_stair_kast"},
+    "optie_2": {"O_dining_doors", "O_kitchen_doors", "O_living_hall_1985", "O_stair_kast"},
+    "optie_3": {"O_dining_doors", "O_kitchen_doors", "O_living_hall_1985", "O_stair_kast"},
+    "optie_4": {"O_dining_doors", "O_kitchen_doors", "O_living_hall", "O_stair_kast"},
 }
 
 
