@@ -24,7 +24,7 @@ import subprocess
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from tirol import render_queue
+from tirol import blender_bin, render_queue
 from tirol.paths import BASE_NAME, PASCAL_SHOTS, PlanOutputs, outputs
 from tirol.plan import ROOT
 
@@ -260,18 +260,7 @@ def current_keys(views: Path, geometry: Path, blender: str | None, root: Path) -
 
 def find_blender() -> str | None:
     """Same lookup as scripts/blender/run.py, without giving up when Blender is absent."""
-    import importlib.util
-
-    spec = importlib.util.spec_from_file_location("_tirol_blender_run", ROOT / "scripts/blender/run.py")
-    mod = importlib.util.module_from_spec(spec)
-    import sys
-
-    sys.modules[spec.name] = mod
-    spec.loader.exec_module(mod)
-    try:
-        return mod.find_blender()
-    except SystemExit:
-        return None
+    return blender_bin.locate()
 
 
 def _item(root: Path, name: str, state: str, file: Path, why: str = "") -> dict:

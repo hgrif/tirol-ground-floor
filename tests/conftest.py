@@ -11,6 +11,13 @@ from tirol.style import gemini
 from tirol.style import ledger as style_ledger
 
 
+@pytest.fixture(autouse=True)
+def _no_render_store(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Never touch the machine's shared render store (<git common dir>/tirol-renders); tests that need a store point
+    TIROL_RENDER_STORE at a tmp dir themselves."""
+    monkeypatch.setenv("TIROL_RENDER_STORE", "off")
+
+
 @pytest.fixture
 def ledger(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """Isolated spend ledger and API key env vars (never touches the main checkout's .tirol/ or .env)."""

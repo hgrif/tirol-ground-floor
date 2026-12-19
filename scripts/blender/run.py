@@ -21,6 +21,10 @@ worktrees and agents; `TIROL_RENDER_SLOTS`, default 1), and is skipped when its 
 assets, styles, arguments) match the `render_inputs.json` stamp in its views folder. `--force` renders anyway;
 `--no-render` and `--passes` runs are never skipped.
 
+Shared render store (src/tirol/render_store.py, docs/tools/render_store.md): when the stamp is not current, a render
+with exactly these arguments + inputs is copied in from the machine-wide store instead of rendering (`[store]` lines);
+after a successful render the job's outputs + overview are published there (also with `--force`).
+
 Blender is looked up in: $BLENDER_BIN, `blender` on PATH (Homebrew wrapper /opt/homebrew/bin/blender),
 /Applications/Blender.app/Contents/MacOS/Blender.
 """
@@ -29,30 +33,23 @@ from __future__ import annotations
 
 import concurrent.futures
 import os
-import shutil
 import subprocess
 import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from tirol import render_queue
+from tirol import blender_bin, render_queue, render_store
 from tirol.paths import BASE_NAME, PlanOutputs, compare_sheet, outputs
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts/blender/build_model.py"
-CANDIDATES = [
-    os.environ.get("BLENDER_BIN"),
-    shutil.which("blender"),
-    "/Applications/Blender.app/Contents/MacOS/Blender",
-    str(Path.home() / "Applications/Blender.app/Contents/MacOS/Blender"),
-]
+CANDIDATES = blender_bin.candidates()
 
 
 def find_blender() -> str:
-    for c in CANDIDATES:
-        if c and Path(c).exists():
-            return c
+    if found := blender_bin.locate(CANDIDATES):
+        return found
     raise SystemExit("Blender not found: `brew install --cask blender` or set BLENDER_BIN=/path/to/Blender")
 
 
@@ -351,6 +348,8 @@ def run_job(
             flush=True,
         )
         return job.name, 0
+    if key and not force and _fetch(job, subdir, rdir, build_args, key, expected, root):
+        return job.name, 0
     # a .glb export is stamped on its own (also with --no-render), so `tirol dashboard` can tell a stale 3D model
     exports_glb = "--glb" in extra or (style_name is None and "--no-glb" not in extra)
     default_name = not any(a.startswith(("--blend-name", "--model-subdir")) for a in extra)
@@ -370,6 +369,9 @@ def run_job(
             )
             skipped_in_slot = True
             rc = 0
+        elif key and not force and _fetch(job, subdir, rdir, build_args, key, expected, root):
+            skipped_in_slot = True
+            rc = 0
         else:
             print("+", " ".join(cmd), flush=True)
             rc = subprocess.run(cmd, check=False, cwd=root).returncode
@@ -385,7 +387,25 @@ def run_job(
         if sheet:
             print(f"[run] overview {sheet}", flush=True)
         write_pass_prompts(job, style_name)
+    if rc == 0 and key and expected:
+        recorded_glb = glb if glb_key and glb.is_file() else None
+        render_store.publish_job(
+            job.name, job.out, subdir, build_args, key, expected,
+            extra=[p for p in [rdir / "overview.png"] if p.is_file()],
+            glb=recorded_glb, glb_key=glb_key if recorded_glb else None, style=style_name, root=root,
+        )  # fmt: skip
+    elif rc == 0 and glb_key and glb.is_file():
+        models = render_queue.expected_outputs(job.geometry, rdir, build_args, job.out)
+        files = [p for p in models if p.suffix in render_store.MODEL_SUFFIXES and p.is_file()]
+        render_store.publish_glb(job.name, job.out, glb, glb_key, files, style=style_name, root=root)
     return job.name, rc
+
+
+def _fetch(job: Job, subdir: str, rdir: Path, build_args: list[str], key: str, expected, root: Path) -> bool:
+    """Copy this exact render (arg key + input key) in from the shared render store instead of rendering it."""
+    if not render_store.fetch_job(job.name, job.out, subdir, build_args, key, expected or [], root=root):
+        return False
+    return render_queue.is_current(rdir, build_args, key, expected_outputs=expected)
 
 
 def main() -> None:
