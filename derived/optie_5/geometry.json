@@ -4616,7 +4616,8 @@
    "ceiling": 2450.0,
    "z": 1450.0,
    "color": "#152141",
-   "product": "pendant_blue_mushroom_dome"
+   "product": "pendant_blue_mushroom_dome",
+   "rotation_deg": 90.0
   },
   {
    "id": "LF_din_pendant_ext",
@@ -4631,7 +4632,8 @@
    "ceiling": 2350.0,
    "z": 1450.0,
    "color": "#152141",
-   "product": "pendant_blue_mushroom_dome"
+   "product": "pendant_blue_mushroom_dome",
+   "rotation_deg": 90.0
   },
   {
    "id": "LF_strip_track",

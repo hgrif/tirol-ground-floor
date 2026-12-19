@@ -5636,7 +5636,8 @@
    "ceiling": 2350.0,
    "z": 1450.0,
    "color": "#B5651D",
-   "product": "pendant_amber_dome"
+   "product": "pendant_amber_dome",
+   "rotation_deg": 99.43
   },
   {
    "id": "LF_din_dl_1",

@@ -72,7 +72,10 @@ item, duplicate ids).
 
 - Fittings are in Blender as **objects only** (rails + spots, pendant domes, ceiling discs, downlights, picture bars,
   pebble sconces, floor lamps; lenses glow faintly but light nothing; ceiling-hung ones only in views with ceilings;
-  fittings linked to an `item` and outdoor ones are not drawn). Making them real lights for an evening render is the
+  fittings linked to an `item` and outdoor ones are not drawn, except a pendant linked to an item *with* a `product`:
+  then the fitting is drawn and the item is skipped, `replaces_item` in geometry.json). A pendant with a `product`
+  gets that product's shape (`scripts/blender/light_fittings.py` `_pendant`: sized domes, pink petal shade, arched
+  rods with oxblood domes turned to the table below it via `rotation_deg`, capiz chandelier); others a plain dome. Making them real lights for an evening render is the
   next step (asks first, like every render). LED strips are not drawn yet. Separately: the owner's pebble wall lights (`wall_light` items, `model/products/wall_light_pebble_opal.json`)
   are furniture items, three on the pier in the 1985 rear wall in optie_1–3 (2026-12-11), with a practical light each.
 - optie_1–5 each have a first-draft plan (optie_3 2026-12-08, the others 2026-12-11), none agreed. Socket positions reviewed in all five on 2026-12-12 (owner OK on the socket changes). Kitchen ceiling

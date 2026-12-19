@@ -426,6 +426,10 @@ def build(geo: dict, style: dict | None = None) -> dict:
         ob = prism(f["id"], f["polygon"], 0.0, h, cols["Fixtures"], fix_mat)
         ob["kind"] = f["kind"]
 
+    # items a lighting-plan pendant replaces (it picks a product for the variant's own pendant_light): skip them
+    replaced = {f["replaces_item"] for f in geo.get("lighting") or [] if f.get("replaces_item")}
+    if replaced:
+        geo = {**geo, "items": [it for it in geo.get("items", []) if it.get("id") not in replaced]}
     if geo.get("items"):
         cols["Items"] = collection("Items")
         cols["ScaleFigures"] = collection("ScaleFigures")

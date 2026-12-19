@@ -335,7 +335,10 @@ def fixtures_geometry(lp: LightingPlan, items_by_id: dict, geo: dict) -> list[di
     out: list[dict] = []
     for pf in place_fixtures(lp, items_by_id):
         f = pf.spec
-        if f.item is not None or f.outdoor:
+        # a fitting that *is* a variant item is drawn by that item, unless the plan picks a product for a pendant:
+        # then the fitting is drawn (product shape) and the item is skipped in Blender (``replaces_item``)
+        replaces = f.item is not None and bool(f.product) and pf.type.mount == "pendant"
+        if (f.item is not None and not replaces) or f.outdoor:
             continue
         ax, ay = pf.anchor
         pt = Point(ax, ay)
@@ -354,7 +357,16 @@ def fixtures_geometry(lp: LightingPlan, items_by_id: dict, geo: dict) -> list[di
             **({"color": f.color} if f.color else {}),
             **({"accent": f.accent} if f.accent else {}),
             **({"product": f.product} if f.product else {}),
+            **({"replaces_item": f.item} if replaces else {}),
         }
+        if pf.type.mount == "pendant":  # long pendants (arched rods) follow the table they hang over
+            under = [
+                it
+                for it in items_by_id.values()
+                if "table" in str(it.spec.type) and it.footprint.buffer(1.0).covers(pt)
+            ]
+            if under:
+                e["rotation_deg"] = float(under[0].spec.rotation or 0.0)
         if pf.type.mount == "wall" and walls:
             wall = min(walls, key=lambda w: w.distance(pt))
             near = nearest_points(wall, pt)[0]

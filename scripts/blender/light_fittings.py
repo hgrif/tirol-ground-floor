@@ -5,7 +5,9 @@ ceiling height above each fitting and the facing of wall fittings; this module o
 
 - track: a rail on the ceiling (or hung on two wires at `z` = rail underside) with `count` spots under it;
   rail colour = `color`, spot colour = `accent` (default warm white);
-- pendant: a glossy glass dome (`color`, default amber) on a cord, underside at `z`;
+- pendant: a glossy glass dome (`color`, default amber) on a cord, underside at `z`; a fitting with a `product`
+  gets that product's shape (`_pendant`: domes sized per product, the pink petal shade, the arched rods with
+  oxblood domes turned to the table below (`rotation_deg`), the capiz shell chandelier);
 - ceiling_light / surface_spot: a flat opal disc / a small can on the ceiling;
 - downlight: a recessed ring with a softly glowing lens;
 - wall_light: the owner's opal pebble (furniture.build_wall_light); picture_light: a brass wall-washer bar;
@@ -119,24 +121,124 @@ def _track(e: dict, coll) -> None:
         f.cyl(0, 0, -0.002, SPOT_D * 0.78, SPOT_D * 0.78, 0.004, _lens(), segments=24)
 
 
+def _dome_shell(f, d: float, dome_h: float, glass, lx: float = 0.0, z0: float = 0.0) -> None:
+    """Mushroom dome shell in unified (r, z) convention: outer up, inner back down (3 mm glass), 15 mm lip."""
+    R, t, lip, na = d / 2, 0.003, min(0.015, dome_h / 4), 18
+    arc = [math.pi / 2 * i / na for i in range(1, na + 1)]
+    outer = [(R, z0), (R, z0 + lip)] + [(R * math.cos(a), z0 + lip + (dome_h - lip) * math.sin(a)) for a in arc]
+    inner = [((R - t) * math.cos(a), z0 + lip + (dome_h - lip - t) * math.sin(a)) for a in reversed(arc)]
+    shell = outer + inner + [(R - t, z0 + lip), (R - t, z0), (R, z0)]
+    _common.lathe(f, shell, glass, lx=lx, segments=48, weld=True)
+
+
+def _cord(f, lx: float, z_from: float, top: float, mat, canopy: bool = True) -> None:
+    f.cyl(lx, 0, z_from, 0.006, 0.006, max(top - z_from - 0.02, 0.005), mat, segments=8)
+    if canopy:
+        f.cyl(lx, 0, top - 0.02, 0.10, 0.10, 0.02, mat, segments=24)
+
+
+# Product shapes (model/products/<id>.json, dimensions_mm.estimated): Ø and dome height in m
+DOMES = {
+    "pendant_amber_dome": (0.40, 0.22),
+    "pendant_blue_mushroom_dome": (0.38, 0.25),
+    "pendant_grey_enamel_dome": (0.50, 0.25),
+}
+
+
+def _scallop(R: float, phase: float, scale: float, shrink: float = 0.0):
+    """r(theta, z) of an 8-petal scalloped outline, ``scale`` x radius, minus ``shrink`` (shell thickness)."""
+
+    def r(th: float, z: float) -> float:
+        return max(R * scale * (0.86 + 0.14 * abs(math.cos(4 * (th + phase)))) - shrink, 0.001)
+
+    return r
+
+
+def _petal_shade(f, e: dict, top: float) -> None:
+    """pendant_pink_petal: two layers of a shallow, scalloped saucer (8 rounded petals each), offset half a petal."""
+    mat = _mat(e.get("color", "#AD7B59"), 0.55)
+    na, t = 10, 0.006
+    for R, z0, h, phase in ((0.35, 0.0, 0.16, 0.0), (0.27, 0.07, 0.16, math.pi / 8)):
+        steps = [(math.cos(math.pi / 2 * k / na), z0 + h * (k / na) ** 1.6) for k in range(na + 1)]
+        outer = [(_scallop(R, phase, c), z) for c, z in steps]
+        inner = [(_scallop(R, phase, c, t), z - t) for c, z in reversed(steps)]
+        _common.lathe(f, outer + inner, mat, segments=96, weld=True)
+    f.sphere(0, 0, 0.02, 0.10, 0.10, 0.10, _lens())
+    _cord(f, 0.0, 0.23, top, _mat("#2B2622", 0.5))
+
+
+def _arch_rods(f, e: dict, top: float) -> None:
+    """pendant_arch_rods_red_domes: brass bar near the ceiling, three oxblood arches hung at stepped heights,
+    each leg ending in a small dome (6 domes, ~1.45 m spread); long axis = local x = the table's long axis."""
+    oxblood = e.get("color", "#3E1713")
+    rod, brass = _mat(oxblood, 0.35), _mat("#A8864F", 0.3, 0.8)
+    glass = _glass_dome(oxblood)
+    dome_d, dome_h, ar, t = 0.18, 0.10, 0.13, 0.014
+    bar_z = top - 0.30
+    f.box(0, 0, bar_z, 1.30, 0.025, 0.025, brass, bevel=0.004)
+    for sx in (-0.55, 0.55):
+        f.cyl(sx, 0, bar_z + 0.025, 0.004, 0.004, top - bar_z - 0.025, brass, segments=6)
+        f.cyl(sx, 0, top - 0.015, 0.07, 0.07, 0.015, brass, segments=20)
+    for cx, leg in ((-0.5, 0.42), (0.0, 0.55), (0.5, 0.48)):  # crown heights stepped like the photo
+        crown = dome_h + leg + ar
+        f.cyl(cx, 0, crown + t / 2, 0.004, 0.004, bar_z - crown - t / 2, brass, segments=6)
+        n = 10
+        for i in range(n):
+            a0, a1 = math.pi * i / n, math.pi * (i + 1) / n
+            x0, z0 = cx + ar * math.cos(a0), dome_h + leg + ar * math.sin(a0)
+            x1, z1 = cx + ar * math.cos(a1), dome_h + leg + ar * math.sin(a1)
+            ln = math.hypot(x1 - x0, z1 - z0) + t * 0.6
+            ry = -math.atan2(z1 - z0, x1 - x0)
+            f.box((x0 + x1) / 2, 0, (z0 + z1) / 2 - t / 2, ln, t, t, rod, extra_rot=(0.0, ry, 0.0))
+        for lx in (cx - ar, cx + ar):
+            f.cyl(lx, 0, dome_h, t, t, leg, rod, segments=10)
+            _dome_shell(f, dome_d, dome_h, glass, lx=lx)
+            f.sphere(lx, 0, dome_h * 0.2, 0.05, 0.05, 0.05, _lens())
+
+
+def _capiz(f, e: dict, top: float) -> None:
+    """chandelier_capiz_shell: Ø0.45 x 0.60 m, tiers of hanging pearl discs around a short drum."""
+    pearl = _glass_dome(e.get("color", "#B2AA9C"))
+    H, disc = 0.60, 0.075
+    tiers = [(0.225, 0.00), (0.20, 0.10), (0.18, 0.20), (0.205, 0.30), (0.17, 0.40), (0.12, 0.50)]
+    for k, (R, z) in enumerate(tiers):
+        n = max(8, int(2 * math.pi * R / (disc * 0.8)))
+        for i in range(n):
+            th = 2 * math.pi * (i + 0.5 * (k % 2)) / n
+            ob = f.sphere(R * math.cos(th), R * math.sin(th), z, disc, 0.006, disc, pearl, segments=12)
+            ob.rotation_euler[2] += th + math.pi / 2
+    f.sphere(0, 0, 0.15, 0.14, 0.14, 0.14, _lens())
+    _cord(f, 0.0, H, top, _mat("#D8D2C6", 0.4))
+
+
 def _pendant(e: dict, coll) -> None:
     (x, y), ceiling = e["points"][0], float(e["ceiling"])
     z = float(e.get("z", 1600.0))
-    d = PENDANT_D
-    dome_h = PENDANT_DOME * d
-    f = _frame(e, coll, x, y, 0.0, d / MM, d / MM, (ceiling - z), z)
-    glass = _glass_dome(e.get("color", DEFAULT_PENDANT))
-    # mushroom dome shell in unified (r, z) convention: outer up, inner back down (3 mm glass), 15 mm straight lip
-    R, t, lip, na = d / 2, 0.003, 0.015, 18
-    arc = [math.pi / 2 * i / na for i in range(1, na + 1)]
-    outer = [(R, 0.0), (R, lip)] + [(R * math.cos(a), lip + (dome_h - lip) * math.sin(a)) for a in arc]
-    inner = [((R - t) * math.cos(a), lip + (dome_h - lip - t) * math.sin(a)) for a in reversed(arc)]
-    _common.lathe(f, outer + inner + [(R - t, lip), (R - t, 0.0), (R, 0.0)], glass, segments=48, weld=True)
-    cord = _mat("#2B2622", 0.5)
+    product = e.get("product") or ""
+    rot = float(e.get("rotation_deg", 0.0))
     top = (ceiling - z) * MM
-    f.cyl(0, 0, dome_h, 0.006, 0.006, top - dome_h - 0.02, cord, segments=8)
-    f.cyl(0, 0, top - 0.02, 0.10, 0.10, 0.02, cord, segments=24)
-    f.sphere(0, 0, dome_h * 0.35, 0.09, 0.09, 0.10, _lens())
+    if product == "pendant_pink_petal":
+        _petal_shade(_frame(e, coll, x, y, rot, 700, 700, ceiling - z, z), e, top)
+        return
+    if product == "pendant_arch_rods_red_domes":
+        _arch_rods(_frame(e, coll, x, y, rot, 1450, 180, ceiling - z, z), e, top)
+        return
+    if product == "chandelier_capiz_shell":
+        _capiz(_frame(e, coll, x, y, rot, 450, 450, ceiling - z, z), e, top)
+        return
+    d, dome_h = DOMES.get(product, (PENDANT_D, PENDANT_DOME * PENDANT_D))
+    f = _frame(e, coll, x, y, 0.0, d / MM, d / MM, (ceiling - z), z)
+    _dome_shell(f, d, dome_h, _glass_dome(e.get("color", DEFAULT_PENDANT)))
+    _cord(f, 0.0, dome_h, top, _mat("#2B2622", 0.5))
+    f.sphere(
+        0,
+        0,
+        dome_h * 0.35,
+        0.09 * d / PENDANT_D,
+        0.09 * d / PENDANT_D,
+        0.10 * dome_h / (PENDANT_DOME * PENDANT_D),
+        _lens(),
+    )
 
 
 def _ceiling_light(e: dict, coll) -> None:

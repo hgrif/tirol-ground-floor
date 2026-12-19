@@ -180,9 +180,11 @@ def _setup_styled_lighting(cols, geo: dict, style: dict, lighting_override: str 
         ob["interior_fill"] = True
         cols["Lights"].objects.link(ob)
 
-    # Warm accent point lights inside every pendant_light, floor_lamp & wall_light
+    # Warm accent point lights inside every pendant_light, floor_lamp & wall_light (not in an item a lighting-plan
+    # pendant replaces: that item is not built, see build_model.py `replaced`)
+    replaced = {f["replaces_item"] for f in geo.get("lighting") or [] if f.get("replaces_item")}
     for idx, it in enumerate(geo.get("items", [])):
-        if it.get("type") in ("pendant_light", "floor_lamp", "wall_light"):
+        if it.get("type") in ("pendant_light", "floor_lamp", "wall_light") and it.get("id") not in replaced:
             pl = bpy.data.lights.new(f"Practical_{idx}", "POINT")
             pl.energy = (45.0 if preset == "evening" else 22.0) * boost
             pl.color = (1.0, 0.83, 0.62)
