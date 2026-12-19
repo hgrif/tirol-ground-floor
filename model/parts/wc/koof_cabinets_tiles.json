@@ -1,11 +1,20 @@
 {
  "$schema": "../part.schema.json",
- "description": "Wall-hung toilet on the 150 mm koof (as wall_hung_koof), fitted out after the owner's reference photo (2026-12-10): koof clad in greige panel with flush handleless cabinets on it up to the ceiling koof, the front-facade wall tiled floor to ceiling in 5×5 cm off-white tiles with dark grout, and a walnut fontein cabinet with a matte-black tap and a round black mirror.",
+ "description": "Wall-hung toilet on the 150 mm koof (as wall_hung_koof), fitted out after the owner's reference photo (2026-12-10): koof clad in greige panel with flush handleless cabinets on it up to the ceiling koof, the front-facade wall tiled floor to ceiling in 5×5 cm off-white tiles with dark grout, and a walnut fontein cabinet with a matte-black tap and a round black mirror. Dressed after the decor trial bold_wc: terracotta tiles to 1200 and marbled paper above on the three walls (render-only `styling` wall panels, also over the cabinet doors), orange wall-hung bowl (`color`), pebble mirror.",
  "walls_add": [
   {
    "id": "W_wc_koof",
    "name": "WC koof (voorzetwand) around a Geberit Duofix UP320 frame",
-   "path": [[2643, 0], [2643, 940]],
+   "path": [
+    [
+     2643,
+     0
+    ],
+    [
+     2643,
+     940
+    ]
+   ],
    "thickness": 150,
    "grow": "right",
    "height": 1200,
@@ -16,16 +25,41 @@
   }
  ],
  "walls_paint": [
-  {"wall": "W_wc_koof", "side": "right", "color": "#A0927C", "note": "Koof clad in the greige cabinet panel (reference photo 2026-12-10), same colour as I_wc_cabinet."}
+  {
+   "wall": "W_wc_koof",
+   "side": "right",
+   "color": "#A0927C",
+   "note": "Koof clad in the greige cabinet panel (reference photo 2026-12-10), same colour as I_wc_cabinet."
+  }
  ],
  "rooms_modify": [
   {
    "id": "R_toilet",
-   "polygon": [[2793, 0], [3913, 0], [3913, 940], [2793, 940]],
+   "polygon": [
+    [
+     2793,
+     0
+    ],
+    [
+     3913,
+     0
+    ],
+    [
+     3913,
+     940
+    ],
+    [
+     2793,
+     940
+    ]
+   ],
    "note": "Floor area in front of the koof (W_wc_koof, 150 mm): 1.12 × 0.94 m; the cabinets above the koof are flush with it."
   }
  ],
- "items_remove": ["I_wc_toilet", "I_wc_fontein"],
+ "items_remove": [
+  "I_wc_toilet",
+  "I_wc_fontein"
+ ],
  "items": [
   {
    "id": "I_wc_toilet_new",
@@ -34,7 +68,8 @@
    "y": 470,
    "rotation": 90,
    "room": "R_toilet",
-   "note": "Wall-hung compact bowl on the koof (W_wc_koof), sideways as now, facing the hall door; replaces the floor-standing I_wc_toilet. Free space in front ≈ 630 mm."
+   "note": "Wall-hung compact bowl on the koof (W_wc_koof), sideways as now, facing the hall door; replaces the floor-standing I_wc_toilet. Free space in front ≈ 630 mm.",
+   "color": "#DD6B2C"
   },
   {
    "id": "I_wc_cabinet",
@@ -47,22 +82,11 @@
    "h": 950,
    "z0": 1200,
    "room": "R_toilet",
-   "encloses": ["W_wc_koof"],
+   "encloses": [
+    "W_wc_koof"
+   ],
    "color": "#A0927C",
    "note": "Two handleless push-to-open doors standing on the koof, flush with its clad face, up to the ceiling koof (F_wc_ceiling_koof, z 2150). Inside ≈ 130 deep: toilet rolls, cleaning things. Reference photo 2026-12-10."
-  },
-  {
-   "id": "I_wc_tiles",
-   "type": "wall_tiles",
-   "x": 3353,
-   "y": 4,
-   "rotation": 180,
-   "w": 1120,
-   "h": 2400,
-   "room": "R_toilet",
-   "style_tag": "tiles_grid_50",
-   "color": "#EFE8DC",
-   "note": "Front-facade wall of the WC (koof face to the hall wall) tiled up to the ceiling (stops 50 mm under it, scribed): 5×5 cm off-white tiles, dark grout (reference photo 2026-12-10)."
   },
   {
    "id": "I_wc_fontein_walnut",
@@ -71,8 +95,133 @@
    "y": 133,
    "rotation": 180,
    "room": "R_toilet",
-   "style_tag": "walnut_vanity",
    "note": "Fontein on a small floating walnut cabinet, white ceramic top, matte-black tap, round black-framed mirror above (reference photo 2026-12-10). Same place as the old I_wc_fontein, in front of the tiles."
+  },
+  {
+   "id": "WC_tile_l",
+   "type": "styling",
+   "x": 3353,
+   "y": 4,
+   "rotation": 180,
+   "w": 1120,
+   "d": 8,
+   "h": 1200,
+   "z0": 0,
+   "room": "R_toilet",
+   "label": "WC terracotta tiles, front-facade wall",
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "terracotta"
+   },
+   "note": "Decor trial bold_wc, adopted into the WC part."
+  },
+  {
+   "id": "WC_paper_l",
+   "type": "styling",
+   "x": 3353,
+   "y": 4,
+   "rotation": 180,
+   "w": 1120,
+   "d": 8,
+   "h": 1200,
+   "z0": 1200,
+   "room": "R_toilet",
+   "label": "WC marbled paper above tiles, front-facade wall",
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "marbled"
+   },
+   "note": "Decor trial bold_wc, adopted into the WC part."
+  },
+  {
+   "id": "WC_tile_r",
+   "type": "styling",
+   "x": 3353,
+   "y": 936,
+   "rotation": 0,
+   "w": 1120,
+   "d": 8,
+   "h": 1200,
+   "z0": 0,
+   "room": "R_toilet",
+   "label": "WC terracotta tiles, garden-side wall",
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "terracotta"
+   },
+   "note": "Decor trial bold_wc, adopted into the WC part."
+  },
+  {
+   "id": "WC_paper_r",
+   "type": "styling",
+   "x": 3353,
+   "y": 936,
+   "rotation": 0,
+   "w": 1120,
+   "d": 8,
+   "h": 1200,
+   "z0": 1200,
+   "room": "R_toilet",
+   "label": "WC marbled paper above tiles, garden-side wall",
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "marbled"
+   },
+   "note": "Decor trial bold_wc, adopted into the WC part."
+  },
+  {
+   "id": "WC_tile_b",
+   "type": "styling",
+   "x": 2797,
+   "y": 470,
+   "rotation": 90,
+   "w": 940,
+   "d": 8,
+   "h": 1200,
+   "z0": 0,
+   "room": "R_toilet",
+   "label": "WC terracotta tiles, koof face",
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "terracotta"
+   },
+   "note": "Decor trial bold_wc, adopted into the WC part."
+  },
+  {
+   "id": "WC_paper_b",
+   "type": "styling",
+   "x": 2797,
+   "y": 470,
+   "rotation": 90,
+   "w": 940,
+   "d": 8,
+   "h": 1060,
+   "z0": 1200,
+   "room": "R_toilet",
+   "label": "WC marbled paper on koof face and cabinet doors",
+   "prop": {
+    "kind": "wall_panel",
+    "surface": "marbled"
+   },
+   "note": "Decor trial bold_wc, adopted into the WC part."
+  },
+  {
+   "id": "WC_mirror",
+   "type": "styling",
+   "x": 3550,
+   "y": 18,
+   "rotation": 180,
+   "w": 400,
+   "d": 16,
+   "h": 640,
+   "z0": 1180,
+   "room": "R_toilet",
+   "label": "WC pebble mirror",
+   "prop": {
+    "kind": "mirror",
+    "color": "#3E5C7E"
+   },
+   "note": "Decor trial bold_wc, adopted into the WC part."
   }
  ]
 }

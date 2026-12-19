@@ -357,7 +357,9 @@ def test_explicit_classification_for_curtain_wall_tiles_wc_cabinet_and_glb_fallb
     from tirol.design.model import ItemSpec
 
     plan, items = plans["optie_2"]
-    scene = build_scene(plan, items, "optie_2")
+    # the WC of optie_2 is papered/tiled with styling panels now, so add a wall_tiles item by hand
+    tiles = place_items([ItemSpec(id="T_tiles", type="wall_tiles", x=3353, y=4, rotation=180, w=1120, h=2400)], plan)
+    scene = build_scene(plan, [*items, *tiles], "optie_2")
     nodes = scene["nodes"]
     skipped_types = {s["type"] for s in _skipped(scene)}
     assert {"curtain", "wall_tiles"} <= skipped_types
