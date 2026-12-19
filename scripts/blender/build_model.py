@@ -720,6 +720,10 @@ def build_item(it: dict, coll) -> None:
     elif t == "coffee_table":
         f.box(0, 0, h - 0.04, w, d, 0.04, wood)
         f.box(0, 0, 0.0, w - 0.1, d - 0.1, h - 0.04, item_mat("_wood_dark", (0.42, 0.30, 0.20)))
+    elif t == "side_table":
+        f.box(0, 0, h - 0.03, w, d, 0.03, wood, cyl=True)
+        f.box(0, 0, 0.0, w * 0.55, d * 0.55, 0.02, dark, cyl=True)
+        f.box(0, 0, 0.02, 0.05, 0.05, h - 0.05, dark, cyl=True)
     elif t == "plant_hanging":
         green = item_mat("_foliage", (0.30, 0.48, 0.26), roughness=0.9)
         pot = min(w, d) * 0.6

@@ -1,6 +1,6 @@
 # check-variant optie_3: OK
 
-**0 errors, 18 warnings, 22 info**
+**0 errors, 17 warnings, 22 info**
 
 ## Geometry validity
 
@@ -9,7 +9,6 @@
 ## Items in rooms
 
 - **warning**: K_tall_1 (kitchen_run_tall) top at 2450 mm is built to the 2450 mm ceiling of R_kitchen_strip (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_tall_1, R_kitchen_strip`
-- **warning**: K_tall_2 (kitchen_run_tall) top at 2450 mm is built to the 2450 mm ceiling of R_kitchen_strip (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_tall_2, R_kitchen_strip`
 - **warning**: D_table and D_chair_w3: soft item overlaps a hard body (tucked under? check) (0.010 m2) `D_table, D_chair_w3`
 - **warning**: D_table and D_chair_w4: soft item overlaps a hard body (tucked under? check) (0.001 m2) `D_table, D_chair_w4`
 - **warning**: D_table and D_chair_e2: soft item overlaps a hard body (tucked under? check) (0.003 m2) `D_table, D_chair_e2`
@@ -22,7 +21,7 @@
 
 - **warning**: K_shed_tall (kitchen_run_tall): front clearance (900 mm) 15% blocked by S_shed_cab_rear, K_counter `K_shed_tall, S_shed_cab_rear, K_counter`
 - **warning**: S_shed_cab_rear (kitchen_run_tall): front clearance (900 mm) 35% blocked by K_shed_tall `S_shed_cab_rear, K_shed_tall`
-- **warning**: K_counter (kitchen_counter_through_wall): back clearance (900 mm) 16% blocked by K_tall_1, K_tall_2 `K_counter, K_tall_1, K_tall_2`
+- **warning**: K_counter (kitchen_counter_through_wall): back clearance (900 mm) 16% blocked by K_tall_1 `K_counter, K_tall_1`
 
 ## Walkway widths
 
@@ -60,7 +59,7 @@
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_storage_living (added) in load-bearing wall W_left: lintel / structural engineer `O_storage_living, W_left`
 - **info**: K_counter (kitchen_counter_through_wall) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): S_shed_cab_rear (W_shed_pillar_w); I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_counter (W_party, W_rear_orig, W_shed_pillar_s); K_tall_1 (W_party); K_tall_2 (W_party); L_bench (W_front, W_left); L_sofa (W_left) `S_shed_cab_rear, W_shed_pillar_w, I_wc_cabinet, W_front, I_wc_fontein_walnut, K_counter, W_party, W_rear_orig, W_shed_pillar_s, K_tall_1, K_tall_2, L_bench, W_left, L_sofa`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): S_shed_cab_rear (W_shed_pillar_w); I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_counter (W_party, W_rear_orig, W_shed_pillar_s); K_tall_1 (W_party); L_bench (W_front, W_left); L_sofa (W_left) `S_shed_cab_rear, W_shed_pillar_w, I_wc_cabinet, W_front, I_wc_fontein_walnut, K_counter, W_party, W_rear_orig, W_shed_pillar_s, K_tall_1, L_bench, W_left, L_sofa`
 
 ## Floor build-up / headroom
 

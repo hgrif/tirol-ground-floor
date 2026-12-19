@@ -55,7 +55,7 @@
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_berging_kitchen_new (added) in possibly load-bearing (unknown) wall X_berging_kitchen_new: lintel / structural engineer `O_berging_kitchen_new, X_berging_kitchen_new`
 - **warning**: O_endwall_corner (added) in load-bearing wall W_left: lintel / structural engineer `O_endwall_corner, W_left`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): S_shed_cab_n_rear (W_shed_pillar_w); I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_tall_col (X_slant); K_counter (W_left, W_rear_orig); L_sofa (W_front, W_left); L_play_cabinet (W_party); L_plump (W_party) `S_shed_cab_n_rear, W_shed_pillar_w, I_wc_cabinet, W_front, I_wc_fontein_walnut, K_tall_col, X_slant, K_counter, W_left, W_rear_orig, L_sofa, L_play_cabinet, W_party, L_plump`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): S_shed_cab_n_rear (W_shed_pillar_w); I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_tall_col (X_slant); K_counter (W_left, W_rear_orig); L_sofa (W_left); L_play_cabinet (W_party); L_plump (W_party) `S_shed_cab_n_rear, W_shed_pillar_w, I_wc_cabinet, W_front, I_wc_fontein_walnut, K_tall_col, X_slant, K_counter, W_left, W_rear_orig, L_sofa, L_play_cabinet, W_party, L_plump`
 
 ## Floor build-up / headroom
 

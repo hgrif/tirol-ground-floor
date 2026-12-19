@@ -1,15 +1,15 @@
 {
  "$schema": "../part.schema.json",
- "description": "Fat Joe corner sofa along the front, wall TV on the hall wall over a pink rug, a Plump lounge chair facing the sofa, kids' play corner (toy cabinet; play rug removed 2026-12-10, one rug per option) with a Plump lounge chair by the party wall (owner 2026-12-10). TV unit against the hall wall removed (owner 2026-12-09); part name kept.",
+ "description": "Fat Joe corner sofa along the front, wall TV on the hall wall over a pink rug, a Plump lounge chair facing the sofa, kids' play corner (toy cabinet; play rug removed 2026-12-10, one rug per option) with a Plump lounge chair by the party wall (owner 2026-12-10). TV unit against the hall wall removed (owner 2026-12-09); part name kept. Owner 2026-12-19: sofa (with art, rug, TV) moved 400 off the front window.",
  "items": [
   {
    "id": "L_sofa",
    "type": "sofa_fat_joe",
-   "x": 860.0,
-   "y": 1610.0,
+   "x": 860,
+   "y": 2010,
    "rotation": 180,
    "color": "#8A5A1C",
-   "note": "Owner 2026-12-06 (product pick): Loods 5 'Fat Joe' corner sofa, chaise left (library sofa_fat_joe, 3200 x 1700 x 670, ochre/brown tufted velvet, photo data/inspiratie/couch.jpg). Rotation 180: backed run (3200) against W_left, x 10..1010, y 10..3210, facing the TV; the chaise (1700 x 1000, no back rest) under the front window, x 10..1710, y 10..1010 - chaise on the left as seen from the TV ('links'). Replaces the 2550 x 3250 sofa_l; frees ~850 along the front wall to W_wc_living. Previous: Owner 2026-12-04: L-shaped sofa (library sofa_l, legs 950 deep) extended to span the full front street wall between W_left (x 0) and W_wc_living (x 2573). Rotation 180: main run x 10..2560 (10 mm off W_left, 13 mm off W_wc_living), return leg y 10..3260 (10 mm off W_front)."
+   "note": "Owner sketch pad 2026-12-19 ('Couch placement': 'Not next to the window', docs/sketch_exports/2026-12-19/optie_1-mxuda0be.json): same L in the same corner, moved 400 away from the front facade (y 1610 -> 2010): backed run x 10..1010, y 410..3610 along W_left; chaise x 10..1710, y 410..1410, now 410 clear of the front wall/window (curtains hang free behind it). Earlier: Owner 2026-12-06 (product pick): Loods 5 'Fat Joe' corner sofa, chaise left (library sofa_fat_joe, 3200 x 1700 x 670, ochre/brown tufted velvet, photo data/inspiratie/couch.jpg). Rotation 180: backed run (3200) against W_left, x 10..1010, y 10..3210, facing the TV; the chaise (1700 x 1000, no back rest) under the front window, x 10..1710, y 10..1010 - chaise on the left as seen from the TV ('links'). Replaces the 2550 x 3250 sofa_l; frees ~850 along the front wall to W_wc_living. Previous: Owner 2026-12-04: L-shaped sofa (library sofa_l, legs 950 deep) extended to span the full front street wall between W_left (x 0) and W_wc_living (x 2573). Rotation 180: main run x 10..2560 (10 mm off W_left, 13 mm off W_wc_living), return leg y 10..3260 (10 mm off W_front)."
   },
   {
    "id": "H_living",
@@ -52,21 +52,21 @@
    "id": "L_tv",
    "type": "tv_wall",
    "x": 2988,
-   "y": 2250,
+   "y": 2500,
    "rotation": 270,
-   "note": "Owner sketch pad 2026-12-10 ('TV': 'Add TV'): wall-mounted 65\" TV (library tv_wall 1450 x 60, z0 750) on the living face of the hall wall W_entree (x 3030), screen y 1525..2975, facing the Fat Joe sofa across the room (~2 m). W_entree is a partition placed from the Funda plan (+-100): fixing-grade blocking and a cable duct needed; floor under it free."
+   "note": "Owner sketch 2026-12-19: moved 250 towards the garden (y 2250 -> 2500, screen y 1775..3225, 110 short of the hall-wall corner) to stay centred on the moved sofa's backed-run seats. Earlier: Owner sketch pad 2026-12-10 ('TV': 'Add TV'): wall-mounted 65\" TV (library tv_wall 1450 x 60, z0 750) on the living face of the hall wall W_entree (x 3030), screen y 1525..2975, facing the Fat Joe sofa across the room (~2 m). W_entree is a partition placed from the Funda plan (+-100): fixing-grade blocking and a cable duct needed; floor under it free."
   },
   {
    "id": "L_rug",
    "type": "rug",
    "x": 1925,
-   "y": 2400,
+   "y": 2800,
    "rotation": 0,
    "w": 2000,
    "d": 2400,
    "label": "Pink rug",
    "color": "#B96A8A",
-   "note": "Owner sketch pad 2026-12-10 ('Rug': 'Add pink rug'): pink rug between the sofa and the TV wall, x 925..2925, y 1200..3600 (2000 x 2400, generic resizable rug in the shag pink #B96A8A; the rug_shag_pink product is fixed 2500 x 3500 and would not fit between sofa and hall wall). Soft: runs under the sofa's front edge and the armchair. Starts 50 mm clear of the W_shaft corner."
+   "note": "Owner sketch 2026-12-19: moved 400 with the sofa (y 2400 -> 2800, x 925..2925, y 1600..4000). Earlier: Owner sketch pad 2026-12-10 ('Rug': 'Add pink rug'): pink rug between the sofa and the TV wall, x 925..2925, y 1200..3600 (2000 x 2400, generic resizable rug in the shag pink #B96A8A; the rug_shag_pink product is fixed 2500 x 3500 and would not fit between sofa and hall wall). Soft: runs under the sofa's front edge and the armchair. Starts 50 mm clear of the W_shaft corner."
   },
   {
    "id": "L_armchair",
@@ -81,7 +81,7 @@
    "id": "L_wall_art_1",
    "type": "wall_art",
    "x": 15,
-   "y": 1640,
+   "y": 2040,
    "rotation": 90,
    "w": 500,
    "d": 30,
@@ -89,13 +89,13 @@
    "label": "Large pale-pink square",
    "z0": 1685,
    "art": "colour_block/pink_large",
-   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left"
+   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left Moved 400 towards the garden with the sofa (owner sketch 2026-12-19)."
   },
   {
    "id": "L_wall_art_2",
    "type": "wall_art",
    "x": 15,
-   "y": 1190,
+   "y": 1590,
    "rotation": 90,
    "w": 300,
    "d": 30,
@@ -103,13 +103,13 @@
    "label": "Terracotta portrait panel",
    "z0": 1635,
    "art": "colour_block/terracotta",
-   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left"
+   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left Moved 400 towards the garden with the sofa (owner sketch 2026-12-19)."
   },
   {
    "id": "L_wall_art_3",
    "type": "wall_art",
    "x": 15,
-   "y": 1650,
+   "y": 2050,
    "rotation": 90,
    "w": 300,
    "d": 30,
@@ -117,13 +117,13 @@
    "label": "Pale-yellow portrait panel",
    "z0": 1260,
    "art": "colour_block/yellow",
-   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left"
+   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left Moved 400 towards the garden with the sofa (owner sketch 2026-12-19)."
   },
   {
    "id": "L_wall_art_4",
    "type": "wall_art",
    "x": 15,
-   "y": 2020,
+   "y": 2420,
    "rotation": 90,
    "w": 330,
    "d": 30,
@@ -131,13 +131,13 @@
    "label": "Ochre square",
    "z0": 1050,
    "art": "colour_block/ochre",
-   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left"
+   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left Moved 400 towards the garden with the sofa (owner sketch 2026-12-19)."
   },
   {
    "id": "L_wall_art_5",
    "type": "wall_art",
    "x": 15,
-   "y": 1330,
+   "y": 1730,
    "rotation": 90,
    "w": 250,
    "d": 30,
@@ -145,13 +145,13 @@
    "label": "Peach square",
    "z0": 1345,
    "art": "colour_block/peach",
-   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left"
+   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left Moved 400 towards the garden with the sofa (owner sketch 2026-12-19)."
   },
   {
    "id": "L_wall_art_6",
    "type": "wall_art",
    "x": 15,
-   "y": 2000,
+   "y": 2400,
    "rotation": 90,
    "w": 260,
    "d": 30,
@@ -159,13 +159,13 @@
    "label": "Dark olive disc",
    "z0": 1410,
    "art": "colour_block/olive_disc",
-   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left"
+   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left Moved 400 towards the garden with the sofa (owner sketch 2026-12-19)."
   },
   {
    "id": "L_wall_art_7",
    "type": "wall_art",
    "x": 15,
-   "y": 1510,
+   "y": 1910,
    "rotation": 90,
    "w": 260,
    "d": 30,
@@ -173,13 +173,13 @@
    "label": "Navy disc",
    "z0": 950,
    "art": "colour_block/navy_disc",
-   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left"
+   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left Moved 400 towards the garden with the sofa (owner sketch 2026-12-19)."
   },
   {
    "id": "L_wall_art_8",
    "type": "wall_art",
    "x": 15,
-   "y": 1740,
+   "y": 2140,
    "rotation": 90,
    "w": 130,
    "d": 30,
@@ -187,13 +187,13 @@
    "label": "Small blue portrait panel",
    "z0": 1035,
    "art": "colour_block/blue",
-   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left"
+   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left Moved 400 towards the garden with the sofa (owner sketch 2026-12-19)."
   },
   {
    "id": "L_wall_art_9",
    "type": "wall_art",
    "x": 15,
-   "y": 1210,
+   "y": 1610,
    "rotation": 90,
    "w": 130,
    "d": 30,
@@ -201,7 +201,7 @@
    "label": "Small brick-red square",
    "z0": 1155,
    "art": "colour_block/red_small",
-   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left"
+   "note": "Owner 2026-12-11: colour-block panel group (product wall_art_colour_block_panels) centred above the sofa on W_left Moved 400 towards the garden with the sofa (owner sketch 2026-12-19)."
   },
   {
    "id": "L_pebble_low",

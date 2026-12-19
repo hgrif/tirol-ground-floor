@@ -201,12 +201,15 @@ _ITEMS: tuple[LibraryItem, ...] = (
             "backless chaise, on the RIGHT seen from the front. Not resizable. Own model only (GLB, catalog); the "
             "variant Blender builds still draw it as a plain L sofa."),
     _i("sofa_fat_joe_u", "U-sofa Fat Joe, chaise on both ends (tufted velvet)", "living", 3200, 1700, 670,
-       clearance={"front": 450}, l_leg=1000, shape="u",
+       clearance={"front": 450}, l_leg=1000, shape="u", resizable=True, min_w=3200, max_w=4400,
        note="Owner 2026-12-10: alternative to sofa_fat_joe with a second chaise instead of the arm: the 3200 backed "
             "run (back at local +y) with a backless 1000 x 1700 chaise at each end, open towards the front (-y). "
             "Same tufted velvet; our own design from the Fat Joe parts, not a Loods 5 product. Footprint: U "
-            "(shape 'u', both chaises l_leg deep), inner seating well 1200 x 700. Not resizable. Own model only "
-            "(GLB, catalog); the variant Blender builds still draw it as a plain L sofa."),
+            "(shape 'u', both chaises l_leg deep), inner seating well 1200 x 700 at the default 3200. Resizable in w "
+            "only (3200-4400, owner sketch 2026-12-19 'bigger couch' on optie_2): being our own modular build, a "
+            "longer backed run = extra seat modules between the two 1000 x 1700 chaises; d and the chaises stay. "
+            "Own model (GLB, catalog) is built at 3200 and stretched along w by Pascal; Blender's Fat Joe builder "
+            "is parametric in w."),
     _i("sofa_l_rose_velvet", "L sofa, dusty-rose velvet, low rail backs (owner photo)", "living", 3000, 3150, 880,
        clearance={"front": 450}, resizable=True, min_w=2400, max_w=3800, l_leg=1050, shape="l",
        note="Owner pick 2026-12-10 from the inspiration photo data/inspiratie/tirol-woonkamer/27_504121752061968349.jpg "
@@ -249,6 +252,10 @@ _ITEMS: tuple[LibraryItem, ...] = (
        min_w=450, max_w=1200,
        note="Loose footrest / extra seat; soft = may stand in a sofa's front zone (it is moved, not walked around)."),
     _i("coffee_table", "Coffee table", "living", 1200, 600, 420, soft=True),
+    _i("side_table", "Side table, round (pedestal)", "living", 450, 450, 520, soft=True, resizable=True, min_w=350,
+       max_w=600, shape="circle",
+       note="Small round side table beside an armchair or sofa (owner sketch 2026-12-19 'Seats' on optie_3: 'green "
+            "is a small table'). Generic, no product picked: top ~450 dia, ~520 high. Soft (light, moved around)."),
     _i("tv_unit", "TV / media unit", "living", 1800, 420, 500, clearance={"front": 600}),
     _i("tv_wall", "TV, wall-mounted (65\", flat bracket)", "living", 1450, 60, 830, z0=750, soft=True,
        resizable=True, min_w=900, max_w=1900,
