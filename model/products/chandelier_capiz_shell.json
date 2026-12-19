@@ -1,0 +1,45 @@
+{
+  "$schema": "product.schema.json",
+  "id": "chandelier_capiz_shell",
+  "name": "Capiz/mother-of-pearl shell chandelier (round tiers of hanging discs)",
+  "kind": "lighting",
+  "status": "candidate",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "",
+  "retrieved": "2026-12-19",
+  "library_keys": [],
+  "implied_by": [],
+  "dimensions_mm": {
+    "estimated": {
+      "d": 450,
+      "h": 600
+    },
+    "source": "Typical size for this kind of fitting, not measured from the photo (no listing, brand unknown). Confidence: estimate."
+  },
+  "colour": {
+    "name": "pearl white",
+    "hex": "",
+    "source": "described from the photo, not pixel-sampled yet"
+  },
+  "model3d": {
+    "kind": "none",
+    "builder": "",
+    "glb": "",
+    "note": "Not drawn yet: lighting plans would need a fixture builder for this shape."
+  },
+  "photos": [
+    {
+      "path": "data/products/chandelier_capiz_shell/01_front.jpg",
+      "view": "front",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-19",
+      "note": "Owner's inspiratie board (data/inspiratie/tirol-keuken/61_504121752061670719.jpg). Kitchen board: shell chandelier over a dining nook with a bench and pale-blue table."
+    }
+  ],
+  "notes": "Ceiling lamp from the owner's inspiratie boards, added as a candidate on 2026-12-19 (owner: 'add all'). Not used by any lighting plan yet; brand and shop unknown. Dining or nook pendant; sparkly, light diffuse."
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "product.schema.json",
+  "id": "pendant_brass_glass_cluster",
+  "name": "Cluster of small brass and glass pendants over an island",
+  "kind": "lighting",
+  "status": "candidate",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "",
+  "retrieved": "2026-12-19",
+  "library_keys": [],
+  "implied_by": [],
+  "dimensions_mm": {
+    "estimated": {
+      "spread_w": 1200,
+      "shade_d": 150
+    },
+    "source": "Typical size for this kind of fitting, not measured from the photo (no listing, brand unknown). Confidence: estimate."
+  },
+  "colour": {
+    "name": "brass, clear/amber glass",
+    "hex": "",
+    "source": "described from the photo, not pixel-sampled yet"
+  },
+  "model3d": {
+    "kind": "none",
+    "builder": "",
+    "glb": "",
+    "note": "Not drawn yet: lighting plans would need a fixture builder for this shape."
+  },
+  "photos": [
+    {
+      "path": "data/products/pendant_brass_glass_cluster/01_three_quarter.png",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-19",
+      "note": "Owner's inspiratie board (data/inspiratie/tirol-keuken/13_504121752062823026.png). Kitchen board (Instagram screenshot): cluster of small brass-and-glass pendants over a kitchen island."
+    }
+  ],
+  "notes": "Ceiling lamp from the owner's inspiratie boards, added as a candidate on 2026-12-19 (owner: 'add all'). Not used by any lighting plan yet; brand and shop unknown. Screenshot photo, low resolution: shape only indicative."
+}

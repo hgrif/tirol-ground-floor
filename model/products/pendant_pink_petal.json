@@ -1,0 +1,53 @@
+{
+  "$schema": "product.schema.json",
+  "id": "pendant_pink_petal",
+  "name": "Pink petal/fan pendant (flat, ruffled shade of overlapping pink petals)",
+  "kind": "lighting",
+  "status": "candidate",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "",
+  "retrieved": "2026-12-19",
+  "library_keys": [],
+  "implied_by": [],
+  "dimensions_mm": {
+    "estimated": {
+      "shade_d": 700,
+      "shade_h": 250
+    },
+    "source": "Typical size for this kind of fitting, not measured from the photo (no listing, brand unknown). Confidence: estimate."
+  },
+  "colour": {
+    "name": "dusty pink",
+    "hex": "",
+    "source": "described from the photo, not pixel-sampled yet"
+  },
+  "model3d": {
+    "kind": "none",
+    "builder": "",
+    "glb": "",
+    "note": "Not drawn yet: lighting plans would need a fixture builder for this shape."
+  },
+  "photos": [
+    {
+      "path": "data/products/pendant_pink_petal/01_three_quarter.jpg",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-19",
+      "note": "Owner's inspiratie board (data/inspiratie/tirol-woonkamer/24_504121752061980084.jpg). Living-room board: pink petal pendant over a sofa corner."
+    },
+    {
+      "path": "data/products/pendant_pink_petal/02_three_quarter.jpg",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-19",
+      "note": "Owner's inspiratie board (data/inspiratie/tirol-woonkamer/40_504121752061752633.jpg). Same room, other crop (same pendant)."
+    }
+  ],
+  "notes": "Ceiling lamp from the owner's inspiratie boards, added as a candidate on 2026-12-19 (owner: 'add all'). Not used by any lighting plan yet; brand and shop unknown. Statement pendant for the living-room seating; colour matches the pink rail of track_lights_colour_rails."
+}

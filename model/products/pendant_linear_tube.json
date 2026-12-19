@@ -1,0 +1,45 @@
+{
+  "$schema": "product.schema.json",
+  "id": "pendant_linear_tube",
+  "name": "Linear opal tube pendant on two black rods",
+  "kind": "lighting",
+  "status": "candidate",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "",
+  "retrieved": "2026-12-19",
+  "library_keys": [],
+  "implied_by": [],
+  "dimensions_mm": {
+    "estimated": {
+      "length": 1200,
+      "tube_d": 80
+    },
+    "source": "Typical size for this kind of fitting, not measured from the photo (no listing, brand unknown). Confidence: estimate."
+  },
+  "colour": {
+    "name": "opal white tube, black rods",
+    "hex": "",
+    "source": "described from the photo, not pixel-sampled yet"
+  },
+  "model3d": {
+    "kind": "none",
+    "builder": "",
+    "glb": "",
+    "note": "Not drawn yet: lighting plans would need a fixture builder for this shape."
+  },
+  "photos": [
+    {
+      "path": "data/products/pendant_linear_tube/01_three_quarter.jpg",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-19",
+      "note": "Owner's inspiratie board (data/inspiratie/tirol-keuken/35_504121752062016429.jpg). Kitchen board: linear tube along a galley island (yellow-green fronts, ribbed wood island end)."
+    }
+  ],
+  "notes": "Ceiling lamp from the owner's inspiratie boards, added as a candidate on 2026-12-19 (owner: 'add all'). Not used by any lighting plan yet; brand and shop unknown. Lengthwise over a long island or table."
+}

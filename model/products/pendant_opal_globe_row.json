@@ -1,0 +1,44 @@
+{
+  "$schema": "product.schema.json",
+  "id": "pendant_opal_globe_row",
+  "name": "Opal-glass globe pendants on thin cords, hung as a row of three",
+  "kind": "lighting",
+  "status": "candidate",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "",
+  "retrieved": "2026-12-19",
+  "library_keys": [],
+  "implied_by": [],
+  "dimensions_mm": {
+    "estimated": {
+      "globe_d": 250
+    },
+    "source": "Typical size for this kind of fitting, not measured from the photo (no listing, brand unknown). Confidence: estimate."
+  },
+  "colour": {
+    "name": "opal white",
+    "hex": "",
+    "source": "described from the photo, not pixel-sampled yet"
+  },
+  "model3d": {
+    "kind": "none",
+    "builder": "",
+    "glb": "",
+    "note": "Not drawn yet: lighting plans would need a fixture builder for this shape."
+  },
+  "photos": [
+    {
+      "path": "data/products/pendant_opal_globe_row/01_front.jpg",
+      "view": "front",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-19",
+      "note": "Owner's inspiratie board (data/inspiratie/tirol-keuken/34_504121752062030336.jpg). Kitchen board: three opal globes over a kitchen island under a pink ceiling."
+    }
+  ],
+  "notes": "Ceiling lamp from the owner's inspiratie boards, added as a candidate on 2026-12-19 (owner: 'add all'). Not used by any lighting plan yet; brand and shop unknown. Simple island/counter row; three ceiling points or one canopy with a bar."
+}

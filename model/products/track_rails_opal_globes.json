@@ -1,0 +1,46 @@
+{
+  "$schema": "product.schema.json",
+  "id": "track_rails_opal_globes",
+  "name": "Coloured rails (black, pink, orange) with opal globe pendants on coloured cords",
+  "kind": "lighting",
+  "status": "candidate",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "",
+  "retrieved": "2026-12-19",
+  "library_keys": [],
+  "implied_by": [],
+  "dimensions_mm": {
+    "estimated": {
+      "globe_d_small": 150,
+      "globe_d_large": 250,
+      "drop_max": 900
+    },
+    "source": "Typical size for this kind of fitting, not measured from the photo (no listing, brand unknown). Confidence: estimate."
+  },
+  "colour": {
+    "name": "rails black/pink/orange; opal globes; cords orange, blue, green",
+    "hex": "",
+    "source": "described from the photo, not pixel-sampled yet"
+  },
+  "model3d": {
+    "kind": "none",
+    "builder": "",
+    "glb": "",
+    "note": "Not drawn yet: lighting plans would need a fixture builder for this shape."
+  },
+  "photos": [
+    {
+      "path": "data/products/track_rails_opal_globes/01_three_quarter.jpg",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-19",
+      "note": "Owner's inspiratie board (data/inspiratie/tirol-woonkamer/04_504121752062904346.jpg). Living-room board: the same three-rail family as track_lights_colour_rails, here with opal globes on coloured cords instead of spots."
+    }
+  ],
+  "notes": "Ceiling lamp from the owner's inspiratie boards, added as a candidate on 2026-12-19 (owner: 'add all'). Not used by any lighting plan yet; brand and shop unknown. Globe-pendant version of track_lights_colour_rails (same rails, other heads); could mix with the spots on one rail."
+}

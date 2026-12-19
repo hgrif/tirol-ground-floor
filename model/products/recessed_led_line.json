@@ -1,0 +1,44 @@
+{
+  "$schema": "product.schema.json",
+  "id": "recessed_led_line",
+  "name": "Recessed linear LED line in the ceiling",
+  "kind": "lighting",
+  "status": "candidate",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "",
+  "retrieved": "2026-12-19",
+  "library_keys": [],
+  "implied_by": [],
+  "dimensions_mm": {
+    "estimated": {
+      "profile_w": 25
+    },
+    "source": "Typical size for this kind of fitting, not measured from the photo (no listing, brand unknown). Confidence: estimate."
+  },
+  "colour": {
+    "name": "white light line; ceiling in the photo painted green",
+    "hex": "",
+    "source": "described from the photo, not pixel-sampled yet"
+  },
+  "model3d": {
+    "kind": "none",
+    "builder": "",
+    "glb": "",
+    "note": "Not drawn yet: lighting plans would need a fixture builder for this shape."
+  },
+  "photos": [
+    {
+      "path": "data/products/recessed_led_line/01_detail.jpg",
+      "view": "detail",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-19",
+      "note": "Owner's inspiratie board (data/inspiratie/tirol-speelruimte/09_504121752061752657.jpg). Play-room board: one recessed LED line in a dark-green ceiling above a cupboard wall."
+    }
+  ],
+  "notes": "Ceiling lamp from the owner's inspiratie boards, added as a candidate on 2026-12-19 (owner: 'add all'). Not used by any lighting plan yet; brand and shop unknown. A technique rather than a fitting: an aluminium profile plastered into the plasterboard ceiling (extension only, not the concrete slab)."
+}

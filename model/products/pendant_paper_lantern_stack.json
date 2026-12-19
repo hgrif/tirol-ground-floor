@@ -1,0 +1,46 @@
+{
+  "$schema": "product.schema.json",
+  "id": "pendant_paper_lantern_stack",
+  "name": "Stacked rice-paper lantern pendant (three to four globes of varying size on one cord)",
+  "kind": "lighting",
+  "status": "candidate",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "",
+  "retrieved": "2026-12-19",
+  "library_keys": [],
+  "implied_by": [],
+  "dimensions_mm": {
+    "estimated": {
+      "total_h": 1400,
+      "globe_d_max": 450,
+      "globe_d_min": 300
+    },
+    "source": "Typical size for this kind of fitting, not measured from the photo (no listing, brand unknown). Confidence: estimate."
+  },
+  "colour": {
+    "name": "warm white paper",
+    "hex": "",
+    "source": "described from the photo, not pixel-sampled yet"
+  },
+  "model3d": {
+    "kind": "none",
+    "builder": "",
+    "glb": "",
+    "note": "Not drawn yet: lighting plans would need a fixture builder for this shape."
+  },
+  "photos": [
+    {
+      "path": "data/products/pendant_paper_lantern_stack/01_three_quarter.jpg",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-19",
+      "note": "Owner's inspiratie board (data/inspiratie/tirol-woonkamer/05_504121752062875066.jpg). Living-room board: stacked paper lanterns in a pink living room, hung in front of the street windows."
+    }
+  ],
+  "notes": "Ceiling lamp from the owner's inspiratie boards, added as a candidate on 2026-12-19 (owner: 'add all'). Not used by any lighting plan yet; brand and shop unknown. Soft, diffuse glow; fits a high spot (living room, 2.45 m) only with a short drop or over a low table/seat."
+}

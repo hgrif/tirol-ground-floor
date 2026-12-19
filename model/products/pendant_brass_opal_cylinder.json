@@ -1,0 +1,53 @@
+{
+  "$schema": "product.schema.json",
+  "id": "pendant_brass_opal_cylinder",
+  "name": "Slim brass pendant with an opal/ribbed glass cylinder shade",
+  "kind": "lighting",
+  "status": "candidate",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "",
+  "retrieved": "2026-12-19",
+  "library_keys": [],
+  "implied_by": [],
+  "dimensions_mm": {
+    "estimated": {
+      "shade_d": 120,
+      "shade_h": 300
+    },
+    "source": "Typical size for this kind of fitting, not measured from the photo (no listing, brand unknown). Confidence: estimate."
+  },
+  "colour": {
+    "name": "brass with opal glass",
+    "hex": "",
+    "source": "described from the photo, not pixel-sampled yet"
+  },
+  "model3d": {
+    "kind": "none",
+    "builder": "",
+    "glb": "",
+    "note": "Not drawn yet: lighting plans would need a fixture builder for this shape."
+  },
+  "photos": [
+    {
+      "path": "data/products/pendant_brass_opal_cylinder/01_three_quarter.png",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-19",
+      "note": "Owner's inspiratie board (data/inspiratie/tirol-keuken/10_504121752062875065.png). Kitchen board: two slim brass/opal cylinders over an island."
+    },
+    {
+      "path": "data/products/pendant_brass_opal_cylinder/02_three_quarter.jpg",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-19",
+      "note": "Owner's inspiratie board (data/inspiratie/tirol-keuken/22_504121752062128146.jpg). Kitchen board: three ribbed glass cylinders on brass at stepped heights over an island."
+    }
+  ],
+  "notes": "Ceiling lamp from the owner's inspiratie boards, added as a candidate on 2026-12-19 (owner: 'add all'). Not used by any lighting plan yet; brand and shop unknown. Calm island pendant, hung in twos or threes at stepped heights."
+}

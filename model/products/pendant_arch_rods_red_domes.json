@@ -1,0 +1,46 @@
+{
+  "$schema": "product.schema.json",
+  "id": "pendant_arch_rods_red_domes",
+  "name": "Linear pendant: row of brass arches with small oxblood domes",
+  "kind": "lighting",
+  "status": "candidate",
+  "brand": "",
+  "retailer": "",
+  "article": "",
+  "url": "",
+  "price_eur": null,
+  "picked": "",
+  "retrieved": "2026-12-19",
+  "library_keys": [],
+  "implied_by": [],
+  "dimensions_mm": {
+    "estimated": {
+      "total_w": 1600,
+      "dome_d": 200,
+      "total_h": 700
+    },
+    "source": "Typical size for this kind of fitting, not measured from the photo (no listing, brand unknown). Confidence: estimate."
+  },
+  "colour": {
+    "name": "oxblood domes, brass/dark-red arches",
+    "hex": "",
+    "source": "described from the photo, not pixel-sampled yet"
+  },
+  "model3d": {
+    "kind": "none",
+    "builder": "",
+    "glb": "",
+    "note": "Not drawn yet: lighting plans would need a fixture builder for this shape."
+  },
+  "photos": [
+    {
+      "path": "data/products/pendant_arch_rods_red_domes/01_three_quarter.jpg",
+      "view": "three_quarter",
+      "context": "in_situ",
+      "method": "owner_upload",
+      "retrieved": "2026-12-19",
+      "note": "Owner's inspiratie board (data/inspiratie/tirol-keuken/28_504121752062056092.jpg). Kitchen board: arched-rod pendant with oxblood domes over an oval wooden dining table."
+    }
+  ],
+  "notes": "Ceiling lamp from the owner's inspiratie boards, added as a candidate on 2026-12-19 (owner: 'add all'). Not used by any lighting plan yet; brand and shop unknown. Long dining-table pendant (one ceiling point, ~1.6 m spread); oxblood echoes floor_lamp_bobbin_dome_oxblood."
+}
