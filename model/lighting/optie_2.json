@@ -316,7 +316,9 @@
    "y": 11600,
    "z": 1450,
    "lumens": 1200,
-   "note": "Ceiling point over the centre of the 2400 organic table (D_table); underside 700 above the table."
+   "note": "Ceiling point over the centre of the 2400 organic table (D_table); underside 700 above the table. Fitting: pendant_arch_rods_red_domes (model/products/pendant_arch_rods_red_domes.json). Chosen by Claude on the owner's request ('you chose', 2026-12-19) from the inspiratie candidates.",
+   "product": "pendant_arch_rods_red_domes",
+   "color": "#3E1713"
   },
   {
    "id": "LF_din_dl_1",

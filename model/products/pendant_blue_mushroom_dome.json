@@ -3,13 +3,13 @@
   "id": "pendant_blue_mushroom_dome",
   "name": "Glossy cobalt mushroom/half-globe pendant, hung as a pair",
   "kind": "lighting",
-  "status": "candidate",
+  "status": "owner_pick",
   "brand": "",
   "retailer": "",
   "article": "",
   "url": "",
   "price_eur": null,
-  "picked": "",
+  "picked": "2026-12-19",
   "retrieved": "2026-12-19",
   "library_keys": [],
   "implied_by": [],
@@ -22,8 +22,8 @@
   },
   "colour": {
     "name": "cobalt blue gloss",
-    "hex": "",
-    "source": "described from the photo, not pixel-sampled yet"
+    "hex": "#152141",
+    "source": "pixel median of (320..363, 153..174) on the upper dome in data/products/pendant_blue_mushroom_dome/01_three_quarter.jpg"
   },
   "model3d": {
     "kind": "none",
@@ -41,5 +41,5 @@
       "note": "Owner's inspiratie board (data/inspiratie/tirol-keuken/15_504121752062823018.jpg). Kitchen board: two cobalt domes at different heights over a kitchen island."
     }
   ],
-  "notes": "Ceiling lamp from the owner's inspiratie boards, added as a candidate on 2026-12-19 (owner: 'add all'). Not used by any lighting plan yet; brand and shop unknown. Island or dining pendant; a pair at two heights as in the photo."
+  "notes": "Ceiling lamp from the owner's inspiratie boards, added 2026-12-19; Chosen by Claude on the owner's request ('you chose', 2026-12-19) from the inspiratie candidates. Used in model/lighting (fixtures with \"product\": \"pendant_blue_mushroom_dome\"); brand and shop unknown. Island or dining pendant; a pair at two heights as in the photo."
 }

@@ -307,7 +307,9 @@
    "y": 7950,
    "z": 1450,
    "lumens": 1000,
-   "note": "House end of the 2.40 m table, on the slab (existing ceiling point or surface duct); underside 700 above the table."
+   "note": "House end of the 2.40 m table, on the slab (existing ceiling point or surface duct); underside 700 above the table. Fitting: pendant_blue_mushroom_dome (model/products/pendant_blue_mushroom_dome.json). Chosen by Claude on the owner's request ('you chose', 2026-12-19) from the inspiratie candidates.",
+   "product": "pendant_blue_mushroom_dome",
+   "color": "#152141"
   },
   {
    "id": "LF_din_pendant_ext",
@@ -318,7 +320,9 @@
    "y": 9670,
    "z": 1450,
    "lumens": 1000,
-   "note": "Garden end of the table, just outside the lichtstraat (edge y 9490) in the plasterboard ceiling; the table runs under the lightwell between the two pendants."
+   "note": "Garden end of the table, just outside the lichtstraat (edge y 9490) in the plasterboard ceiling; the table runs under the lightwell between the two pendants. Fitting: pendant_blue_mushroom_dome (model/products/pendant_blue_mushroom_dome.json). Chosen by Claude on the owner's request ('you chose', 2026-12-19) from the inspiratie candidates.",
+   "product": "pendant_blue_mushroom_dome",
+   "color": "#152141"
   },
   {
    "id": "LF_strip_track",

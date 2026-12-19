@@ -5391,15 +5391,18 @@
   },
   {
    "id": "LF_liv_ceiling",
-   "type": "ceiling_light",
-   "mount": "surface",
+   "type": "pendant",
+   "mount": "pendant",
    "points": [
     [
      2600.0,
      5900.0
     ]
    ],
-   "ceiling": 2450.0
+   "ceiling": 2450.0,
+   "z": 2150.0,
+   "color": "#AD7B59",
+   "product": "pendant_pink_petal"
   },
   {
    "id": "LF_liv_wall_1",
@@ -5632,7 +5635,8 @@
    ],
    "ceiling": 2350.0,
    "z": 1450.0,
-   "color": "#B5651D"
+   "color": "#B5651D",
+   "product": "pendant_amber_dome"
   },
   {
    "id": "LF_din_dl_1",

@@ -194,12 +194,15 @@
   },
   {
    "id": "LF_liv_ceiling",
-   "type": "ceiling_light",
+   "type": "pendant",
    "group": "G_liv_main",
    "circuit": "C1",
    "x": 2600,
    "y": 5900,
-   "note": "Surface ceiling light over the open back half (play zone / reading chair), from an existing slab point if one is near."
+   "note": "Pendant over the open back half (play zone / reading chair), from an existing slab point if one is near. Fitting: pendant_pink_petal (model/products/pendant_pink_petal.json). Chosen by Claude on the owner's request ('you chose', 2026-12-19) from the inspiratie candidates. Underside 2150 (>= 2000 over open floor; ceiling 2450, flat petal shade ~250).",
+   "z": 2150,
+   "product": "pendant_pink_petal",
+   "color": "#AD7B59"
   },
   {
    "id": "LF_liv_wall_1",
@@ -332,7 +335,8 @@
    "z": 1450,
    "lumens": 1200,
    "color": "#B5651D",
-   "note": "Ceiling point over the centre of the organic 2500 table; underside 700 above the table. Blender: amber glass dome (colour from data/inspiratie/tirol-meubels/01, an amber mushroom pendant over a dining table)."
+   "note": "Ceiling point over the centre of the organic 2500 table; underside 700 above the table. Blender: amber glass dome (colour from data/inspiratie/tirol-meubels/01, an amber mushroom pendant over a dining table). Fitting: pendant_amber_dome (model/products/pendant_amber_dome.json). Chosen by Claude on the owner's request ('you chose', 2026-12-19) from the inspiratie candidates.",
+   "product": "pendant_amber_dome"
   },
   {
    "id": "LF_din_dl_1",

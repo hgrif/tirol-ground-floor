@@ -3,13 +3,13 @@
   "id": "pendant_pink_petal",
   "name": "Pink petal/fan pendant (flat, ruffled shade of overlapping pink petals)",
   "kind": "lighting",
-  "status": "candidate",
+  "status": "owner_pick",
   "brand": "",
   "retailer": "",
   "article": "",
   "url": "",
   "price_eur": null,
-  "picked": "",
+  "picked": "2026-12-19",
   "retrieved": "2026-12-19",
   "library_keys": [],
   "implied_by": [],
@@ -22,8 +22,8 @@
   },
   "colour": {
     "name": "dusty pink",
-    "hex": "",
-    "source": "described from the photo, not pixel-sampled yet"
+    "hex": "#AD7B59",
+    "source": "pixel median of (1250..1300, 235..260) on the lit petal face in data/products/pendant_pink_petal/01_three_quarter.jpg"
   },
   "model3d": {
     "kind": "none",
@@ -49,5 +49,5 @@
       "note": "Owner's inspiratie board (data/inspiratie/tirol-woonkamer/40_504121752061752633.jpg). Same room, other crop (same pendant)."
     }
   ],
-  "notes": "Ceiling lamp from the owner's inspiratie boards, added as a candidate on 2026-12-19 (owner: 'add all'). Not used by any lighting plan yet; brand and shop unknown. Statement pendant for the living-room seating; colour matches the pink rail of track_lights_colour_rails."
+  "notes": "Ceiling lamp from the owner's inspiratie boards, added 2026-12-19; Chosen by Claude on the owner's request ('you chose', 2026-12-19) from the inspiratie candidates. Used in model/lighting (fixtures with \"product\": \"pendant_pink_petal\"); brand and shop unknown. Statement pendant for the living-room seating; colour matches the pink rail of track_lights_colour_rails."
 }

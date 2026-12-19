@@ -351,7 +351,9 @@
    "item": "V_pendant_dining",
    "z": 1450,
    "lumens": 1200,
-   "note": "Ceiling point over the centre of the D140 round table (V_pendant_dining); underside 700 above the table."
+   "note": "Ceiling point over the centre of the D140 round table (V_pendant_dining); underside 700 above the table. Fitting: chandelier_capiz_shell (model/products/chandelier_capiz_shell.json). Chosen by Claude on the owner's request ('you chose', 2026-12-19) from the inspiratie candidates.",
+   "product": "chandelier_capiz_shell",
+   "color": "#B2AA9C"
   },
   {
    "id": "LF_din_dl_1",

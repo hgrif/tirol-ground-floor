@@ -22,7 +22,7 @@ Checks: 0 errors · 2 warnings · 2 info
 
 | room | zone | m² | lm | lm/m² | target | ~lux |
 |---|---|--:|--:|--:|--:|--:|
-| R_living Living room | living | 27.7 | 5100 | 184 | 150 | 74 |
+| R_living Living room | living | 27.7 | 4700 | 170 | 150 | 68 |
 | R_hall Hall (1985: cross partition at y 3265) | hall | 5.2 | 1200 | 230 | 100 | 92 |
 | R_toilet WC | wc | 1.1 | 600 | 570 | 150 | 228 |
 | R_meterkast Meter cupboard | technical | 0.3 | 300 | 1024 | 50 | 410 |
@@ -37,7 +37,7 @@ Checks: 0 errors · 2 warnings · 2 info
 
 | group | name | fixtures | lm | dim | switched from |
 |---|---|--:|--:|---|---|
-| G_liv_main | Living: track over the sofa + ceiling light at the play end | 2 | 3450 | yes | SW_living |
+| G_liv_main | Living: track over the sofa + ceiling light at the play end | 2 | 3050 | yes | SW_living |
 | G_liv_mood | Living: wall lights, picture light, sofa floor lamp | 4 | 1650 | yes | SW_living |
 | G_strip | Kitchen strip: pink surface rail with spots | 1 | 2250 | yes | SW_kitchen_party, SW_kitchen_store |
 | G_kit_pendant | Kitchen: orange suspended rail at the cook's side of the counter | 1 | 2250 | yes | SW_kitchen_party, SW_kitchen_store |

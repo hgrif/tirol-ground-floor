@@ -305,9 +305,11 @@
    "circuit": "C4",
    "z": 1450,
    "lumens": 1200,
-   "note": "Ceiling point over the centre of the 2800 table (owner 2026-12-08: no lamp items in the model); underside 700 above the table.",
+   "note": "Ceiling point over the centre of the 2800 table (owner 2026-12-08: no lamp items in the model); underside 700 above the table. Fitting: pendant_arch_rods_red_domes (model/products/pendant_arch_rods_red_domes.json). Chosen by Claude on the owner's request ('you chose', 2026-12-19) from the inspiratie candidates.",
    "x": -2052,
-   "y": 11601
+   "y": 11601,
+   "product": "pendant_arch_rods_red_domes",
+   "color": "#3E1713"
   },
   {
    "id": "LF_din_dl_1",
