@@ -46,6 +46,7 @@
   <div class="views" id="views">
     <button data-view="top">Bovenaanzicht</button>
     <button data-view="bird">Vogelvlucht</button>
+    <button id="quality" type="button" title="Hoog: zachte zonschaduwen en omgevingsocclusie. Laag: lichter voor telefoon of tablet.">Kwaliteit: hoog</button>
   </div>
 </header>
 <main>
@@ -57,16 +58,25 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
 const $ = (s) => document.querySelector(s);
 const canvas = $("#c"), statusEl = $("#status"), msgEl = $("#msg"), barEl = $("#bar i"), errEl = $("#err");
 
 // ---- scene -------------------------------------------------------------------------------
+// Large screen with a mouse: high quality by default (and quiet preloading below); phones/tablets start on low.
+const LARGE = matchMedia("(min-width: 900px) and (pointer: fine)").matches;
+let quality = LARGE ? "high" : "low";   // in memory only (the page keeps no local storage)
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
+renderer.toneMappingExposure = 0.9;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 500);
 const controls = new OrbitControls(camera, canvas);
@@ -74,17 +84,88 @@ controls.enableDamping = true;
 controls.screenSpacePanning = true;
 controls.maxPolarAngle = Math.PI / 2 - 0.02; // stay above the floor
 
-// Soft, shadow-free lighting that reads without an HDRI.
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.5));
-const sun = new THREE.DirectionalLight(0xfff4e5, 1.6); sun.position.set(-4, 9, 6); scene.add(sun);
-const fill = new THREE.DirectionalLight(0xdfe8ff, 0.7); fill.position.set(6, 5, -5); scene.add(fill);
+// Image-based light from a procedural studio room (RoomEnvironment: geometry only, no HDRI download), used for
+// lighting and reflections, not as the background. A weak hemisphere + fill keep the old overall exposure; the sun
+// is the only shadow caster.
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+pmrem.dispose();
+scene.environmentIntensity = 0.25;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 0.35));
+const SUN_DIR = new THREE.Vector3(-5, 6, 7).normalize();   // ~37° high, from the front left: walls cast readable shadows
+const sun = new THREE.DirectionalLight(0xfff4e5, 3.0);
+sun.position.copy(SUN_DIR).multiplyScalar(20);
+sun.castShadow = true;
+sun.shadow.bias = -0.0008;
+sun.shadow.normalBias = 0.05;   // metres; kills acne (rings on the lawn at the 1024 map) without visible peter-panning
+scene.add(sun, sun.target);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.25); fill.position.set(6, 5, -5); scene.add(fill);
+
+// Fit the sun's orthographic shadow camera around the house (+ a margin for the terrace and garden near it).
+function fitSun(hb) {
+  const b = hb.clone().expandByVector(new THREE.Vector3(3, 0, 3));
+  const sphere = b.getBoundingSphere(new THREE.Sphere());
+  const r = sphere.radius;
+  sun.target.position.copy(sphere.center);
+  sun.position.copy(sphere.center).addScaledVector(SUN_DIR, r + 10);
+  const cam = sun.shadow.camera;
+  cam.left = -r; cam.right = r; cam.top = r; cam.bottom = -r;
+  cam.near = 0.5; cam.far = 2 * r + 20;
+  cam.updateProjectionMatrix();
+  sun.target.updateMatrixWorld();
+  sun.shadow.needsUpdate = true;
+}
+
+// Ambient occlusion (high quality only): beauty pass into a multisampled half-float target, GTAO, then OutputPass
+// does the tone mapping + sRGB conversion that the renderer does itself when drawing straight to the canvas.
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
+composer.addPass(new RenderPass(scene, camera));
+const gtao = new GTAOPass(scene, camera, 1, 1);
+gtao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.5, thickness: 1.0, scale: 1.0, samples: 16 });
+gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
+gtao.blendIntensity = 0.85;
+composer.addPass(gtao);
+composer.addPass(new OutputPass());
+
+function applyQuality() {
+  const high = quality === "high";
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, high ? 2 : 1.5));
+  const size = high ? 2048 : 1024;
+  if (sun.shadow.mapSize.x !== size) {
+    sun.shadow.mapSize.set(size, size);
+    if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
+  }
+  const btn = $("#quality");
+  btn.textContent = "Kwaliteit: " + (high ? "hoog" : "laag");
+  btn.setAttribute("aria-pressed", String(high));
+  applyTheme();
+  resize();
+}
 
 function isDark() {
   const t = document.documentElement.dataset.theme;
   return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
 }
+// ACES (three.js r170 shader) and its inverse: through the composer the background is tone mapped by OutputPass,
+// so feed it the colour that ACES maps back onto the page's --bg. (Drawn straight to the canvas, the clear colour
+// is not tone mapped.)
+const ACES_IN = new THREE.Matrix3().fromArray([0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777]);
+const ACES_OUT = new THREE.Matrix3().fromArray([1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602]);
+const ACES_IN_INV = ACES_IN.clone().invert(), ACES_OUT_INV = ACES_OUT.clone().invert();
+function invertAces(c) {
+  const u = new THREE.Vector3(c.r, c.g, c.b).applyMatrix3(ACES_OUT_INV);
+  const inv = (y) => {   // solve RRTAndODTFit(v) = y for v >= 0
+    y = Math.min(Math.max(y, 0), 1.0);
+    const A = 1 - 0.983729 * y, B = 0.0245786 - 0.432951 * y, C = -(0.000090537 + 0.238081 * y);
+    return (-B + Math.sqrt(B * B - 4 * A * C)) / (2 * A);
+  };
+  const v = new THREE.Vector3(inv(u.x), inv(u.y), inv(u.z)).applyMatrix3(ACES_IN_INV)
+    .multiplyScalar(0.6 / renderer.toneMappingExposure);
+  return new THREE.Color().setRGB(Math.max(v.x, 0), Math.max(v.y, 0), Math.max(v.z, 0));
+}
 function applyTheme() {
-  scene.background = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || (isDark() ? "#1d1e1f" : "#f3f1ec"));
+  const bg = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || (isDark() ? "#1d1e1f" : "#f3f1ec"));
+  scene.background = quality === "high" ? invertAces(bg) : bg;
 }
 applyTheme();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
@@ -93,11 +174,18 @@ new MutationObserver(applyTheme).observe(document.documentElement, { attributes:
 function resize() {
   const r = canvas.getBoundingClientRect();
   renderer.setSize(r.width, r.height, false);
+  composer.setPixelRatio(renderer.getPixelRatio());
+  composer.setSize(Math.max(1, r.width), Math.max(1, r.height));
   camera.aspect = r.width / Math.max(1, r.height);
   camera.updateProjectionMatrix();
 }
 new ResizeObserver(resize).observe(canvas);
-resize();
+applyQuality();   // sets pixel ratio + shadow map size, then resizes
+$("#quality").addEventListener("click", () => { quality = quality === "high" ? "low" : "high"; applyQuality(); });
+// Pixel ratio changes (browser zoom, moving to another screen) without a canvas resize.
+(function watchDpr() {
+  matchMedia("(resolution: " + (devicePixelRatio || 1) + "dppx)").addEventListener("change", () => { applyQuality(); watchDpr(); }, { once: true });
+})();
 
 // ---- model loading -----------------------------------------------------------------------
 // Textures load through <img> (TextureLoader), not fetch(blob:) (ImageBitmapLoader): the artifact host's CSP allows
@@ -190,7 +278,16 @@ async function load(plan, quiet) {
   gltf.scene.traverse((o) => {
     if (o.isMesh) {
       const ms = Array.isArray(o.material) ? o.material : [o.material];
-      ms.forEach((m) => { if (m.map) m.map.anisotropy = 4; m.envMapIntensity = 0; });
+      // Glass (transparent / transmissive, incl. merged opal + glass palettes) must not block the sun; photo backdrops (emission-only quads, invisible to
+      // shadows in Blender too) neither cast, receive nor reflect the environment.
+      const glass = (m) => m.transparent || m.transmission > 0 || /glass|glas/i.test(m.name);
+      // gltf-transform merges materials into "PaletteMaterial"s that all carry an emissive palette texture, so the
+      // backdrops are recognised by their object name (Blender: Ext_<side>_photo), not by their material.
+      const backdrop = () => /_photo$|backdrop/i.test(o.name);
+      ms.forEach((m) => { if (m.map) m.map.anisotropy = 4; if (backdrop(m)) m.envMapIntensity = 0; });
+      // Light fittings (LF_/RF_) hang under a ceiling the cut-away model does not have: their shadows read as stray blobs.
+      o.castShadow = !/^(LF|RF)_/.test(o.name) && !ms.some((m) => glass(m) || backdrop(m));
+      o.receiveShadow = !ms.some(backdrop);
     }
   });
   cache.set(plan.name, gltf.scene);
@@ -233,7 +330,7 @@ function tick(now) {
     if (k >= 1) anim = null;
   }
   controls.update();
-  renderer.render(scene, camera);
+  if (quality === "high") composer.render(); else renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }
 controls.addEventListener("start", () => { anim = null; });
@@ -252,6 +349,7 @@ async function select(name, instant) {
     if (model) scene.remove(model);
     model = g; scene.add(g);
     box = houseBox(g, plan);
+    fitSun(box);
     controls.maxDistance = new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3()).length() * 2;
     // All plans share one origin, so switching keeps the current camera; only the first model is framed (from above).
     if (first) frame("top", true);
@@ -298,7 +396,7 @@ try {
 // Preload the other plans quietly once the first one is on screen.
 // Preload the other plans one at a time, and only on larger screens: on a phone four ~5 MB models at once can run
 // out of memory and stall the one being viewed.
-if (matchMedia("(min-width: 900px) and (pointer: fine)").matches) {
+if (LARGE) {
   setTimeout(async () => {
     for (const p of plans) if (p !== current && !cache.has(p.name)) { try { await load(p, true); } catch (e) {} }
   }, 1500);

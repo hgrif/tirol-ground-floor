@@ -15,9 +15,27 @@ Tab tooltips are Dutch translations of the variant titles (`TITLES_NL` in `scrip
   The script never renders.
 - Procedural colours: glTF cannot hold Blender's procedural textures (noise / wave / brick / Voronoi in
   `scripts/blender/materials.py`), so `export_glb` gives each such material a flat base colour for the export only (mean
-  of the style colours in its node chain; owner 2026-12-09, they drew white before). Lighting is the viewer's own, not Cycles.
+  of the style colours in its node chain; owner 2026-12-09, they drew white before). Lighting is the viewer's own, not Cycles (see *Lighting* below).
 - Compression: `@gltf-transform/cli@4.5.1 optimize --compress quantize --texture-compress webp --texture-size 1024`
-  (~24 MB -> ~2 MB per variant). Needs Node (`npx`); without it the GLBs are copied uncompressed with a warning.
+  (model_tirol_main.glb ~50 MB -> 12–18 MB per variant `.json` as published 2026-12-13, incl. ~33 % base64; images are
+  most of it). Needs Node (`npx`); without it the GLBs are copied uncompressed with a warning.
+
+## Lighting (2026-12-19)
+
+The page lights the model itself (no baked light): a procedural studio environment (`RoomEnvironment` via PMREM,
+`scene.environmentIntensity` 0.25) for soft light and reflections, a weak hemisphere + fill light, and one sun
+(from the front left, ~37° high) with soft shadow maps fitted to the house box on every plan switch. **Kwaliteit**
+button: *hoog* (default on large screens with a mouse) adds GTAO ambient occlusion through an EffectComposer and a
+2048 shadow map; *laag* (default on phones/tablets) renders straight to the canvas with a 1024 map, pixel ratio ≤ 1.5.
+Measured 2026-12-19: ~35 fps on *hoog* at 2× DPR (M2 Max, optie_1). All of it is plain three.js addons: no WebAssembly,
+no extra downloads, so the CSP below still holds.
+- Shadow casting is decided per mesh name, because `gltf-transform optimize` merges materials into `PaletteMaterial`s
+  that all carry an emissive texture: backdrops are `Ext_*_photo` (no cast/receive, no environment), light fittings
+  `LF_*`/`RF_*` cast none (they hang under a ceiling the cut-away model has not got), transparent/transmissive
+  palettes (glass, opal) cast none.
+- Local check with the CSP and screenshots: a static server sending the CSP header below plus a Playwright script
+  (`uv run --group shots …`, Chromium with `--use-angle=swiftshader`); software GL is slow, so judge looks there
+  and frame rate in a real browser.
 
 ## Rebuild after a plan or variant changes
 
