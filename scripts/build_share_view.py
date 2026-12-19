@@ -17,6 +17,7 @@ import json
 import shutil
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -189,9 +190,31 @@ def main() -> int:
     # source hashes of this bundle; after publishing: `tirol share-view-status --mark-published <version>`
     (a.out / "source.json").write_text(json.dumps(sources, indent=1) + "\n")
     (a.out / "plans.json").write_text(json.dumps({"plans": manifest}, indent=1))
-    shutil.copyfile(PAGE, a.out / "index.html")
+    (a.out / "index.html").write_text(PAGE.read_text().replace("__UPDATED__", updated_nl()))  # build date on the page
     print(f"wrote {a.out} ({len(manifest)} plans)")
     return 0
+
+
+NL_MONTHS = [
+    "januari",
+    "februari",
+    "maart",
+    "april",
+    "mei",
+    "juni",
+    "juli",
+    "augustus",
+    "september",
+    "oktober",
+    "november",
+    "december",
+]
+
+
+def updated_nl(d: date | None = None) -> str:
+    """'Bijgewerkt 19 december 2026': the build date (local), shown in the page header."""
+    d = d or date.today()
+    return f"Bijgewerkt {d.day} {NL_MONTHS[d.month - 1]} {d.year}"
 
 
 if __name__ == "__main__":

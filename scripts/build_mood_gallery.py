@@ -15,6 +15,7 @@ import base64
 import html
 import io
 import json
+from datetime import date
 from pathlib import Path
 
 from PIL import Image
@@ -151,6 +152,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-body)}
 header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:24px 20px 12px;max-width:1900px;margin:0 auto}
 h1{font:600 28px/1.15 var(--font-display);margin:0;text-wrap:balance}
 header p{margin:4px 0 0;color:var(--muted)}
+header p.updated{font-size:13px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
 .seg button{font:inherit;border:0;background:transparent;color:var(--ink);padding:8px 14px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
@@ -192,6 +194,7 @@ h2{font:600 19px/1.2 var(--font-display);margin:0 0 8px}
   <div>
     <h1>__TITLE__</h1>
     <p>Five ground-floor options, five shared eye-level views each, followed by views only that option has. Click an image to enlarge it; ← → step through the option's views, ↑ ↓ switch option.</p>
+    <p class="updated">__UPDATED__</p>
   </div>
   <div class="seg" role="group" aria-label="Image source">
     <button id="t-mood" type="button" aria-pressed="true">Mood</button>
@@ -311,7 +314,8 @@ def render_page(title: str, img: dict, checks: dict) -> str:
         f"const CHECKS={_js_json(checks, ensure_ascii=False)};\n"
         f"const IMG={_js_json(img)};"
     )
-    return HEAD.replace("__TITLE__", html.escape(title)) + js + SCRIPT
+    updated = f"Updated {date.today():%-d %B %Y}"  # build date (local)
+    return HEAD.replace("__TITLE__", html.escape(title)).replace("__UPDATED__", updated) + js + SCRIPT
 
 
 def main() -> None:

@@ -27,6 +27,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import date
 from functools import cache
 from pathlib import Path
 
@@ -746,7 +747,8 @@ def page() -> Path:
     data = _inline({"px_per_m": PX_PER_M, "items": items(), "materials": materials(), "decor": decor_section()})
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     out = OUT / "index.html"
-    out.write_text(TEMPLATE.read_text().replace("/*DATA*/null", blob))
+    updated = f"Updated {date.today():%-d %B %Y}"  # build date (local)
+    out.write_text(TEMPLATE.read_text().replace("/*DATA*/null", blob).replace("__UPDATED__", updated))
     print(f"wrote {out.relative_to(ROOT)} ({len(data['items'])} items, {len(data['materials'])} materials, "
           f"{sum(len(g['cards']) for g in data['decor'])} decor cards, {out.stat().st_size / 1e6:.1f} MB)")  # fmt: skip
     for g in data["decor"]:
