@@ -114,6 +114,9 @@ from geometry.json. Deterministic, no AI: `docs/tools/decor.md`. **Decor trials*
   full refreshes, other variants, CAD, styled and AI mood renders.
 - Render limits: Blender defaults to `960×640`; do not run CAD (`tirol cad`/LibreCAD/FreeCAD) unless asked (confirm first even on a full rerun); do not run stylized Layer-1 (`--style`) or Layer-2 AI mood renders unless asked (if `tirol style-status` shows > 24 h old, still confirm with the user first).
   **Renders after a change = `--style tirol_main`** (owner 2026-12-08), not neutral: `scripts/blender/run.py --variant <v> --style tirol_main --only <cams> --angles 0`; other styles still only when asked. The share view uses the tirol_main GLBs (`--style tirol_main --glb --no-render`, `docs/tools/share_view.md`).
+- **Renders are not in git** (owner 2026-12-19: the history had grown to 6 GB and broke pushes): `derived/*/views/**` and
+  `derived/_trials/*/*.png` are gitignored and were removed from the history. Never commit them (no `git add -f`).
+  AI mood renders (`views/<style>/mood/`, paid) stay tracked. 2D plan output (`plan/`, `geometry.json`, `report.md`) too.
 - **Renders are shared and queued** (Claude, Antigravity and every worktree): `scripts/blender/run.py` waits for a
   machine-wide render slot (`TIROL_RENDER_SLOTS`, default 1) and skips a job whose inputs match the
   `render_inputs.json` stamp in its views folder (`--force` renders anyway). So:

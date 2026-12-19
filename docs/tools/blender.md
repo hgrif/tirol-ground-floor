@@ -62,7 +62,7 @@ Several agents (Claude Code, Antigravity) and worktrees render on one machine, s
   lock files; `TIROL_RENDER_QUEUE=off` disables the queue.
 - **Skip:** a SHA-256 over `geometry.json`, `scripts/blender/*.py` (not `run.py`), `assets/`, `model/styles/`, the
   build arguments (without paths/threads) and the Blender binary is stored per argument set in
-  `views/<style>/render_inputs.json` (committed with the PNGs). A matching stamp plus existing PNGs skips Blender.
+  `views/<style>/render_inputs.json` (local, like the PNGs: renders are not tracked in git since 2026-12-19). A matching stamp plus existing PNGs skips Blender.
   `--no-render` and `--passes` runs are never skipped; `--force` renders anyway (also needed for a fresh `.blend` in a
   worktree whose renders are current).
 
