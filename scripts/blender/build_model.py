@@ -724,6 +724,20 @@ def build_item(it: dict, coll) -> None:
         f.box(0, 0, h - 0.03, w, d, 0.03, wood, cyl=True)
         f.box(0, 0, 0.0, w * 0.55, d * 0.55, 0.02, dark, cyl=True)
         f.box(0, 0, 0.02, 0.05, 0.05, h - 0.05, dark, cyl=True)
+    elif t == "side_table_pilastro":
+        # Kartell Pilastro: three rounded rings on a ~0.70 dia core; ring/core heights as fractions of H, measured on
+        # the loods5.nl cutout photo (model/products/side_table_pilastro.json). Rings: 3 stacked discs read as round.
+        pink = body if it.get("color") else item_mat("_pilastro_pink", hex_to_linear("#C8A4B4"), roughness=0.15)
+        z = 0.0
+        for part, frac in (("ring", 0.21), ("core", 0.22), ("ring", 0.17), ("core", 0.23), ("ring", 0.17)):
+            ph = h * frac
+            if part == "core":
+                f.box(0, 0, z, w * 0.70, d * 0.70, ph, pink, cyl=True)
+            else:
+                f.box(0, 0, z, w * 0.86, d * 0.86, ph * 0.2, pink, cyl=True)
+                f.box(0, 0, z + ph * 0.2, w, d, ph * 0.6, pink, cyl=True)
+                f.box(0, 0, z + ph * 0.8, w * 0.86, d * 0.86, ph * 0.2, pink, cyl=True)
+            z += ph
     elif t == "plant_hanging":
         green = item_mat("_foliage", (0.30, 0.48, 0.26), roughness=0.9)
         pot = min(w, d) * 0.6

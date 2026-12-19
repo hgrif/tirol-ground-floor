@@ -74,7 +74,7 @@ ITEM_MAP = {
     "armchair": "livingroom-chair", "armchair_luca": "livingroom-chair", "armchair_evani": "livingroom-chair",
     "armchair_plump": "livingroom-chair", "armchair_mani": "livingroom-chair",
     "ottoman": "stool", "bar_stool": "stool",
-    "coffee_table": "coffee-table", "side_table": "coffee-table",
+    "coffee_table": "coffee-table", "side_table": "coffee-table", "side_table_pilastro": "coffee-table",
     "dining_table_4": "dining-table", "dining_table_6": "dining-table", "dining_table_8": "dining-table",
     "dining_table_oval": "dining-table", "dining_table_organic": "dining-table",
     "dining_table_round": "dining-table", "dining_table_round_d140": "dining-table",

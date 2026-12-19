@@ -1,0 +1,35 @@
+{
+  "$schema": "product.schema.json",
+  "id": "side_table_pilastro",
+  "name": "Kartell Pilastro bijzettafel / kruk, roze",
+  "kind": "furniture",
+  "status": "owner_pick",
+  "brand": "Kartell (design Ettore Sottsass)",
+  "retailer": "loods5.nl",
+  "url": "https://loods5.nl/product/36393/kartell-bijzettafel-pilastro/88963",
+  "picked": "2026-12-19",
+  "retrieved": "2026-12-19",
+  "library_keys": [
+    "side_table_pilastro"
+  ],
+  "dimensions_mm": {
+    "listed": {
+      "w": 350,
+      "d": 350,
+      "h": 460
+    },
+    "source": "Kartell / MoMA store listing: dia ~35 cm (13.8 in) x H ~46 cm (18 in); Loods 5 listing EUR 350 (2026-12-19)"
+  },
+  "colour": {
+    "name": "pink (glossy technopolymer)",
+    "hex": "#C8A4B4",
+    "source": "product photo"
+  },
+  "model3d": {
+    "kind": "procedural",
+    "builder": "scripts/blender/build_model.py:build_item",
+    "glb": ""
+  },
+  "photos": [],
+  "notes": "Picked for optie_3's pocket between the two Luca chairs (owner sketch 2026-12-19 'Seats': 'green is a small table'). Also usable as a stool; indoor and outdoor. Also comes in green and violet. Kartell article KAR0885231 (pink)."
+}

@@ -193,7 +193,7 @@
    "x": 20,
    "y": 4350,
    "z": 1700,
-   "note": "End wall past the couch's north chaise, beside the hanging plant."
+   "note": "End wall above the couch's garden chaise (backless, 2026-12-19 lengthened couch runs to y 4560); reading light for the chaise."
   },
   {
    "id": "LF_liv_wall_2",
@@ -210,8 +210,8 @@
    "type": "floor_lamp",
    "group": "G_liv_mood",
    "x": 300,
-   "y": 4050,
-   "note": "Reading lamp at the couch's north end, on switched socket SK_liv_sofa."
+   "y": 4830,
+   "note": "Reading lamp past the couch's garden end (moved 2026-12-19 from y 4050: the lengthened Fat Joe U now runs to y 4560), on switched socket SK_liv_sofa."
   },
   {
    "id": "LF_kit_track_surface",
@@ -638,10 +638,11 @@
   {
    "id": "SK_liv_sofa",
    "x": 10,
-   "y": 4100,
+   "y": 4880,
    "gangs": 2,
    "circuit": "C5",
-   "switched_by": "G_liv_mood"
+   "switched_by": "G_liv_mood",
+   "note": "Moved 2026-12-19 from y 4100 with the reading lamp (lengthened couch)."
   },
   {
    "id": "SK_liv_hall",

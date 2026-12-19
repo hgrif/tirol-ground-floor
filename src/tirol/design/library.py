@@ -256,6 +256,11 @@ _ITEMS: tuple[LibraryItem, ...] = (
        max_w=600, shape="circle",
        note="Small round side table beside an armchair or sofa (owner sketch 2026-12-19 'Seats' on optie_3: 'green "
             "is a small table'). Generic, no product picked: top ~450 dia, ~520 high. Soft (light, moved around)."),
+    _i("side_table_pilastro", "Side table / stool Pilastro (Kartell, pink)", "living", 350, 350, 460, soft=True,
+       shape="circle",
+       note="Owner's pick 2026-12-19 for optie_3's pocket between the Luca chairs (model/products/"
+            "side_table_pilastro.json): Kartell 'Pilastro', glossy pink plastic, listed dia 35 x H 46 (loods5.nl). "
+            "Three stacked rounded rings on a narrower core; ring/core profile from the cutout photo. Soft."),
     _i("tv_unit", "TV / media unit", "living", 1800, 420, 500, clearance={"front": 600}),
     _i("tv_wall", "TV, wall-mounted (65\", flat bracket)", "living", 1450, 60, 830, z0=750, soft=True,
        resizable=True, min_w=900, max_w=1900,
