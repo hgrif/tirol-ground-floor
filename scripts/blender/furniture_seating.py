@@ -1111,6 +1111,33 @@ def build_seating_item(f, it: dict, mats: dict, accent_mat, style: dict, *, glb_
         f.cyl(w * 0.15, 0.0, h, 0.22, 0.22, 0.08, mats["accent_primary"], segments=22)
         return True
 
+    if t == "side_table_pilastro":
+        # Kartell Pilastro (model/products/side_table_pilastro.json): three rounded rings on a ~0.70 dia core, glossy
+        # pink; same proportions as the neutral builder in build_model.py (was a plain box in styled renders).
+        from materials import build_pbr_material
+
+        col = it.get("color") or "#C8A4B4"
+        key = f"pilastro_gloss_{col.lstrip('#').lower()}"
+        pink = bpy.data.materials.get(key) or build_pbr_material(key, {"color": col, "roughness": 0.15})
+        z = 0.0
+        for part, frac in (("ring", 0.21), ("core", 0.22), ("ring", 0.17), ("core", 0.23), ("ring", 0.17)):
+            ph = h * frac
+            if part == "core":
+                f.cyl(0, 0, z, w * 0.70, d * 0.70, ph, pink, segments=36)
+            else:
+                f.cyl(0, 0, z, w * 0.86, d * 0.86, ph * 0.2, pink, segments=36)
+                f.cyl(0, 0, z + ph * 0.2, w, d, ph * 0.6, pink, segments=36)
+                f.cyl(0, 0, z + ph * 0.8, w * 0.86, d * 0.86, ph * 0.2, pink, segments=36)
+            z += ph
+        return True
+
+    if t == "side_table":
+        wood = accent_mat or mats["dining_wood"]
+        f.cyl(0, 0, h - 0.03, w, d, 0.03, wood, segments=36)
+        f.cyl(0, 0, 0.0, w * 0.55, d * 0.55, 0.02, mats["metal_hardware"], segments=28)
+        f.cyl(0, 0, 0.02, 0.05, 0.05, h - 0.05, mats["metal_hardware"], segments=12)
+        return True
+
     if t == "bench":
         wood = accent_mat or mats["dining_wood"]
         f.box(0, 0, h - 0.045, w, d, 0.045, wood, bevel=0.01)

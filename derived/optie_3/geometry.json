@@ -5468,6 +5468,47 @@
    }
   },
   {
+   "id": "DE_pilastro_vase",
+   "type": "styling",
+   "name": "Vase with flowers",
+   "category": "living",
+   "polygon": [
+    [
+     -1590.0,
+     8170.0
+    ],
+    [
+     -1590.0,
+     8410.0
+    ],
+    [
+     -1830.0,
+     8410.0
+    ],
+    [
+     -1830.0,
+     8170.0
+    ]
+   ],
+   "center": [
+    -1710.0,
+    8290.0
+   ],
+   "rotation_deg": 0.0,
+   "w": 240.0,
+   "d": 240.0,
+   "z0": 460.0,
+   "h": 420.0,
+   "features": {},
+   "feature_offsets": [],
+   "prop": {
+    "kind": "vase",
+    "color": "#F0E6D6",
+    "stems": 13,
+    "h_vase": 180.0
+   }
+  },
+  {
    "id": "DE_bar_books",
    "type": "styling",
    "name": "Cookbooks",

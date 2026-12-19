@@ -326,6 +326,20 @@
    "note": "Decor 2026-12-19: house-side bar, right of the pier (x 3230)."
   },
   {
+   "id": "DE_pilastro_vase",
+   "type": "styling",
+   "x": -1710,
+   "y": 8290,
+   "rotation": 0,
+   "w": 240,
+   "d": 240,
+   "h": 420,
+   "z0": 460,
+   "label": "Vase with flowers",
+   "prop": {"kind": "vase", "color": "#F0E6D6", "h_vase": 180, "stems": 13},
+   "note": "Owner 2026-12-19: flowers on top of the pink Pilastro side table C_side_table (living/sofa_play_zone_desk, dia 350, top 460) between the Luca chairs."
+  },
+  {
    "id": "DE_bar_books",
    "type": "styling",
    "x": 4250,
