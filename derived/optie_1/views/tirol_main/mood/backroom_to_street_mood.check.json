@@ -7,7 +7,10 @@
  "kitchen": "not_visible",
  "differences": [],
  "added": [],
- "removed": [],
+ "removed": [
+  "round wall light on right wall"
+ ],
+ "request_done": null,
  "model": "gemini-3.8-flash",
- "cost_eur": 0.0058
+ "cost_eur": 0.0081
 }

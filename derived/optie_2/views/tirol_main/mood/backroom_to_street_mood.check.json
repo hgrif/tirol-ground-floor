@@ -2,13 +2,13 @@
  "verdict": "pass",
  "score": 7,
  "camera": "same",
- "walls_openings": "minor",
- "windows_glazing": "minor",
+ "walls_openings": "same",
+ "windows_glazing": "same",
  "kitchen": "same",
- "differences": [
-  "Subtle change to window mullion layout",
-  "Fitted closet or panel added to the structural recess on the far left wall"
- ],
+ "differences": [],
+ "added": [],
+ "removed": [],
+ "request_done": true,
  "model": "gemini-3.8-flash",
- "cost_eur": 0.0048
+ "cost_eur": 0.0084
 }

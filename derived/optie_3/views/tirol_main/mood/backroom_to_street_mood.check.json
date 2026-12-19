@@ -6,10 +6,15 @@
  "windows_glazing": "same",
  "kitchen": "not_visible",
  "differences": [],
- "added": [],
- "removed": [
-  "cove lighting above TV wall"
+ "added": [
+  {
+   "what": "red scatter cushion",
+   "where": "on the sofa chaise",
+   "kind": "accessory"
+  }
  ],
+ "removed": [],
+ "request_done": null,
  "model": "gemini-3.8-flash",
- "cost_eur": 0.0055
+ "cost_eur": 0.011
 }
