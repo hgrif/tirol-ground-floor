@@ -1007,7 +1007,12 @@
    "depth": 110,
    "angle_rad": 1.5708,
    "z0": 0,
-   "z1": 2100
+   "z1": 2100,
+   "swing": {
+    "into": "left",
+    "hinge": "end"
+   },
+   "leaf": "closed"
   },
   {
    "id": "O_berging_front",
