@@ -40,3 +40,10 @@ ext/
 
 # render stamp locks (scripts/blender/run.py)
 *.render_inputs.json.lock
+
+# Renders are local only (owner 2026-12-19: history had grown to 6 GB); sharing between worktrees:
+# see docs/tools/ (render sync). AI mood renders (paid, not reproducible) stay tracked.
+derived/*/views/**
+!derived/*/views/**/
+!derived/*/views/*/mood/**
+derived/_trials/*/*.png
