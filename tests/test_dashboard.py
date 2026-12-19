@@ -111,6 +111,28 @@ def test_published_page_is_behind_after_a_source_change(repo, monkeypatch):
         ds.mark_published(root, "p", "v2")
 
 
+def test_untracked_render_newer_than_the_publish_makes_a_page_behind(repo, monkeypatch):
+    """Renders are not in git (render store): a page built from them is judged by their mtime."""
+    import os
+
+    root, o, commit = repo
+    spec = f":(glob)derived/optie_*/views/{ds.STYLE}/eye/*.png"
+    monkeypatch.setattr(ds, "PAGES", [ds.Page("p", "P", "u", (spec,), "build")])
+    monkeypatch.setattr(ds, "_in_gallery", lambda root, rel: True)
+    (root / "docs/tools").mkdir(parents=True)
+    ds.mark_published(root, "p", "v1")
+    assert ds.page_cells(root)[0]["state"] == "ok"  # tracked renders: unchanged in git
+    new = o.view_dir(ds.STYLE) / "eye/c.png"
+    new.write_bytes(b"c")
+    (root / ".gitignore").write_text("*.png\n")  # untracked + ignored, like renders after the store change
+    os.utime(new, (1, 1))
+    assert ds.page_cells(root)[0]["state"] == "ok"  # rendered before the publish
+    os.utime(new, None)
+    when = int(ds._git(root, "show", "-s", "--format=%ct", "HEAD").strip())
+    os.utime(new, (when + 5, when + 5))
+    assert ds.page_cells(root)[0]["changed"] == [f"derived/optie_1/views/{ds.STYLE}/eye/c.png"]
+
+
 def test_glb_stamp(tmp_path):
     glb = tmp_path / "model_x.glb"
     assert not render_queue.glb_is_current(glb, "k")

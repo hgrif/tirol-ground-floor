@@ -350,4 +350,7 @@ def shoot(name: str, only: list[str] | None = None, headless: bool | None = None
         "shots": dict(sorted(shots.items())),
     }
     meta_path.write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
+    from tirol import render_store  # share the pictures with other checkouts (docs/tools/render_store.md)
+
+    render_store.publish_keyless(name, outputs(name).root, sorted(p for p in out.rglob("*") if p.is_file()))
     return meta_path

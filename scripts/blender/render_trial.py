@@ -18,8 +18,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run import SCRIPT, find_blender
 
-from tirol import render_queue
-from tirol.paths import ROOT
+from tirol import render_queue, render_store
+from tirol.paths import ROOT, trials_dir
+from tirol.render_store import TRIALS
 from tirol.trials import check_trial, export_trial, list_trials, load_trial, out_dir
 
 
@@ -94,6 +95,8 @@ def main() -> int:
             continue
         for c in t.render:
             (work / "views/eye" / f"{c}.png").replace(out_dir(name) / f"{c}.png")
+        # share the trial pictures with other checkouts (docs/tools/render_store.md)
+        render_store.publish_keyless(TRIALS, trials_dir(), [out_dir(name) / f"{c}.png" for c in t.render])
     if not a.check:
         print("overview:", overview())
     print("failed:", ", ".join(failed) if failed else "none")

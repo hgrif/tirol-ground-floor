@@ -25,7 +25,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-from tirol.paths import outputs
+from tirol import render_store
+from tirol.paths import BASE_NAME, outputs
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "docs/figures/variant_discussion"
@@ -264,6 +265,8 @@ def build_sheet(sheet: dict) -> Path:
 def main(argv: list[str]) -> int:
     spec = json.loads(SPEC.read_text())
     wanted = set(argv)
+    names = [s["name"] for s in spec["sheets"] if s.get("variant", True) and (not wanted or s["name"] in wanted)]
+    render_store.sync_quietly([BASE_NAME, *names])  # top_ortho renders from the shared store
     for sheet in spec["sheets"]:
         if wanted and sheet["name"] not in wanted:
             continue

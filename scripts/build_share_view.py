@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from tirol import render_store
 from tirol.share_view.status import PLANS, STYLE, sha256, source_glb
 
 PAGE = ROOT / "src" / "tirol" / "share_view" / "index.html"
@@ -143,6 +144,8 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=ROOT / "site_share")
     a = ap.parse_args()
 
+    if a.src.resolve() == ROOT.resolve():  # GLBs published by a render in another checkout
+        render_store.sync_quietly([plan for plan, _ in PLANS])
     npx = shutil.which("npx")
     if not npx:
         print("npx not found: copying GLBs UNCOMPRESSED (~24 MB each). Install Node.js to compress.", file=sys.stderr)

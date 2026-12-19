@@ -19,6 +19,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from tirol import render_store
+
 ROOT = Path(__file__).resolve().parents[1]
 DERIVED = ROOT / "derived"
 OUT = ROOT / "site_mood"
@@ -318,6 +320,7 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=OUT, help="output folder (default: site_mood/)")
     args = ap.parse_args()
     out = args.out.resolve() / "index.html"
+    render_store.sync_quietly([f"optie_{o}" for o in OPTS])  # newest base renders from the shared store
     img, checks = collect()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render_page(args.title, img, checks), encoding="utf-8")

@@ -12,7 +12,9 @@ How a Blender picture is judged: its views folder has a `render_inputs.json` sta
 picture is `ok` when a stamp that covers its camera equals the key of the inputs on disk now. Otherwise the geometry.json
 in the commit that last wrote the picture is compared with today's, only for what that picture can show (`visible`):
 equal = `old_look`, different = `behind`.
-Moods and 2D sheets have no stamp; for those only the commit comparison is used.
+Moods and 2D sheets have no stamp; for those only the commit comparison is used. Renders are not in git (they are
+shared between checkouts by the render store, docs/tools/render_store.md, which `collect` syncs first): without a
+commit, a picture's mtime (= when it was rendered) is compared with its geometry.json.
 """
 
 from __future__ import annotations
@@ -24,7 +26,7 @@ import subprocess
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from tirol import blender_bin, render_queue
+from tirol import blender_bin, render_queue, render_store
 from tirol.paths import BASE_NAME, PASCAL_SHOTS, PlanOutputs, outputs
 from tirol.plan import ROOT
 
@@ -427,8 +429,23 @@ def _in_gallery(root: Path, rel: str) -> bool:
     return f.parent.name != "eye" or (f.parent.parent / "mood" / f"{f.stem}_mood.png").is_file()
 
 
+def is_render_source(spec: str) -> bool:
+    """A page source that is a render (local-only, shared via the render store, not in git): judged by mtime."""
+    return "/views/" in spec and "/mood/" not in spec
+
+
+def renders_since(root: Path, specs: list[str], since: float) -> list[str]:
+    """Render files matching `specs` that git does not track and that were made after `since` (their mtime is the
+    moment they were rendered, also when the render store copied them in)."""
+    files = sorted({f for s in specs for f in root.glob(s.removeprefix(":(glob)")) if f.is_file()})
+    rels = [f.relative_to(root).as_posix() for f in files]
+    tracked = set(_git(root, "ls-files", "--", *rels).splitlines()) if rels else set()
+    return [r for r, f in zip(rels, files, strict=True) if r not in tracked and f.stat().st_mtime > since]
+
+
 def page_cells(root: Path) -> list[dict]:
-    """Published claude.ai pages vs the files they are built from, since the commit recorded at the last publish."""
+    """Published claude.ai pages vs the files they are built from, since the commit recorded at the last publish.
+    Tracked sources are compared with git; renders (untracked, see docs/tools/render_store.md) by their mtime."""
     records = load_published(root)
     out = []
     for p in PAGES:
@@ -439,7 +456,11 @@ def page_cells(root: Path) -> list[dict]:
         else:
             changed = _git(root, "diff", "--name-only", rec["commit"], "--", *p.sources).splitlines()
             new = _git(root, "ls-files", "--others", "--exclude-standard", "--", *p.sources).splitlines()
-            changed = [c for c in changed + new if _in_gallery(root, c)]
+            renders = [s for s in p.sources if is_render_source(s)]
+            if renders:
+                when = float(_git(root, "show", "-s", "--format=%ct", rec["commit"]).strip() or 0)
+                new += renders_since(root, renders, when)
+            changed = [c for c in dict.fromkeys(changed + new) if _in_gallery(root, c)]
             state = "behind" if changed else "ok"
         out.append(
             {"key": p.key, "title": p.title, "url": p.url, "state": state, "published": (rec or {}).get("published"),
@@ -480,6 +501,15 @@ def rendering_now(root: Path) -> list[str]:
     return jobs
 
 
+def store_state(root: Path) -> dict:
+    """Sync the shared render store (docs/tools/render_store.md) and say what it did."""
+    res = render_store.sync_quietly(root=root)
+    if res is None:
+        return {"enabled": render_store.enabled(root), "error": "sync failed"}
+    return {"enabled": res.store is not None, "dir": str(res.store or ""), "fetched": len(res.fetched),
+            "published": res.published_files, "seconds": round(res.seconds, 2)}  # fmt: skip
+
+
 def git_state(root: Path) -> dict:
     fmt = "%(refname:short)%09%(committerdate:short)%09%(subject)"
     rows = _git(root, "branch", "--no-merged", "main", f"--format={fmt}").splitlines()
@@ -495,6 +525,7 @@ def collect(root: Path = ROOT) -> dict:
     from tirol.ci import check_derived
     from tirol.share_view import status as share_view
 
+    store = store_state(root)  # first: copy in renders other checkouts published, so the page judges the newest
     plans = [BASE_NAME] + sorted(
         p.stem for p in (root / "model/variants").glob("*.json") if not p.name.endswith(".schema.json")
     )
@@ -526,6 +557,7 @@ def collect(root: Path = ROOT) -> dict:
         "other_styles": other_styles(root, plans, hist, blender),
         "rendering": rendering_now(root),
         "git": git_state(root),
+        "store": store,
     }
 
 
@@ -544,4 +576,9 @@ def to_text(d: dict) -> str:
     lines.append("Published pages")
     lines += [f"  {p['title']:<24} {WORDS[p['state']]} (published {p['published']})" for p in d["pages"]]
     lines += [f"! {i}" for i in d["issues"]]
+    st = d.get("store") or {}
+    if st.get("enabled"):
+        lines.append(
+            f"Render store: fetched {st.get('fetched', 0)}, published {st.get('published', 0)} ({st.get('dir')})"
+        )
     return "\n".join(lines)

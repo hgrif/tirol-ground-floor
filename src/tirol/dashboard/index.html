@@ -123,7 +123,8 @@ function render(d){
   $('verdict').textContent=!list.length?'Everything is up to date':bad?`${bad} thing${bad>1?'s':''} behind the current design`:'Designs are current, some pictures have an old look';
   document.title=(list.length?`(${list.length}) `:'✓ ')+'Tirol 104: what is up to date';
   $('when').textContent='Checked '+new Date(d.generated*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
-    +(d.rendering.length?` · rendering now: ${d.rendering.join(', ')}`:'')+(d.blender?'':' · Blender not found, so renders are judged by commit only');
+    +(d.rendering.length?` · rendering now: ${d.rendering.join(', ')}`:'')+(d.blender?'':' · Blender not found, so renders are judged by commit only')
+    +(d.store&&d.store.enabled&&(d.store.fetched||d.store.published)?` · render store: ${d.store.fetched} fetched, ${d.store.published} published`:'');
   $('todo-section').hidden=!list.length;
   $('todo').replaceChildren(...list.map(t=>el('div',{className:'todo'},el('div',{},el('b',{textContent:t.title}),el('p',{className:'muted',textContent:t.where+(t.ask?' · '+ASK[t.ask]:'')})),copyButton(t.copy))));
   const cols=[];for(const p of d.plans)for(const c of p.cells)if(!cols.some(x=>x.key===c.key))cols.push(c);
