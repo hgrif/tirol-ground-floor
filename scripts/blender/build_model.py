@@ -410,8 +410,12 @@ def build(geo: dict, style: dict | None = None) -> dict:
             z1 = float(f["z1"]) * MM if "z1" in f else adjacent_ceiling(f["polygon"], geo["rooms"])
             overhead = z0 >= 1.5
             top = z1 + CEILING_T if overhead else z1
-            target_coll = cols["Ceilings"] if overhead else cols["Fixtures"]
-            koof_mat = ceiling_mat if overhead else fix_mat
+            # An overhead koof is boxing that hangs from the ceiling against full-height walls: it goes with the
+            # full-height wall set (eye-level views + the share-view GLB, which leaves the ceilings out) and is
+            # cut away with the walls in the plan / bird's-eye views (it sits above CUTAWAY_Z). Wall paint, not
+            # ceiling white, so its drop face and underside read against the ceiling.
+            target_coll = cols["Walls"] if overhead else cols["Fixtures"]
+            koof_mat = (smats["walls"] if styled else wall_beige) if overhead else fix_mat
             ob = prism(f["id"], f["polygon"], z0, top, target_coll, koof_mat)
             ob["kind"] = f["kind"]
             continue

@@ -25,6 +25,7 @@ from tirol.validate import validate
 CEILING_MARGIN = 50.0
 CEILING_HUNG = {"curtain"}  # hung from a ceiling rail on purpose: reaching the ceiling is no filler problem
 CEILING_HUNG_PROPS = {"curtain", "lanterns"}  # `styling` items hung from the ceiling
+WALL_FINISH_PROPS = {"wall_panel"}  # `styling` wall finishes (paper, tiles): run up to the ceiling, no filler
 SEAT_H = 300.0  # mm: a styling piece from this height up lies on furniture (cushion on a sofa), not on the floor
 BACK_H = 500.0  # mm: how far a sofa back may rise above a cushion's underside
 ROUTE_WARN, ROUTE_ERROR = 900.0, 800.0
@@ -53,8 +54,9 @@ def _wall_hits(ctx: Ctx, it) -> list[str]:
     return [wid for wid in hits if fp.intersection(ctx.wall_solids[wid].difference(unary_union(gaps[wid]))).area > 1]
 
 
-def _ceiling_hung(it) -> bool:
-    return it.lib.key in CEILING_HUNG or (it.spec.prop is not None and it.spec.prop.kind in CEILING_HUNG_PROPS)
+def _may_reach_ceiling(it) -> bool:
+    prop = it.spec.prop.kind if it.spec.prop is not None else None
+    return it.lib.key in CEILING_HUNG or prop in CEILING_HUNG_PROPS or prop in WALL_FINISH_PROPS
 
 
 def _rests_on(a, b) -> bool:
@@ -105,7 +107,7 @@ def check_items(ctx: Ctx) -> list[Finding]:
                 out.append(Finding("items", "error", f"{it.id} ({it.lib.key}) top at {top:.0f} mm exceeds "
                                    f"the {ceiling:.0f} mm ceiling of {rid}",
                                    [it.id, rid], where))  # fmt: skip
-            elif top > ceiling - CEILING_MARGIN and not _ceiling_hung(it):
+            elif top > ceiling - CEILING_MARGIN and not _may_reach_ceiling(it):
                 out.append(Finding("items", "warning", f"{it.id} ({it.lib.key}) top at {top:.0f} mm is built to "
                                    f"the {ceiling:.0f} mm ceiling of {rid} (< {CEILING_MARGIN:.0f} mm margin; "
                                    f"custom/scribed ceiling filler needed, verify site ceiling height)",

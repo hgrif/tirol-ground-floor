@@ -79,14 +79,14 @@
    "rotation": 90,
    "w": 940,
    "d": 150,
-   "h": 950,
+   "h": 1061,
    "z0": 1200,
    "room": "R_toilet",
    "encloses": [
     "W_wc_koof"
    ],
    "color": "#A0927C",
-   "note": "Two handleless push-to-open doors standing on the koof, flush with its clad face, up to the ceiling koof (F_wc_ceiling_koof, z 2150). Inside ≈ 130 deep: toilet rolls, cleaning things. Reference photo 2026-12-10."
+   "note": "Two handleless push-to-open doors standing on the koof, flush with its clad face, up to the ceiling koof (F_wc_ceiling_koof underside, z 2261 measured 2026-12-10: h 1061). Inside ≈ 130 deep: toilet rolls, cleaning things. Reference photo 2026-12-10."
   },
   {
    "id": "I_wc_fontein_walnut",
@@ -123,7 +123,7 @@
    "rotation": 180,
    "w": 1120,
    "d": 8,
-   "h": 1200,
+   "h": 1271,
    "z0": 1200,
    "room": "R_toilet",
    "label": "WC marbled paper above tiles, front-facade wall",
@@ -159,7 +159,7 @@
    "rotation": 0,
    "w": 1120,
    "d": 8,
-   "h": 1200,
+   "h": 1271,
    "z0": 1200,
    "room": "R_toilet",
    "label": "WC marbled paper above tiles, garden-side wall",
@@ -195,7 +195,7 @@
    "rotation": 90,
    "w": 940,
    "d": 8,
-   "h": 1060,
+   "h": 1061,
    "z0": 1200,
    "room": "R_toilet",
    "label": "WC marbled paper on koof face and cabinet doors",

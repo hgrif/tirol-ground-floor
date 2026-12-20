@@ -2603,7 +2603,7 @@
    "z1": 2471,
    "confidence": "measured_on_site",
    "source": "Owner 2026-12-04: ceiling koof coming from the back wall of the WC (~400 mm deep, ~300 mm down from the 2450 ceiling); to be measured on site (M109, M110). | site: M21 2026-12-10, M109 2026-12-10, M110 2026-12-10",
-   "note": "Overhead ceiling bulkhead (koof) at the back wall of R_toilet (x 2643..3043, y 0..940, z 2150..2450). Estimated 400 mm from the back wall x 300 mm down; still needs to be measured on site.",
+   "note": "Overhead ceiling bulkhead (koof) at the back wall of R_toilet (behind the toilet): x 2643..3074 (431 from the back wall), full WC width y 0..940, underside z 2261 = 210 below the 2471 WC ceiling (site M109/M110/M21, 2026-12-10). Above the WC fit-out of the options (cabinet on the voorzetwand runs up to its underside).",
    "measured_by": {
     "M21": "2026-12-10",
     "M109": "2026-12-10",
