@@ -82,6 +82,54 @@
    "h": 1000,
    "label": "Floor plant (sitting nook)",
    "note": "Decor 2026-12-19: in the pocket beside the Plump chair, outside its front clearance; style binding plant."
+  },
+  {
+   "id": "P_nook_art_1",
+   "type": "wall_art",
+   "x": 6075,
+   "y": 9800,
+   "rotation": 270,
+   "w": 300,
+   "d": 30,
+   "h": 400,
+   "z0": 1300,
+   "art": "trial_prints/portrait"
+  },
+  {
+   "id": "P_nook_art_2",
+   "type": "wall_art",
+   "x": 6075,
+   "y": 10250,
+   "rotation": 270,
+   "w": 400,
+   "d": 30,
+   "h": 300,
+   "z0": 1550,
+   "art": "trial_prints/vintage_hills"
+  },
+  {
+   "id": "P_nook_art_3",
+   "type": "wall_art",
+   "x": 6075,
+   "y": 10700,
+   "rotation": 270,
+   "w": 300,
+   "d": 30,
+   "h": 400,
+   "z0": 1250,
+   "art": "trial_prints/vintage_leaf"
+  },
+  {
+   "id": "P_nook_art_4",
+   "type": "wall_art",
+   "x": 6075,
+   "y": 11150,
+   "rotation": 270,
+   "w": 250,
+   "d": 30,
+   "h": 330,
+   "z0": 1450,
+   "art": "trial_prints/vintage_vase"
   }
  ],
  "openings_add": [

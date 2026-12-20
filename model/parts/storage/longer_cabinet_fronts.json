@@ -21,7 +21,7 @@
    "id": "O_end_wall_storage",
    "wall": "W_left",
    "kind": "door",
-   "y_range": [6500, 7400],
+   "y_range": [6750, 7650],
    "height": 2300,
    "swing": {"into": "left", "hinge": "end"},
    "leaf": "closed",

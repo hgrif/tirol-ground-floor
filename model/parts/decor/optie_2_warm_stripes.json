@@ -32,20 +32,6 @@
    "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
   },
   {
-   "id": "DE_art_sunburst",
-   "type": "wall_art",
-   "x": -3448.2,
-   "y": 11334.9,
-   "rotation": 99.42,
-   "w": 1100.0,
-   "d": 30.0,
-   "h": 1500.0,
-   "z0": 700.0,
-   "art": "trial_prints/sunburst",
-   "label": "Canvas",
-   "note": "Trial optie_2_warm_stripes, adopted 2026-12-12."
-  },
-  {
    "id": "DE_plant",
    "type": "plant",
    "x": -3500.0,
@@ -393,6 +379,18 @@
    "asset": "potted_plant_04",
    "label": "Small plant on the island",
    "note": "Decor 2026-12-19: living-room end of K_island, clear of pop-up SK_island_1 (2400, 7000)."
+  },
+  {
+   "id": "DE_art_dining",
+   "type": "wall_art",
+   "x": -3517,
+   "y": 11752,
+   "rotation": 99.4,
+   "w": 1200,
+   "d": 30,
+   "h": 1500,
+   "z0": 700,
+   "art": "tirol_cutouts/dining_leaves"
   }
  ]
 }
