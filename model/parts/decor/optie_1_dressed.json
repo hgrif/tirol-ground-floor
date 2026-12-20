@@ -42,7 +42,7 @@
    "z0": 760,
    "color": "#D4A59A",
    "label": "Linen curtain, dusty rose (front, left)",
-   "note": "Decor 2026-12-11: sill-length (hem 760, above the Fat Joe chaise at 670) on a ceiling rail, stacked open at the left of O_front_window (x 190..2570). Board: tirol-woonkamer/12."
+   "note": "Decor 2026-12-11: floor-length (owner sketch 2026-12-20; was sill-length hem 760) on a ceiling rail, stacked open at the left of O_front_window (x 190..2570). Board: tirol-woonkamer/12."
   },
   {
    "id": "DE_curtain_front_r",
@@ -140,18 +140,6 @@
    "note": "Decor 2026-12-11: by X_slant past the cut-out print, ~130 behind chair D_chair_5. Style binding plant (potted_plant_02)."
   },
   {
-   "id": "DE_plant_kitchen",
-   "type": "plant",
-   "x": 900,
-   "y": 10350,
-   "rotation": 120,
-   "w": 550,
-   "d": 550,
-   "h": 1100,
-   "label": "Floor plant (garden glazing)",
-   "note": "Decor 2026-12-11: beside the left curtain of the garden glazing, clear of the garden doors (x 1830..3300). Style binding plant (potted_plant_02)."
-  },
-  {
    "id": "DE_plant_toy",
    "type": "plant",
    "x": 4990,
@@ -190,11 +178,7 @@
    "h": 130,
    "z0": 900,
    "label": "Fruit bowl",
-   "prop": {
-    "kind": "bowl",
-    "color": "#C26450",
-    "fruit": true
-   },
+   "prop": {"kind": "bowl", "color": "#C26450", "fruit": true},
    "note": "Decor 2026-12-19: on the house-side ledge of K_counter (y 8100..8400, top 900); pop-up sockets are on the garden side."
   },
   {
@@ -208,9 +192,7 @@
    "h": 90,
    "z0": 900,
    "label": "Cookbooks",
-   "prop": {
-    "kind": "books_flat"
-   },
+   "prop": {"kind": "books_flat"},
    "note": "Decor 2026-12-19: house-side ledge of K_counter, above SK_work_2 (front face z 750, stays free)."
   },
   {
@@ -224,12 +206,7 @@
    "h": 450,
    "z0": 900,
    "label": "Vase with flowers",
-   "prop": {
-    "kind": "vase",
-    "color": "#D4A59A",
-    "h_vase": 200,
-    "stems": 11
-   },
+   "prop": {"kind": "vase", "color": "#D4A59A", "h_vase": 200, "stems": 11},
    "note": "Decor 2026-12-19: house-side ledge, left of the pier (x 2600) and its pebble lights (x 2789..3019)."
   },
   {
@@ -271,11 +248,7 @@
    "h": 1950,
    "z0": 0,
    "label": "Painted hills (back layer)",
-   "prop": {
-    "kind": "mountains",
-    "color": "#D9B27C",
-    "phase": 2.2
-   },
+   "prop": {"kind": "mountains", "color": "#D9B27C", "phase": 2.2},
    "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. Paint as a 4 mm render layer on W_party; shortened 2220 -> 2060 (y 5160..7220) so it stops before the kitchen strip and switch SW_kitchen_party (y 7350). Socket SK_liv_play (y 6900, z 300) sits in the painted area."
   },
   {
@@ -289,11 +262,7 @@
    "h": 1500,
    "z0": 0,
    "label": "Painted hills (front layer)",
-   "prop": {
-    "kind": "mountains",
-    "color": "#B9803F",
-    "phase": 0.4
-   },
+   "prop": {"kind": "mountains", "color": "#B9803F", "phase": 0.4},
    "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. Shortened like DE_hills_back."
   },
   {
@@ -307,9 +276,7 @@
    "h": 580,
    "z0": 1330,
    "label": "Cork pinboard",
-   "prop": {
-    "kind": "pinboard"
-   },
+   "prop": {"kind": "pinboard"},
    "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. Replaces the dots print DE_art_play above the toy cabinet."
   },
   {
@@ -323,9 +290,7 @@
    "h": 14,
    "z0": 0,
    "label": "Striped play rug",
-   "prop": {
-    "kind": "rug"
-   },
+   "prop": {"kind": "rug"},
    "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19."
   },
   {
@@ -339,10 +304,7 @@
    "h": 500,
    "z0": 14,
    "label": "Kids' kidney table",
-   "prop": {
-    "kind": "kidney_table",
-    "color": "#9DBBD0"
-   },
+   "prop": {"kind": "kidney_table", "color": "#9DBBD0"},
    "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. Kids' furniture as a render-only styling piece (soft: the floor checks ignore it). Trial fit check: 590 mm to L_plump, 591 mm to W_stair; the route to the kitchen strip runs left of it (x < 2700)."
   },
   {
@@ -356,10 +318,7 @@
    "h": 300,
    "z0": 14,
    "label": "Kids' stool",
-   "prop": {
-    "kind": "stool",
-    "color": "#E3B04B"
-   },
+   "prop": {"kind": "stool", "color": "#E3B04B"},
    "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. Render-only, like DE_play_table."
   },
   {
@@ -373,10 +332,7 @@
    "h": 300,
    "z0": 14,
    "label": "Kids' stool",
-   "prop": {
-    "kind": "stool",
-    "color": "#C8553D"
-   },
+   "prop": {"kind": "stool", "color": "#C8553D"},
    "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. Render-only, like DE_play_table."
   },
   {
@@ -390,10 +346,7 @@
    "h": 90,
    "z0": 514,
    "label": "Toy blocks",
-   "prop": {
-    "kind": "blocks",
-    "n": 8
-   },
+   "prop": {"kind": "blocks", "n": 8},
    "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19."
   },
   {
@@ -407,10 +360,7 @@
    "h": 90,
    "z0": 514,
    "label": "Crayon bowl",
-   "prop": {
-    "kind": "bowl",
-    "color": "#E3B04B"
-   },
+   "prop": {"kind": "bowl", "color": "#E3B04B"},
    "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19."
   },
   {
@@ -424,10 +374,7 @@
    "h": 90,
    "z0": 14,
    "label": "Toy blocks",
-   "prop": {
-    "kind": "blocks",
-    "n": 7
-   },
+   "prop": {"kind": "blocks", "n": 7},
    "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19."
   },
   {
@@ -441,10 +388,7 @@
    "h": 90,
    "z0": 1000,
    "label": "Toy blocks",
-   "prop": {
-    "kind": "blocks",
-    "n": 5
-   },
+   "prop": {"kind": "blocks", "n": 5},
    "note": "Trial play_corner (2026-12-12), adopted into the part 2026-12-19. On the toy cabinet L_play_cabinet."
   }
  ]
