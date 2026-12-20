@@ -2505,11 +2505,11 @@
     ],
     [
      1590.0,
-     8000.0
+     8410.0
     ],
     [
      5190.0,
-     8000.0
+     8410.0
     ],
     [
      5190.0,
@@ -2518,25 +2518,25 @@
    ],
    "center": [
     3390.0,
-    8625.0
+    8830.0
    ],
    "rotation_deg": 180.0,
    "w": 3600.0,
-   "d": 1250.0,
+   "d": 840.0,
    "z0": 0,
    "h": 900,
    "features": {
     "sink": [
      4400.0,
-     8625.0
+     8830.0
     ],
     "dishwasher": [
      3800.0,
-     8625.0
+     8830.0
     ],
     "hob": [
      2915.0,
-     8625.0
+     8830.0
     ]
    },
    "feature_offsets": [
@@ -2649,19 +2649,19 @@
     ],
     [
      5190.0,
-     8000.0
+     8410.0
     ],
     [
      4590.0,
-     8000.0
+     8410.0
     ]
    ],
    "center": [
     4890.0,
-    7400.0
+    7605.0
    ],
    "rotation_deg": 270.0,
-   "w": 1200.0,
+   "w": 1610.0,
    "d": 600.0,
    "z0": 0,
    "h": 2450.0,
@@ -2674,12 +2674,17 @@
     "modules": [
      {
       "x0": 0.0,
-      "w": 600.0,
+      "w": 536.7,
       "roles": []
      },
      {
-      "x0": 600.0,
-      "w": 600.0,
+      "x0": 536.7,
+      "w": 536.7,
+      "roles": []
+     },
+     {
+      "x0": 1073.3,
+      "w": 536.7,
       "roles": []
      }
     ],
@@ -4305,78 +4310,6 @@
    "feature_offsets": []
   },
   {
-   "id": "C_chair_w",
-   "type": "armchair_luca",
-   "name": "Luca lounge chair (west)",
-   "category": "living",
-   "polygon": [
-    [
-     -2741.1,
-     9353.8
-    ],
-    [
-     -2890.0,
-     8294.2
-    ],
-    [
-     -1978.9,
-     8166.2
-    ],
-    [
-     -1830.0,
-     9225.8
-    ]
-   ],
-   "center": [
-    -2360.0,
-    8760.0
-   ],
-   "rotation_deg": 172.0,
-   "w": 920,
-   "d": 1070,
-   "z0": 0,
-   "h": 740,
-   "features": {},
-   "feature_offsets": [],
-   "color": "#E6B08C"
-  },
-  {
-   "id": "C_chair_e",
-   "type": "armchair_luca",
-   "name": "Luca lounge chair (east)",
-   "category": "living",
-   "polygon": [
-    [
-     -1685.2,
-     9105.4
-    ],
-    [
-     -1319.3,
-     8099.9
-    ],
-    [
-     -454.8,
-     8414.6
-    ],
-    [
-     -820.7,
-     9420.1
-    ]
-   ],
-   "center": [
-    -1070.0,
-    8760.0
-   ],
-   "rotation_deg": 200.0,
-   "w": 920,
-   "d": 1070,
-   "z0": 0,
-   "h": 740,
-   "features": {},
-   "feature_offsets": [],
-   "color": "#E6B08C"
-  },
-  {
    "id": "C_side_table",
    "type": "side_table_pilastro",
    "name": "Kartell Pilastro side table (pink)",
@@ -4648,6 +4581,76 @@
    "d": 350,
    "z0": 0,
    "h": 460,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "C_chair_w",
+   "type": "armchair_mani",
+   "name": "Armchair Mani (Jotex)",
+   "category": "living",
+   "polygon": [
+    [
+     -2744.2,
+     9007.6
+    ],
+    [
+     -2847.2,
+     8274.8
+    ],
+    [
+     -1975.8,
+     8152.4
+    ],
+    [
+     -1872.8,
+     8885.2
+    ]
+   ],
+   "center": [
+    -2360.0,
+    8580.0
+   ],
+   "rotation_deg": 172.0,
+   "w": 880,
+   "d": 740,
+   "z0": 0,
+   "h": 760,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "C_chair_e",
+   "type": "armchair_mani",
+   "name": "Armchair Mani (Jotex)",
+   "category": "living",
+   "polygon": [
+    [
+     -1610.0,
+     8827.2
+    ],
+    [
+     -1356.9,
+     8131.8
+    ],
+    [
+     -530.0,
+     8432.8
+    ],
+    [
+     -783.1,
+     9128.2
+    ]
+   ],
+   "center": [
+    -1070.0,
+    8630.0
+   ],
+   "rotation_deg": 200.0,
+   "w": 880,
+   "d": 740,
+   "z0": 0,
+   "h": 760,
    "features": {},
    "feature_offsets": []
   },
@@ -5463,25 +5466,25 @@
    "category": "living",
    "polygon": [
     [
-     2190.0,
-     8060.0
+     2040.0,
+     8810.0
     ],
     [
-     2190.0,
-     8340.0
+     2040.0,
+     9090.0
     ],
     [
-     1910.0,
-     8340.0
+     1760.0,
+     9090.0
     ],
     [
-     1910.0,
-     8060.0
+     1760.0,
+     8810.0
     ]
    ],
    "center": [
-    2050.0,
-    8200.0
+    1900.0,
+    8950.0
    ],
    "rotation_deg": 0.0,
    "w": 280.0,
@@ -5504,24 +5507,24 @@
    "polygon": [
     [
      3880.0,
-     8080.0
+     8820.0
     ],
     [
      3880.0,
-     8340.0
+     9080.0
     ],
     [
      3620.0,
-     8340.0
+     9080.0
     ],
     [
      3620.0,
-     8080.0
+     8820.0
     ]
    ],
    "center": [
     3750.0,
-    8210.0
+    8950.0
    ],
    "rotation_deg": 0.0,
    "w": 260.0,
@@ -5585,25 +5588,25 @@
    "category": "living",
    "polygon": [
     [
-     4388.2,
-     8111.7
+     2388.2,
+     8861.7
     ],
     [
-     4370.8,
-     8310.9
+     2370.8,
+     9060.9
     ],
     [
-     4111.8,
-     8288.3
+     2111.8,
+     9038.3
     ],
     [
-     4129.2,
-     8089.1
+     2129.2,
+     8839.1
     ]
    ],
    "center": [
-    4250.0,
-    8200.0
+    2250.0,
+    8950.0
    ],
    "rotation_deg": 5.0,
    "w": 260.0,
@@ -5615,6 +5618,186 @@
    "prop": {
     "kind": "books_flat"
    }
+  },
+  {
+   "id": "DE_art_chairs_1",
+   "type": "wall_art",
+   "name": "Print: vintage_leaf",
+   "category": "living",
+   "polygon": [
+    [
+     -2800.0,
+     8070.0
+    ],
+    [
+     -2800.0,
+     8040.0
+    ],
+    [
+     -2500.0,
+     8040.0
+    ],
+    [
+     -2500.0,
+     8070.0
+    ]
+   ],
+   "center": [
+    -2650.0,
+    8055.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 300.0,
+   "d": 30.0,
+   "z0": 1300.0,
+   "h": 400.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/vintage_leaf"
+  },
+  {
+   "id": "DE_art_chairs_2",
+   "type": "wall_art",
+   "name": "Print: vintage_vase",
+   "category": "living",
+   "polygon": [
+    [
+     -2400.0,
+     8070.0
+    ],
+    [
+     -2400.0,
+     8040.0
+    ],
+    [
+     -2000.0,
+     8040.0
+    ],
+    [
+     -2000.0,
+     8070.0
+    ]
+   ],
+   "center": [
+    -2200.0,
+    8055.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 400.0,
+   "d": 30.0,
+   "z0": 1200.0,
+   "h": 500.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/vintage_vase"
+  },
+  {
+   "id": "DE_art_chairs_3",
+   "type": "wall_art",
+   "name": "Print: vintage_hills",
+   "category": "living",
+   "polygon": [
+    [
+     -1965.0,
+     8070.0
+    ],
+    [
+     -1965.0,
+     8040.0
+    ],
+    [
+     -1465.0,
+     8040.0
+    ],
+    [
+     -1465.0,
+     8070.0
+    ]
+   ],
+   "center": [
+    -1715.0,
+    8055.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 500.0,
+   "d": 30.0,
+   "z0": 1350.0,
+   "h": 400.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/vintage_hills"
+  },
+  {
+   "id": "DE_art_chairs_4",
+   "type": "wall_art",
+   "name": "Print: kid_moon",
+   "category": "living",
+   "polygon": [
+    [
+     -1400.0,
+     8070.0
+    ],
+    [
+     -1400.0,
+     8040.0
+    ],
+    [
+     -1100.0,
+     8040.0
+    ],
+    [
+     -1100.0,
+     8070.0
+    ]
+   ],
+   "center": [
+    -1250.0,
+    8055.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 300.0,
+   "d": 30.0,
+   "z0": 1250.0,
+   "h": 400.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/kid_moon"
+  },
+  {
+   "id": "DE_art_chairs_5",
+   "type": "wall_art",
+   "name": "Print: vintage_vase",
+   "category": "living",
+   "polygon": [
+    [
+     -1050.0,
+     8070.0
+    ],
+    [
+     -1050.0,
+     8040.0
+    ],
+    [
+     -650.0,
+     8040.0
+    ],
+    [
+     -650.0,
+     8070.0
+    ]
+   ],
+   "center": [
+    -850.0,
+    8055.0
+   ],
+   "rotation_deg": 180.0,
+   "w": 400.0,
+   "d": 30.0,
+   "z0": 1150.0,
+   "h": 500.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/vintage_vase"
   }
  ],
  "variant": {

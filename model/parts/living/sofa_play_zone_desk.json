@@ -235,26 +235,6 @@
    "z0": 1975
   },
   {
-   "id": "C_chair_w",
-   "type": "armchair_luca",
-   "x": -2360,
-   "y": 8760,
-   "rotation": 172,
-   "label": "Luca lounge chair (west)",
-   "color": "#E6B08C",
-   "note": "Owner sketch 2026-12-19 'Seats' (docs/sketch_exports/2026-12-19/optie_3-mxudeck7.json): turned to look at the dining table. Rot 172 = facing the table centre (sight line crosses y 11601 at x ~-1960, table centre -2052). Moved here from storage/mudroom_cabinet_strip (a storage-zone part may not hold items past y ~8600). Body x -2890..-1830, y 8166-9354; >= 50 to the slanted wall and the storage partition (garden face y 8040)."
-  },
-  {
-   "id": "C_chair_e",
-   "type": "armchair_luca",
-   "x": -1070,
-   "y": 8760,
-   "rotation": 200,
-   "label": "Luca lounge chair (east)",
-   "color": "#E6B08C",
-   "note": "Owner sketch 2026-12-19 'Seats': turned 20 deg towards the dining table (sight line crosses y 11601 at x ~-2100, table centre -2052). Moved here from storage/mudroom_cabinet_strip. Body x -1685..-455, y 8100-9420; >= 50 to the end-wall stub W_left and the partition; 160 to the west chair at the front corners."
-  },
-  {
    "id": "C_side_table",
    "type": "side_table_pilastro",
    "x": -1710,
@@ -262,6 +242,8 @@
    "rotation": 0,
    "label": "Kartell Pilastro side table (pink)",
    "note": "Owner sketch 2026-12-19 'Seats' (green = small table); product model/products/side_table_pilastro.json (Loods 5, dia 35 x H 46). Replaces the generic 450 round placeholder; more room in the pocket between the Luca chairs."
-  }
+  },
+  {"id": "C_chair_w", "type": "armchair_mani", "x": -2360, "y": 8580, "rotation": 172},
+  {"id": "C_chair_e", "type": "armchair_mani", "x": -1070, "y": 8630, "rotation": 200}
  ]
 }

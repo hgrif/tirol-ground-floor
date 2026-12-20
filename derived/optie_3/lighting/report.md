@@ -75,4 +75,4 @@ Checks: 0 errors · 0 warnings · 2 info
 ## Findings
 
 1. **info** [lighting_ceiling] 5 fittings on the concrete slab (LF_liv_track, LF_strip_track, LF_hall, LF_wc, LF_mk): feed each from an existing ceiling point or a surface cable duct, no new chases in the slab.
-2. **info** [lighting_task_light] K_counter: 5090 lm of task light within 400 mm of the worktop (1080 needed for 3.6 m)
+2. **info** [lighting_task_light] K_counter: 2840 lm of task light within 400 mm of the worktop (1080 needed for 3.6 m)
