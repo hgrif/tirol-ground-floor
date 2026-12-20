@@ -169,7 +169,19 @@ class History:
         self.root = root
         self.commit: dict[str, str] = {}
         cur = ""
-        log = _git(root, "-c", "core.quotepath=off", "log", "--format=@%H", "--name-only", "--", "derived")
+        # --diff-merges=first-parent: a merge commit that regenerates derived/ files (e.g. after a conflict) counts
+        # as their writer; plain `log --name-only` lists no files for merges and credits the branch commit instead
+        log = _git(
+            root,
+            "-c",
+            "core.quotepath=off",
+            "log",
+            "--format=@%H",
+            "--name-only",
+            "--diff-merges=first-parent",
+            "--",
+            "derived",
+        )
         for line in log.splitlines():
             if line.startswith("@"):
                 cur = line[1:]
