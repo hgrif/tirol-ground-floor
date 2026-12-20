@@ -13,7 +13,7 @@ Checks: 0 errors · 1 warnings · 3 info
 - Extractor: no hood assumed over the slanted-wall run (wall cabinets beside the hob); assumed a venting hob on the perilex circuit, as in option III. Confirm with the kitchen supplier.
 - Island: no wall, so the dishwasher, Quooker and pop-up sockets are fed through the floor (milled underfloor heating: route the conduits before the UFH loops are milled).
 - Stair light: two-way with a switch at the top of the stair on the 1st floor (outside this plan).
-- Wall chasing: in 1985 walls keep 25 cm clear on either side of existing vertical conduits above old sockets/switches (HL p.6). Confirm routes with the installer. Party wall: no chasing without checking the neighbour side. The glass wall (y 6050-6150) takes no switches: they sit on the party wall and the end wall beside it.
+- Wall chasing: in 1985 walls keep 25 cm clear on either side of existing vertical conduits above old sockets/switches (HL p.6). Confirm routes with the installer. Party wall: no chasing without checking the neighbour side. The glass wall that stood at y 6050-6150 is removed (owner 2026-12-20); switches stay on the party wall and the end wall.
 - Kept warning (2026-12-11): R_kast (sitting nook, zone 'living') asks for 5 socket boxes like a living room; a 3 m2 nook with two chairs and a floor lamp gets 3 (SK_nook_1, SK_nook_2 and SK_din_2 on the shed pillar, counted to the nook).
 - Socket review 2026-12-12 (owner OK): boxes moved out of doorways, glazing and tall cabinets; added a meter-cupboard double (modem / router), an under-stair double (vacuum) and a dedicated Quooker circuit (a COMBI reservoir draws 2200 W, too much to share with the worktop sockets).
 - Still to place, not in the circuits list: a socket for the underfloor-heating manifold (location unknown) and the heat pump's own supply to the roof above the storage (1- or 3-phase: decide before ordering the fuse box). Circuits and RCDs (usually max. 4 circuits per 30 mA RCD): installer to confirm.
@@ -23,7 +23,7 @@ Checks: 0 errors · 1 warnings · 3 info
 
 | room | zone | m² | lm | lm/m² | target | ~lux |
 |---|---|--:|--:|--:|--:|--:|
-| R_living Living room | living | 21.8 | 4350 | 199 | 150 | 80 |
+| R_living Living room | living | 34.1 | 7150 | 210 | 150 | 84 |
 | R_hall Hall (1985: cross partition at y 3265) | hall | 5.2 | 1200 | 230 | 100 | 92 |
 | R_toilet WC | wc | 1.1 | 600 | 570 | 150 | 228 |
 | R_meterkast Meter cupboard | technical | 0.3 | 300 | 1024 | 50 | 410 |
@@ -31,7 +31,6 @@ Checks: 0 errors · 1 warnings · 3 info
 | R_storage Storage / mudroom (door to the dining strip) | hall | 11.2 | 1500 | 134 | 100 | 53 |
 | R_kast Sitting nook (insulated old shed) | living | 3.0 | 1000 | 335 | 150 | 134 |
 | R_dining_o5 Dining (strip behind the glass wall + extension strip behind the 1985 rear wall) | dining | 12.7 | 3000 | 236 | 200 | 94 |
-| R_dining_strip_o5 Dining strip in the house (behind the glass wall) | dining | 11.8 | 2800 | 238 | 200 | 95 |
 | R_kitchen_o5 Kitchen (extension bay along the slanted wall) | kitchen | 20.0 | 7322 | 366 | 300 | 146 |
 
 ## Switching groups

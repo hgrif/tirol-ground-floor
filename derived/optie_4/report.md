@@ -58,7 +58,7 @@
 - **warning**: O_rear_merged (added) extends into the pier x 2606-3202 of W_rear_orig: pier + lintels: structural engineer `O_rear_merged, W_rear_orig`
 - **warning**: O_rear_merged (added) in load-bearing wall W_rear_orig: lintel / structural engineer `O_rear_merged, W_rear_orig`
 - **warning**: O_endwall_wide (added) in load-bearing wall W_left: lintel / structural engineer `O_endwall_wide, W_left`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_tall (X_slant); K_run (X_slant); K_wall_cab (X_slant); K_island (W_left); S_sofabed (W_left); S_armchair (W_front); L_sofa (W_rear_orig); S_bike_parking_1 (W_left, X_berging_front) `I_wc_cabinet, W_front, I_wc_fontein_walnut, K_tall, X_slant, K_run, K_wall_cab, K_island, W_left, S_sofabed, S_armchair, L_sofa, W_rear_orig, S_bike_parking_1, X_berging_front`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_tall (X_slant); K_run (X_slant); K_wall_cab (X_slant); K_island (W_left); S_sofabed (W_left); L_sofa (W_rear_orig); S_bike_parking_1 (W_left, X_berging_front) `I_wc_cabinet, W_front, I_wc_fontein_walnut, K_tall, X_slant, K_run, K_wall_cab, K_island, W_left, S_sofabed, L_sofa, W_rear_orig, S_bike_parking_1, X_berging_front`
 
 ## Floor build-up / headroom
 

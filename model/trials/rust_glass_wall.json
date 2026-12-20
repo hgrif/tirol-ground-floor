@@ -10,11 +10,7 @@
  "render": [
   "living_to_kitchen"
  ],
- "frame_colors": {
-  "O_glass_l_o5": "#B4532A",
-  "O_glass_r_o5": "#B4532A",
-  "O_glass_door_o5": "#B4532A"
- },
+ "frame_colors": {},
  "items": [
   {
    "id": "T_plant_big",
