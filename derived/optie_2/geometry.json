@@ -1158,7 +1158,7 @@
    "kind": "door",
    "center": [
     -194.0,
-    6950.0
+    7200.0
    ],
    "length": 900.0,
    "depth": 428,
@@ -2135,6 +2135,150 @@
    "h": 1000.0,
    "features": {},
    "feature_offsets": []
+  },
+  {
+   "id": "P_nook_art_1",
+   "type": "wall_art",
+   "name": "Framed wall art",
+   "category": "living",
+   "polygon": [
+    [
+     6060.0,
+     9650.0
+    ],
+    [
+     6090.0,
+     9650.0
+    ],
+    [
+     6090.0,
+     9950.0
+    ],
+    [
+     6060.0,
+     9950.0
+    ]
+   ],
+   "center": [
+    6075.0,
+    9800.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 300.0,
+   "d": 30.0,
+   "z0": 1300.0,
+   "h": 400.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/portrait"
+  },
+  {
+   "id": "P_nook_art_2",
+   "type": "wall_art",
+   "name": "Framed wall art",
+   "category": "living",
+   "polygon": [
+    [
+     6060.0,
+     10050.0
+    ],
+    [
+     6090.0,
+     10050.0
+    ],
+    [
+     6090.0,
+     10450.0
+    ],
+    [
+     6060.0,
+     10450.0
+    ]
+   ],
+   "center": [
+    6075.0,
+    10250.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 400.0,
+   "d": 30.0,
+   "z0": 1550.0,
+   "h": 300.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/vintage_hills"
+  },
+  {
+   "id": "P_nook_art_3",
+   "type": "wall_art",
+   "name": "Framed wall art",
+   "category": "living",
+   "polygon": [
+    [
+     6060.0,
+     10550.0
+    ],
+    [
+     6090.0,
+     10550.0
+    ],
+    [
+     6090.0,
+     10850.0
+    ],
+    [
+     6060.0,
+     10850.0
+    ]
+   ],
+   "center": [
+    6075.0,
+    10700.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 300.0,
+   "d": 30.0,
+   "z0": 1250.0,
+   "h": 400.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/vintage_leaf"
+  },
+  {
+   "id": "P_nook_art_4",
+   "type": "wall_art",
+   "name": "Framed wall art",
+   "category": "living",
+   "polygon": [
+    [
+     6060.0,
+     11025.0
+    ],
+    [
+     6090.0,
+     11025.0
+    ],
+    [
+     6090.0,
+     11275.0
+    ],
+    [
+     6060.0,
+     11275.0
+    ]
+   ],
+   "center": [
+    6075.0,
+    11150.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 250.0,
+   "d": 30.0,
+   "z0": 1450.0,
+   "h": 330.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "trial_prints/vintage_vase"
   },
   {
    "id": "I_wc_toilet_new",
@@ -4084,42 +4228,6 @@
    "art": "trial_prints/duo_b"
   },
   {
-   "id": "DE_art_sunburst",
-   "type": "wall_art",
-   "name": "Canvas",
-   "category": "living",
-   "polygon": [
-    [
-     -3523.4,
-     11879.9
-    ],
-    [
-     -3553.0,
-     11875.0
-    ],
-    [
-     -3373.0,
-     10789.9
-    ],
-    [
-     -3343.4,
-     10794.8
-    ]
-   ],
-   "center": [
-    -3448.2,
-    11334.9
-   ],
-   "rotation_deg": 99.42,
-   "w": 1100.0,
-   "d": 30.0,
-   "z0": 700.0,
-   "h": 1500.0,
-   "features": {},
-   "feature_offsets": [],
-   "art": "trial_prints/sunburst"
-  },
-  {
    "id": "DE_plant",
    "type": "plant",
    "name": "Potted plant",
@@ -5097,6 +5205,42 @@
    "features": {},
    "feature_offsets": [],
    "asset": "potted_plant_04"
+  },
+  {
+   "id": "DE_art_dining",
+   "type": "wall_art",
+   "name": "Framed wall art",
+   "category": "living",
+   "polygon": [
+    [
+     -3600.2,
+     12346.4
+    ],
+    [
+     -3629.8,
+     12341.5
+    ],
+    [
+     -3433.8,
+     11157.6
+    ],
+    [
+     -3404.2,
+     11162.5
+    ]
+   ],
+   "center": [
+    -3517.0,
+    11752.0
+   ],
+   "rotation_deg": 99.4,
+   "w": 1200.0,
+   "d": 30.0,
+   "z0": 700.0,
+   "h": 1500.0,
+   "features": {},
+   "feature_offsets": [],
+   "art": "tirol_cutouts/dining_leaves"
   }
  ],
  "variant": {
