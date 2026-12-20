@@ -119,13 +119,12 @@ def test_styling_in_a_wall_is_still_an_error():
     assert errors(h=1600)  # would stick into the lintel above the opening
 
 
-def test_glass_wall_frames_have_their_own_colour():
+def test_optie_5_glass_wall_is_gone():
+    """Owner 2026-12-20: the glass wall between living room and rear is removed, living absorbs the strip."""
     geo = variant_geometry(apply_variant(load_variant("optie_5")))
-    assert {o["id"] for o in geo["openings"] if o.get("frame_color")} == {
-        "O_glass_l_o5",
-        "O_glass_r_o5",
-        "O_glass_door_o5",
-    }
+    assert not any(o["id"].startswith("O_glass") for o in geo["openings"])
+    assert "G_living_o5" not in {w["id"] for w in geo["walls"]}
+    assert "R_dining_strip_o5" not in {r["id"] for r in geo["rooms"]}
 
 
 def test_prop_belongs_to_styling_items_only():

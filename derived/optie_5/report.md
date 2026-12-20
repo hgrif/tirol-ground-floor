@@ -71,8 +71,8 @@
 
 ## Metrics
 
-- Room area: 89.2 m2 (dining 24.5, hall 16.4, kitchen 20.0, living 24.8, stair 2.1, technical 0.3, wc 1.1)
-- Counts: items 52, walls_removed 3, walls_added 6, openings_removed 8, openings_added 9, openings_modified 1, rooms_removed 1, rooms_added 3
+- Room area: 89.7 m2 (dining 12.7, hall 16.4, kitchen 20.0, living 37.1, stair 2.1, technical 0.3, wc 1.1)
+- Counts: items 56, walls_removed 3, walls_added 5, openings_removed 8, openings_added 6, openings_modified 1, rooms_removed 1, rooms_added 2
 - Counter length: 8860 mm
 - Work triangle: sink-hob 2467 mm, hob-fridge 4169 mm, fridge-sink 2814 mm, sum 9451 mm
 
@@ -96,4 +96,4 @@ Soil stack (W_shaft centre) at (2830.5, 1080.0)
 |---|---|---|---:|---:|
 | R_toilet | wc | 940 x 1120 | 1.05 | 630 |
 
-- Clear height after floor build-up: R_living 2450, R_hall 2471, R_toilet 2471, R_meterkast 2471, R_stair 2450, R_storage 2469, R_kast 2130, R_dining_o5 2350, R_dining_strip_o5 2450, R_kitchen_o5 2350
+- Clear height after floor build-up: R_living 2450, R_hall 2471, R_toilet 2471, R_meterkast 2471, R_stair 2450, R_storage 2469, R_kast 2130, R_dining_o5 2350, R_kitchen_o5 2350
