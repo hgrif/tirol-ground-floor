@@ -24,7 +24,26 @@
    "note": "Owner 2026-12-08: the cabinet strip and its door are gone; the storage is reached from the street door O_berging_front and from the living room through the new door O_storage_living in W_left. The partition X_berging_kitchen_o3 (y 7923) is solid now."
   }
  ],
- "items": [],
+ "items": [
+  {
+   "id": "S_bike_parking_1",
+   "type": "bike_parking",
+   "x": -688,
+   "y": 4600,
+   "rotation": 270,
+   "label": "Bike 1",
+   "note": "Scale reference (owner 2026-12-20: bikes to get a feeling of the berging's size)."
+  },
+  {
+   "id": "S_bike_parking_2",
+   "type": "bike_parking",
+   "x": -1288,
+   "y": 4600,
+   "rotation": 270,
+   "label": "Bike 2",
+   "note": "Scale reference (owner 2026-12-20: bikes to get a feeling of the berging's size)."
+  }
+ ],
  "openings_add": [
   {
    "id": "O_storage_living",

@@ -1103,6 +1103,16 @@
    "h": 1200,
    "label": "Floor plant (stair corner)",
    "note": "Decor 2026-12-19: living dressing (olive/leafy set). In the corner of the stair end wall and W_party, x 4760..5180; socket SK_back_stair (x 4700) stays free."
+  },
+  {
+   "id": "S_bike_parking_1",
+   "type": "bike_parking",
+   "x": -688,
+   "y": 3281,
+   "rotation": 270,
+   "w": 1600,
+   "label": "Bike (compact)",
+   "note": "Scale reference (owner 2026-12-20). Only one compact bike (1600) fits: a full 1800 bike runs into the swing of O_berging_kitchen_new; the rest is the walkway between the two doors."
   }
  ],
  "camera": {"location": [2200, 5400, 1600], "target": [-1800, 9800, 1000], "lens": 18},

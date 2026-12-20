@@ -2457,6 +2457,76 @@
    }
   },
   {
+   "id": "S_bike_parking_1",
+   "type": "bike_parking",
+   "name": "Bike 1",
+   "category": "storage",
+   "polygon": [
+    [
+     -988.0,
+     3700.0
+    ],
+    [
+     -388.0,
+     3700.0
+    ],
+    [
+     -388.0,
+     5500.0
+    ],
+    [
+     -988.0,
+     5500.0
+    ]
+   ],
+   "center": [
+    -688.0,
+    4600.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 1800,
+   "d": 600,
+   "z0": 0,
+   "h": 1100,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
+   "id": "S_bike_parking_2",
+   "type": "bike_parking",
+   "name": "Bike 2",
+   "category": "storage",
+   "polygon": [
+    [
+     -1588.0,
+     3700.0
+    ],
+    [
+     -988.0,
+     3700.0
+    ],
+    [
+     -988.0,
+     5500.0
+    ],
+    [
+     -1588.0,
+     5500.0
+    ]
+   ],
+   "center": [
+    -1288.0,
+    4600.0
+   ],
+   "rotation_deg": 270.0,
+   "w": 1800,
+   "d": 600,
+   "z0": 0,
+   "h": 1100,
+   "features": {},
+   "feature_offsets": []
+  },
+  {
    "id": "K_tall_col",
    "type": "kitchen_run_tall",
    "name": "Tall kitchen units (oven/fridge columns)",

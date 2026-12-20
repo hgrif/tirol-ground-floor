@@ -1,6 +1,6 @@
 # check-variant optie_5: OK
 
-**0 errors, 22 warnings, 18 info**
+**0 errors, 24 warnings, 18 info**
 
 ## Geometry validity
 
@@ -19,6 +19,8 @@
 ## Clearance zones
 
 - **warning**: P_chair_s (armchair_evani): front clearance (450 mm) 23% blocked by X_kast, W_shed_insul `P_chair_s, X_kast, W_shed_insul`
+- **warning**: S_bike_parking_1 (bike_parking): front clearance (900 mm) 67% blocked by S_bike_parking_2 `S_bike_parking_1, S_bike_parking_2`
+- **warning**: S_bike_parking_2 (bike_parking): front clearance (900 mm) 15% blocked by X_slant `S_bike_parking_2, X_slant`
 - **warning**: K_front_o5 (kitchen_run_tall): front clearance (900 mm) 16% blocked by K_run_o5 `K_front_o5, K_run_o5`
 - **warning**: K_island_o5 (kitchen_island): front clearance (1200 mm) 11% blocked by X_rear_kitchen, X_rear_dining `K_island_o5, X_rear_kitchen, X_rear_dining`
 
@@ -60,7 +62,7 @@
 - **warning**: O_dining_slide_o5 (added) in load-bearing wall X_rear_dining: lintel / structural engineer `O_dining_slide_o5, X_rear_dining`
 - **warning**: O_shed_window_o5 (added) in possibly load-bearing (unknown) wall X_kast: lintel / structural engineer `O_shed_window_o5, X_kast`
 - **warning**: O_kitchen_doors (modified) in load-bearing wall X_rear_kitchen: lintel / structural engineer `O_kitchen_doors, X_rear_kitchen`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): P_chair_s (W_shed_pillar_s); P_chair_n_o5 (W_shed_pillar_w); I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_front_o5 (W_left, X_slant); K_run_o5 (X_slant); K_wall_slant_o5 (X_slant); K_wall_corner_o5 (X_slant); D_table_o5 (W_rear_orig); L_sofa_u_o5 (W_left) `P_chair_s, W_shed_pillar_s, P_chair_n_o5, W_shed_pillar_w, I_wc_cabinet, W_front, I_wc_fontein_walnut, K_front_o5, W_left, X_slant, K_run_o5, K_wall_slant_o5, K_wall_corner_o5, D_table_o5, W_rear_orig, L_sofa_u_o5`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): P_chair_s (W_shed_pillar_s); P_chair_n_o5 (W_shed_pillar_w); I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); S_bike_parking_1 (W_left); K_front_o5 (W_left, X_slant); K_run_o5 (X_slant); K_wall_slant_o5 (X_slant); K_wall_corner_o5 (X_slant); D_table_o5 (W_rear_orig); L_sofa_u_o5 (W_left) `P_chair_s, W_shed_pillar_s, P_chair_n_o5, W_shed_pillar_w, I_wc_cabinet, W_front, I_wc_fontein_walnut, S_bike_parking_1, W_left, K_front_o5, X_slant, K_run_o5, K_wall_slant_o5, K_wall_corner_o5, D_table_o5, W_rear_orig, L_sofa_u_o5`
 
 ## Floor build-up / headroom
 
@@ -72,7 +74,7 @@
 ## Metrics
 
 - Room area: 89.2 m2 (dining 24.5, hall 16.4, kitchen 20.0, living 24.8, stair 2.1, technical 0.3, wc 1.1)
-- Counts: items 52, walls_removed 3, walls_added 6, openings_removed 8, openings_added 9, openings_modified 1, rooms_removed 1, rooms_added 3
+- Counts: items 54, walls_removed 3, walls_added 6, openings_removed 8, openings_added 9, openings_modified 1, rooms_removed 1, rooms_added 3
 - Counter length: 8860 mm
 - Work triangle: sink-hob 2467 mm, hob-fridge 4169 mm, fridge-sink 2814 mm, sum 9451 mm
 

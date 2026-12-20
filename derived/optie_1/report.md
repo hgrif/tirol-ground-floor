@@ -1,6 +1,6 @@
 # check-variant optie_1: OK
 
-**0 errors, 14 warnings, 21 info**
+**0 errors, 16 warnings, 21 info**
 
 ## Geometry validity
 
@@ -19,6 +19,8 @@
 
 - **warning**: S_shed_cab_n_main (wardrobe): front clearance (900 mm) 4% blocked by P_chair_s `S_shed_cab_n_main, P_chair_s`
 - **warning**: S_shed_cab_n_rear (wardrobe): front clearance (900 mm) 4% blocked by P_chair_s `S_shed_cab_n_rear, P_chair_s`
+- **warning**: S_bike_parking_1 (bike_parking): front clearance (900 mm) 67% blocked by S_bike_parking_2 `S_bike_parking_1, S_bike_parking_2`
+- **warning**: S_bike_parking_2 (bike_parking): front clearance (900 mm) 15% blocked by X_slant `S_bike_parking_2, X_slant`
 
 ## Walkway widths
 
@@ -55,7 +57,7 @@
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_berging_kitchen_new (added) in possibly load-bearing (unknown) wall X_berging_kitchen_new: lintel / structural engineer `O_berging_kitchen_new, X_berging_kitchen_new`
 - **warning**: O_endwall_corner (added) in load-bearing wall W_left: lintel / structural engineer `O_endwall_corner, W_left`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): S_shed_cab_n_rear (W_shed_pillar_w); I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_tall_col (X_slant); K_counter (W_left, W_rear_orig); L_sofa (W_left); L_play_cabinet (W_party); L_plump (W_party) `S_shed_cab_n_rear, W_shed_pillar_w, I_wc_cabinet, W_front, I_wc_fontein_walnut, K_tall_col, X_slant, K_counter, W_left, W_rear_orig, L_sofa, L_play_cabinet, W_party, L_plump`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): S_shed_cab_n_rear (W_shed_pillar_w); I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); S_bike_parking_1 (W_left); K_tall_col (X_slant); K_counter (W_left, W_rear_orig); L_sofa (W_left); L_play_cabinet (W_party); L_plump (W_party) `S_shed_cab_n_rear, W_shed_pillar_w, I_wc_cabinet, W_front, I_wc_fontein_walnut, S_bike_parking_1, W_left, K_tall_col, X_slant, K_counter, W_rear_orig, L_sofa, L_play_cabinet, W_party, L_plump`
 
 ## Floor build-up / headroom
 
@@ -67,7 +69,7 @@
 ## Metrics
 
 - Room area: 89.7 m2 (dining 12.8, hall 5.2, kitchen 28.4, living 30.7, stair 2.1, storage 9.1, technical 0.3, wc 1.1)
-- Counts: items 73, walls_removed 3, walls_added 5, openings_removed 3, openings_added 3, openings_modified 0, rooms_removed 1, rooms_added 3
+- Counts: items 75, walls_removed 3, walls_added 5, openings_removed 3, openings_added 3, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3730 mm
 - Work triangle: sink-hob 1575 mm, hob-fridge 4965 mm, fridge-sink 3392 mm, sum 9932 mm
 

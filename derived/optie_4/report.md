@@ -58,7 +58,7 @@
 - **warning**: O_rear_merged (added) extends into the pier x 2606-3202 of W_rear_orig: pier + lintels: structural engineer `O_rear_merged, W_rear_orig`
 - **warning**: O_rear_merged (added) in load-bearing wall W_rear_orig: lintel / structural engineer `O_rear_merged, W_rear_orig`
 - **warning**: O_endwall_wide (added) in load-bearing wall W_left: lintel / structural engineer `O_endwall_wide, W_left`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_tall (X_slant); K_run (X_slant); K_wall_cab (X_slant); K_island (W_left); S_sofabed (W_left); S_armchair (W_front); L_sofa (W_rear_orig) `I_wc_cabinet, W_front, I_wc_fontein_walnut, K_tall, X_slant, K_run, K_wall_cab, K_island, W_left, S_sofabed, S_armchair, L_sofa, W_rear_orig`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_tall (X_slant); K_run (X_slant); K_wall_cab (X_slant); K_island (W_left); S_sofabed (W_left); S_armchair (W_front); L_sofa (W_rear_orig); S_bike_parking_1 (W_left, X_berging_front) `I_wc_cabinet, W_front, I_wc_fontein_walnut, K_tall, X_slant, K_run, K_wall_cab, K_island, W_left, S_sofabed, S_armchair, L_sofa, W_rear_orig, S_bike_parking_1, X_berging_front`
 
 ## Floor build-up / headroom
 
@@ -69,7 +69,7 @@
 ## Metrics
 
 - Room area: 89.7 m2 (hall 4.5, kitchen_dining 29.4, living 26.8, stair 2.1, storage 7.7, study 17.8, technical 0.3, wc 1.1)
-- Counts: items 68, walls_removed 3, walls_added 3, openings_removed 4, openings_added 3, openings_modified 1, rooms_removed 1, rooms_added 3
+- Counts: items 69, walls_removed 3, walls_added 3, openings_removed 4, openings_added 3, openings_modified 1, rooms_removed 1, rooms_added 3
 - Counter length: 4920 mm
 - Work triangle: sink-hob 1400 mm, hob-fridge 1250 mm, fridge-sink 2650 mm, sum 5300 mm
 

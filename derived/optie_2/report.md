@@ -1,6 +1,6 @@
 # check-variant optie_2: OK
 
-**0 errors, 15 warnings, 27 info**
+**0 errors, 17 warnings, 27 info**
 
 ## Geometry validity
 
@@ -19,6 +19,11 @@
 - **info**: S_cab_1 (wardrobe) is built around X_slant on purpose (0.030 m2 of wall inside it) `S_cab_1, X_slant`
 - **info**: K_run_sink (kitchen_run) is built around W_rear_orig on purpose (0.086 m2 of wall inside it) `K_run_sink, W_rear_orig`
 - **info**: K_island (kitchen_island) is built around W_rear_orig on purpose (0.159 m2 of wall inside it) `K_island, W_rear_orig`
+
+## Clearance zones
+
+- **warning**: S_bike_parking_1 (bike_parking): front clearance (900 mm) 67% blocked by S_bike_parking_2 `S_bike_parking_1, S_bike_parking_2`
+- **warning**: S_bike_parking_2 (bike_parking): front clearance (900 mm) 15% blocked by X_slant `S_bike_parking_2, X_slant`
 
 ## Walkway widths
 
@@ -59,7 +64,7 @@
 - **warning**: O_end_wall_storage (added) in load-bearing wall W_left: lintel / structural engineer `O_end_wall_storage, W_left`
 - **info**: K_run_wrap (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_run_wrap, W_party`
 - **info**: K_run_sink (kitchen_run) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_run_sink, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): K_run_wrap (W_party, W_rear_orig, W_shed_pillar_s); K_shed_run (W_shed_pillar_s); K_wall_cab_wrap (W_party, W_rear_orig, W_shed_pillar_s); I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); S_cab_1 (X_slant); S_cab_3 (W_left); K_tall (W_party); K_run_sink (W_party, W_rear_orig, W_shed_pillar_s); K_wall_cab (W_party, W_rear_orig); K_island (W_rear_orig); L_sofa_u (W_left) `K_run_wrap, W_party, W_rear_orig, W_shed_pillar_s, K_shed_run, K_wall_cab_wrap, I_wc_cabinet, W_front, I_wc_fontein_walnut, S_cab_1, X_slant, S_cab_3, W_left, K_tall, K_run_sink, K_wall_cab, K_island, L_sofa_u`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): K_run_wrap (W_party, W_rear_orig, W_shed_pillar_s); K_shed_run (W_shed_pillar_s); K_wall_cab_wrap (W_party, W_rear_orig, W_shed_pillar_s); I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); S_cab_1 (X_slant); S_cab_3 (W_left); S_bike_parking_1 (W_left); K_tall (W_party); K_run_sink (W_party, W_rear_orig, W_shed_pillar_s); K_wall_cab (W_party, W_rear_orig); K_island (W_rear_orig); L_sofa_u (W_left) `K_run_wrap, W_party, W_rear_orig, W_shed_pillar_s, K_shed_run, K_wall_cab_wrap, I_wc_cabinet, W_front, I_wc_fontein_walnut, S_cab_1, X_slant, S_cab_3, W_left, S_bike_parking_1, K_tall, K_run_sink, K_wall_cab, K_island, L_sofa_u`
 
 ## Floor build-up / headroom
 
@@ -71,7 +76,7 @@
 ## Metrics
 
 - Room area: 89.7 m2 (dining 32.7, hall 5.2, kitchen 16.9, living 20.2, stair 2.1, storage 11.2, technical 0.3, wc 1.1)
-- Counts: items 67, walls_removed 3, walls_added 5, openings_removed 3, openings_added 4, openings_modified 0, rooms_removed 2, rooms_added 3
+- Counts: items 69, walls_removed 3, walls_added 5, openings_removed 3, openings_added 4, openings_modified 0, rooms_removed 2, rooms_added 3
 - Counter length: 6242 mm
 - Work triangle: sink-hob 1820 mm, hob-fridge 2539 mm, fridge-sink 1800 mm, sum 6159 mm
 
