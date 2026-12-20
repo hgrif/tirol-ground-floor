@@ -34,7 +34,7 @@
 
 ## Kitchen
 
-- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1485, hob-fridge 3017, fridge-sink 1674, sum 6176 mm `K_counter, K_shed_tall`
+- **warning**: work triangle outside guidance (legs 1200-2700, sum 4000-7900): sink-hob 1485, hob-fridge 2960, fridge-sink 1567, sum 6011 mm `K_counter, K_shed_tall`
 - **info**: kitchen programme complete: sink K_counter, hob K_counter, dishwasher K_counter, fridge K_shed_tall, freezer S_shed_cab_rear, oven K_shed_tall, oven_compact K_shed_tall
 - **info**: K_counter <-> S_shed_cab_rear: 1642 mm between facing counters (>= 1200 for two people / open dishwasher, minimum 900) `K_counter, S_shed_cab_rear`
 
@@ -48,8 +48,8 @@
 
 - **info**: I_wc_toilet_new (toilet_bowl_wall_hung): 644 mm to the soil stack (orthogonal run ~818 mm); 110 mm pipe at 1:100-1:50 fall needs 8-16 mm drop `I_wc_toilet_new, W_shaft`
 - **info**: I_wc_fontein_walnut (hand_basin): 1189 mm to the soil stack (orthogonal run ~1666 mm); 40 mm pipe at 1:100-1:50 fall needs 17-33 mm drop `I_wc_fontein_walnut, W_shaft`
-- **info**: K_counter (kitchen_counter_through_wall, sink): 7707 mm to the soil stack (orthogonal run ~9114 mm); 40 mm pipe at 1:100-1:50 fall needs 91-182 mm drop `K_counter, W_shaft`
-- **info**: K_counter (kitchen_counter_through_wall, dishwasher): 7607 mm to the soil stack (orthogonal run ~8514 mm); 50 mm pipe at 1:100-1:50 fall needs 85-170 mm drop `K_counter, W_shaft`
+- **info**: K_counter (kitchen_counter_through_wall, sink): 7907 mm to the soil stack (orthogonal run ~9320 mm); 40 mm pipe at 1:100-1:50 fall needs 93-186 mm drop `K_counter, W_shaft`
+- **info**: K_counter (kitchen_counter_through_wall, dishwasher): 7810 mm to the soil stack (orthogonal run ~8720 mm); 50 mm pipe at 1:100-1:50 fall needs 87-174 mm drop `K_counter, W_shaft`
 - **info**: drains run in the crawl space under the prefab concrete systeemvloer only via existing provisions/sleeves (to be checked on site); core drilling the prefab slab needs a structural engineer `W_shaft`
 
 ## Structure
@@ -59,7 +59,7 @@
 - **warning**: X_right (exterior_extension) removed: load-bearing - needs structural engineer `X_right`
 - **warning**: O_storage_living (added) in load-bearing wall W_left: lintel / structural engineer `O_storage_living, W_left`
 - **info**: K_counter (kitchen_counter_through_wall) is a wet item against W_party: no pipe chases in the party wall (sound insulation/fire) - use a pre-wall (voorzetwand) `K_counter, W_party`
-- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): S_shed_cab_rear (W_shed_pillar_w); I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_counter (W_party, W_rear_orig, W_shed_pillar_s); K_tall_1 (W_party); L_bench (W_front, W_left); L_sofa (W_left) `S_shed_cab_rear, W_shed_pillar_w, I_wc_cabinet, W_front, I_wc_fontein_walnut, K_counter, W_party, W_rear_orig, W_shed_pillar_s, K_tall_1, L_bench, W_left, L_sofa`
+- **info**: items against load-bearing walls (fixing units to the concrete is fine; no chasing without an engineer): S_shed_cab_rear (W_shed_pillar_w); I_wc_cabinet (W_front); I_wc_fontein_walnut (W_front); K_counter (W_party, W_rear_orig, W_shed_pillar_s); K_tall_1 (W_party, W_rear_orig); L_bench (W_front, W_left); L_sofa (W_left) `S_shed_cab_rear, W_shed_pillar_w, I_wc_cabinet, W_front, I_wc_fontein_walnut, K_counter, W_party, W_rear_orig, W_shed_pillar_s, K_tall_1, L_bench, W_left, L_sofa`
 
 ## Floor build-up / headroom
 
@@ -71,9 +71,9 @@
 ## Metrics
 
 - Room area: 89.7 m2 (dining 22.8, hall 16.4, kitchen 20.2, living 26.8, stair 2.1, technical 0.3, wc 1.1)
-- Counts: items 69, walls_removed 3, walls_added 5, openings_removed 3, openings_added 2, openings_modified 0, rooms_removed 1, rooms_added 3
+- Counts: items 74, walls_removed 3, walls_added 5, openings_removed 3, openings_added 2, openings_modified 0, rooms_removed 1, rooms_added 3
 - Counter length: 3600 mm
-- Work triangle: sink-hob 1485 mm, hob-fridge 3017 mm, fridge-sink 1674 mm, sum 6176 mm
+- Work triangle: sink-hob 1485 mm, hob-fridge 2960 mm, fridge-sink 1567 mm, sum 6011 mm
 
 | Route from front door | Narrowest width (mm) |
 |---|---:|
@@ -90,8 +90,8 @@ Soil stack (W_shaft centre) at (2830.5, 1080.0)
 |---|---|---|---:|---:|---:|---:|
 | I_wc_toilet_new | toilet_bowl_wall_hung |  | 644 | 818 | 110 | 8-16 |
 | I_wc_fontein_walnut | hand_basin |  | 1189 | 1666 | 40 | 17-33 |
-| K_counter | kitchen_counter_through_wall | sink | 7707 | 9114 | 40 | 91-182 |
-| K_counter | kitchen_counter_through_wall | dishwasher | 7607 | 8514 | 50 | 85-170 |
+| K_counter | kitchen_counter_through_wall | sink | 7907 | 9320 | 40 | 93-186 |
+| K_counter | kitchen_counter_through_wall | dishwasher | 7810 | 8720 | 50 | 87-174 |
 
 | Sanitary room | Kind | Size (mm) | Area (m2) | Free circle (mm) |
 |---|---|---|---:|---:|
