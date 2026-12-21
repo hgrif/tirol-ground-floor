@@ -23,74 +23,74 @@
   {
    "id": "D_chair_1",
    "type": "dining_chair",
-   "x": -2303,
-   "y": 11135,
+   "x": -2175,
+   "y": 11156,
    "rotation": 99.4,
    "label": "Cubu chair",
-   "note": "Owner 2026-12-08: dining chair 1/8 (long side by X_slant, kitchen end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 130 mm in towards the table, (-2303, 11135) -> (-2175, 11156); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: dining chair 1/8 (long side by X_slant, kitchen end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
   },
   {
    "id": "D_chair_2",
    "type": "dining_chair",
-   "x": -721,
-   "y": 11397,
+   "x": -870,
+   "y": 11372,
    "rotation": 279.4,
    "label": "Cubu chair",
-   "note": "Owner 2026-12-08: dining chair 2/8 (long side towards the garden glazing, kitchen end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 151 mm in towards the table, (-721, 11397) -> (-870, 11372); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: dining chair 2/8 (long side towards the garden glazing, kitchen end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
   },
   {
    "id": "D_chair_3",
    "type": "dining_chair",
-   "x": -2487,
-   "y": 11896,
+   "x": -2338,
+   "y": 11921,
    "rotation": 99.4,
    "label": "Cubu chair",
-   "note": "Owner 2026-12-08: dining chair 3/8 (long side by X_slant, middle), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 151 mm in towards the table, (-2487, 11896) -> (-2338, 11921); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: dining chair 3/8 (long side by X_slant, middle), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
   },
   {
    "id": "D_chair_4",
    "type": "dining_chair",
-   "x": -803,
-   "y": 12176,
+   "x": -924,
+   "y": 12156,
    "rotation": 279.4,
    "label": "Cubu chair",
-   "note": "Owner 2026-12-08: dining chair 4/8 (long side towards the garden glazing, middle), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 123 mm in towards the table, (-803, 12176) -> (-924, 12156); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: dining chair 4/8 (long side towards the garden glazing, middle), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
   },
   {
    "id": "D_chair_5",
    "type": "dining_chair",
-   "x": -2623,
-   "y": 12665,
+   "x": -2483,
+   "y": 12688,
    "rotation": 99.4,
    "label": "Cubu chair",
-   "note": "Owner 2026-12-08: dining chair 5/8 (long side by X_slant, garden end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 142 mm in towards the table, (-2623, 12665) -> (-2483, 12688); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: dining chair 5/8 (long side by X_slant, garden end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
   },
   {
    "id": "D_chair_6",
    "type": "dining_chair",
-   "x": -938,
-   "y": 12945,
+   "x": -1080,
+   "y": 12921,
    "rotation": 279.4,
    "label": "Cubu chair",
-   "note": "Owner 2026-12-08: dining chair 6/8 (long side towards the garden glazing, garden end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 144 mm in towards the table, (-938, 12945) -> (-1080, 12921); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: dining chair 6/8 (long side towards the garden glazing, garden end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
   },
   {
    "id": "D_chair_7",
    "type": "dining_chair",
-   "x": -1906,
-   "y": 13574,
+   "x": -1888,
+   "y": 13465,
    "rotation": 9.4,
    "label": "Cubu chair",
-   "note": "Owner 2026-12-08: dining chair 7/8 (head, garden end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 110 mm in towards the table, (-1906, 13574) -> (-1888, 13465); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: dining chair 7/8 (head, garden end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
   },
   {
    "id": "D_chair_8",
    "type": "dining_chair",
-   "x": -1394,
-   "y": 10496,
+   "x": -1412,
+   "y": 10605,
    "rotation": 189.4,
    "label": "Cubu chair",
-   "note": "Owner 2026-12-08: dining chair 8/8 (head, kitchen end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 110 mm in towards the table, (-1394, 10496) -> (-1412, 10605); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: dining chair 8/8 (head, kitchen end), Mondo Cubu; position set for a ~520 x 560 chair 30 mm clear of the pebble outline, facing the table (drawn with the library dining_chair footprint until the Cubu model lands)."
   }
  ]
 }

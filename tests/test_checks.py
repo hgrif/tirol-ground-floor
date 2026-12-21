@@ -90,6 +90,14 @@ def test_soft_items_and_rug_may_overlap():
     assert not any(f.check == "items" for f in r.findings)
 
 
+def test_dining_chair_tucked_under_table_is_fine_but_deeper_warns():
+    table = {"id": "table", "type": "dining_table_4", "x": 2600, "y": 4000}  # 1400 x 900: edge at y 3550
+    tucked = run(items=[table, {"id": "chair", "type": "dining_chair", "x": 2600, "y": 3350}])  # seat 105 under
+    assert not any(f.check == "items" for f in tucked.findings), tucked.to_text()
+    deep = run(items=[table, {"id": "chair", "type": "dining_chair", "x": 2600, "y": 3500}])  # seat 255 under
+    assert has(deep, "items", "warning", "table", "chair", text="tucked under")
+
+
 def test_clearance_blocked_is_warning():
     r = run(items=[
         {"id": "tv", "type": "tv_unit", "x": 1500, "y": 7000, "rotation": 0},

@@ -65,6 +65,20 @@ def _rests_on(a, b) -> bool:
     return any(i.lib.key == "styling" and i.z0 >= SEAT_H and o.z0 + o.h <= i.z0 + BACK_H for i, o in ((a, b), (b, a)))
 
 
+CHAIR_TUCK_MAX = 200  # mm a dining chair's seat may reach under a dining table's top (normal: ~100)
+
+
+def _chair_tucked_under(a, b) -> bool:
+    """A dining chair pushed in at a dining table: its centre outside the top and its seat at most CHAIR_TUCK_MAX
+    under the edge. That is how a chair stands at a table, not a clash."""
+    for c, t in ((a, b), (b, a)):
+        if c.lib.key == "dining_chair" and t.lib.key.startswith("dining_table"):
+            centre = c.footprint.centroid
+            if not t.footprint.contains(centre) and t.footprint.exterior.distance(centre) >= c.d / 2 - CHAIR_TUCK_MAX:
+                return True
+    return False
+
+
 # --- 2. items in rooms ----------------------------------------------------------------------------------------
 def check_items(ctx: Ctx) -> list[Finding]:
     out: list[Finding] = []
@@ -126,7 +140,7 @@ def check_items(ctx: Ctx) -> list[Finding]:
                 if "styling" in (a.lib.key, b.lib.key):  # cushions on a pad, books beside a lamp: on purpose
                     continue
                 sev, why = "info", "two soft items overlap"
-            elif _rests_on(a, b):  # cushion on a sofa
+            elif _rests_on(a, b) or _chair_tucked_under(a, b):  # cushion on a sofa, chair pushed in at a table
                 continue
             elif a.lib.soft or b.lib.soft:
                 sev, why = "warning", "soft item overlaps a hard body (tucked under? check)"

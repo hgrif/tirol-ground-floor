@@ -35,74 +35,74 @@
   {
    "id": "D_chair_w1",
    "type": "dining_chair",
-   "x": -2689,
-   "y": 10553,
+   "x": -2541,
+   "y": 10577,
    "rotation": 99.4,
    "label": "Dining chair (Cubu)",
-   "note": "Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 150 mm in towards the table, (-2689, 10553) -> (-2541, 10577); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
   },
   {
    "id": "D_chair_w2",
    "type": "dining_chair",
-   "x": -2790,
-   "y": 11165,
+   "x": -2665,
+   "y": 11186,
    "rotation": 99.4,
    "label": "Dining chair (Cubu)",
-   "note": "Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 127 mm in towards the table, (-2790, 11165) -> (-2665, 11186); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
   },
   {
    "id": "D_chair_w3",
    "type": "dining_chair",
-   "x": -2892,
-   "y": 11776,
+   "x": -2834,
+   "y": 11786,
    "rotation": 99.4,
    "label": "Dining chair (Cubu)",
-   "note": "Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 59 mm in towards the table, (-2892, 11776) -> (-2834, 11786); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
   },
   {
    "id": "D_chair_w4",
    "type": "dining_chair",
-   "x": -2994,
-   "y": 12388,
+   "x": -2896,
+   "y": 12404,
    "rotation": 99.4,
    "label": "Dining chair (Cubu)",
-   "note": "Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 99 mm in towards the table, (-2994, 12388) -> (-2896, 12404); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
   },
   {
    "id": "D_chair_e1",
    "type": "dining_chair",
-   "x": -1110,
-   "y": 10814,
+   "x": -1261,
+   "y": 10789,
    "rotation": 279.4,
    "label": "Dining chair (Cubu)",
-   "note": "Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 153 mm in towards the table, (-1110, 10814) -> (-1261, 10789); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
   },
   {
    "id": "D_chair_e2",
    "type": "dining_chair",
-   "x": -1212,
-   "y": 11426,
+   "x": -1291,
+   "y": 11413,
    "rotation": 279.4,
    "label": "Dining chair (Cubu)",
-   "note": "Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 80 mm in towards the table, (-1212, 11426) -> (-1291, 11413); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
   },
   {
    "id": "D_chair_e3",
    "type": "dining_chair",
-   "x": -1314,
-   "y": 12037,
+   "x": -1364,
+   "y": 12029,
    "rotation": 279.4,
    "label": "Dining chair (Cubu)",
-   "note": "Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 51 mm in towards the table, (-1314, 12037) -> (-1364, 12029); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
   },
   {
    "id": "D_chair_e4",
    "type": "dining_chair",
-   "x": -1415,
-   "y": 12649,
+   "x": -1520,
+   "y": 12632,
    "rotation": 279.4,
    "label": "Dining chair (Cubu)",
-   "note": "Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 106 mm in towards the table, (-1415, 12649) -> (-1520, 12632); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: 8 seats, 4 per long side, none at the ends. Chair centres 800 from the table axis, 620 c/c along it (offsets -930/-310/310/930 from the table centre); rotation faces the table. Sized for the Mondo 'Cubu' chair (~520 W x 560 D)."
   }
  ]
 }

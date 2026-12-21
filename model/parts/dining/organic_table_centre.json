@@ -23,66 +23,66 @@
   {
    "id": "D_chair_1",
    "type": "dining_chair",
-   "x": -2497,
-   "y": 10763,
+   "x": -2389,
+   "y": 10781,
    "rotation": 99.4,
-   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 109 mm in towards the table, (-2497, 10763) -> (-2389, 10781); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
   },
   {
    "id": "D_chair_2",
    "type": "dining_chair",
-   "x": -2669,
-   "y": 11464,
+   "x": -2539,
+   "y": 11486,
    "rotation": 99.4,
-   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 132 mm in towards the table, (-2669, 11464) -> (-2539, 11486); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
   },
   {
    "id": "D_chair_3",
    "type": "dining_chair",
-   "x": -2797,
-   "y": 12173,
+   "x": -2679,
+   "y": 12193,
    "rotation": 99.4,
-   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 120 mm in towards the table, (-2797, 12173) -> (-2679, 12193); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
   },
   {
    "id": "D_chair_4",
    "type": "dining_chair",
-   "x": -943,
-   "y": 11021,
+   "x": -1073,
+   "y": 10999,
    "rotation": 279.4,
-   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 132 mm in towards the table, (-943, 11021) -> (-1073, 10999); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
   },
   {
    "id": "D_chair_5",
    "type": "dining_chair",
-   "x": -1021,
-   "y": 11738,
+   "x": -1124,
+   "y": 11721,
    "rotation": 279.4,
-   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 104 mm in towards the table, (-1021, 11738) -> (-1124, 11721); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
   },
   {
    "id": "D_chair_6",
    "type": "dining_chair",
-   "x": -1144,
-   "y": 12447,
+   "x": -1264,
+   "y": 12427,
    "rotation": 279.4,
-   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 122 mm in towards the table, (-1144, 12447) -> (-1264, 12427); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
   },
   {
    "id": "D_chair_7",
    "type": "dining_chair",
-   "x": -2094,
-   "y": 13070,
+   "x": -2079,
+   "y": 12981,
    "rotation": 9.4,
-   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 90 mm in towards the table, (-2094, 13070) -> (-2079, 12981); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
   },
   {
    "id": "D_chair_8",
    "type": "dining_chair",
-   "x": -1606,
-   "y": 10130,
+   "x": -1621,
+   "y": 10219,
    "rotation": 189.4,
-   "note": "Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
+   "note": "Owner 2026-12-21 ('Stoelen staan nogal ver van de tafel'): moved 90 mm in towards the table, (-1606, 10130) -> (-1621, 10219); centre now 200 mm from the outline, so the 610-deep Cubu seat tucks ~100 mm under the top (was flush with the edge). Previous: Owner 2026-12-08: one of 8 chairs (3 per long side at -720/0/+720 mm along the table axis + 1 at each end). Placed in code against the pebble outline for a 520 x 560 chair (Mondo 'Cubu', assumed size), 10 mm off the top's edge; rotation = table rotation (+180 / +-90) so the front faces the table. All chairs stay inside the table's 750 / 600 chair zones."
   }
  ]
 }

@@ -1,6 +1,6 @@
 # check-variant optie_3: OK
 
-**0 errors, 19 warnings, 22 info**
+**0 errors, 14 warnings, 22 info**
 
 ## Geometry validity
 
@@ -9,11 +9,6 @@
 ## Items in rooms
 
 - **warning**: K_tall_1 (kitchen_run_tall) top at 2450 mm is built to the 2450 mm ceiling of R_kitchen_strip (< 50 mm margin; custom/scribed ceiling filler needed, verify site ceiling height) `K_tall_1, R_kitchen_strip`
-- **warning**: D_table and D_chair_w3: soft item overlaps a hard body (tucked under? check) (0.010 m2) `D_table, D_chair_w3`
-- **warning**: D_table and D_chair_w4: soft item overlaps a hard body (tucked under? check) (0.001 m2) `D_table, D_chair_w4`
-- **warning**: D_table and D_chair_e2: soft item overlaps a hard body (tucked under? check) (0.003 m2) `D_table, D_chair_e2`
-- **warning**: D_table and D_chair_e3: soft item overlaps a hard body (tucked under? check) (0.014 m2) `D_table, D_chair_e3`
-- **warning**: D_table and D_chair_e4: soft item overlaps a hard body (tucked under? check) (0.001 m2) `D_table, D_chair_e4`
 - **info**: I_wc_cabinet (wc_wall_cabinet) is built around W_wc_koof on purpose (0.141 m2 of wall inside it) `I_wc_cabinet, W_wc_koof`
 - **info**: K_counter (kitchen_counter_through_wall) is built around W_rear_orig on purpose (0.249 m2 of wall inside it) `K_counter, W_rear_orig`
 
