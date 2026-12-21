@@ -21,6 +21,15 @@ code (`uv run tirol all`) and visually (renders) before anything is decided.
 
 2026-12-08: Sweet Home 3D export removed (owner); Pascal Editor (3c) is the hand-editing route.
 
+## To do: model + render later (owner ideas, not yet started)
+- **optie_3, dining-corner chairs + storage door (owner 2026-12-21):** "En als we de deur van de berging wel daar laten
+  zitten, maar dan helemaal links. En de stoel dan meer in de hoek. Zodat je constructief niet direct iets hoeft te
+  wijzigen?" Read as: drop the new end-wall door `O_storage_living` (needs a lintel in the load-bearing `W_left`) and
+  keep the storage door in the non-structural storage partition (as the existing `O_berging_kitchen`, x −2300…−1505 in
+  `X_berging_kitchen`), but shifted fully to the left (end-wall side); the two Luca chairs + Pilastro side table move
+  further into the corner. Part `storage/mudroom_cabinet_strip` (optie_3 only) and the dining/seat items; check with
+  `tirol fit` / `clearance-fit` (door swing vs chairs), then render plan view + bird's-eye and the dining cameras.
+
 ## 0. Foundation — done
 - uv project, `tirol` CLI (validate / rooms / export / render), tests, Blender 5.3 pipeline (`scripts/blender/run.py`).
   Since 2026-12-04 Blender jobs share one machine-wide render queue and skip unchanged inputs (`src/tirol/render_queue.py`,
