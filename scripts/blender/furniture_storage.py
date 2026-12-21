@@ -72,15 +72,9 @@ def build_storage_item(f, it: dict, mats: dict, accent_mat) -> bool:
         return True
 
     if t == "bike_parking":
-        wheel_d = 0.66
-        wx = w * 0.31
-        for sx in (-wx, wx):
-            f.box(sx, 0.0, 0.0, wheel_d, 0.05, wheel_d, mats["metal_hardware"], bevel=0.02)
-        f.box(0.0, 0.0, wheel_d * 0.48, wx * 1.9, 0.04, 0.045, mats["accent_secondary"])
-        f.box(wx * 0.72, 0.0, wheel_d * 0.5, 0.04, 0.04, h - wheel_d * 0.52, mats["metal_hardware"])
-        f.box(wx * 0.72, 0.0, h - 0.06, 0.045, min(0.54, d * 0.9), 0.04, mats["metal_hardware"])
-        f.box(-wx * 0.25, 0.0, wheel_d * 0.5, 0.04, 0.04, 0.42, mats["metal_hardware"])
-        f.box(-wx * 0.25, 0.0, wheel_d * 0.5 + 0.42, 0.24, 0.14, 0.05, mats["dining_wood"], bevel=0.01)
+        from furniture_bike import build_bike
+
+        build_bike(f, it, mats, accent_mat)
         return True
 
     if t == "bed_double" or cat == "bedroom":
