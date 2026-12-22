@@ -10,6 +10,7 @@ Variants:      variants                      list model/variants/*.json
                render-variant <name>         check + geometry.json + plan/{plan.png,plan.dxf} (derived/<name>/)
                variant-all                   render-variant for every variant
                lighting <name> | --all       lighting & electrical plan: checks + derived/<name>/lighting/
+               cost <name> ... | --all       cost range from quantities x sourced prices (model/costs/); --prices lists them
                variant-schema                write model/variants/variant.schema.json + model/parts/part.schema.json
 Styles:        styles                        list model/styles/*.json
                style-palette <dir> [--name N] extract Lab pixel palette + moodboard PNG from inspiration images
@@ -213,6 +214,12 @@ def _cmd_lighting(argv: list[str]) -> int:
     from tirol.lighting import main as lighting_main
 
     return int(lighting_main(argv) or 0)
+
+
+def _cmd_cost(argv: list[str]) -> int:
+    from tirol.cost import main as cost_main
+
+    return int(cost_main(argv) or 0)
 
 
 def _cmd_ops_family(cmd: str) -> Callable[[list[str]], int]:
@@ -481,6 +488,7 @@ COMMANDS: dict[str, Callable[[list[str]], int]] = {
     "mix": _cmd_mix_family("mix"),
     "compare-slot": _cmd_mix_family("compare-slot"),
     "lighting": _cmd_lighting,
+    "cost": _cmd_cost,
     "op": _cmd_ops_family("op"),
     "fit": _cmd_ops_family("fit"),
     "products": _cmd_products,

@@ -57,6 +57,7 @@ uv run tirol variant-all               # all variants in model/variants/
 uv run tirol op show <name> | op <command> <name> …   # edit a variant / its parts by command (docs/tools/ops.md)
 uv run tirol fit <op command …>        # fits / does not fit / insufficient evidence (+ next action)
 uv run tirol lighting <name> | --all   # lighting & electrical plan model/lighting/<name>.json -> derived/<name>/lighting/ (docs/tools/lighting.md)
+uv run tirol cost <name> | --all | --prices   # cost range per option: quantities x sourced prices in model/costs/ (docs/tools/cost.md)
 uv run tirol parts | mix <v> --<slot> <part> | compare-slot <slot> --on <v>   # mix and match parts
 uv run python scripts/blender/run.py --variant <name>   # Blender top/bird's-eye/eye-level renders of a variant
 uv run python scripts/variant_discussion.py [name]      # sketch | render discussion sheets (docs/figures/variant_discussion/)

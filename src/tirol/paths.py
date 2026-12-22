@@ -5,6 +5,7 @@
       <variant>/                mirrors model/variants/<variant>.json
         geometry.json           exact-mm geometry for Blender / web / sketch pad (checked by CI)
         report.md               design checks (variants only)
+        costs.md                cost range (`tirol cost`); all options side by side: _compare/costs.md
         lighting/               lighting & electrical plan (`tirol lighting`): lighting.png, lighting.dxf, report.md
         plan/                   2D, printable: plan.png, compare.png, plan.dxf, cad_plan.{pdf,png}, freecad_plan.svg
         model/                  3D files to open elsewhere: model.blend/.glb, model.FCStd/.step/.ifc, freecad_iso.svg
@@ -70,6 +71,11 @@ class PlanOutputs:
     @property
     def report(self) -> Path:
         return self.root / "report.md"
+
+    # cost range (`tirol cost`)
+    @property
+    def costs(self) -> Path:
+        return self.root / "costs.md"
 
     # 2D
     @property

@@ -42,6 +42,7 @@ All flags: [tools/blender.md](tools/blender.md).
 | Swap one part of an option (e.g. the shed) | `uv run tirol mix optie_2 --shed tall_cabinets` | [tools/ops.md](tools/ops.md) |
 | Every version of one slot side by side | `uv run tirol compare-slot hall --on optie_3` | [tools/ops.md](tools/ops.md) |
 | Refresh all variants | `uv run tirol variant-all` | |
+| Cost range of a variant, or all side by side | `uv run tirol cost <name>` (`--all`, `--prices`) | [tools/cost.md](tools/cost.md) |
 | Lighting & electrical plan of a variant (checks + sheet + DXF) | `uv run tirol lighting <name>` (`--all`) | [tools/lighting.md](tools/lighting.md) |
 | Preview measurements before applying | `uv run tirol apply-measurements --dry-run` | [measurements.md](measurements.md) |
 | Enter on-site measurements from your phone over Wi-Fi | `uv run tirol measure-app` (`--status` = terminal summary) | [tools/measure_app.md](tools/measure_app.md) |

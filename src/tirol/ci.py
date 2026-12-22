@@ -278,6 +278,7 @@ def check_derived(root: Path = ROOT) -> list[str]:
             issues.append(f"derived/{name}/report.md is missing — run 'uv run tirol render-variant {name}'")
 
     issues += _check_lighting(root, plan)
+    issues += _check_costs(root)
     issues += _check_products(root)
     issues += _check_styles(root)
     issues += _check_trials(root)
@@ -331,6 +332,23 @@ def _check_lighting(root: Path, plan: Plan) -> list[str]:
                 f"{out.relative_to(root).as_posix()} is missing or out of sync — run 'uv run tirol lighting {lp.variant}'"
             )
     return issues
+
+
+def _check_costs(root: Path) -> list[str]:
+    """Cost reports (model/costs/): prices valid, reports up to date with the options, lighting plans and prices."""
+    if not (root / "model/costs").is_dir():
+        return []
+    from tirol.cost import cost_reports
+
+    try:
+        texts = cost_reports(root)
+    except Exception as exc:  # noqa: BLE001
+        return [f"model/costs: failed to load/estimate ({exc})"]
+    return [
+        f"{p.relative_to(root).as_posix()} is missing or out of sync — run 'uv run tirol cost --all'"
+        for p, text in texts.items()
+        if not p.exists() or p.read_text(encoding="utf-8") != text
+    ]
 
 
 def _check_products(root: Path) -> list[str]:

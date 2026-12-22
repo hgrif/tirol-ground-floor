@@ -1,0 +1,1162 @@
+{
+ "demo_partition": {
+  "label": "Remove non-load-bearing partition (niet-dragende wand slopen)",
+  "unit": "m2",
+  "low": 35,
+  "high": 100,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.offerteadviseur.nl/categorie/bouw/verbouwing/kosten-sloopbedrijf/",
+    "retrieved": "2026-12-22",
+    "quoted": "non-load-bearing interior wall EUR 25-50 per m2, incl. afvoer"
+   },
+   {
+    "url": "https://sloophelden.nl/prijsgids/",
+    "retrieved": "2026-12-22",
+    "quoted": "Cellenbeton of gipsblokken EUR 100/m2; Gips EUR 50/m2, inclusief afvoer"
+   }
+  ],
+  "note": "Includes disposal. Neither source states btw. The only gypsum-block-specific figure (100) is double the generic partition figure; small jobs may hit a call-out minimum. Excludes making good floor, ceiling and adjoining walls."
+ },
+ "demo_cavity_wall": {
+  "label": "Demolish brick outer wall (buitenmuur slopen)",
+  "unit": "m2",
+  "low": 50,
+  "high": 160,
+  "confidence": "estimate",
+  "sources": [
+   {
+    "url": "https://sloophelden.nl/prijsgids/",
+    "retrieved": "2026-12-22",
+    "quoted": "Buitenmuren baksteen EUR 50-80 per m2, inclusief afvoer"
+   },
+   {
+    "url": "https://www.bobex.nl/nl-nl/gevelrenovatie-gevelreiniging/nieuwe-gevel-plaatsen/",
+    "retrieved": "2026-12-22",
+    "quoted": "old brickwork demolition EUR 45-80/m2 incl. btw en arbeid"
+   }
+  ],
+  "note": "No source prices a two-leaf cavity wall as such; bobex concerns facade brickwork and says containers/disposal are often billed separately; sloophelden does not state btw. A full cavity wall (two leaves) may cost more. Excludes steel, propping, roof edge and making good. | Range adjusted on review: high doubled to 160 because the sources price brickwork, not a two-leaf cavity wall."
+ },
+ "demo_kitchen": {
+  "label": "Strip out existing kitchen (keuken demonteren)",
+  "unit": "item",
+  "low": 350,
+  "high": 850,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://slimster.nl/sloopwerk/sloopkosten/keuken-slopen-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 250-750 per kitchen incl. btw; afvoeren EUR 100-250"
+   },
+   {
+    "url": "https://www.offerteadviseur.nl/categorie/bouw/verbouwing/keuken-demonteren-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "removing old kitchen EUR 300-900, inclusief afvoer"
+   },
+   {
+    "url": "https://sloophelden.nl/prijsgids/",
+    "retrieved": "2026-12-22",
+    "quoted": "Kleine keuken EUR 400-600, grote EUR 500-700"
+   }
+  ],
+  "note": "Dismantle and dispose. Slimster lists disposal as a separate line; offerteadviseur and sloophelden do not state btw. Excludes moving/capping pipework and wiring."
+ },
+ "demo_floor": {
+  "label": "Remove floor covering (vloer verwijderen)",
+  "unit": "m2",
+  "low": 5,
+  "high": 40,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://slimster.nl/sloopwerk/sloopkosten/vloer-laten-verwijderen/",
+    "retrieved": "2026-12-22",
+    "quoted": "laminate 1-5, carpet 3-15, parquet 5-20, tiles 19-40 EUR/m2 incl. btw"
+   },
+   {
+    "url": "https://sloophelden.nl/prijsgids/",
+    "retrieved": "2026-12-22",
+    "quoted": "Laminaat EUR 5-10, Vloerbedekking EUR 10-20 per m2"
+   }
+  ],
+  "note": "Depends strongly on covering: soft/floating floors about 5-20, glued tiles 19-40. Neither source says disposal is included. Screed removal (cement dekvloer 35-65 at sloophelden) is NOT included and may matter for underfloor heating."
+ },
+ "opening_loadbearing": {
+  "label": "Opening in load-bearing wall with steel (draagmuur doorbreken)",
+  "unit": "m",
+  "low": 900,
+  "high": 2100,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.verbouwstart.nl/verbouwkosten-draagmuur/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 700-1300 per strekkende meter ground floor, 950-1725 with floor above, excl. btw"
+   },
+   {
+    "url": "https://constructieloket.nl/diensten/doorbraak-draagmuur/",
+    "retrieved": "2026-12-22",
+    "quoted": "to ~2 m EUR 2500-5000; 3-5 m EUR 4000-9000 total"
+   }
+  ],
+  "note": "Verbouwstart x1.21: 847-1573 (ground floor) and 1150-2087 (floor above). Constructieloket converted per metre: about 1250-2500 at 2 m, 800-1800 at 3-5 m; its totals include calculation and permit fees (double counts engineer_calc/permit), btw basis of totals unclear. Small openings cost more per metre; apply a floor of about EUR 2500 per opening. | Range adjusted on review: high raised to 2100 (verbouwstart with a floor above, incl. VAT). The minimum charge is a minimum width in src/tirol/cost.py."
+ },
+ "steel_corner_portal": {
+  "label": "Corner opening: steel beam(s) plus column (staalportaal hoek)",
+  "unit": "item",
+  "low": 4500,
+  "high": 10000,
+  "confidence": "estimate",
+  "sources": [
+   {
+    "url": "https://www.verbouw-gigant.nl/aanbouw/staalconstructie-aanbouw/",
+    "retrieved": "2026-12-22",
+    "quoted": "Portaalconstructie (ligger + 2 kolommen) EUR 3800-6500, montage inbegrepen"
+   },
+   {
+    "url": "https://constructieloket.nl/diensten/doorbraak-draagmuur/",
+    "retrieved": "2026-12-22",
+    "quoted": "multiple walls/steel frame with columns from about EUR 8000"
+   }
+  ],
+  "note": "No source prices a corner removal under a flat roof. Derived from a portal (beam + 2 columns, btw not stated) at the low end and multi-wall steel frame totals (from ~8000, no upper bound given) at the high end. Possible extra: footing under the column, roof edge and finishing, wall demolition. Get a constructeur's design and quote."
+ },
+ "engineer_calc": {
+  "label": "Structural engineer, a few openings (constructeur)",
+  "unit": "item",
+  "low": 750,
+  "high": 1500,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.coxadvies.nl/kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "single doorbraak EUR 850, 2-3 beams EUR 1250, incl. 21% btw (2026)"
+   },
+   {
+    "url": "https://www.offerteadviseur.nl/categorie/bouw/verbouwing/kosten-constructieberekeningen/",
+    "retrieved": "2026-12-22",
+    "quoted": "Meerdere ingrepen EUR 750-1500"
+   }
+  ],
+  "note": "Calculation and drawings. Cox is one firm's own price list (incl. btw); offerteadviseur does not state btw. Excludes architectural permit drawings. Cheaper online offers exist (from about EUR 357 per single opening)."
+ },
+ "permit_structural": {
+  "label": "Utrecht permit fees, structural change (leges)",
+  "unit": "item",
+  "low": 600,
+  "high": 1400,
+  "confidence": "supplier_price",
+  "sources": [
+   {
+    "url": "https://lokaleregelgeving.overheid.nl/CVDR747204",
+    "retrieved": "2026-12-22",
+    "quoted": "art. 2.5: bouwkosten under EUR 105,266: 3.01%, minimum EUR 184.95; art. 2.6 same rate, +16% if art. 22.280 or buitenplans; 2.37c: 184.95"
+   }
+  ],
+  "note": "Utrecht 2026 tariff, no btw on leges. Bouwkosten are counted excl. btw. Technical activity only (interior structure): 3.01% x 20k-40k = 602-1204. If a spatial (omgevingsplan) activity is filed together, technical becomes 184.95 and spatial is 3.01% (787-1389), up to 16% more if non-conforming (max about 1580). Lower if the 20-40k figure includes btw. Check whether a permit is needed at all, and the 2027 tariff (not found)."
+ },
+ "partition_new": {
+  "label": "New partition, finished both sides (nieuwe binnenwand)",
+  "unit": "m2",
+  "low": 70,
+  "high": 120,
+  "confidence": "estimate",
+  "sources": [
+   {
+    "url": "https://slimster.nl/timmerman/tussenwand-plaatsen/",
+    "retrieved": "2026-12-22",
+    "quoted": "metal stud + gipsplaten EUR 50-70/m2 incl. btw; stucen/behangklaar 10-20/m2 extra"
+   },
+   {
+    "url": "https://www.offerteadviseur.nl/categorie/bouw/verbouwing/kosten-binnenwand-plaatsen/",
+    "retrieved": "2026-12-22",
+    "quoted": "Metal stud wand EUR 45-75/m2; stucwerk EUR 10-25/m2"
+   }
+  ],
+  "note": "Derived: bare metal-stud wall 45-75 plus finishing on two faces at about 10-25 each (assuming the finishing rate is per face), rounded to 70-120. Excludes painting. No gypsum-block price found. OA does not state btw."
+ },
+ "lining_insulated": {
+  "label": "Insulated stud lining (voorzetwand)",
+  "unit": "m2",
+  "low": 60,
+  "high": 215,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://slimster.nl/isolatie/binnengevelisolatie/",
+    "retrieved": "2026-12-22",
+    "quoted": "Voorzetwand met minerale wol EUR 55-85/m2 incl. btw en montage"
+   },
+   {
+    "url": "https://www.homedeal.nl/isolatie/enkelsteens-muur-isoleren-binnenkant/",
+    "retrieved": "2026-12-22",
+    "quoted": "steenwol voorzetwand material 30-45 + labour 25-35 EUR/m2"
+   },
+   {
+    "url": "https://slimster.nl/timmerman/binnenmuur-isoleren",
+    "retrieved": "2026-12-22",
+    "quoted": "voorzetwand Rd 3.5 EUR 185-215/m2 incl. btw"
+   }
+  ],
+  "note": "Slimster 55-85 includes gypsum board and standard finishing; homedeal sum 55-80, btw not stated. Another slimster page gives 185-215 (30-35 m2, incl. finishing): sources disagree by about 2-3x, so small or high-spec jobs can exceed the high value. No subsidy deducted. | Range adjusted on review: high raised to 215 so it covers all three sources."
+ },
+ "glass_partition": {
+  "label": "Steel-look interior glass wall (stalen glaswand)",
+  "unit": "m2",
+  "low": 400,
+  "high": 700,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.homedeal.nl/glas/glazen-wand/",
+    "retrieved": "2026-12-22",
+    "quoted": "Maatwerk glazen wand (luxe, staalframe) EUR 400-700+ per m2"
+   }
+  ],
+  "note": "Single source only. btw not stated; installation stated for the section, not the row. Open-ended upper value (700+); real steel (vs aluminium steel-look) and doors can cost considerably more. Same page gives 275-425 for a plain glass wall installed."
+ },
+ "interior_door": {
+  "label": "Interior door with frame, installed (binnendeur met kozijn)",
+  "unit": "item",
+  "low": 450,
+  "high": 1100,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.homedeal.nl/kozijnen/deurkozijn-plaatsen",
+    "retrieved": "2026-12-22",
+    "quoted": "hout EUR 700-1300 incl. deur, kozijn, montage en btw; simple from ~450"
+   },
+   {
+    "url": "https://slimster.nl/binnendeuren/kosten-binnendeur/",
+    "retrieved": "2026-12-22",
+    "quoted": "hout EUR 350-750 incl. montage; kozijn EUR 80-200"
+   }
+  ],
+  "note": "Standard wood/painted door. Slimster adds frame separately (about 430-950) and does not state btw. Excludes painting; steel or glass doors cost more."
+ },
+ "window_new": {
+  "label": "New window with HR++ glass, installed (kozijn met HR++)",
+  "unit": "m2",
+  "low": 600,
+  "high": 1200,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.homedeal.nl/kozijnen/kozijnen-prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "hout EUR 850-1350, aluminium EUR 900-1500 per m2 with HR++ incl. montage"
+   },
+   {
+    "url": "https://slimster.nl/kozijnen/prijzen",
+    "retrieved": "2026-12-22",
+    "quoted": "hout EUR 332-772, aluminium EUR 480-845 per m2 incl. btw en montage"
+   }
+  ],
+  "note": "Sources differ widely. Homedeal does not state btw; slimster's per-m2 table does not say HR++. Small windows cost more per m2. Excludes brickwork, lintels and interior making good."
+ },
+ "glass_door_pair": {
+  "label": "Exterior glazed double or sliding doors 1.6-2.4 m (openslaande deuren / schuifpui)",
+  "unit": "item",
+  "low": 3000,
+  "high": 6000,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://slimster.nl/openslaande-deuren/prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "2 m 2-delig EUR 2500-3300, 3 m EUR 3300-4500 incl. btw en montage"
+   },
+   {
+    "url": "https://www.homedeal.nl/schuifpui/houten-schuifpui-prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "wood 2-part 2 m EUR 3700-5700 incl. montage, HR++ en btw"
+   },
+   {
+    "url": "https://www.homedeal.nl/schuifpui/aluminium-schuifpui-prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "aluminium 2-part 2 m EUR 3900-6000 incl. montage, HR++ en btw"
+   }
+  ],
+  "note": "Low end is openslaande deuren (mostly uPVC/basic), high end wood/aluminium sliding doors. Slimster figures are attributed there to Werkspot. Excludes making a new opening, lintel and finishing."
+ },
+ "plaster_walls": {
+  "label": "Smooth plaster walls (stucwerk wanden glad)",
+  "unit": "m2",
+  "low": 17,
+  "high": 30,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://trustoo.nl/kosten/stukadoor-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "Binnenmuur EUR 18-26 per m2; glad 15-25 incl. materiaal, arbeid en btw"
+   },
+   {
+    "url": "https://www.homedeal.nl/stucwerk/stucwerk-kosten",
+    "retrieved": "2026-12-22",
+    "quoted": "sausklaar wall EUR 18-30; muur stucen EUR 18-40 incl. btw"
+   }
+  ],
+  "note": "9% btw for homes older than 2 years. Sausklaar finish; small areas may have a minimum charge; excludes removing old finishes."
+ },
+ "plaster_ceiling": {
+  "label": "Smooth plaster ceiling (stucwerk plafond)",
+  "unit": "m2",
+  "low": 20,
+  "high": 35,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://trustoo.nl/kosten/stukadoor-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "Plafond EUR 18-27 per m2"
+   },
+   {
+    "url": "https://www.homedeal.nl/stucwerk/stucwerk-kosten",
+    "retrieved": "2026-12-22",
+    "quoted": "plafond stucen EUR 20-35; 25-50 incl. btw"
+   }
+  ],
+  "note": "Btw not explicit on these specific rows. Excludes new plasterboard ceiling."
+ },
+ "paint_walls": {
+  "label": "Paint walls or ceilings (schilderwerk)",
+  "unit": "m2",
+  "low": 8,
+  "high": 16,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.homedeal.nl/schilderwerk/muur-schilderen-prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "sauswerk EUR 10-16 per m2"
+   },
+   {
+    "url": "https://slimster.nl/schilder/schilderwerk-prijzen/kosten-binnenschilderwerk/",
+    "retrieved": "2026-12-22",
+    "quoted": "sausen vanaf wall EUR 6, ceiling EUR 11 per m2 incl. materiaal, btw en arbeid"
+   }
+  ],
+  "note": "Homedeal per-m2 row does not state btw or material split; slimster figures are from-prices. Primer and repairs extra."
+ },
+ "ufh_milled": {
+  "label": "Milled underfloor heating (vloerverwarming infrezen)",
+  "unit": "m2",
+  "low": 35,
+  "high": 65,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://slimster.nl/vloerverwarming/kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "infrezen € 35 - € 50 per m2 (main heating), incl. montage, materials, verdeler, btw"
+   },
+   {
+    "url": "https://trustoo.nl/kosten/cv-verwarmings-installateur-kosten/vloerverwarming-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "€30 - €45 per m2 (excl. btw), in concrete"
+   },
+   {
+    "url": "https://www.homedeal.nl/vloerverwarming/vloerverwarming-infrezen-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "€ 40 - € 75 per m2"
+   }
+  ],
+  "note": "Trustoo converted x1.21 = 36-54. Homedeal does not state btw for the m2 price. Slimster includes the manifold; the others do not say, so adding ufh_manifold on top may double count. Floor finish excluded."
+ },
+ "ufh_manifold": {
+  "label": "UFH manifold with pump (verdeler), installed",
+  "unit": "item",
+  "low": 0,
+  "high": 600,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://slimster.nl/vloerverwarming/reparatie/verdeler-vervangen/",
+    "retrieved": "2026-12-22",
+    "quoted": "Gesloten verdeler met pomp €400 - €600, incl. btw en installatie"
+   },
+   {
+    "url": "https://www.hornbach.nl/p/magnum-vloerverwarming-verdeler-staal-met-pomp-6-groeps/12765977/",
+    "retrieved": "2026-12-22",
+    "quoted": "€385,00 per stuk incl. btw (6 groups, material only)"
+   }
+  ],
+  "note": "Replacement price; group count for 80 m2 not specified by Slimster. Already included in Slimster's m2 price for ufh_milled: only add if a quote excludes it. Hornbach is material only, as a cross-check. | Range adjusted on review: low set to 0 because the milled price may already include it."
+ },
+ "floor_levelling": {
+  "label": "Levelling compound (egaliseren)",
+  "unit": "m2",
+  "low": 10,
+  "high": 30,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.verbouwkosten.com/vloer/egaliseren/",
+    "retrieved": "2026-12-22",
+    "quoted": "betonvloer 10 - 25 euro per m2, inclusief btw, materiaal en manuren"
+   },
+   {
+    "url": "https://www.offerteadviseur.nl/categorie/bouw/tegelzetter/kosten-vloer-leggen/",
+    "retrieved": "2026-12-22",
+    "quoted": "Egaline aanbrengen €10-€30/m2"
+   }
+  ],
+  "note": "Concrete substrate. Offerteadviseur does not state btw. Trustoo quotes a much wider €10-75. Extra levelling after milling may or may not be needed."
+ },
+ "floor_oak_pattern": {
+  "label": "Patterned oak floor, Dutz Kubus (kubusvloer), laying unclear",
+  "unit": "m2",
+  "low": 355,
+  "high": 397,
+  "confidence": "supplier_price",
+  "sources": [
+   {
+    "url": "https://www.dutzfloors.com/naturel-vloeren/",
+    "retrieved": "2026-12-22",
+    "quoted": "Spello (Kubus patroonvloer) 355 per m2 incl BTW"
+   },
+   {
+    "url": "https://www.dutzfloors.com/vloeren/kubus-vloer/",
+    "retrieved": "2026-12-22",
+    "quoted": "product 'Spello', suitable for underfloor heating; no price shown"
+   },
+   {
+    "url": "https://www.dutzfloors.com/vloeren/dutz-budget-blanke-houten-vloer/",
+    "retrieved": "2026-12-22",
+    "quoted": "Verlijmd leggen & Lijm + 42,- (surcharge on a plank floor)"
+   }
+  ],
+  "note": "Owner's product (Spello). Single source for 355; the listing does not say whether laying is included. low = 355 as listed; high = 355+42 glued-laying surcharge taken from a plank product, so kubus laying could cost more. Mosaic subfloor (needed with UFH, per kubus-eiken-3d page) and skirting probably not included; request a quote. For comparison, other patterned oak is much cheaper: Offerteadviseur €120-220/m2, Dutz herringbone listings about €95-205/m2."
+ },
+ "floor_oak_plain": {
+  "label": "Plain engineered oak planks, supplied and laid",
+  "unit": "m2",
+  "low": 80,
+  "high": 135,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.dutzfloors.com/vloeren/dutz-budget-blanke-houten-vloer/",
+    "retrieved": "2026-12-22",
+    "quoted": "€75 per m2 incl. BTW; Verlijmd leggen & Lijm + 42,-"
+   },
+   {
+    "url": "https://trustoo.nl/kosten/vloerlegger-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "30 m2 eiken houten vloer total €2.250 tot €4.100 (= €75-137/m2)"
+   },
+   {
+    "url": "https://www.offerteadviseur.nl/categorie/bouw/tegelzetter/kosten-vloer-leggen/",
+    "retrieved": "2026-12-22",
+    "quoted": "Parket / hout €75-€140/m2 incl. verlijmen, afwerking"
+   },
+   {
+    "url": "https://slimster.nl/vloeren/kosten/houten-parketvloer-prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "2-laags multiplank €40-120/m2 material incl. btw; verlijmd leggen v.a. €17/m2 (2024)"
+   }
+  ],
+  "note": "Glued, for UFH. Trustoo and Offerteadviseur totals do not clearly state btw. Dutz budget glued = €117/m2. Slimster's 3-layer route would reach about €47-77, below this range."
+ },
+ "skirting": {
+  "label": "Skirting boards supplied and fitted (plinten)",
+  "unit": "m",
+  "low": 10,
+  "high": 25,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.offerteadviseur.nl/categorie/bouw/verbouwing/kosten-plinten-plaatsen/",
+    "retrieved": "2026-12-22",
+    "quoted": "fitting €6-€15/m1; MDF €4-€8, high MDF €8-€15; simple finish €10-€18, standard €18-€30"
+   },
+   {
+    "url": "https://www.verbouwkosten.com/vloer/plinten/",
+    "retrieved": "2026-12-22",
+    "quoted": "labour € 5 tot € 15 per meter; boards € 2 tot € 10 per meter"
+   }
+  ],
+  "note": "Neither source states btw. Painting not necessarily included."
+ },
+ "floor_insulation_crawl": {
+  "label": "Floor insulation from the crawl space (vloerisolatie)",
+  "unit": "m2",
+  "low": 28,
+  "high": 50,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://slimster.nl/vloerisolatie/kosten-vloer-isoleren/",
+    "retrieved": "2026-12-22",
+    "quoted": "underside: minerale wol €25-44, EPS €28-50, PIR €35-61 per m2 incl. installatie"
+   },
+   {
+    "url": "https://www.consumentenbond.nl/isolatie/vloerisolatie",
+    "retrieved": "2026-12-22",
+    "quoted": "stone ground floor, Rd~3.5+: EPS €37, wool €40, PIR €44, sprayed PUR €84 per m2 total"
+   },
+   {
+    "url": "https://www.homedeal.nl/isolatie/vloerisolatie-prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "kruipruimte €25 - €45 per m2"
+   }
+  ],
+  "note": "None states clearly that the m2 price includes btw. Before subsidy (ISDE). Sprayed PUR/resol cost more (€65-90). Assumes an accessible crawl space."
+ },
+ "socket_point": {
+  "label": "New wall socket incl. cable and chasing (stopcontact)",
+  "unit": "item",
+  "low": 90,
+  "high": 175,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.homedeal.nl/elektricien/stopcontact-aanleggen-prijs",
+    "retrieved": "2026-12-22",
+    "quoted": "met nieuwe bedrading € 100 - € 200, incl. materiaal, montage en btw"
+   },
+   {
+    "url": "https://slimster.nl/elektricien/wat-kost-een-stopcontact-aanleggen/",
+    "retrieved": "2026-12-22",
+    "quoted": "inbouw (wiring chased in) € 50 - 150, incl. btw"
+   },
+   {
+    "url": "https://www.offerteadviseur.nl/categorie/huis/elektricien/prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "stopcontact plaatsen €65-€150 incl. materiaal en montage"
+   }
+  ],
+  "note": "Concrete/masonry chasing and plaster repair are not clearly covered; call-out fee may be extra. Offerteadviseur does not state btw."
+ },
+ "light_point": {
+  "label": "New ceiling/wall light point, excl. fitting (lichtpunt)",
+  "unit": "item",
+  "low": 75,
+  "high": 175,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.homedeal.nl/elektricien/verlichting-aanleggen-prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "€ 60 tot € 140 per extra lichtpunt, incl. btw, excl. armaturen"
+   },
+   {
+    "url": "https://www.offerteadviseur.nl/categorie/huis/elektricien/prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "Lichtpunt aanleggen €75-€200"
+   }
+  ],
+  "note": "Offerteadviseur does not state btw. A new ceiling point in a concrete ceiling with chasing can cost more."
+ },
+ "switch_point": {
+  "label": "New switch (schakelaar)",
+  "unit": "item",
+  "low": 75,
+  "high": 175,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.homedeal.nl/elektricien/schakelaar-aansluiten/",
+    "retrieved": "2026-12-22",
+    "quoted": "enkelvoudig, nieuwe bedrading € 100 - € 200; wisselschakelaar € 125 - € 200"
+   },
+   {
+    "url": "https://slimster.nl/elektricien/verlichting-aanleggen-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "schakelaar/dimmer € 50 - 115 incl. btw en materiaal"
+   }
+  ],
+  "note": "Homedeal does not state btw on the table. Slimster's figure is an add-on to other work. Call-out € 30-60 extra per Homedeal."
+ },
+ "circuit_new": {
+  "label": "Extra circuit in meter cupboard (extra groep)",
+  "unit": "item",
+  "low": 180,
+  "high": 325,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.homedeal.nl/elektricien/extra-groep-aanleggen/",
+    "retrieved": "2026-12-22",
+    "quoted": "1-fase groep € 225 - € 300 incl. materiaal, montage en btw"
+   },
+   {
+    "url": "https://www.offerteadviseur.nl/categorie/huis/elektricien/prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "Groep toevoegen €180-€350"
+   },
+   {
+    "url": "https://slimster.nl/elektricien/meterkast-vervangen-aansluiten-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "extra groep € 120 - 280 incl. btw (as option to a new meter cupboard)"
+   }
+  ],
+  "note": "Assumes space in the existing cupboard; no connection upgrade."
+ },
+ "circuit_hob": {
+  "label": "Perilex / 2-phase hob circuit (kookgroep)",
+  "unit": "item",
+  "low": 300,
+  "high": 600,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.homedeal.nl/elektricien/extra-groep-aanleggen/",
+    "retrieved": "2026-12-22",
+    "quoted": "kookgroep € 400 - € 600 incl. btw"
+   },
+   {
+    "url": "https://www.homedeal.nl/elektricien/perilex-aansluiten/",
+    "retrieved": "2026-12-22",
+    "quoted": "perilex with new kookgroep € 200 - € 350; with extra wiring € 250 - € 450"
+   }
+  ],
+  "note": "Both Homedeal (only one publisher, pages disagree). Perilex page does not state btw. Slimster's € 45-60 add-on price was rejected as an outlier. Grid connection upgrade excluded."
+ },
+ "kitchen_plumbing_move": {
+  "label": "Move kitchen water supply and drain",
+  "unit": "item",
+  "low": 400,
+  "high": 1200,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.homedeal.nl/keukenspecialist/keuken-prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "Verleggen van water- en elektraleidingen € 500 - € 1.200 (incl. btw)"
+   },
+   {
+    "url": "https://slimster.nl/keukens/keuken-laten-plaatsen-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "Leidingen/stroompunten verleggen € 150 - 500"
+   },
+   {
+    "url": "https://slimster.nl/loodgieter/kosten-leidingwerk-aanleggen/",
+    "retrieved": "2026-12-22",
+    "quoted": "Waterleiding verleggen € 350 - 500 incl. btw en materiaal"
+   }
+  ],
+  "note": "No source prices a drain move separately, let alone through a concrete floor (breaking out or routing through the crawl space). Homedeal/Slimster figures mix in electrics. Treat as a floor-level guess."
+ },
+ "toilet_wallhung_set": {
+  "label": "Wall-hung toilet with concealed cistern, installed",
+  "unit": "item",
+  "low": 900,
+  "high": 2000,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://slimster.nl/loodgieter/kosten-toiletpot-plaatsen/",
+    "retrieved": "2026-12-22",
+    "quoted": "Hangend toilet plaatsen € 1.200 - 2.400 incl. btw"
+   },
+   {
+    "url": "https://www.homedeal.nl/verbouwing/toilet-verbouwen-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "Hangtoilet met inbouwreservoir € 400 - € 1.200 excl. montage"
+   },
+   {
+    "url": "https://www.homedeal.nl/verbouwing/toilet-verbouwen/",
+    "retrieved": "2026-12-22",
+    "quoted": "Arbeidskosten loodgieter € 150 - € 250"
+   }
+  ],
+  "note": "Sources differ widely. Homedeal parts+labour = about 550-1450 (btw not stated); range is between that and Slimster. Tiling, boxing-in and new drain not clearly included."
+ },
+ "hand_basin": {
+  "label": "WC hand basin with tap, installed (fontein)",
+  "unit": "item",
+  "low": 200,
+  "high": 450,
+  "confidence": "estimate",
+  "sources": [
+   {
+    "url": "https://zoofy.nl/en/plumber/install-toilet-fountain/",
+    "retrieved": "2026-12-22",
+    "quoted": "installing a toilet fountain €100 to €200 incl. VAT"
+   },
+   {
+    "url": "https://www.hornbach.nl/p/differnz-fonteinset-gaia-keramiek-met-fonteinkraan-chroom-32-x-28-cm-glans-wit/8118599/",
+    "retrieved": "2026-12-22",
+    "quoted": "basin + tap set €72,95 incl. btw"
+   },
+   {
+    "url": "https://www.bobex.be/nl-be/badkamerrenovatie/toilet/",
+    "retrieved": "2026-12-22",
+    "quoted": "Installatie fontein € 130 - 300; set 150 tot 400 euro"
+   }
+  ],
+  "note": "Derived: installation (100-300) plus set (75-150+). Bobex is Belgian and states no btw. New water/drain pipes excluded."
+ },
+ "wall_tiling": {
+  "label": "Wall tiling incl. mid-range tiles (wandtegels)",
+  "unit": "m2",
+  "low": 50,
+  "high": 120,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://slimster.nl/tegelzetter/kosten-tegels-zetten/",
+    "retrieved": "2026-12-22",
+    "quoted": "Wandtegels plaatsen € 35 - 70 per m2 incl. arbeid, materiaal en btw (2024)"
+   },
+   {
+    "url": "https://www.homedeal.nl/tegels-zetten/prijs-wandtegels-zetten",
+    "retrieved": "2026-12-22",
+    "quoted": "wandtegels laten zetten € 45 - € 130 per m2"
+   }
+  ],
+  "note": "Homedeal does not state btw. Substrate preparation and waterproofing may be extra."
+ },
+ "radiator_remove": {
+  "label": "Remove and cap a radiator",
+  "unit": "item",
+  "low": 150,
+  "high": 270,
+  "confidence": "supplier_price",
+  "sources": [
+   {
+    "url": "https://zoofy.nl/en/price-guides/cost-of-radiator-capping/",
+    "retrieved": "2026-12-22",
+    "quoted": "from €149 + €24.95 service fee; half paid €187-€272; average €221, incl. VAT"
+   },
+   {
+    "url": "https://zoofy.nl/en/plumber/have-a-radiator-removed/",
+    "retrieved": "2026-12-22",
+    "quoted": "straightforward removal around €95 to €150; 'from €249 incl. VAT'"
+   }
+  ],
+  "note": "One platform only (Zoofy, two pages that disagree). Per single-visit job: several radiators in one visit should be cheaper each. Floor/wall repair excluded."
+ },
+ "kitchen_base": {
+  "label": "Base cabinets (onderkasten)",
+  "unit": "m",
+  "low": 280,
+  "high": 900,
+  "confidence": "estimate",
+  "sources": [
+   {
+    "url": "https://www.ikea.com/nl/nl/p/metod-onderkast-met-plank-2-deuren-wit-voxtorp-mat-wit-s79464469/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 162, 60x60 cm base, 2 doors; legs/plinth separate"
+   },
+   {
+    "url": "https://www.ikea.com/nl/nl/p/metod-maximera-onderkast-2-fronten-2-hoge-lades-wit-voxtorp-donkergrijs-s89306455/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 242, 60x60 cm base, 2 drawers"
+   },
+   {
+    "url": "https://bestekeukens.nl/keuken-kosten/keuken-per-meter/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 900 tot EUR 2.200 per meter kasten (calculator); btw not stated"
+   }
+  ],
+  "note": "Cabinets only (no worktop, appliances, fitting, plinth). No source prices upper-mid cabinets alone per type. Low = IKEA METOD/Voxtorp unit price / 0.6 m (btw not stated on page; consumer price). IKEA: 162/0.6=270 plus legs ~10; drawers 242/0.6=403. High: midpoint of guide EUR 900-2,200 per metre of cabinets (~1,550) x base share 0.57 (IKEA base ~337 vs wall 252 per m) = ~890. The guide does not say whether its metre includes wall units; weak."
+ },
+ "kitchen_tall": {
+  "label": "Tall cabinets (hoge kasten)",
+  "unit": "m",
+  "low": 450,
+  "high": 1250,
+  "confidence": "estimate",
+  "sources": [
+   {
+    "url": "https://www.ikea.com/nl/nl/p/metod-hoge-kast-voor-inbouwapparatuur-wit-voxtorp-donkergrijs-s09464670/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 267, 60x60x200 appliance housing"
+   },
+   {
+    "url": "https://www.ikea.com/nl/nl/p/metod-hoge-kast-met-planken-2-deuren-wit-voxtorp-donkergrijs-s49461194/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 344, 60x60x200 tall with shelves"
+   },
+   {
+    "url": "https://bestekeukens.nl/keuken-kosten/keuken-per-meter/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 900 tot EUR 2.200 per meter kasten (calculator); btw not stated"
+   }
+  ],
+  "note": "Cabinets only (no worktop, appliances, fitting, plinth). No source prices upper-mid cabinets alone per type. Low = IKEA METOD/Voxtorp unit price / 0.6 m (btw not stated on page; consumer price). IKEA: 267/0.6=445, 344/0.6=573. High: IKEA 573 x 2.2 (upper-mid factor taken from base: 900/410). Interior drawers extra; very weak."
+ },
+ "kitchen_wall": {
+  "label": "Wall cabinets (bovenkasten)",
+  "unit": "m",
+  "low": 250,
+  "high": 650,
+  "confidence": "estimate",
+  "sources": [
+   {
+    "url": "https://www.ikea.com/nl/nl/p/metod-bovenkast-met-planken-2-deuren-wit-voxtorp-mat-wit-s79455064/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 151, 60x80 cm wall unit"
+   },
+   {
+    "url": "https://bestekeukens.nl/keuken-kosten/keuken-per-meter/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 900 tot EUR 2.200 per meter kasten (calculator); btw not stated"
+   }
+  ],
+  "note": "Cabinets only (no worktop, appliances, fitting, plinth). No source prices upper-mid cabinets alone per type. Low = IKEA METOD/Voxtorp unit price / 0.6 m (btw not stated on page; consumer price). IKEA: 151/0.6=252. High: guide midpoint ~1,550 x wall share 0.43 = ~660. Weak."
+ },
+ "worktop_standard": {
+  "label": "Composite worktop installed (composiet werkblad)",
+  "unit": "m",
+  "low": 300,
+  "high": 550,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://uwkeukenblad.nl/blog/composiet-aanrechtblad-prijs-per-m2-2026/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 450-900/m2 incl. 21% btw, measuring, delivery, fitting"
+   },
+   {
+    "url": "https://www.homedeal.nl/keukenspecialist/keukenspecialist-prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "keukenblad composiet EUR 500 per strekkende meter"
+   },
+   {
+    "url": "https://trustoo.nl/kosten/keukenrenovatie-kosten/keukenblad-vervangen-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "composite EUR 150-250 per linear metre; btw not stated"
+   }
+  ],
+  "note": "450-900/m2 x 0.6 m = 270-540 per m. Homedeal 500/m (btw not stated). Trustoo 150-250 is well below and not used for the range. Cut-outs (~EUR 60-120 each) may be extra."
+ },
+ "worktop_stainless": {
+  "label": "Custom stainless worktop (RVS werkblad)",
+  "unit": "m2",
+  "low": 400,
+  "high": 800,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://uwkeukenblad.nl/blog/rvs-keukenblad-op-maat-laten-maken/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 200-300 per strekkende meter (60 cm, no sink); EUR 500-900/m2 incl. measuring and fitting; incl. 21% btw"
+   },
+   {
+    "url": "https://www.homedeal.nl/keukenspecialist/nieuw-keukenblad",
+    "retrieved": "2026-12-22",
+    "quoted": "roestvrij staal EUR 350 per strekkende meter; btw not stated"
+   },
+   {
+    "url": "https://trustoo.nl/kosten/keukenrenovatie-kosten/keukenblad-vervangen-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "RVS EUR 250-350 per linear metre; btw not stated"
+   }
+  ],
+  "note": "Converted per m at 60 cm depth: 200-300 = 333-500/m2; 250-350 = 417-583/m2; all-in 500-900/m2 includes fitting. Excludes welded sink (+EUR 300-500). Source pages are internally inconsistent; custom island tops may exceed the high."
+ },
+ "island_panels": {
+  "label": "Island finishing panels (dekzijden/achterpanelen)",
+  "unit": "item",
+  "low": 450,
+  "high": 1500,
+  "confidence": "estimate",
+  "sources": [
+   {
+    "url": "https://www.ikea.com/nl/nl/p/voxtorp-bedekkingspaneel-eikenpatroon-70559117/",
+    "retrieved": "2026-12-22",
+    "quoted": "62x80 cm EUR 79; 62x220 cm EUR 114"
+   }
+  ],
+  "note": "No source for island panel surcharge. Derived for ~3 m back + two ~0.9 m ends (~4.8 m at 88 cm high): low = four 62x220 panels cut in two = 456; nine 62x80 panels = 711; high = 711 x ~2.2 upper-mid factor (as cabinets) = ~1,500. btw not stated. Very weak."
+ },
+ "backsplash": {
+  "label": "Tiled backsplash (tegel achterwand)",
+  "unit": "m2",
+  "low": 50,
+  "high": 130,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.homedeal.nl/tegels-zetten/keuken-betegelen-prijs",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 45-130 per m2 incl. labour; btw not stated"
+   },
+   {
+    "url": "https://slimster.nl/tegelzetter/kosten-tegels-zetten/",
+    "retrieved": "2026-12-22",
+    "quoted": "wall tiling EUR 35-70/m2 incl. labour, materials, btw"
+   },
+   {
+    "url": "https://makeover.nl/inspiratie/inrichting/keuken/kosten-nieuwe-keuken-uitgelegd",
+    "retrieved": "2026-12-22",
+    "quoted": "ceramic tiles EUR 50-150/m2"
+   }
+  ],
+  "note": "Tiles, adhesive and labour. Small areas often carry a minimum call-out charge, so the total for a few m2 can be higher."
+ },
+ "kitchen_fitting": {
+  "label": "Kitchen fitting (montage)",
+  "unit": "item",
+  "low": 2000,
+  "high": 3500,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://kuchenplus.nl/keuken-blog/montage/keuken-plaatsen-kosten/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 1.000-2.500 incl. connecting appliances; island EUR 2.000-3.000"
+   },
+   {
+    "url": "https://www.homedeal.nl/keukenspecialist/keuken-prijzen/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 1.000-2.500 incl. connecting appliances (incl. btw)"
+   },
+   {
+    "url": "https://bestekeukens.nl/keuken-kosten/keuken-inclusief-montage/",
+    "retrieved": "2026-12-22",
+    "quoted": "kookeiland EUR 2.000-3.500; incl. 21% btw"
+   }
+  ],
+  "note": "To existing connections only. Moving pipes/electrics, demolition and disposal are extra. Island layouts sit at 2,000-3,500. Kuchenplus does not state btw. | Range adjusted on review: island rate used, every option has an island or counter."
+ },
+ "appl_fridge": {
+  "label": "Built-in fridge 178 cm (inbouw koelkast)",
+  "unit": "item",
+  "low": 750,
+  "high": 1400,
+  "confidence": "supplier_price",
+  "sources": [
+   {
+    "url": "https://www.bemmelenkroon.nl/inbouw-koelkasten/koelkast-178",
+    "retrieved": "2026-12-22",
+    "quoted": "Bosch/Siemens/AEG EUR 719-1.038"
+   },
+   {
+    "url": "https://www.deschouwwitgoed.nl/koelkast/inbouw-koelkast/c/178_cm?p=3",
+    "retrieved": "2026-12-22",
+    "quoted": "Bosch/Siemens/AEG EUR 899-1.599"
+   }
+  ],
+  "note": "Shop consumer prices; the list page as read did not state btw (assumed included). Includes some fridge-with-icebox and combi models; snapshot of one list page each."
+ },
+ "appl_freezer": {
+  "label": "Built-in freezer 178 cm (inbouw vriezer)",
+  "unit": "item",
+  "low": 900,
+  "high": 1350,
+  "confidence": "supplier_price",
+  "sources": [
+   {
+    "url": "https://www.bemmelenkroon.nl/inbouw-vriezers/vriezer-178/",
+    "retrieved": "2026-12-22",
+    "quoted": "AEG 897-1.299, Bosch 1.153-1.219, Siemens 1.349"
+   },
+   {
+    "url": "https://www.keukenloods.nl/vriezers/inbouw/filter/geschikt-voor-nishoogte:178-cm/",
+    "retrieved": "2026-12-22",
+    "quoted": "Bosch GIN81ACD0 EUR 1.219; Neff EUR 1.099"
+   }
+  ],
+  "note": "Shop consumer prices; the list page as read did not state btw (assumed included)."
+ },
+ "appl_oven": {
+  "label": "Built-in oven 60 cm (inbouwoven)",
+  "unit": "item",
+  "low": 400,
+  "high": 1100,
+  "confidence": "supplier_price",
+  "sources": [
+   {
+    "url": "https://www.deschouwwitgoed.nl/oven/inbouw-oven/c/hetelucht?p=5",
+    "retrieved": "2026-12-22",
+    "quoted": "Bosch 387-1.079, Siemens 889-1.249"
+   },
+   {
+    "url": "https://www.keukenloods.nl/ovens/inbouw/",
+    "retrieved": "2026-12-22",
+    "quoted": "AEG solo 377-799, Siemens solo 619-749"
+   }
+  ],
+  "note": "Shop consumer prices; the list page as read did not state btw (assumed included). Plain ovens; steam/combi ovens cost more (to ~1,700). Not every listing confirms 60 cm."
+ },
+ "appl_oven_compact": {
+  "label": "45 cm combi-microwave (combi-magnetron)",
+  "unit": "item",
+  "low": 700,
+  "high": 1100,
+  "confidence": "supplier_price",
+  "sources": [
+   {
+    "url": "https://www.deschouwwitgoed.nl/magnetron/inbouw-combi-magnetron/c/compact_nishoogte_45_cm",
+    "retrieved": "2026-12-22",
+    "quoted": "Bosch/Siemens/AEG EUR 699-799"
+   },
+   {
+    "url": "https://www.keukenloods.nl/ovens/inbouw/",
+    "retrieved": "2026-12-22",
+    "quoted": "Siemens CM724G1B2 combi oven EUR 1.139"
+   },
+   {
+    "url": "https://www.homedeal.nl/keukenspecialist/kosten-keukenonderdelen/",
+    "retrieved": "2026-12-22",
+    "quoted": "inbouw combi-magnetron EUR 500-1.000 incl. btw"
+   }
+  ],
+  "note": "High reflects a compact oven with microwave (CM724 class; height not stated on the keukenloods list)."
+ },
+ "appl_hob": {
+  "label": "Induction hob 80 cm (inductiekookplaat)",
+  "unit": "item",
+  "low": 600,
+  "high": 1200,
+  "confidence": "supplier_price",
+  "sources": [
+   {
+    "url": "https://www.keukenloods.nl/kookplaten/inductie/80cm/",
+    "retrieved": "2026-12-22",
+    "quoted": "Bosch PIV831HB1E 598, Siemens EX875LVB1E 799, Bosch PXV875DC1E 1.235"
+   },
+   {
+    "url": "https://www.bemmelenkroon.nl/kookplaten/inductie-kookplaat/80-cm-breed/",
+    "retrieved": "2026-12-22",
+    "quoted": "Bosch/Siemens/AEG 598-799 (75 cm cut-out)"
+   }
+  ],
+  "note": "Shop consumer prices; the list page as read did not state btw (assumed included)."
+ },
+ "appl_hob_downdraft": {
+  "label": "Induction hob with extraction ~80 cm",
+  "unit": "item",
+  "low": 1500,
+  "high": 2800,
+  "confidence": "supplier_price",
+  "sources": [
+   {
+    "url": "https://www.deschouwwitgoed.nl/kookplaat/inductie-kookplaat-met-afzuiging/c/werkbladafzuiging",
+    "retrieved": "2026-12-22",
+    "quoted": "Whirlpool 1.474; Novy 1.667-1.785; Atag 3.299-3.399"
+   },
+   {
+    "url": "https://www.keukenloods.nl/kookplaten/inductie/80cm/",
+    "retrieved": "2026-12-22",
+    "quoted": "Siemens ED851BS16E 1.549 (list 3.089)"
+   },
+   {
+    "url": "https://www.siemens-home.bsh-group.com/nl/nl/category/koken-en-bakken/kookplaten/kookplaten-met-afzuiging",
+    "retrieved": "2026-12-22",
+    "quoted": "advies EUR 3.089 and 3.329 incl. btw"
+   }
+  ],
+  "note": "Excludes recirculation filter/ducting kit. Street prices are often far below Siemens advice prices; high allows for upper models."
+ },
+ "appl_hood": {
+  "label": "Extractor hood: built-in to ceiling/island (afzuigkap)",
+  "unit": "item",
+  "low": 300,
+  "high": 1700,
+  "confidence": "supplier_price",
+  "sources": [
+   {
+    "url": "https://www.deschouwwitgoed.nl/afzuigkap/vlakscherm-afzuigkap/c/bosch",
+    "retrieved": "2026-12-22",
+    "quoted": "Bosch flat-screen EUR 239-489"
+   },
+   {
+    "url": "https://www.bemmelenkroon.nl/afzuigkappen/plafondunit/",
+    "retrieved": "2026-12-22",
+    "quoted": "Siemens ceiling EUR 1.112-1.519; Novy 1.141-1.594"
+   },
+   {
+    "url": "https://www.bemmelenkroon.nl/afzuigkappen/eiland/",
+    "retrieved": "2026-12-22",
+    "quoted": "island hoods EUR 863-2.079+"
+   }
+  ],
+  "note": "Shop consumer prices; the list page as read did not state btw (assumed included). Very wide because types differ: low = built-in/flat-screen (~300-500), high = ceiling or island unit (~1,100-1,900). Split by type if possible. Ducting extra."
+ },
+ "appl_dishwasher": {
+  "label": "Built-in dishwasher (vaatwasser)",
+  "unit": "item",
+  "low": 600,
+  "high": 1100,
+  "confidence": "supplier_price",
+  "sources": [
+   {
+    "url": "https://www.deschouwwitgoed.nl/vaatwasser/c/volledig_geintegreerd?p=2",
+    "retrieved": "2026-12-22",
+    "quoted": "Siemens 699-1.099, Bosch 812-899, AEG 549-1.439"
+   },
+   {
+    "url": "https://www.deschouwwitgoed.nl/vaatwasser/wat-kost-een-inbouw-vaatwasser",
+    "retrieved": "2026-12-22",
+    "quoted": "average about EUR 984, incl. btw"
+   }
+  ],
+  "note": "Fully integrated; furniture door panel not included."
+ },
+ "sink_tap": {
+  "label": "Sink plus mixer tap (spoelbak + kraan)",
+  "unit": "item",
+  "low": 250,
+  "high": 800,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://brinqs.nl/thema/keuken/sanitair",
+    "retrieved": "2026-12-22",
+    "quoted": "sinks RVS 50-300, composite 150-500; taps 50-400; btw not stated"
+   },
+   {
+    "url": "https://makeover.nl/inspiratie/inrichting/keuken/kosten-nieuwe-keuken-uitgelegd",
+    "retrieved": "2026-12-22",
+    "quoted": "sinks 50-600, taps 50-600"
+   }
+  ],
+  "note": "Summed mid-range sink + tap, supply only (connection in fitting; plumber ~EUR 100-200 if separate). btw not clearly stated."
+ },
+ "boiling_tap": {
+  "label": "Quooker Flex + PRO3 tank",
+  "unit": "item",
+  "low": 1150,
+  "high": 1400,
+  "confidence": "supplier_price",
+  "sources": [
+   {
+    "url": "https://www.voorjekeuken.nl/quooker-pro3-flex-round-rvs/a6603",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 1.156 incl. 21% btw, normally 1.570; fitting +199"
+   },
+   {
+    "url": "https://www.technim.nl/p/quooker-flex-rvs-incl-pro3-3x-rvs/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 1.326,54 incl. btw"
+   }
+  ],
+  "note": "RVS finish; other finishes and CUBE (+795) cost more. List price 1,570 at one shop. Installation excluded."
+ },
+ "wardrobe_fitted": {
+  "label": "Made-to-measure fitted cupboard (inbouwkast op maat)",
+  "unit": "m",
+  "low": 1250,
+  "high": 2000,
+  "confidence": "guide_price",
+  "sources": [
+   {
+    "url": "https://www.inbouwkasten.com/wat-kost-een-inbouwkast/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 1.250-1.750 per strekkende meter incl. measuring, transport, fitting; btw unclear"
+   },
+   {
+    "url": "https://www.maatkasten.be/prijs/",
+    "retrieved": "2026-12-22",
+    "quoted": "EUR 1.000-1.750 per running metre incl. transport and fitting; btw not stated (Belgian)"
+   },
+   {
+    "url": "https://tinywoods.nl/meest-gestelde-vragen-maatwerk/wat-kost-een-inbouwkast-op-maat/",
+    "retrieved": "2026-12-22",
+    "quoted": "about EUR 2.500 per metre incl. btw and fitting"
+   }
+  ],
+  "note": "These are makers' own prices rather than independent guides. Drawers and lighting extra. Height not specified by sources. If inbouwkasten.com is excl. btw, add 21%."
+ }
+}

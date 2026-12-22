@@ -1,0 +1,18 @@
+{
+ "contingency": 0.1,
+ "unfinished_rooms": ["R_storage", "R_meterkast", "R_stair"],
+ "excluded": [
+  "Loose furniture, curtains, art, plants and light fittings",
+  "Heat pump, boiler, ventilation and solar (separate tracker lines)",
+  "Replacing the existing window frames and glass, wall and roof insulation, roof repairs (whole-house tracker lines)",
+  "The side storage room's own finishes, and the bike parking",
+  "Removing radiators (not in the model), and any subfloor the kubus floor needs",
+  "Temporary housing, storage and the owner's own time"
+ ],
+ "budget_source": "Verbouwing_Tirol104_tracker_2 (Projecten, incl. VAT), as listed in docs/knowledge/house_context.md §4",
+ "budgets": [
+  {"label": "Keuken", "eur": 12000, "groups": ["Kitchen"], "note": "the range includes appliances, the Quooker and moving the plumbing; the tracker has the Quooker under 'boiler and Quooker'."},
+  {"label": "Vloeren begane grond + vloerverwarming + isolatie kruipruimte", "eur": 16500, "groups": ["Floor and heating"], "note": "6,000 + 8,000 + 2,500."},
+  {"label": "Elektra", "eur": 8000, "groups": ["Electrics"], "note": "the tracker line covers the whole house; the range counts every point in the lighting plan as new."}
+ ]
+}
