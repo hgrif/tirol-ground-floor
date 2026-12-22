@@ -1,0 +1,17 @@
+{
+  "_comment": "Minimale hermeetlijst (alleen de ~11 echt bepalende Priority-A maten na controle van 2026-12-10; 1985-bouwtekening is geverifieerd en vervallen/overbodige maten zijn weggelaten). Build: uv run python scripts/remeasure_sheets.py docs/measurement_sessions/2026-12-12/remeasure.json",
+  "_methods": {
+    "2026-12-10": "laser"
+  },
+  "M51": "Vloerverschil woonkamer ↔ eetkamer (lat/waterpas over de opening): schrijf 0 als gelijk, + als eetkamer hoger. Nodig voor vloerverwarming + kubusvloer.",
+  "M56": "Langs achtergevel eetkamer: rechter muur tot binnenhoek P5. Rolmaat of achterkant laser tegen de muur (eerder 4339 vs model 4530; bepaalt vrije breedte bij de 240 cm eettafel).",
+  "M68": "Muurdikte X_right in de dagkant van de kastdeur. Met rolmaat/lat, niet met laser (spouwmuur ~360 of enkele muur ~225? Bepaalt sloopwerk constructeur + ruimtewinst).",
+  "M74": "Plafondhoogte eetkamer (geldt ook voor keuken M76). Eén meting met rolmaat of achterkant laser op de vloer: bepaalt of de 2340–2350 hoge kasten in optie 1/2/5 passen én bevestigt de ±120 mm laseroffset.",
+  "M111": "Vloerverschil eetkamer ↔ kast. Schrijf alleen 0 als de vloeren echt gelijk liggen (anders + of − in mm).",
+  "M112": "Binnen in de kast langs achterwand eetkamer: binnenhoek L tot linkerkopse muur, met rolmaat (controle: M69 835 + M112 ≈ M72 2040).",
+  "M113": "BUITEN (optioneel vandaag, voor constructeur): vanaf één terrastegel tot bovenkant boeiboord uitbouw bij hoek eetkamer/kast.",
+  "M114": "BUITEN (optioneel vandaag, voor constructeur): vanaf dezelfde terrastegel tot bovenkant boeiboord kast/schuur.",
+  "M77": "Steekproef diagonaal A → P5, achterkant laser tegen hoek A (checkt of de ±120 mm laseroffset bij de keukenreeks speelde; eerder 2290 vs model 2398).",
+  "M78": "Steekproef korte terugsprong P5 → P4, met rolmaat of achterkant laser (eerder 525 vs model 711).",
+  "M83": "Diagonaal A → P2, achterkant laser tegen hoek A, mik precies op hoek P2 (eerder 4699 was onmogelijk; verwacht ~5200–6600). Ontgrendelt alle 13 keuken-/schuine-wandmetingen! Noteer evt. het extra knikje tussen P0 en P1."
+}

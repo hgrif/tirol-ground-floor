@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-13T14:05:45+01:00",
+  "updated_at": "2026-12-13T14:23:48+01:00",
+  "remeasure_source": "docs/measurement_sessions/2026-12-12/remeasure.json",
+  "measurer": "",
+  "readings": {
+    "M51": {
+      "value": 0.0,
+      "method": "rolmaat",
+      "note": "",
+      "status": "done",
+      "photos": [],
+      "updated_at": "2026-12-13T14:08:42+01:00",
+      "history": []
+    },
+    "M56": {
+      "value": 4535.0,
+      "method": "laser",
+      "note": "",
+      "status": "done",
+      "photos": [],
+      "updated_at": "2026-12-13T14:20:08+01:00",
+      "history": [
+        {
+          "value": 4529.0,
+          "method": "laser",
+          "note": "",
+          "updated_at": "2026-12-13T14:06:49+01:00"
+        },
+        {
+          "value": 4408.0,
+          "method": "laser",
+          "note": "",
+          "updated_at": "2026-12-13T14:09:29+01:00"
+        }
+      ]
+    },
+    "M68": {
+      "value": 300.0,
+      "method": "laser",
+      "note": "",
+      "status": "done",
+      "photos": [],
+      "updated_at": "2026-12-13T14:07:44+01:00",
+      "history": []
+    },
+    "M74": {
+      "value": 2352.0,
+      "method": "laser",
+      "note": "",
+      "status": "done",
+      "photos": [],
+      "updated_at": "2026-12-13T14:08:04+01:00",
+      "history": []
+    },
+    "M111": {
+      "value": 0.0,
+      "method": "anders",
+      "note": "Visueel",
+      "status": "done",
+      "photos": [],
+      "updated_at": "2026-12-13T14:08:28+01:00",
+      "history": []
+    },
+    "M112": {
+      "value": 1279.0,
+      "method": "laser",
+      "note": "",
+      "status": "done",
+      "photos": [],
+      "updated_at": "2026-12-13T14:20:51+01:00",
+      "history": [
+        {
+          "value": 1160.0,
+          "method": "laser",
+          "note": "",
+          "updated_at": "2026-12-13T14:10:15+01:00"
+        }
+      ]
+    },
+    "M77": {
+      "value": 2403.0,
+      "method": "laser",
+      "note": "",
+      "status": "done",
+      "photos": [],
+      "updated_at": "2026-12-13T14:21:31+01:00",
+      "history": [
+        {
+          "value": 2285.0,
+          "method": "laser",
+          "note": "",
+          "updated_at": "2026-12-13T14:11:11+01:00"
+        }
+      ]
+    },
+    "M78": {
+      "value": 640.0,
+      "method": "rolmaat",
+      "note": "",
+      "status": "done",
+      "photos": [],
+      "updated_at": "2026-12-13T14:11:43+01:00",
+      "history": []
+    },
+    "M83": {
+      "value": 5780.0,
+      "method": "laser",
+      "note": "",
+      "status": "done",
+      "photos": [],
+      "updated_at": "2026-12-13T14:22:01+01:00",
+      "history": [
+        {
+          "value": 5661.0,
+          "method": "laser",
+          "note": "",
+          "updated_at": "2026-12-13T14:13:22+01:00"
+        },
+        {
+          "value": 5761.0,
+          "method": "laser",
+          "note": "",
+          "updated_at": "2026-12-13T14:14:49+01:00"
+        }
+      ]
+    },
+    "M81": {
+      "value": 4700.0,
+      "method": "laser",
+      "note": "",
+      "status": "done",
+      "photos": [],
+      "updated_at": "2026-12-13T14:23:09+01:00",
+      "history": []
+    },
+    "M79": {
+      "value": 2911.0,
+      "method": "laser",
+      "note": "",
+      "status": "done",
+      "photos": [],
+      "updated_at": "2026-12-13T14:23:48+01:00",
+      "history": []
+    }
+  },
+  "notes": {}
+}
