@@ -65,7 +65,7 @@ def _rests_on(a, b) -> bool:
     return any(i.lib.key == "styling" and i.z0 >= SEAT_H and o.z0 + o.h <= i.z0 + BACK_H for i, o in ((a, b), (b, a)))
 
 
-CHAIR_TUCK_MAX = 200  # mm a dining chair's seat may reach under a dining table's top (normal: ~100)
+CHAIR_TUCK_MAX = 250  # mm a dining chair's seat may reach under a dining table's top (owner: 200)
 
 
 def _chair_tucked_under(a, b) -> bool:
